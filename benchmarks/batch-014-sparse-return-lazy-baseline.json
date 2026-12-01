@@ -1,0 +1,1620 @@
+{
+  "multirow_accumulator": "lazy Montgomery products with one final reduction",
+  "go_version": "go1.25.2",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "GOMAXPROCS": 2,
+  "log_n": 15,
+  "log_slots": 7,
+  "seed_policy": "public asymmetricInput waveform and deterministic Williams arm order, independent fresh CSPRNG draws for keys and ciphertexts",
+  "error_sampler": "Lattigo v6.2.0 default discrete Gaussian sigma 3.2 bound 19.2, uniform QP masks",
+  "q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833,
+    34359410689,
+    34359214081,
+    34357444609,
+    36028797019488257,
+    36028797020209153,
+    36028797017456641,
+    36028797020602369,
+    36028797020864513,
+    36028797023420417,
+    36028797014704129,
+    36028797014573057,
+    4503599627763713,
+    4503599628353537
+  ],
+  "key_blocks": [
+    {
+      "independent_key_draw": 0,
+      "arms_in_execution_order": [
+        {
+          "arm": "original",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 14,
+            "log_n": 15
+          },
+          "key_load_ns": 34933750,
+          "key_file_bytes": 139465701,
+          "loaded_key_residue_bytes": 139460608,
+          "post_gc_loaded_key_heap_delta_bytes": 139477720,
+          "heap_before_key_load_bytes": 45353744,
+          "heap_after_key_load_bytes": 184831464,
+          "peak_rss_through_online_bytes": 203341824,
+          "worker_peak_rss_bytes": 203456512,
+          "key_signal_error_l1": 314244,
+          "key_signal_error_linf": 49,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 44129083,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 155,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 43910334,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 149,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 43971167,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 158,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 43875208,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 161,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2452041,
+          "key_file_bytes": 9962196,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965224,
+          "heap_before_key_load_bytes": 45354208,
+          "heap_after_key_load_bytes": 55319432,
+          "peak_rss_through_online_bytes": 74661888,
+          "worker_peak_rss_bytes": 74776576,
+          "key_signal_error_l1": 314244,
+          "key_signal_error_linf": 49,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31543667,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 155,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31456125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 149,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31495084,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 158,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 32448042,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 161,
+              "phase_error_bound_ceil": 8193
+            }
+          ],
+          "equal_to_original_bank": true
+        },
+        {
+          "arm": "one-prime-aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153
+            ],
+            "active_end_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2243125,
+          "key_file_bytes": 9437891,
+          "loaded_key_residue_bytes": 9437184,
+          "post_gc_loaded_key_heap_delta_bytes": 9440888,
+          "heap_before_key_load_bytes": 44042824,
+          "heap_after_key_load_bytes": 53483712,
+          "peak_rss_through_online_bytes": 71647232,
+          "worker_peak_rss_bytes": 71778304,
+          "key_signal_error_l1": 344695,
+          "key_signal_error_linf": 65,
+          "online_kernel_scratch_residue_bytes": 23330816,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 28499875,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1659,
+              "phase_error_bound_ceil": 94367
+            },
+            {
+              "input_index": 1,
+              "online_ns": 28487208,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1578,
+              "phase_error_bound_ceil": 94367
+            },
+            {
+              "input_index": 2,
+              "online_ns": 28526583,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1410,
+              "phase_error_bound_ceil": 94367
+            },
+            {
+              "input_index": 3,
+              "online_ns": 28478875,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1709,
+              "phase_error_bound_ceil": 94367
+            }
+          ]
+        },
+        {
+          "arm": "fresh",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2347750,
+          "key_file_bytes": 9962163,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9964936,
+          "heap_before_key_load_bytes": 45353824,
+          "heap_after_key_load_bytes": 55318760,
+          "peak_rss_through_online_bytes": 74137600,
+          "worker_peak_rss_bytes": 74235904,
+          "key_signal_error_l1": 83033,
+          "key_signal_error_linf": 13,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31957500,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 169,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31914792,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 152,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31904750,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 145,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 31979333,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 176,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        }
+      ],
+      "asymmetric_bank_and_sum_issuer": {
+        "rows_generated": 14,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 237924082,
+        "aggregation_ns": 7325710,
+        "bank_serialization_ns": 38678335,
+        "single_row_serialization_ns": 2921084
+      },
+      "asymmetric_fresh_issuer": {
+        "rows_generated": 1,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 19968375,
+        "aggregation_ns": 0,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3221458
+      },
+      "one_prime_sum_issuer": {
+        "rows_generated": 17,
+        "issuer_explicit_row_scratch_bytes": 9437184,
+        "row_generation_and_signal_ns": 289326207,
+        "aggregation_ns": 8565956,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3164792
+      },
+      "low_ciphertext_sha256": [
+        "01f65c08dbb4e21fa93951ba3a07b0f6bcbfca842d56d61219f8d567d8041253",
+        "c5105b704a079336e28f88c274853cb5e8f589fcb34f2e070f2252b5cccea263",
+        "04db05a54ce93341e0e1ebd0c90a39b70c8475ecc9a17a200bc2a659c3f2ce47",
+        "d6b0281d6357759f7436572764a1c2c3b8893c880394d8a56e6936b18d05d510"
+      ]
+    },
+    {
+      "independent_key_draw": 1,
+      "arms_in_execution_order": [
+        {
+          "arm": "aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2485625,
+          "key_file_bytes": 9962196,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965224,
+          "heap_before_key_load_bytes": 45354368,
+          "heap_after_key_load_bytes": 55319592,
+          "peak_rss_through_online_bytes": 74465280,
+          "worker_peak_rss_bytes": 74612736,
+          "key_signal_error_l1": 312800,
+          "key_signal_error_linf": 54,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31678125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 165,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31707000,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 191,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31709125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 161,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 31790250,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 150,
+              "phase_error_bound_ceil": 8193
+            }
+          ],
+          "equal_to_original_bank": true
+        },
+        {
+          "arm": "fresh",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2379917,
+          "key_file_bytes": 9962163,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965016,
+          "heap_before_key_load_bytes": 45354320,
+          "heap_after_key_load_bytes": 55319336,
+          "peak_rss_through_online_bytes": 74235904,
+          "worker_peak_rss_bytes": 74383360,
+          "key_signal_error_l1": 83699,
+          "key_signal_error_linf": 13,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31442375,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 158,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31732583,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 167,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31985667,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 162,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 33179208,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 164,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 14,
+            "log_n": 15
+          },
+          "key_load_ns": 33287291,
+          "key_file_bytes": 139465701,
+          "loaded_key_residue_bytes": 139460608,
+          "post_gc_loaded_key_heap_delta_bytes": 139477784,
+          "heap_before_key_load_bytes": 45354256,
+          "heap_after_key_load_bytes": 184832040,
+          "peak_rss_through_online_bytes": 203800576,
+          "worker_peak_rss_bytes": 203964416,
+          "key_signal_error_l1": 312800,
+          "key_signal_error_linf": 54,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 44101583,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 165,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 44149084,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 191,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 44034916,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 161,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 44144875,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 150,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "one-prime-aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153
+            ],
+            "active_end_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2239583,
+          "key_file_bytes": 9437891,
+          "loaded_key_residue_bytes": 9437184,
+          "post_gc_loaded_key_heap_delta_bytes": 9440888,
+          "heap_before_key_load_bytes": 44043080,
+          "heap_after_key_load_bytes": 53483968,
+          "peak_rss_through_online_bytes": 72368128,
+          "worker_peak_rss_bytes": 72482816,
+          "key_signal_error_l1": 346531,
+          "key_signal_error_linf": 52,
+          "online_kernel_scratch_residue_bytes": 23330816,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 28765708,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1545,
+              "phase_error_bound_ceil": 94826
+            },
+            {
+              "input_index": 1,
+              "online_ns": 28603959,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1430,
+              "phase_error_bound_ceil": 94826
+            },
+            {
+              "input_index": 2,
+              "online_ns": 28869708,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1542,
+              "phase_error_bound_ceil": 94826
+            },
+            {
+              "input_index": 3,
+              "online_ns": 28575500,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1663,
+              "phase_error_bound_ceil": 94826
+            }
+          ]
+        }
+      ],
+      "asymmetric_bank_and_sum_issuer": {
+        "rows_generated": 14,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 237614210,
+        "aggregation_ns": 7102751,
+        "bank_serialization_ns": 37593539,
+        "single_row_serialization_ns": 2983459
+      },
+      "asymmetric_fresh_issuer": {
+        "rows_generated": 1,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 18452209,
+        "aggregation_ns": 0,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 2851708
+      },
+      "one_prime_sum_issuer": {
+        "rows_generated": 17,
+        "issuer_explicit_row_scratch_bytes": 9437184,
+        "row_generation_and_signal_ns": 275261667,
+        "aggregation_ns": 7963209,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3097000
+      },
+      "low_ciphertext_sha256": [
+        "faf1f8d6e5c40f69cca974d74ede7c2cf467e6d3f7195b0ea008822680b73a0d",
+        "9109949e072ba964847017002a8eb19e6fa2c4ae9409a745144dbbaef58cb69f",
+        "99ce13d61280e785cc54558b5021d2df2cb953c0c6dada99e90135772969e7d9",
+        "03f0f889420a8a88e091fedff84458a6fa8bb1848cdd6b96a6ad366d49b568bf"
+      ]
+    },
+    {
+      "independent_key_draw": 2,
+      "arms_in_execution_order": [
+        {
+          "arm": "fresh",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2359166,
+          "key_file_bytes": 9962163,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965256,
+          "heap_before_key_load_bytes": 45354400,
+          "heap_after_key_load_bytes": 55319656,
+          "peak_rss_through_online_bytes": 73940992,
+          "worker_peak_rss_bytes": 74088448,
+          "key_signal_error_l1": 83100,
+          "key_signal_error_linf": 14,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31869334,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 171,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31909583,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 145,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31846791,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 143,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 31825375,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 155,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "one-prime-aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153
+            ],
+            "active_end_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2366709,
+          "key_file_bytes": 9437891,
+          "loaded_key_residue_bytes": 9437184,
+          "post_gc_loaded_key_heap_delta_bytes": 9440888,
+          "heap_before_key_load_bytes": 44042872,
+          "heap_after_key_load_bytes": 53483760,
+          "peak_rss_through_online_bytes": 71417856,
+          "worker_peak_rss_bytes": 71565312,
+          "key_signal_error_l1": 345570,
+          "key_signal_error_linf": 61,
+          "online_kernel_scratch_residue_bytes": 23330816,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 28670000,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1560,
+              "phase_error_bound_ceil": 94586
+            },
+            {
+              "input_index": 1,
+              "online_ns": 28617084,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1519,
+              "phase_error_bound_ceil": 94586
+            },
+            {
+              "input_index": 2,
+              "online_ns": 28642500,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1399,
+              "phase_error_bound_ceil": 94586
+            },
+            {
+              "input_index": 3,
+              "online_ns": 28656125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1505,
+              "phase_error_bound_ceil": 94586
+            }
+          ]
+        },
+        {
+          "arm": "aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2485709,
+          "key_file_bytes": 9962196,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965448,
+          "heap_before_key_load_bytes": 45354432,
+          "heap_after_key_load_bytes": 55319880,
+          "peak_rss_through_online_bytes": 73564160,
+          "worker_peak_rss_bytes": 73695232,
+          "key_signal_error_l1": 316063,
+          "key_signal_error_linf": 52,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31755125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 182,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31693917,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 159,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31616375,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 157,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 31647875,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 168,
+              "phase_error_bound_ceil": 8193
+            }
+          ],
+          "equal_to_original_bank": true
+        },
+        {
+          "arm": "original",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 14,
+            "log_n": 15
+          },
+          "key_load_ns": 32927125,
+          "key_file_bytes": 139465701,
+          "loaded_key_residue_bytes": 139460608,
+          "post_gc_loaded_key_heap_delta_bytes": 139477944,
+          "heap_before_key_load_bytes": 45353840,
+          "heap_after_key_load_bytes": 184831784,
+          "peak_rss_through_online_bytes": 202686464,
+          "worker_peak_rss_bytes": 202801152,
+          "key_signal_error_l1": 316063,
+          "key_signal_error_linf": 52,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 44609833,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 182,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 45541625,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 159,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 44336750,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 157,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 43719333,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 168,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        }
+      ],
+      "asymmetric_bank_and_sum_issuer": {
+        "rows_generated": 14,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 237104333,
+        "aggregation_ns": 7056583,
+        "bank_serialization_ns": 38386044,
+        "single_row_serialization_ns": 2923292
+      },
+      "asymmetric_fresh_issuer": {
+        "rows_generated": 1,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 18545958,
+        "aggregation_ns": 0,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3194291
+      },
+      "one_prime_sum_issuer": {
+        "rows_generated": 17,
+        "issuer_explicit_row_scratch_bytes": 9437184,
+        "row_generation_and_signal_ns": 251398334,
+        "aggregation_ns": 8045251,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3113458
+      },
+      "low_ciphertext_sha256": [
+        "e27e5d46c6b05b1b7d2b3d36a5d231f43c0a24490de5f8842308084cf74e3cc4",
+        "c8fefd8a148bae6fa90d0023d3afd8d7673ee226b9f2bce2eb3558e9a494d823",
+        "97b570db02c29254d599caacaf33b8fe808872fd9795ceb4dc51b94b1d9e9759",
+        "85ed27945ea4c21a036cc3ba583e43753b8acc4cabffd2c13fccc7161921db7f"
+      ]
+    },
+    {
+      "independent_key_draw": 3,
+      "arms_in_execution_order": [
+        {
+          "arm": "one-prime-aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153
+            ],
+            "active_end_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2245041,
+          "key_file_bytes": 9437891,
+          "loaded_key_residue_bytes": 9437184,
+          "post_gc_loaded_key_heap_delta_bytes": 9441208,
+          "heap_before_key_load_bytes": 44043336,
+          "heap_after_key_load_bytes": 53484544,
+          "peak_rss_through_online_bytes": 71401472,
+          "worker_peak_rss_bytes": 71565312,
+          "key_signal_error_l1": 348485,
+          "key_signal_error_linf": 60,
+          "online_kernel_scratch_residue_bytes": 23330816,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 28091500,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1391,
+              "phase_error_bound_ceil": 95314
+            },
+            {
+              "input_index": 1,
+              "online_ns": 28128167,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1446,
+              "phase_error_bound_ceil": 95314
+            },
+            {
+              "input_index": 2,
+              "online_ns": 28161167,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1401,
+              "phase_error_bound_ceil": 95314
+            },
+            {
+              "input_index": 3,
+              "online_ns": 28816125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 1445,
+              "phase_error_bound_ceil": 95314
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 14,
+            "log_n": 15
+          },
+          "key_load_ns": 32950500,
+          "key_file_bytes": 139465701,
+          "loaded_key_residue_bytes": 139460608,
+          "post_gc_loaded_key_heap_delta_bytes": 139477560,
+          "heap_before_key_load_bytes": 45354096,
+          "heap_after_key_load_bytes": 184831656,
+          "peak_rss_through_online_bytes": 203784192,
+          "worker_peak_rss_bytes": 203915264,
+          "key_signal_error_l1": 313692,
+          "key_signal_error_linf": 47,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 44100416,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 158,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 43902625,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 160,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 43878959,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 146,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 43913125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 165,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "fresh",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2397833,
+          "key_file_bytes": 9962163,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965096,
+          "heap_before_key_load_bytes": 45354176,
+          "heap_after_key_load_bytes": 55319272,
+          "peak_rss_through_online_bytes": 73711616,
+          "worker_peak_rss_bytes": 73826304,
+          "key_signal_error_l1": 83870,
+          "key_signal_error_linf": 15,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 31650667,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 166,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 31654583,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 152,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 32264500,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 144,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 31676958,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 142,
+              "phase_error_bound_ceil": 8193
+            }
+          ]
+        },
+        {
+          "arm": "aggregate",
+          "loaded_bank": {
+            "q": [
+              1099512938497,
+              2147352577,
+              2146959361,
+              2148728833,
+              34359410689,
+              34359214081,
+              34357444609,
+              36028797019488257,
+              36028797020209153,
+              36028797017456641,
+              36028797020602369,
+              36028797020864513,
+              36028797023420417,
+              36028797014704129,
+              36028797014573057,
+              4503599627763713,
+              4503599628353537
+            ],
+            "p": [
+              72057594038321153,
+              786433
+            ],
+            "active_end_indices": [
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17
+            ],
+            "resident_rows": 1,
+            "log_n": 15
+          },
+          "key_load_ns": 2246208,
+          "key_file_bytes": 9962196,
+          "loaded_key_residue_bytes": 9961472,
+          "post_gc_loaded_key_heap_delta_bytes": 9965224,
+          "heap_before_key_load_bytes": 45354304,
+          "heap_after_key_load_bytes": 55319528,
+          "peak_rss_through_online_bytes": 73089024,
+          "worker_peak_rss_bytes": 73236480,
+          "key_signal_error_l1": 313692,
+          "key_signal_error_linf": 47,
+          "online_kernel_scratch_residue_bytes": 24117248,
+          "online_output_residue_bytes": 8912896,
+          "warmups": 2,
+          "samples": [
+            {
+              "input_index": 0,
+              "online_ns": 33199125,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 158,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 1,
+              "online_ns": 32116000,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 160,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 2,
+              "online_ns": 31984375,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 146,
+              "phase_error_bound_ceil": 8193
+            },
+            {
+              "input_index": 3,
+              "online_ns": 32014334,
+              "heap_allocated_bytes": 784,
+              "gc_cycles": 0,
+              "phase_error_linf": 165,
+              "phase_error_bound_ceil": 8193
+            }
+          ],
+          "equal_to_original_bank": true
+        }
+      ],
+      "asymmetric_bank_and_sum_issuer": {
+        "rows_generated": 14,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 236790873,
+        "aggregation_ns": 7022960,
+        "bank_serialization_ns": 38146377,
+        "single_row_serialization_ns": 2909584
+      },
+      "asymmetric_fresh_issuer": {
+        "rows_generated": 1,
+        "issuer_explicit_row_scratch_bytes": 9961472,
+        "row_generation_and_signal_ns": 18143541,
+        "aggregation_ns": 0,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 2931083
+      },
+      "one_prime_sum_issuer": {
+        "rows_generated": 17,
+        "issuer_explicit_row_scratch_bytes": 9437184,
+        "row_generation_and_signal_ns": 279076960,
+        "aggregation_ns": 8077540,
+        "bank_serialization_ns": 0,
+        "single_row_serialization_ns": 3204458
+      },
+      "low_ciphertext_sha256": [
+        "029411b33cc7414040cb66a2302db5cc1793ad4e2c405aeaa2966c656e1a71de",
+        "41418ffe419414833fc91cf9aed0f24d87c818ea946716de32e8eb9139ea7d9d",
+        "da12c37e43293f184d15f1157ea1a305e1891409b902f9b35039aa6faf2cf649",
+        "134744349c62bd28cd3a0b9d7cae1b8643903ac507349628cbe4298d7271685d"
+      ]
+    }
+  ]
+}

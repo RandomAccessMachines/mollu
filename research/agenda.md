@@ -1,14 +1,40 @@
 # Next bounded research batches
 
-Batches 007–009 address the independent review through a matched standalone switch, verified Pareto pruning, arbitrary grouping and related-key operation correctness. The next priority is the active auxiliary basis for the whole encrypted workload. [Decision log](decisions/batches-007-009.md) · [Continuation state](continuation.md)
+Batches 010–013 reran grouped switching under balanced order, located the
+full-refresh precision failure at generic Trace, proved a full-phase branch
+capacity bound, and screened two changes to computation state.
+[Decision record](decisions/batches-010-013.md) · [Resume commands](continuation.md)
 
-| Priority | Falsifiable hypothesis | Advance condition |
-| --- | --- | --- |
-| 1 | An auxiliary basis with a larger first prime can preserve the precision of the dense-to-sparse bridge under a comparable total QP. | Model each edge's actual active P and its published rows. Measure the bridge and resulting ModRaise accuracy at matched output precision. Compare to the measured native refresh at the same output contract. |
-| 2 | Joint exact plans can improve actual residency or online traffic after packing, batching and dealing with key lifetimes. | Validate on real operation traces with selected-key allocation. Compare against the stronger arbitrary, Seo–Min, level-aware and public kernel baselines. Include seed expansion and hoisting work when used. |
-| 3 | A supported encrypted refresh can benefit from the grouped kernels. | Require matched post-bridge error, restored depth and key exposure before running the full paired refresh. Use current estimator assumptions and record whether full KDM remains open. |
-| 4 | Restricted branch-safe or projected workloads can avoid publishing source evaluation material or reduce stored state. | Specify permitted algebra and slots, small-root or retained-channel conditions, how the output is used, and the actual key distributions. Preserve strong generic obstructions. |
-| 5 | The previously observed public precision choices, matrix arithmetic and key schedules extend to a usable graph. | Certify numeric modes, reach an executable matched native matrix comparator and price representation conversion and cache lifetimes. |
+## Highest-value discriminating experiment
+
+For the recorded 128-slot p56+786433 fixture, replace only generic Trace
+with the exact grouped rotate/add schedule under the fresh grouped return.
+Keep the existing one-56 suffix and use the same inputs, public stage
+contract, and controls. Record a phase residual after each Trace operation,
+its complex leakage contribution, selected keys and their bytes, and the
+projected output at level 2 and scale $2^{31}$. The one-56 control should
+first use identical-mask return preaggregation so that known online work
+does not bias a later timing comparison. Prepare the experiment at small
+degree and then run a bounded independent-key paired screen at $N=32768$.
+It distinguishes bad generic digit sizing from an inherent bridge limitation.
+[Bridge evidence](constructions/asymmetric-refresh.md)
+
+## Discovery tracks
+
+| Track | Evidence and next gate |
+| --- | --- |
+| Generalized secret-key basis | The exact small-graph oracle with live support and key IDs ties or loses to lazy placement plus automorphism rewriting on both tested graphs. Carry candidates to encryption only when a nontrivial fan-out graph retains an improvement after common automorphism, hoisting, gadget storage, and output normalization are priced. [Batch 013](constructions/secret-basis-and-shared-error.md#automorphic-secret-features) · [HEIR](https://heir.dev/docs/design/relinearization_ilp/) |
+| Shared-error precision | Track shared source identifiers through public linear maps and an actual nonlinear CKKS parent. The next gate is a bound from real encoding/rescale/switch parameters on a held-out pair-score graph. Compare marginal bounds and an explicitly projected margin at the same requested outputs. Record whether a cheaper mode would satisfy both the score and margin requirements. [Batch 013](constructions/secret-basis-and-shared-error.md#shared-nonlinear-parent-and-a-score-contrast) |
+| FHE-aware public weight coordinates | Prune FHE owns the checkpoints and compiler layout. The Herdr-delegated toy GQA cut preserved output under compatible pair scaling, with equal rotations, keys and level. Identity stayed the default. Larger conditioned transforms must improve a held-out FHE outcome while respecting RoPE and cache coordinates. [Prune FHE research agenda](https://github.com/RandomAccessMachines/prune-fhe/blob/main/research/agenda.md) · [FPTQuant](https://proceedings.mlr.press/v306/van-breugel26a.html) |
+| Native real refresh | Start with a real affine → activation → refresh → affine cut. Compare complex packing, standard refresh with CI conversion, native CI refresh, and only then compatible grouped switching. Match real payload and output error. One-branch obstructions do not apply to a scheme whose phase and message distributions are chosen on the real subring. [CI-CKKS](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) |
+| Ring degree × module rank | Retain all $f_j$ in $f(X)=\sum_jX^j f_j(X^r)$. The $r$-component product includes a wrap by $X^r$ and cross terms, so this is an extension module action. Check inverse and automorphism at small degree, then price entry/exit and keys against direct small-ring and full-ring prefill/decode. Security remains separate from equal $nr$. [HERMES](https://eprint.iacr.org/2023/1244) |
+| Numerator/denominator | For $d>0$ the RMSNorm of $n/d$ has denominator $\sqrt{\|n\|^2/h+\epsilon d^2}$. Count the eliminated reciprocal and all products, magnitudes and ciphertext lifetimes. The first gate is a single-head approximation with a public positive lower bound on $d$. Multiple unrelated head denominators and long residual paths can defeat the trade. |
+| Mixed-radix geometry | Start from the published 2-and-3 cyclotomic design. An exact small rectangular contraction should count padding, native row/column automorphisms, transforms and transitions into the chosen refresh. Apply a different security screen before comparing ring dimensions. [Mixed-radix bootstrapping](https://opencryptology.org/2026/853) |
+
+The research tracks above do not duplicate functional refresh, CKKS
+scheme switching, general lazy relinearization, layer budgets, KV reuse,
+BSGS, or slot-versus-matrix baselines. Task-level token decisions also need
+a leakage model and a protocol for the output release.
 
 ## Encrypted inference workload map
 

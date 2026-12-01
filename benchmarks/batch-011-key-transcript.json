@@ -1,0 +1,5921 @@
+{
+  "n": 32768,
+  "source_evidence": "batch-011-asymmetric-refresh.json and pinned Lattigo v6.2.0 key generation",
+  "secrets": {
+    "dense": {
+      "sample": "fixed-weight ternary",
+      "weight": 16384
+    },
+    "sparse": {
+      "sample": "independent fixed-weight ternary",
+      "weight": 32
+    },
+    "derived": "squares and Galois images are functions of the same realized dense secret"
+  },
+  "row_distribution": {
+    "mask": "fresh uniform QP mask per stored row",
+    "error": {
+      "distribution": "bounded discrete Gaussian",
+      "sigma": 3.2,
+      "bound": 19.2
+    },
+    "message": "product(P) times the source on the indicated Q indices, zero on complement Q and all P limbs",
+    "dependencies": "one low row reused identically across the fixture, all other rows sampled afresh under the same dense and sparse secrets"
+  },
+  "basis": {
+    "low": {
+      "q": [
+        1099512938497
+      ],
+      "p": [
+        72057594038321153
+      ]
+    },
+    "native-one56": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153
+      ]
+    },
+    "p56-p28": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153,
+        269221889
+      ]
+    },
+    "p56-p25": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153,
+        17367041
+      ]
+    },
+    "p56-p20": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153,
+        786433
+      ]
+    }
+  },
+  "published_keys": [
+    {
+      "id": "bridge/low",
+      "basis": "low",
+      "source": "dense",
+      "target": "sparse",
+      "role": "dense-to-sparse before ModUp",
+      "index_groups": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/native-return",
+      "basis": "native-one56",
+      "source": "sparse",
+      "target": "dense",
+      "role": "sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/relinearization",
+      "basis": "native-one56",
+      "source": "dense^2",
+      "target": "dense",
+      "role": "EvalMod polynomial and double angles",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-1",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 1 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-5",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 5 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-25",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 25 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-125",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-625",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-2593",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 2593 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-3105",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 3105 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-3125",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 3125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-7937",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 7937 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-12589",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 12589 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-15625",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 15625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-15873",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 15873 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-24129",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 24129 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-28609",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 28609 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-31745",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 31745 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-32769",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 32769 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-36481",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 36481 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-40081",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 40081 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-49153",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 49153 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-57345",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 57345 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-60833",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 60833 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-61313",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 61313 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-61441",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 61441 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-62945",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 62945 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-63489",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 63489 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "native-one56/galois-65535",
+      "basis": "native-one56",
+      "source": "dense",
+      "target": "automorphism inverse 65535 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/native-return",
+      "basis": "p56-p28",
+      "source": "sparse",
+      "target": "dense",
+      "role": "sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/relinearization",
+      "basis": "p56-p28",
+      "source": "dense^2",
+      "target": "dense",
+      "role": "EvalMod polynomial and double angles",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-1",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 1 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-5",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 5 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-25",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 25 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-125",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-625",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-2593",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 2593 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-3105",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 3105 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-3125",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 3125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-7937",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 7937 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-12589",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 12589 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-15625",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 15625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-15873",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 15873 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-24129",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 24129 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-28609",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 28609 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-31745",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 31745 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-32769",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 32769 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-36481",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 36481 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-40081",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 40081 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-49153",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 49153 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-57345",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 57345 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-60833",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 60833 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-61313",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 61313 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-61441",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 61441 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-62945",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 62945 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-63489",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 63489 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/galois-65535",
+      "basis": "p56-p28",
+      "source": "dense",
+      "target": "automorphism inverse 65535 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p28/grouped-return",
+      "basis": "p56-p28",
+      "source": "sparse",
+      "target": "dense",
+      "role": "fresh grouped sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/native-return",
+      "basis": "p56-p25",
+      "source": "sparse",
+      "target": "dense",
+      "role": "sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/relinearization",
+      "basis": "p56-p25",
+      "source": "dense^2",
+      "target": "dense",
+      "role": "EvalMod polynomial and double angles",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-1",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 1 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-5",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 5 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-25",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 25 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-125",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-625",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-2593",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 2593 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-3105",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 3105 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-3125",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 3125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-7937",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 7937 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-12589",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 12589 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-15625",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 15625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-15873",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 15873 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-24129",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 24129 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-28609",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 28609 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-31745",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 31745 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-32769",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 32769 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-36481",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 36481 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-40081",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 40081 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-49153",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 49153 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-57345",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 57345 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-60833",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 60833 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-61313",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 61313 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-61441",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 61441 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-62945",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 62945 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-63489",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 63489 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/galois-65535",
+      "basis": "p56-p25",
+      "source": "dense",
+      "target": "automorphism inverse 65535 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p25/grouped-return",
+      "basis": "p56-p25",
+      "source": "sparse",
+      "target": "dense",
+      "role": "fresh grouped sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/native-return",
+      "basis": "p56-p20",
+      "source": "sparse",
+      "target": "dense",
+      "role": "sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/relinearization",
+      "basis": "p56-p20",
+      "source": "dense^2",
+      "target": "dense",
+      "role": "EvalMod polynomial and double angles",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-1",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 1 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-5",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 5 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-25",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 25 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-125",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-625",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-2593",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 2593 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-3105",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 3105 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-3125",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 3125 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-7937",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 7937 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-12589",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 12589 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-15625",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 15625 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-15873",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 15873 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-24129",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 24129 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-28609",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 28609 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-31745",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 31745 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-32769",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 32769 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-36481",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 36481 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-40081",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 40081 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-49153",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 49153 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-57345",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 57345 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-60833",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 60833 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-61313",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 61313 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-61441",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 61441 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-62945",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 62945 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-63489",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 63489 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/galois-65535",
+      "basis": "p56-p20",
+      "source": "dense",
+      "target": "automorphism inverse 65535 of dense",
+      "role": "Galois inventory for Trace, CtS, StC, projection",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    },
+    {
+      "id": "p56-p20/grouped-return",
+      "basis": "p56-p20",
+      "source": "sparse",
+      "target": "dense",
+      "role": "fresh grouped sparse-to-dense ModUp return",
+      "index_groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ]
+    }
+  ],
+  "deployment_key_ids": {
+    "native-one56": [
+      "bridge/low",
+      "native-one56/native-return",
+      "native-one56/relinearization",
+      "native-one56/galois-1",
+      "native-one56/galois-5",
+      "native-one56/galois-25",
+      "native-one56/galois-125",
+      "native-one56/galois-625",
+      "native-one56/galois-2593",
+      "native-one56/galois-3105",
+      "native-one56/galois-3125",
+      "native-one56/galois-7937",
+      "native-one56/galois-12589",
+      "native-one56/galois-15625",
+      "native-one56/galois-15873",
+      "native-one56/galois-24129",
+      "native-one56/galois-28609",
+      "native-one56/galois-31745",
+      "native-one56/galois-32769",
+      "native-one56/galois-36481",
+      "native-one56/galois-40081",
+      "native-one56/galois-49153",
+      "native-one56/galois-57345",
+      "native-one56/galois-60833",
+      "native-one56/galois-61313",
+      "native-one56/galois-61441",
+      "native-one56/galois-62945",
+      "native-one56/galois-63489",
+      "native-one56/galois-65535"
+    ],
+    "p56-p28": [
+      "bridge/low",
+      "p56-p28/native-return",
+      "p56-p28/relinearization",
+      "p56-p28/galois-1",
+      "p56-p28/galois-5",
+      "p56-p28/galois-25",
+      "p56-p28/galois-125",
+      "p56-p28/galois-625",
+      "p56-p28/galois-2593",
+      "p56-p28/galois-3105",
+      "p56-p28/galois-3125",
+      "p56-p28/galois-7937",
+      "p56-p28/galois-12589",
+      "p56-p28/galois-15625",
+      "p56-p28/galois-15873",
+      "p56-p28/galois-24129",
+      "p56-p28/galois-28609",
+      "p56-p28/galois-31745",
+      "p56-p28/galois-32769",
+      "p56-p28/galois-36481",
+      "p56-p28/galois-40081",
+      "p56-p28/galois-49153",
+      "p56-p28/galois-57345",
+      "p56-p28/galois-60833",
+      "p56-p28/galois-61313",
+      "p56-p28/galois-61441",
+      "p56-p28/galois-62945",
+      "p56-p28/galois-63489",
+      "p56-p28/galois-65535"
+    ],
+    "p56-p28/hybrid-minimal": [
+      "bridge/low",
+      "p56-p28/grouped-return",
+      "native-one56/relinearization",
+      "native-one56/galois-1",
+      "native-one56/galois-5",
+      "native-one56/galois-25",
+      "native-one56/galois-125",
+      "native-one56/galois-625",
+      "native-one56/galois-2593",
+      "native-one56/galois-3105",
+      "native-one56/galois-3125",
+      "native-one56/galois-7937",
+      "native-one56/galois-12589",
+      "native-one56/galois-15625",
+      "native-one56/galois-15873",
+      "native-one56/galois-24129",
+      "native-one56/galois-28609",
+      "native-one56/galois-31745",
+      "native-one56/galois-32769",
+      "native-one56/galois-36481",
+      "native-one56/galois-40081",
+      "native-one56/galois-49153",
+      "native-one56/galois-57345",
+      "native-one56/galois-60833",
+      "native-one56/galois-61313",
+      "native-one56/galois-61441",
+      "native-one56/galois-62945",
+      "native-one56/galois-63489",
+      "native-one56/galois-65535"
+    ],
+    "p56-p25": [
+      "bridge/low",
+      "p56-p25/native-return",
+      "p56-p25/relinearization",
+      "p56-p25/galois-1",
+      "p56-p25/galois-5",
+      "p56-p25/galois-25",
+      "p56-p25/galois-125",
+      "p56-p25/galois-625",
+      "p56-p25/galois-2593",
+      "p56-p25/galois-3105",
+      "p56-p25/galois-3125",
+      "p56-p25/galois-7937",
+      "p56-p25/galois-12589",
+      "p56-p25/galois-15625",
+      "p56-p25/galois-15873",
+      "p56-p25/galois-24129",
+      "p56-p25/galois-28609",
+      "p56-p25/galois-31745",
+      "p56-p25/galois-32769",
+      "p56-p25/galois-36481",
+      "p56-p25/galois-40081",
+      "p56-p25/galois-49153",
+      "p56-p25/galois-57345",
+      "p56-p25/galois-60833",
+      "p56-p25/galois-61313",
+      "p56-p25/galois-61441",
+      "p56-p25/galois-62945",
+      "p56-p25/galois-63489",
+      "p56-p25/galois-65535"
+    ],
+    "p56-p25/hybrid-minimal": [
+      "bridge/low",
+      "p56-p25/grouped-return",
+      "native-one56/relinearization",
+      "native-one56/galois-1",
+      "native-one56/galois-5",
+      "native-one56/galois-25",
+      "native-one56/galois-125",
+      "native-one56/galois-625",
+      "native-one56/galois-2593",
+      "native-one56/galois-3105",
+      "native-one56/galois-3125",
+      "native-one56/galois-7937",
+      "native-one56/galois-12589",
+      "native-one56/galois-15625",
+      "native-one56/galois-15873",
+      "native-one56/galois-24129",
+      "native-one56/galois-28609",
+      "native-one56/galois-31745",
+      "native-one56/galois-32769",
+      "native-one56/galois-36481",
+      "native-one56/galois-40081",
+      "native-one56/galois-49153",
+      "native-one56/galois-57345",
+      "native-one56/galois-60833",
+      "native-one56/galois-61313",
+      "native-one56/galois-61441",
+      "native-one56/galois-62945",
+      "native-one56/galois-63489",
+      "native-one56/galois-65535"
+    ],
+    "p56-p20": [
+      "bridge/low",
+      "p56-p20/native-return",
+      "p56-p20/relinearization",
+      "p56-p20/galois-1",
+      "p56-p20/galois-5",
+      "p56-p20/galois-25",
+      "p56-p20/galois-125",
+      "p56-p20/galois-625",
+      "p56-p20/galois-2593",
+      "p56-p20/galois-3105",
+      "p56-p20/galois-3125",
+      "p56-p20/galois-7937",
+      "p56-p20/galois-12589",
+      "p56-p20/galois-15625",
+      "p56-p20/galois-15873",
+      "p56-p20/galois-24129",
+      "p56-p20/galois-28609",
+      "p56-p20/galois-31745",
+      "p56-p20/galois-32769",
+      "p56-p20/galois-36481",
+      "p56-p20/galois-40081",
+      "p56-p20/galois-49153",
+      "p56-p20/galois-57345",
+      "p56-p20/galois-60833",
+      "p56-p20/galois-61313",
+      "p56-p20/galois-61441",
+      "p56-p20/galois-62945",
+      "p56-p20/galois-63489",
+      "p56-p20/galois-65535"
+    ],
+    "p56-p20/hybrid-minimal": [
+      "bridge/low",
+      "p56-p20/grouped-return",
+      "native-one56/relinearization",
+      "native-one56/galois-1",
+      "native-one56/galois-5",
+      "native-one56/galois-25",
+      "native-one56/galois-125",
+      "native-one56/galois-625",
+      "native-one56/galois-2593",
+      "native-one56/galois-3105",
+      "native-one56/galois-3125",
+      "native-one56/galois-7937",
+      "native-one56/galois-12589",
+      "native-one56/galois-15625",
+      "native-one56/galois-15873",
+      "native-one56/galois-24129",
+      "native-one56/galois-28609",
+      "native-one56/galois-31745",
+      "native-one56/galois-32769",
+      "native-one56/galois-36481",
+      "native-one56/galois-40081",
+      "native-one56/galois-49153",
+      "native-one56/galois-57345",
+      "native-one56/galois-60833",
+      "native-one56/galois-61313",
+      "native-one56/galois-61441",
+      "native-one56/galois-62945",
+      "native-one56/galois-63489",
+      "native-one56/galois-65535"
+    ]
+  },
+  "deployment_row_counts": {
+    "native-one56": 477,
+    "p56-p28": 253,
+    "p56-p28/hybrid-minimal": 474,
+    "p56-p25": 253,
+    "p56-p25/hybrid-minimal": 474,
+    "p56-p20": 253,
+    "p56-p20/hybrid-minimal": 474
+  },
+  "all_fixture_row_count": 1275,
+  "active_usage": {
+    "low_bridge": "q0 / p0 only",
+    "return": "full Q / full specified P",
+    "galois_and_relinearization": "selected Q prefixes with full specified P, per-stage level transitions in raw report"
+  },
+  "security": "unresolved joint KDM across bridge cycle, rotations, squares and multiple bases. No challenge decryption oracle modeled"
+}

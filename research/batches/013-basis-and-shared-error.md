@@ -58,3 +58,12 @@ bases only where they improve the observable modeled frontier relative to
 the strongest tested rewrite at the same output basis. Promote shared
 errors to modulus selection only after deriving actual per-source bounds
 and passing a held-out graph with relevant margin targets.
+
+## Exact fixture revision
+
+The initial degree-four fixture above gives exponent five order two. The
+oracle uses degree eight so the cyclic action by exponent five has order
+four modulo 16. This revises the executable example's ring and keeps the
+feature definitions, public cap, selected operations, and frozen Lean
+statement. The independent reviewer checked the changed order and repeated
+the schedule comparison. [Batch 013 review](../reviews/batch-013.md)

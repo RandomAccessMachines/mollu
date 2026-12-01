@@ -73,6 +73,7 @@ The native one-56 path measured 167.428 ms with a different extended modulus and
 
 ~~~sh
 cd experiments/ckks
+# Historical reproduction, from baseline d9269d6.
 GOMAXPROCS=2 MOLLU_GROUPED_PREFIX_REPS=5 \
   MOLLU_GROUPED_PREFIX_REPORT=/tmp/mollu-prefix.json \
   go test -run '^TestGroupedPrefixCampaign$' -count=1 -v
@@ -89,6 +90,7 @@ At N=32768 the comparison uses the same input/output contract as Batch 007, an i
 
 ~~~sh
 cd experiments/ckks
+# Historical reproduction, from baseline d9269d6.
 GOMAXPROCS=2 MOLLU_GROUPED_PREFIX_AUX35=1 MOLLU_GROUPED_PREFIX_REPS=3 \
   MOLLU_GROUPED_PREFIX_REPORT=/tmp/mollu-prefix-35.json \
   go test -run '^TestGroupedPrefixCampaign$' -count=1 -v
@@ -97,3 +99,15 @@ GOMAXPROCS=2 MOLLU_GROUPED_PREFIX_AUX35=1 MOLLU_GROUPED_PREFIX_REPS=3 \
 ## Rotation and relinearization composition
 
 Batch 009 exercises the same indexed layout on a rotated affine ciphertext and an unrelinearized degree-two product at N=256 on the full Q and P basis. It applies the public automorphism before key switching for the rotation, and inserts the untouched linear term after switching the quadratic correction for relinearization. Across three runs the rotation accuracy is below 4.24·10⁻⁸ and the incremental relinearization error versus the original decoded quadratic ciphertext is below 3.71·10⁻¹⁷. Both preserve level and scale. The source keys σ(s) and s² are related to s, which places these key rows outside the previous independent-source security argument. The binding full-refresh obligation is the actual bridge and auxiliary subbasis. Under the pinned dense-to-sparse convention, this new P would use only P0 on that edge, and q0/P0≈32. This exceeds the ratio admitted by the full-basis cap design. [Operation specification](../batches/009-grouped-operations.md) · [Tests](../../experiments/ckks/grouped_operations_test.go) · [Raw small-fixture results](../../benchmarks/batch-009-grouped-operations.txt)
+
+
+## Methodology update
+
+The three-pair order was fixed contiguous first. Batch 010 supersedes its
+performance estimate with 24 balanced pairs across four key draws. The
+indexed layout was faster in all pairs, with a median indexed/contiguous
+ratio of 0.94866 and an inclusive interquartile range 0.93514–0.96439.
+Both paths preserved the shared 18-row bank and passed an exact ciphertext
+reference and independent sampled slot and coefficient checks. The prior
+row, digit-weight and low-prefix tradeoffs remain valid.
+[Paired replay and interpretation](../decisions/batches-010-013.md#batch-010)

@@ -60,4 +60,11 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Indexed N32768 switch](batch-008-kernels-m1-max.json) checks the 14-row arbitrary versus 15-row contiguous comparison at the same two-35 basis, with three paired timings and raw error observations.
 - [Fundamental branch projection](batch-007-branch-projection.json) preserves finite root, product and rotation checks. [Rotation and relinearization](batch-009-grouped-operations.txt) records related-key operation correctness on the small fixture.
 
+## Batches 010–013
+
+- [Balanced two-35 rerun](batch-010-prefix35-confirmatory-m1-max.json) records 24 paired switches over four key draws and supersedes the archived three-pair timing. [Transform ablation](batch-010-prefix-ablation-m1-max.json) includes observed limb counts. [Paired replay](batch-010-prefix-paired-summary.json) retains variability and seed blocks.
+- [Asymmetric refresh](batch-011-asymmetric-refresh.json), [strict-gate rerun](batch-011-asymmetric-refresh-strict-m1-max.json) and [two-cycle replay](batch-011-asymmetric-refresh-replay.json) give the actual per-stage errors and output levels. [Isolated switches](batch-011-asymmetric-isolated-m1-max.json) check the same three asymmetric bases outside refresh.
+- [Key transcript](batch-011-key-transcript.json) describes the key exposure implied by the fixture. [Empirical precision replay](batch-011-precision-replay.json) feeds the stage output to the verified selection rule.
+- [Scalar auxiliary-drop limit](batch-010-cross-basis.json), [composite branch witness](batch-012-branch-recovery.json), [secret basis scheduling](batch-013-secret-basis.json) and [shared-square CKKS errors](batch-013-shared-error-m1-max.json) record the mathematical and separate discovery screens. [Reproduction and decisions](../research/decisions/batches-010-013.md)
+
 [Reproduction, parameter scope and comparisons](../research/constructions/joint-rns-planning.md)

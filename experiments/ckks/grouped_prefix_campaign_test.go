@@ -156,16 +156,21 @@ func prefixFixtureInput(t *testing.T, params ckks.Parameters, sk *rlwe.SecretKey
 	if err := ckks.NewEncoder(params).Encode(target, pt); err != nil {
 		t.Fatal(err)
 	}
+	return prefixFixtureEncrypt(t, params, sk, id, pt), target
+}
+
+func prefixFixtureEncrypt(t *testing.T, params ckks.Parameters, sk *rlwe.SecretKey, id string, pt *rlwe.Plaintext) *rlwe.Ciphertext {
+	t.Helper()
 	ct := ckks.NewCiphertext(params, 1, pt.Level())
 	*ct.MetaData = *pt.MetaData
-	r := params.RingQ()
+	r := params.RingQ().AtLevel(pt.Level())
 	ring.NewUniformSampler(prefixFixturePRNG(t, id, "input-mask"), r).Read(ct.Value[1])
 	sampler, err := ring.NewSampler(prefixFixturePRNG(t, id, "input-error"), r, params.Xe(), false)
 	must(t, sampler, err).Read(ct.Value[0])
 	r.NTT(ct.Value[0], ct.Value[0])
 	r.MulCoeffsMontgomeryThenSub(ct.Value[1], sk.Value.Q, ct.Value[0])
 	r.Add(ct.Value[0], pt.Value, ct.Value[0])
-	return ct, target
+	return ct
 }
 
 func prefixBalancedSchedule(candidates, reps int, key string) []prefixTrial {
@@ -447,6 +452,55 @@ func TestGroupedPrefixCampaign(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(path, append(serialized, '\n'), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestAsymmetricIsolatedSwitch(t *testing.T) {
+	path := os.Getenv("MOLLU_ASYMMETRIC_SWITCH_REPORT")
+	if path == "" {
+		t.Skip("set MOLLU_ASYMMETRIC_SWITCH_REPORT for a full-degree isolated correctness check")
+	}
+	var results []prefixProfile
+	for _, basis := range asymmetricBases[1:] {
+		params := prefixCKKS(t, 15, basis.p)
+		key := "isolated/" + basis.name
+		src := prefixFixtureSecret(t, params, key, "source-secret")
+		dst := prefixFixtureSecret(t, params, key, "target-secret")
+		groups := intervalGroups(t, groupEnds(t, params.Parameters, "greedy"))
+		bank := makeIndexedPrefixBankWithPRNG(t, params.Parameters, src, dst,
+			prefixFixturePRNG(t, key, "bank-masks"), prefixFixturePRNG(t, key, "bank-errors"), groups)
+		sw := bank.prepareIndices(t, params.MaxLevel(), groups)
+		c := makePrefixCase(bank, sw, "greedy", prefixDivisionKeepQ, "division-reuse-and-keep-q-ntt", groups)
+		in, target := prefixFixtureInput(t, params, src, key+"/input-0", 0)
+		out := rlwe.NewCiphertext(params, 1, in.Level())
+		ref := rlwe.NewCiphertext(params, 1, in.Level())
+		sw.apply(in, ref, prefixDivisionReference)
+		sw.trace = &c.stats.Trace
+		sw.apply(in, out, c.mode)
+		sw.trace = nil
+		prefixEqual(t, ref, out)
+		c.stats.CoeffError = prefixCoefficientError(t, params, in, out, src, dst)
+		prefixBound(t, sw, params, c.stats.CoeffError)
+		slot := prefixDecode(t, params, out, dst)
+		total, err := prefixSlotErrors(slot, target, switchSlotTolerance)
+		total = must(t, total, err)
+		added, err := prefixSlotErrors(slot, prefixDecode(t, params, in, src), 2*switchSlotTolerance)
+		added = must(t, added, err)
+		c.stats.Errors = []prefixInputErrors{{Input: key + "/input-0", Total: total, Added: added}}
+		t.Logf("%s max coefficient=%d complex=%g trace=%d", key, c.stats.CoeffError, total.Max, c.stats.Trace.total())
+		results = append(results, prefixProfile{Name: basis.name, Key: key, ParamsP: basis.p,
+			LogQP: params.LogQP(), Cases: []prefixKernelStats{c.stats}})
+	}
+	record := struct {
+		N        int             `json:"n"`
+		Q        []uint64        `json:"q"`
+		Seed     int             `json:"master_seed"`
+		Profiles []prefixProfile `json:"profiles"`
+	}{32768, groupedSwitchQ, prefixMasterSeed, results}
+	data, err := json.MarshalIndent(record, "", "  ")
+	data = must(t, data, err)
+	if err := os.WriteFile(path, append(data, '\n'), 0o644); err != nil {
 		t.Fatal(err)
 	}
 }

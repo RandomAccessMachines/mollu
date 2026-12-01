@@ -1,0 +1,890 @@
+{
+  "go_version": "go1.25.2",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833,
+    34359410689,
+    34359214081,
+    34357444609,
+    36028797019488257,
+    36028797020209153,
+    36028797017456641,
+    36028797020602369,
+    36028797020864513,
+    36028797023420417,
+    36028797014704129,
+    36028797014573057,
+    4503599627763713,
+    4503599628353537
+  ],
+  "ring_degree": 32768,
+  "complex_slots": 128,
+  "application_tolerance": 0.0002,
+  "dense_weight": 16384,
+  "sparse_weight": 32,
+  "peak_rss_bytes": 5445255168,
+  "profiles": [
+    {
+      "basis_name": "native-one56",
+      "p": [
+        72057594038321153
+      ],
+      "log2_qp": 838.0002655961856,
+      "native_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        8,
+        8
+      ],
+      "q0_meets_low_cap": true,
+      "dense_to_sparse_qp_levels": [
+        0,
+        0
+      ],
+      "sparse_to_dense_qp_levels": [
+        16,
+        0
+      ],
+      "native_return_rows": 17,
+      "native_return_serialized_bytes": 160437856,
+      "native_full_keyset_serialized_bytes": 4493309277,
+      "native_galois_elements": [
+        1,
+        5,
+        25,
+        125,
+        625,
+        2593,
+        3105,
+        3125,
+        7937,
+        12589,
+        15625,
+        15873,
+        24129,
+        28609,
+        31745,
+        32769,
+        36481,
+        40081,
+        49153,
+        57345,
+        60833,
+        61313,
+        61441,
+        62945,
+        63489,
+        65535
+      ],
+      "native_key_gen_ns": 8028520333,
+      "scale_down": {
+        "stage": "scale_down",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 127875
+      },
+      "low_switch": {
+        "stage": "dense_to_sparse",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 3062083
+      },
+      "low_switch_phase_error": "6",
+      "raise_scalar": 32768,
+      "preaggregation_same_qp_accumulators": true,
+      "native_and_exact_lower_coefficients_equal": true,
+      "native_return_phase_error": "1588",
+      "native_modup_trace_phase_error": "48063",
+      "clear_projected_phase_norm": "180144199842660352",
+      "stock_mod_up": {
+        "stage": "stock_mod_up",
+        "level_q": 16,
+        "scale": 140737488355328,
+        "log_columns": 7,
+        "elapsed_ns": 1332416958
+      },
+      "independent_modup_same_ciphertext": true,
+      "native_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1607921000
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1090145125
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 289396875
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24709625
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.999999999983908,
+        "evalmod_input_imag_infinity_norm": 5.538185235879293e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 6.80429680139656e-7,
+        "abs_complex_application_error": 5.809989069638774e-7,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 6.80429680139656e-7,
+          "rms": 3.057644638888013e-7,
+          "max_relative": 0.00000252570808554547,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 5.809989069638774e-7,
+          "rms": 2.8797552711222375e-7,
+          "max_relative": 0.000008562245455201285,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": true
+      },
+      "native_assessment": "within-tolerance"
+    },
+    {
+      "basis_name": "p56-p28",
+      "p": [
+        72057594038321153,
+        269221889
+      ],
+      "log2_qp": 866.0044860678626,
+      "native_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "grouped_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "q0_meets_low_cap": true,
+      "grouped_end_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "dense_to_sparse_qp_levels": [
+        0,
+        0
+      ],
+      "sparse_to_dense_qp_levels": [
+        16,
+        1
+      ],
+      "native_return_rows": 9,
+      "grouped_return_rows": 14,
+      "native_return_serialized_bytes": 89656432,
+      "grouped_return_raw_payload_bytes": 139460608,
+      "native_full_keyset_serialized_bytes": 2511429405,
+      "native_galois_elements": [
+        1,
+        5,
+        25,
+        125,
+        625,
+        2593,
+        3105,
+        3125,
+        7937,
+        12589,
+        15625,
+        15873,
+        24129,
+        28609,
+        31745,
+        32769,
+        36481,
+        40081,
+        49153,
+        57345,
+        60833,
+        61313,
+        61441,
+        62945,
+        63489,
+        65535
+      ],
+      "native_key_gen_ns": 4622548375,
+      "scale_down": {
+        "stage": "scale_down",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 162916
+      },
+      "low_switch": {
+        "stage": "dense_to_sparse",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 2993750
+      },
+      "low_switch_phase_error": "6",
+      "raise_scalar": 32768,
+      "preaggregation_same_qp_accumulators": true,
+      "native_and_exact_lower_coefficients_equal": true,
+      "native_return_phase_error": "150",
+      "grouped_return_phase_error": "175",
+      "native_modup_trace_phase_error": "4488157048675",
+      "clear_projected_phase_norm": "180144199842660352",
+      "stock_mod_up": {
+        "stage": "stock_mod_up",
+        "level_q": 16,
+        "scale": 140737488355328,
+        "log_columns": 7,
+        "elapsed_ns": 729401292
+      },
+      "independent_modup_same_ciphertext": true,
+      "native_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 850813000
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 696998041
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 225455166
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 21056958
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 5.000134402145421,
+        "evalmod_input_imag_infinity_norm": 0.00004417866209856641,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 3.770347733951616,
+        "abs_complex_application_error": 1.9001808123844115,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 3.770347733951616,
+          "rms": 1.4083911021498616,
+          "max_relative": 16.810582442968894,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 1.9001808123844115,
+          "rms": 0.5596702247880619,
+          "max_relative": 19.029006927994047,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": false
+      },
+      "native_assessment": "expected-precision-failure",
+      "grouped_return_one56_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1543606250
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1043368917
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 289463750
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24621750
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.999999999981689,
+        "evalmod_input_imag_infinity_norm": 5.849925743472752e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 6.597059031281103e-7,
+        "abs_complex_application_error": 6.235117464184981e-7,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 6.597059031281103e-7,
+          "rms": 2.791498692477794e-7,
+          "max_relative": 0.0000035932428059154964,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 6.235117464184981e-7,
+          "rms": 2.813571151025597e-7,
+          "max_relative": 0.000009794694402715186,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": true
+      },
+      "hybrid_trace_phase_error": "57109"
+    },
+    {
+      "basis_name": "p56-p25",
+      "p": [
+        72057594038321153,
+        17367041
+      ],
+      "log2_qp": 862.0501142287071,
+      "native_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "grouped_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "q0_meets_low_cap": true,
+      "grouped_end_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "dense_to_sparse_qp_levels": [
+        0,
+        0
+      ],
+      "sparse_to_dense_qp_levels": [
+        16,
+        1
+      ],
+      "native_return_rows": 9,
+      "grouped_return_rows": 14,
+      "native_return_serialized_bytes": 89656432,
+      "grouped_return_raw_payload_bytes": 139460608,
+      "native_full_keyset_serialized_bytes": 2511429405,
+      "native_galois_elements": [
+        1,
+        5,
+        25,
+        125,
+        625,
+        2593,
+        3105,
+        3125,
+        7937,
+        12589,
+        15625,
+        15873,
+        24129,
+        28609,
+        31745,
+        32769,
+        36481,
+        40081,
+        49153,
+        57345,
+        60833,
+        61313,
+        61441,
+        62945,
+        63489,
+        65535
+      ],
+      "native_key_gen_ns": 4427866125,
+      "scale_down": {
+        "stage": "scale_down",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 89708
+      },
+      "low_switch": {
+        "stage": "dense_to_sparse",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 2645375
+      },
+      "low_switch_phase_error": "6",
+      "raise_scalar": 32768,
+      "preaggregation_same_qp_accumulators": true,
+      "native_and_exact_lower_coefficients_equal": true,
+      "native_return_phase_error": "145",
+      "grouped_return_phase_error": "164",
+      "native_modup_trace_phase_error": "68363026005208",
+      "clear_projected_phase_norm": "180144199842660352",
+      "stock_mod_up": {
+        "stage": "stock_mod_up",
+        "level_q": 16,
+        "scale": 140737488355328,
+        "log_columns": 7,
+        "elapsed_ns": 727239458
+      },
+      "independent_modup_same_ciphertext": true,
+      "native_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 824355250
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 687242292
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 218089167
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 20061833
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.9975039187711205,
+        "evalmod_input_imag_infinity_norm": 0.000591484219019136,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 43.70341721415999,
+        "abs_complex_application_error": 21.406721840882657,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 43.70341721415999,
+          "rms": 21.70738972317757,
+          "max_relative": 221.76306892333648,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 21.406721840882657,
+          "rms": 8.402283974860302,
+          "max_relative": 225.3161380504048,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": false
+      },
+      "native_assessment": "expected-precision-failure",
+      "grouped_return_one56_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1570566542
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1032675209
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 288156375
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24866917
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.999999999977926,
+        "evalmod_input_imag_infinity_norm": 5.4778413597344e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 6.510838585006927e-7,
+        "abs_complex_application_error": 6.886095875179633e-7,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 6.510838585006927e-7,
+          "rms": 2.853818338050925e-7,
+          "max_relative": 0.000003393936295911749,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 6.886095875179633e-7,
+          "rms": 2.830863366343528e-7,
+          "max_relative": 0.000011077408636840144,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": true
+      },
+      "hybrid_trace_phase_error": "63433"
+    },
+    {
+      "basis_name": "p56-p20",
+      "p": [
+        72057594038321153,
+        786433
+      ],
+      "log2_qp": 857.5852299313872,
+      "native_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ],
+      "grouped_cap_violations_by_q_prefix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "q0_meets_low_cap": true,
+      "grouped_end_indices": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "dense_to_sparse_qp_levels": [
+        0,
+        0
+      ],
+      "sparse_to_dense_qp_levels": [
+        16,
+        1
+      ],
+      "native_return_rows": 9,
+      "grouped_return_rows": 14,
+      "native_return_serialized_bytes": 89656432,
+      "grouped_return_raw_payload_bytes": 139460608,
+      "native_full_keyset_serialized_bytes": 2511429405,
+      "native_galois_elements": [
+        1,
+        5,
+        25,
+        125,
+        625,
+        2593,
+        3105,
+        3125,
+        7937,
+        12589,
+        15625,
+        15873,
+        24129,
+        28609,
+        31745,
+        32769,
+        36481,
+        40081,
+        49153,
+        57345,
+        60833,
+        61313,
+        61441,
+        62945,
+        63489,
+        65535
+      ],
+      "native_key_gen_ns": 4367985041,
+      "scale_down": {
+        "stage": "scale_down",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 111375
+      },
+      "low_switch": {
+        "stage": "dense_to_sparse",
+        "level_q": 0,
+        "scale": 4294967296,
+        "log_columns": 7,
+        "elapsed_ns": 2963208
+      },
+      "low_switch_phase_error": "6",
+      "raise_scalar": 32768,
+      "preaggregation_same_qp_accumulators": true,
+      "native_and_exact_lower_coefficients_equal": true,
+      "native_return_phase_error": "177",
+      "grouped_return_phase_error": "187",
+      "native_modup_trace_phase_error": "1605071660287647",
+      "clear_projected_phase_norm": "180144199842660352",
+      "stock_mod_up": {
+        "stage": "stock_mod_up",
+        "level_q": 16,
+        "scale": 140737488355328,
+        "log_columns": 7,
+        "elapsed_ns": 739169916
+      },
+      "independent_modup_same_ciphertext": true,
+      "native_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 832118708
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 698630958
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 221004875
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 21265666
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.865356643652435,
+        "evalmod_input_imag_infinity_norm": 0.018905136769427983,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 45816778.79557092,
+        "abs_complex_application_error": 29704064.29532953,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 45816778.79557092,
+          "rms": 23586320.72067676,
+          "max_relative": 206723650.2142376,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 29704064.29532953,
+          "rms": 11453113.696285091,
+          "max_relative": 532976095.84672207,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": false
+      },
+      "native_assessment": "expected-precision-failure",
+      "grouped_return_one56_suffix": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1525625250
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1041388500
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 287833708
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24745333
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.99999999998155,
+        "evalmod_input_imag_infinity_norm": 7.066704339738804e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 5.661621097156071e-7,
+        "abs_complex_application_error": 9.386047559015562e-7,
+        "refresh_complex_error_metrics": {
+          "max_absolute": 5.661621097156071e-7,
+          "rms": 2.722245273532383e-7,
+          "max_relative": 0.0000027319317538141214,
+          "relative_slots": 128
+        },
+        "application_complex_error_metrics": {
+          "max_absolute": 9.386047559015562e-7,
+          "rms": 2.8839154305147815e-7,
+          "max_relative": 0.000013321203243974385,
+          "relative_slots": 66
+        },
+        "within_application_tolerance": true
+      },
+      "hybrid_trace_phase_error": "53300"
+    }
+  ]
+}

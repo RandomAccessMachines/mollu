@@ -1,0 +1,334 @@
+{
+  "n": 32768,
+  "q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833,
+    34359410689,
+    34359214081,
+    34357444609,
+    36028797019488257,
+    36028797020209153,
+    36028797017456641,
+    36028797020602369,
+    36028797020864513,
+    36028797023420417,
+    36028797014704129,
+    36028797014573057,
+    4503599627763713,
+    4503599628353537
+  ],
+  "master_seed": 2026120210,
+  "profiles": [
+    {
+      "name": "p56-p28",
+      "key_id": "isolated/p56-p28",
+      "common_exact_p": [
+        72057594038321153,
+        269221889
+      ],
+      "common_exact_log2_qp": 866.0044860678626,
+      "key_generation_wall_ns": 0,
+      "post_validation_heap_live_bytes": 0,
+      "cases": [
+        {
+          "policy": "greedy",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 139460608,
+          "shared_bank_serialized_row_bytes": 139465312,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 145,
+          "deterministic_coefficient_bound_exact": "318157249465755685494112141313/38798963167583918398636034",
+          "digit_term_coefficient_bound_exact": "148371857662217006643216384/19399481583791959199318017",
+          "input_checks": [
+            {
+              "input_id": "isolated/p56-p28/input-0",
+              "total": {
+                "max_absolute": 2.415978865108276e-7,
+                "rms": 1.3360233905586155e-7,
+                "max_relative": 0.0000033617507399901204,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.397373590537979e-7,
+                "rms": 1.3232730482869723e-7,
+                "max_relative": 0.000003300931449818017,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": null,
+      "timings": null
+    },
+    {
+      "name": "p56-p25",
+      "key_id": "isolated/p56-p25",
+      "common_exact_p": [
+        72057594038321153,
+        17367041
+      ],
+      "common_exact_log2_qp": 862.0501142287071,
+      "key_generation_wall_ns": 0,
+      "post_validation_heap_live_bytes": 0,
+      "cases": [
+        {
+          "policy": "greedy",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 139460608,
+          "shared_bank_serialized_row_bytes": 139465312,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 159,
+          "deterministic_coefficient_bound_exact": "20800646236949529940724498433/2502854380049758070636546",
+          "digit_term_coefficient_bound_exact": "148005864195943473517297664/1251427190024879035318273",
+          "input_checks": [
+            {
+              "input_id": "isolated/p56-p25/input-0",
+              "total": {
+                "max_absolute": 2.0579500758180075e-7,
+                "rms": 1.3850801736006364e-7,
+                "max_relative": 0.0000012195005031812368,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.129612487391359e-7,
+                "rms": 1.40185704491215e-7,
+                "max_relative": 0.000001307980961633603,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": null,
+      "timings": null
+    },
+    {
+      "name": "p56-p20",
+      "key_id": "isolated/p56-p20",
+      "common_exact_p": [
+        72057594038321153,
+        786433
+      ],
+      "common_exact_log2_qp": 857.5852299313872,
+      "key_generation_wall_ns": 0,
+      "post_validation_heap_live_bytes": 0,
+      "cases": [
+        {
+          "policy": "greedy",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 139460608,
+          "shared_bank_serialized_row_bytes": 139465312,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 162,
+          "deterministic_coefficient_bound_exact": "1223649157344252758484336641/113336939704678038634498",
+          "digit_term_coefficient_bound_exact": "147568139406838963485605888/56668469852339019317249",
+          "input_checks": [
+            {
+              "input_id": "isolated/p56-p20/input-0",
+              "total": {
+                "max_absolute": 2.2894210045082093e-7,
+                "rms": 1.2521047963644373e-7,
+                "max_relative": 0.0000011994541138218828,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.2616821428743947e-7,
+                "rms": 1.2447884867693273e-7,
+                "max_relative": 0.0000011797751053630912,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": null,
+      "timings": null
+    }
+  ]
+}

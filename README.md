@@ -31,6 +31,10 @@ Joint RNS planning now compares fixed-chain grouping and real auxiliary bases us
 
 The fundamental track verified that evaluating one branch of a quadratic tower preserves products when a root exists. For the standard even-degree negacyclic branch it established an all-root energy lower bound and found a rotation obstruction. Rotation and relinearization over the indexed RNS kernel also passed separate small tests. Full refresh, the joint key-dependent-message game and backend refinement remain open. [Branch projection](research/constructions/branch-projection.md) · [Current research state](research/continuation.md)
 
+## Batches 010–013
+
+The balanced two-35 switch replay gave a median indexed-to-contiguous latency ratio of 0.949 over 24 pairs sharing the complete key bank. At degree 32768, a grouped sparse-to-dense return followed by native one-prime Trace and the remaining refresh passed the 128-slot output contract, including a two-cycle replay. Stock two-prime refresh first lost precision at Trace. Lean proves a restricted full-phase branch recovery lower bound and a deterministic shared-error contrast bound. The richer secret-basis oracle ties or loses against the rewritten lazy baselines on two small graphs. A normalized deployment comparison, uniform refresh certification, and joint evaluation-key security remain open. [Results and reproduction](research/decisions/batches-010-013.md) · [Verification record](research/reviews/batches-010-013-verification.md) · [Next research](research/continuation.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

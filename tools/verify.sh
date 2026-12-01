@@ -35,5 +35,25 @@ python3 -m experiments.rns_joint benchmarks/batch-002-refresh-m1-max.json \
 lake env lean experiments/ReferenceBranchProjection.lean
 python3 -m experiments.branch_projection > .check/branch-projection.json
 diff -u benchmarks/batch-007-branch-projection.json .check/branch-projection.json
+lake env lean experiments/ReferenceBranchRecovery.lean
+python3 -m experiments.branch_recovery > .check/branch-recovery.json
+diff -u benchmarks/batch-012-branch-recovery.json .check/branch-recovery.json
+python3 -m experiments.cross_basis > .check/cross-basis.json
+diff -u benchmarks/batch-010-cross-basis.json .check/cross-basis.json
+python3 -m experiments.shared_decomposition > .check/shared-decomposition.json
+python3 -m experiments.secret_basis > .check/secret-basis.json
+diff -u benchmarks/batch-013-secret-basis.json .check/secret-basis.json
+python3 -m experiments.prefix_campaign_analysis \
+  benchmarks/batch-010-prefix35-confirmatory-m1-max.json \
+  benchmarks/batch-010-prefix-ablation-m1-max.json > .check/paired-prefix-summary.json
+diff -u benchmarks/batch-010-prefix-paired-summary.json .check/paired-prefix-summary.json
+python3 -m experiments.key_transcript benchmarks/batch-011-asymmetric-refresh.json > .check/asymmetric-transcript.json
+diff -u benchmarks/batch-011-key-transcript.json .check/asymmetric-transcript.json
+python3 -m experiments.precision_replay --asymmetric benchmarks/batch-011-asymmetric-refresh.json \
+  > .check/asymmetric-calibration.json
+lake env lean --run experiments/PrecisionReplay.lean .check/asymmetric-calibration.json > .check/asymmetric-lean.json
+python3 -m experiments.precision_replay --asymmetric benchmarks/batch-011-asymmetric-refresh.json \
+  --lean .check/asymmetric-lean.json > .check/asymmetric-precision.json
+diff -u benchmarks/batch-011-precision-replay.json .check/asymmetric-precision.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

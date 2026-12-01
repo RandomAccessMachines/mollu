@@ -1,25 +1,50 @@
-# Resume Mollu after Batch 009
+# Resume Mollu after Batch 013
 
-The private remote checkpoint for Batches 002–006 is `07ebd1a`. [Hosted verification](https://github.com/RandomAccessMachines/mollu/actions/runs/46709404821) passed for that commit. Start with the candidate and assumption registries and the [decision log](decisions/batches-002-006.md). The [compatibility matrix](literature/compatibility.md) links the supplied literature summaries and checked transfers.
+The audited starting main is `d9269d67f6cf5e9aab750b5476efd314dc5efcd9`.
+Its hosted macOS configuration failed installing Lean with HTTP 618. The
+matrix cancelled Linux. Later local results are in the verification record.
+The updated registries point to the frozen statements and evidence.
+[Hosted baseline](https://github.com/RandomAccessMachines/mollu/actions/runs/46715346391) · [Batch decisions](decisions/batches-010-013.md) · [Independent review](reviews/batches-010-012.md)
 
-## First executable question
+## Resume first
 
-The common-P whole-chain planner and indexed Go kernel now cover prefix restriction and show top-level same-basis CPU gains. The full refresh uses different active auxiliary moduli for some edges. Its dense-to-sparse key is generated under q0p0, so using two small primes with acceptable full P can still leave an inadequate first-prime budget. Test a larger P0 with a smaller second prime at comparable total QP, then follow the actual bridge error into the remaining refresh. Document which auxiliary material is shared across rotation, relinearization and forward switching keys.
+1. Run the small encrypted asymmetric regressions. Use the recorded
+   128-slot projection and the p56+786433 hybrid. Last full measurements show
+   that the low bridge and grouped return are viable on sampled inputs, and
+   generic native two-P Trace is the first large-error stage.
+2. Add one exact grouped rotation layer at a time to Trace. Compare the
+   complete clear coefficient phase and complex slot leakage after each.
+   Keep the low bridge, output scales, native suffix and projection fixed.
+   Include same-key preaggregated one-56 return as the strong control.
+3. If phase accuracy holds, benchmark fresh matched input blocks and
+   independently generated deployment banks. Only then replace CtS, EvalMod
+   relinearization and StC. Do not treat deployment-bank row payload as
+   actual RSS. Maximum storage of the shared-basis kernel and whole-refresh
+   measured process memory are separate observations.
+4. Continue the broader [research tracks](agenda.md#discovery-tracks).
+   Use a held-out application graph for shared-error analysis. Only resume
+   mixed secret bases on a graph where established automorphism
+   commutation and lazy relinearization do not already realize the same
+   advantage. Coordinate model weight experiments through Prune FHE's
+   separate registry.
 
-1. Start with the [paired kernel artifact](../benchmarks/batch-008-kernels-m1-max.json) and the [exact planner](../experiments/rns_joint.py). Keep Q's existing order and model active P separately for each operation.
-2. Produce a complete published-key inventory and numerical screen for the actual source and destination distributions. The historical ordinary-RLWE estimates for sparse H=32 give a useful first bridge screen. Dense fixed-weight, related-key edges and joint KDM remain distinct.
-3. Compare the optimized Lattigo reference and the grouped alternative at the same public level and accuracy. Record allocation and key residency under representative live keys rather than conflating the common bank with the active subset.
-4. Advance the fundamental track in parallel through branch-preserving or alternate small-root workloads. The [one-branch theorem](constructions/branch-projection.md) makes the obstacles precise for the current negacyclic tower.
+~~~sh
+tools/verify.sh
+tools/check-independent.sh
+python3 -m experiments.prefix_campaign_analysis \
+  benchmarks/batch-010-prefix35-confirmatory-m1-max.json \
+  benchmarks/batch-010-prefix-ablation-m1-max.json
+cd experiments/ckks
+GOMAXPROCS=2 go test -count=1 -run '^TestAsymmetricRefresh' -v .
+~~~
 
-## Open evidence
+## Boundaries to close
 
-| Thread | Missing evidence |
+| Dimension | Remaining obligation |
 | --- | --- |
-| A, refresh fusion | Quantitative security for actual dense/sparse exposures. Per-cut peak live ciphertext, scratch and measured traffic. Further paired whole-refresh timing at matched feasible profiles. |
-| B, matrix attention | Executable GL or another matrix-native baseline with equivalent rectangular semantics, secure parameters, conversion accounting and repeated cache execution. |
-| C, precision | Uniform complex bounds, domains and tail probabilities for actual refreshed ciphertexts. No empirical mode should enter the certified catalog. |
-| D, evaluation keys | Complete indexed on-demand kernel with real mask, body and NTT traffic versus a strong counter mode. Concrete XOF and circular KDM proofs separate from the ROM forward game. |
-| E, whole-graph planning | Scalable solver preserving useful demand frontiers with overlapping lifetimes, eviction and compatible hoist state. Realistic peak memory and benchmark network. |
-| Fundamental | A budget-restoring small-ring refresh with linked errors and security, an independently secure compact new representation, and formal refinement of nontrivial executable backend algorithms. |
-
-Pinned verification uses Lean 4.29.1, Mathlib, Go 1.25.2, local Python and optional standalone nanoda. Full-scale refresh runs are opt-in. The small grouped phase check is part of the standard Go suite. Keep the private repository and read-only comparison baseline. [Verification record](reviews/batch-002-006-verification.md)
+| Precision | Certify complex domains and mode bounds with separate encoding, switch, rescale, EvalMod and prior error. Sampled selections stay outside the certified catalog. |
+| Security | Estimate the exact ordinary dense fixed-weight and sparse exposures, then analyze the actual joint related-key graph including the bridge cycle and all published P-bases. |
+| Runtime and memory | Secure paired deployment comparison including key generation, selected residency and scratch, precision, full refresh and downstream. A pinned KLSS smoke test passed at its own parameters. |
+| Implementation correspondence | Prove the mapping from runtime residue arrays, selected CRT groups, bit representations and rounding to Lean. Existing phase and quotient-coefficient witnesses and Go equality tests supply narrower evidence. |
+| Workload | Keep encrypted projections and contractions separate from full attention and token selection. Add a matched rectangular CKKS/GL comparison with conversion and cache continuation. TFHEpp has an open, pinned CPU path for a small GL starting point. |
+| Cross-basis planning | Preserve key identities, active Q/P, declared error state, cached decomposition provenance and live buffers before intermediate dominance pruning. Compare calibrated costs against held-out runs. |

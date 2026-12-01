@@ -38,14 +38,16 @@ type asymmetricStage struct {
 }
 
 type asymmetricSuffix struct {
-	Stages            []asymmetricStage `json:"stages"`
-	ReducedInputKNorm float64           `json:"evalmod_input_k_times_real_infinity_norm"`
-	ReducedInputImag  float64           `json:"evalmod_input_imag_infinity_norm"`
-	ReducedInputK     float64           `json:"evalmod_k"`
-	SlotError         float64           `json:"abs_complex_refresh_error"`
-	ApplicationError  float64           `json:"abs_complex_application_error"`
-	WithinTolerance   bool              `json:"within_application_tolerance"`
-	Error             string            `json:"execution_error,omitempty"`
+	Stages            []asymmetricStage   `json:"stages"`
+	ReducedInputKNorm float64             `json:"evalmod_input_k_times_real_infinity_norm"`
+	ReducedInputImag  float64             `json:"evalmod_input_imag_infinity_norm"`
+	ReducedInputK     float64             `json:"evalmod_k"`
+	SlotError         float64             `json:"abs_complex_refresh_error"`
+	ApplicationError  float64             `json:"abs_complex_application_error"`
+	RefreshErrors     *prefixComplexError `json:"refresh_complex_error_metrics,omitempty"`
+	ApplicationErrors *prefixComplexError `json:"application_complex_error_metrics,omitempty"`
+	WithinTolerance   bool                `json:"within_application_tolerance"`
+	Error             string              `json:"execution_error,omitempty"`
 }
 
 type asymmetricRun struct {
@@ -182,11 +184,11 @@ func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *
 	if err != nil {
 		return fmtErr(err), nil
 	}
-	slotError := maxError(clear, x)
-	if !asymmetricFinite(slotError) {
-		return fmtErr(fmt.Errorf("nonfinite refresh error")), nil
+	refreshErrors, err := prefixSlotErrors(clear, x, math.MaxFloat64)
+	if err != nil {
+		return fmtErr(err), nil
 	}
-	out.SlotError = slotError
+	out.SlotError, out.RefreshErrors = refreshErrors.Max, refreshErrors
 	stage = "application"
 	start = time.Now()
 	ct, err = lintrans.NewEvaluator(eval.Evaluator).EvaluateNew(ct, lintrans.LinearTransformation(app))
@@ -206,11 +208,11 @@ func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *
 	if err != nil {
 		return fmtErr(err), nil
 	}
-	applicationError := maxError(clear, want)
-	if !asymmetricFinite(applicationError) {
-		return fmtErr(fmt.Errorf("nonfinite application error")), nil
+	applicationErrors, err := prefixSlotErrors(clear, want, math.MaxFloat64)
+	if err != nil {
+		return fmtErr(err), nil
 	}
-	out.ApplicationError = applicationError
+	out.ApplicationError, out.ApplicationErrors = applicationErrors.Max, applicationErrors
 	out.WithinTolerance = out.ApplicationError <= asymmetricTolerance
 	return out, ct
 }

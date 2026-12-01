@@ -8,7 +8,7 @@ With the same low dense-to-sparse key, three asymmetric auxiliary bases reduce t
 
 The experiment starts from the pinned Lattigo v6.2.0 `N15QP880H16384H32` sparse-secret encapsulation family. It uses a four-prime residual chain, two 52-bit CtS stages, and three 35-bit StC stages. The sample fixes a fresh main ternary key of weight $N/2=16384$, a fresh ternary ephemeral key of weight 32, and one encryption of a bounded nonconstant complex vector in 128 slots. Key generation shares the realized low key and independently samples each full-basis key at its declared basis. The small-ring control uses $N=256$, main weight 128, and 32 complex slots. The raw measurements contain the exact ordered 17-prime $Q$. [Measurement JSON](../../benchmarks/batch-011-asymmetric-refresh.json), [Bossuat, Troncoso-Pastoriza and Hubaux, ACNS 2022](https://eprint.iacr.org/2022/024), [pinned parameter family](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/default_parameters.go#L174-L198).
 
-$P_0=72057594038321153$ is common. For the asymmetric candidates, $P_1$ is 269221889, 17367041, or 786433. The Go primality check is within the deterministic sub-$2^{64}$ range. All actual primes are disjoint within each basis and satisfy $p\equiv1\pmod{65536}$. The profile names in JSON record approximate auxiliary sizes.
+$P_0=72057594038321153$ is common and has integer bit length 57. For the asymmetric candidates, $P_1$ is 269221889, 17367041, or 786433, of bit lengths 29, 25, and 20. The Go primality check is within the deterministic sub-$2^{64}$ range. All actual primes are disjoint within each basis and satisfy $p\equiv1\pmod{65536}$, which also covers the degree-256 checks. Profile names in JSON use the approximate auxiliary sizes.
 
 | $P_1$ | $\log_2 P$ | $\log_2(QP)$ | Native return rows | Fresh grouped return rows |
 |---:|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ Stock ModUp builds 17 copies of the shared digit and applies $17(17+|P|)$ digit 
 
 Each native bank publishes both bridge directions, one relinearization key, and the same 26 Galois key identifiers including the projection key. Native key-set size is 4.49 GB serialized at one-56 and 2.51 GB for each asymmetric profile. The actual grouped return uses independent full-$QP$ row masks and a fresh error per row from the same bounded discrete Gaussian with standard-deviation parameter 3.2 and bound 19.2. Its 14 rows occupy 139,460,608 bytes of raw limb payload. Hybrid exposure includes asymmetric return rows and one-56 generic keys. The bidirectional bridge carries secret-dependent messages in both directions. The joint related-message assumptions, suitability of security estimation for these mixed key distributions, and comparable security levels across profiles remain unresolved. [Lattigo key generation](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/keygenerator.go#L245-L324).
 
-The sampled native two-P path runs faster while producing incorrect output. Its stage times provide diagnostics only. The hybrid uses the same $Q$ for handoff and restores the same level and scale. It completes a refresh with a grouped return and one-56 generic switching. A fully grouped refresh needs a common grouped decomposition for Trace and rotated/hoisted DFT evaluation, shared lowering in DFT giant steps, and compatible relinearization for the EvalMod polynomial and its double angles. The pinned evaluator uses fixed-width rows in those paths. The next step is a generic grouped Trace with an exact measured integer residual. Independent review is pending. [Native linear-transform evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/common/lintrans/lintrans_evaluator.go), [native CKKS evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/evaluator.go).
+The sampled native two-P stage times serve as failure diagnostics. The hybrid uses the same $Q$ for handoff and restores the same level and scale. It completes a refresh with a grouped return and one-56 generic switching. A fully grouped refresh needs a common grouped decomposition for Trace and rotated/hoisted DFT evaluation, shared lowering in DFT giant steps, and compatible relinearization for the EvalMod polynomial and its double angles. The pinned evaluator uses fixed-width rows in those paths. The next step is a generic grouped Trace with an exact measured integer residual. [Native linear-transform evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/common/lintrans/lintrans_evaluator.go) · [Native CKKS evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/evaluator.go) · [Independent review](../reviews/batches-010-012.md)
 
 ## Reproduction
 
@@ -79,3 +79,16 @@ GOMAXPROCS=2 GOMEMLIMIT=5400MiB \
 ```
 
 The full instrumented run used Go 1.25.2 on a macOS Apple M1 Max. It completed in 50.26 seconds at 5,420,384,256 bytes peak RSS. The raw stage times are single-run measurements. Fresh draws change residuals and slot errors.
+
+The lead reran the strict numerical gates and the isolated high-degree
+switches on the same host. The full measurement reproduced the precision
+classification with fresh randomness at 5,445,255,168 bytes process peak
+RSS. Its additional complex RMS and relative metrics use 0.05 as the
+minimum expected magnitude for relative error. The isolated switches use
+public master seed 2026120210 and three fixture labels based on the exact
+auxiliary basis. [Strict full-refresh data](../../benchmarks/batch-011-asymmetric-refresh-strict-m1-max.json) · [Isolated data](../../benchmarks/batch-011-asymmetric-isolated-m1-max.json)
+
+~~~sh
+GOMAXPROCS=2 MOLLU_ASYMMETRIC_SWITCH_REPORT=/tmp/mollu-isolated.json \
+  go test -p=2 -run '^TestAsymmetricIsolatedSwitch$' -count=1 -v .
+~~~

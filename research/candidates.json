@@ -746,7 +746,8 @@
       "formal": [
         "Mollu/RNSPartition.lean",
         "Mollu/Phase.lean",
-        "Mollu/RNSPlanning.lean"
+        "Mollu/RNSPlanning.lean",
+        "Mollu/CrossBasis.lean"
       ],
       "theorems": [
         "Mollu.RNSPartition.endpoints_dominance",
@@ -754,14 +755,16 @@
         "Mollu.RNSPlanning.prune_covers",
         "Mollu.RNSPlanning.prune_antichain",
         "Mollu.RNSPlanning.step_covers",
-        "Mollu.RNSPlanning.minimal_cost_retained"
+        "Mollu.RNSPlanning.minimal_cost_retained",
+        "Mollu.CrossBasis.unit_error_scalar_lower_bound"
       ],
       "assumptions": [
         "ALG-09",
         "SEC-05",
         "SEC-01",
         "ALG-10",
-        "EXP-03"
+        "EXP-03",
+        "ALG-12"
       ],
       "expected_correctness": "Centered CRT expansion under common P, including restriction of group rows to each active Q prefix. Greedy minimizes interval rows on the fixed chain. Additive Pareto pruning preserves every minimal cost for the declared model.",
       "complexity": "Linear greedy scan and exact DAG frontier search. The frontier may be exponential. Where every triple exceeds the cap, arbitrary grouping reduces to pair matching. At N32768 the grouped exact kernel removes 51 of 355 limb transforms and the matched two-35 indexed layout reduces 323 to 304.",
@@ -775,7 +778,9 @@
       ],
       "counterexamples": [
         "research/rejected/batches-002-006.md",
-        "research/rejected/batches-007-009.md"
+        "research/rejected/batches-007-009.md",
+        "research/constructions/cross-basis-normalization.md",
+        "research/literature/bridge-and-decomposition.md"
       ],
       "implementation": [
         "experiments/rns_partitions.py",
@@ -784,7 +789,14 @@
         "experiments/RNSPlanningReplay.lean",
         "experiments/ckks/grouped_prefix_test.go",
         "experiments/ckks/grouped_prefix_campaign_test.go",
-        "experiments/ckks/grouped_operations_test.go"
+        "experiments/ckks/grouped_operations_test.go",
+        "experiments/ckks/asymmetric_bridge_test.go",
+        "experiments/ckks/asymmetric_refresh_test.go",
+        "experiments/ckks/asymmetric_replay_test.go",
+        "experiments/prefix_campaign_analysis.py",
+        "experiments/shared_decomposition.py",
+        "experiments/cross_basis.py",
+        "experiments/key_transcript.py"
       ],
       "benchmarks": [
         "benchmarks/batch-005-rns-partitions.json",
@@ -795,9 +807,19 @@
         "benchmarks/batch-007-kernels-m1-max.json",
         "benchmarks/batch-007-aux36-m1-max.json",
         "benchmarks/batch-008-kernels-m1-max.json",
-        "benchmarks/batch-009-grouped-operations.txt"
+        "benchmarks/batch-009-grouped-operations.txt",
+        "benchmarks/batch-010-prefix35-confirmatory-m1-max.json",
+        "benchmarks/batch-010-prefix-ablation-m1-max.json",
+        "benchmarks/batch-010-prefix-paired-summary.json",
+        "benchmarks/batch-010-cross-basis.json",
+        "benchmarks/batch-011-asymmetric-isolated-m1-max.json",
+        "benchmarks/batch-011-asymmetric-refresh.json",
+        "benchmarks/batch-011-asymmetric-refresh-strict-m1-max.json",
+        "benchmarks/batch-011-asymmetric-refresh-replay.json",
+        "benchmarks/batch-011-key-transcript.json",
+        "benchmarks/batch-011-precision-replay.json"
       ],
-      "review": "research/reviews/batch-007.md",
+      "review": "research/reviews/batches-010-012.md",
       "status": {
         "fixed_order_endpoint_bound": "formally proved",
         "crt_phase_model": "tested",
@@ -807,7 +829,7 @@
         "concrete_security": "unresolved",
         "two_small_auxiliary_primes_with_fixed_groups": "refuted",
         "standalone_encrypted_rns_switch": "tested",
-        "advantage_against_native_single_prime": "refuted",
+        "N1024_latency_advantage_against_native_single_prime": "refuted",
         "ported_ckks_refresh_precision": "unresolved",
         "exact_centered_correspondence_for_native_lift": "refuted",
         "pareto_pruning": "formally proved",
@@ -817,10 +839,17 @@
         "faster_division_free_lift": "refuted",
         "same_basis_cpu_gain": "tested",
         "rotation_and_relinearization_composition": "tested",
-        "go_lean_refinement": "unresolved"
+        "go_lean_refinement": "unresolved",
+        "balanced_two35_cpu_gain": "tested",
+        "scalar_cross_basis_unit_error_bound": "formally proved",
+        "all_native_asymmetric_refresh_under_the_sampled_contract": "refuted",
+        "grouped_return_with_one56_suffix": "tested",
+        "two_cycle_grouped_return": "tested",
+        "complete_grouped_refresh": "unresolved",
+        "matched_deployment_comparison": "unresolved"
       },
-      "decision": "Retain exact prefix planning and the measured same-basis grouping improvements. Select digit layout and P using the active trace rather than highest-level rows alone. No generic novelty claim for unequal grouping or modulus design.",
-      "next": "Price the actual first auxiliary prime for dense-to-sparse, add level-conditioned bridge constraints and measure full grouped refresh. Compare with source-derived arbitrary and key-decomposition baselines under a security-screened profile.",
+      "decision": "Retain isolated matched gains, same-digit native preaggregation, and sampled grouped-return hybrids. Select digit layout and P by the full active trace. Generic asymmetric Trace fails under the recorded stock path. No established novelty for arbitrary RNS partitioning or P selection.",
+      "next": "Replace only generic Trace under the smallest asymmetric hybrid, preserve the native suffix and compare phase residual and complex leakage after each operation. Use same-key preaggregation as a native control.",
       "outcome": {
         "class": "D with formal cost analysis",
         "scope": "Verified Pareto primitives and CPU gains against matched exact kernels, using known RNS representations."
@@ -829,7 +858,8 @@
         "report": "research/constructions/joint-rns-planning.md",
         "specification": "research/batches/007-joint-rns-planning.md",
         "review": "research/reviews/batch-007.md",
-        "application_test": "research/batches/009-grouped-operations.md"
+        "application_test": "research/batches/009-grouped-operations.md",
+        "latest_report": "research/decisions/batches-010-013.md"
       }
     },
     {
@@ -847,18 +877,29 @@
       "specification": "research/batches/007-branch-projection.md",
       "manuscript": "research/constructions/branch-projection.md",
       "formal": [
-        "Mollu/BranchProjection.lean"
+        "Mollu/BranchProjection.lean",
+        "Mollu/BranchRecovery.lean",
+        "Mollu/NegacyclicLift.lean"
       ],
       "theorems": [
         "Mollu.BranchProjection.project_mul_iff",
         "Mollu.BranchProjection.project_affine_phase",
         "Mollu.BranchProjection.flip_does_not_factor",
         "Mollu.BranchProjection.flip_iterate_does_not_factor",
-        "Mollu.BranchProjection.square_root_energy"
+        "Mollu.BranchProjection.square_root_energy",
+        "Mollu.BranchRecovery.fiber_injective",
+        "Mollu.BranchRecovery.state_injective",
+        "Mollu.BranchRecovery.fiber_card_le",
+        "Mollu.BranchRecovery.coordinate_count_le",
+        "Mollu.BranchRecovery.restricted_restore_iff",
+        "Mollu.BranchRecovery.restricted_fiber_card_le",
+        "Mollu.NegacyclicLift.folded_square_coeff_one",
+        "Mollu.NegacyclicLift.energy_of_modular_square_coeff_one"
       ],
       "assumptions": [
         "ALG-11",
-        "SEC-01"
+        "SEC-01",
+        "ALG-12"
       ],
       "expected_correctness": "Exact multiplicativity iff u²=y and affine phases transport through the matching changed secret.",
       "complexity": "The projected phase stores one of two branches. Full output orientation, arbitrary rotations and original error shaping cannot be inferred from one branch.",
@@ -871,29 +912,131 @@
       ],
       "counterexamples": [
         "research/constructions/branch-projection.md",
-        "research/rejected/batches-007-009.md"
+        "research/rejected/batches-007-009.md",
+        "research/constructions/branch-recovery.md"
       ],
       "implementation": [
         "experiments/ReferenceBranchProjection.lean",
-        "experiments/branch_projection.py"
+        "experiments/branch_projection.py",
+        "experiments/ReferenceBranchRecovery.lean",
+        "experiments/branch_recovery.py"
       ],
       "benchmarks": [
-        "benchmarks/batch-007-branch-projection.json"
+        "benchmarks/batch-007-branch-projection.json",
+        "benchmarks/batch-012-branch-recovery.json"
       ],
-      "review": "research/reviews/batch-007.md",
+      "review": "research/reviews/batches-010-012.md",
       "status": {
         "phase_and_product": "formally proved",
         "arbitrary_branch_swap": "refuted",
         "coefficient_one_energy_bound": "formally proved",
         "exact_finite_root_enumeration": "tested",
-        "fresh_destination_security": "unresolved"
+        "fresh_destination_security": "unresolved",
+        "full_phase_exact_recovery_capacity": "formally proved",
+        "full_signed_fold_and_modular_energy_transfer": "formally proved",
+        "even_plaintext_invariant_under_actual_odd_error": "refuted",
+        "generic_quotient_implementation_correspondence": "unresolved"
       },
       "decision": "Reject a generic small-noise, rotation-compatible replacement. Retain the positive split workload and restricted energy result.",
-      "next": "Find a typed branch-preserving workload with small roots and an explicitly analyzed encryption distribution.",
+      "next": "Seek a phase-domain invariant maintained by actual errors. Charge a full information channel when exact opposite-branch recovery spans the unrestricted domain.",
       "outcome": {
         "class": "C",
         "scope": "Restricted obstruction with positive compatible-domain control."
       }
+    },
+    {
+      "specification": "research/batches/013-basis-and-shared-error.md",
+      "manuscript": "research/constructions/secret-basis-and-shared-error.md",
+      "review": "research/reviews/batch-013.md",
+      "id": "FHE-013",
+      "title": "Generalized automorphic secret basis",
+      "origin": "Owner-directed change to ciphertext planning state after Batch 011",
+      "prior_art": [
+        "HEIR relinearization ILP",
+        "lazy relinearization",
+        "automorphism commutation and double hoisting"
+      ],
+      "novelty": "Arbitrary bases are known. The oracle tracks distinct feature and key identities; no stronger algorithm was demonstrated.",
+      "hypothesis": "Keeping selected automorphic secret monomials can reduce conversion work on a fixed rotation/multiplication DAG.",
+      "construction": "Use exponent tuples over a finite orbit of s; rotate label and coefficient together, convolve tuples, and partially normalize at public boundaries.",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "ALG-13",
+        "SEC-01"
+      ],
+      "expected_correctness": "Exact product and automorphism phase with explicit conversion row semantics.",
+      "complexity": "Exact small-graph schedule enumeration under a five-term retained cap, charging feature conversion, identities and transient support.",
+      "memory": "Peak single ciphertext feature count and new key identities modeled; no deployment key sizes.",
+      "weaknesses": [
+        "Automorphism rewrites and hoisting may match the gain",
+        "Rich key-dependent transcript remains unevaluated"
+      ],
+      "counterexamples": [
+        "research/constructions/secret-basis-and-shared-error.md"
+      ],
+      "implementation": [
+        "experiments/secret_basis.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-013-secret-basis.json"
+      ],
+      "status": {
+        "restricted_graph_oracle": "tested",
+        "gain_on_tested_rewritten_baselines": "refuted",
+        "encryption_and_security": "unresolved"
+      },
+      "decision": "Retain oracle. Defer richer published rows until a nontrivial rewritten graph admits a structural gain.",
+      "next": "Screen high fan-out graphs with distinct target basis consumers and compare after hoisting and rewrite closure."
+    },
+    {
+      "specification": "research/batches/013-basis-and-shared-error.md",
+      "manuscript": "research/constructions/secret-basis-and-shared-error.md",
+      "review": "research/reviews/batch-013.md",
+      "id": "FHE-014",
+      "title": "Deterministic shared-error contrast",
+      "origin": "Owner-directed change to uncertainty state for private logits",
+      "prior_art": [
+        "Affine arithmetic",
+        "CKKS precision loss and composable noise estimates"
+      ],
+      "novelty": "Standard shared-source bound. Encrypted common-parent test motivates a precision analyzer, with new mode gains unresolved.",
+      "hypothesis": "Retaining shared error identities across nonlinear encrypted parents can tighten a score contrast certificate.",
+      "construction": "Propagate common bounded noise symbols and combine their coefficients before bounding a difference.",
+      "formal": [
+        "Mollu/SharedError.lean"
+      ],
+      "theorems": [
+        "Mollu.SharedError.margin_abs_le"
+      ],
+      "assumptions": [
+        "NUM-04",
+        "SEC-01"
+      ],
+      "expected_correctness": "The output contrast error obeys the shared-source upper bound for the specified real projection.",
+      "complexity": "No new ciphertext operations are required by the bound. The tested direct contrast equals the simplified ciphertext.",
+      "memory": "Analysis stores source identifiers and weights; scaling cost remains unmeasured.",
+      "weaknesses": [
+        "Different rounding may break a shared source identity",
+        "Near-ties and actual certified primitive source bounds remain open"
+      ],
+      "counterexamples": [
+        "research/reviews/batch-013.md"
+      ],
+      "implementation": [
+        "experiments/ckks/shared_error_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-013-shared-error-m1-max.json"
+      ],
+      "status": {
+        "deterministic_contrast_bound": "formally proved",
+        "encrypted_shared_square": "tested",
+        "uniform_CKKS_certificate": "unresolved",
+        "mode_cost_improvement": "unresolved"
+      },
+      "decision": "Advance analysis of shared source identities on a held-out encrypted score graph.",
+      "next": "Derive concrete public encoding/switch/rescale bounds and compare separate-score and margin contracts."
     }
   ],
   "batches": [
@@ -905,6 +1048,10 @@
     "006",
     "007",
     "008",
-    "009"
+    "009",
+    "010",
+    "011",
+    "012",
+    "013"
   ]
 }

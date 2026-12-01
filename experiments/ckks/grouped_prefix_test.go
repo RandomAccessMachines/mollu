@@ -618,8 +618,12 @@ func prefixBounds(s *prefixSwitch, params rlwe.Parameters) (digit, bound *big.Ra
 }
 
 func TestOptimizedGroupedSwitchPrefixes(t *testing.T) {
-	for _, p := range [][]uint64{groupedSwitchTwoP, prefixAux37(t), prefixAux36(t)} {
-		t.Run(fmt.Sprint(p[0]), func(t *testing.T) {
+	bases := [][]uint64{groupedSwitchTwoP, prefixAux37(t), prefixAux36(t)}
+	for _, basis := range asymmetricBases[1:] {
+		bases = append(bases, basis.p)
+	}
+	for _, p := range bases {
+		t.Run(fmt.Sprint(p), func(t *testing.T) {
 			params := prefixCKKS(t, 8, p)
 			g := rlwe.NewKeyGenerator(params)
 			src, dst := g.GenSecretKeyNew(), g.GenSecretKeyNew()
@@ -653,7 +657,11 @@ func TestOptimizedGroupedSwitchPrefixes(t *testing.T) {
 					err := prefixCoefficientError(t, params, in, got, src, dst)
 					prefixBound(t, sw, params, err)
 					phasePeaks[idx] = max(phasePeaks[idx], err)
-					peaks[idx] = max(peaks[idx], maxError(prefixDecode(t, params, got, dst), x))
+					metrics, errSlots := prefixSlotErrors(prefixDecode(t, params, got, dst), x, switchSlotTolerance)
+					if errSlots != nil {
+						t.Fatal(errSlots)
+					}
+					peaks[idx] = max(peaks[idx], metrics.Max)
 				}
 			}
 			ops := bank.prepare(t, params.MaxLevel(), layouts[0])

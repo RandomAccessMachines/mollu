@@ -27,6 +27,52 @@ Mollu.BranchProjection.project_mul_iff.{u_1} {S : Type u_1} [CommRing S] (y u : 
     u ^ 2 = y
 Mollu.BranchProjection.square_root_energy {h : ℕ} [NeZero h] (q : ℤ) (positive : 0 < q) (even odd : Fin h → ℤ)
   (root : q ∣ Mollu.BranchProjection.squareCoeffOne even odd - 1) : q - 1 ≤ ∑ i : Fin h, (even i ^ 2 + odd i ^ 2)
+Mollu.BranchRecovery.coordinate_count_le.{u_1} {S : Type u_1} [CommRing S] (u : S) (unit : IsUnit (2 * u)) (q m k : ℕ)
+  (q_one : 1 < q) (size : Nat.card S = q ^ m) (label : S × S → Fin k → ZMod q) (restore : S → (Fin k → ZMod q) → S)
+  (correct :
+    ∀ (p : S × S),
+      restore (Mollu.BranchProjection.project u p) (label p) =
+        Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
+  m ≤ k
+Mollu.BranchRecovery.fiber_card_le.{u_1, u_2} {S : Type u_1} {A : Type u_2} [CommRing S] [Finite A] (u : S)
+  (unit : IsUnit (2 * u)) (label : S × S → A) (restore : S → A → S)
+  (correct :
+    ∀ (p : S × S),
+      restore (Mollu.BranchProjection.project u p) (label p) =
+        Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
+  Nat.card S ≤ Nat.card A
+Mollu.BranchRecovery.fiber_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [CommRing S] (u r : S)
+  (unit : IsUnit (2 * u)) (label : S × S → A) (restore : S → A → S)
+  (correct :
+    ∀ (p : S × S),
+      restore (Mollu.BranchProjection.project u p) (label p) =
+        Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
+  Function.Injective fun (odd : S) => label (Mollu.BranchRecovery.fiberPoint u r odd)
+Mollu.BranchRecovery.restricted_fiber_card_le.{u_1, u_2, u_3} {S : Type u_1} {A : Type u_2} {I : Type u_3} [CommRing S]
+  [Finite A] (u r : S) (phase : I → S × S) (label : I → A) (restore : S → A → S)
+  (correct :
+    ∀ (i : I),
+      restore (Mollu.BranchProjection.project u (phase i)) (label i) =
+        Mollu.BranchProjection.project u (Mollu.BranchProjection.flip (phase i))) :
+  Nat.card (Mollu.BranchRecovery.FiberTargets u phase r) ≤ Nat.card A
+Mollu.BranchRecovery.restricted_restore_iff.{u_1, u_2, u_3} {S : Type u_1} {A : Type u_2} {I : Type u_3} [CommRing S]
+  (u : S) (phase : I → S × S) (label : I → A) :
+  (∃ (restore : S → A → S),
+      ∀ (i : I),
+        restore (Mollu.BranchProjection.project u (phase i)) (label i) =
+          Mollu.BranchProjection.project u (Mollu.BranchProjection.flip (phase i))) ↔
+    ∀ (i j : I),
+      Mollu.BranchProjection.project u (phase i) = Mollu.BranchProjection.project u (phase j) →
+        label i = label j →
+          Mollu.BranchProjection.project u (Mollu.BranchProjection.flip (phase i)) =
+            Mollu.BranchProjection.project u (Mollu.BranchProjection.flip (phase j))
+Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [CommRing S] (u : S)
+  (unit : IsUnit (2 * u)) (label : S × S → A) (restore : S → A → S)
+  (correct :
+    ∀ (p : S × S),
+      restore (Mollu.BranchProjection.project u p) (label p) =
+        Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
+  Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
 Mollu.CorrectionBasis.multiply_phase.{u_1} {R : Type u_1} [CommRing R] (s : R) (a b : Mollu.Affine R) :
   Mollu.CorrectionBasis.phase s (Mollu.CorrectionBasis.multiply a b) = Mollu.Affine.phase s a * Mollu.Affine.phase s b
 Mollu.CorrectionBasis.recompose_phase.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {O : Type u_2} {J : Type u_3}
@@ -38,6 +84,8 @@ Mollu.CorrectionBasis.recompose_phase.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommR
 Mollu.CorrectionBasis.width_lower_bound.{u_2, u_3, u_4, u_5} {O : Type u_2} {J : Type u_3} {K : Type u_4} [Fintype J]
   [Fintype K] {F : Type u_5} [Field F] (W : Matrix O J F) (A : Matrix O K F) (B : Matrix K J F)
   (fixed : ∀ (v : J → F), A.mulVec (B.mulVec v) = W.mulVec v) : W.rank ≤ Fintype.card K
+Mollu.CrossBasis.unit_error_scalar_lower_bound (factor modulus scalar : ℤ) (factor_gt_one : 1 < factor)
+  (modulus_positive : 0 < modulus) (inverse : modulus ∣ factor * scalar - 1) : modulus - 1 ≤ factor * |scalar|
 Mollu.Diagonal.apply_compose.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G] [Semiring R]
   (a t : Mollu.Diagonal.Table G R) (x : G → R) (i : G) :
   Mollu.Diagonal.apply (Mollu.Diagonal.compose a t) x i = Mollu.Diagonal.apply a (Mollu.Diagonal.apply t x) i
@@ -136,6 +184,12 @@ Mollu.MaskReuse.round_bounded_digit (d E t e : ℤ) (gap : 4 * E < d) (he : -2 *
   (d * t + e + d / 2) / d = t
 Mollu.MaskReuse.unique_bounded_digit (d E z t u e f : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E)
   (hf : -2 * E ≤ f ∧ f ≤ 2 * E) (ht : d * t + e = z) (hu : d * u + f = z) : t = u
+Mollu.NegacyclicLift.energy_of_modular_square_coeff_one {h : ℕ} [NeZero h] (q : ℕ) (positive : 0 < q)
+  (even odd : Fin h → ℤ)
+  (root : (Mollu.NegacyclicLift.foldedSquareOne (fun (i : Fin h) => ↑(even i)) fun (i : Fin h) => ↑(odd i)) = 1) :
+  ↑q - 1 ≤ ∑ i : Fin h, (even i ^ 2 + odd i ^ 2)
+Mollu.NegacyclicLift.folded_square_coeff_one {h : ℕ} [NeZero h] (even odd : Fin h → ℤ) :
+  Mollu.NegacyclicLift.foldedSquareOne even odd = Mollu.BranchProjection.squareCoeffOne even odd
 Mollu.Parity.even_phase.{u_1} {R : Type u_1} [CommRing R] (y : R) (b a s : R × R) :
   Mollu.Parity.modulePhase (Mollu.Parity.coordinates s) (Mollu.Parity.evenProjection y b a) =
     (b + Mollu.Parity.mulPair y a s).1
@@ -223,6 +277,9 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
   Mollu.RefreshModel.run stages (poly + evalError) - (Mollu.RefreshModel.suffix stages).mulVec ideal =
     (Mollu.RefreshModel.suffix stages).mulVec (poly - ideal) + (Mollu.RefreshModel.suffix stages).mulVec evalError +
       (Mollu.RefreshModel.errors stages).sum
+Mollu.SharedError.margin_abs_le.{u_1} {I : Type u_1} [Fintype I] (left right source : I → ℝ) (r₁ r₂ e₁ e₂ : ℝ)
+  (unit : ∀ (i : I), |source i| ≤ 1) (left_bound : |r₁| ≤ e₁) (right_bound : |r₂| ≤ e₂) :
+  |∑ i : I, left i * source i + r₁ - (∑ i : I, right i * source i + r₂)| ≤ ∑ i : I, |left i - right i| + e₁ + e₂
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k

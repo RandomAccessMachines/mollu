@@ -1,0 +1,2115 @@
+{
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "goos": "darwin",
+  "gomaxprocs": 2,
+  "master_seed": 2026120210,
+  "repetitions_per_key": 6,
+  "key_sets_per_basis": 4,
+  "n": 32768,
+  "q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833,
+    34359410689,
+    34359214081,
+    34357444609,
+    36028797019488257,
+    36028797020209153,
+    36028797017456641,
+    36028797020602369,
+    36028797020864513,
+    36028797023420417,
+    36028797014704129,
+    36028797014573057,
+    4503599627763713,
+    4503599628353537
+  ],
+  "input_and_output_level": 16,
+  "sampled_absolute_complex_slot_tolerance": 0.0002,
+  "relative_minimum_target_magnitude": 0.05,
+  "slots": 32,
+  "scale": 2147483648,
+  "secret_sampler": "ring.Ternary{P:0, H:16384}",
+  "error_sampler": "ring.DiscreteGaussian{Sigma:3.2, Bound:19.2}",
+  "process_peak_rss_bytes": 580435968,
+  "profiles": [
+    {
+      "name": "two-35",
+      "key_id": "two-35/key-0",
+      "common_exact_p": [
+        34357116929,
+        34356068353
+      ],
+      "common_exact_log2_qp": 852.0000014184808,
+      "key_generation_wall_ns": 779092000,
+      "post_validation_heap_live_bytes": 324480176,
+      "cases": [
+        {
+          "policy": "contiguous",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 15,
+          "active_key_coefficient_bytes": 149422080,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 323,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 238,
+            "digit_p_forward": 30,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9895936,
+          "external_product_coefficient_multiplies": 18677760,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 186,
+          "deterministic_coefficient_bound_exact": "25900301992430494832410625/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "3279925059624585873981440/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-0/input-0",
+              "total": {
+                "max_absolute": 5.230537868494485e-7,
+                "rms": 1.6510402968836824e-7,
+                "max_relative": 0.000003778366969759892,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 5.138934786634181e-7,
+                "rms": 1.63845291265836e-7,
+                "max_relative": 0.0000035756050466701238,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-1",
+              "total": {
+                "max_absolute": 3.41859711343634e-7,
+                "rms": 1.582744760417673e-7,
+                "max_relative": 2.5445402116374664e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.1497354792087566e-7,
+                "rms": 1.5671422275864267e-7,
+                "max_relative": 2.344420279673199e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-2",
+              "total": {
+                "max_absolute": 3.0677707435211914e-7,
+                "rms": 1.4786052826030708e-7,
+                "max_relative": 5.31859548780582e-8,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 3.047128071739429e-7,
+                "rms": 1.4584121975251968e-7,
+                "max_relative": 3.6282952344705e-8,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-3",
+              "total": {
+                "max_absolute": 2.647507138400264e-7,
+                "rms": 1.2422226495231545e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.5295065247576e-7,
+                "rms": 1.2489709371032996e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-4",
+              "total": {
+                "max_absolute": 1.90365224385982e-7,
+                "rms": 1.1649378724399241e-7,
+                "max_relative": 1.5377557990745127e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 1.875821437678322e-7,
+                "rms": 1.1616172587237465e-7,
+                "max_relative": 1.5152742695230386e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-5",
+              "total": {
+                "max_absolute": 2.8599833364433884e-7,
+                "rms": 1.4518549096912244e-7,
+                "max_relative": 0.0000029929303898467515,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.9569470866297947e-7,
+                "rms": 1.4569990286388584e-7,
+                "max_relative": 0.0000031485075928634574,
+                "relative_slots": 32
+              }
+            }
+          ]
+        },
+        {
+          "policy": "indexed",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 185,
+          "deterministic_coefficient_bound_exact": "37759849734174129999855617/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "9209698930496403457703936/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-0/input-0",
+              "total": {
+                "max_absolute": 2.771590034440281e-7,
+                "rms": 1.5384422076508708e-7,
+                "max_relative": 0.0000015698260768279153,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.761864851290163e-7,
+                "rms": 1.5547509216105564e-7,
+                "max_relative": 0.0000014000995942488883,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-1",
+              "total": {
+                "max_absolute": 2.77543957983965e-7,
+                "rms": 1.585671433126623e-7,
+                "max_relative": 2.0658233133454305e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.7374642696747265e-7,
+                "rms": 1.597985082597556e-7,
+                "max_relative": 2.037557424762943e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-2",
+              "total": {
+                "max_absolute": 3.54961681037751e-7,
+                "rms": 1.6270390443372295e-7,
+                "max_relative": 1.340005902420607e-7,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 3.6148591268940476e-7,
+                "rms": 1.6236628191806367e-7,
+                "max_relative": 1.1827011780843355e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-3",
+              "total": {
+                "max_absolute": 2.2512963841237938e-7,
+                "rms": 1.389544193041672e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.3768363751321992e-7,
+                "rms": 1.4108307483108093e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-4",
+              "total": {
+                "max_absolute": 3.048181676241107e-7,
+                "rms": 1.5216830499230247e-7,
+                "max_relative": 2.462297966654038e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.146858337224434e-7,
+                "rms": 1.533539348424204e-7,
+                "max_relative": 2.5420082243149066e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-0/input-5",
+              "total": {
+                "max_absolute": 2.5833459950072037e-7,
+                "rms": 1.4700625573445098e-7,
+                "max_relative": 0.0000016391448060883773,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.6499654018403554e-7,
+                "rms": 1.4469932798911625e-7,
+                "max_relative": 0.0000016509816858739115,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "order_pair_seed": 1988629934881384103,
+          "trial": 0,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-0",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 1988629934881384103,
+          "trial": 1,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-1",
+          "signal_shape_index": 1,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 170135177095151116,
+          "trial": 2,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-2",
+          "signal_shape_index": 2,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 170135177095151116,
+          "trial": 3,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-3",
+          "signal_shape_index": 3,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 962607918245888907,
+          "trial": 4,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-4",
+          "signal_shape_index": 4,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 962607918245888907,
+          "trial": 5,
+          "key_id": "two-35/key-0",
+          "input_id": "two-35/key-0/input-5",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "case_index": 1,
+          "trial": 0,
+          "position": 0,
+          "wall_ns": 148899875,
+          "allocated_bytes": 16,
+          "allocations": 1,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 0,
+          "position": 1,
+          "wall_ns": 163762458,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 1,
+          "position": 0,
+          "wall_ns": 160088500,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 1,
+          "position": 1,
+          "wall_ns": 151525333,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 2,
+          "position": 0,
+          "wall_ns": 149178083,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 2,
+          "position": 1,
+          "wall_ns": 154951417,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 3,
+          "position": 0,
+          "wall_ns": 155180125,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 3,
+          "position": 1,
+          "wall_ns": 152110250,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 4,
+          "position": 0,
+          "wall_ns": 164009000,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 4,
+          "position": 1,
+          "wall_ns": 153611000,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 5,
+          "position": 0,
+          "wall_ns": 150338291,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 5,
+          "position": 1,
+          "wall_ns": 155191458,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        }
+      ]
+    },
+    {
+      "name": "two-35",
+      "key_id": "two-35/key-1",
+      "common_exact_p": [
+        34357116929,
+        34356068353
+      ],
+      "common_exact_log2_qp": 852.0000014184808,
+      "key_generation_wall_ns": 761597042,
+      "post_validation_heap_live_bytes": 324492456,
+      "cases": [
+        {
+          "policy": "contiguous",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 15,
+          "active_key_coefficient_bytes": 149422080,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 323,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 238,
+            "digit_p_forward": 30,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9895936,
+          "external_product_coefficient_multiplies": 18677760,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 178,
+          "deterministic_coefficient_bound_exact": "25895397311760157344808961/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "3277472719289417130180608/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-1/input-0",
+              "total": {
+                "max_absolute": 2.3821222358313462e-7,
+                "rms": 1.5343478213732564e-7,
+                "max_relative": 0.0000022701606062503795,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.454185181059452e-7,
+                "rms": 1.5167625357967494e-7,
+                "max_relative": 0.000002390113658591804,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-1",
+              "total": {
+                "max_absolute": 2.85127004059113e-7,
+                "rms": 1.295574979145014e-7,
+                "max_relative": 2.1222656638905586e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.7231507273357083e-7,
+                "rms": 1.2944378724061858e-7,
+                "max_relative": 2.0269035449050684e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-2",
+              "total": {
+                "max_absolute": 2.834797420070657e-7,
+                "rms": 1.2880130866773812e-7,
+                "max_relative": 9.54611832650707e-8,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 2.670609023510029e-7,
+                "rms": 1.2741772644100315e-7,
+                "max_relative": 1.0035390734030826e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-3",
+              "total": {
+                "max_absolute": 2.8016366150610174e-7,
+                "rms": 1.3770514041576772e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.8520392467197467e-7,
+                "rms": 1.3592205494014942e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-4",
+              "total": {
+                "max_absolute": 3.261138896114558e-7,
+                "rms": 1.55416001614362e-7,
+                "max_relative": 2.634323188630085e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.3003850627051044e-7,
+                "rms": 1.5450133459946585e-7,
+                "max_relative": 2.6660259443709955e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-5",
+              "total": {
+                "max_absolute": 3.1192832808069713e-7,
+                "rms": 1.3722599486613883e-7,
+                "max_relative": 0.0000022868367525493074,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.064411870934783e-7,
+                "rms": 1.3925219100278527e-7,
+                "max_relative": 0.0000020960860449123954,
+                "relative_slots": 32
+              }
+            }
+          ]
+        },
+        {
+          "policy": "indexed",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 205,
+          "deterministic_coefficient_bound_exact": "37813966810843375280668673/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "9236757468831026098110464/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-1/input-0",
+              "total": {
+                "max_absolute": 2.7712921519105125e-7,
+                "rms": 1.4743662839383702e-7,
+                "max_relative": 0.000001229789040369759,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.7868472468562816e-7,
+                "rms": 1.4792278864201023e-7,
+                "max_relative": 0.0000012621648528951967,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-1",
+              "total": {
+                "max_absolute": 2.952638524474647e-7,
+                "rms": 1.5443048085562743e-7,
+                "max_relative": 2.1977165505775418e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.9986202516989493e-7,
+                "rms": 1.513134092057629e-7,
+                "max_relative": 2.231941815411385e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-2",
+              "total": {
+                "max_absolute": 3.002867274132247e-7,
+                "rms": 1.423539462042249e-7,
+                "max_relative": 1.848194233276197e-7,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 2.975705095755672e-7,
+                "rms": 1.4322169731803082e-7,
+                "max_relative": 1.872778175924279e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-3",
+              "total": {
+                "max_absolute": 2.877875282235577e-7,
+                "rms": 1.6508077011232944e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.9731537626147e-7,
+                "rms": 1.6395906814306913e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-4",
+              "total": {
+                "max_absolute": 2.826315343998093e-7,
+                "rms": 1.4794600673989624e-7,
+                "max_relative": 2.2830760314888613e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.837751457603767e-7,
+                "rms": 1.4785680833186586e-7,
+                "max_relative": 2.2923140360744658e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-1/input-5",
+              "total": {
+                "max_absolute": 3.6325857485297917e-7,
+                "rms": 1.8540700685627152e-7,
+                "max_relative": 0.000004037146153212636,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.6369345466664307e-7,
+                "rms": 1.83874306370592e-7,
+                "max_relative": 0.00000379087561908471,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "order_pair_seed": 8349236667538646108,
+          "trial": 0,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-0",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 8349236667538646108,
+          "trial": 1,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-1",
+          "signal_shape_index": 1,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 773620242494025271,
+          "trial": 2,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-2",
+          "signal_shape_index": 2,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 773620242494025271,
+          "trial": 3,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-3",
+          "signal_shape_index": 3,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 1296868932283749990,
+          "trial": 4,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-4",
+          "signal_shape_index": 4,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 1296868932283749990,
+          "trial": 5,
+          "key_id": "two-35/key-1",
+          "input_id": "two-35/key-1/input-5",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            0,
+            1
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "case_index": 1,
+          "trial": 0,
+          "position": 0,
+          "wall_ns": 155613417,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 0,
+          "position": 1,
+          "wall_ns": 161519917,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 1,
+          "position": 0,
+          "wall_ns": 158214959,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 1,
+          "position": 1,
+          "wall_ns": 147224750,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 2,
+          "position": 0,
+          "wall_ns": 146503583,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 2,
+          "position": 1,
+          "wall_ns": 157007000,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 3,
+          "position": 0,
+          "wall_ns": 160918166,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 3,
+          "position": 1,
+          "wall_ns": 152829958,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 4,
+          "position": 0,
+          "wall_ns": 151586250,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 4,
+          "position": 1,
+          "wall_ns": 156911625,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 5,
+          "position": 0,
+          "wall_ns": 158704375,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 5,
+          "position": 1,
+          "wall_ns": 147447334,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        }
+      ]
+    },
+    {
+      "name": "two-35",
+      "key_id": "two-35/key-2",
+      "common_exact_p": [
+        34357116929,
+        34356068353
+      ],
+      "common_exact_log2_qp": 852.0000014184808,
+      "key_generation_wall_ns": 761770542,
+      "post_validation_heap_live_bytes": 343044800,
+      "cases": [
+        {
+          "policy": "contiguous",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 15,
+          "active_key_coefficient_bytes": 149422080,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 323,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 238,
+            "digit_p_forward": 30,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9895936,
+          "external_product_coefficient_multiplies": 18677760,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 184,
+          "deterministic_coefficient_bound_exact": "25873372845835764529709057/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "3266460486327220722630656/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-2/input-0",
+              "total": {
+                "max_absolute": 3.5567642173579053e-7,
+                "rms": 1.4004453777804235e-7,
+                "max_relative": 0.0000011497557050330243,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.4218864664092075e-7,
+                "rms": 1.403418451734476e-7,
+                "max_relative": 0.0000011964578628299129,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-1",
+              "total": {
+                "max_absolute": 2.297880144701945e-7,
+                "rms": 1.3131326839924117e-7,
+                "max_relative": 1.7103648764975478e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.182534086865855e-7,
+                "rms": 1.2782381135584486e-7,
+                "max_relative": 1.6245101709609823e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-2",
+              "total": {
+                "max_absolute": 3.1940312380720267e-7,
+                "rms": 1.544059416966441e-7,
+                "max_relative": 3.8261412144899605e-7,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 3.135461682680241e-7,
+                "rms": 1.5362447464912158e-7,
+                "max_relative": 3.858697942764675e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-3",
+              "total": {
+                "max_absolute": 3.0296050249716824e-7,
+                "rms": 1.4073494908964695e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 3.04201446810777e-7,
+                "rms": 1.4064743978425995e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-4",
+              "total": {
+                "max_absolute": 3.119193733426171e-7,
+                "rms": 1.4147114856405834e-7,
+                "max_relative": 2.5196609661686617e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.963238800644029e-7,
+                "rms": 1.3753887693603652e-7,
+                "max_relative": 2.393681762826738e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-5",
+              "total": {
+                "max_absolute": 3.7665136811582854e-7,
+                "rms": 1.5089696110596038e-7,
+                "max_relative": 0.000002434294969993827,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.84998140447751e-7,
+                "rms": 1.506887408732705e-7,
+                "max_relative": 0.000002403745317610554,
+                "relative_slots": 32
+              }
+            }
+          ]
+        },
+        {
+          "policy": "indexed",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 186,
+          "deterministic_coefficient_bound_exact": "37815462687798130063065089/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "9237505407308403489308672/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-2/input-0",
+              "total": {
+                "max_absolute": 3.039787623736175e-7,
+                "rms": 1.4659342017933054e-7,
+                "max_relative": 0.000001078600784472084,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.0497790868449744e-7,
+                "rms": 1.4502564580490587e-7,
+                "max_relative": 0.0000010940833863906377,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-1",
+              "total": {
+                "max_absolute": 3.069758295490691e-7,
+                "rms": 1.5206108422576069e-7,
+                "max_relative": 2.2848914814159213e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.952165881511532e-7,
+                "rms": 1.5101934717079895e-7,
+                "max_relative": 2.197364741587576e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-2",
+              "total": {
+                "max_absolute": 2.9843573120961005e-7,
+                "rms": 1.5547561173647675e-7,
+                "max_relative": 1.7329078415986661e-7,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 2.897042790356992e-7,
+                "rms": 1.5869283027736006e-7,
+                "max_relative": 1.8518570737214387e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-3",
+              "total": {
+                "max_absolute": 2.777112885183743e-7,
+                "rms": 1.482810277144194e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.826298950277511e-7,
+                "rms": 1.4855908784951676e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-4",
+              "total": {
+                "max_absolute": 2.5126476185663306e-7,
+                "rms": 1.3755706942003218e-7,
+                "max_relative": 2.0296976293563324e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.4474618088934307e-7,
+                "rms": 1.3740085735239264e-7,
+                "max_relative": 1.9770410154346402e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-2/input-5",
+              "total": {
+                "max_absolute": 3.1364901046072733e-7,
+                "rms": 1.615057467064528e-7,
+                "max_relative": 0.00000444100383493026,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.042857244938124e-7,
+                "rms": 1.6054377770951296e-7,
+                "max_relative": 0.000004554942724912785,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "order_pair_seed": 1317059615003407136,
+          "trial": 0,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-0",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 1317059615003407136,
+          "trial": 1,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-1",
+          "signal_shape_index": 1,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 2661297311023152050,
+          "trial": 2,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-2",
+          "signal_shape_index": 2,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 2661297311023152050,
+          "trial": 3,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-3",
+          "signal_shape_index": 3,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 8263965634605780399,
+          "trial": 4,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-4",
+          "signal_shape_index": 4,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 8263965634605780399,
+          "trial": 5,
+          "key_id": "two-35/key-2",
+          "input_id": "two-35/key-2/input-5",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "case_index": 1,
+          "trial": 0,
+          "position": 0,
+          "wall_ns": 149838167,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 0,
+          "position": 1,
+          "wall_ns": 155460833,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 1,
+          "position": 0,
+          "wall_ns": 157770792,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 1,
+          "position": 1,
+          "wall_ns": 151015500,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 2,
+          "position": 0,
+          "wall_ns": 162804708,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 2,
+          "position": 1,
+          "wall_ns": 151970667,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 3,
+          "position": 0,
+          "wall_ns": 152055041,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 3,
+          "position": 1,
+          "wall_ns": 156711834,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 4,
+          "position": 0,
+          "wall_ns": 154973542,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 4,
+          "position": 1,
+          "wall_ns": 146851042,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 5,
+          "position": 0,
+          "wall_ns": 150702917,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 5,
+          "position": 1,
+          "wall_ns": 161676917,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        }
+      ]
+    },
+    {
+      "name": "two-35",
+      "key_id": "two-35/key-3",
+      "common_exact_p": [
+        34357116929,
+        34356068353
+      ],
+      "common_exact_log2_qp": 852.0000014184808,
+      "key_generation_wall_ns": 770079583,
+      "post_validation_heap_live_bytes": 343050808,
+      "cases": [
+        {
+          "policy": "contiguous",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 15,
+          "active_key_coefficient_bytes": 149422080,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 323,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 238,
+            "digit_p_forward": 30,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9895936,
+          "external_product_coefficient_multiplies": 18677760,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 163,
+          "deterministic_coefficient_bound_exact": "25947278373816430796357633/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "3303413250317553855954944/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-3/input-0",
+              "total": {
+                "max_absolute": 2.961468236500351e-7,
+                "rms": 1.247552433702632e-7,
+                "max_relative": 0.000003389498423811832,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.9418034648141847e-7,
+                "rms": 1.25960302276448e-7,
+                "max_relative": 0.0000033996779575593046,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-1",
+              "total": {
+                "max_absolute": 3.429279996195603e-7,
+                "rms": 1.4175346616262385e-7,
+                "max_relative": 2.5524917262076723e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.4225681752523226e-7,
+                "rms": 1.432512176680222e-7,
+                "max_relative": 2.5474959734351617e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-2",
+              "total": {
+                "max_absolute": 2.7893661860838877e-7,
+                "rms": 1.374358618444988e-7,
+                "max_relative": 4.145065542022029e-8,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 2.8070543404888024e-7,
+                "rms": 1.3746949009308837e-7,
+                "max_relative": 3.9851945383773646e-8,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-3",
+              "total": {
+                "max_absolute": 2.686070426577904e-7,
+                "rms": 1.3344764645398632e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.681577540231987e-7,
+                "rms": 1.3434065848714313e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-4",
+              "total": {
+                "max_absolute": 2.687315130048546e-7,
+                "rms": 1.4466176921024563e-7,
+                "max_relative": 2.1707927162126842e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.662376051666848e-7,
+                "rms": 1.4474577583255186e-7,
+                "max_relative": 2.150647115399249e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-5",
+              "total": {
+                "max_absolute": 2.9641842344199127e-7,
+                "rms": 1.6921199982827574e-7,
+                "max_relative": 0.000002170687095075726,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.038564161703468e-7,
+                "rms": 1.6671259402955515e-7,
+                "max_relative": 0.0000020027510767364567,
+                "relative_slots": 32
+              }
+            }
+          ]
+        },
+        {
+          "policy": "indexed",
+          "mode": "division-reuse-and-keep-q-ntt",
+          "group_q_indices": [
+            [
+              0
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ],
+            [
+              14
+            ],
+            [
+              15
+            ],
+            [
+              16
+            ]
+          ],
+          "active_rows": 14,
+          "active_key_coefficient_bytes": 139460608,
+          "shared_bank_coefficient_bytes": 179306496,
+          "shared_bank_serialized_row_bytes": 179312544,
+          "scratch_coefficient_bytes": 23855104,
+          "static_forward_and_inverse_ntt_limbs": 304,
+          "observed_single_switch_limb_trace": {
+            "input_q_inverse": 17,
+            "digit_q_forward": 221,
+            "digit_p_forward": 28,
+            "lower_p_inverse": 4,
+            "lower_q_inverse": 0,
+            "lower_q_forward": 34
+          },
+          "digit_and_lowering_lift_coordinates": 9273344,
+          "external_product_coefficient_multiplies": 17432576,
+          "scale_and_lowering_coefficient_multiplies": 1671168,
+          "max_incremental_coefficient_error": 199,
+          "deterministic_coefficient_bound_exact": "37812037748363612290957313/2360750915249474895874",
+          "digit_term_coefficient_bound_exact": "9235792937591144603254784/1180375457624737447937",
+          "input_checks": [
+            {
+              "input_id": "two-35/key-3/input-0",
+              "total": {
+                "max_absolute": 3.0267129319247784e-7,
+                "rms": 1.6736488822836004e-7,
+                "max_relative": 0.000001852784604656738,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.939641064818201e-7,
+                "rms": 1.6766651809654083e-7,
+                "max_relative": 0.0000018319620584006085,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-1",
+              "total": {
+                "max_absolute": 2.8343961874135817e-7,
+                "rms": 1.5310423135013966e-7,
+                "max_relative": 2.1097060680941475e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 2.821074623396269e-7,
+                "rms": 1.5163407369412282e-7,
+                "max_relative": 2.0997905293926732e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-2",
+              "total": {
+                "max_absolute": 3.4497803151735466e-7,
+                "rms": 1.5278219571311528e-7,
+                "max_relative": 1.676204078002399e-7,
+                "relative_slots": 1
+              },
+              "incremental": {
+                "max_absolute": 3.5600156347291466e-7,
+                "rms": 1.5467106315768803e-7,
+                "max_relative": 1.6588238411412267e-7,
+                "relative_slots": 1
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-3",
+              "total": {
+                "max_absolute": 2.714139010364665e-7,
+                "rms": 1.458923308754986e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              },
+              "incremental": {
+                "max_absolute": 2.6932413249559896e-7,
+                "rms": 1.4446911608096366e-7,
+                "max_relative": 0,
+                "relative_slots": 0
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-4",
+              "total": {
+                "max_absolute": 3.3318669797799495e-7,
+                "rms": 1.6332400353224376e-7,
+                "max_relative": 2.6914567964960666e-7,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.545069552495459e-7,
+                "rms": 1.6704978058007236e-7,
+                "max_relative": 2.863680183028611e-7,
+                "relative_slots": 32
+              }
+            },
+            {
+              "input_id": "two-35/key-3/input-5",
+              "total": {
+                "max_absolute": 3.6073770398575065e-7,
+                "rms": 1.7574324320134515e-7,
+                "max_relative": 0.000003879666362448355,
+                "relative_slots": 32
+              },
+              "incremental": {
+                "max_absolute": 3.4786781619773007e-7,
+                "rms": 1.7471546962645217e-7,
+                "max_relative": 0.0000039119358752965365,
+                "relative_slots": 32
+              }
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "order_pair_seed": 5961446951210662546,
+          "trial": 0,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-0",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 5961446951210662546,
+          "trial": 1,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-1",
+          "signal_shape_index": 1,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 5810197237273835172,
+          "trial": 2,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-2",
+          "signal_shape_index": 2,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 5810197237273835172,
+          "trial": 3,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-3",
+          "signal_shape_index": 3,
+          "candidate_order": [
+            1,
+            0
+          ]
+        },
+        {
+          "order_pair_seed": 1567905927161245543,
+          "trial": 4,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-4",
+          "signal_shape_index": 4,
+          "candidate_order": [
+            0,
+            1
+          ]
+        },
+        {
+          "order_pair_seed": 1567905927161245543,
+          "trial": 5,
+          "key_id": "two-35/key-3",
+          "input_id": "two-35/key-3/input-5",
+          "signal_shape_index": 0,
+          "candidate_order": [
+            1,
+            0
+          ]
+        }
+      ],
+      "timings": [
+        {
+          "case_index": 0,
+          "trial": 0,
+          "position": 0,
+          "wall_ns": 155002959,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 0,
+          "position": 1,
+          "wall_ns": 150504000,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 1,
+          "position": 0,
+          "wall_ns": 153228959,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 1,
+          "position": 1,
+          "wall_ns": 161045625,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 2,
+          "position": 0,
+          "wall_ns": 162121791,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 2,
+          "position": 1,
+          "wall_ns": 151697959,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 3,
+          "position": 0,
+          "wall_ns": 151876000,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 3,
+          "position": 1,
+          "wall_ns": 162189209,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 4,
+          "position": 0,
+          "wall_ns": 160760417,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 4,
+          "position": 1,
+          "wall_ns": 151200791,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 1,
+          "trial": 5,
+          "position": 0,
+          "wall_ns": 151950959,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        },
+        {
+          "case_index": 0,
+          "trial": 5,
+          "position": 1,
+          "wall_ns": 155151167,
+          "allocated_bytes": 0,
+          "allocations": 0,
+          "gc_cycles": 0
+        }
+      ]
+    }
+  ]
+}

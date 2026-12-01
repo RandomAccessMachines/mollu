@@ -190,14 +190,19 @@ func makePrefixKeyBank(tb testing.TB, p rlwe.Parameters, source, target *rlwe.Se
 
 func makeIndexedPrefixBank(tb testing.TB, p rlwe.Parameters, source, target *rlwe.SecretKey, layouts ...[]groupedIndices) prefixKeyBank {
 	tb.Helper()
-	r := p.RingQP()
-	aux := r.RingP.ModulusAtLevel[p.MaxLevelP()]
-	cap := new(big.Int).Rsh(new(big.Int).Set(aux), 2)
-	q := p.Q()
 	prng, err := sampling.NewPRNG()
 	prng = must(tb, prng, err)
 	errPRNG, err := sampling.NewPRNG()
 	errPRNG = must(tb, errPRNG, err)
+	return makeIndexedPrefixBankWithPRNG(tb, p, source, target, prng, errPRNG, layouts...)
+}
+
+func makeIndexedPrefixBankWithPRNG(tb testing.TB, p rlwe.Parameters, source, target *rlwe.SecretKey, prng, errPRNG sampling.PRNG, layouts ...[]groupedIndices) prefixKeyBank {
+	tb.Helper()
+	r := p.RingQP()
+	aux := r.RingP.ModulusAtLevel[p.MaxLevelP()]
+	cap := new(big.Int).Rsh(new(big.Int).Set(aux), 2)
+	q := p.Q()
 	masks := ringqp.NewUniformSampler(prng, *r)
 	errors, err := ring.NewSampler(errPRNG, r.RingQ, p.Xe(), false)
 	errors = must(tb, errors, err)
@@ -269,6 +274,20 @@ type prefixSwitch struct {
 	acc              [2]ringqp.Poly
 	aux, inverse     []uint64
 	lower            mixedRadixLift
+	trace            *prefixTransformTrace
+}
+
+type prefixTransformTrace struct {
+	InputQInverse int `json:"input_q_inverse"`
+	DigitQForward int `json:"digit_q_forward"`
+	DigitPForward int `json:"digit_p_forward"`
+	LowerPInverse int `json:"lower_p_inverse"`
+	LowerQInverse int `json:"lower_q_inverse"`
+	LowerQForward int `json:"lower_q_forward"`
+}
+
+func (t prefixTransformTrace) total() int {
+	return t.InputQInverse + t.DigitQForward + t.DigitPForward + t.LowerPInverse + t.LowerQInverse + t.LowerQForward
 }
 
 func (k prefixKeyBank) prepare(tb testing.TB, level int, ends []int) *prefixSwitch {
@@ -348,7 +367,11 @@ func (m mixedRadixLift) run(mode prefixMode, in, out ring.Poly) {
 
 func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 	r := s.r
+	qLimbs, pLimbs := s.level+1, r.RingP.Level()+1
 	r.RingQ.INTT(in.Value[1], s.coeff)
+	if s.trace != nil {
+		s.trace.InputQInverse += qLimbs
+	}
 	for l, q := range r.RingQ.SubRings[:s.level+1] {
 		q.MulScalarMontgomery(in.Value[0].Coeffs[l], s.aux[l], s.acc[0].Q.Coeffs[l])
 	}
@@ -362,12 +385,21 @@ func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 				copy(s.digit.Q.Coeffs[l], s.coeff.Coeffs[l])
 			}
 			r.NTT(s.digit, s.digit)
+			if s.trace != nil {
+				s.trace.DigitQForward += qLimbs
+			}
 		} else {
 			for _, l := range g.complement {
 				q := r.RingQ.SubRings[l]
 				q.NTT(s.digit.Q.Coeffs[l], s.digit.Q.Coeffs[l])
 			}
 			r.RingP.NTT(s.digit.P, s.digit.P)
+			if s.trace != nil {
+				s.trace.DigitQForward += len(g.complement)
+			}
+		}
+		if s.trace != nil {
+			s.trace.DigitPForward += pLimbs
 		}
 		for j, a := range s.acc {
 			for l, q := range r.RingQ.SubRings[:s.level+1] {
@@ -382,8 +414,14 @@ func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 	}
 	for j, a := range s.acc {
 		r.RingP.INTT(a.P, a.P)
+		if s.trace != nil {
+			s.trace.LowerPInverse += pLimbs
+		}
 		if mode < prefixKeepQ {
 			r.RingQ.INTT(a.Q, a.Q)
+			if s.trace != nil {
+				s.trace.LowerQInverse += qLimbs
+			}
 		}
 		s.lower.run(mode, a.P, s.remainder)
 		if mode >= prefixKeepQ {
@@ -394,6 +432,9 @@ func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 		}
 		if mode < prefixKeepQ {
 			r.RingQ.NTT(out.Value[j], out.Value[j])
+		}
+		if s.trace != nil {
+			s.trace.LowerQForward += qLimbs
 		}
 	}
 	*out.MetaData = *in.MetaData
@@ -556,20 +597,24 @@ func prefixCoefficientError(tb testing.TB, p ckks.Parameters, in, out *rlwe.Ciph
 
 func prefixBound(tb testing.TB, s *prefixSwitch, params ckks.Parameters, observed uint64) {
 	tb.Helper()
+	_, bound := prefixBounds(s, params.Parameters)
+	if bound.Cmp(new(big.Rat).SetInt(new(big.Int).SetUint64(observed))) < 0 {
+		tb.Fatalf("prefix %d error %d exceeds exact bound %v", s.level+1, observed, bound)
+	}
+}
+
+func prefixBounds(s *prefixSwitch, params rlwe.Parameters) (digit, bound *big.Rat) {
 	pl := params.MaxLevelP()
 	P := params.RingP().ModulusAtLevel[pl]
-	twice := new(big.Int).SetUint64(2 * observed)
-	twice.Mul(twice, P)
-	ideal := new(big.Int).Mul(P, big.NewInt(int64(1+params.N()/2)))
+	ideal := new(big.Int)
 	for _, g := range s.groups {
 		pair := g.lift.exact
 		prod := new(big.Int).Lsh(new(big.Int).SetUint64(pair.hi), 64)
 		prod.Add(prod, new(big.Int).SetUint64(pair.lo)).Sub(prod, big.NewInt(1))
 		ideal.Add(ideal, prod.Mul(prod, new(big.Int).SetUint64(g.row.errorL1)))
 	}
-	if twice.Cmp(ideal) > 0 {
-		tb.Fatalf("prefix %d error %d exceeds exact bound %v/(2P)", s.level+1, observed, ideal)
-	}
+	digit = new(big.Rat).SetFrac(ideal, new(big.Int).Lsh(new(big.Int).Set(P), 1))
+	return digit, new(big.Rat).Add(digit, big.NewRat(int64(1+params.N()/2), 2))
 }
 
 func TestOptimizedGroupedSwitchPrefixes(t *testing.T) {

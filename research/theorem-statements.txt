@@ -1,0 +1,99 @@
+Mollu.Affine.matrix_noncentral_counterexample :
+  ∃ (s : Matrix (Fin 2) (Fin 2) (ZMod 31)) (r : Matrix (Fin 2) (Fin 2) (ZMod 31)), s * r ≠ r * s
+Mollu.Affine.phase_leftMul.{u_1} {R : Type u_1} [Semiring R] (s p : R) (c : Mollu.Affine R) :
+  Mollu.Affine.phase s (Mollu.Affine.leftMul p c) = p * Mollu.Affine.phase s c
+Mollu.Affine.phase_map.{u_1, u_2} {R : Type u_1} [Semiring R] {S : Type u_2} [Semiring S] (f : R →+* S) (s : R)
+  (c : Mollu.Affine R) : Mollu.Affine.phase (f s) (Mollu.Affine.map f c) = f (Mollu.Affine.phase s c)
+Mollu.Affine.phase_mul_iff_central.{u_1} {R : Type u_1} [Semiring R] (s : R) :
+  (∀ (a b : Mollu.Affine R), Mollu.Affine.convolutionPhase s a b = Mollu.Affine.phase s a * Mollu.Affine.phase s b) ↔
+    ∀ (r : R), s * r = r * s
+Mollu.Affine.phase_rightMul_conjugated.{u_1} {R : Type u_1} [Semiring R] (s : R) (p : Rˣ) (c : Mollu.Affine R) :
+  Mollu.Affine.phase (↑p⁻¹ * s * ↑p) (Mollu.Affine.rightMul (↑p) c) = Mollu.Affine.phase s c * ↑p
+Mollu.Diagonal.apply_compose.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G] [Semiring R]
+  (a t : Mollu.Diagonal.Table G R) (x : G → R) (i : G) :
+  Mollu.Diagonal.apply (Mollu.Diagonal.compose a t) x i = Mollu.Diagonal.apply a (Mollu.Diagonal.apply t x) i
+Mollu.Diagonal.apply_error_le.{u_1} {G : Type u_1} [Fintype G] [AddCommGroup G] (a : Mollu.Diagonal.Table G ℝ)
+  (x y : G → ℝ) (ε : ℝ) (inputError : ∀ (i : G), |x i - y i| ≤ ε) (i : G) :
+  |Mollu.Diagonal.apply a x i - Mollu.Diagonal.apply a y i| ≤ Mollu.Diagonal.rowGain a i * ε
+Mollu.Diagonal.apply_grouped.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G] [Semiring R]
+  [DecidableEq G] (a : Mollu.Diagonal.Table G R) (x : G → R) (baby giant : G → G)
+  (split : ∀ (k : G), giant k + baby k = k) (i : G) :
+  Mollu.Diagonal.grouped a x baby giant i = Mollu.Diagonal.apply a x i
+Mollu.Diagonal.apply_rebased.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G] [Semiring R]
+  [DecidableEq G] (a : Mollu.Diagonal.Table G R) (x : G → R) (baby giant : G → G)
+  (split : ∀ (k : G), giant k + baby k = k) (δ i : G) :
+  Mollu.Diagonal.grouped a x (fun (k : G) => baby k + δ) (fun (k : G) => giant k - δ) i = Mollu.Diagonal.apply a x i
+Mollu.Diagonal.card_fresh_keys.{u_1} {G : Type u_1} [DecidableEq G] (baby giant known : Finset G) :
+  ((baby ∪ giant) \ known).card + (baby ∩ known).card + (giant ∩ known).card + ((baby ∩ giant) \ known).card =
+    baby.card + giant.card
+Mollu.Diagonal.card_le_rotation_capacity.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (s baby giant : Finset G)
+  (h : s ⊆ Mollu.Diagonal.sumset baby giant) : s.card ≤ ((baby.erase 0).card + 1) * ((giant.erase 0).card + 1)
+Mollu.Diagonal.card_le_two_set_capacity.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (s baby giant : Finset G)
+  (h : s ⊆ Mollu.Diagonal.sumset baby giant) : s.card ≤ baby.card * giant.card
+Mollu.Diagonal.compose_support_eq_of_unique.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G]
+  [Semiring R] [DecidableEq G] (a t : Mollu.Diagonal.Table G R)
+  (unique :
+    ∀ u ∈ Mollu.Diagonal.support a,
+      ∀ v ∈ Mollu.Diagonal.support t,
+        ∀ u' ∈ Mollu.Diagonal.support a, ∀ v' ∈ Mollu.Diagonal.support t, u + v = u' + v' → u = u')
+  (overlap : ∀ u ∈ Mollu.Diagonal.support a, ∀ v ∈ Mollu.Diagonal.support t, ∃ (i : G), a u i * t v (i + u) ≠ 0) :
+  Mollu.Diagonal.support (Mollu.Diagonal.compose a t) =
+    Mollu.Diagonal.sumset (Mollu.Diagonal.support a) (Mollu.Diagonal.support t)
+Mollu.Diagonal.compose_support_subset.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G] [Semiring R]
+  [DecidableEq G] (a t : Mollu.Diagonal.Table G R) :
+  Mollu.Diagonal.support (Mollu.Diagonal.compose a t) ⊆
+    Mollu.Diagonal.sumset (Mollu.Diagonal.support a) (Mollu.Diagonal.support t)
+Mollu.Diagonal.compose_supported_on_subgroup.{u_1, u_2} {G : Type u_1} {R : Type u_2} [Fintype G] [AddCommGroup G]
+  [Semiring R] [DecidableEq G] (a t : Mollu.Diagonal.Table G R) (h : AddSubgroup G)
+  (ha : ∀ k ∈ Mollu.Diagonal.support a, k ∈ h) (ht : ∀ k ∈ Mollu.Diagonal.support t, k ∈ h) (k : G) :
+  k ∈ Mollu.Diagonal.support (Mollu.Diagonal.compose a t) → k ∈ h
+Mollu.Diagonal.fusion_error_le.{u_1} {G : Type u_1} [Fintype G] [AddCommGroup G] (a t : Mollu.Diagonal.Table G ℝ)
+  (observed ideal perturbation : G → ℝ) (ε η : ℝ) (inputError : ∀ (i : G), |observed i - ideal i| ≤ ε)
+  (localError : ∀ (i : G), |perturbation i| ≤ η) (i : G) :
+  |Mollu.Diagonal.apply (Mollu.Diagonal.compose a t) observed i + perturbation i -
+        Mollu.Diagonal.apply a (Mollu.Diagonal.apply t ideal) i| ≤
+    Mollu.Diagonal.rowGain (Mollu.Diagonal.compose a t) i * ε + η
+Mollu.KeySwitch.phase_switch.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semiring R] [Fintype I] (source target : R)
+  (c : Mollu.Affine R) (digits gadget errors : I → R) (rows : I → Mollu.Affine R)
+  (expand : ∑ i : I, digits i * gadget i = c.linear)
+  (row_phase : ∀ (i : I), Mollu.Affine.phase target (rows i) = gadget i * source + errors i) :
+  Mollu.Affine.phase target (Mollu.KeySwitch.switch c digits rows) =
+    Mollu.Affine.phase source c + ∑ i : I, digits i * errors i
+Mollu.MaskGame.balanced_challenge_count (mask : ℤ × ℤ) :
+  {draw : Mollu.MaskGame.Outcome | Mollu.MaskGame.wins mask draw = true}.card = 1377 ∧
+    Fintype.card Mollu.MaskGame.Outcome = 1458
+Mollu.MaskGame.extract_observed (mask : ℤ × ℤ) (draw : Mollu.MaskGame.Outcome) :
+  Mollu.MaskGame.extract (Mollu.MaskGame.observed mask draw) = Mollu.MaskGame.payload draw.1.1 draw.1.2
+Mollu.MaskReuse.centered_bounded_digit (q d M E t e : ℤ) (hd : 0 ≤ d) (hM : -M ≤ t ∧ t ≤ M)
+  (hE : -2 * E ≤ e ∧ e ≤ 2 * E) (odd : q % 2 = 1) (hq : 2 * (d * M + 2 * E) < q) :
+  Mollu.MaskReuse.centered q (d * t + e) = d * t + e
+Mollu.MaskReuse.centered_exact (q z : ℤ) (hz : -q < 2 * z ∧ 2 * z < q) : Mollu.MaskReuse.centered q z = z
+Mollu.MaskReuse.difference.{u_1} {R : Type u_1} [CommRing R] (a s base t e₀ e₁ : R) :
+  Mollu.MaskReuse.row a s base t e₁ - Mollu.MaskReuse.row a s 1 t e₀ = (base - 1) * t + e₁ - e₀
+Mollu.MaskReuse.recover_residues (q d M E masked t e₀ e₁ : ℤ) (target : -M ≤ t ∧ t ≤ M)
+  (noise : -2 * E ≤ e₁ - e₀ ∧ e₁ - e₀ ≤ 2 * E) (odd : q % 2 = 1) (noWrap : 2 * (d * M + 2 * E) < q) (gap : 4 * E < d) :
+  Mollu.MaskReuse.recover q d ((-masked + t + e₀) % q) ((-masked + (d + 1) * t + e₁) % q) = t
+Mollu.MaskReuse.round_bounded_digit (d E t e : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E) :
+  (d * t + e + d / 2) / d = t
+Mollu.MaskReuse.unique_bounded_digit (d E z t u e f : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E)
+  (hf : -2 * E ≤ f ∧ f ≤ 2 * E) (ht : d * t + e = z) (hu : d * u + f = z) : t = u
+Mollu.Precision.Step.monotone (step : Mollu.Precision.Step) {a b : ℕ} (h : a ≤ b) : step.apply a ≤ step.apply b
+Mollu.Precision.Step.then_apply (first next : Mollu.Precision.Step) (incoming : ℕ) :
+  (first.then next).apply incoming = next.apply (first.apply incoming)
+Mollu.Precision.envelope_correct (steps : List Mollu.Precision.Step) (incoming : ℕ) :
+  (Mollu.Precision.envelope steps).apply incoming =
+    List.foldl (fun (e : ℕ) (stage : Mollu.Precision.Step) => stage.apply e) incoming steps
+Mollu.Precision.fits_iff_allowance (request : Mollu.Precision.Request) (mode : Mollu.Precision.Mode) :
+  Mollu.Precision.Fits request mode ↔ Mollu.Precision.AllowanceFits request mode
+Mollu.Precision.select_correct (request : Mollu.Precision.Request) (catalog : List Mollu.Precision.Mode) :
+  match Mollu.Precision.select request catalog with
+  | none => ∀ mode ∈ catalog, ¬Mollu.Precision.Fits request mode
+  | some mode =>
+    mode ∈ catalog ∧
+      Mollu.Precision.Fits request mode ∧ ∀ other ∈ catalog, Mollu.Precision.Fits request other → mode.cost ≤ other.cost
+Mollu.Precision.trace_bounded {steps : List Mollu.Precision.Step} {current final incoming : ℕ}
+  (trace : Mollu.Precision.Trace steps current final) (bound : current ≤ incoming) :
+  final ≤ (Mollu.Precision.envelope steps).apply incoming
+Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
+  (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
+Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k

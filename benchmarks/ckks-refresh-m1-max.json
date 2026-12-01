@@ -1,0 +1,217 @@
+{
+  "host": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "pkg": "mollu/experiments/ckks",
+    "cpu": "Apple M1 Max"
+  },
+  "security": "Unestimated deliberately small profile, shared by both paths",
+  "reduction": "Median of repeated Go ns/op sample means. The ranges are sample means.",
+  "profile": {
+    "ring_degree": 256,
+    "Q": [
+      4503599627366401,
+      549755809793,
+      549755804161,
+      549755829761,
+      549755792897,
+      549755838977,
+      549755785729,
+      1152921504606844417,
+      1152921504606830593,
+      1152921504606827009,
+      1152921504606877697,
+      1152921504606815233,
+      1152921504606894593,
+      1152921504606798337,
+      1152921504606796289,
+      72057594037934081,
+      72057594037941761,
+      72057594037913089,
+      72057594037948417
+    ],
+    "P": [
+      1152921504606902273,
+      1152921504606791681,
+      1152921504606904321
+    ],
+    "bootstrap_depth": 15,
+    "normalized_level": 2,
+    "fused_level_before_normalization": 3
+  },
+  "correctness": {
+    "repetitions_per_shape": 10,
+    "profiles_per_repetition": 4,
+    "tolerance": 1e-05,
+    "worst_absolute_errors": {
+      "aligned": {
+        "separate_full": 2.8559923090389112e-06,
+        "fused_full": 2.855838947443647e-06,
+        "separate_tail": 2.8559923090389112e-06,
+        "fused_tail": 2.855838947443647e-06,
+        "fused_retained": 2.855838947443647e-06
+      },
+      "expanding": {
+        "separate_full": 2.966776008334196e-07,
+        "fused_full": 2.966065878751924e-07,
+        "separate_tail": 2.966776008334196e-07,
+        "fused_tail": 2.966065878751924e-07,
+        "fused_retained": 2.966065878751924e-07
+      }
+    }
+  },
+  "measurements": {
+    "aligned/full/separate": {
+      "ns/op": 16335628.0,
+      "allocated_eval_key_B": 10146237.0,
+      "max_slot_error_x1e9": 5.559,
+      "required_galois_B": 8870624.0,
+      "required_galois_keys": 14.0,
+      "suffix_mask_coeff_B": 192512.0,
+      "suffix_masks/op": 10.0,
+      "suffix_rotations/op": 5.0,
+      "B/op": 3934749.0,
+      "allocs/op": 39155.0,
+      "iterations": 25,
+      "timed_samples": 7,
+      "ns/op_range": [
+        16256198.0,
+        16425957.0
+      ],
+      "useful_slots/s": 7835.633867274647
+    },
+    "aligned/full/fused": {
+      "ns/op": 16079065.0,
+      "allocated_eval_key_B": 10146237.0,
+      "max_slot_error_x1e9": 5.574,
+      "required_galois_B": 8870624.0,
+      "required_galois_keys": 14.0,
+      "suffix_mask_coeff_B": 163840.0,
+      "suffix_masks/op": 8.0,
+      "suffix_rotations/op": 4.0,
+      "B/op": 3901123.0,
+      "allocs/op": 38729.0,
+      "iterations": 25,
+      "timed_samples": 7,
+      "ns/op_range": [
+        16010662.0,
+        16326933.0
+      ],
+      "useful_slots/s": 7960.661891720694
+    },
+    "aligned/tail/separate": {
+      "ns/op": 1425056.0,
+      "allocated_eval_key_B": 10146237.0,
+      "max_slot_error_x1e9": 5.559,
+      "required_galois_B": 8870624.0,
+      "required_galois_keys": 14.0,
+      "suffix_mask_coeff_B": 192512.0,
+      "suffix_masks/op": 10.0,
+      "suffix_rotations/op": 5.0,
+      "B/op": 291008.0,
+      "allocs/op": 3771.0,
+      "iterations": 291,
+      "timed_samples": 7,
+      "ns/op_range": [
+        1420539.0,
+        1459655.0
+      ],
+      "useful_slots/s": 89821.03159454787
+    },
+    "aligned/tail/fused": {
+      "ns/op": 1281417.0,
+      "allocated_eval_key_B": 10146237.0,
+      "max_slot_error_x1e9": 5.574,
+      "required_galois_B": 8870624.0,
+      "required_galois_keys": 14.0,
+      "suffix_mask_coeff_B": 163840.0,
+      "suffix_masks/op": 8.0,
+      "suffix_rotations/op": 4.0,
+      "B/op": 257756.0,
+      "allocs/op": 3346.0,
+      "iterations": 326,
+      "timed_samples": 7,
+      "ns/op_range": [
+        1278881.0,
+        1299286.0
+      ],
+      "useful_slots/s": 99889.41929130018
+    },
+    "expanding/full/separate": {
+      "ns/op": 16561481.0,
+      "allocated_eval_key_B": 17749725.0,
+      "max_slot_error_x1e9": 2.183,
+      "required_galois_B": 9504240.0,
+      "required_galois_keys": 15.0,
+      "suffix_mask_coeff_B": 393216.0,
+      "suffix_masks/op": 24.0,
+      "suffix_rotations/op": 10.0,
+      "B/op": 4034887.0,
+      "allocs/op": 39620.0,
+      "iterations": 24,
+      "timed_samples": 7,
+      "ns/op_range": [
+        16470353.0,
+        16822400.0
+      ],
+      "useful_slots/s": 7728.777396176103
+    },
+    "expanding/full/fused": {
+      "ns/op": 17584523.0,
+      "allocated_eval_key_B": 17749725.0,
+      "max_slot_error_x1e9": 1.957,
+      "required_galois_B": 15840400.0,
+      "required_galois_keys": 25.0,
+      "suffix_mask_coeff_B": 2621440.0,
+      "suffix_masks/op": 128.0,
+      "suffix_rotations/op": 22.0,
+      "B/op": 4195946.0,
+      "allocs/op": 41519.0,
+      "iterations": 22,
+      "timed_samples": 7,
+      "ns/op_range": [
+        17427503.0,
+        18322107.0
+      ],
+      "useful_slots/s": 7279.1283562255285
+    },
+    "expanding/tail/separate": {
+      "ns/op": 1710192.0,
+      "allocated_eval_key_B": 17749725.0,
+      "max_slot_error_x1e9": 2.183,
+      "required_galois_B": 9504240.0,
+      "required_galois_keys": 15.0,
+      "suffix_mask_coeff_B": 393216.0,
+      "suffix_masks/op": 24.0,
+      "suffix_rotations/op": 10.0,
+      "B/op": 395248.0,
+      "allocs/op": 4242.0,
+      "iterations": 247,
+      "timed_samples": 7,
+      "ns/op_range": [
+        1623434.0,
+        1769043.0
+      ],
+      "useful_slots/s": 74845.39747583897
+    },
+    "expanding/tail/fused": {
+      "ns/op": 2777633.0,
+      "allocated_eval_key_B": 17749725.0,
+      "max_slot_error_x1e9": 1.957,
+      "required_galois_B": 15840400.0,
+      "required_galois_keys": 25.0,
+      "suffix_mask_coeff_B": 2621440.0,
+      "suffix_masks/op": 128.0,
+      "suffix_rotations/op": 22.0,
+      "B/op": 557177.0,
+      "allocs/op": 6142.0,
+      "iterations": 150,
+      "timed_samples": 7,
+      "ns/op_range": [
+        2757113.0,
+        2843550.0
+      ],
+      "useful_slots/s": 46082.401814782585
+    }
+  }
+}

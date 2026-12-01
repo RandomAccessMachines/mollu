@@ -1,0 +1,57 @@
+{
+  "foundational_axioms": ["Classical.choice", "Quot.sound", "propext"],
+  "installed_project_axioms": [],
+  "installed_cryptographic_axioms": [],
+  "assumptions": {
+    "ALG-01": {
+      "scope": "Exact cyclic diagonal and grouping identities",
+      "statement": "A finite additive commutative offset group and semiring coefficients. The selected subgroup and unique-overlap hypotheses are explicit inputs to their respective theorems.",
+      "nonvacuity": "Executable ZMod 16 slots with nonconstant ZMod 31 masks, including exact cancellation and aligned support witnesses."
+    },
+    "ALG-02": {
+      "scope": "Matrix phase actions and constant-coefficient contraction",
+      "statement": "A unital semiring. The right action requires a unit P and evaluation under P⁻¹sP. The contraction uses Fin d and separately reindexed reciprocal-axis coefficients.",
+      "nonvacuity": "Matrix units over ZMod 31 witness noncentrality. The contraction is exercised on rectangular finite arrays."
+    },
+    "ALG-03": {
+      "scope": "Gadget-switching phase identity",
+      "statement": "The supplied digits exactly expand the original linear coefficient. Every row has the specified target-key phase including its error.",
+      "nonvacuity": "A one-digit gadget 1 with digit equal to the coefficient and a row (source,0) with zero error is an immediate instance."
+    },
+    "NUM-01": {
+      "scope": "Conditional real affine transform perturbation",
+      "statement": "Incoming differences and local perturbations satisfy the stated uniform bounds in real slot units.",
+      "nonvacuity": "Identical inputs and zero perturbation satisfy zero bounds. Nonzero inputs and errors in a finite slot group can satisfy positive bounds."
+    },
+    "NUM-02": {
+      "scope": "Public deterministic precision planner",
+      "statement": "Nonnegative integer quantities in fixed units, rounded-up gains and local bounds on public domains. Refresh mode error is additive and the mode's depth and cost are declared.",
+      "nonvacuity": "Four executable requests produce selected costs 5, 9, 12 and infeasibility."
+    },
+    "SEC-01": {
+      "scope": "Conditions for any future CKKS security claim",
+      "statement": "The base CKKS parameters, exact joint evaluation-key distribution, and any decryption exposure require an appropriate RLWE and key-dependent-message analysis.",
+      "status": "Open. Fixed-key public postprocessing preserves the base game's indistinguishability if the base game has already been proved with that key exposure."
+    },
+    "SEC-02": {
+      "scope": "Matrix secrets and switching",
+      "statement": "A related-key reduction is needed if users are given switching or re-encryption material for a public conjugated secret. GL has its own multivariate RLWE instantiation and switching assumptions.",
+      "status": "Open for the experimental affine representation."
+    },
+    "SEC-03": {
+      "scope": "Public schedules and metadata",
+      "statement": "The planner only receives public application bounds, fixed shape and a declared catalog. Refresh choices become observable through level, keys, timing and access patterns.",
+      "status": "A deterministic functional model. Side-channel security and decryption exposure are open."
+    },
+    "SEC-04": {
+      "scope": "Rejected shared-mask model",
+      "statement": "The same mask is used for both rows. With t bounded by M per coefficient and each error bounded by E, use d = B−1 > 4E and odd q > 2(dM+2E) for exact rounding recovery.",
+      "nonvacuity": "q=31, B=7, M=2, E=1 satisfy both strict inequalities. The Lean challenge models a uniform bit, ternary secret and two independent ternary errors. The CPU reference enumerates all secret and error vectors."
+    },
+    "EXP-01": {
+      "scope": "Equivalent local timing workload",
+      "statement": "Two paths share the ring, secret, ciphertext input, complete key superset, scale, output semantics and level after normalization. The common toy profile has unestimated security.",
+      "nonvacuity": "Actual encrypted executions on CPU use full 128-slot packing, decoded complex outputs and the common 1e−5 threshold."
+    }
+  }
+}

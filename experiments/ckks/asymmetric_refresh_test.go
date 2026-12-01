@@ -46,6 +46,7 @@ type asymmetricSuffix struct {
 	ApplicationError  float64             `json:"abs_complex_application_error"`
 	RefreshErrors     *prefixComplexError `json:"refresh_complex_error_metrics,omitempty"`
 	ApplicationErrors *prefixComplexError `json:"application_complex_error_metrics,omitempty"`
+	ApplicationImag   float64             `json:"application_imaginary_residual_inf,omitempty"`
 	WithinTolerance   bool                `json:"within_application_tolerance"`
 	Error             string              `json:"execution_error,omitempty"`
 }
@@ -201,7 +202,8 @@ func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *
 	if err := recordStage(ct, start); err != nil {
 		return fmtErr(err), nil
 	}
-	if ct.Level() != 2 || math.Abs(math.Log2(ct.Scale.Float64())-31) > 1e-9 {
+	if ct.Level() != 2 || ct.LogSlots() != logSlots || ct.Degree() != 1 ||
+		!ct.IsNTT || ct.IsMontgomery || math.Abs(math.Log2(ct.Scale.Float64())-31) > 1e-9 {
 		return fmtErr(fmt.Errorf("unexpected output level %d, scale %g", ct.Level(), ct.Scale.Float64())), nil
 	}
 	clear, err = decodeAsymmetric(p, key, ct, logSlots, ct.Scale)
@@ -213,6 +215,9 @@ func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *
 		return fmtErr(err), nil
 	}
 	out.ApplicationError, out.ApplicationErrors = applicationErrors.Max, applicationErrors
+	for i, value := range clear {
+		out.ApplicationImag = max(out.ApplicationImag, math.Abs(imag(value-want[i])))
+	}
 	out.WithinTolerance = out.ApplicationError <= asymmetricTolerance
 	return out, ct
 }

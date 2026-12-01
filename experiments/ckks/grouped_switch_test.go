@@ -50,22 +50,8 @@ func newCenteredPair(r *ring.Ring) centeredPair {
 }
 
 func (c centeredPair) lift(in, out ring.Poly, target []uint64) {
-	for i, x0 := range in.Coeffs[0] {
-		hi, lo := uint64(0), x0
-		if c.q1 != 0 {
-			delta := (in.Coeffs[1][i] + c.q1 - x0%c.q1) % c.q1
-			digit := ring.MRed(delta, c.invMont, c.q1, c.red)
-			hi, lo = bits.Mul64(c.q0, digit)
-			var carry uint64
-			lo, carry = bits.Add64(lo, x0, 0)
-			hi += carry
-		}
-		negative := hi > c.halfHi || (hi == c.halfHi && lo > c.halfLo)
-		if negative {
-			var borrow uint64
-			lo, borrow = bits.Sub64(c.lo, lo, 0)
-			hi, _ = bits.Sub64(c.hi, hi, borrow)
-		}
+	for i := range in.Coeffs[0] {
+		hi, lo, negative := c.magnitude(in, i)
 		for l, q := range target {
 			residue := lo % q
 			if hi != 0 {
@@ -77,6 +63,26 @@ func (c centeredPair) lift(in, out ring.Poly, target []uint64) {
 			out.Coeffs[l][i] = residue
 		}
 	}
+}
+
+func (c centeredPair) magnitude(in ring.Poly, i int) (hi, lo uint64, negative bool) {
+	x0 := in.Coeffs[0][i]
+	lo = x0
+	if c.q1 != 0 {
+		delta := (in.Coeffs[1][i] + c.q1 - x0%c.q1) % c.q1
+		digit := ring.MRed(delta, c.invMont, c.q1, c.red)
+		hi, lo = bits.Mul64(c.q0, digit)
+		var carry uint64
+		lo, carry = bits.Add64(lo, x0, 0)
+		hi += carry
+	}
+	negative = hi > c.halfHi || (hi == c.halfHi && lo > c.halfLo)
+	if negative {
+		var borrow uint64
+		lo, borrow = bits.Sub64(c.lo, lo, 0)
+		hi, _ = bits.Sub64(c.hi, hi, borrow)
+	}
+	return
 }
 
 type switchGroup struct {

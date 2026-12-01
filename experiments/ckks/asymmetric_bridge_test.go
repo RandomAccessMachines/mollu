@@ -237,6 +237,7 @@ func asymmetricCoefficientNorm(q *ring.Ring, a ring.Poly) string {
 		if c.Cmp(half) > 0 {
 			c.Sub(m, c)
 		}
+		c.Abs(c)
 		if c.Cmp(worst) > 0 {
 			worst.Set(c)
 		}

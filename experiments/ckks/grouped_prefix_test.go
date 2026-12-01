@@ -366,6 +366,12 @@ func (m mixedRadixLift) run(mode prefixMode, in, out ring.Poly) {
 }
 
 func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
+	s.accumulate(in, mode)
+	s.lowerAccumulated(s.acc, out, mode)
+	*out.MetaData = *in.MetaData
+}
+
+func (s *prefixSwitch) accumulate(in *rlwe.Ciphertext, mode prefixMode) {
 	r := s.r
 	qLimbs, pLimbs := s.level+1, r.RingP.Level()+1
 	r.RingQ.INTT(in.Value[1], s.coeff)
@@ -412,7 +418,13 @@ func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 			r.RingP.MulCoeffsMontgomeryThenAdd(s.digit.P, g.row.row[j].P, a.P)
 		}
 	}
-	for j, a := range s.acc {
+}
+
+// Lowering consumes the P components. Q stays in the NTT domain in keep-Q mode.
+func (s *prefixSwitch) lowerAccumulated(acc [2]ringqp.Poly, out *rlwe.Ciphertext, mode prefixMode) {
+	r := s.r
+	qLimbs, pLimbs := s.level+1, r.RingP.Level()+1
+	for j, a := range acc {
 		r.RingP.INTT(a.P, a.P)
 		if s.trace != nil {
 			s.trace.LowerPInverse += pLimbs
@@ -437,7 +449,6 @@ func (s *prefixSwitch) apply(in, out *rlwe.Ciphertext, mode prefixMode) {
 			s.trace.LowerQForward += qLimbs
 		}
 	}
-	*out.MetaData = *in.MetaData
 }
 
 func (s *prefixSwitch) limbNTTs(mode prefixMode) int {

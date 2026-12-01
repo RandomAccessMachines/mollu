@@ -93,12 +93,25 @@ func (k *sparseReturnKernel) run(low *rlwe.Ciphertext, rows []sparseReturnRow) (
 	}
 	q.NTT(k.body, k.body)
 	r.NTT(k.digit, k.digit)
-	for j := range k.acc {
-		r.MulCoeffsMontgomery(k.digit, rows[0][j], k.acc[j])
-	}
-	for _, row := range rows[1:] {
+	if len(rows) == 1 {
 		for j := range k.acc {
-			r.MulCoeffsMontgomeryThenAdd(k.digit, row[j], k.acc[j])
+			r.MulCoeffsMontgomery(k.digit, rows[0][j], k.acc[j])
+		}
+	} else {
+		margin := min(k.params.QiOverflowMargin(k.params.MaxLevel()), k.params.PiOverflowMargin(k.params.MaxLevelP())) >> 1
+		if len(rows) > margin {
+			return nil, fmt.Errorf("too many return rows for the lazy accumulation margin %d", margin)
+		}
+		for j := range k.acc {
+			r.MulCoeffsMontgomeryLazy(k.digit, rows[0][j], k.acc[j])
+		}
+		for _, row := range rows[1:] {
+			for j := range k.acc {
+				r.MulCoeffsMontgomeryLazyThenAddLazy(k.digit, row[j], k.acc[j])
+			}
+		}
+		for j := range k.acc {
+			r.Reduce(k.acc[j], k.acc[j])
 		}
 	}
 	for j, part := range k.acc {

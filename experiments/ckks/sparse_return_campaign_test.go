@@ -95,6 +95,7 @@ type sparseReturnKeyBlock struct {
 }
 
 type sparseReturnCampaign struct {
+	Multirow     string                 `json:"multirow_accumulator"`
 	Version      string                 `json:"go_version"`
 	OS           string                 `json:"goos"`
 	Architecture string                 `json:"goarch"`
@@ -498,7 +499,8 @@ func TestSparseReturnDeploymentReference(t *testing.T) {
 		t.Fatal("use GOMAXPROCS=2 for the frozen deployment comparison")
 	}
 	report := sparseReturnCampaign{
-		Version: runtime.Version(), OS: runtime.GOOS, Architecture: runtime.GOARCH,
+		Multirow: "lazy Montgomery products with one final reduction",
+		Version:  runtime.Version(), OS: runtime.GOOS, Architecture: runtime.GOARCH,
 		Limit: runtime.GOMAXPROCS(0), LogN: 15, LogSlots: 7, Moduli: groupedSwitchQ,
 		SeedPolicy: "public asymmetricInput waveform and deterministic Williams arm order, independent fresh CSPRNG draws for keys and ciphertexts",
 		Sampler:    "Lattigo v6.2.0 default discrete Gaussian sigma 3.2 bound 19.2, uniform QP masks",

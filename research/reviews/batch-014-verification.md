@@ -27,7 +27,9 @@ belonged to a different revision. Prune FHE's current starting
 - Prune FHE's four opt-in encrypted checkpoint comparisons
   passed on macOS. The pinned weights and tokenizer digests were
   checked and the independent artifact/source audit reproduced the
-  held-out conclusions.
+  held-out conclusions. The complete Prune FHE Go race suite
+  (`GOMAXPROCS=2 go test -race -p=2 ./...`) also passed locally
+  for the coordinate-study tree at `0459df8`.
 
 [Declaration axioms](batch-014-axioms.json) · [Frozen signatures](../theorem-statements.txt) · [Independent review](batch-014-independent.md)
 

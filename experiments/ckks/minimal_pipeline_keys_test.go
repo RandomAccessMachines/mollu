@@ -1,0 +1,409 @@
+package refresh
+
+import (
+	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"math/big"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/tuneinsight/lattigo/v6/core/rlwe"
+	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
+)
+
+const (
+	pipelineQ0P0        = "q0-p0"
+	pipelineQAllP0      = "full-q-p0"
+	pipelineQAllP01     = "full-q-p0p1"
+	pipelineBridgeKind  = "low-switch"
+	pipelineReturnKind  = "aggregate-return"
+	pipelineNativeKind  = "native-galois"
+	pipelineGroupedKind = "exact-galois"
+	pipelineRelinKind   = "relinearization"
+)
+
+type pipelineUse struct {
+	Stage     string `json:"stage"`
+	Detail    string `json:"detail"`
+	LevelQMin int    `json:"level_q_min"`
+	LevelQMax int    `json:"level_q_max"`
+	LevelP    int    `json:"level_p"`
+}
+
+func atPipelineLevel(stage, detail string, q, p int) pipelineUse {
+	return pipelineUse{stage, detail, q, q, p}
+}
+
+type pipelineKey struct {
+	ID               string        `json:"id"`
+	Kind             string        `json:"kind"`
+	Basis            string        `json:"basis"`
+	Source           string        `json:"source"`
+	Target           string        `json:"target"`
+	Galois           uint64        `json:"galois,omitempty"`
+	Groups           [][]int       `json:"row_payload_q_indices"`
+	Rows             int           `json:"resident_rows"`
+	Consumes         []pipelineUse `json:"consumers"`
+	Format           string        `json:"format"`
+	CoefficientBytes int64         `json:"loaded_coefficient_bytes"`
+	SerializedBytes  int64         `json:"serialized_bytes"`
+	SHA256           string        `json:"material_sha256"`
+	GenerationNS     int64         `json:"generation_ns"`
+	AggregationNS    int64         `json:"aggregation_ns"`
+	SerializeNS      int64         `json:"serialization_and_hash_ns"`
+}
+
+type pipelineBasis struct {
+	Q  []uint64 `json:"q"`
+	P  []uint64 `json:"p"`
+	QP string   `json:"qp_decimal"`
+}
+
+type pipelineManifest struct {
+	Arm      string        `json:"arm"`
+	Layout   string        `json:"grouped_trace_layout,omitempty"`
+	LogN     int           `json:"log_n"`
+	LogSlots int           `json:"log_slots"`
+	Keys     []pipelineKey `json:"keys"`
+}
+
+func (p pipelineProfile) bases() map[string]pipelineBasis {
+	one := p.one.BootstrappingParameters
+	bases := map[string]pipelineBasis{
+		pipelineQ0P0:    {Q: one.Q()[:1], P: one.P()},
+		pipelineQAllP0:  {Q: one.Q(), P: one.P()},
+		pipelineQAllP01: {Q: one.Q(), P: asymmetricBases[3].p},
+	}
+	for name, basis := range bases {
+		product := big.NewInt(1)
+		for _, x := range slices.Concat(basis.Q, basis.P) {
+			product.Mul(product, new(big.Int).SetUint64(x))
+		}
+		basis.QP = product.String()
+		bases[name] = basis
+	}
+	return bases
+}
+
+func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) pipelineManifest {
+	t.Helper()
+	if arm != pipelineNative && arm != pipelineGrouped && arm != pipelineCrossed {
+		t.Fatalf("invalid deployment arm %q", arm)
+	}
+	if arm == pipelineNative {
+		layout = ""
+	}
+	one, r := p.one.BootstrappingParameters, p.returnParams(arm)
+	m := pipelineManifest{Arm: arm, Layout: layout, LogN: one.LogN(), LogSlots: p.logSlots}
+	appendKey := func(e pipelineKey) {
+		basis := p.bases()[e.Basis]
+		e.CoefficientBytes = int64(e.Rows * 2 * one.N() * 8 * (len(basis.Q) + len(basis.P)))
+		m.Keys = append(m.Keys, e)
+	}
+	appendKey(pipelineKey{
+		ID: "bridge", Kind: pipelineBridgeKind, Basis: pipelineQ0P0, Source: "dense", Target: "sparse",
+		Groups: [][]int{{0}}, Rows: 1, Consumes: []pipelineUse{atPipelineLevel("dense_to_sparse", "low bridge", 0, 0)}, Format: "lattigo-uncompressed-evk",
+	})
+	retBasis := pipelineQAllP0
+	if r.PCount() == 2 {
+		retBasis = pipelineQAllP01
+	}
+	appendKey(pipelineKey{
+		ID: "return-" + retBasis, Kind: pipelineReturnKind, Basis: retBasis, Source: "sparse", Target: "dense",
+		Groups: pipelinePartition(pipelineReturnEndpoints(t, r)), Rows: 1,
+		Consumes: []pipelineUse{atPipelineLevel("aggregate_return", "shared digit", r.MaxLevel(), r.MaxLevelP())}, Format: "summed-qp-ntt-montgomery-row",
+	})
+	nativeGroups := pipelinePartition(sparseReturnSingletons(one))
+	appendKey(pipelineKey{
+		ID: "relin", Kind: pipelineRelinKind, Basis: pipelineQAllP0, Source: "dense^2", Target: "dense",
+		Groups: nativeGroups, Rows: len(nativeGroups), Consumes: []pipelineUse{{"eval_mod", "consumed-stage interval", p.plan.stc.LevelQ, p.plan.mod1.LevelQ, 0}}, Format: "lattigo-uncompressed-evk",
+	})
+	uses := make(map[uint64][]pipelineUse)
+	for _, u := range p.plan.galoisUses() {
+		uses[u.GaloisElement] = append(uses[u.GaloisElement], atPipelineLevel(u.Consumer, u.Detail, u.LevelQ, 0))
+	}
+	if arm == pipelineNative {
+		for step, g := range p.gals {
+			uses[g] = append(uses[g], atPipelineLevel("trace", fmt.Sprintf("step_%d", step), one.MaxLevel(), 0))
+		}
+	}
+	for g, ops := range uses {
+		appendKey(pipelineKey{
+			ID: fmt.Sprintf("native-%d", g), Kind: pipelineNativeKind, Basis: pipelineQAllP0, Source: "dense",
+			Target: fmt.Sprintf("sigma_%d^-1(dense)", g), Galois: g, Groups: nativeGroups, Rows: len(nativeGroups),
+			Consumes: ops, Format: "lattigo-uncompressed-galois",
+		})
+	}
+	if arm != pipelineNative {
+		groups := pipelineGroupMembers(p.layout(t, layout))
+		for step, g := range p.gals {
+			appendKey(pipelineKey{
+				ID: fmt.Sprintf("grouped-%d", g), Kind: pipelineGroupedKind, Basis: pipelineQAllP01, Source: "dense",
+				Target: fmt.Sprintf("sigma_%d^-1(dense)", g), Galois: g, Groups: groups, Rows: len(groups),
+				Consumes: []pipelineUse{atPipelineLevel("trace", fmt.Sprintf("step_%d", step), p.two.MaxLevel(), p.two.MaxLevelP())}, Format: "indexed-qp-ntt-montgomery-rows",
+			})
+		}
+	}
+	slices.SortFunc(m.Keys, func(a, b pipelineKey) int {
+		if a.ID < b.ID {
+			return -1
+		}
+		if a.ID > b.ID {
+			return 1
+		}
+		return 0
+	})
+	return m
+}
+
+func (m pipelineManifest) validate(t testing.TB, p pipelineProfile) {
+	t.Helper()
+	expected := makePipelineManifest(t, p, m.Arm, m.Layout)
+	if m.LogN != expected.LogN || m.LogSlots != expected.LogSlots || m.Layout != expected.Layout ||
+		len(m.Keys) != len(expected.Keys) {
+		t.Fatalf("%s key manifest has wrong profile or incomplete closure", m.Arm)
+	}
+	for i, key := range m.Keys {
+		rawHash, err := hex.DecodeString(key.SHA256)
+		if err != nil || len(rawHash) != sha256.Size || key.SerializedBytes <= key.CoefficientBytes ||
+			(key.Kind != pipelineBridgeKind && key.GenerationNS <= 0) || key.SerializeNS <= 0 ||
+			(key.Kind == pipelineReturnKind && key.AggregationNS <= 0) {
+			t.Fatalf("%s key %s has incomplete material provenance", m.Arm, key.ID)
+		}
+		key.SHA256, key.SerializedBytes, key.GenerationNS, key.AggregationNS, key.SerializeNS = "", 0, 0, 0, 0
+		if !reflect.DeepEqual(key, expected.Keys[i]) {
+			t.Fatalf("%s incorrect key dependency at %d: %+v", m.Arm, i, key)
+		}
+	}
+}
+
+func pipelineWriteFile(t testing.TB, path string, produce func(io.Writer)) (int64, string) {
+	t.Helper()
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	f = must(t, f, err)
+	defer f.Close()
+	digest := sha256.New()
+	b := bufio.NewWriterSize(io.MultiWriter(f, digest), 1<<20)
+	produce(b)
+	if err := b.Flush(); err != nil {
+		t.Fatal(err)
+	}
+	info, err := f.Stat()
+	return must(t, info, err).Size(), hex.EncodeToString(digest.Sum(nil))
+}
+
+func pipelineReadKey(t testing.TB, dir string, key pipelineKey, consume func(io.Reader)) {
+	t.Helper()
+	f, err := os.Open(filepath.Join(dir, key.ID+".bin"))
+	f = must(t, f, err)
+	defer f.Close()
+	info, err := f.Stat()
+	if must(t, info, err).Size() != key.SerializedBytes {
+		t.Fatalf("invalid serialized length for %s", key.ID)
+	}
+	digest := sha256.New()
+	r := bufio.NewReaderSize(io.TeeReader(f, digest), 1<<20)
+	consume(r)
+	if _, err := r.ReadByte(); !errors.Is(err, io.EOF) || key.SHA256 != hex.EncodeToString(digest.Sum(nil)) {
+		t.Fatalf("trailing bytes or material hash mismatch for %s", key.ID)
+	}
+}
+
+func pipelineWriteObject(t testing.TB, w io.Writer, x io.WriterTo) {
+	t.Helper()
+	if _, err := x.WriteTo(w); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func pipelineReadObject(t testing.TB, r io.Reader, x io.ReaderFrom) {
+	t.Helper()
+	if _, err := x.ReadFrom(r); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func issuePipelineKeys(t testing.TB, dir string, p pipelineProfile, f asymmetricFixture, plans []pipelineManifest) {
+	t.Helper()
+	one := p.one.BootstrappingParameters
+	denseOne := asymmetricExtend(one, f.main)
+	sparseOne := asymmetricExtend(one, f.sparse)
+	denseTwo := asymmetricExtend(p.two, f.main)
+	sparseTwo := asymmetricExtend(p.two, f.sparse)
+	kgen := rlwe.NewKeyGenerator(one)
+	type receipt struct {
+		bytes, gen, agg, ser int64
+		sha                  string
+	}
+	issued := make(map[string]receipt)
+	issuedPlan := make(map[string]pipelineKey)
+	for i := range plans {
+		for j := range plans[i].Keys {
+			e := &plans[i].Keys[j]
+			r, exists := issued[e.ID]
+			if exists && !compatiblePipelineKey(*e, issuedPlan[e.ID]) {
+				t.Fatalf("incompatible key plans share file identity %s", e.ID)
+			}
+			if !exists {
+				issuedPlan[e.ID] = *e
+				var write func(io.Writer)
+				start := time.Now()
+				switch e.Kind {
+				case pipelineBridgeKind:
+					write = func(w io.Writer) { pipelineWriteObject(t, w, f.lowKey) }
+				case pipelineRelinKind:
+					key := kgen.GenRelinearizationKeyNew(denseOne)
+					write = func(w io.Writer) { pipelineWriteObject(t, w, key) }
+				case pipelineNativeKind:
+					key := kgen.GenGaloisKeyNew(e.Galois, denseOne)
+					write = func(w io.Writer) { pipelineWriteObject(t, w, key) }
+				case pipelineReturnKind:
+					params, sparse, dense := one, sparseOne, denseOne
+					if e.Basis == pipelineQAllP01 {
+						params, sparse, dense = p.two, sparseTwo, denseTwo
+					}
+					sum, generation, aggregation := prepareAggregateReturn(t, params, sparse, dense)
+					r.gen, r.agg = generation, aggregation
+					write = func(w io.Writer) { pipelineWriteRow(t, w, sum) }
+				case pipelineGroupedKind:
+					layout := p.layout(t, plans[i].Layout)
+					bank := makeIndexedPrefixBank(t, p.two.Parameters, denseTwo, inverseTraceSecret(t, p.two, denseTwo, e.Galois), layout)
+					write = func(w io.Writer) {
+						for _, g := range layout {
+							pipelineWriteRow(t, w, bank.rows[g].row)
+						}
+					}
+				default:
+					t.Fatal("unrecognized key kind")
+				}
+				if r.gen == 0 && e.Kind != pipelineBridgeKind {
+					r.gen = time.Since(start).Nanoseconds()
+				}
+				start = time.Now()
+				r.bytes, r.sha = pipelineWriteFile(t, filepath.Join(dir, e.ID+".bin"), write)
+				r.ser = time.Since(start).Nanoseconds()
+				issued[e.ID] = r
+			}
+			e.SerializedBytes, e.SHA256, e.GenerationNS, e.AggregationNS, e.SerializeNS = r.bytes, r.sha, r.gen, r.agg, r.ser
+		}
+	}
+}
+
+type pipelineLoadedKeys struct {
+	low       *rlwe.EvaluationKey
+	aggregate sparseReturnRow
+	native    *rlwe.MemEvaluationKeySet
+	trace     []prefixKeyBank
+}
+
+func pipelineWriteRow(t testing.TB, w io.Writer, row sparseReturnRow) {
+	t.Helper()
+	for _, part := range row {
+		pipelineWriteObject(t, w, part)
+	}
+}
+
+func pipelineReadRow(t testing.TB, r io.Reader, p ckks.Parameters) sparseReturnRow {
+	t.Helper()
+	var row sparseReturnRow
+	for i := range row {
+		pipelineReadObject(t, r, &row[i])
+		if row[i].Q.N() != p.N() || row[i].P.N() != p.N() ||
+			row[i].LevelQ() != p.MaxLevel() || row[i].LevelP() != p.MaxLevelP() {
+			t.Fatal("incorrect QP dimensions for custom row")
+		}
+	}
+	return row
+}
+
+func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.EvaluationKey, levelQ, rows int) {
+	t.Helper()
+	if key.BaseTwoDecomposition != 0 || len(key.Value) != rows {
+		t.Fatal("incorrect native gadget base or row count")
+	}
+	for _, row := range key.Value {
+		if len(row) != 1 || len(row[0]) != 2 {
+			t.Fatal("incorrect native uncompressed sample width")
+		}
+		for _, part := range row[0] {
+			if part.Q.N() != p.N() || part.P.N() != p.N() || part.LevelQ() != levelQ || part.LevelP() != 0 {
+				t.Fatal("incorrect native evaluation-key residue dimensions")
+			}
+		}
+	}
+}
+
+func loadPipelineKeys(t testing.TB, dir string, p pipelineProfile, m pipelineManifest) pipelineLoadedKeys {
+	t.Helper()
+	m.validate(t, p)
+	one := p.one.BootstrappingParameters
+	var result pipelineLoadedKeys
+	var relin *rlwe.RelinearizationKey
+	var native []*rlwe.GaloisKey
+	grouped := make(map[uint64]prefixKeyBank)
+	for _, key := range m.Keys {
+		pipelineReadKey(t, dir, key, func(r io.Reader) {
+			switch key.Kind {
+			case pipelineBridgeKind:
+				result.low = new(rlwe.EvaluationKey)
+				pipelineReadObject(t, r, result.low)
+				validateNativeMaterial(t, one, result.low, 0, 1)
+			case pipelineReturnKind:
+				result.aggregate = pipelineReadRow(t, r, p.returnParams(m.Arm))
+			case pipelineRelinKind:
+				relin = new(rlwe.RelinearizationKey)
+				pipelineReadObject(t, r, relin)
+				validateNativeMaterial(t, one, &relin.EvaluationKey, one.MaxLevel(), key.Rows)
+			case pipelineNativeKind:
+				g := new(rlwe.GaloisKey)
+				pipelineReadObject(t, r, g)
+				if g.GaloisElement != key.Galois || g.NthRoot != one.RingQ().NthRoot() {
+					t.Fatal("incorrect native Galois key identity")
+				}
+				validateNativeMaterial(t, one, &g.EvaluationKey, one.MaxLevel(), key.Rows)
+				native = append(native, g)
+			case pipelineGroupedKind:
+				rows := make(map[groupedIndices]prefixKeyRow, key.Rows)
+				for _, group := range p.layout(t, m.Layout) {
+					rows[group] = prefixKeyRow{row: pipelineReadRow(t, r, p.two)}
+				}
+				grouped[key.Galois] = prefixKeyBank{p.two.Parameters, rows}
+			}
+		})
+	}
+	for _, g := range p.gals {
+		if bank, ok := grouped[g]; ok {
+			result.trace = append(result.trace, bank)
+		}
+	}
+	result.native = rlwe.NewMemEvaluationKeySet(relin, native...)
+	return result
+}
+
+func pipelineWriteJSON(t testing.TB, path string, value any) {
+	t.Helper()
+	b, err := json.MarshalIndent(value, "", "  ")
+	if err == nil {
+		err = os.WriteFile(path, append(b, '\n'), 0o600)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func pipelineReadJSON(t testing.TB, path string, target any) {
+	t.Helper()
+	b, err := os.ReadFile(path)
+	if err := json.Unmarshal(must(t, b, err), target); err != nil {
+		t.Fatal(err)
+	}
+}

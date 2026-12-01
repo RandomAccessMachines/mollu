@@ -168,6 +168,7 @@ at the actual primitive and a confirmed advantage against that comparator.
 ## Reproduction
 
 The record uses macOS ARM64, Apple M1 Max and Go 1.25.2 with Lattigo v6.2.0.
+The exact replay uses Python 3.12.12.
 The two Lean theorem targets pass with Lean 4.29.1 and only
 `propext`, `Classical.choice` and `Quot.sound`.
 

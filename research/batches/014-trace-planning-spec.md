@@ -12,13 +12,15 @@ exact fixed P. At a given row count keep the smallest sum of (digit
 modulus minus one). Every alternative at that count has the same
 sequential coefficient access model, number of limb transforms, and
 key-row payload. Distinct Galois steps always require distinct keys.
-There are no shared decompositions, overlapping live ciphertexts, or
-cross-step key identities in this model. At each stage choose any of the
+There are no shared decompositions or cross-step key identities in this
+model. Apart from the current/result ciphertext and declared temporary
+buffers, stages keep no separate live ciphertext state. At each stage choose any of the
 resulting minimum-bound row counts. Use the exact-division Trace kernel
 operation counts for the work objective. Charge the full path's key
 coefficients as resident payload and as one coefficient read per use.
-Peak scratch models the coefficient storage of one reusable buffer of
-the common fixed basis. Other allocation, cache and residency effects
+Peak scratch includes one reusable exact-switch buffer set and the two
+switch and rotation temporaries at the common fixed basis. It excludes
+caller input/output coefficients and the Galois lookup tables. Other allocation, cache and residency effects
 are outside the model.
 
 The phase error recurrence gives a conservative bound by iterating

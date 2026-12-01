@@ -91,7 +91,7 @@ The largest complex errors were 6.327e−7 contiguous and 7.853e−7
 indexed, both within 2e−4. Indexed advances through the frozen tie
 rule. The tighter coefficient proxy did not obtain the smaller sampled
 slot error. [Lift source](../../experiments/ckks/grouped_switch_test.go) ·
-[Layout oracle source](../../experiments/replay_batch015_review.py)
+[Raw layout pilot](../../benchmarks/batch-015-layout-pilot-m1-max.json)
 
 The public sufficient cap is 14167117463084754829312. The smallest
 distinct triple product is 9906238806433599684216422401, larger than
@@ -147,7 +147,7 @@ evaluations. [Timing and memory boundaries](../../experiments/ckks/minimal_pipel
 
 ## Security and prior art
 
-The production-level sink for an aggregate has one mask and a
+The aggregate presented to the evaluator has one mask and a
 convolution of its 17 or 14 primitive row errors. This is deterministic
 postprocessing when the primitive rows were already issued, and a
 different public transcript when the issuer publishes only the sum.
@@ -161,7 +161,10 @@ of each transcript, including the fixed-weight dense and sparse
 distributions and approximation-error access. The pinned Prune
 adapter expects iid ternary coefficients and its full-context
 estimator expects a dense-only bootstrap. This comparison leaves
-that security obligation open. [Pinned Prune estimator](../../../prune-fhe/security/estimate.py) ·
+that security obligation open. The exact one-P pilot parameters
+were checked against `tools/lwe-screen.py` at the pinned sibling
+revision. The adapter exited 1 because it requires independent uniform
+ternary coefficients. The local shell did not supply Sage. [Pinned Prune estimator](https://github.com/RandomAccessMachines/prune-fhe/blob/0459df852a094d827ea2e63e2bbabb1211dd5552/security/estimate.py) ·
 [Parameters and prior screening caveats](../literature/bridge-and-decomposition.md)
 
 Sparse-secret encapsulation precedes this work and Poulpy documents
@@ -173,3 +176,17 @@ The short-row selection, exact ring checks and key-union attribution
 provide implementation evidence under those conditions. [Sparse-secret encapsulation](https://eprint.iacr.org/2022/024) ·
 [Poulpy sparse return](https://www.poulpy.dev/docs/bootstrapping/#sparse-secret-encapsulation) ·
 [KLSS](https://eprint.iacr.org/2023/413)
+
+## Measurement isolation check
+
+I observed the Prune checkpoint calibration command
+`go test -v ./models/calibration -run ^TestExternalCheckpointSessionFeedback$ -count=1 -timeout=15m`
+overlap the first frozen confirmation attempt. It started at 08:54:47 KST
+on 2026-12-02. At the check its calibration process was using about one
+core and more than 10 GiB RSS. This defeats the exclusive-timing premise
+for that campaign. I independently replayed all eight attempted pair
+records, both ciphertext chains and the manifests. The artifact's
+functional gate passes. Its timing can guide diagnosis and belongs
+outside the exclusive confirmation claim. The observed ratio median
+was 0.962330. The static key geometry and deployment exposure are
+unchanged by that contention.

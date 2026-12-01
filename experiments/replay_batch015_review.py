@@ -471,6 +471,8 @@ def audit_campaign(report):
             "comparison failed or lacks independent blocks")
     require(report["required_timed_inputs_per_draw"] == 2, "wrong within-block count")
     require(report["log_n"] == 15 and report["log_slots"] == LOG_SLOTS, "wrong workload geometry")
+    require(report["gomaxprocs"] == 2 and report["gomemlimit"] == "6800MiB", "wrong worker environment")
+    require(report["row_error_sampler"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}, "wrong row error law")
     require(report["exact_bases"] == expected_bases(), "wrong exact Q/P data")
     require(report["dense_ternary_weight"] == N // 2 and report["sparse_ternary_weight"] == 32,
             "wrong key law")

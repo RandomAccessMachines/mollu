@@ -52,3 +52,12 @@ python3 tools/summarize-bench.py \
 | [Grouped switch benchmark](batch-006-grouped-switch-m1-max.txt) | Complete-Q standalone RNS phase evaluation, exact and native boundary comparison, and three CPU timing samples per path. [Reproduction](../research/constructions/rns-partitions.md#batch-006--executable-rns-switch) |
 
 Interpret times and failure events inside the individual workload contracts. CPU latency data come from macOS ARM64. The experimental profiles have no normalized concrete security claim.
+
+## Batches 007–009 evidence
+
+- [Joint planning](batch-007-rns-planner.json) enumerates contiguous and noncontiguous pair groupings at seven actual auxiliary bases, records separate modeled peak-resident and traffic objectives, and rechecks 340 lower-prefix phase cases in exact arithmetic.
+- [Paired N32768 standalone switches](batch-007-kernels-m1-max.json) hold the key bank and auxiliary basis fixed within each exact profile, with a separate native reference. [Two-36 calibration](batch-007-aux36-m1-max.json) is an untimed accuracy check.
+- [Indexed N32768 switch](batch-008-kernels-m1-max.json) checks the 14-row arbitrary versus 15-row contiguous comparison at the same two-35 basis, with three paired timings and raw error observations.
+- [Fundamental branch projection](batch-007-branch-projection.json) preserves finite root, product and rotation checks. [Rotation and relinearization](batch-009-grouped-operations.txt) records related-key operation correctness on the small fixture.
+
+[Reproduction, parameter scope and comparisons](../research/constructions/joint-rns-planning.md)

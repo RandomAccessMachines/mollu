@@ -1,5 +1,7 @@
 # Prefix-optimal RNS grouping under a product cap
 
+See the [Batch 007–009 follow-up](joint-rns-planning.md) for the corrected prior-art scope, the arbitrary-group baseline, all-prefix Go tests and larger CPU measurements.
+
 ## Abstract
 
 FHE-011 grew from a measured failure when reducing the auxiliary modulus of sparse CKKS refresh. Instead of using two Q primes in every digit, use short groups for large primes and longer groups for smaller primes. Under a single exact public cap and fixed Q order, the same greedy partition minimizes row count for every active modulus prefix. The design has known CRT switch semantics and a conditional centered-lowering bound. The fixed-order prefix statement has a Lean proof, with an exact finite implementation and a storage model for the measured-size profile.

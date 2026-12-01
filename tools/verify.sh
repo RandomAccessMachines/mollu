@@ -26,5 +26,14 @@ python3 -m experiments.precision_replay benchmarks/batch-002-refresh-m1-max.json
 diff -u benchmarks/batch-002-precision-replay.json .check/precision-replay.json
 python3 -m experiments.rns_partitions benchmarks/batch-002-refresh-m1-max.json \
   --aux 4398047232001 4398044938241 > .check/rns-partitions.json
+python3 -m experiments.rns_joint benchmarks/batch-002-refresh-m1-max.json > .check/rns-joint.json
+python3 -m experiments.rns_joint benchmarks/batch-002-refresh-m1-max.json \
+  --lean-input > .check/rns-choices.json
+lake env lean --run experiments/RNSPlanningReplay.lean .check/rns-choices.json > .check/rns-replayed.json
+python3 -m experiments.rns_joint benchmarks/batch-002-refresh-m1-max.json \
+  --check-replay .check/rns-replayed.json
+lake env lean experiments/ReferenceBranchProjection.lean
+python3 -m experiments.branch_projection > .check/branch-projection.json
+diff -u benchmarks/batch-007-branch-projection.json .check/branch-projection.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

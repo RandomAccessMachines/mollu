@@ -1,15 +1,14 @@
 # Next bounded research batches
 
-The latest completed batches are recorded in the [decision log](decisions/batches-002-006.md). The next execution starts with the measured grouped-RNS tradeoff and a stop-loss test. [Continuation instructions](continuation.md)
+Batches 007–009 address the independent review through a matched standalone switch, verified Pareto pruning, arbitrary grouping and related-key operation correctness. The next priority is the active auxiliary basis for the whole encrypted workload. [Decision log](decisions/batches-007-009.md) · [Continuation state](continuation.md)
 
 | Priority | Falsifiable hypothesis | Advance condition |
 | --- | --- | --- |
-| 1 | Unequal centered Q digit groups in one RNS switch can retain the observed smaller-QP precision contract and improve full key-bank bytes or traffic over singleton grouping. | The exact lift/lowering passed a standalone test. Its native comparator is faster. Isolate exact lifting costs or prove a bound for a faster approximate lift, and advance only on a measured memory or latency benefit with matching output and security evidence. |
-| 2 | A forward-only projected concentration of encrypted state can eliminate a source-key evaluation family over a meaningful graph. | Find a subring-compatible graph with a genuinely dead channel and a usable smaller-ring Q/P. Count other key exposure and compare to optimized fused field switch. If there is a return path, specify its distinct game or close that workload. |
-| 3 | A reduced-cost EvalMod mode can be certified on a public union of intervals under real ciphertext lift tails. | Produce full complex error and failure-probability inputs to the already verified planner. Compare against strong sampled and certified baselines while owning the same retained depth. |
-| 4 | Pareto key planning with materialization lifetimes can prefer one order across a chain or DAG. | Lift the exact contextual demand model to explicit buffers and hoist signatures, validate scalable pruning against the small-instance oracle, and test serialized/resident/online CPU costs. |
-| 5 | Matrix-native and heterogeneous persistent layouts can improve encrypted attention in a matched rectangular game. | Execute a reproducible GL or named matrix primitive at equal output and precision, or keep its cost model labeled separately. Credit gains only after all conversions and cache updates. |
-| 6 | Indexed mask generation can lower full operator cost when only sparse rows stay live across multiple graph operators. | Match against direct counter-mode and expand-once Lattigo, include complete key rows and scratch, and assess the joint game of the actual key choice. |
+| 1 | An auxiliary basis with a larger first prime can preserve the precision of the dense-to-sparse bridge under a comparable total QP. | Model each edge's actual active P and its published rows. Measure the bridge and resulting ModRaise accuracy at matched output precision. Compare to the measured native refresh at the same output contract. |
+| 2 | Joint exact plans can improve actual residency or online traffic after packing, batching and dealing with key lifetimes. | Validate on real operation traces with selected-key allocation. Compare against the stronger arbitrary, Seo–Min, level-aware and public kernel baselines. Include seed expansion and hoisting work when used. |
+| 3 | A supported encrypted refresh can benefit from the grouped kernels. | Require matched post-bridge error, restored depth and key exposure before running the full paired refresh. Use current estimator assumptions and record whether full KDM remains open. |
+| 4 | Restricted branch-safe or projected workloads can avoid publishing source evaluation material or reduce stored state. | Specify permitted algebra and slots, small-root or retained-channel conditions, how the output is used, and the actual key distributions. Preserve strong generic obstructions. |
+| 5 | The previously observed public precision choices, matrix arithmetic and key schedules extend to a usable graph. | Certify numeric modes, reach an executable matched native matrix comparator and price representation conversion and cache lifetimes. |
 
 ## Encrypted inference workload map
 

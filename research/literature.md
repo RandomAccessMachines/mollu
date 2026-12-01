@@ -10,6 +10,8 @@ Reviewed through 2026-12-02. These are primary papers or public implementation s
 - [Evaluation-key security](literature/evaluation-key-security.md) covers related randomness, affine and polynomial KDM, approximate decryption exposure, concrete-parameter guidance and counter-based key regeneration.
 - The [compatibility matrix](literature/compatibility.md) records conditions, failed transfers and exact construction overlap. [RNS grouping](constructions/rns-partitions.md) follows the hybrid switching and modulus design in Grafting.
 
+The [Batch 007 RNS review](literature/rns-joint-planning.md) records the direct KLSS and Seo–Min precedents, the stronger transform alternatives and the scoped degree-32768 and degree-65536 screening assumptions.
+
 ## Scheme baselines
 
 | Reference | Construction or boundary |

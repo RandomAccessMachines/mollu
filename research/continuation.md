@@ -1,23 +1,15 @@
-# Resume Mollu after Batch 006
+# Resume Mollu after Batch 009
 
-The previous private remote checkpoint is Batch 001 at `ccdbb42`. Batches 002–006 live in the current workspace. Start with the candidate and assumption registries and the [decision log](decisions/batches-002-006.md). The [compatibility matrix](literature/compatibility.md) links the supplied literature summaries and checked transfers.
+The private remote checkpoint for Batches 002–006 is `07ebd1a`. [Hosted verification](https://github.com/RandomAccessMachines/mollu/actions/runs/46709404821) passed for that commit. Start with the candidate and assumption registries and the [decision log](decisions/batches-002-006.md). The [compatibility matrix](literature/compatibility.md) links the supplied literature summaries and checked transfers.
 
 ## First executable question
 
-The [standalone grouped switch](constructions/rns-partitions.md#batch-006--executable-rns-switch) passed the complete-Q phase test and reduced logical rows and bytes. It was slower than native one-56. Concentrate on the actual representation or memory tradeoff before attempting full refresh.
+The common-P whole-chain planner and indexed Go kernel now cover prefix restriction and show top-level same-basis CPU gains. The full refresh uses different active auxiliary moduli for some edges. Its dense-to-sparse key is generated under q0p0, so using two small primes with acceptable full P can still leave an inadequate first-prime budget. Test a larger P0 with a smaller second prime at comparable total QP, then follow the actual bridge error into the remaining refresh. Document which auxiliary material is shared across rotation, relinearization and forward switching keys.
 
-1. Reproduce the exact grouping, finite model and standalone encrypted switch on the pinned backend. Preserve the centered midpoint regression and the existing strongest native comparator.
-2. Profile centering and per-limb NTT separately. Compare exact two-word CRT against a public bounded-error lift or a fast exact mixed-radix reduction. Carry the actual lift error into the phase bound instead of assuming the same residue representative.
-3. Advance only with a reproducible gain under an explicit target such as maximum resident key capacity or full switch time at the same output budget. Measure real key material and arena memory. Extend to Q prefixes and the application-level ciphertext if the tradeoff survives.
-4. Screen the realized fixed-weight and sparse distributions. Include level-specific auxiliary samples and joint KDM for any same-key or return edge. Use a distinct approximate release game when needed.
-5. Re-run the paired projection fixture only after the grouped primitive qualifies. Otherwise preserve this baseline and move to the strongest typed projected or character-domain direction in the [agenda](agenda.md).
-
-~~~sh
-python3 -m experiments.rns_partitions benchmarks/batch-002-refresh-m1-max.json \
-  --aux 4398047232001 4398044938241
-tools/verify.sh
-tools/check-independent.sh
-~~~
+1. Start with the [paired kernel artifact](../benchmarks/batch-008-kernels-m1-max.json) and the [exact planner](../experiments/rns_joint.py). Keep Q's existing order and model active P separately for each operation.
+2. Produce a complete published-key inventory and numerical screen for the actual source and destination distributions. The historical ordinary-RLWE estimates for sparse H=32 give a useful first bridge screen. Dense fixed-weight, related-key edges and joint KDM remain distinct.
+3. Compare the optimized Lattigo reference and the grouped alternative at the same public level and accuracy. Record allocation and key residency under representative live keys rather than conflating the common bank with the active subset.
+4. Advance the fundamental track in parallel through branch-preserving or alternate small-root workloads. The [one-branch theorem](constructions/branch-projection.md) makes the obstacles precise for the current negacyclic tower.
 
 ## Open evidence
 

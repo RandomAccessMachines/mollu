@@ -1,0 +1,7 @@
+# Batch 008 · Implement the arbitrary-group control
+
+Batch 007's stronger comparator showed that two real 35-bit auxiliary primes permit a 14-row arbitrary layout, while the contiguous problem needs at least 15. These bases and CRT gadgets follow known arbitrary grouping. The next test asks whether that structural advantage survives exact lifting and the unchanged NTT chain.
+
+Use Q from the N=32768 benchmark, P=(34357116929,34356068353), indexed groups (0), (1,5), (2,4), (3,6), and singleton groups 7–16. Key rows are indexed by sets of source primes and always generated with full Q. Restrict each group to the current prefix, skip empty intersections, and preserve group residues from the original input NTT. The phase proof is the same idempotent expansion as for contiguous groups. Removing ciphertext primes leaves identities on the surviving residues. The public bank includes the exact contiguous and indexed row union, and every distinct row uses independent randomness.
+
+Check all 17 Q prefixes against exact division before comparing time and sampled CKKS accuracy at N=32768. The indexed top-level design is expected to use more rows at some smaller prefixes and a larger bound on the weighted digit component than the best contiguous 15-row design. Treat those as different objectives. [Exponent and schedule definitions](../batches/007-joint-rns-planning.md) · [Results](../constructions/joint-rns-planning.md#nonadjacent-groups-on-the-smaller-basis)

@@ -1,5 +1,5 @@
 {
-  "batch": "006",
+  "batch": "009",
   "candidates": [
     {
       "id": "FHE-001",
@@ -728,54 +728,76 @@
     },
     {
       "id": "FHE-011",
-      "title": "Prefix-optimal RNS grouping under a product cap",
+      "title": "RNS grouping and prefix-aware key-use planning",
       "origin": "Batch 005 pivot from auxiliary prime shrinkage and the level-dependent key demands of FHE-001 and FHE-005",
       "prior_art": [
         "Hybrid RNS key switching",
         "Grafting 2024/1014",
-        "Lattigo v6.2.0"
+        "Lattigo v6.2.0",
+        "KLSS 2023/413 §4.1",
+        "Hwang–Seo–Song 2023/1328",
+        "Seo–Min 2025 §§VII–VIII"
       ],
-      "novelty": "Known CRT and fixed-order greedy operation. Existing Grafting uses a fixed-alpha chain with a sprout. Provisional distinction concerns unequal groups at unchanged Q and exact prefix optimality under a cap.",
+      "novelty": "Known arbitrary grouping, CRT gadgets, shared prefix restriction and workload-dependent P selection. Exact centered-error and explicit live-key objective experiment with verified pruning and a matching baseline.",
       "hypothesis": "Smaller auxiliary primes can support fewer rows than singleton digits if groups are sized by modulus products, with a simultaneous optimal row count for all prefixes.",
       "construction": "Center each grouped digit, apply the corresponding CRT idempotent row at PQ and lower componentwise. Select maximum feasible intervals at public parameters.",
       "specification": "research/batches/005-rns-partitions.md",
       "manuscript": "research/constructions/rns-partitions.md",
       "formal": [
         "Mollu/RNSPartition.lean",
-        "Mollu/Phase.lean"
+        "Mollu/Phase.lean",
+        "Mollu/RNSPlanning.lean"
       ],
       "theorems": [
         "Mollu.RNSPartition.endpoints_dominance",
-        "Mollu.KeySwitch.phase_switch"
+        "Mollu.KeySwitch.phase_switch",
+        "Mollu.RNSPlanning.prune_covers",
+        "Mollu.RNSPlanning.prune_antichain",
+        "Mollu.RNSPlanning.step_covers",
+        "Mollu.RNSPlanning.minimal_cost_retained"
       ],
       "assumptions": [
         "ALG-09",
         "SEC-05",
-        "SEC-01"
+        "SEC-01",
+        "ALG-10",
+        "EXP-03"
       ],
-      "expected_correctness": "CRT identity and exact phase residual for centered arithmetic. Greedy covers every prefix using the minimum number of contiguous groups under the uniform cap.",
-      "complexity": "Linear scan for one fixed ordered chain, versus exact quadratic prefix dynamic program as a reference. Modeled top level 14 versus 17 rows for singleton digits.",
-      "memory": "139,460,608 modeled top-level key coefficient bytes versus 160,432,128 with one auxiliary prime and singleton groups.",
+      "expected_correctness": "Centered CRT expansion under common P, including restriction of group rows to each active Q prefix. Greedy minimizes interval rows on the fixed chain. Additive Pareto pruning preserves every minimal cost for the declared model.",
+      "complexity": "Linear greedy scan and exact DAG frontier search. The frontier may be exponential. Where every triple exceeds the cap, arbitrary grouping reduces to pair matching. At N32768 the grouped exact kernel removes 51 of 355 limb transforms and the matched two-35 indexed layout reduces 323 to 304.",
+      "memory": "At N32768 the same two-35 bank activates 139,460,608 bytes of indexed coefficients versus 149,422,080 contiguous; the joint exposed bank is held constant. First-through-last-use residency and logical reads are separate model coordinates.",
       "weaknesses": [
-        "Row count alone misses summed noise and runtime",
-        "Rounded basis-extension correspondence unresolved",
-        "Real centered-RNS backend missing",
-        "Secure parameter game unresolved"
+        "Unmodeled switching and batching families",
+        "Common P model omits bridge-specific P0",
+        "Only contiguous or size-two arbitrary group enumeration",
+        "Real peak process memory and refined backend proof open",
+        "Joint KDM and exact-distribution attack estimates open"
       ],
       "counterexamples": [
-        "research/rejected/batches-002-006.md"
+        "research/rejected/batches-002-006.md",
+        "research/rejected/batches-007-009.md"
       ],
       "implementation": [
         "experiments/rns_partitions.py",
-        "experiments/ckks/grouped_switch_test.go"
+        "experiments/ckks/grouped_switch_test.go",
+        "experiments/rns_joint.py",
+        "experiments/RNSPlanningReplay.lean",
+        "experiments/ckks/grouped_prefix_test.go",
+        "experiments/ckks/grouped_prefix_campaign_test.go",
+        "experiments/ckks/grouped_operations_test.go"
       ],
       "benchmarks": [
         "benchmarks/batch-005-rns-partitions.json",
         "benchmarks/batch-004-refresh-aux-56.json",
         "benchmarks/batch-004-refresh-aux-42x42.json",
-        "benchmarks/batch-006-grouped-switch-m1-max.txt"
+        "benchmarks/batch-006-grouped-switch-m1-max.txt",
+        "benchmarks/batch-007-rns-planner.json",
+        "benchmarks/batch-007-kernels-m1-max.json",
+        "benchmarks/batch-007-aux36-m1-max.json",
+        "benchmarks/batch-008-kernels-m1-max.json",
+        "benchmarks/batch-009-grouped-operations.txt"
       ],
-      "review": "research/reviews/batch-002-006.md",
+      "review": "research/reviews/batch-007.md",
       "status": {
         "fixed_order_endpoint_bound": "formally proved",
         "crt_phase_model": "tested",
@@ -787,13 +809,90 @@
         "standalone_encrypted_rns_switch": "tested",
         "advantage_against_native_single_prime": "refuted",
         "ported_ckks_refresh_precision": "unresolved",
-        "exact_centered_correspondence_for_native_lift": "refuted"
+        "exact_centered_correspondence_for_native_lift": "refuted",
+        "pareto_pruning": "formally proved",
+        "joint_catalog_frontier": "tested",
+        "full_Q_prefixes_in_go": "tested",
+        "nonadjacent_pair_backend": "tested",
+        "faster_division_free_lift": "refuted",
+        "same_basis_cpu_gain": "tested",
+        "rotation_and_relinearization_composition": "tested",
+        "go_lean_refinement": "unresolved"
       },
-      "decision": "Retain the prefix theorem and smaller exact key representation. Actual RNS correctness and small same-loop speedup passed. The optimized one-56 native path is faster, and the native lift is not a refinement of the declared exact-centered model.",
-      "next": "Test a faster exact grouped lift or separately bound native approximate lifting, against native one-56 and complete key traffic, before attempting a matched refresh comparison.",
+      "decision": "Retain exact prefix planning and the measured same-basis grouping improvements. Select digit layout and P using the active trace rather than highest-level rows alone. No generic novelty claim for unequal grouping or modulus design.",
+      "next": "Price the actual first auxiliary prime for dense-to-sparse, add level-conditioned bridge constraints and measure full grouped refresh. Compare with source-derived arbitrary and key-decomposition baselines under a security-screened profile.",
       "outcome": {
-        "class": "B (provisional)",
-        "scope": "Unequal prefix grouping candidate on a fixed heterogeneous Q chain. Novelty beyond prior hybrid switches remains open."
+        "class": "D with formal cost analysis",
+        "scope": "Verified Pareto primitives and CPU gains against matched exact kernels, using known RNS representations."
+      },
+      "continuation": {
+        "report": "research/constructions/joint-rns-planning.md",
+        "specification": "research/batches/007-joint-rns-planning.md",
+        "review": "research/reviews/batch-007.md",
+        "application_test": "research/batches/009-grouped-operations.md"
+      }
+    },
+    {
+      "id": "FHE-012",
+      "title": "Single branch of a quadratic cyclotomic tower",
+      "origin": "Independent Batch 007 track following parity projection FHE-007/FHE-010",
+      "prior_art": [
+        "GHPS field switching",
+        "Stange 2019/183 §4.1",
+        "Cyclotomic CRT"
+      ],
+      "novelty": "Known transport under a ring homomorphism. Restricted integer-energy and rotation-factorization results for the declared tower.",
+      "hypothesis": "Evaluation at a public root could halve phase representation while preserving products with small error and usable rotations.",
+      "construction": "For e+Xo with X²=y, retain e+uo where u²=y, and carry every ciphertext component and the secret through the same homomorphism.",
+      "specification": "research/batches/007-branch-projection.md",
+      "manuscript": "research/constructions/branch-projection.md",
+      "formal": [
+        "Mollu/BranchProjection.lean"
+      ],
+      "theorems": [
+        "Mollu.BranchProjection.project_mul_iff",
+        "Mollu.BranchProjection.project_affine_phase",
+        "Mollu.BranchProjection.flip_does_not_factor",
+        "Mollu.BranchProjection.flip_iterate_does_not_factor",
+        "Mollu.BranchProjection.square_root_energy"
+      ],
+      "assumptions": [
+        "ALG-11",
+        "SEC-01"
+      ],
+      "expected_correctness": "Exact multiplicativity iff u²=y and affine phases transport through the matching changed secret.",
+      "complexity": "The projected phase stores one of two branches. Full output orientation, arbitrary rotations and original error shaping cannot be inferred from one branch.",
+      "memory": "A single branch halves coefficient payload in the algebraic interface. Performance and additional evaluation-key memory unmeasured.",
+      "weaknesses": [
+        "May not split",
+        "Transformed secret and error law",
+        "Large modular root energy",
+        "Rotation crossing retained branch"
+      ],
+      "counterexamples": [
+        "research/constructions/branch-projection.md",
+        "research/rejected/batches-007-009.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceBranchProjection.lean",
+        "experiments/branch_projection.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-007-branch-projection.json"
+      ],
+      "review": "research/reviews/batch-007.md",
+      "status": {
+        "phase_and_product": "formally proved",
+        "arbitrary_branch_swap": "refuted",
+        "coefficient_one_energy_bound": "formally proved",
+        "exact_finite_root_enumeration": "tested",
+        "fresh_destination_security": "unresolved"
+      },
+      "decision": "Reject a generic small-noise, rotation-compatible replacement. Retain the positive split workload and restricted energy result.",
+      "next": "Find a typed branch-preserving workload with small roots and an explicitly analyzed encryption distribution.",
+      "outcome": {
+        "class": "C",
+        "scope": "Restricted obstruction with positive compatible-domain control."
       }
     }
   ],
@@ -803,6 +902,9 @@
     "003",
     "004",
     "005",
-    "006"
+    "006",
+    "007",
+    "008",
+    "009"
   ]
 }

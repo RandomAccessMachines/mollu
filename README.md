@@ -25,6 +25,12 @@ The CKKS experiment uses an unestimated reduced-size profile with matched parame
 
 The [candidate registry](research/candidates.json), [compatibility matrix](research/literature/compatibility.md), [independent review](research/reviews/batch-002-006.md) and [continuation](research/continuation.md) describe the exact security, reproducibility and refinement scope. The current phase results leave full-FHE security and novelty unresolved.
 
+## Batches 007–009
+
+Joint RNS planning now compares fixed-chain grouping and real auxiliary bases using exact error weights, transform counts and live-key payload. Lean verifies Pareto pruning and the composition of frontiers. The model and Go implementation cover all 17 Q prefixes, with a separate exact comparator for nonadjacent pairs. At N=32768, the paired same-basis switch medians fell from 173.729 to 147.175 ms with two 42-bit primes, and from 158.969 to 146.156 ms using indexed pairs with two 35-bit primes. These are standalone kernel results. KLSS and Seo–Min are direct precursors for grouping and auxiliary-modulus selection. [Planning and CPU evidence](research/constructions/joint-rns-planning.md) · [Prior art and security](research/literature/rns-joint-planning.md)
+
+The fundamental track verified that evaluating one branch of a quadratic tower preserves products when a root exists. For the standard even-degree negacyclic branch it established an all-root energy lower bound and found a rotation obstruction. Rotation and relinearization over the indexed RNS kernel also passed separate small tests. Full refresh, the joint key-dependent-message game and backend refinement remain open. [Branch projection](research/constructions/branch-projection.md) · [Current research state](research/continuation.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

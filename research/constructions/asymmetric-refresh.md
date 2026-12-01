@@ -1,5 +1,10 @@
 # Asymmetric auxiliary bases for sparse CKKS refresh
 
+Batch 014 controls the exact pre-Trace ciphertext and replaces the generic
+Trace stage, including a two-cycle test of the actual upstream hybrid. The
+current return-only deployment comparator is the optimized lazy original
+bank against a single resident aggregate. [Controlled Trace](controlled-trace.md) · [Return evidence](sparse-return-deployment.md)
+
 ## Abstract
 
 With the same low dense-to-sparse key, three asymmetric auxiliary bases reduce the sampled error of the specialized sparse-to-dense ModUp return. Their stock full refresh fails first at the generic Trace automorphisms. At $N=32768$, a fresh grouped return at each asymmetric basis delivers a ciphertext that refreshes successfully with the native one-56 Trace and suffix. The hybrid leaves two application levels at the original scale after a fixed 128-slot projection. The shared digit of the specialized return also permits exact preaggregation of the original gadget rows.

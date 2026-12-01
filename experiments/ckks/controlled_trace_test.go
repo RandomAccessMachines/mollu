@@ -401,6 +401,8 @@ func observeTrace(t testing.TB, p *tracePath, main *rlwe.SecretKey, in *rlwe.Cip
 	result.KeyPayload = int64(2 * p.params.N() * (p.params.QCount() + p.params.PCount()) * 8 * len(p.layout) * len(p.gals))
 	if p.native == nil {
 		n, qn, pn := p.params.N(), p.params.QCount(), p.params.PCount()
+		// Prefix kernel buffers and the switched ciphertext. The rotated
+		// ciphertext occupies a separate 2*qn limbs in the Trace driver.
 		result.ExactScratch = int64(n * (2*qn + 3*(qn+pn) + 2*qn) * 8)
 	}
 	for step, gal := range p.gals {
@@ -580,6 +582,13 @@ func controlledTraceBlock(t *testing.T, logN, logSlots, block int, timed, replay
 	want := clearApply(shape, x)
 	for _, path := range arms {
 		result, out := observeTrace(t, path, main, pre, intended, slots, block)
+		if logN == 8 && path.native == nil {
+			alias := pre.CopyNew()
+			path.run(t, alias, alias, traceScale(p.RingQ(), slots))
+			if !traceCipherEqual(p.RingQ(), alias, out) {
+				t.Fatal("exact Trace changed semantics with an aliased input/output")
+			}
+		}
 		result.Suffix, _ = runAsymmetricSuffix(p, eval, main, out, logSlots, app, x, want)
 		t.Logf("block %d arm %s projected error %.4g first local %s", block, path.arm, result.Suffix.ApplicationError, result.Steps[0].Local)
 		if result.Suffix.Error != "" {
@@ -628,6 +637,20 @@ func TestControlledTraceSmall(t *testing.T) {
 		!result.Arms[3].Suffix.WithinTolerance || !result.Arms[4].Suffix.WithinTolerance ||
 		len(result.Replay) != 2 {
 		t.Fatal("small fixture did not reproduce the expected precision classifications")
+	}
+}
+
+func TestTraceUnsignedMagnitudeOfWideNegativeResidue(t *testing.T) {
+	p := asymmetricParameters(t, 8, 5, asymmetricBases[0].p).BootstrappingParameters
+	q := p.RingQ()
+	wide := new(big.Int).Mul(big.NewInt(2), new(big.Int).SetUint64(p.Q()[0]))
+	negative := new(big.Int).Neg(wide)
+	value := q.NewPoly()
+	for l, qi := range p.Q() {
+		value.Coeffs[l][0] = new(big.Int).Mod(negative, new(big.Int).SetUint64(qi)).Uint64()
+	}
+	if got := asymmetricCoefficientNorm(q, value); got != wide.String() {
+		t.Fatalf("centered coefficient norm wants %s, got %s", wide, got)
 	}
 }
 

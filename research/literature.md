@@ -49,3 +49,15 @@ FPTQuant gives the directly overlapping pre-RoPE query/key and value/output tran
 
 - Li and Micciancio show why approximate decryption exposure needs its own security treatment. The current HE security guidelines provide concrete-profile guidance. Sparse structured Ring-LWE can require a different screen from a generic LWE estimator. [2020/1533](https://eprint.iacr.org/2020/1533), [2024/463](https://eprint.iacr.org/2024/463), [2026/366](https://eprint.iacr.org/2026/366)
 - ARK and the Osiris systolic approach analyze key movement, memory and modular arithmetic in specialized hardware. Batch 001 records CPU timings and symbolic work and storage only. [ARK](https://arxiv.org/abs/2205.00922), [Osiris](https://doi.org/10.1145/3788287)
+
+## Batch 014 follow-up
+
+- **Sparse return and generic Trace.** Sparse-secret encapsulation
+  supplies the opposing dense/sparse switch boundary. Pinned Lattigo
+  gives every active return row the same centered lift, while generic
+  automorphisms use different RNS digits. Poulpy also implements a
+  width-restricted one-row return in base-2^K and compares a fused
+  first CoeffsToSlots option. The Mollu result measures this distinction
+  in prepared RNS workers and traces native versus exact wide digits on
+  the same ciphertext. KLSS and shared-prefix/auxiliary-selection
+  remain grouping prior art. [Sparse encapsulation](https://eprint.iacr.org/2022/024) · [Poulpy](https://www.poulpy.dev/docs/bootstrapping/#sparse-secret-encapsulation) · [Fused CoeffsToSlots](https://eprint.iacr.org/2025/1403) · [Grouping literature](literature/rns-joint-planning.md) · [Controlled Trace](constructions/controlled-trace.md)

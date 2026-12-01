@@ -55,5 +55,15 @@ lake env lean --run experiments/PrecisionReplay.lean .check/asymmetric-calibrati
 python3 -m experiments.precision_replay --asymmetric benchmarks/batch-011-asymmetric-refresh.json \
   --lean .check/asymmetric-lean.json > .check/asymmetric-precision.json
 diff -u benchmarks/batch-011-precision-replay.json .check/asymmetric-precision.json
+python3 experiments/replay_batch014_review.py | diff - benchmarks/batch-014-evidence-replay.json
+python3 experiments/replay_batch014_review.py --trace benchmarks/batch-014-trace-confirmation-m1-max.json \
+  | diff - benchmarks/batch-014-trace-review-summary.json
+python3 -m experiments.trace_planning --trace benchmarks/batch-014-trace-pilot-m1-max.json \
+  | diff - benchmarks/batch-014-trace-planning.json
+python3 -m experiments.shared_score --report benchmarks/batch-014-shared-score-m1-max.json \
+  | diff - benchmarks/batch-014-shared-score-exact.json
+python3 experiments/sparse_return_analysis.py benchmarks/batch-014-sparse-return-lazy-baseline.json \
+  | diff - benchmarks/batch-014-sparse-return-lazy-summary.json
+python3 -m experiments.trace_transcript | diff - benchmarks/batch-014-trace-transcript.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

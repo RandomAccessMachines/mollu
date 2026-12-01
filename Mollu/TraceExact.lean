@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Group.Hom.Defs
+import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Ring.Units
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 namespace Mollu.TraceExact
 

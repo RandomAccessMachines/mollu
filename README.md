@@ -35,6 +35,10 @@ The fundamental track verified that evaluating one branch of a quadratic tower p
 
 The balanced two-35 switch replay gave a median indexed-to-contiguous latency ratio of 0.949 over 24 pairs sharing the complete key bank. At degree 32768, a grouped sparse-to-dense return followed by native one-prime Trace and the remaining refresh passed the 128-slot output contract, including a two-cycle replay. Stock two-prime refresh first lost precision at Trace. Lean proves a restricted full-phase branch recovery lower bound and a deterministic shared-error contrast bound. The richer secret-basis oracle ties or loses against the rewritten lazy baselines on two small graphs. A normalized deployment comparison, uniform refresh certification, and joint evaluation-key security remain open. [Results and reproduction](research/decisions/batches-010-013.md) · [Verification record](research/reviews/batches-010-013-verification.md) · [Next research](research/continuation.md)
 
+## Batch 014
+
+Controlled Trace on the same pre-Trace ciphertext reproduces identical native and exact nine-row failures, with smaller-digit exact paths passing on every full-ring draw. Fixed 14-row Trace reduced median paired latency by 14.45% against exact singleton at the same basis. One resident return row reduced isolated online latency by 28.08% against optimized lazy accumulation and preserved every matched output. The stage-dependent model yields conditional coefficient tradeoffs, while the best uniform sample already meets the complex projection contract at lower work. [Results and commands](research/decisions/batch-014.md) · [Independent review](research/reviews/batch-014-independent.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

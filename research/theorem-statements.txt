@@ -280,6 +280,24 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
 Mollu.SharedError.margin_abs_le.{u_1} {I : Type u_1} [Fintype I] (left right source : I → ℝ) (r₁ r₂ e₁ e₂ : ℝ)
   (unit : ∀ (i : I), |source i| ≤ 1) (left_bound : |r₁| ≤ e₁) (right_bound : |r₂| ≤ e₂) :
   |∑ i : I, left i * source i + r₁ - (∑ i : I, right i * source i + r₂)| ≤ ∑ i : I, |left i - right i| + e₁ + e₂
+Mollu.SharedScore.contrast_decision (s t observedS observedT : ℂ) (es et : ℝ) (hs : ‖observedS - s‖ ≤ es)
+  (ht : ‖observedT - t‖ ≤ et) :
+  |Mollu.SharedScore.contrast observedS observedT - Mollu.SharedScore.contrast s t| ≤ es + et ∧
+    (es + et < Mollu.SharedScore.contrast observedS observedT → 0 < Mollu.SharedScore.contrast s t) ∧
+      (Mollu.SharedScore.contrast observedS observedT < -(es + et) → Mollu.SharedScore.contrast s t < 0)
+Mollu.SharedScore.square_error_envelope (x dx k r : ℂ) (X e K R : ℝ) (hx : ‖x‖ ≤ X) (hdx : ‖dx‖ ≤ e) (hk : ‖k‖ ≤ K)
+  (hr : ‖r‖ ≤ R) : ‖(x + dx) ^ 2 + k + r - x ^ 2‖ ≤ 2 * X * e + e ^ 2 + K + R
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k
+Mollu.TraceExact.centered_representative_unique (p a b : ℤ) (pos : 0 < p) (a_lower : -p < 2 * a) (a_upper : 2 * a < p)
+  (b_lower : -p < 2 * b) (b_upper : 2 * b < p) (same : p ∣ a - b) : a = b
+Mollu.TraceExact.lower_phase.{u_1} {R : Type u_1} [CommRing R] (p : Rˣ) (u₀ u₁ ρ₀ ρ₁ s v e : R)
+  (phase : u₀ + u₁ * s = ↑p * v + e) : ↑p⁻¹ * (u₀ - ρ₀) + ↑p⁻¹ * (u₁ - ρ₁) * s = v + ↑p⁻¹ * (e - ρ₀ - ρ₁ * s)
+Mollu.TraceExact.propagate_step.{u_1} {R : Type u_1} [AddCommGroup R] (σ : R →+ R) (v u switched ε : R)
+  (localPhase : switched = σ v + ε) : v + switched - (u + σ u) = v - u + σ (v - u) + ε
+Mollu.TracePlanningBound.envelope_append (xs ys : List ℚ) :
+  Mollu.TracePlanningBound.envelope (xs ++ ys) =
+    2 ^ ys.length * Mollu.TracePlanningBound.envelope xs + Mollu.TracePlanningBound.envelope ys
+Mollu.TracePlanningBound.envelope_mono {xs ys : List ℚ} (h : List.Forall₂ (fun (x1 x2 : ℚ) => x1 ≤ x2) xs ys) :
+  Mollu.TracePlanningBound.envelope xs ≤ Mollu.TracePlanningBound.envelope ys

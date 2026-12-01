@@ -1,5 +1,5 @@
 {
-  "batch": "009",
+  "batch": "014",
   "candidates": [
     {
       "id": "FHE-001",
@@ -747,7 +747,9 @@
         "Mollu/RNSPartition.lean",
         "Mollu/Phase.lean",
         "Mollu/RNSPlanning.lean",
-        "Mollu/CrossBasis.lean"
+        "Mollu/CrossBasis.lean",
+        "Mollu/TraceExact.lean",
+        "Mollu/TracePlanningBound.lean"
       ],
       "theorems": [
         "Mollu.RNSPartition.endpoints_dominance",
@@ -756,7 +758,12 @@
         "Mollu.RNSPlanning.prune_antichain",
         "Mollu.RNSPlanning.step_covers",
         "Mollu.RNSPlanning.minimal_cost_retained",
-        "Mollu.CrossBasis.unit_error_scalar_lower_bound"
+        "Mollu.CrossBasis.unit_error_scalar_lower_bound",
+        "Mollu.TraceExact.centered_representative_unique",
+        "Mollu.TraceExact.lower_phase",
+        "Mollu.TraceExact.propagate_step",
+        "Mollu.TracePlanningBound.envelope_append",
+        "Mollu.TracePlanningBound.envelope_mono"
       ],
       "assumptions": [
         "ALG-09",
@@ -764,7 +771,8 @@
         "SEC-01",
         "ALG-10",
         "EXP-03",
-        "ALG-12"
+        "ALG-12",
+        "ALG-14"
       ],
       "expected_correctness": "Centered CRT expansion under common P, including restriction of group rows to each active Q prefix. Greedy minimizes interval rows on the fixed chain. Additive Pareto pruning preserves every minimal cost for the declared model.",
       "complexity": "Linear greedy scan and exact DAG frontier search. The frontier may be exponential. Where every triple exceeds the cap, arbitrary grouping reduces to pair matching. At N32768 the grouped exact kernel removes 51 of 355 limb transforms and the matched two-35 indexed layout reduces 323 to 304.",
@@ -780,7 +788,8 @@
         "research/rejected/batches-002-006.md",
         "research/rejected/batches-007-009.md",
         "research/constructions/cross-basis-normalization.md",
-        "research/literature/bridge-and-decomposition.md"
+        "research/literature/bridge-and-decomposition.md",
+        "research/constructions/controlled-trace.md"
       ],
       "implementation": [
         "experiments/rns_partitions.py",
@@ -796,7 +805,11 @@
         "experiments/prefix_campaign_analysis.py",
         "experiments/shared_decomposition.py",
         "experiments/cross_basis.py",
-        "experiments/key_transcript.py"
+        "experiments/key_transcript.py",
+        "experiments/ckks/controlled_trace_test.go",
+        "experiments/ckks/trace_boundary_review_test.go",
+        "experiments/trace_planning.py",
+        "experiments/ckks/trace_plan_sample_test.go"
       ],
       "benchmarks": [
         "benchmarks/batch-005-rns-partitions.json",
@@ -817,9 +830,15 @@
         "benchmarks/batch-011-asymmetric-refresh-strict-m1-max.json",
         "benchmarks/batch-011-asymmetric-refresh-replay.json",
         "benchmarks/batch-011-key-transcript.json",
-        "benchmarks/batch-011-precision-replay.json"
+        "benchmarks/batch-011-precision-replay.json",
+        "benchmarks/batch-014-evidence-replay.json",
+        "benchmarks/batch-014-trace-confirmation-m1-max.json",
+        "benchmarks/batch-014-trace-native-boundaries.json",
+        "benchmarks/batch-014-trace-planning.json",
+        "benchmarks/batch-014-trace-plans-m1-max.json",
+        "benchmarks/batch-014-trace-transcript.json"
       ],
-      "review": "research/reviews/batches-010-012.md",
+      "review": "research/reviews/batch-014-independent.md",
       "status": {
         "fixed_order_endpoint_bound": "formally proved",
         "crt_phase_model": "tested",
@@ -846,10 +865,16 @@
         "grouped_return_with_one56_suffix": "tested",
         "two_cycle_grouped_return": "tested",
         "complete_grouped_refresh": "unresolved",
-        "matched_deployment_comparison": "unresolved"
+        "matched_deployment_comparison": "unresolved",
+        "controlled_native_exact_nine_row_failure": "replicated",
+        "grouped_trace_two_cycle_hybrid": "tested",
+        "same_basis_grouped_trace_timing": "confirmed over three fresh key draws",
+        "strict_centering_and_lowered_phase": "formally proved",
+        "stage_dependent_application_advantage": "superseded by strongest sampled uniform",
+        "uniform_complex_certificate": "unresolved"
       },
-      "decision": "Retain isolated matched gains, same-digit native preaggregation, and sampled grouped-return hybrids. Select digit layout and P by the full active trace. Generic asymmetric Trace fails under the recorded stock path. No established novelty for arbitrary RNS partitioning or P selection.",
-      "next": "Replace only generic Trace under the smallest asymmetric hybrid, preserve the native suffix and compare phase residual and complex leakage after each operation. Use same-key preaggregation as a native control.",
+      "decision": "Fixed grouped Trace survives the sampled gate and timing against exact singleton. Use the strongest uniform layout for the next test. Stage-dependent choices remain a conditional public coefficient model.",
+      "next": "Build minimal full-pipeline workers with one resident return row in both arms, one-P versus grouped Trace with one-P suffix. Freeze full accuracy, runtime and memory gates.",
       "outcome": {
         "class": "D with formal cost analysis",
         "scope": "Verified Pareto primitives and CPU gains against matched exact kernels, using known RNS representations."
@@ -986,13 +1011,13 @@
         "gain_on_tested_rewritten_baselines": "refuted",
         "encryption_and_security": "unresolved"
       },
-      "decision": "Retain oracle. Defer richer published rows until a nontrivial rewritten graph admits a structural gain.",
-      "next": "Screen high fan-out graphs with distinct target basis consumers and compare after hoisting and rewrite closure."
+      "decision": "Pause cryptographic prototypes. Two exact graph controls tied or lost to rewritten lazy relinearization. A two-target quadratic fan-out still favors one shared canonical reduction in the per-feature model.",
+      "next": "Resume only after finding an exact oracle win with realistic key costs versus algebraic rewrites, CSE and lazy placement."
     },
     {
       "specification": "research/batches/013-basis-and-shared-error.md",
       "manuscript": "research/constructions/secret-basis-and-shared-error.md",
-      "review": "research/reviews/batch-013.md",
+      "review": "research/reviews/batch-014-independent.md",
       "id": "FHE-014",
       "title": "Deterministic shared-error contrast",
       "origin": "Owner-directed change to uncertainty state for private logits",
@@ -1004,14 +1029,18 @@
       "hypothesis": "Retaining shared error identities across nonlinear encrypted parents can tighten a score contrast certificate.",
       "construction": "Propagate common bounded noise symbols and combine their coefficients before bounding a difference.",
       "formal": [
-        "Mollu/SharedError.lean"
+        "Mollu/SharedError.lean",
+        "Mollu/SharedScore.lean"
       ],
       "theorems": [
-        "Mollu.SharedError.margin_abs_le"
+        "Mollu.SharedError.margin_abs_le",
+        "Mollu.SharedScore.square_error_envelope",
+        "Mollu.SharedScore.contrast_decision"
       ],
       "assumptions": [
         "NUM-04",
-        "SEC-01"
+        "SEC-01",
+        "NUM-05"
       ],
       "expected_correctness": "The output contrast error obeys the shared-source upper bound for the specified real projection.",
       "complexity": "No new ciphertext operations are required by the bound. The tested direct contrast equals the simplified ciphertext.",
@@ -1024,19 +1053,83 @@
         "research/reviews/batch-013.md"
       ],
       "implementation": [
-        "experiments/ckks/shared_error_test.go"
+        "experiments/ckks/shared_error_test.go",
+        "experiments/shared_score.py",
+        "experiments/ckks/shared_score_test.go"
       ],
       "benchmarks": [
-        "benchmarks/batch-013-shared-error-m1-max.json"
+        "benchmarks/batch-013-shared-error-m1-max.json",
+        "benchmarks/batch-014-shared-score-m1-max.json",
+        "benchmarks/batch-014-shared-score-exact.json"
       ],
       "status": {
         "deterministic_contrast_bound": "formally proved",
         "encrypted_shared_square": "tested",
         "uniform_CKKS_certificate": "unresolved",
-        "mode_cost_improvement": "unresolved"
+        "mode_cost_improvement": "unresolved",
+        "held_out_client_decision": "tested",
+        "direct_contrast_tie": "tested"
       },
-      "decision": "Advance analysis of shared source identities on a held-out encrypted score graph.",
-      "next": "Derive concrete public encoding/switch/rescale bounds and compare separate-score and margin contracts."
+      "decision": "Shared analysis improves held-out client decisions over separate marginal bounds. The equal-cost direct contrast ties all decisions. This graph closes as an execution optimization.",
+      "next": "Seek a workload with both outputs required and differing feasible scheduling choices even after the strongest direct contrast and CSE."
+    },
+    {
+      "id": "FHE-015",
+      "title": "Fixed-prefix one-row sparse return",
+      "origin": "Specialized pinned ModUp consumes the same lifted mask for every active gadget row.",
+      "prior_art": [
+        "Bossuat et al. sparse encapsulation",
+        "Lattigo v6.2.0 sparse return",
+        "Poulpy v0.10.0 width-restricted one-row sparse return"
+      ],
+      "novelty": "Established distributivity and single-digit mechanism. Measured prepared RNS deployment at a fixed active prefix.",
+      "hypothesis": "Holding only the sum of realized rows preserves output while reducing online return work and loaded memory, including against lazy original-row accumulation.",
+      "construction": "Factor the common digit, serialize and consume only the aggregate. The separately generated fresh row uses phase P*t+eta and changes the error distribution.",
+      "specification": "research/batches/014-one-row-return-spec.md",
+      "manuscript": "research/constructions/sparse-return-deployment.md",
+      "formal": [
+        "Mollu/TraceExact.lean"
+      ],
+      "theorems": [
+        "Mollu.TraceExact.lower_phase"
+      ],
+      "assumptions": [
+        "ALG-14",
+        "SEC-07"
+      ],
+      "expected_correctness": "Fixed-prefix pre-lowering and lowered output equality under identical rows for the aggregate. Fresh row uses the explicit centered rounding residual.",
+      "complexity": "One prepared digit and one product per output component replace 14 row products. Stream generation can bound live issuer rows.",
+      "memory": "133 MiB to 9.5 MiB raw return payload with isolated resident-bank measurements. Full bootstrap deployment remains separate.",
+      "weaknesses": [
+        "Matching fixed active row set",
+        "Different fresh-row distribution",
+        "Dense/sparse bridge cycle",
+        "Unresolved full-pipeline residency"
+      ],
+      "counterexamples": [
+        "research/constructions/sparse-return-deployment.md"
+      ],
+      "implementation": [
+        "experiments/ckks/sparse_return_test.go",
+        "experiments/ckks/sparse_return_campaign_test.go",
+        "experiments/sparse_return_analysis.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-014-sparse-return-deployment.json",
+        "benchmarks/batch-014-sparse-return-lazy-baseline.json",
+        "benchmarks/batch-014-sparse-return-lazy-summary.json",
+        "benchmarks/batch-014-trace-transcript.json"
+      ],
+      "review": "research/reviews/batch-014-independent.md",
+      "status": {
+        "exact_aggregate": "validated",
+        "matched_lazy_return_timing": "confirmed",
+        "isolated_deployment_residency": "measured",
+        "fresh_precision_gain": "inconclusive",
+        "joint_security": "unresolved"
+      },
+      "decision": "Keep aggregate-only deployment. Keep fresh issuance opt-in for cheaper issuance, with no inferred output precision improvement.",
+      "next": "Measure the aggregate in both minimal full pipelines and account for all other key residency."
     }
   ],
   "batches": [
@@ -1052,6 +1145,7 @@
     "010",
     "011",
     "012",
-    "013"
+    "013",
+    "014"
   ]
 }

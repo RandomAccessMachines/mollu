@@ -1,32 +1,29 @@
-# Resume Mollu after Batch 013
+# Resume Mollu after Batch 014
 
-The audited starting main is `d9269d67f6cf5e9aab750b5476efd314dc5efcd9`.
-Its hosted macOS configuration failed installing Lean with HTTP 618. The
-matrix cancelled Linux. Later local results are in the verification record.
-The updated registries point to the frozen statements and evidence.
-[Hosted baseline](https://github.com/RandomAccessMachines/mollu/actions/runs/46715346391) · [Batch decisions](decisions/batches-010-013.md) · [Independent review](reviews/batches-010-012.md)
+Both hosted jobs passed for the starting snapshot `00bad59`. The new
+local batch establishes the sampled failure mechanism and two useful
+component optimizations. These preserve the distinction between whole
+refresh deployment, conditional phase bounds and sampled precision.
+[Starting hosted check](https://github.com/RandomAccessMachines/mollu/actions/runs/46729255812) · [Batch 014](decisions/batch-014.md)
 
 ## Resume first
 
-1. Run the small encrypted asymmetric regressions. Use the recorded
-   128-slot projection and the p56+786433 hybrid. Last full measurements show
-   that the low bridge and grouped return are viable on sampled inputs, and
-   generic native two-P Trace is the first large-error stage.
-2. Add one exact grouped rotation layer at a time to Trace. Compare the
-   complete clear coefficient phase and complex slot leakage after each.
-   Keep the low bridge, output scales, native suffix and projection fixed.
-   Include same-key preaggregated one-56 return as the strong control.
-3. If phase accuracy holds, benchmark fresh matched input blocks and
-   independently generated deployment banks. Only then replace CtS, EvalMod
-   relinearization and StC. Do not treat deployment-bank row payload as
-   actual RSS. Maximum storage of the shared-basis kernel and whole-refresh
-   measured process memory are separate observations.
-4. Continue the broader [research tracks](agenda.md#discovery-tracks).
-   Use a held-out application graph for shared-error analysis. Only resume
-   mixed secret bases on a graph where established automorphism
-   commutation and lazy relinearization do not already realize the same
-   advantage. Coordinate model weight experiments through Prune FHE's
-   separate registry.
+1. Run the aggregate-only and controlled Trace small regressions. Use
+   the exact posted Q/P bases, common 128-slot projection and measured
+   two-cycle trajectory. The original nine-row partition is retained as
+   the mechanism control rather than a qualifying runtime competitor.
+2. Build minimal independently loaded workers with one aggregate return
+   row in both arms. Use the best uniform 14-row grouped Trace and the
+   strongest one-P native Trace control. Parameterize the suffix setup
+   so it does not load unused native bridge or duplicate Trace keys.
+3. Compare paired full online time and load/peak memory at the same
+   declared output gate. Include the actual joint exposure before
+   interpreting the different auxiliary basis and memory costs.
+4. Keep stage-dependent planning conditional on the coefficient budget.
+   Keep identity coordinates, the two-score direct contrast baseline
+   and the generalized-basis implementation gate. The bounded
+   `2e-4` check remains sampled and the certified catalog stays empty.
+[Strong uniform sample](constructions/controlled-trace.md#follow-up-on-stage-choices) · [Independent review](reviews/batch-014-independent.md)
 
 ~~~sh
 tools/verify.sh

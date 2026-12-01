@@ -68,3 +68,8 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Scalar auxiliary-drop limit](batch-010-cross-basis.json), [composite branch witness](batch-012-branch-recovery.json), [secret basis scheduling](batch-013-secret-basis.json) and [shared-square CKKS errors](batch-013-shared-error-m1-max.json) record the mathematical and separate discovery screens. [Reproduction and decisions](../research/decisions/batches-010-013.md)
 
 [Reproduction, parameter scope and comparisons](../research/constructions/joint-rns-planning.md)
+## Batch 014
+
+- [Controlled Trace confirmation](batch-014-trace-confirmation-m1-max.json) uses three fresh same-input A/B/C/D/E blocks. [Independent replay](batch-014-trace-review-summary.json) covers residual norms, exact digit products, timing order and the scratch accounting. [Boundary probes](batch-014-trace-native-boundaries.json) establish crafted native/exact differences.
+- [One-row return against lazy accumulation](batch-014-sparse-return-lazy-baseline.json) records 16 paired return inputs in isolated processes. [Paired statistics](batch-014-sparse-return-lazy-summary.json) separate loaded keys, allocations, RSS and phase error.
+- [Stage planner](batch-014-trace-planning.json), [uniform and staged projection sample](batch-014-trace-plans-m1-max.json), [shared-score replays](batch-014-shared-score-m1-max.json) and [exact key transcript](batch-014-trace-transcript.json) record the bounded supporting experiments. [Reproduction commands](../research/decisions/batch-014.md)

@@ -1,31 +1,29 @@
 # Next bounded research batches
 
-Batches 010–013 reran grouped switching under balanced order, located the
-full-refresh precision failure at generic Trace, proved a full-phase branch
-capacity bound, and screened two changes to computation state.
-[Decision record](decisions/batches-010-013.md) · [Resume commands](continuation.md)
+Batch 014 isolates the asymmetric Trace failure, confirms fixed grouped
+Trace in the two-cycle hybrid and measures a one-row prepared return
+against optimized lazy accumulation.
+[Decisions and commands](decisions/batch-014.md) · [Continuation](continuation.md)
 
 ## Highest-value discriminating experiment
 
-For the recorded 128-slot p56+786433 fixture, replace only generic Trace
-with the exact grouped rotate/add schedule under the fresh grouped return.
-Keep the existing one-56 suffix and use the same inputs, public stage
-contract, and controls. Record a phase residual after each Trace operation,
-its complex leakage contribution, selected keys and their bytes, and the
-projected output at level 2 and scale $2^{31}$. The one-56 control should
-first use identical-mask return preaggregation so that known online work
-does not bias a later timing comparison. Prepare the experiment at small
-degree and then run a bounded independent-key paired screen at $N=32768$.
-It distinguishes bad generic digit sizing from an inherent bridge limitation.
-[Bridge evidence](constructions/asymmetric-refresh.md)
+Use separately loaded minimal full pipelines. Match both arms on a
+single resident aggregate return row, 128 slots, level 2 at scale 2³¹,
+and a two-cycle complex projection. Compare exact fixed group Trace
+with the strongest uniform layout against optimized one-P Trace and
+suffix. Remove unused return and duplicated or inactive Trace material
+from the suffix constructor without changing the checked arithmetic.
+Record the full transcript and benchmark separate scopes for issuance,
+loaded residency, online evaluation and application errors.
+[Return baseline](constructions/sparse-return-deployment.md) · [Trace controls](constructions/controlled-trace.md)
 
 ## Discovery tracks
 
 | Track | Evidence and next gate |
 | --- | --- |
-| Generalized secret-key basis | The exact small-graph oracle with live support and key IDs ties or loses to lazy placement plus automorphism rewriting on both tested graphs. Carry candidates to encryption only when a nontrivial fan-out graph retains an improvement after common automorphism, hoisting, gadget storage, and output normalization are priced. [Batch 013](constructions/secret-basis-and-shared-error.md#automorphic-secret-features) · [HEIR](https://heir.dev/docs/design/relinearization_ilp/) |
-| Shared-error precision | Track shared source identifiers through public linear maps and an actual nonlinear CKKS parent. The next gate is a bound from real encoding/rescale/switch parameters on a held-out pair-score graph. Compare marginal bounds and an explicitly projected margin at the same requested outputs. Record whether a cheaper mode would satisfy both the score and margin requirements. [Batch 013](constructions/secret-basis-and-shared-error.md#shared-nonlinear-parent-and-a-score-contrast) |
-| FHE-aware public weight coordinates | Prune FHE owns the checkpoints and compiler layout. The Herdr-delegated toy GQA cut preserved output under compatible pair scaling, with equal rotations, keys and level. Identity stayed the default. Larger conditioned transforms must improve a held-out FHE outcome while respecting RoPE and cache coordinates. [Prune FHE research agenda](https://github.com/RandomAccessMachines/prune-fhe/blob/main/research/agenda.md) · [FPTQuant](https://proceedings.mlr.press/v306/van-breugel26a.html) |
+| Generalized secret-key basis | Keep implementation gated. The two exact graphs favor or tie the rewritten lazy baseline. The verification oracle must show a win with actual retained basis requirements and key costs before expanding this track. [Batch 013](constructions/secret-basis-and-shared-error.md#automorphic-secret-features) |
+| Shared-error precision | Both expensive operations survive the shared score contrast. Held-out client decisions improve over marginal bounds and tie the simplified baseline. Try a graph whose best direct contrast/CSE still requires a different feasible execution policy, with uniform primitive bounds. [Batch 014](constructions/shared-score.md) |
+| FHE-aware public weight coordinates | The pinned Prune Stories260K fixture lowers a held-out error proxy and preserves actual same-input first-block outputs. Work and key inventory are equal, numerical changes mixed, and identity remains default. Larger policy changes must preserve RoPE, persistent cache semantics and actual held-out CKKS gates. [Prune FHE](https://github.com/RandomAccessMachines/prune-fhe/tree/main/research) |
 | Native real refresh | Start with a real affine → activation → refresh → affine cut. Compare complex packing, standard refresh with CI conversion, native CI refresh, and only then compatible grouped switching. Match real payload and output error. One-branch obstructions do not apply to a scheme whose phase and message distributions are chosen on the real subring. [CI-CKKS](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) |
 | Ring degree × module rank | Retain all $f_j$ in $f(X)=\sum_jX^j f_j(X^r)$. The $r$-component product includes a wrap by $X^r$ and cross terms, so this is an extension module action. Check inverse and automorphism at small degree, then price entry/exit and keys against direct small-ring and full-ring prefill/decode. Security remains separate from equal $nr$. [HERMES](https://eprint.iacr.org/2023/1244) |
 | Numerator/denominator | For $d>0$ the RMSNorm of $n/d$ has denominator $\sqrt{\|n\|^2/h+\epsilon d^2}$. Count the eliminated reciprocal and all products, magnitudes and ciphertext lifetimes. The first gate is a single-head approximation with a public positive lower bound on $d$. Multiple unrelated head denominators and long residual paths can defeat the trade. |

@@ -136,6 +136,21 @@
       "scope": "Deterministic contrast using shared error sources",
       "statement": "Two score errors are represented by a common bounded real source vector with possibly different coefficients and separately bounded remainders. The weights and local bounds must apply in the same output units.",
       "nonvacuity": "An exact-level CKKS example computes both x²+2x and x²+x through a common squared ciphertext. The two-output contrast has the same coefficients and output metadata as the level-dropped input."
+    },
+    "ALG-14": {
+      "scope": "Exact centered RNS lowering and Trace",
+      "statement": "The row phase in QP uses the designated CRT payload and the source-to-inverse-automorphism target convention. P is a unit in the retained Q ring. Strict centered lifts lie between -P/2 and P/2. The clear coefficient permutation is additive; the norm envelope uses its nonexpansion, positive geometric weights and explicit per-stage error bounds.",
+      "nonvacuity": "The N256 checks handle actual NTT/Montgomery rows with odd primes and a signed negacyclic permutation; the full fixture measures all seven residuals."
+    },
+    "NUM-05": {
+      "scope": "Conditional shared-score decision after CKKS primitive bounds",
+      "statement": "Use the calibrated input intervals and componentwise local encoding, switching, and rescale bounds on a common scale. The trusted client may compare the two required decoded scores. The numerical FFT comparison cushion is a separate fixture assumption.",
+      "nonvacuity": "The N256 and N32768 held-out positive, negative and abstention cases exercise both output scores and the simplified direct contrast."
+    },
+    "SEC-07": {
+      "scope": "Sparse aggregate versus fresh row joint release",
+      "statement": "The fixed-prefix aggregate sums realized RLWE rows under the same target and basis. A fresh row samples one mask and error at that basis. Security analysis must include any individually published rows, the bridge cycle, shared secrets, and all rotation/relinearization keys and auxiliary bases.",
+      "status": "Transcript recorded; no concrete joint estimate or reduction established."
     }
   }
 }

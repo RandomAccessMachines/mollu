@@ -42,9 +42,20 @@ At $N=32768$, both components of the accumulator agree after modular canonicaliz
 | 17367041 | 154 | $7.30\cdot10^{13}$ | 46.54 | 24.02 | 162 | $7.40\cdot10^{-7}$ |
 | 786433 | 146 | $1.61\cdot10^{15}$ | $6.09\cdot10^7$ | $2.18\cdot10^7$ | 154 | $7.55\cdot10^{-7}$ |
 
-All paths execute all phases and reach the intended scale and level. ModUp reaches level 16 at $2^{47}$, CtS reaches level 14 at that scale, EvalMod reaches level 6 and sets scale $2^{31}$, and StC leaves level 3. The projection uses a native hoisted transform with offsets 0 and 64 followed by rescaling to level 2 at $2^{31}$. Error is maximum absolute complex slot error. The three native asymmetric refreshes fail the predeclared $2\cdot10^{-4}$ projection tolerance, while the native one-56 control and all three hybrids pass. The small-ring suite reproduces the failure stage and hybrid success at 32 slots.
+All paths execute all phases and reach the intended scale and level. ModUp reaches level 16 at $2^{47}$, CtS reaches level 14 at that scale, EvalMod reaches level 6 and sets scale $2^{31}$, and StC leaves level 3. The projection uses a native hoisted transform with offsets 0 and 64 followed by rescaling to level 2 at $2^{31}$. Error is maximum absolute complex slot error. The three native asymmetric refreshes fail the predeclared $2\cdot10^{-4}$ projection tolerance, while the native one-56 control and all three hybrids pass. The small-ring suite reproduces the failure stage and hybrid success at 32 slots. The exact checks require identical canonicalized accumulators, lowering outputs, and independent ModUp ciphertexts. The raw native outcome labels distinguish a finite precision failure from an unexpected execution or reference error. Labels on the archived measurements are derived from their existing outcomes.
 
 CtS emits a single repacked ciphertext with both spatial halves. To inspect the EvalMod input, the test widens the decrypted plaintext metadata by one column bit and retags its scale to $2^{55}$, matching EvalMod's scale interpretation. The eight-level cosine mode has degree 30, three double angles, no inverse polynomial, and $K=16$. In every sampled native asymmetric failure, $\|K\operatorname{Re} z\|_\infty<5.001$. The imaginary residual norms were $4.05\cdot10^{-5},6.18\cdot10^{-4},1.55\cdot10^{-2}$, versus $6.08\cdot10^{-13}$ for the control. A test on the maximum real coordinate alone would miss these failures. The first large measured discrepancy is in Trace. Later generic switching and EvalMod can contribute additional error. [Pinned EvalMod implementation](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/mod1/mod1_evaluator.go#L28-L154), [stage runner](../../experiments/ckks/asymmetric_refresh_test.go).
+
+## Two consecutive refresh and projection cycles
+
+A separate 128-slot fixture repeats the native one-56 path and the hybrid using the smallest tested auxiliary basis $P_0\cdot786433$. It uses an independently drawn main secret, ephemeral secret, evaluation-key set, and fresh encryption of the same public test vector. The two arms share that initial ciphertext and common keys. Each arm feeds its own level-2 output back into the next cycle, dropping two unused $Q$ limbs without rescaling to re-enter the level-0 contract at $2^{31}$. Both paths reuse their own return keys and the same native generic keys across the cycles.
+
+| Cycle | Expected clear output | Native absolute complex projection error | Hybrid absolute complex projection error |
+|---:|---:|---:|---:|
+| 1 | $A(x)$ | $6.93\cdot10^{-7}$ | $5.87\cdot10^{-7}$ |
+| 2 | $A(A(x))$ | $9.61\cdot10^{-7}$ | $7.71\cdot10^{-7}$ |
+
+Both paths retain level 2 at $2^{31}$ after each projection and meet the same $2\cdot10^{-4}$ tolerance. The second result includes error accumulated from the first. The 32-slot small-ring replay also passes. The independent 128-slot correctness pilot ran in 25.36 seconds including key setup and diagnostics, with 5,420,974,080 bytes peak RSS. Its stage times describe that pilot. [Two-cycle measurements](../../benchmarks/batch-011-asymmetric-refresh-replay.json), [executable replay](../../experiments/ckks/asymmetric_replay_test.go).
 
 ## Work, exposure, and next decision
 
@@ -58,10 +69,13 @@ The sampled native two-P path runs faster while producing incorrect output. Its 
 
 ```sh
 cd experiments/ckks
-GOMAXPROCS=2 go test -count=1 -run '^TestAsymmetricRefreshSmall$' -v
+GOMAXPROCS=2 go test -count=1 -run '^TestAsymmetricRefresh(Small|ReplaySmall)$' -v
 GOMAXPROCS=2 GOMEMLIMIT=5400MiB \
   MOLLU_ASYMMETRIC_REFRESH_REPORT=../../benchmarks/batch-011-asymmetric-refresh.json \
   go test -count=1 -run '^TestAsymmetricRefreshReference$' -timeout=6m -v
+GOMAXPROCS=2 GOMEMLIMIT=5400MiB \
+  MOLLU_ASYMMETRIC_REPLAY_REPORT=../../benchmarks/batch-011-asymmetric-refresh-replay.json \
+  go test -count=1 -run '^TestAsymmetricRefreshReplayReference$' -timeout=3m -v
 ```
 
 The full instrumented run used Go 1.25.2 on a macOS Apple M1 Max. It completed in 50.26 seconds at 5,420,384,256 bytes peak RSS. The raw stage times are single-run measurements. Fresh draws change residuals and slot errors.

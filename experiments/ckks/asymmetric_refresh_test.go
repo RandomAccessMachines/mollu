@@ -21,6 +21,14 @@ import (
 
 const asymmetricTolerance = 2e-4
 
+const (
+	asymmetricPass                = "within-tolerance"
+	asymmetricExpectedFailure     = "expected-precision-failure"
+	asymmetricUnexpectedPass      = "unexpected-candidate-pass"
+	asymmetricUnexpectedError     = "unexpected-execution-error"
+	asymmetricUnexpectedPrecision = "unexpected-precision-failure"
+)
+
 type asymmetricStage struct {
 	Name      string  `json:"stage"`
 	Level     int     `json:"level_q"`
@@ -70,6 +78,7 @@ type asymmetricRun struct {
 	StockModUp              asymmetricStage   `json:"stock_mod_up"`
 	IndependentModUpEqual   bool              `json:"independent_modup_same_ciphertext"`
 	Native                  asymmetricSuffix  `json:"native_suffix"`
+	NativeAssessment        string            `json:"native_assessment"`
 	Hybrid                  *asymmetricSuffix `json:"grouped_return_one56_suffix,omitempty"`
 	HybridTracePhase        string            `json:"hybrid_trace_phase_error,omitempty"`
 }
@@ -99,74 +108,111 @@ func decodeAsymmetric(p ckks.Parameters, key *rlwe.SecretKey, ct *rlwe.Ciphertex
 	return out, ckks.NewEncoder(p).Decode(pt, out)
 }
 
-func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *rlwe.SecretKey, raised *rlwe.Ciphertext, logSlots int, app common.LinearTransformation, x, want []complex128) (out asymmetricSuffix) {
+func asymmetricFinite(v float64) bool {
+	return !math.IsNaN(v) && !math.IsInf(v, 0)
+}
+
+func runAsymmetricSuffix(p ckks.Parameters, eval *bootstrapping.Evaluator, key *rlwe.SecretKey, raised *rlwe.Ciphertext, logSlots int, app common.LinearTransformation, x, want []complex128) (out asymmetricSuffix, applied *rlwe.Ciphertext) {
 	stage := "coeffs_to_slots"
 	defer func() {
 		if r := recover(); r != nil {
 			out.Error = fmt.Sprintf("%s panic: %v", stage, r)
+			applied = nil
 		}
 	}()
 	fmtErr := func(err error) asymmetricSuffix {
 		out.Error = fmt.Sprintf("%s: %v", stage, err)
 		return out
 	}
+	recordStage := func(ct *rlwe.Ciphertext, start time.Time) error {
+		entry := asymmetricStep(stage, ct, start)
+		if !asymmetricFinite(entry.Scale) || entry.Scale <= 0 {
+			return fmt.Errorf("invalid stage scale %g", entry.Scale)
+		}
+		out.Stages = append(out.Stages, entry)
+		return nil
+	}
 	start := time.Now()
 	re, im, err := eval.CoeffsToSlots(raised)
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.Stages = append(out.Stages, asymmetricStep(stage, re, start))
+	if err := recordStage(re, start); err != nil {
+		return fmtErr(err), nil
+	}
 	if im != nil {
-		return fmtErr(fmt.Errorf("expected repacked sparse ciphertext, got distinct imaginary component"))
+		return fmtErr(fmt.Errorf("expected repacked sparse ciphertext, got distinct imaginary component")), nil
+	}
+	if !asymmetricFinite(eval.Mod1Parameters.K) || eval.Mod1Parameters.K <= 0 {
+		return fmtErr(fmt.Errorf("invalid EvalMod interval")), nil
 	}
 	out.ReducedInputK = eval.Mod1Parameters.K
 	packed, err := decodeAsymmetric(p, key, re, logSlots+1, eval.Mod1Parameters.ScalingFactor())
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
 	for _, z := range packed {
-		out.ReducedInputKNorm = max(out.ReducedInputKNorm, math.Abs(real(z))*out.ReducedInputK)
-		out.ReducedInputImag = max(out.ReducedInputImag, math.Abs(imag(z)))
+		re := math.Abs(real(z)) * out.ReducedInputK
+		im := math.Abs(imag(z))
+		if !asymmetricFinite(re) || !asymmetricFinite(im) {
+			return fmtErr(fmt.Errorf("nonfinite decoded EvalMod input")), nil
+		}
+		out.ReducedInputKNorm = max(out.ReducedInputKNorm, re)
+		out.ReducedInputImag = max(out.ReducedInputImag, im)
 	}
 	stage = "eval_mod"
 	start = time.Now()
 	re, err = eval.EvalMod(re)
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.Stages = append(out.Stages, asymmetricStep(stage, re, start))
+	if err := recordStage(re, start); err != nil {
+		return fmtErr(err), nil
+	}
 	stage = "slots_to_coeffs"
 	start = time.Now()
 	ct, err := eval.SlotsToCoeffs(re, nil)
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.Stages = append(out.Stages, asymmetricStep(stage, ct, start))
+	if err := recordStage(ct, start); err != nil {
+		return fmtErr(err), nil
+	}
 	clear, err := decodeAsymmetric(p, key, ct, logSlots, ct.Scale)
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.SlotError = maxError(clear, x)
+	slotError := maxError(clear, x)
+	if !asymmetricFinite(slotError) {
+		return fmtErr(fmt.Errorf("nonfinite refresh error")), nil
+	}
+	out.SlotError = slotError
 	stage = "application"
 	start = time.Now()
 	ct, err = lintrans.NewEvaluator(eval.Evaluator).EvaluateNew(ct, lintrans.LinearTransformation(app))
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
 	if err = eval.Rescale(ct, ct); err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.Stages = append(out.Stages, asymmetricStep(stage, ct, start))
+	if err := recordStage(ct, start); err != nil {
+		return fmtErr(err), nil
+	}
 	if ct.Level() != 2 || math.Abs(math.Log2(ct.Scale.Float64())-31) > 1e-9 {
-		return fmtErr(fmt.Errorf("unexpected output level %d, scale %g", ct.Level(), ct.Scale.Float64()))
+		return fmtErr(fmt.Errorf("unexpected output level %d, scale %g", ct.Level(), ct.Scale.Float64())), nil
 	}
 	clear, err = decodeAsymmetric(p, key, ct, logSlots, ct.Scale)
 	if err != nil {
-		return fmtErr(err)
+		return fmtErr(err), nil
 	}
-	out.ApplicationError = maxError(clear, want)
+	applicationError := maxError(clear, want)
+	if !asymmetricFinite(applicationError) {
+		return fmtErr(fmt.Errorf("nonfinite application error")), nil
+	}
+	out.ApplicationError = applicationError
 	out.WithinTolerance = out.ApplicationError <= asymmetricTolerance
-	return out
+	return out, ct
 }
 
 type asymmetricHybridInput struct {
@@ -206,9 +252,6 @@ func probeAsymmetricBridge(t *testing.T, p ckks.Parameters, fixture asymmetricFi
 	r := p.RingQP()
 	aggregate := asymmetricMultiply(p, low.MetaData, asymmetricAggregate(r, rows), lift.digit)
 	stats.PreAggregationExact = r.Equal(native.Value[0], aggregate.Value[0]) && r.Equal(native.Value[1], aggregate.Value[1])
-	if !stats.PreAggregationExact {
-		t.Fatal("aggregation changed the pre-lowering accumulator")
-	}
 	exact := asymmetricFinishLift(p, ks, aggregate, lift, true)
 	returned := asymmetricFinishLift(p, ks, native, lift, false)
 	stats.NativeAndExactLowerSame = returned.Equal(exact)
@@ -225,11 +268,24 @@ func probeAsymmetricBridge(t *testing.T, p ckks.Parameters, fixture asymmetricFi
 	up = must(t, up, err)
 	stats.StockModUp = asymmetricStep("stock_mod_up", up, start)
 	stats.IndependentModUpEqual = up.Equal(returned)
-	if !stats.IndependentModUpEqual {
-		t.Fatal("stock ModUp and independently lifted native return plus Trace differ")
-	}
 	stats.TracePhase = asymmetricPhaseError(p, up, dense, target)
 	return up, lift
+}
+
+func asymmetricInput(t *testing.T, params ckks.Parameters, f asymmetricFixture, logSlots int) ([]complex128, *rlwe.Ciphertext) {
+	t.Helper()
+	n := 1 << logSlots
+	x := make([]complex128, n)
+	for i := range x {
+		x[i] = cmplx.Rect(0.30+0.12*math.Cos(float64(3*i)*2*math.Pi/float64(n)), float64(i)*2*math.Pi/float64(n))
+	}
+	pt := ckks.NewPlaintext(params, 0)
+	pt.LogDimensions.Cols = logSlots
+	if err := ckks.NewEncoder(params).Encode(x, pt); err != nil {
+		t.Fatal(err)
+	}
+	ct, err := rlwe.NewEncryptor(params, f.main).EncryptNew(pt)
+	return x, must(t, ct, err)
 }
 
 func runAsymmetricRefresh(t *testing.T, logN, logSlots int) []asymmetricRun {
@@ -237,17 +293,7 @@ func runAsymmetricRefresh(t *testing.T, logN, logSlots int) []asymmetricRun {
 	baseline := asymmetricParameters(t, logN, logSlots, asymmetricBases[0].p)
 	f := newAsymmetricFixture(t, baseline.ResidualParameters)
 	n := 1 << logSlots
-	x := make([]complex128, n)
-	for i := range x {
-		x[i] = cmplx.Rect(0.30+0.12*math.Cos(float64(3*i)*2*math.Pi/float64(n)), float64(i)*2*math.Pi/float64(n))
-	}
-	pt := ckks.NewPlaintext(f.residual, 0)
-	pt.LogDimensions.Cols = logSlots
-	if err := ckks.NewEncoder(f.residual).Encode(x, pt); err != nil {
-		t.Fatal(err)
-	}
-	ct, err := rlwe.NewEncryptor(f.residual, f.main).EncryptNew(pt)
-	ct = must(t, ct, err)
+	x, ct := asymmetricInput(t, f.residual, f, logSlots)
 	a := projection(n, []int{0, n / 2}, f.residual.EncodingPrecision())
 	want := clearApply(a, x)
 	measurements := make([]asymmetricRun, len(asymmetricBases))
@@ -279,9 +325,11 @@ func runAsymmetricRefresh(t *testing.T, logN, logSlots int) []asymmetricRun {
 		eval, err := bootstrapping.NewEvaluator(bp, keys)
 		eval = must(t, eval, err)
 		up, lift := probeAsymmetricBridge(t, p, f, dense, sparse, eval, ct, stats)
-		stats.Native = runAsymmetricSuffix(p, eval, dense, up, logSlots, app, x, want)
-		t.Logf("%s low=%s return=%s trace=%s DFT input |K Re|=%g abs error=%g failure=%s",
-			basis.name, stats.LowPhase, stats.ReturnPhase, stats.TracePhase, stats.Native.ReducedInputKNorm, stats.Native.ApplicationError, stats.Native.Error)
+		stats.Native, _ = runAsymmetricSuffix(p, eval, dense, up, logSlots, app, x, want)
+		stats.NativeAssessment = assessAsymmetricSuffix(stats.Native, len(basis.p) > 1)
+		t.Logf("%s %s low=%s return=%s trace=%s DFT input |K Re|=%g abs error=%g failure=%s",
+			basis.name, stats.NativeAssessment, stats.LowPhase, stats.ReturnPhase, stats.TracePhase,
+			stats.Native.ReducedInputKNorm, stats.Native.ApplicationError, stats.Native.Error)
 		if len(basis.p) == 2 {
 			groups := intervalGroups(t, stats.GroupedEnds)
 			bank := makeIndexedPrefixBank(t, p.Parameters, sparse, dense, groups)
@@ -303,7 +351,7 @@ func runAsymmetricRefresh(t *testing.T, logN, logSlots int) []asymmetricRun {
 				}
 				h.stats.HybridTracePhase = asymmetricPhaseError(p, h.ct, dense,
 					asymmetricTraceTarget(p.RingQ(), h.target.target, 1<<(logN-logSlots-1)))
-				result := runAsymmetricSuffix(p, eval, dense, h.ct, logSlots, app, x, want)
+				result, _ := runAsymmetricSuffix(p, eval, dense, h.ct, logSlots, app, x, want)
 				h.stats.Hybrid = &result
 				t.Logf("hybrid %s grouped return=%s trace=%s app error=%g failure=%s", h.stats.Name, h.stats.GroupedReturnPhase,
 					h.stats.HybridTracePhase, result.ApplicationError, result.Error)
@@ -312,10 +360,48 @@ func runAsymmetricRefresh(t *testing.T, logN, logSlots int) []asymmetricRun {
 		processPeakRSS(t)
 		runtime.GC()
 	}
-	if !measurements[0].Native.WithinTolerance {
-		t.Fatal("stock one-56 control failed the application tolerance")
-	}
 	return measurements
+}
+
+func assessAsymmetricSuffix(result asymmetricSuffix, expectPrecisionFailure bool) string {
+	switch {
+	case result.Error != "" || len(result.Stages) != 4:
+		return asymmetricUnexpectedError
+	case expectPrecisionFailure && result.WithinTolerance:
+		return asymmetricUnexpectedPass
+	case expectPrecisionFailure:
+		return asymmetricExpectedFailure
+	case result.WithinTolerance:
+		return asymmetricPass
+	default:
+		return asymmetricUnexpectedPrecision
+	}
+}
+
+func checkAsymmetricRefresh(t *testing.T, rows []asymmetricRun) {
+	t.Helper()
+	for _, row := range rows {
+		if !row.PreAggregationExact || !row.NativeAndExactLowerSame || !row.IndependentModUpEqual {
+			t.Errorf("%s reference mismatch: accumulator=%t lowering=%t ModUp=%t",
+				row.Name, row.PreAggregationExact, row.NativeAndExactLowerSame, row.IndependentModUpEqual)
+		}
+		if len(row.P) == 1 {
+			if row.NativeAssessment != asymmetricPass {
+				t.Errorf("%s %s: stage error=%q application error=%g", row.Name, row.NativeAssessment,
+					row.Native.Error, row.Native.ApplicationError)
+			}
+			continue
+		}
+		if row.NativeAssessment != asymmetricExpectedFailure {
+			t.Errorf("%s %s: stage error=%q application error=%g", row.Name, row.NativeAssessment,
+				row.Native.Error, row.Native.ApplicationError)
+		}
+		if row.Hybrid == nil {
+			t.Errorf("%s hybrid missing", row.Name)
+		} else if status := assessAsymmetricSuffix(*row.Hybrid, false); status != asymmetricPass {
+			t.Errorf("%s hybrid %s: stage error=%q application error=%g", row.Name, status, row.Hybrid.Error, row.Hybrid.ApplicationError)
+		}
+	}
 }
 
 func TestAsymmetricRefreshSmall(t *testing.T) {
@@ -329,7 +415,7 @@ func TestAsymmetricRefreshSmall(t *testing.T) {
 	if got := asymmetricCentered(q/2, q, true); got != -int64(q/2+1) {
 		t.Fatal("unexpected odd lower midpoint for body")
 	}
-	runAsymmetricRefresh(t, 8, 5)
+	checkAsymmetricRefresh(t, runAsymmetricRefresh(t, 8, 5))
 }
 
 func TestAsymmetricRefreshReference(t *testing.T) {
@@ -360,4 +446,5 @@ func TestAsymmetricRefreshReference(t *testing.T) {
 	if err := os.WriteFile(path, append(data, '\n'), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	checkAsymmetricRefresh(t, rows)
 }

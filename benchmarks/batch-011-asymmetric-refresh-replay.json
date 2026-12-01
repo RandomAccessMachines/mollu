@@ -1,0 +1,179 @@
+{
+  "ring_degree": 32768,
+  "complex_slots": 128,
+  "grouped_return_p": [
+    72057594038321153,
+    786433
+  ],
+  "one56_p": [
+    72057594038321153
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "input_level": 0,
+      "input_scale": 2147483648,
+      "native_one56": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1661953458
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1082207417
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 294037208
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 25719667
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 4.000000000002251,
+        "evalmod_input_imag_infinity_norm": 7.223767363697901e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 5.83348320994608e-7,
+        "abs_complex_application_error": 6.928092884146367e-7,
+        "within_application_tolerance": true
+      },
+      "p56_p20_grouped_return_one56_generic": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1510817959
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1073033834
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 288962125
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24739792
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 3.999999999996664,
+        "evalmod_input_imag_infinity_norm": 5.833238689376803e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 5.572969796445657e-7,
+        "abs_complex_application_error": 5.872832210941978e-7,
+        "within_application_tolerance": true
+      },
+      "hybrid_trace_phase_error": "53859"
+    },
+    {
+      "cycle": 2,
+      "input_level": 0,
+      "input_scale": 2147483648,
+      "native_one56": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1489412500
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 963075625
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 289394500
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24674875
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 6.999991605273435,
+        "evalmod_input_imag_infinity_norm": 5.400934991121595e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 0.0000010949332771379978,
+        "abs_complex_application_error": 9.612229264059945e-7,
+        "within_application_tolerance": true
+      },
+      "p56_p20_grouped_return_one56_generic": {
+        "stages": [
+          {
+            "stage": "coeffs_to_slots",
+            "level_q": 14,
+            "scale": 140737488355328,
+            "log_columns": 7,
+            "elapsed_ns": 1483426084
+          },
+          {
+            "stage": "eval_mod",
+            "level_q": 6,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 1046395333
+          },
+          {
+            "stage": "slots_to_coeffs",
+            "level_q": 3,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 286869708
+          },
+          {
+            "stage": "application",
+            "level_q": 2,
+            "scale": 2147483648,
+            "log_columns": 7,
+            "elapsed_ns": 24572875
+          }
+        ],
+        "evalmod_input_k_times_real_infinity_norm": 5.00001330747769,
+        "evalmod_input_imag_infinity_norm": 5.813273250826004e-13,
+        "evalmod_k": 16,
+        "abs_complex_refresh_error": 8.289060611152298e-7,
+        "abs_complex_application_error": 7.711106806105314e-7,
+        "within_application_tolerance": true
+      },
+      "hybrid_trace_phase_error": "57991"
+    }
+  ],
+  "total_elapsed_ns": 25361233583,
+  "peak_rss_bytes": 5420974080
+}

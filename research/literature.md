@@ -12,6 +12,10 @@ Reviewed through 2026-12-02. These are primary papers or public implementation s
 
 The [Batch 007 RNS review](literature/rns-joint-planning.md) records the direct KLSS and Seo–Min precedents, the stronger transform alternatives and the scoped degree-32768 and degree-65536 screening assumptions.
 
+The [bridge and decomposition review](literature/bridge-and-decomposition.md) traces the pinned sparse encapsulation and related-key transcript, the KLSS stock CPU run, and exact carry requirements for cross-group decomposition. The [Batch 013 review](reviews/batch-013.md) compares automorphic secret supports with ordinary lazy placement and algebraic rewriting. Its shared-error companion applies deterministic affine arithmetic to a repeated CKKS parent. [HEIR](https://heir.dev/docs/design/relinearization_ilp/) · [CKKS precision loss](https://eprint.iacr.org/2022/162) · [Composable CKKS estimates](https://eprint.iacr.org/2024/853)
+
+FPTQuant gives the directly overlapping pre-RoPE query/key and value/output transforms for quantization. The Prune FHE fixture applies the same compatibility question to encrypted arithmetic. Real-slot and mixed-radix work provide representation baselines for future matched experiments. [FPTQuant](https://proceedings.mlr.press/v306/van-breugel26a.html) · [Native CI refresh](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) · [Mixed-radix bootstrapping](https://opencryptology.org/2026/853)
+
 ## Scheme baselines
 
 | Reference | Construction or boundary |

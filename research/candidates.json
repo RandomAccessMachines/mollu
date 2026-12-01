@@ -1,17 +1,30 @@
 {
-  "batch": "001",
+  "batch": "006",
   "candidates": [
     {
       "id": "FHE-001",
       "title": "Cyclic support at the refresh boundary",
       "origin": "Track B and the initial transformative bootstrapping campaign",
-      "prior_art": ["NeuJeans", "Fast and Fused", "Lodia", "Halevi–Shoup", "Bossuat et al."],
+      "prior_art": [
+        "NeuJeans",
+        "Fast and Fused",
+        "Lodia",
+        "Halevi–Shoup",
+        "Bossuat et al.",
+        "Zheng 2026/1023",
+        "Focal Units",
+        "Perseus"
+      ],
       "novelty": "Public linear fusion is known. Scope the contribution to exact support conditions, adversarial schedule bounds, and the measured pair of examples.",
       "hypothesis": "A public projection aligned to the final SlotsToCoeffs factor can save a rescale and reduce online work. Transversal offsets can instead make flattening more costly.",
       "construction": "Compose public diagonals by a cyclic convolution with the inner diagonal shifted by the outer offset, then execute a double-hoisted BSGS plan.",
       "specification": "research/batch-001-spec.md",
       "manuscript": "research/fusion.md",
-      "formal": ["Mollu/Diagonal.lean", "Mollu/Error.lean"],
+      "formal": [
+        "Mollu/Diagonal.lean",
+        "Mollu/Error.lean",
+        "Mollu/RefreshModel.lean"
+      ],
       "theorems": [
         "Mollu.Diagonal.apply_compose",
         "Mollu.Diagonal.apply_grouped",
@@ -21,17 +34,49 @@
         "Mollu.Diagonal.card_le_two_set_capacity",
         "Mollu.Diagonal.card_le_rotation_capacity",
         "Mollu.Diagonal.apply_error_le",
-        "Mollu.Diagonal.fusion_error_le"
+        "Mollu.Diagonal.fusion_error_le",
+        "Mollu.Diagonal.periodicLift_apply",
+        "Mollu.Diagonal.foldOffsets_apply",
+        "Mollu.Diagonal.same_periodic_row_iff",
+        "Mollu.RefreshModel.segmented_residual",
+        "Mollu.RefreshModel.segmented_error_le"
       ],
-      "assumptions": ["ALG-01", "NUM-01", "SEC-01", "EXP-01"],
+      "assumptions": [
+        "ALG-01",
+        "NUM-01",
+        "SEC-01",
+        "EXP-01",
+        "ALG-04",
+        "NUM-03",
+        "EXP-02"
+      ],
       "expected_correctness": "Exact sequential equality on slots. For a real-valued perturbation model, output error is bounded by row gain times incoming error and a local allowance.",
       "complexity": "Explicit diagonal support and one-layer BSGS admissibility bounds. No general optimality over factored or composed-rotation schedules.",
       "memory": "Encoded public masks and needed Galois-key unions measured or counted separately. Peak live ciphertext memory unresolved.",
-      "weaknesses": ["Support expansion", "Rounding and scale compatibility", "Changed evaluation-key exposure", "Sparse repacking"],
-      "counterexamples": ["research/rejected/batch-001.md"],
-      "implementation": ["experiments/Reference.lean", "experiments/ckks/refresh.go"],
-      "benchmarks": ["benchmarks/ckks-refresh-m1-max.txt", "benchmarks/ckks-refresh-m1-max.json"],
-      "review": "research/reviews/batch-001.md",
+      "weaknesses": [
+        "Support expansion",
+        "Rounding and scale compatibility",
+        "Changed evaluation-key exposure",
+        "Sparse repacking"
+      ],
+      "counterexamples": [
+        "research/rejected/batch-001.md",
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/Reference.lean",
+        "experiments/ckks/refresh.go",
+        "experiments/ckks/sparse_refresh.go",
+        "experiments/ckks/sparse_campaign_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/ckks-refresh-m1-max.txt",
+        "benchmarks/ckks-refresh-m1-max.json",
+        "benchmarks/batch-002-refresh-m1-max.json",
+        "benchmarks/batch-004-refresh-aux-56.json",
+        "benchmarks/batch-004-refresh-aux-42x42.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
       "status": {
         "exact_algebra": "formally proved",
         "abstract_error_bound": "conditionally proved",
@@ -39,22 +84,50 @@
         "encrypted_correctness": "tested",
         "target_security": "unresolved",
         "implementation_refinement": "unresolved",
-        "cpu_comparison": "tested"
+        "cpu_comparison": "tested",
+        "periodic_quotient": "formally proved",
+        "complex_residual": "conditionally proved",
+        "full_latency_advantage": "unresolved",
+        "runtime_peak_live_ciphertext_memory": "unresolved",
+        "smaller_auxiliary_modulus_fixture": "tested",
+        "two_small_auxiliary_primes_with_fixed_groups": "refuted"
       },
-      "decision": "Accept the support test and normalized CPU comparison within the stated domains. Reject unconditional operation-count savings.",
-      "next": "Evaluate support-aware suffix choices under a security-reviewed sparse CKKS profile and compare adjacent partial factorizations."
+      "decision": "Retain the conditional quotient and cut Pareto tradeoffs. The larger matched profile shows a suffix improvement with retained level, overlapping full times, and a support-expanding regression.",
+      "next": "Evaluate unequal digit groups under the measured ring size and test a concrete-security profile for the realized fixed-weight and sparse masks.",
+      "continuation": {
+        "report": "research/batch-002-refresh.md",
+        "specification": "research/batch-002-refresh-spec.md",
+        "review": "research/reviews/batch-002-006.md"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Workload-specific engineering comparison and conditional complex bounds."
+      }
     },
     {
       "id": "FHE-002",
       "title": "Matrix secrets, coefficient convolution, and trace contraction",
       "origin": "Track A and matrix-native versus slot-native campaign",
-      "prior_art": ["Gentry–Lee", "Park CC-MM", "Mali", "Matrix-native bootstrapping", "bicyclic and Tricycle"],
+      "prior_art": [
+        "Gentry–Lee",
+        "Park CC-MM",
+        "Mali",
+        "Matrix-native bootstrapping",
+        "bicyclic and Tricycle",
+        "Trace-Factored BigSwitch",
+        "PairSwitch",
+        "2026/3066",
+        "Perseus"
+      ],
       "novelty": "The Gentry–Lee contraction is a selected baseline. The centrality condition records a rejected elementary lifting.",
       "hypothesis": "A naïve ring replacement with noncentral matrix secrets fails. Public left action and trace-based contraction still admit exact algebraic identities.",
       "construction": "Use left-coefficient affine phases and ordinary convolution for the falsifier. Model the constant coefficient of the common axis with reciprocal exponents for the baseline.",
       "specification": "research/batch-001-spec.md",
       "manuscript": "research/matrix.md",
-      "formal": ["Mollu/Phase.lean", "Mollu/Tensor.lean"],
+      "formal": [
+        "Mollu/Phase.lean",
+        "Mollu/Tensor.lean"
+      ],
       "theorems": [
         "Mollu.Affine.phase_mul_iff_central",
         "Mollu.Affine.phase_leftMul",
@@ -64,73 +137,164 @@
         "Mollu.Tensor.sub_mod_zero_iff",
         "Mollu.Tensor.constantCoeff_eq_matmul"
       ],
-      "assumptions": ["ALG-02", "SEC-02"],
+      "assumptions": [
+        "ALG-02",
+        "SEC-02"
+      ],
       "expected_correctness": "Exact public action and coefficient contraction. Universal affine convolution equality exactly when the secret is central.",
       "complexity": "Direct contraction of rectangular arrays needs one ordinary matrix multiplication of coefficient arrays. Full GL key switching and conversions require a separate model.",
       "memory": "Raw naive convolution grows from two matrices to three before any valid relinearization. GL evaluation-key storage comparison is open.",
-      "weaknesses": ["Noncommuting multiplication order", "Related-key exposure under conjugated secret", "Layout and trace semantics"],
-      "counterexamples": ["research/rejected/batch-001.md"],
-      "implementation": ["experiments/Reference.lean"],
-      "benchmarks": ["benchmarks/exact-batch-001.json"],
-      "review": "research/reviews/batch-001.md",
+      "weaknesses": [
+        "Noncommuting multiplication order",
+        "Related-key exposure under conjugated secret",
+        "Layout and trace semantics"
+      ],
+      "counterexamples": [
+        "research/rejected/batch-001.md",
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/Reference.lean",
+        "experiments/batch002_matrix.py",
+        "experiments/ckks/batch002_matrix_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/exact-batch-001.json",
+        "benchmarks/batch-002-matrix-ckks.json",
+        "benchmarks/batch-002-matrix-exact.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
       "status": {
         "naive_matrix_ciphertext_multiplication": "refuted",
         "affine_phase_actions": "formally proved",
         "trace_constant_coefficient": "formally proved",
-        "gl_end_to_end": "not investigated",
-        "related_key_security": "unresolved"
+        "gl_end_to_end": "blocked",
+        "related_key_security": "unresolved",
+        "encrypted_ckks_attention_and_cache": "tested",
+        "gl_switch_cost_model": "specified"
       },
-      "decision": "Reject the naive matrix-secret construction. Retain phase and contraction lemmas as baselines.",
-      "next": "Specify GL small and big switching phases for batched attention and compare their conversion/storage boundary with optimized slot schedules."
+      "decision": "Keep measured CKKS contractions and repeated cache updates, and independent analytic coefficient and GL baselines. No matched encrypted GL latency result.",
+      "next": "Use a reproducible matrix-native implementation with the same rectangular shapes and completion interface. Price conversions and persistent residency across decode steps.",
+      "continuation": {
+        "report": "research/batch-002-matrix.md",
+        "specification": "research/batch-002-matrix-spec.md",
+        "review": "research/reviews/batch-002-006.md"
+      },
+      "outcome": {
+        "class": "E",
+        "scope": "Formalized contraction baseline, measured CKKS and scoped matrix-secret refutation."
+      }
     },
     {
       "id": "FHE-003",
       "title": "Precision selection for a public refresh catalog",
       "origin": "Track C and an affine error recurrence with independent depth demand",
-      "prior_art": ["ELASM", "DaCapo", "Orbit", "EvalRound+"],
+      "prior_art": [
+        "ELASM",
+        "DaCapo",
+        "Orbit",
+        "EvalRound+",
+        "Focal Units",
+        "Perseus",
+        "SHIP",
+        "PaCo"
+      ],
       "novelty": "Restricted scalar planner and verified boundary guards. Public precision planning and bootstrap placement have substantial prior work.",
       "hypothesis": "Composed conservative error envelopes and a depth floor suffice to select the least declared cost mode in one public catalog.",
       "construction": "Compose integer affine envelopes, bound a trace, test a guarded downstream allowance, and select over an explicit finite list.",
       "specification": "research/batch-001-spec.md",
       "manuscript": "research/precision.md",
-      "formal": ["Mollu/Precision.lean"],
+      "formal": [
+        "Mollu/Precision.lean",
+        "Mollu/RefreshModel.lean"
+      ],
       "theorems": [
         "Mollu.Precision.Step.monotone",
         "Mollu.Precision.Step.then_apply",
         "Mollu.Precision.envelope_correct",
         "Mollu.Precision.trace_bounded",
         "Mollu.Precision.fits_iff_allowance",
-        "Mollu.Precision.select_correct"
+        "Mollu.Precision.select_correct",
+        "Mollu.RefreshModel.mulVec_error_bound",
+        "Mollu.RefreshModel.run_eq"
       ],
-      "assumptions": ["NUM-02", "SEC-03"],
+      "assumptions": [
+        "NUM-02",
+        "SEC-03",
+        "NUM-03",
+        "EXP-02"
+      ],
       "expected_correctness": "A returned mode is feasible and globally cheapest in its catalog. Infeasibility is detected including zero gain and exhausted incoming budget.",
       "complexity": "One pass over suffix and catalog, with separate bit costs for large integer arithmetic.",
       "memory": "Constant number of error and selection values in the mathematical fold, excluding the input catalog and implementation stack.",
-      "weaknesses": ["Uniform norm envelope may be loose", "Catalog entries need attainable encrypted bounds", "Public schedule may still expose public metadata"],
-      "counterexamples": ["research/rejected/batch-001.md"],
-      "implementation": ["experiments/Reference.lean"],
-      "benchmarks": ["benchmarks/exact-batch-001.json"],
-      "review": "research/reviews/batch-001.md",
+      "weaknesses": [
+        "Uniform norm envelope may be loose",
+        "Catalog entries need attainable encrypted bounds",
+        "Public schedule may still expose public metadata"
+      ],
+      "counterexamples": [
+        "research/rejected/batch-001.md",
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/Reference.lean",
+        "experiments/PrecisionReplay.lean",
+        "experiments/precision_replay.py",
+        "experiments/ckks/sparse_precision.go"
+      ],
+      "benchmarks": [
+        "benchmarks/exact-batch-001.json",
+        "benchmarks/batch-002-refresh-m1-max.json",
+        "benchmarks/batch-002-precision-replay.json",
+        "benchmarks/batch-004-refresh-aux-56.json",
+        "benchmarks/batch-004-refresh-aux-42x42.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
       "status": {
         "envelope": "formally proved",
         "catalog_selection": "formally proved",
         "encrypted_mode_certificates": "unresolved",
-        "end_to_end_advantage": "unresolved"
+        "end_to_end_advantage": "unresolved",
+        "encrypted_mode_screen": "tested",
+        "sampled_catalog_replay": "tested",
+        "two_angle_configuration": "refuted",
+        "smaller_auxiliary_modulus_fixture": "tested",
+        "two_small_auxiliary_primes_with_fixed_groups": "refuted"
       },
-      "decision": "Accept the restricted planner and keep encrypted cost and accuracy as open obligations.",
-      "next": "Generate fixed-profile mode certificates, starting with two publicly selectable EvalMod domains and explicit failure probability."
+      "decision": "Reject two-angle degree 30 for the tested domain. Keep sine as a measured depth/latency option. Executable Lean selects on public offline evidence and declines to certify any mode.",
+      "next": "Use certified public coefficient magnitudes and tail bounds to enclose a narrower interval and assign actual mode certificates.",
+      "continuation": {
+        "report": "research/batch-002-refresh.md",
+        "specification": "research/batch-002-refresh-spec.md",
+        "review": "research/reviews/batch-002-006.md"
+      },
+      "outcome": {
+        "class": "E",
+        "scope": "Formal public selector and experimental calibration with no certified refresh mode."
+      }
     },
     {
       "id": "FHE-004",
       "title": "Recovery from reused mask in a two-row gadget",
       "origin": "Track E candidate to reconstruct less public evaluation-key material by repeating a mask",
-      "prior_art": ["RLWE gadget switching", "per-row seeded evaluation keys", "Li–Micciancio"],
+      "prior_art": [
+        "RLWE gadget switching",
+        "per-row seeded evaluation keys",
+        "Li–Micciancio",
+        "Related Randomness Attacks (PKC 2014)",
+        "Brakerski–Vaikuntanathan CRYPTO 2011",
+        "Park CC-MM",
+        "Perseus"
+      ],
       "novelty": "Mask cancellation is elementary. Keep a formal, executable negative result as a guard for future proposals.",
       "hypothesis": "Reusing a single public mask across differently weighted gadget rows preserves concealment of the payload.",
       "construction": "Subtract the two rows, lift each modular coefficient into its centered interval, and round after dividing by the public base minus one.",
       "specification": "research/batch-001-spec.md",
       "manuscript": "research/shared-mask.md",
-      "formal": ["Mollu/Phase.lean", "Mollu/MaskGame.lean"],
+      "formal": [
+        "Mollu/Phase.lean",
+        "Mollu/MaskGame.lean"
+      ],
       "theorems": [
         "Mollu.MaskReuse.difference",
         "Mollu.MaskReuse.centered_exact",
@@ -142,58 +306,503 @@
         "Mollu.MaskGame.balanced_challenge_count",
         "Mollu.KeySwitch.phase_switch"
       ],
-      "assumptions": ["ALG-03", "SEC-04"],
+      "assumptions": [
+        "ALG-03",
+        "SEC-04"
+      ],
       "expected_correctness": "Difference exposes the exact gadget payload coefficient under the no-wrap and noise-gap inequalities.",
       "complexity": "A linear number of scalar operations in the number of coefficients for payload recovery. General square-root key recovery is outside this result.",
       "memory": "Candidate saves one mask in the two-row toy proposal. The leakage makes that trade unacceptable.",
-      "weaknesses": ["Identical masks cancel", "A secret square can reduce the root set", "Ordinary RLWE assumptions do not justify correlated gadget rows"],
-      "counterexamples": ["research/rejected/batch-001.md", "benchmarks/exact-batch-001.json"],
-      "implementation": ["experiments/finite.py"],
-      "benchmarks": ["benchmarks/exact-batch-001.json"],
-      "review": "research/reviews/batch-001.md",
+      "weaknesses": [
+        "Identical masks cancel",
+        "A secret square can reduce the root set",
+        "Ordinary RLWE assumptions do not justify correlated gadget rows"
+      ],
+      "counterexamples": [
+        "research/rejected/batch-001.md",
+        "benchmarks/exact-batch-001.json",
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/finite.py"
+      ],
+      "benchmarks": [
+        "benchmarks/exact-batch-001.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
       "status": {
         "row_identity_and_recovery": "formally proved",
         "toy_statistical_game": "formally proved",
         "uniform_difference_comparison": "tested",
         "shared_mask_concealment": "refuted",
-        "independent_mask_kdm_security": "unresolved"
+        "independent_mask_kdm_security": "unresolved",
+        "domain_separated_followup": "tested"
       },
-      "decision": "Reject the repeated-mask proposal. Record the deterministic recovery and the scope of the statistical experiment.",
-      "next": "Study explicitly domain-separated seeding with a joint distribution and applicable related-key assumptions."
+      "decision": "Identical-mask construction remains closed. FHE-008 studies separately labeled rows and does not reuse a row mask.",
+      "next": "Use FHE-008 for all further seeded-key work.",
+      "continuation": {
+        "report": "research/constructions/indexed-eval-keys.md",
+        "specification": null,
+        "review": "research/reviews/batch-002-006.md"
+      },
+      "outcome": {
+        "class": "F",
+        "scope": "Refuted identical-mask concealment."
+      }
     },
     {
       "id": "FHE-005",
       "title": "Public origin changes in baby-step giant-step scheduling",
       "origin": "Open discovery prompted by the distinction between rotation count and distinct stored keys",
-      "prior_art": ["Halevi–Shoup", "ARK", "Lattigo BSGS", "Joo et al."],
+      "prior_art": [
+        "Halevi–Shoup",
+        "ARK",
+        "Lattigo BSGS",
+        "Joo et al.",
+        "Triple-hoisted BSGS",
+        "Orbit",
+        "Lodia"
+      ],
       "novelty": "Potential scheduling variation. Direct predecessors move and share rotations. The exact objective and variant remain subject to novelty review.",
       "hypothesis": "Translating baby and giant offsets oppositely preserves a public transform and can use an already available key set with fewer rotations.",
       "construction": "Choose a power-of-two width and a public cyclic translation. Prune by identity membership and compute additional key count from cache and collision hits.",
       "specification": "research/batch-001-spec.md",
       "manuscript": "research/rebased-bsgs.md",
-      "formal": ["Mollu/Diagonal.lean"],
+      "formal": [
+        "Mollu/Diagonal.lean",
+        "Mollu/Planner.lean"
+      ],
       "theorems": [
         "Mollu.Diagonal.apply_rebased",
-        "Mollu.Diagonal.card_fresh_keys"
+        "Mollu.Diagonal.card_fresh_keys",
+        "Mollu.Planner.demand_dominance"
       ],
-      "assumptions": ["ALG-01", "SEC-01"],
+      "assumptions": [
+        "ALG-01",
+        "SEC-01",
+        "ALG-08",
+        "EXP-02"
+      ],
       "expected_correctness": "Exact grouped map equality and exact inclusion–exclusion for the additional key set.",
       "complexity": "At most one rotation is saved over the best canonical power-of-two split with rotations prioritized. Score costs depend on occupancy and cache size.",
       "memory": "Cached keys are treated as a public fixed set. For the 16-slot witness the best canonical plan needs two more keys and the translated plan needs zero.",
-      "weaknesses": ["Zero active diagonal forces canonical origin for rotations-first", "Extra key sizes depend on modulus and decomposition", "Native Lattigo width split is canonical"],
-      "counterexamples": ["research/rejected/batch-001.md"],
-      "implementation": ["experiments/finite.py", "experiments/Reference.lean"],
-      "benchmarks": ["benchmarks/exact-batch-001.json"],
-      "review": "research/reviews/batch-001.md",
+      "weaknesses": [
+        "Zero active diagonal forces canonical origin for rotations-first",
+        "Extra key sizes depend on modulus and decomposition",
+        "Native Lattigo width split is canonical"
+      ],
+      "counterexamples": [
+        "research/rejected/batch-001.md",
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/finite.py",
+        "experiments/Reference.lean",
+        "experiments/planner.py",
+        "experiments/ckks/batch002_plan.go",
+        "experiments/ckks/batch002_plan_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/exact-batch-001.json",
+        "benchmarks/batch-002-planner-exact.json",
+        "benchmarks/batch-002-planner-cpu.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
       "status": {
         "exact_semantics_and_key_identity": "formally proved",
         "planner_scoring": "tested",
-        "encrypted_cost": "not investigated",
+        "encrypted_cost": "tested",
         "formal_refinement": "unresolved",
-        "novelty": "unresolved"
+        "novelty": "unresolved",
+        "exact_small_graph_optimizer": "tested",
+        "contextual_key_dominance": "formally proved",
+        "unrestricted_graph_optimality": "unresolved",
+        "proposed_eight_slot_tradeoff": "refuted"
       },
-      "decision": "Retain as a restricted scheduling hypothesis supported by exact witnesses.",
-      "next": "Look for real zero-free projection masks and evaluate the Pareto frontier of rotations and level-weighted key bytes in an encrypted implementation."
+      "decision": "Retain the level-aware Pareto frontier and encrypted arbitrary BSGS evaluator. Compare both key memory and latency to native/composed plans.",
+      "next": "Construct a sparse contextual frontier with hoist compatibility, measured level prices and explicit eviction.",
+      "continuation": {
+        "report": "research/batch-002-planner.md",
+        "specification": "research/batch-002-planner-spec.md",
+        "review": "research/reviews/batch-002-006.md"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Exact costs and measured layout scheduling variation. Literature novelty open."
+      }
+    },
+    {
+      "id": "FHE-006",
+      "title": "Obstructions to compact exact secret actions",
+      "origin": "New representation track, extending the earlier affine-convolution obstruction",
+      "prior_art": [
+        "GSW",
+        "Mali matrix superoperators",
+        "Ciphertext expansion 2018/583 and 2018/584"
+      ],
+      "novelty": "Finite separating function algebra and matrix-unit argument. Any novelty of the FHE interpretation is provisional.",
+      "hypothesis": "A fixed finite-dimensional linear decoder or two-sided seam could support compact public exact multiplication.",
+      "construction": "Exact evaluation space and the anchored matrix action L C R with product C J D.",
+      "specification": "research/batches/002-foundations.md",
+      "manuscript": "research/constructions/feature-closure.md",
+      "formal": [
+        "Mollu/FeatureClosure.lean"
+      ],
+      "theorems": [
+        "Mollu.FeatureClosure.eval_surjective",
+        "Mollu.FeatureClosure.card_le_dimension",
+        "Mollu.FeatureClosure.sandwich_seam_eq"
+      ],
+      "assumptions": [
+        "ALG-05"
+      ],
+      "expected_correctness": "Image contains all finite key functions, and compatible public seam equals R L.",
+      "complexity": "At least one dimension per separated key under whole-space exact closure.",
+      "memory": "The public seam reveals all anchored secret coordinates.",
+      "weaknesses": [
+        "Exact phase multiplication",
+        "Whole ciphertext space",
+        "No noise or quotient refinement"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceBatch002.lean",
+        "experiments/foundations.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-002-foundations.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "linear_closure_lower_bound": "formally proved",
+        "public_sandwich_secrecy": "refuted",
+        "noisy_compact_multiplication": "uninvestigated"
+      },
+      "decision": "Close both optimistic hypotheses in their frozen models.",
+      "next": "Study differently typed or noisy secret actions that do not publicly close a fixed exact decoder space.",
+      "outcome": {
+        "class": "C",
+        "scope": "Repository-new restricted obstructions using known interpolation and matrix units."
+      }
+    },
+    {
+      "id": "FHE-007",
+      "title": "Parity projection before small-ring refresh",
+      "origin": "New representation and refresh tracks",
+      "prior_art": [
+        "GHPS field switch",
+        "GHS projection",
+        "Han Xia 2026/1604"
+      ],
+      "novelty": "Degree-two field switching is known. Repeated projected refresh has unresolved novelty and usefulness.",
+      "hypothesis": "If the odd channel is dead on a public path, switch and refresh the even phase at smaller ring size.",
+      "construction": "Parity module split and a forward affine gadget switch, followed by an explicitly modeled smaller-ring decode circuit.",
+      "specification": "research/batches/002-foundations.md",
+      "manuscript": "research/constructions/parity-projected-refresh.md",
+      "formal": [
+        "Mollu/Parity.lean"
+      ],
+      "theorems": [
+        "Mollu.Parity.even_phase",
+        "Mollu.Parity.head_action_iff",
+        "Mollu.Parity.switch_phase"
+      ],
+      "assumptions": [
+        "ALG-06",
+        "SEC-05"
+      ],
+      "expected_correctness": "Conditional exact projected phase and weighted row error. Public action descends exactly for even multipliers.",
+      "complexity": "4d versus 6d at the full-output Karatsuba comparator. Optimized retained field switch has the same 4d.",
+      "memory": "Same key rows in both representations. Retained ciphertext occupies half as many coefficients.",
+      "weaknesses": [
+        "Odd cross term",
+        "Destination Q/P security",
+        "No deployable encrypted refresh",
+        "Cyclic key obligations"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceBatch002.lean",
+        "experiments/foundations.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-002-foundations.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "module_phase": "formally proved",
+        "projected_switch": "tested",
+        "encrypted_bootstrap": "unresolved",
+        "concrete_security": "unresolved",
+        "forward_security": "specified"
+      },
+      "decision": "Retain only the live-out projection and conditional forward interface. Keep practical budget restoration open.",
+      "next": "Test real smaller-ring presets and repeated projected workload profitability with certified transformations.",
+      "outcome": {
+        "class": "E",
+        "scope": "Known field-switch interface and experimental smaller-ring refresh hypothesis."
+      }
+    },
+    {
+      "id": "FHE-008",
+      "title": "Domain-separated indexed mask reconstruction",
+      "origin": "Follow-up to FHE-004 and evaluation-key streaming",
+      "prior_art": [
+        "Park 2025/448",
+        "Perseus",
+        "Related Randomness Attacks",
+        "Lattigo seeded keys"
+      ],
+      "novelty": "Public seed compression and counter-addressing known. Domain framing and measured slice workload engineering.",
+      "hypothesis": "Independent ideal labels and local reconstruction preserve phase and reduce sparse expansion work.",
+      "construction": "Publish labeled seed and affine row bodies. Reconstruct unbiased residues using modulus-framed labeled SHAKE. Use a separate ideal programmable model for analysis.",
+      "specification": "research/batches/002-foundations.md",
+      "manuscript": "research/constructions/indexed-eval-keys.md",
+      "formal": [
+        "Mollu/IndexedSeeds.lean"
+      ],
+      "theorems": [
+        "Mollu.IndexedSeeds.support_bound"
+      ],
+      "assumptions": [
+        "SEC-05",
+        "SEC-06"
+      ],
+      "expected_correctness": "Repeated row coordinates reconstruct identical masks. No substitution by an independent array conditional on its public seed.",
+      "complexity": "Selected rows only, versus last-index-proportional scanning. Resident expanded copy remains faster on the microbenchmark.",
+      "memory": "Wire omits masks. Resident saving depends on cache and expansion policy. Body traffic excluded from mask microbenchmark.",
+      "weaknesses": [
+        "Modulus namespace reuse",
+        "Concrete XOF model open",
+        "No KDM reduction"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/ckks/seed_index.go",
+        "experiments/ckks/seed_index_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-002-003-local.txt",
+        "benchmarks/batch-002-baseline-seeded-rotation.txt"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "support_bound": "formally proved",
+        "payload_and_framing": "tested",
+        "ideal_forward_security": "specified",
+        "concrete_security": "unresolved"
+      },
+      "decision": "Keep framed random access and conditional ROM game as scoped work. Archive the missing-modulus version.",
+      "next": "Use actual counter-mode selective key rows in a matched rotation kernel and measure body, scratch and full pipeline traffic.",
+      "outcome": {
+        "class": "D",
+        "scope": "Known indexed expansion and corrected framing under a scoped game."
+      }
+    },
+    {
+      "id": "FHE-009",
+      "title": "Common quadratic correction basis",
+      "origin": "Batch 003 new multiplication follow-up to FHE-006 and FHE-007",
+      "prior_art": [
+        "Lazy relinearization",
+        "Chen 2017",
+        "Trace-Factored BigSwitch",
+        "Yang et al. 2606.25349"
+      ],
+      "novelty": "Fixed linear-rank model and independently supplied head interface. Generic savings over factored-lazy refuted.",
+      "hypothesis": "Low rank in a public output map allows collective switching of quadratic terms.",
+      "construction": "Correct B v under a common key, recompose with A, and use separately available affine heads.",
+      "specification": "research/batches/003-correction-basis.md",
+      "manuscript": "research/constructions/correction-basis.md",
+      "formal": [
+        "Mollu/CorrectionBasis.lean"
+      ],
+      "theorems": [
+        "Mollu.CorrectionBasis.multiply_phase",
+        "Mollu.CorrectionBasis.recompose_phase",
+        "Mollu.CorrectionBasis.width_lower_bound"
+      ],
+      "assumptions": [
+        "ALG-07",
+        "SEC-01"
+      ],
+      "expected_correctness": "Output phase adds intended correction and A-weighted errors. Fixed factorization width is at least rank.",
+      "complexity": "Two switches for eight outputs on the fixture vs eight per-output. Optimized full factored-lazy equals the correction-only path.",
+      "memory": "Same serialized key. Count allocation and head preparation for each method.",
+      "weaknesses": [
+        "Common key and scale",
+        "Correlated propagated errors",
+        "KDM relinearization",
+        "No generic gain over optimized baseline"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/ckks/correction_basis_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-002-003-local.txt"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "phase_and_linear_rank": "formally proved",
+        "encrypted_output": "tested",
+        "advantage_over_factored_lazy": "refuted",
+        "same_key_security": "unresolved",
+        "refinement": "unresolved"
+      },
+      "decision": "Keep exact phase and rank proof. Close common-head superiority claim.",
+      "next": "Investigate typed operations with genuinely independent affine head preparation.",
+      "outcome": {
+        "class": "F",
+        "scope": "Generic gain over optimized factored lazy switching refuted. Rank model retained."
+      }
+    },
+    {
+      "id": "FHE-010",
+      "title": "Direct projected degree-two switch",
+      "origin": "Batch 004 cross-construction FHE-007 field projection and FHE-009 degree-two switching",
+      "prior_art": [
+        "GHPS field switch",
+        "GHS projection",
+        "GBKS 2026/1340",
+        "Trace-Factored BigSwitch",
+        "Park CC-MM"
+      ],
+      "novelty": "Algebraically equivalent to optimized retained fused field switch. Distinct scope is a forward-only key interface.",
+      "hypothesis": "A product destined only for the even phase can switch all source features to a smaller independent target with no source-key relinearization row.",
+      "construction": "Compute four parity source features of s and s², then inner product gadget digits with independent target rows.",
+      "specification": "research/batches/004-projected-product.md",
+      "manuscript": "research/constructions/projected-product.md",
+      "formal": [
+        "Mollu/ProjectedProduct.lean"
+      ],
+      "theorems": [
+        "Mollu.ProjectedProduct.product_phase",
+        "Mollu.ProjectedProduct.quadratic_head_phase",
+        "Mollu.ProjectedProduct.single_hop_phase"
+      ],
+      "assumptions": [
+        "ALG-06",
+        "SEC-05"
+      ],
+      "expected_correctness": "Projected ciphertext decrypts to the projected product plus weighted grid errors under exact expansion.",
+      "complexity": "8d size-m products vs 10d for the two-stage schedule. Equals retained-output fused baseline.",
+      "memory": "8md stored key coefficients in the toy model, no source-side relinearized intermediate.",
+      "weaknesses": [
+        "Live odd channels",
+        "Target dimension and modulus",
+        "RNS lowering and application rescale",
+        "No full refresh"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/projected_product.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-004-projected-product.json"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "product_and_switch_phase": "formally proved",
+        "exact_decoding_and_retained_equivalence": "tested",
+        "concrete_security": "unresolved",
+        "conditional_forward_security": "specified",
+        "approximate_backend": "unresolved"
+      },
+      "decision": "Keep the forward publication interface and exact equivalence. Demand a matched destination profile before further performance claims.",
+      "next": "Check secure modulus compatibility versus split reference, and whether a useful repeated typed graph avoids other source self-loops.",
+      "outcome": {
+        "class": "E",
+        "scope": "Equivalent to optimized retained projection with a scoped forward publication interface."
+      }
+    },
+    {
+      "id": "FHE-011",
+      "title": "Prefix-optimal RNS grouping under a product cap",
+      "origin": "Batch 005 pivot from auxiliary prime shrinkage and the level-dependent key demands of FHE-001 and FHE-005",
+      "prior_art": [
+        "Hybrid RNS key switching",
+        "Grafting 2024/1014",
+        "Lattigo v6.2.0"
+      ],
+      "novelty": "Known CRT and fixed-order greedy operation. Existing Grafting uses a fixed-alpha chain with a sprout. Provisional distinction concerns unequal groups at unchanged Q and exact prefix optimality under a cap.",
+      "hypothesis": "Smaller auxiliary primes can support fewer rows than singleton digits if groups are sized by modulus products, with a simultaneous optimal row count for all prefixes.",
+      "construction": "Center each grouped digit, apply the corresponding CRT idempotent row at PQ and lower componentwise. Select maximum feasible intervals at public parameters.",
+      "specification": "research/batches/005-rns-partitions.md",
+      "manuscript": "research/constructions/rns-partitions.md",
+      "formal": [
+        "Mollu/RNSPartition.lean",
+        "Mollu/Phase.lean"
+      ],
+      "theorems": [
+        "Mollu.RNSPartition.endpoints_dominance",
+        "Mollu.KeySwitch.phase_switch"
+      ],
+      "assumptions": [
+        "ALG-09",
+        "SEC-05",
+        "SEC-01"
+      ],
+      "expected_correctness": "CRT identity and exact phase residual for centered arithmetic. Greedy covers every prefix using the minimum number of contiguous groups under the uniform cap.",
+      "complexity": "Linear scan for one fixed ordered chain, versus exact quadratic prefix dynamic program as a reference. Modeled top level 14 versus 17 rows for singleton digits.",
+      "memory": "139,460,608 modeled top-level key coefficient bytes versus 160,432,128 with one auxiliary prime and singleton groups.",
+      "weaknesses": [
+        "Row count alone misses summed noise and runtime",
+        "Rounded basis-extension correspondence unresolved",
+        "Real centered-RNS backend missing",
+        "Secure parameter game unresolved"
+      ],
+      "counterexamples": [
+        "research/rejected/batches-002-006.md"
+      ],
+      "implementation": [
+        "experiments/rns_partitions.py",
+        "experiments/ckks/grouped_switch_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-005-rns-partitions.json",
+        "benchmarks/batch-004-refresh-aux-56.json",
+        "benchmarks/batch-004-refresh-aux-42x42.json",
+        "benchmarks/batch-006-grouped-switch-m1-max.txt"
+      ],
+      "review": "research/reviews/batch-002-006.md",
+      "status": {
+        "fixed_order_endpoint_bound": "formally proved",
+        "crt_phase_model": "tested",
+        "modeled_key_row_reduction": "tested",
+        "aggregate_error_optimality": "refuted",
+        "ckks_runtime_and_precision": "unresolved",
+        "concrete_security": "unresolved",
+        "two_small_auxiliary_primes_with_fixed_groups": "refuted",
+        "standalone_encrypted_rns_switch": "tested",
+        "advantage_against_native_single_prime": "refuted",
+        "ported_ckks_refresh_precision": "unresolved",
+        "exact_centered_correspondence_for_native_lift": "refuted"
+      },
+      "decision": "Retain the prefix theorem and smaller exact key representation. Actual RNS correctness and small same-loop speedup passed. The optimized one-56 native path is faster, and the native lift is not a refinement of the declared exact-centered model.",
+      "next": "Test a faster exact grouped lift or separately bound native approximate lifting, against native one-56 and complete key traffic, before attempting a matched refresh comparison.",
+      "outcome": {
+        "class": "B (provisional)",
+        "scope": "Unequal prefix grouping candidate on a fixed heterogeneous Q chain. Novelty beyond prior hybrid switches remains open."
+      }
     }
+  ],
+  "batches": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006"
   ]
 }

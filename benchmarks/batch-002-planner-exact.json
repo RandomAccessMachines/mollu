@@ -1,0 +1,1185 @@
+{
+  "price_by_demand_model_bytes": [
+    0,
+    80,
+    120,
+    180,
+    260
+  ],
+  "zero_free_16": {
+    "canonical": [
+      {
+        "rotations": 4,
+        "added_key_bytes": 520,
+        "demand": [
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                5,
+                0,
+                5
+              ],
+              [
+                6,
+                0,
+                6
+              ],
+              [
+                9,
+                0,
+                9
+              ],
+              [
+                10,
+                0,
+                10
+              ]
+            ],
+            "rotations": 4,
+            "keys": [
+              5,
+              6,
+              9,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "rebased": [
+      {
+        "rotations": 3,
+        "added_key_bytes": 0,
+        "demand": [
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                5,
+                0,
+                5
+              ],
+              [
+                6,
+                1,
+                5
+              ],
+              [
+                9,
+                0,
+                9
+              ],
+              [
+                10,
+                1,
+                9
+              ]
+            ],
+            "rotations": 3,
+            "keys": [
+              1,
+              5,
+              9
+            ]
+          }
+        ]
+      }
+    ],
+    "arbitrary": [
+      {
+        "rotations": 3,
+        "added_key_bytes": 0,
+        "demand": [
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                5,
+                0,
+                5
+              ],
+              [
+                6,
+                1,
+                5
+              ],
+              [
+                9,
+                0,
+                9
+              ],
+              [
+                10,
+                1,
+                9
+              ]
+            ],
+            "rotations": 3,
+            "keys": [
+              1,
+              5,
+              9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "zero_active_8": {
+    "supplied": {
+      "splits": [
+        [
+          0,
+          1,
+          7
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rotations": 3,
+      "keys": [
+        1,
+        7
+      ]
+    },
+    "shared_offset": {
+      "splits": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "rotations": 2,
+      "keys": [
+        1
+      ]
+    },
+    "canonical": [
+      {
+        "rotations": 2,
+        "added_key_bytes": 520,
+        "demand": [
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "rebased": [
+      {
+        "rotations": 2,
+        "added_key_bytes": 520,
+        "demand": [
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "arbitrary": [
+      {
+        "rotations": 2,
+        "added_key_bytes": 260,
+        "demand": [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "shared_baby_path_key_1": {
+      "splits": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "rotations": 2,
+      "keys": [
+        1
+      ]
+    }
+  },
+  "graph_same_rotations": {
+    "canonical": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 700,
+        "demand": [
+          0,
+          4,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                2
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              3
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 520,
+          "demand": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  0,
+                  3
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1,
+                3
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  3
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rebased": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 700,
+        "demand": [
+          0,
+          4,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                3,
+                2,
+                1
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              3
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 520,
+          "demand": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  1,
+                  3,
+                  6
+                ],
+                [
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                3,
+                6
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  3
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arbitrary": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 700,
+        "demand": [
+          0,
+          4,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                3,
+                2,
+                1
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                3
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              3
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 520,
+          "demand": [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0,
+            4,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  1,
+                  3,
+                  6
+                ],
+                [
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                3,
+                6
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0,
+                  3
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "graph_pareto_tradeoff": {
+    "canonical": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 520,
+        "demand": [
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              2
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 520,
+          "demand": [
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1,
+                2
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rebased": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 520,
+        "demand": [
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1,
+              2
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              2
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 520,
+          "demand": [
+            0,
+            4,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1,
+                2
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arbitrary": {
+      "greedy": {
+        "rotations": 3,
+        "added_key_bytes": 440,
+        "demand": [
+          0,
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "rotations": 1,
+            "keys": [
+              2
+            ]
+          }
+        ]
+      },
+      "joint": [
+        {
+          "rotations": 3,
+          "added_key_bytes": 440,
+          "demand": [
+            0,
+            4,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0,
+                  2
+                ]
+              ],
+              "rotations": 1,
+              "keys": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "rotations": 4,
+          "added_key_bytes": 260,
+          "demand": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "plans": [
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1
+              ]
+            },
+            {
+              "splits": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ],
+              "rotations": 2,
+              "keys": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shared_baby_paths_key_1": [
+      {
+        "rotations": 4,
+        "added_key_bytes": 260,
+        "demand": [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "plans": [
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1
+            ]
+          },
+          {
+            "splits": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "rotations": 2,
+            "keys": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

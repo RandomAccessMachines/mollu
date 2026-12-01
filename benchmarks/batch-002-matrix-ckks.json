@@ -1,0 +1,886 @@
+{
+  "host": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "pkg": "mollu/experiments/ckks",
+    "cpu": "Apple M1 Max"
+  },
+  "go_version": "go1.25.2",
+  "lattigo_version": "v6.2.0",
+  "gomaxprocs": 1,
+  "security": "Same unestimated parameters across CKKS profiles. No parameter matching to GL.",
+  "physical_cache": "Word bytes of the live degree-one K and V ciphertext coefficients at level 3.",
+  "evaluation_key_set": "Full required key union across both append positions plus contractions, with capped rotation levels.",
+  "sampling": "Raw Go run means and medians over five runs per case. The timer uses already-encrypted operands and reusable evaluator instances. It includes each case's output allocations and excludes key generation, encryption, decryption and benchmark correctness checks.",
+  "tolerance_max_absolute_slot_error": 1e-05,
+  "profiles": {
+    "prefill_q4": {
+      "ring_degree": 8192,
+      "Q": [
+        35184372121601,
+        274878136321,
+        274877562881,
+        274878349313
+      ],
+      "P": [
+        1125899906826241
+      ],
+      "packed_slots": 256,
+      "galois_rotation_max_Q_levels": {
+        "-7": 3,
+        "-6": 3,
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "32": 2,
+        "64": 2,
+        "128": 2
+      },
+      "evaluation_key_set_wire_bytes": 14945670,
+      "persistent_kv_coeff_bytes": 1048576
+    },
+    "decode_q1": {
+      "ring_degree": 8192,
+      "Q": [
+        35184372121601,
+        274878136321,
+        274877562881,
+        274878349313
+      ],
+      "P": [
+        1125899906826241
+      ],
+      "packed_slots": 64,
+      "galois_rotation_max_Q_levels": {
+        "-7": 3,
+        "-6": 3,
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "8": 2,
+        "16": 2,
+        "32": 2
+      },
+      "evaluation_key_set_wire_bytes": 14945670,
+      "persistent_kv_coeff_bytes": 1048576
+    },
+    "decode_q1_retained_layout": {
+      "ring_degree": 8192,
+      "Q": [
+        35184372121601,
+        274878136321,
+        274877562881,
+        274878349313
+      ],
+      "P": [
+        1125899906826241
+      ],
+      "packed_slots": 256,
+      "galois_rotation_max_Q_levels": {
+        "-7": 3,
+        "-6": 3,
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "32": 2,
+        "64": 2,
+        "128": 2
+      },
+      "evaluation_key_set_wire_bytes": 14945670,
+      "persistent_kv_coeff_bytes": 1048576
+    }
+  },
+  "errors": {
+    "prefill_q4": [
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.9005653e-08,
+        "positioned_value": 2.3134484e-08,
+        "shifted_score": 1.9005653e-08,
+        "shifted_value": 2.3134484e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.8064887e-08,
+        "positioned_value": 1.8922616e-08,
+        "shifted_score": 1.6056437e-08,
+        "shifted_value": 2.2862236e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.50619e-08,
+        "positioned_value": 2.1636746e-08,
+        "shifted_score": 1.4221993e-08,
+        "shifted_value": 2.0102725e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.7887151e-08,
+        "positioned_value": 2.3028075e-08,
+        "shifted_score": 1.7887151e-08,
+        "shifted_value": 2.3028075e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.8024355e-08,
+        "positioned_value": 1.7305955e-08,
+        "shifted_score": 1.7655197e-08,
+        "shifted_value": 1.6601816e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.5282219e-08,
+        "positioned_value": 1.967261e-08,
+        "shifted_score": 2.0167407e-08,
+        "shifted_value": 2.287154e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.7750079e-08,
+        "positioned_value": 2.3814506e-08,
+        "shifted_score": 1.7750079e-08,
+        "shifted_value": 2.3814506e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.8560065e-08,
+        "positioned_value": 2.197221e-08,
+        "shifted_score": 1.906937e-08,
+        "shifted_value": 1.9327764e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.4590351e-08,
+        "positioned_value": 2.4548834e-08,
+        "shifted_score": 1.3582865e-08,
+        "shifted_value": 2.0488439e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.6400381e-08,
+        "positioned_value": 1.6233097e-08,
+        "shifted_score": 1.6400381e-08,
+        "shifted_value": 1.6233097e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.3470418e-08,
+        "positioned_value": 2.0699895e-08,
+        "shifted_score": 1.592773e-08,
+        "shifted_value": 1.892778e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.5063516e-08,
+        "positioned_value": 2.1156659e-08,
+        "shifted_score": 1.7556423e-08,
+        "shifted_value": 1.9083493e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.3969583e-08,
+        "positioned_value": 1.8638597e-08,
+        "shifted_score": 1.3969583e-08,
+        "shifted_value": 1.8638597e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.8584416e-08,
+        "positioned_value": 2.2200914e-08,
+        "shifted_score": 1.5363627e-08,
+        "shifted_value": 2.8223075e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.6622662e-08,
+        "positioned_value": 2.0995943e-08,
+        "shifted_score": 1.7652719e-08,
+        "shifted_value": 1.9331151e-08
+      }
+    ],
+    "decode_q1": [
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 6.504892e-09,
+        "positioned_value": 9.2421126e-09,
+        "shifted_score": 6.504892e-09,
+        "shifted_value": 9.2421126e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 4.3896327e-09,
+        "positioned_value": 6.2997404e-09,
+        "shifted_score": 6.0890886e-09,
+        "shifted_value": 4.7433521e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 9.0148827e-09,
+        "positioned_value": 6.0165377e-09,
+        "shifted_score": 8.4090697e-09,
+        "shifted_value": 9.5129391e-09
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 6.5780861e-09,
+        "positioned_value": 8.3776526e-09,
+        "shifted_score": 6.5780861e-09,
+        "shifted_value": 8.3776526e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 6.3146352e-09,
+        "positioned_value": 7.4454215e-09,
+        "shifted_score": 6.0865186e-09,
+        "shifted_value": 5.4619821e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 6.978195e-09,
+        "positioned_value": 1.3454459e-08,
+        "shifted_score": 8.2685185e-09,
+        "shifted_value": 4.7674058e-09
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 6.8275781e-09,
+        "positioned_value": 7.48098e-09,
+        "shifted_score": 6.8275781e-09,
+        "shifted_value": 7.48098e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 5.8908386e-09,
+        "positioned_value": 5.5341543e-09,
+        "shifted_score": 6.4177694e-09,
+        "shifted_value": 7.6091911e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 6.8779318e-09,
+        "positioned_value": 1.140226e-08,
+        "shifted_score": 7.8709854e-09,
+        "shifted_value": 6.8670405e-09
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 5.3209896e-09,
+        "positioned_value": 9.2180241e-09,
+        "shifted_score": 5.3209896e-09,
+        "shifted_value": 9.2180241e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 6.0008297e-09,
+        "positioned_value": 5.0837304e-09,
+        "shifted_score": 6.8468154e-09,
+        "shifted_value": 7.7404023e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 5.6518502e-09,
+        "positioned_value": 5.8371662e-09,
+        "shifted_score": 4.9764685e-09,
+        "shifted_value": 1.022979e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 7.6233572e-09,
+        "positioned_value": 9.3463724e-09,
+        "shifted_score": 7.6233572e-09,
+        "shifted_value": 9.3463724e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 6.0441294e-09,
+        "positioned_value": 5.9622357e-09,
+        "shifted_score": 6.1588263e-09,
+        "shifted_value": 5.7968582e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 7.9124997e-09,
+        "positioned_value": 1.3153819e-08,
+        "shifted_score": 9.0280849e-09,
+        "shifted_value": 9.3249812e-09
+      }
+    ],
+    "decode_q1_retained_layout": [
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.62113e-08,
+        "positioned_value": 2.0872322e-08,
+        "shifted_score": 1.62113e-08,
+        "shifted_value": 2.0872322e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.5413818e-08,
+        "positioned_value": 1.7248943e-08,
+        "shifted_score": 1.2479346e-08,
+        "shifted_value": 2.1547557e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.575882e-08,
+        "positioned_value": 1.7633029e-08,
+        "shifted_score": 1.7130625e-08,
+        "shifted_value": 1.678532e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.7798366e-08,
+        "positioned_value": 1.5385163e-08,
+        "shifted_score": 1.7798366e-08,
+        "shifted_value": 1.5385163e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.6935609e-08,
+        "positioned_value": 1.8951025e-08,
+        "shifted_score": 1.6003198e-08,
+        "shifted_value": 2.1691768e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.720719e-08,
+        "positioned_value": 1.9675141e-08,
+        "shifted_score": 1.7551016e-08,
+        "shifted_value": 2.1733464e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.6950078e-08,
+        "positioned_value": 9.2470499e-09,
+        "shifted_score": 1.6950078e-08,
+        "shifted_value": 9.2470499e-09
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.8181254e-08,
+        "positioned_value": 1.4038482e-08,
+        "shifted_score": 1.5277749e-08,
+        "shifted_value": 1.8431649e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.481989e-08,
+        "positioned_value": 1.6285243e-08,
+        "shifted_score": 1.4961741e-08,
+        "shifted_value": 2.6408489e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 2.0289653e-08,
+        "positioned_value": 1.2232585e-08,
+        "shifted_score": 2.0289653e-08,
+        "shifted_value": 1.2232585e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.5316709e-08,
+        "positioned_value": 1.2780777e-08,
+        "shifted_score": 1.3111476e-08,
+        "shifted_value": 9.5119688e-09
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 1.4349166e-08,
+        "positioned_value": 2.3534019e-08,
+        "shifted_score": 2.281118e-08,
+        "shifted_value": 2.0739091e-08
+      },
+      {
+        "active_cache_rows": 6,
+        "positioned_score": 1.8208181e-08,
+        "positioned_value": 1.8131154e-08,
+        "shifted_score": 1.8208181e-08,
+        "shifted_value": 1.8131154e-08
+      },
+      {
+        "active_cache_rows": 7,
+        "positioned_score": 1.9156588e-08,
+        "positioned_value": 1.2964207e-08,
+        "shifted_score": 1.4674732e-08,
+        "shifted_value": 2.5331051e-08
+      },
+      {
+        "active_cache_rows": 8,
+        "positioned_score": 2.3069518e-08,
+        "positioned_value": 1.6404179e-08,
+        "shifted_score": 1.5763254e-08,
+        "shifted_value": 1.6949012e-08
+      }
+    ]
+  },
+  "timings": {
+    "prefill_q4/contractions_and_output_mask": {
+      "median": {
+        "ns_per_op": 16303559,
+        "allocated_bytes_per_op": 949460,
+        "allocations_per_op": 962
+      },
+      "samples": [
+        {
+          "iterations": 7,
+          "ns_per_op": 16339434,
+          "allocated_bytes_per_op": 1530152,
+          "allocations_per_op": 981
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16273708,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16303559,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16296589,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16305083,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        }
+      ]
+    },
+    "prefill_q4/positioned_append": {
+      "median": {
+        "ns_per_op": 84956,
+        "allocated_bytes_per_op": 1051338,
+        "allocations_per_op": 58
+      },
+      "samples": [
+        {
+          "iterations": 1242,
+          "ns_per_op": 84956,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1470,
+          "ns_per_op": 84298,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1471,
+          "ns_per_op": 89802,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1354,
+          "ns_per_op": 86538,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1476,
+          "ns_per_op": 83132,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        }
+      ]
+    },
+    "prefill_q4/shifted_append": {
+      "median": {
+        "ns_per_op": 5714212,
+        "allocated_bytes_per_op": 2108675,
+        "allocations_per_op": 316
+      },
+      "samples": [
+        {
+          "iterations": 20,
+          "ns_per_op": 5741444,
+          "allocated_bytes_per_op": 2220051,
+          "allocations_per_op": 319
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5699621,
+          "allocated_bytes_per_op": 2220036,
+          "allocations_per_op": 319
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5755183,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5694769,
+          "allocated_bytes_per_op": 2108675,
+          "allocations_per_op": 316
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5714212,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        }
+      ]
+    },
+    "prefill_q4/shifted_append_and_contractions": {
+      "median": {
+        "ns_per_op": 21950833,
+        "allocated_bytes_per_op": 3058112,
+        "allocations_per_op": 1278
+      },
+      "samples": [
+        {
+          "iterations": 5,
+          "ns_per_op": 22035517,
+          "allocated_bytes_per_op": 3425284,
+          "allocations_per_op": 1290
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 22063350,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21935650,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21950833,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21929033,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        }
+      ]
+    },
+    "decode_q1/contractions_and_output_mask": {
+      "median": {
+        "ns_per_op": 16277863,
+        "allocated_bytes_per_op": 949460,
+        "allocations_per_op": 962
+      },
+      "samples": [
+        {
+          "iterations": 7,
+          "ns_per_op": 16342512,
+          "allocated_bytes_per_op": 1530152,
+          "allocations_per_op": 981
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16267851,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16277863,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16394464,
+          "allocated_bytes_per_op": 949469,
+          "allocations_per_op": 963
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16268262,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        }
+      ]
+    },
+    "decode_q1/positioned_append": {
+      "median": {
+        "ns_per_op": 83340,
+        "allocated_bytes_per_op": 1051338,
+        "allocations_per_op": 58
+      },
+      "samples": [
+        {
+          "iterations": 1294,
+          "ns_per_op": 83572,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1480,
+          "ns_per_op": 83199,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1470,
+          "ns_per_op": 84011,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1432,
+          "ns_per_op": 83285,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1468,
+          "ns_per_op": 83340,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        }
+      ]
+    },
+    "decode_q1/shifted_append": {
+      "median": {
+        "ns_per_op": 5753340,
+        "allocated_bytes_per_op": 2108592,
+        "allocations_per_op": 315
+      },
+      "samples": [
+        {
+          "iterations": 20,
+          "ns_per_op": 5807454,
+          "allocated_bytes_per_op": 2220035,
+          "allocations_per_op": 319
+        },
+        {
+          "iterations": 19,
+          "ns_per_op": 5753340,
+          "allocated_bytes_per_op": 2108592,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 19,
+          "ns_per_op": 5903200,
+          "allocated_bytes_per_op": 2108592,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5682194,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5679429,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        }
+      ]
+    },
+    "decode_q1/shifted_append_and_contractions": {
+      "median": {
+        "ns_per_op": 21923342,
+        "allocated_bytes_per_op": 3058112,
+        "allocations_per_op": 1278
+      },
+      "samples": [
+        {
+          "iterations": 5,
+          "ns_per_op": 21998042,
+          "allocated_bytes_per_op": 3425272,
+          "allocations_per_op": 1290
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21923342,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21928342,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21917583,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21917117,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        }
+      ]
+    },
+    "decode_q1_retained_layout/contractions_and_output_mask": {
+      "median": {
+        "ns_per_op": 16314321,
+        "allocated_bytes_per_op": 949460,
+        "allocations_per_op": 962
+      },
+      "samples": [
+        {
+          "iterations": 7,
+          "ns_per_op": 16348292,
+          "allocated_bytes_per_op": 1530152,
+          "allocations_per_op": 981
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16314321,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16299399,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16282976,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        },
+        {
+          "iterations": 7,
+          "ns_per_op": 16396423,
+          "allocated_bytes_per_op": 949460,
+          "allocations_per_op": 962
+        }
+      ]
+    },
+    "decode_q1_retained_layout/positioned_append": {
+      "median": {
+        "ns_per_op": 83307,
+        "allocated_bytes_per_op": 1051338,
+        "allocations_per_op": 58
+      },
+      "samples": [
+        {
+          "iterations": 1268,
+          "ns_per_op": 84371,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1476,
+          "ns_per_op": 83307,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1384,
+          "ns_per_op": 83206,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1480,
+          "ns_per_op": 83881,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        },
+        {
+          "iterations": 1480,
+          "ns_per_op": 83209,
+          "allocated_bytes_per_op": 1051338,
+          "allocations_per_op": 58
+        }
+      ]
+    },
+    "decode_q1_retained_layout/shifted_append": {
+      "median": {
+        "ns_per_op": 5713592,
+        "allocated_bytes_per_op": 2108674,
+        "allocations_per_op": 316
+      },
+      "samples": [
+        {
+          "iterations": 20,
+          "ns_per_op": 5938846,
+          "allocated_bytes_per_op": 2220127,
+          "allocations_per_op": 319
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5737617,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5694135,
+          "allocated_bytes_per_op": 2108675,
+          "allocations_per_op": 316
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5713592,
+          "allocated_bytes_per_op": 2108583,
+          "allocations_per_op": 315
+        },
+        {
+          "iterations": 20,
+          "ns_per_op": 5681965,
+          "allocated_bytes_per_op": 2108674,
+          "allocations_per_op": 316
+        }
+      ]
+    },
+    "decode_q1_retained_layout/shifted_append_and_contractions": {
+      "median": {
+        "ns_per_op": 21932158,
+        "allocated_bytes_per_op": 3058112,
+        "allocations_per_op": 1278
+      },
+      "samples": [
+        {
+          "iterations": 5,
+          "ns_per_op": 22156392,
+          "allocated_bytes_per_op": 3425272,
+          "allocations_per_op": 1290
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21914492,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21932158,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21913758,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        },
+        {
+          "iterations": 5,
+          "ns_per_op": 21960933,
+          "allocated_bytes_per_op": 3058112,
+          "allocations_per_op": 1278
+        }
+      ]
+    }
+  }
+}

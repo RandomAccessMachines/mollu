@@ -36,3 +36,19 @@ python3 tools/summarize-bench.py \
 ## Exact experiments
 
 `exact-batch-001.json` records finite cross-checks of the modular slot vectors, least declared public precision costs, rectangular matrix contraction, rebased BSGS scheduling, and rejected shared-mask model. `tools/verify.sh` recreates these outputs in `.check/exact.json`. The exact results support the reference semantics and counterexamples. [Exact transcript](exact-batch-001.json), [Reference source](../experiments/Reference.lean)
+
+## Batches 002–006 evidence
+
+| Evidence | Recorded workload and command |
+| --- | --- |
+| [Paired N32768 refresh](batch-002-refresh-m1-max.json) and [auxiliary screens](../research/batch-002-refresh.md#auxiliary-modulus-follow-up) | Full interleaved refresh and projection from both layouts, plus numerical comparisons at [one 56-bit prime](batch-004-refresh-aux-56.json) and [two 42-bit primes](batch-004-refresh-aux-42x42.json). The auxiliary screens have zero timed repetitions. [Reproduction and profile](../research/batch-002-refresh.md) |
+| [Encrypted attention](batch-002-matrix-ckks.json) and [exact layout model](batch-002-matrix-exact.json) | Two actual ciphertext contractions, rectangular prefill/one query and reusable cache appends. Matrix-native estimates are recorded separately. [Methods](../research/batch-002-matrix.md) |
+| [Encrypted plans](batch-002-planner-cpu.json) and [exact frontiers](batch-002-planner-exact.json) | Canonical, rebased, shared composite routes and a level-aware multi-operator key choice at common output. [Reproduction](../research/batch-002-planner.md) |
+| [Foundation vectors](batch-002-foundations.json) and [projected product](batch-004-projected-product.json) | Exact ring arithmetic, dead even/odd interface and degree-two switching. Commands are `python3 -m experiments.foundations` and `python3 -m experiments.projected_product`. |
+| [Local Go results](batch-002-003-local.txt) and [sibling seeded rotation](batch-002-baseline-seeded-rotation.txt) | Five samples for each indexed mask slice and correction basis, and independent full-rotation expand-once and on-demand results. Different kernels stay separately labeled. [Seed methods](../research/literature/evaluation-key-security.md#streaming-prior-art-and-measurements) · [Correction basis](../research/constructions/correction-basis.md) |
+| [Public precision replay](batch-002-precision-replay.json) | Replayed offline CKKS error and median cost into the Lean selector. `tools/verify.sh` rechecks the independent predictions. |
+| [RNS partition model](batch-005-rns-partitions.json) | 64 exact ciphertext switches and the 17-prefix group-count oracle, with modeled top-level bytes. [Reproduction](../research/continuation.md) |
+
+| [Grouped switch benchmark](batch-006-grouped-switch-m1-max.txt) | Complete-Q standalone RNS phase evaluation, exact and native boundary comparison, and three CPU timing samples per path. [Reproduction](../research/constructions/rns-partitions.md#batch-006--executable-rns-switch) |
+
+Interpret times and failure events inside the individual workload contracts. CPU latency data come from macOS ARM64. The experimental profiles have no normalized concrete security claim.

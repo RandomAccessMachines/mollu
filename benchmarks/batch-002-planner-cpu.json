@@ -1,0 +1,1699 @@
+{
+  "host": {
+    "goos": "darwin",
+    "goarch": "arm64",
+    "pkg": "mollu/experiments/ckks",
+    "cpu": "Apple M1 Max"
+  },
+  "timing": "Single Go scheduler CPU, common pre-provisioned key bank and one warm input per shape. Medians are over repeated Go sample means.",
+  "validation": "Four complex vectors per fixture per repetition with the common bank, and an additional vector with each minimally provisioned bank. Absolute slot-error tolerance 1e-7.",
+  "security": "Unestimated reduced CPU profile. Minimal banks tested separately from timing.",
+  "fixtures": {
+    "zero_active_8": {
+      "ring_degree": 2048,
+      "Q": [
+        4503599627366401,
+        549755809793,
+        549755731969,
+        549755904001
+      ],
+      "P": [
+        4503599627481089,
+        4503599627542529
+      ],
+      "input_level": 3,
+      "output_level": 2,
+      "scale": 549755813888.0,
+      "allocated_common_key_bank_bytes": 2754814,
+      "standalone_galois_bytes_by_level": [
+        98432,
+        131216,
+        327968,
+        393536
+      ]
+    },
+    "zero_free_16": {
+      "ring_degree": 2048,
+      "Q": [
+        4503599627366401,
+        549755809793,
+        549755731969,
+        549755904001
+      ],
+      "P": [
+        4503599627481089,
+        4503599627542529
+      ],
+      "input_level": 3,
+      "output_level": 2,
+      "scale": 549755813888.0,
+      "allocated_common_key_bank_bytes": 5903166,
+      "standalone_galois_bytes_by_level": [
+        98432,
+        131216,
+        327968,
+        393536
+      ]
+    },
+    "two_levels_8": {
+      "ring_degree": 2048,
+      "Q": [
+        4503599627366401,
+        549755809793,
+        549755731969,
+        549755904001
+      ],
+      "P": [
+        4503599627481089,
+        4503599627542529
+      ],
+      "input_level": 3,
+      "output_level": 1,
+      "scale": 549755813888.0,
+      "allocated_common_key_bank_bytes": 2754814,
+      "standalone_galois_bytes_by_level": [
+        98432,
+        131216,
+        327968,
+        393536
+      ]
+    }
+  },
+  "measurements": {
+    "zero_active_8/native_bsgs": {
+      "samples": [
+        {
+          "iterations": 219,
+          "ns/op": 807244.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 539918.0,
+          "allocs/op": 454.0
+        },
+        {
+          "iterations": 224,
+          "ns/op": 799704.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 539898.0,
+          "allocs/op": 453.0
+        },
+        {
+          "iterations": 225,
+          "ns/op": 796134.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 539891.0,
+          "allocs/op": 453.0
+        },
+        {
+          "iterations": 224,
+          "ns/op": 799571.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 539898.0,
+          "allocs/op": 453.0
+        },
+        {
+          "iterations": 225,
+          "ns/op": 814029.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 539878.0,
+          "allocs/op": 453.0
+        }
+      ],
+      "median_ns_per_op": 799704.0,
+      "ns_per_op_range": [
+        796134.0,
+        814029.0
+      ],
+      "median_allocated_bytes_per_op": 539898.0,
+      "validation": [
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.549082843e-10,
+          "minimal_bank_error": 8.981151121e-11
+        },
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.766461798e-10,
+          "minimal_bank_error": 1.214053425e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.639795433e-10,
+          "minimal_bank_error": 9.047771575e-11
+        }
+      ]
+    },
+    "zero_active_8/native_direct": {
+      "samples": [
+        {
+          "iterations": 241,
+          "ns/op": 740708.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 141228.0,
+          "allocs/op": 312.0
+        },
+        {
+          "iterations": 241,
+          "ns/op": 741268.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 141228.0,
+          "allocs/op": 312.0
+        },
+        {
+          "iterations": 242,
+          "ns/op": 739839.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 141244.0,
+          "allocs/op": 312.0
+        },
+        {
+          "iterations": 243,
+          "ns/op": 734957.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 141227.0,
+          "allocs/op": 312.0
+        },
+        {
+          "iterations": 243,
+          "ns/op": 735459.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 1.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.09986,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 2.0,
+          "B/op": 141227.0,
+          "allocs/op": 312.0
+        }
+      ],
+      "median_ns_per_op": 739839.0,
+      "ns_per_op_range": [
+        734957.0,
+        741268.0
+      ],
+      "median_allocated_bytes_per_op": 141228.0,
+      "validation": [
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.549082843e-10,
+          "minimal_bank_error": 1.52160107e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.766461798e-10,
+          "minimal_bank_error": 1.339475334e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.639795433e-10,
+          "minimal_bank_error": 1.282481336e-10
+        }
+      ]
+    },
+    "zero_active_8/supplied": {
+      "samples": [
+        {
+          "iterations": 123,
+          "ns/op": 1453691.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1441,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 149985.0,
+          "allocs/op": 614.0
+        },
+        {
+          "iterations": 123,
+          "ns/op": 1453582.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1441,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 149932.0,
+          "allocs/op": 614.0
+        },
+        {
+          "iterations": 123,
+          "ns/op": 1453426.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1441,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 149932.0,
+          "allocs/op": 614.0
+        },
+        {
+          "iterations": 123,
+          "ns/op": 1452068.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1441,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 149932.0,
+          "allocs/op": 614.0
+        },
+        {
+          "iterations": 122,
+          "ns/op": 1460775.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1441,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 149933.0,
+          "allocs/op": 614.0
+        }
+      ],
+      "median_ns_per_op": 1453582.0,
+      "ns_per_op_range": [
+        1452068.0,
+        1460775.0
+      ],
+      "median_allocated_bytes_per_op": 149932.0,
+      "validation": [
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "7": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 2.712519247e-10,
+          "minimal_bank_error": 1.441947221e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "7": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.262629443e-10,
+          "minimal_bank_error": 1.117087093e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3,
+            "7": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.134643507e-10,
+          "minimal_bank_error": 9.458832219e-11
+        }
+      ]
+    },
+    "zero_active_8/one_key": {
+      "samples": [
+        {
+          "iterations": 165,
+          "ns/op": 1079294.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1179,
+          "moddown_polys/op": 3.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 147516.0,
+          "allocs/op": 513.0
+        },
+        {
+          "iterations": 157,
+          "ns/op": 1122097.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1179,
+          "moddown_polys/op": 3.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 147523.0,
+          "allocs/op": 513.0
+        },
+        {
+          "iterations": 165,
+          "ns/op": 1080314.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1179,
+          "moddown_polys/op": 3.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 147516.0,
+          "allocs/op": 513.0
+        },
+        {
+          "iterations": 165,
+          "ns/op": 1081233.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1179,
+          "moddown_polys/op": 3.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 147516.0,
+          "allocs/op": 513.0
+        },
+        {
+          "iterations": 165,
+          "ns/op": 1084289.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1179,
+          "moddown_polys/op": 3.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 147516.0,
+          "allocs/op": 513.0
+        }
+      ],
+      "median_ns_per_op": 1081233.0,
+      "ns_per_op_range": [
+        1079294.0,
+        1122097.0
+      ],
+      "median_allocated_bytes_per_op": 147516.0,
+      "validation": [
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 3,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.451360697e-10,
+          "minimal_bank_error": 1.037612958e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 3,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 2.002384935e-10,
+          "minimal_bank_error": 1.2827805e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 3,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.437517307e-10,
+          "minimal_bank_error": 1.197228977e-10
+        }
+      ]
+    },
+    "zero_active_8/composite_key_1": {
+      "samples": [
+        {
+          "iterations": 150,
+          "ns/op": 1182895.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1561,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 409764.0,
+          "allocs/op": 510.0
+        },
+        {
+          "iterations": 154,
+          "ns/op": 1167373.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1561,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 409760.0,
+          "allocs/op": 510.0
+        },
+        {
+          "iterations": 153,
+          "ns/op": 1162666.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1561,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 409761.0,
+          "allocs/op": 510.0
+        },
+        {
+          "iterations": 153,
+          "ns/op": 1169608.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1561,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 409761.0,
+          "allocs/op": 510.0
+        },
+        {
+          "iterations": 150,
+          "ns/op": 1185723.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 1.0,
+          "masks/op": 3.0,
+          "max_error_x1e9": 0.1561,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 2.0,
+          "B/op": 409763.0,
+          "allocs/op": 510.0
+        }
+      ],
+      "median_ns_per_op": 1169608.0,
+      "ns_per_op_range": [
+        1162666.0,
+        1185723.0
+      ],
+      "median_allocated_bytes_per_op": 409761.0,
+      "validation": [
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.161945627e-10,
+          "minimal_bank_error": 1.760257046e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.238749404e-10,
+          "minimal_bank_error": 1.422371242e-10
+        },
+        {
+          "rotations": 2,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 3,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.382316334e-10,
+          "minimal_bank_error": 1.209772468e-10
+        }
+      ]
+    },
+    "zero_free_16/native_bsgs": {
+      "samples": [
+        {
+          "iterations": 182,
+          "ns/op": 986272.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 938155.0,
+          "allocs/op": 584.0
+        },
+        {
+          "iterations": 180,
+          "ns/op": 990061.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 938136.0,
+          "allocs/op": 584.0
+        },
+        {
+          "iterations": 183,
+          "ns/op": 991616.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 938131.0,
+          "allocs/op": 584.0
+        },
+        {
+          "iterations": 180,
+          "ns/op": 990783.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 938159.0,
+          "allocs/op": 584.0
+        },
+        {
+          "iterations": 181,
+          "ns/op": 987392.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 938134.0,
+          "allocs/op": 584.0
+        }
+      ],
+      "median_ns_per_op": 990061.0,
+      "ns_per_op_range": [
+        986272.0,
+        991616.0
+      ],
+      "median_allocated_bytes_per_op": 938136.0,
+      "validation": [
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 2.251992528e-10,
+          "minimal_bank_error": 1.570248301e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 3.361077719e-10,
+          "minimal_bank_error": 1.28384938e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 2.192348449e-10,
+          "minimal_bank_error": 2.178477762e-10
+        }
+      ]
+    },
+    "zero_free_16/native_direct": {
+      "samples": [
+        {
+          "iterations": 200,
+          "ns/op": 902570.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 141935.0,
+          "allocs/op": 332.0
+        },
+        {
+          "iterations": 193,
+          "ns/op": 916585.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 141937.0,
+          "allocs/op": 332.0
+        },
+        {
+          "iterations": 193,
+          "ns/op": 915843.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 141937.0,
+          "allocs/op": 332.0
+        },
+        {
+          "iterations": 200,
+          "ns/op": 898315.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 141935.0,
+          "allocs/op": 332.0
+        },
+        {
+          "iterations": 190,
+          "ns/op": 918206.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 1.0,
+          "key_offsets": 4.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2212,
+          "moddown_polys/op": 2.0,
+          "modeled_key_B": 1574144.0,
+          "rotations/op": 4.0,
+          "B/op": 141932.0,
+          "allocs/op": 332.0
+        }
+      ],
+      "median_ns_per_op": 915843.0,
+      "ns_per_op_range": [
+        898315.0,
+        918206.0
+      ],
+      "median_allocated_bytes_per_op": 141935.0,
+      "validation": [
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 2.251992528e-10,
+          "minimal_bank_error": 2.210972427e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 3.361077719e-10,
+          "minimal_bank_error": 2.6469242e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 1,
+          "mod_down_polynomials": 2,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "5": 3,
+            "6": 3,
+            "9": 3,
+            "10": 3
+          },
+          "summed_serialized_keys_bytes": 1574144,
+          "actual_minimal_bank_bytes": 1574182,
+          "shared_bank_error": 2.192348449e-10,
+          "minimal_bank_error": 2.124553772e-10
+        }
+      ]
+    },
+    "zero_free_16/rebased": {
+      "samples": [
+        {
+          "iterations": 120,
+          "ns/op": 1494688.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 3.0,
+          "key_offsets": 3.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2312,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 1180608.0,
+          "rotations/op": 3.0,
+          "B/op": 151407.0,
+          "allocs/op": 661.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1502472.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 3.0,
+          "key_offsets": 3.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2312,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 1180608.0,
+          "rotations/op": 3.0,
+          "B/op": 151368.0,
+          "allocs/op": 661.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1501595.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 3.0,
+          "key_offsets": 3.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2312,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 1180608.0,
+          "rotations/op": 3.0,
+          "B/op": 151368.0,
+          "allocs/op": 661.0
+        },
+        {
+          "iterations": 120,
+          "ns/op": 1488657.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 3.0,
+          "key_offsets": 3.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2312,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 1180608.0,
+          "rotations/op": 3.0,
+          "B/op": 151353.0,
+          "allocs/op": 661.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1504598.0,
+          "allocated_key_bank_B": 5903166.0,
+          "decomps/op": 3.0,
+          "key_offsets": 3.0,
+          "masks/op": 4.0,
+          "max_error_x1e9": 0.2312,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 1180608.0,
+          "rotations/op": 3.0,
+          "B/op": 151368.0,
+          "allocs/op": 661.0
+        }
+      ],
+      "median_ns_per_op": 1501595.0,
+      "ns_per_op_range": [
+        1488657.0,
+        1504598.0
+      ],
+      "median_allocated_bytes_per_op": 151368.0,
+      "validation": [
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "1": 3,
+            "5": 3,
+            "9": 3
+          },
+          "summed_serialized_keys_bytes": 1180608,
+          "actual_minimal_bank_bytes": 1180638,
+          "shared_bank_error": 3.493296864e-10,
+          "minimal_bank_error": 2.656405234e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "1": 3,
+            "5": 3,
+            "9": 3
+          },
+          "summed_serialized_keys_bytes": 1180608,
+          "actual_minimal_bank_bytes": 1180638,
+          "shared_bank_error": 2.086537379e-10,
+          "minimal_bank_error": 1.957432967e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 4,
+          "mask_products": 4,
+          "key_demands_by_offset": {
+            "1": 3,
+            "5": 3,
+            "9": 3
+          },
+          "summed_serialized_keys_bytes": 1180608,
+          "actual_minimal_bank_bytes": 1180638,
+          "shared_bank_error": 2.164494435e-10,
+          "minimal_bank_error": 1.451156305e-10
+        }
+      ]
+    },
+    "two_levels_8/native_bsgs": {
+      "samples": [
+        {
+          "iterations": 129,
+          "ns/op": 1379919.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 813213.0,
+          "allocs/op": 766.0
+        },
+        {
+          "iterations": 128,
+          "ns/op": 1390819.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 813217.0,
+          "allocs/op": 766.0
+        },
+        {
+          "iterations": 127,
+          "ns/op": 1409044.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 813194.0,
+          "allocs/op": 766.0
+        },
+        {
+          "iterations": 126,
+          "ns/op": 1408145.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 813123.0,
+          "allocs/op": 765.0
+        },
+        {
+          "iterations": 124,
+          "ns/op": 1423956.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 813131.0,
+          "allocs/op": 765.0
+        }
+      ],
+      "median_ns_per_op": 1408145.0,
+      "ns_per_op_range": [
+        1379919.0,
+        1423956.0
+      ],
+      "median_allocated_bytes_per_op": 813194.0,
+      "validation": [
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.84345876e-10,
+          "minimal_bank_error": 1.927100575e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.476689752e-10,
+          "minimal_bank_error": 1.330558151e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.478482951e-10,
+          "minimal_bank_error": 1.871502208e-10
+        }
+      ]
+    },
+    "two_levels_8/native_direct": {
+      "samples": [
+        {
+          "iterations": 140,
+          "ns/op": 1281962.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 247682.0,
+          "allocs/op": 551.0
+        },
+        {
+          "iterations": 139,
+          "ns/op": 1281948.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 247639.0,
+          "allocs/op": 550.0
+        },
+        {
+          "iterations": 141,
+          "ns/op": 1266108.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 247681.0,
+          "allocs/op": 551.0
+        },
+        {
+          "iterations": 141,
+          "ns/op": 1267572.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 247681.0,
+          "allocs/op": 551.0
+        },
+        {
+          "iterations": 140,
+          "ns/op": 1276910.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 2.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1589,
+          "moddown_polys/op": 4.0,
+          "modeled_key_B": 787072.0,
+          "rotations/op": 3.0,
+          "B/op": 247682.0,
+          "allocs/op": 551.0
+        }
+      ],
+      "median_ns_per_op": 1276910.0,
+      "ns_per_op_range": [
+        1266108.0,
+        1281962.0
+      ],
+      "median_allocated_bytes_per_op": 247681.0,
+      "validation": [
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.84345876e-10,
+          "minimal_bank_error": 9.523300866e-11
+        },
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.476689752e-10,
+          "minimal_bank_error": 1.471203274e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 2,
+          "mod_down_polynomials": 4,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 3
+          },
+          "summed_serialized_keys_bytes": 787072,
+          "actual_minimal_bank_bytes": 787094,
+          "shared_bank_error": 1.478482951e-10,
+          "minimal_bank_error": 1.165487094e-10
+        }
+      ]
+    },
+    "two_levels_8/three_switches": {
+      "samples": [
+        {
+          "iterations": 100,
+          "ns/op": 1637629.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.09573,
+          "moddown_polys/op": 5.0,
+          "modeled_key_B": 721504.0,
+          "rotations/op": 3.0,
+          "B/op": 256535.0,
+          "allocs/op": 807.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1638035.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.09573,
+          "moddown_polys/op": 5.0,
+          "modeled_key_B": 721504.0,
+          "rotations/op": 3.0,
+          "B/op": 256535.0,
+          "allocs/op": 807.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1634586.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.09573,
+          "moddown_polys/op": 5.0,
+          "modeled_key_B": 721504.0,
+          "rotations/op": 3.0,
+          "B/op": 256535.0,
+          "allocs/op": 807.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1632262.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.09573,
+          "moddown_polys/op": 5.0,
+          "modeled_key_B": 721504.0,
+          "rotations/op": 3.0,
+          "B/op": 256423.0,
+          "allocs/op": 806.0
+        },
+        {
+          "iterations": 100,
+          "ns/op": 1626638.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 3.0,
+          "key_offsets": 2.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.09573,
+          "moddown_polys/op": 5.0,
+          "modeled_key_B": 721504.0,
+          "rotations/op": 3.0,
+          "B/op": 256423.0,
+          "allocs/op": 806.0
+        }
+      ],
+      "median_ns_per_op": 1634586.0,
+      "ns_per_op_range": [
+        1626638.0,
+        1638035.0
+      ],
+      "median_allocated_bytes_per_op": 256535.0,
+      "validation": [
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 5,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 2
+          },
+          "summed_serialized_keys_bytes": 721504,
+          "actual_minimal_bank_bytes": 721526,
+          "shared_bank_error": 1.739588598e-10,
+          "minimal_bank_error": 1.516527931e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 5,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 2
+          },
+          "summed_serialized_keys_bytes": 721504,
+          "actual_minimal_bank_bytes": 721526,
+          "shared_bank_error": 1.444746287e-10,
+          "minimal_bank_error": 1.214487294e-10
+        },
+        {
+          "rotations": 3,
+          "decompositions": 3,
+          "mod_down_polynomials": 5,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3,
+            "2": 2
+          },
+          "summed_serialized_keys_bytes": 721504,
+          "actual_minimal_bank_bytes": 721526,
+          "shared_bank_error": 1.15161476e-10,
+          "minimal_bank_error": 7.419727616e-11
+        }
+      ]
+    },
+    "two_levels_8/one_key": {
+      "samples": [
+        {
+          "iterations": 92,
+          "ns/op": 1950875.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1254,
+          "moddown_polys/op": 6.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 259200.0,
+          "allocs/op": 901.0
+        },
+        {
+          "iterations": 92,
+          "ns/op": 1977246.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1254,
+          "moddown_polys/op": 6.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 259078.0,
+          "allocs/op": 900.0
+        },
+        {
+          "iterations": 91,
+          "ns/op": 1972000.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1254,
+          "moddown_polys/op": 6.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 259082.0,
+          "allocs/op": 900.0
+        },
+        {
+          "iterations": 86,
+          "ns/op": 1973288.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1254,
+          "moddown_polys/op": 6.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 259229.0,
+          "allocs/op": 901.0
+        },
+        {
+          "iterations": 92,
+          "ns/op": 1974826.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1254,
+          "moddown_polys/op": 6.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 259200.0,
+          "allocs/op": 901.0
+        }
+      ],
+      "median_ns_per_op": 1973288.0,
+      "ns_per_op_range": [
+        1950875.0,
+        1977246.0
+      ],
+      "median_allocated_bytes_per_op": 259200.0,
+      "validation": [
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 6,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.206492131e-10,
+          "minimal_bank_error": 1.325561181e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 6,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 2.200659452e-10,
+          "minimal_bank_error": 1.570450089e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 6,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.37907596e-10,
+          "minimal_bank_error": 1.295925299e-10
+        }
+      ]
+    },
+    "two_levels_8/composite_key_1": {
+      "samples": [
+        {
+          "iterations": 86,
+          "ns/op": 2152798.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1673,
+          "moddown_polys/op": 8.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 717889.0,
+          "allocs/op": 891.0
+        },
+        {
+          "iterations": 79,
+          "ns/op": 2147879.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1673,
+          "moddown_polys/op": 8.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 717878.0,
+          "allocs/op": 891.0
+        },
+        {
+          "iterations": 86,
+          "ns/op": 2100195.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1673,
+          "moddown_polys/op": 8.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 717888.0,
+          "allocs/op": 891.0
+        },
+        {
+          "iterations": 84,
+          "ns/op": 2105023.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1673,
+          "moddown_polys/op": 8.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 717894.0,
+          "allocs/op": 892.0
+        },
+        {
+          "iterations": 86,
+          "ns/op": 2138400.0,
+          "allocated_key_bank_B": 2754814.0,
+          "decomps/op": 4.0,
+          "key_offsets": 1.0,
+          "masks/op": 5.0,
+          "max_error_x1e9": 0.1673,
+          "moddown_polys/op": 8.0,
+          "modeled_key_B": 393536.0,
+          "rotations/op": 4.0,
+          "B/op": 717888.0,
+          "allocs/op": 891.0
+        }
+      ],
+      "median_ns_per_op": 2138400.0,
+      "ns_per_op_range": [
+        2100195.0,
+        2152798.0
+      ],
+      "median_allocated_bytes_per_op": 717888.0,
+      "validation": [
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 8,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.797930363e-10,
+          "minimal_bank_error": 1.160377043e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 8,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.749832319e-10,
+          "minimal_bank_error": 1.412988248e-10
+        },
+        {
+          "rotations": 4,
+          "decompositions": 4,
+          "mod_down_polynomials": 8,
+          "mask_products": 5,
+          "key_demands_by_offset": {
+            "1": 3
+          },
+          "summed_serialized_keys_bytes": 393536,
+          "actual_minimal_bank_bytes": 393550,
+          "shared_bank_error": 1.816909592e-10,
+          "minimal_bank_error": 1.031000083e-10
+        }
+      ]
+    }
+  }
+}

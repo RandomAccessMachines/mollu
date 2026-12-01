@@ -1,0 +1,3618 @@
+{
+  "source": "Lattigo v6.2.0 N15QP880H16384H32 derivative",
+  "go_version": "go1.25.2",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "gomaxprocs": 2,
+  "ring_degree": 32768,
+  "application_slots": 32,
+  "evalmod_slots": 64,
+  "residual_q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833
+  ],
+  "residual_p": [
+    72057594038321153,
+    72057594037338113
+  ],
+  "bootstrap_q": [
+    1099512938497,
+    2147352577,
+    2146959361,
+    2148728833,
+    34359410689,
+    34359214081,
+    34357444609,
+    36028797019488257,
+    36028797020209153,
+    36028797017456641,
+    36028797020602369,
+    36028797020864513,
+    36028797023420417,
+    36028797014704129,
+    36028797014573057,
+    4503599627763713,
+    4503599628353537
+  ],
+  "bootstrap_p": [
+    4398047232001,
+    4398044938241
+  ],
+  "bootstrap_log_qp": 866.0002653167065,
+  "secret_distribution": "ring.Ternary{P:0, H:16384}",
+  "bootstrap_declared_default_secret_unused": "ring.Ternary{P:0, H:192}",
+  "error_distribution": "ring.DiscreteGaussian{Sigma:3.2, Bound:19.2}",
+  "ephemeral_hamming_weight": 32,
+  "default_scale": 2147483648,
+  "evalmod_scale": 36028797018963970,
+  "evalmod_start": 14,
+  "evalmod_k": 16,
+  "evalmod_message_ratio": 256,
+  "input_level": 0,
+  "common_output_level": 2,
+  "tested_absolute_error_tolerance": 0.0002,
+  "exposed_keyset_serialized_bytes": 2110336093,
+  "relinearization_key_serialized_bytes": 89656432,
+  "dense_to_sparse_key_serialized_bytes": 1048672,
+  "sparse_to_dense_key_serialized_bytes": 89656432,
+  "dense_to_sparse_key_levels_qp": [
+    0,
+    0
+  ],
+  "sparse_to_dense_key_levels_qp": [
+    16,
+    1
+  ],
+  "exposed_galois_keys": [
+    {
+      "galois_id": 5,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 25,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 125,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 625,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 3125,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 3361,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 3473,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 7937,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 9745,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 12589,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 15625,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 15873,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 19025,
+      "level_q": 6,
+      "level_p": 1,
+      "serialized_bytes": 18875168
+    },
+    {
+      "galois_id": 28609,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 31745,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 32577,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 32769,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 38477,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 47017,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 47601,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 49153,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 54833,
+      "level_q": 6,
+      "level_p": 1,
+      "serialized_bytes": 18875168
+    },
+    {
+      "galois_id": 57345,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 60833,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 61313,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 61441,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 62817,
+      "level_q": 7,
+      "level_p": 1,
+      "serialized_bytes": 20972384
+    },
+    {
+      "galois_id": 62945,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 63489,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    },
+    {
+      "galois_id": 65535,
+      "level_q": 16,
+      "level_p": 1,
+      "serialized_bytes": 89656448
+    }
+  ],
+  "native_stc_support": [
+    [
+      0,
+      1,
+      31,
+      32,
+      33,
+      63
+    ],
+    [
+      0,
+      2,
+      4,
+      6,
+      26,
+      28,
+      30
+    ],
+    [
+      0,
+      8,
+      16,
+      24
+    ]
+  ],
+  "logical_stc_support_after_first_factor": [
+    [
+      0,
+      2,
+      4,
+      6,
+      26,
+      28,
+      30
+    ],
+    [
+      0,
+      8,
+      16,
+      24
+    ]
+  ],
+  "evalmod_modes": [
+    {
+      "name": "cos-discrete-d30-a3",
+      "mod1_type": 0,
+      "degree": 30,
+      "double_angle": 3,
+      "inverse_degree": 0,
+      "declared_depth": 8,
+      "stc_start": 6
+    },
+    {
+      "name": "cos-discrete-d30-a2",
+      "mod1_type": 0,
+      "degree": 30,
+      "double_angle": 2,
+      "inverse_degree": 0,
+      "declared_depth": 7,
+      "stc_start": 7
+    },
+    {
+      "name": "sin-continuous-d127",
+      "mod1_type": 1,
+      "degree": 127,
+      "double_angle": 0,
+      "inverse_degree": 0,
+      "declared_depth": 7,
+      "stc_start": 7
+    }
+  ],
+  "real_grid_proxy_screens": {
+    "cos-discrete-d30-a2": {
+      "max_wrap_center": 15,
+      "real_residue_radius": 0.0078125,
+      "subintervals_per_center": 1024,
+      "samples": 31775,
+      "max_sampled_proxy_error": 820307714981.095,
+      "normalized_input_of_max_sample": -0.93798828125,
+      "exact_error_enclosure_at_reported_sample": [
+        820307714981.1163,
+        820307714981.1166
+      ]
+    },
+    "cos-discrete-d30-a3": {
+      "max_wrap_center": 15,
+      "real_residue_radius": 0.0078125,
+      "subintervals_per_center": 1024,
+      "samples": 31775,
+      "max_sampled_proxy_error": 0.00000871585182918213,
+      "normalized_input_of_max_sample": -0.93798828125,
+      "exact_error_enclosure_at_reported_sample": [
+        0.000008715851829001525,
+        0.000008715851829001528
+      ]
+    },
+    "sin-continuous-d127": {
+      "max_wrap_center": 15,
+      "real_residue_radius": 0.0078125,
+      "subintervals_per_center": 1024,
+      "samples": 31775,
+      "max_sampled_proxy_error": 0.000003152907270237426,
+      "normalized_input_of_max_sample": -0.68701171875,
+      "exact_error_enclosure_at_reported_sample": [
+        0.0000031529072701944104,
+        0.0000031529072701944112
+      ]
+    }
+  },
+  "workloads": [
+    {
+      "shape": "aligned",
+      "projection_offsets": [
+        0,
+        16
+      ],
+      "chosen_public_cut_minimum_3_levels": "011",
+      "all_cuts": [
+        {
+          "cut_after_factors": "000",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              6
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 150994944,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.635799284532804,
+          "max_retained_level_error": 0.635799284532804,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 22,
+            "suffix_mask_coefficient_bytes": 47710208,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.635806799632489,
+          "max_retained_level_error": 0.635806799632489,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 12,
+            "suffix_masks": 34,
+            "suffix_mask_coefficient_bytes": 79167488,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6358069355801352,
+          "max_retained_level_error": 0.6358069355801352,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 17,
+            "suffix_mask_coefficient_bytes": 36175872,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.6358065371892924,
+          "max_retained_level_error": 0.6358065371892924,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              2
+            ],
+            "stage_bsgs_widths": [
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 15,
+            "suffix_masks": 66,
+            "suffix_mask_coefficient_bytes": 155189248,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6358067784239734,
+          "max_retained_level_error": 0.6358067784239734,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 24,
+            "suffix_mask_coefficient_bytes": 51380224,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.63580672471141,
+          "max_retained_level_error": 0.63580672471141,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 36,
+            "suffix_mask_coefficient_bytes": 82837504,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.6358069544982271,
+          "max_retained_level_error": 0.6358069544982271,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4,
+              3
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 19,
+            "suffix_mask_coefficient_bytes": 39321600,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 2
+          },
+          "max_equal_level_error": 0.6358064476686746,
+          "max_retained_level_error": 0.6358064476686746,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "000",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              7
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 167772160,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 6
+          },
+          "max_equal_level_error": 0.6347869064960506,
+          "max_retained_level_error": 0.6347869064960506,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 22,
+            "suffix_mask_coefficient_bytes": 53477376,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.634786789625693,
+          "max_retained_level_error": 0.634786789625693,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 12,
+            "suffix_masks": 34,
+            "suffix_mask_coefficient_bytes": 88080384,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.6347867511901546,
+          "max_retained_level_error": 0.6347867511901546,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 17,
+            "suffix_mask_coefficient_bytes": 40632320,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6347867381780947,
+          "max_retained_level_error": 0.6347867381780947,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              2
+            ],
+            "stage_bsgs_widths": [
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 15,
+            "suffix_masks": 66,
+            "suffix_mask_coefficient_bytes": 172490752,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.6347867224847124,
+          "max_retained_level_error": 0.6347867224847124,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 24,
+            "suffix_mask_coefficient_bytes": 57671680,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6347866503404197,
+          "max_retained_level_error": 0.6347866503404197,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 36,
+            "suffix_mask_coefficient_bytes": 92274688,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6347866700427294,
+          "max_retained_level_error": 0.6347866700427294,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 19,
+            "suffix_mask_coefficient_bytes": 44302336,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.6347866973419078,
+          "max_retained_level_error": 0.6347866973419078,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "000",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              7
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 167772160,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 6
+          },
+          "max_equal_level_error": 0.6358092481816822,
+          "max_retained_level_error": 0.6358092481816822,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 22,
+            "suffix_mask_coefficient_bytes": 53477376,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.6358092937744864,
+          "max_retained_level_error": 0.6358092937744864,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 12,
+            "suffix_masks": 34,
+            "suffix_mask_coefficient_bytes": 88080384,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.635809186539705,
+          "max_retained_level_error": 0.635809186539705,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 9,
+            "suffix_masks": 17,
+            "suffix_mask_coefficient_bytes": 40632320,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6358092808057147,
+          "max_retained_level_error": 0.6358092808057147,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              2
+            ],
+            "stage_bsgs_widths": [
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 15,
+            "suffix_masks": 66,
+            "suffix_mask_coefficient_bytes": 172490752,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.6358092309911088,
+          "max_retained_level_error": 0.6358092309911088,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 24,
+            "suffix_mask_coefficient_bytes": 57671680,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6358091870262199,
+          "max_retained_level_error": 0.6358091870262199,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 36,
+            "suffix_mask_coefficient_bytes": 92274688,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1697705600,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.6358092642669223,
+          "max_retained_level_error": 0.6358092642669223,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              2
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              1
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 10,
+            "suffix_masks": 19,
+            "suffix_mask_coefficient_bytes": 44302336,
+            "whole_workload_galois_keys": 19,
+            "whole_workload_galois_key_bytes": 1703472512,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.6358092056466217,
+          "max_retained_level_error": 0.6358092056466217,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        }
+      ],
+      "separate_cut_calibration": [
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.716490306673017e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.3707375691311006,
+            "proxy_error_normalized": 1.541643901116453e-9,
+            "encrypted_eval_error_normalized": 5.135348317246488e-8,
+            "proxy_error_after_suffix": 7.896323930069996e-7,
+            "encrypted_eval_error_after_suffix": 0.00004129480383105058,
+            "encrypted_suffix_error": 2.775684359336107e-7,
+            "sum_of_observed_output_term_norms": 0.3707799388522509,
+            "absolute_output_error": 0.370723493482143,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 9.765150461997715e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5410902052404271,
+            "proxy_error_normalized": 1.366936262898655e-7,
+            "encrypted_eval_error_normalized": 4.4088310125518454e-8,
+            "proxy_error_after_suffix": 0.000041022437224446374,
+            "encrypted_eval_error_after_suffix": 0.00003235628662602059,
+            "encrypted_suffix_error": 3.5718092439452586e-7,
+            "sum_of_observed_output_term_norms": 0.5411639509103524,
+            "absolute_output_error": 0.5410641262143434,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.437904291037629e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5135842438178599,
+            "proxy_error_normalized": 1.6285182014115466e-9,
+            "encrypted_eval_error_normalized": 5.948112018643622e-8,
+            "proxy_error_after_suffix": 5.567355760162548e-7,
+            "encrypted_eval_error_after_suffix": 0.000053842313476098985,
+            "encrypted_suffix_error": 4.0071583904079983e-7,
+            "sum_of_observed_output_term_norms": 0.5136390510206553,
+            "absolute_output_error": 0.5135751474579883,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.4099555501191087e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.3552779893612349,
+            "proxy_error_normalized": 8.690652832076379e-10,
+            "encrypted_eval_error_normalized": 4.846629222276634e-8,
+            "proxy_error_after_suffix": 3.624013518030015e-7,
+            "encrypted_eval_error_after_suffix": 0.00003641484375368592,
+            "encrypted_suffix_error": 2.832173024140784e-7,
+            "sum_of_observed_output_term_norms": 0.3553150639231983,
+            "absolute_output_error": 0.35530158190824135,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.1787658299981247e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.6357410472425647,
+            "proxy_error_normalized": 2.0350568269577735e-7,
+            "encrypted_eval_error_normalized": 7.680139391938762e-8,
+            "proxy_error_after_suffix": 0.00005219112012998251,
+            "encrypted_eval_error_after_suffix": 0.000054572147574690564,
+            "encrypted_suffix_error": 2.7243135922082246e-7,
+            "sum_of_observed_output_term_norms": 0.6358480947292869,
+            "absolute_output_error": 0.6358064476686746,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.716490306673017e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.3707375691311006,
+            "proxy_error_normalized": 0.000004320700537960694,
+            "encrypted_eval_error_normalized": 5.1525093153315465e-8,
+            "proxy_error_after_suffix": 0.0020100621859763805,
+            "encrypted_eval_error_after_suffix": 0.00004146982986965767,
+            "encrypted_suffix_error": 2.441870547108195e-7,
+            "sum_of_observed_output_term_norms": 0.3727893530504916,
+            "absolute_output_error": 0.3708508704840197,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 9.765150461997715e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5410902052404271,
+            "proxy_error_normalized": 0.000004324490347289877,
+            "encrypted_eval_error_normalized": 4.4144376390476374e-8,
+            "proxy_error_after_suffix": 0.001968395788941872,
+            "encrypted_eval_error_after_suffix": 0.00003221499005456574,
+            "encrypted_suffix_error": 2.8929367918962645e-7,
+            "sum_of_observed_output_term_norms": 0.5430911150782533,
+            "absolute_output_error": 0.5413299386077974,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.437904291037629e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5135842438178599,
+            "proxy_error_normalized": 0.000003240457359427153,
+            "encrypted_eval_error_normalized": 5.9559860747233124e-8,
+            "proxy_error_after_suffix": 0.0019175140059303041,
+            "encrypted_eval_error_after_suffix": 0.00005317720390502508,
+            "encrypted_suffix_error": 3.0529422339880844e-7,
+            "sum_of_observed_output_term_norms": 0.515555247759823,
+            "absolute_output_error": 0.5141959464189327,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.4099555501191087e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.3552779893612349,
+            "proxy_error_normalized": 0.0000018902743058085745,
+            "encrypted_eval_error_normalized": 4.949270311327794e-8,
+            "proxy_error_after_suffix": 0.0016914816441650315,
+            "encrypted_eval_error_after_suffix": 0.000035980579513053956,
+            "encrypted_suffix_error": 2.5759719932008055e-7,
+            "sum_of_observed_output_term_norms": 0.3570057232816678,
+            "absolute_output_error": 0.35444873894779083,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.1787658299981247e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.6357410472425647,
+            "proxy_error_normalized": 0.000016141747318539557,
+            "encrypted_eval_error_normalized": 7.678864101497699e-8,
+            "proxy_error_after_suffix": 0.0032954915099538823,
+            "encrypted_eval_error_after_suffix": 0.000054523436473739265,
+            "encrypted_suffix_error": 3.3075778981727796e-7,
+            "sum_of_observed_output_term_norms": 0.6390914047344405,
+            "absolute_output_error": 0.6347866973419078,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.716490306673017e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.3707375691311006,
+            "proxy_error_normalized": 1.1538539057016235e-8,
+            "encrypted_eval_error_normalized": 5.135493624473922e-8,
+            "proxy_error_after_suffix": 0.0000053707452610081746,
+            "encrypted_eval_error_after_suffix": 0.000041295430790979044,
+            "encrypted_suffix_error": 3.289965420813248e-7,
+            "sum_of_observed_output_term_norms": 0.37078457202018494,
+            "absolute_output_error": 0.37072362903759215,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 9.765150461997715e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5410902052404271,
+            "proxy_error_normalized": 1.3670084355195985e-7,
+            "encrypted_eval_error_normalized": 4.40881272675222e-8,
+            "proxy_error_after_suffix": 0.00004353446081119206,
+            "encrypted_eval_error_after_suffix": 0.0000323569337006428,
+            "encrypted_suffix_error": 3.0462527257333e-7,
+            "sum_of_observed_output_term_norms": 0.5411664110253619,
+            "absolute_output_error": 0.5410639630932974,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 7.437904291037629e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.5135842438178599,
+            "proxy_error_normalized": 1.1534144840871547e-8,
+            "encrypted_eval_error_normalized": 5.9481329746100446e-8,
+            "proxy_error_after_suffix": 0.000004990658255868447,
+            "encrypted_eval_error_after_suffix": 0.000053840671190150536,
+            "encrypted_suffix_error": 2.623618043893564e-7,
+            "sum_of_observed_output_term_norms": 0.5136433449470147,
+            "absolute_output_error": 0.5135756134340954,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.4099555501191087e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.3552779893612349,
+            "proxy_error_normalized": 5.82372946646139e-9,
+            "encrypted_eval_error_normalized": 4.847125410319835e-8,
+            "proxy_error_after_suffix": 0.0000053488908692881136,
+            "encrypted_eval_error_after_suffix": 0.00003641256990674196,
+            "encrypted_suffix_error": 2.83669841093537e-7,
+            "sum_of_observed_output_term_norms": 0.35532004859140753,
+            "absolute_output_error": 0.35530624529107363,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 7251.086162006217,
+          "trace": {
+            "input_encoding_noise_after_projection": 1.1787658299981247e-8,
+            "lift_scale_and_prefix_error_after_projection": 0.6357410472425647,
+            "proxy_error_normalized": 2.0778267163197176e-7,
+            "encrypted_eval_error_normalized": 7.680155207885234e-8,
+            "proxy_error_after_suffix": 0.00005595277881459502,
+            "encrypted_eval_error_after_suffix": 0.00005457239983936885,
+            "encrypted_suffix_error": 2.033796179131544e-7,
+            "sum_of_observed_output_term_norms": 0.635851787588495,
+            "absolute_output_error": 0.6358092056466217,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        }
+      ],
+      "interleaved_samples": null,
+      "native_bootstrap_max_error_before_projection": 1.6757587784799224,
+      "native_widened_periodicity_error": 7.228123663905701e-7
+    },
+    {
+      "shape": "expanding",
+      "projection_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "chosen_public_cut_minimum_3_levels": "101",
+      "all_cuts": [
+        {
+          "cut_after_factors": "000",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              6
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 150994944,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23723111700510055,
+          "max_retained_level_error": 0.23723111700510055,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 38,
+            "suffix_mask_coefficient_bytes": 81264640,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23723270370588945,
+          "max_retained_level_error": 0.23723270370588945,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              32
+            ],
+            "stage_bsgs_widths": [
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 20,
+            "suffix_masks": 62,
+            "suffix_mask_coefficient_bytes": 137887744,
+            "whole_workload_galois_keys": 24,
+            "whole_workload_galois_key_bytes": 1735455936,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.2372330066217204,
+          "max_retained_level_error": 0.2372330066217204,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 17,
+            "suffix_masks": 45,
+            "suffix_mask_coefficient_bytes": 87556096,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.23723291713967865,
+          "max_retained_level_error": 0.23723291713967865,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              8
+            ],
+            "stage_bsgs_widths": [
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              6,
+              5
+            ],
+            "suffix_rotations": 18,
+            "suffix_masks": 72,
+            "suffix_mask_coefficient_bytes": 167772160,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.2372314231546107,
+          "max_retained_level_error": 0.2372314231546107,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 30,
+            "suffix_mask_coefficient_bytes": 62390272,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.23723289996026883,
+          "max_retained_level_error": 0.23723289996026883,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 16,
+            "suffix_masks": 42,
+            "suffix_mask_coefficient_bytes": 93847552,
+            "whole_workload_galois_keys": 23,
+            "whole_workload_galois_key_bytes": 1718677984,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.23723310553656343,
+          "max_retained_level_error": 0.23723310553656343,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "cos-discrete-d30-a3",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              6,
+              5,
+              4,
+              3
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 25,
+            "suffix_mask_coefficient_bytes": 48758784,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 2
+          },
+          "max_equal_level_error": 0.2372329258236054,
+          "max_retained_level_error": 0.2372329258236054,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "000",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              7
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 167772160,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 6
+          },
+          "max_equal_level_error": 0.2374566312024871,
+          "max_retained_level_error": 0.2374566312024871,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 38,
+            "suffix_mask_coefficient_bytes": 91226112,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.2374563230458766,
+          "max_retained_level_error": 0.2374563230458766,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              32
+            ],
+            "stage_bsgs_widths": [
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 20,
+            "suffix_masks": 62,
+            "suffix_mask_coefficient_bytes": 154140672,
+            "whole_workload_galois_keys": 24,
+            "whole_workload_galois_key_bytes": 1735455936,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23745647227310743,
+          "max_retained_level_error": 0.23745647227310743,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 17,
+            "suffix_masks": 45,
+            "suffix_mask_coefficient_bytes": 99352576,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23745668885105314,
+          "max_retained_level_error": 0.23745668885105314,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              8
+            ],
+            "stage_bsgs_widths": [
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 18,
+            "suffix_masks": 72,
+            "suffix_mask_coefficient_bytes": 186646528,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23745660130459093,
+          "max_retained_level_error": 0.23745660130459093,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 30,
+            "suffix_mask_coefficient_bytes": 70254592,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23745648966300986,
+          "max_retained_level_error": 0.23745648966300986,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 16,
+            "suffix_masks": 42,
+            "suffix_mask_coefficient_bytes": 104857600,
+            "whole_workload_galois_keys": 23,
+            "whole_workload_galois_key_bytes": 1718677984,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23745641649269128,
+          "max_retained_level_error": 0.23745641649269128,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "cos-discrete-d30-a2",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 25,
+            "suffix_mask_coefficient_bytes": 55312384,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.2374565977802246,
+          "max_retained_level_error": 0.2374565977802246,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "000",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64
+            ],
+            "stage_bsgs_widths": [
+              8
+            ],
+            "stage_q_levels": [
+              7
+            ],
+            "suffix_rotations": 14,
+            "suffix_masks": 64,
+            "suffix_mask_coefficient_bytes": 167772160,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 6
+          },
+          "max_equal_level_error": 0.23723310320649188,
+          "max_retained_level_error": 0.23723310320649188,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "001",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 38,
+            "suffix_mask_coefficient_bytes": 91226112,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23723272694803632,
+          "max_retained_level_error": 0.23723272694803632,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "010",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              32
+            ],
+            "stage_bsgs_widths": [
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 20,
+            "suffix_masks": 62,
+            "suffix_mask_coefficient_bytes": 154140672,
+            "whole_workload_galois_keys": 24,
+            "whole_workload_galois_key_bytes": 1735455936,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23723300749757714,
+          "max_retained_level_error": 0.23723300749757714,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "011",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              32
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              4
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 17,
+            "suffix_masks": 45,
+            "suffix_mask_coefficient_bytes": 99352576,
+            "whole_workload_galois_keys": 22,
+            "whole_workload_galois_key_bytes": 1762195232,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              7937,
+              9745,
+              15873,
+              19025,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              54833,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.2372328776124997,
+          "max_retained_level_error": 0.2372328776124997,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "100",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              64,
+              8
+            ],
+            "stage_bsgs_widths": [
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6
+            ],
+            "suffix_rotations": 18,
+            "suffix_masks": 72,
+            "suffix_mask_coefficient_bytes": 186646528,
+            "whole_workload_galois_keys": 25,
+            "whole_workload_galois_key_bytes": 1760622752,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3125,
+              3361,
+              7937,
+              9745,
+              12589,
+              15625,
+              15873,
+              28609,
+              31745,
+              32577,
+              32769,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62817,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 5
+          },
+          "max_equal_level_error": 0.23723301959237078,
+          "max_retained_level_error": 0.23723301959237078,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "101",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              16,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              8,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 30,
+            "suffix_mask_coefficient_bytes": 70254592,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23723298228302164,
+          "max_retained_level_error": 0.23723298228302164,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "110",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              30,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5
+            ],
+            "suffix_rotations": 16,
+            "suffix_masks": 42,
+            "suffix_mask_coefficient_bytes": 104857600,
+            "whole_workload_galois_keys": 23,
+            "whole_workload_galois_key_bytes": 1718677984,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              125,
+              625,
+              3361,
+              3473,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              47017,
+              47601,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 4
+          },
+          "max_equal_level_error": 0.23723304648715307,
+          "max_retained_level_error": 0.23723304648715307,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        },
+        {
+          "cut_after_factors": "111",
+          "mode": "sin-continuous-d127",
+          "modeled_costs": {
+            "stage_diagonals": [
+              6,
+              7,
+              4,
+              8
+            ],
+            "stage_bsgs_widths": [
+              32,
+              4,
+              16,
+              2
+            ],
+            "stage_q_levels": [
+              7,
+              6,
+              5,
+              4
+            ],
+            "suffix_rotations": 13,
+            "suffix_masks": 25,
+            "suffix_mask_coefficient_bytes": 55312384,
+            "whole_workload_galois_keys": 20,
+            "whole_workload_galois_key_bytes": 1724444896,
+            "whole_workload_galois_ids": [
+              5,
+              25,
+              625,
+              7937,
+              9745,
+              15625,
+              15873,
+              28609,
+              31745,
+              32769,
+              38477,
+              47017,
+              49153,
+              57345,
+              60833,
+              61313,
+              61441,
+              62945,
+              63489,
+              65535
+            ],
+            "retained_level": 3
+          },
+          "max_equal_level_error": 0.23723296797026291,
+          "max_retained_level_error": 0.23723296797026291,
+          "retained_scale": 2147483648,
+          "equal_scale": 2147483648,
+          "within_sampled_tolerance": false
+        }
+      ],
+      "separate_cut_calibration": [
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 3.1356468527476924e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.19820953690381898,
+            "proxy_error_normalized": 1.541643901116453e-9,
+            "encrypted_eval_error_normalized": 5.135348317246488e-8,
+            "proxy_error_after_suffix": 3.069406009011865e-7,
+            "encrypted_eval_error_after_suffix": 0.000024541803447040555,
+            "encrypted_suffix_error": 3.1364442189358587e-7,
+            "sum_of_observed_output_term_norms": 0.1982347024279357,
+            "absolute_output_error": 0.1982014081926447,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.143778475107212e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.23722523055391656,
+            "proxy_error_normalized": 1.366936262898655e-7,
+            "encrypted_eval_error_normalized": 4.4088310125518454e-8,
+            "proxy_error_after_suffix": 0.000008150844394343421,
+            "encrypted_eval_error_after_suffix": 0.0000185717921182904,
+            "encrypted_suffix_error": 2.825065740135006e-7,
+            "sum_of_observed_output_term_norms": 0.2372522398407817,
+            "absolute_output_error": 0.2372329258236054,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.966037626407596e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.17104945245323547,
+            "proxy_error_normalized": 1.6285182014115466e-9,
+            "encrypted_eval_error_normalized": 5.948112018643622e-8,
+            "proxy_error_after_suffix": 1.8525491728122496e-7,
+            "encrypted_eval_error_after_suffix": 0.000014948944989037124,
+            "encrypted_suffix_error": 2.318340257887319e-7,
+            "sum_of_observed_output_term_norms": 0.1710648234532052,
+            "absolute_output_error": 0.17104855644444164,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 6.564392811656512e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2212182191850338,
+            "proxy_error_normalized": 8.690652832076379e-10,
+            "encrypted_eval_error_normalized": 4.846629222276634e-8,
+            "proxy_error_after_suffix": 2.2476289887388748e-7,
+            "encrypted_eval_error_after_suffix": 0.000013908959191048357,
+            "encrypted_suffix_error": 3.3076996872942764e-7,
+            "sum_of_observed_output_term_norms": 0.22123269024148523,
+            "absolute_output_error": 0.22121561763834657,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a3",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.337638584343945e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2296680011753492,
+            "proxy_error_normalized": 2.0350568269577735e-7,
+            "encrypted_eval_error_normalized": 7.680139391938762e-8,
+            "proxy_error_after_suffix": 0.00004163191435734943,
+            "encrypted_eval_error_after_suffix": 0.000028848398777518,
+            "encrypted_suffix_error": 3.004734992626908e-7,
+            "sum_of_observed_output_term_norms": 0.2297387862996219,
+            "absolute_output_error": 0.2296689718702557,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 3.1356468527476924e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.19820953690381898,
+            "proxy_error_normalized": 0.000004320700537960694,
+            "encrypted_eval_error_normalized": 5.1525093153315465e-8,
+            "proxy_error_after_suffix": 0.0009716739336986243,
+            "encrypted_eval_error_after_suffix": 0.000024466642450496278,
+            "encrypted_suffix_error": 2.945981114197299e-7,
+            "sum_of_observed_output_term_norms": 0.19920597521372638,
+            "absolute_output_error": 0.19805393474256722,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.143778475107212e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.23722523055391656,
+            "proxy_error_normalized": 0.000004324490347289877,
+            "encrypted_eval_error_normalized": 4.4144376390476374e-8,
+            "proxy_error_after_suffix": 0.0011297962820597243,
+            "encrypted_eval_error_after_suffix": 0.00001849518034104223,
+            "encrypted_suffix_error": 2.4426225655099257e-7,
+            "sum_of_observed_output_term_norms": 0.2383737704223524,
+            "absolute_output_error": 0.2374565977802246,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.966037626407596e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.17104945245323547,
+            "proxy_error_normalized": 0.000003240457359427153,
+            "encrypted_eval_error_normalized": 5.9559860747233124e-8,
+            "proxy_error_after_suffix": 0.0007079754708343891,
+            "encrypted_eval_error_after_suffix": 0.000014933960142152734,
+            "encrypted_suffix_error": 3.035062924596767e-7,
+            "sum_of_observed_output_term_norms": 0.17177267035654212,
+            "absolute_output_error": 0.17105875120677638,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 6.564392811656512e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2212182191850338,
+            "proxy_error_normalized": 0.0000018902743058085745,
+            "encrypted_eval_error_normalized": 4.949270311327794e-8,
+            "proxy_error_after_suffix": 0.0009491782454336495,
+            "encrypted_eval_error_after_suffix": 0.00001406025721373979,
+            "encrypted_suffix_error": 2.4489867075956835e-7,
+            "sum_of_observed_output_term_norms": 0.22218170915074473,
+            "absolute_output_error": 0.22100609137517946,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "cos-discrete-d30-a2",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.337638584343945e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2296680011753492,
+            "proxy_error_normalized": 0.000016141747318539557,
+            "encrypted_eval_error_normalized": 7.678864101497699e-8,
+            "proxy_error_after_suffix": 0.0016954964833708146,
+            "encrypted_eval_error_after_suffix": 0.000028917442244130674,
+            "encrypted_suffix_error": 2.449673650099134e-7,
+            "sum_of_observed_output_term_norms": 0.2313926644059677,
+            "absolute_output_error": 0.2292566156130429,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 0,
+          "input_max_complex_magnitude": 0.7525996611745185,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 3.1356468527476924e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.19820953690381898,
+            "proxy_error_normalized": 1.1538539057016235e-8,
+            "encrypted_eval_error_normalized": 5.135493624473922e-8,
+            "proxy_error_after_suffix": 0.0000019407715763507686,
+            "encrypted_eval_error_after_suffix": 0.000024541911960124293,
+            "encrypted_suffix_error": 2.5856741028130943e-7,
+            "sum_of_observed_output_term_norms": 0.19823628129041262,
+            "absolute_output_error": 0.19820146136834496,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0005812066578014807,
+            "observed_abs_imaginary_disturbance_max": 0.0002521314593842841
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 1,
+          "input_max_complex_magnitude": 1.3435028842544403,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.143778475107212e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.23722523055391656,
+            "proxy_error_normalized": 1.3670084355195985e-7,
+            "encrypted_eval_error_normalized": 4.40881272675222e-8,
+            "proxy_error_after_suffix": 0.000007770382854219952,
+            "encrypted_eval_error_after_suffix": 0.00001857256437355158,
+            "encrypted_suffix_error": 2.3395527508725572e-7,
+            "sum_of_observed_output_term_norms": 0.2372518116001979,
+            "absolute_output_error": 0.23723296797026291,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0027470691027354018,
+            "observed_abs_imaginary_disturbance_max": 0.00028842107650649013
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 2,
+          "input_max_complex_magnitude": 0.7810249675906654,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.966037626407596e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.17104945245323547,
+            "proxy_error_normalized": 1.1534144840871547e-8,
+            "encrypted_eval_error_normalized": 5.9481329746100446e-8,
+            "proxy_error_after_suffix": 0.0000026620266793863245,
+            "encrypted_eval_error_after_suffix": 0.00001494882592332618,
+            "encrypted_suffix_error": 2.419141354251082e-7,
+            "sum_of_observed_output_term_norms": 0.17106731018601123,
+            "absolute_output_error": 0.17104716362306246,
+            "observed_abs_wrap_center_max": 5,
+            "observed_abs_real_residue_max": 0.0006178436663888398,
+            "observed_abs_imaginary_disturbance_max": 0.0004939400373501724
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 3,
+          "input_max_complex_magnitude": 2.2360679774997898e-8,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 6.564392811656512e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2212182191850338,
+            "proxy_error_normalized": 5.82372946646139e-9,
+            "encrypted_eval_error_normalized": 4.847125410319835e-8,
+            "proxy_error_after_suffix": 0.0000022402987331107253,
+            "encrypted_eval_error_after_suffix": 0.000013908873782001052,
+            "encrypted_suffix_error": 2.779905944452107e-7,
+            "sum_of_observed_output_term_norms": 0.22123465291253613,
+            "absolute_output_error": 0.2212150670346154,
+            "observed_abs_wrap_center_max": 4,
+            "observed_abs_real_residue_max": 0.0005068426423069372,
+            "observed_abs_imaginary_disturbance_max": 0.00024922547960842887
+          }
+        },
+        {
+          "mode": "sin-continuous-d127",
+          "input_index": 4,
+          "input_max_complex_magnitude": 1.2379418403139948,
+          "clear_suffix_max_row_l1_in_mod_units": 3086.1578627070285,
+          "trace": {
+            "input_encoding_noise_after_projection": 4.337638584343945e-9,
+            "lift_scale_and_prefix_error_after_projection": 0.2296680011753492,
+            "proxy_error_normalized": 2.0778267163197176e-7,
+            "encrypted_eval_error_normalized": 7.680155207885234e-8,
+            "proxy_error_after_suffix": 0.00004265799763623675,
+            "encrypted_eval_error_after_suffix": 0.00002884890019656821,
+            "encrypted_suffix_error": 3.9489520267539414e-7,
+            "sum_of_observed_output_term_norms": 0.22973990730602326,
+            "absolute_output_error": 0.22966868825954087,
+            "observed_abs_wrap_center_max": 6,
+            "observed_abs_real_residue_max": 0.0031360024542932408,
+            "observed_abs_imaginary_disturbance_max": 0.0004201848791572277
+          }
+        }
+      ],
+      "interleaved_samples": null,
+      "native_bootstrap_max_error_before_projection": 1.6757587784799224,
+      "native_widened_periodicity_error": 7.228123663905701e-7
+    }
+  ],
+  "process_peak_rss_bytes": 6287622144,
+  "post_setup_heap_bytes_after_gc": 2338720712
+}

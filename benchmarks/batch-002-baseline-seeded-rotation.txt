@@ -1,0 +1,21 @@
+goos: darwin
+goarch: arm64
+pkg: prunefhe/backends/lattigo
+cpu: Apple M1 Max
+BenchmarkSeededRotation/seeded-expand-once         	      60	   1883397 ns/op	   1967312 expanded_wire_B	       257.7 max_abs_error_x1e12	         0 regenerated_B/op	   1966080 resident_key_B	    983744 seeded_wire_B	  344901 B/op	     562 allocs/op
+BenchmarkSeededRotation/seeded-expand-once         	      66	   1860993 ns/op	   1967312 expanded_wire_B	       266.1 max_abs_error_x1e12	         0 regenerated_B/op	   1966080 resident_key_B	    983744 seeded_wire_B	  344904 B/op	     562 allocs/op
+BenchmarkSeededRotation/seeded-expand-once         	      64	   1865234 ns/op	   1967312 expanded_wire_B	       253.3 max_abs_error_x1e12	         0 regenerated_B/op	   1966080 resident_key_B	    983744 seeded_wire_B	  344915 B/op	     562 allocs/op
+BenchmarkSeededRotation/seeded-expand-once         	      66	   1873324 ns/op	   1967312 expanded_wire_B	       240.9 max_abs_error_x1e12	         0 regenerated_B/op	   1966080 resident_key_B	    983744 seeded_wire_B	  344904 B/op	     562 allocs/op
+BenchmarkSeededRotation/seeded-expand-once         	      61	   1835129 ns/op	   1967312 expanded_wire_B	       271.3 max_abs_error_x1e12	         0 regenerated_B/op	   1966080 resident_key_B	    983744 seeded_wire_B	  344933 B/op	     562 allocs/op
+BenchmarkSeededRotation/seeded-expand-on-demand    	      13	   8489756 ns/op	   1967312 expanded_wire_B	       206.4 max_abs_error_x1e12	    983040 regenerated_B/op	    983040 resident_key_B	    983744 seeded_wire_B	 1345963 B/op	     707 allocs/op
+BenchmarkSeededRotation/seeded-expand-on-demand    	      13	   8586994 ns/op	   1967312 expanded_wire_B	       268.6 max_abs_error_x1e12	    983040 regenerated_B/op	    983040 resident_key_B	    983744 seeded_wire_B	 1346376 B/op	     708 allocs/op
+BenchmarkSeededRotation/seeded-expand-on-demand    	      13	   8525228 ns/op	   1967312 expanded_wire_B	       271.6 max_abs_error_x1e12	    983040 regenerated_B/op	    983040 resident_key_B	    983744 seeded_wire_B	 1346608 B/op	     709 allocs/op
+BenchmarkSeededRotation/seeded-expand-on-demand    	      13	   8522779 ns/op	   1967312 expanded_wire_B	       285.0 max_abs_error_x1e12	    983040 regenerated_B/op	    983040 resident_key_B	    983744 seeded_wire_B	 1346144 B/op	     707 allocs/op
+BenchmarkSeededRotation/seeded-expand-on-demand    	      13	   8576555 ns/op	   1967312 expanded_wire_B	       280.5 max_abs_error_x1e12	    983040 regenerated_B/op	    983040 resident_key_B	    983744 seeded_wire_B	 1346144 B/op	     707 allocs/op
+BenchmarkSeedExpansion                             	      18	   6669363 ns/op	 1000120 B/op	     141 allocs/op
+BenchmarkSeedExpansion                             	      16	   6746211 ns/op	 1000120 B/op	     141 allocs/op
+BenchmarkSeedExpansion                             	      15	   6750264 ns/op	 1000120 B/op	     141 allocs/op
+BenchmarkSeedExpansion                             	      16	   6741534 ns/op	 1000120 B/op	     141 allocs/op
+BenchmarkSeedExpansion                             	      18	   6657359 ns/op	 1000120 B/op	     141 allocs/op
+PASS
+ok  	prunefhe/backends/lattigo	2.377s

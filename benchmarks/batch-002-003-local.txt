@@ -1,0 +1,81 @@
+goos: darwin
+goarch: arm64
+pkg: mollu/experiments/ckks
+cpu: Apple M1 Max
+BenchmarkCorrectionBasis/per-output         	       5	  21895008 ns/op	   1573216 key_B	         8.000 switches/op	 8328958 B/op	    1229 allocs/op
+BenchmarkCorrectionBasis/per-output         	       5	  21392300 ns/op	   1573216 key_B	         8.000 switches/op	 7909044 B/op	    1213 allocs/op
+BenchmarkCorrectionBasis/per-output         	       5	  21733758 ns/op	   1573216 key_B	         8.000 switches/op	 7909510 B/op	    1217 allocs/op
+BenchmarkCorrectionBasis/per-output         	       5	  21676817 ns/op	   1573216 key_B	         8.000 switches/op	 7909510 B/op	    1217 allocs/op
+BenchmarkCorrectionBasis/per-output         	       5	  21724900 ns/op	   1573216 key_B	         8.000 switches/op	 7909044 B/op	    1213 allocs/op
+BenchmarkCorrectionBasis/factored-lazy      	      14	   7841274 ns/op	   1573216 key_B	         2.000 switches/op	 5134713 B/op	     559 allocs/op
+BenchmarkCorrectionBasis/factored-lazy      	      14	   7809631 ns/op	   1573216 key_B	         2.000 switches/op	 5261149 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/factored-lazy      	      14	   7809500 ns/op	   1573216 key_B	         2.000 switches/op	 5261149 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/factored-lazy      	      14	   7807521 ns/op	   1573216 key_B	         2.000 switches/op	 5261149 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/factored-lazy      	      14	   7767949 ns/op	   1573216 key_B	         2.000 switches/op	 5261149 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/correct-only       	      14	   7899405 ns/op	   1573216 key_B	         2.000 switches/op	 5246900 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/correct-only       	      14	   7845798 ns/op	   1573216 key_B	         2.000 switches/op	 5246900 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/correct-only       	      15	   7770850 ns/op	   1573216 key_B	         2.000 switches/op	 5239427 B/op	     563 allocs/op
+BenchmarkCorrectionBasis/correct-only       	      14	   7783643 ns/op	   1573216 key_B	         2.000 switches/op	 5134455 B/op	     559 allocs/op
+BenchmarkCorrectionBasis/correct-only       	      15	   7749900 ns/op	   1573216 key_B	         2.000 switches/op	 5134531 B/op	     560 allocs/op
+BenchmarkSeedMaskRows/first/stream          	    4918	     23711 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/stream          	    5114	     23604 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/stream          	    5113	     23535 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/stream          	    5113	     23685 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/stream          	    4892	     24102 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/indexed         	    4951	     23772 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/indexed         	    5091	     23690 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/indexed         	    5100	     23924 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/indexed         	    4950	     23548 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/indexed         	    5110	     23691 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/first/resident        	  593470	       214.3 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/first/resident        	  647656	       207.3 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/first/resident        	  592848	       212.4 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/first/resident        	  589994	       216.2 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/first/resident        	  609664	       217.0 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/last/stream           	      39	   2982143 ns/op	   2097152 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/stream           	      39	   3056314 ns/op	   2097152 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/stream           	      38	   3053140 ns/op	   2097152 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/stream           	      38	   3068828 ns/op	   2097152 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/stream           	      38	   3065802 ns/op	   2097152 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/indexed          	    4962	     24069 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/indexed          	    5020	     23882 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/indexed          	    5100	     23649 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/indexed          	    5100	     24051 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/indexed          	    4957	     23736 ns/op	     16384 expanded_B/op	     16384 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/last/resident         	  578486	       215.2 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/last/resident         	  614426	       216.0 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/last/resident         	  635172	       215.7 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/last/resident         	  637224	       215.7 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/last/resident         	  643804	       214.2 ns/op	         0 expanded_B/op	     16384 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/sparse/stream         	      38	   3007855 ns/op	   2097152 expanded_B/op	     65536 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/sparse/stream         	      38	   3044380 ns/op	   2097152 expanded_B/op	     65536 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/sparse/stream         	      39	   3025017 ns/op	   2097152 expanded_B/op	     65536 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/sparse/stream         	      39	   2980249 ns/op	   2097152 expanded_B/op	     65536 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/sparse/stream         	      39	   2993991 ns/op	   2097152 expanded_B/op	     65536 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/sparse/indexed        	    1239	     95566 ns/op	     65536 expanded_B/op	     65536 output_B/op	    1152 B/op	       4 allocs/op
+BenchmarkSeedMaskRows/sparse/indexed        	    1263	     94622 ns/op	     65536 expanded_B/op	     65536 output_B/op	    1152 B/op	       4 allocs/op
+BenchmarkSeedMaskRows/sparse/indexed        	    1267	     94754 ns/op	     65536 expanded_B/op	     65536 output_B/op	    1152 B/op	       4 allocs/op
+BenchmarkSeedMaskRows/sparse/indexed        	    1269	     94230 ns/op	     65536 expanded_B/op	     65536 output_B/op	    1152 B/op	       4 allocs/op
+BenchmarkSeedMaskRows/sparse/indexed        	    1275	     93975 ns/op	     65536 expanded_B/op	     65536 output_B/op	    1152 B/op	       4 allocs/op
+BenchmarkSeedMaskRows/sparse/resident       	  144573	       896.2 ns/op	         0 expanded_B/op	     65536 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/sparse/resident       	  141750	       907.1 ns/op	         0 expanded_B/op	     65536 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/sparse/resident       	  147582	       919.5 ns/op	         0 expanded_B/op	     65536 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/sparse/resident       	  146154	       896.6 ns/op	         0 expanded_B/op	     65536 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/sparse/resident       	  141943	       879.5 ns/op	         0 expanded_B/op	     65536 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/all/stream            	      39	   3000913 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/all/stream            	      39	   2994988 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/all/stream            	      39	   3039739 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/all/stream            	      38	   3057980 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/all/stream            	      39	   3000634 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	     288 B/op	       1 allocs/op
+BenchmarkSeedMaskRows/all/indexed           	      38	   3037875 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	   36864 B/op	     128 allocs/op
+BenchmarkSeedMaskRows/all/indexed           	      38	   3041712 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	   36864 B/op	     128 allocs/op
+BenchmarkSeedMaskRows/all/indexed           	      39	   3029591 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	   36864 B/op	     128 allocs/op
+BenchmarkSeedMaskRows/all/indexed           	      39	   3027750 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	   36864 B/op	     128 allocs/op
+BenchmarkSeedMaskRows/all/indexed           	      39	   3033062 ns/op	   2097152 expanded_B/op	   2097152 output_B/op	   36864 B/op	     128 allocs/op
+BenchmarkSeedMaskRows/all/resident          	    2277	     46874 ns/op	         0 expanded_B/op	   2097152 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/all/resident          	    2900	     43113 ns/op	         0 expanded_B/op	   2097152 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/all/resident          	    2635	     45425 ns/op	         0 expanded_B/op	   2097152 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/all/resident          	    2882	     46552 ns/op	         0 expanded_B/op	   2097152 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+BenchmarkSeedMaskRows/all/resident          	    2761	     42419 ns/op	         0 expanded_B/op	   2097152 output_B/op	   2097152 resident_mask_B	       0 B/op	       0 allocs/op
+PASS
+ok  	mollu/experiments/ckks	9.204s

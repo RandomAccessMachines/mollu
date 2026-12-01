@@ -1,0 +1,49 @@
+=== RUN   TestUnequalGroupedSwitch
+    grouped_switch_test.go:391: native ModDown boundary=0 limb=0 got=1 want=0
+    grouped_switch_test.go:391: native ModDown boundary=3 limb=0 got=0 want=1099512938496
+    grouped_switch_test.go:410: first native ModUp mismatch group [0,2) target 2146959361 boundary 0: got 1107910782 want 1039048578
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=11 of 28
+    grouped_switch_test.go:410: first native ModUp mismatch group [7,8) target 1099512938497 boundary 0: got 21474590719 want 1078038347777
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=8 of 34
+    grouped_switch_test.go:435: N=256 Q=[1099512938497 2147352577 2146959361 2148728833 34359410689 34359214081 34357444609 36028797019488257 36028797020209153 36028797017456641 36028797020602369 36028797020864513 36028797023420417 36028797014704129 36028797014573057 4503599627763713 4503599628353537] grouped/singleton P=[4398047232001 4398044938241] native P=[72057594038321153]
+    grouped_switch_test.go:436: trials=5 grouped/singleton/native incremental coefficient errors=[10 13 65] native_key_serialized_bytes=1259104
+--- PASS: TestUnequalGroupedSwitch (0.36s)
+=== RUN   TestUnequalGroupedSwitch
+    grouped_switch_test.go:391: native ModDown boundary=0 limb=0 got=1 want=0
+    grouped_switch_test.go:391: native ModDown boundary=3 limb=0 got=0 want=1099512938496
+    grouped_switch_test.go:410: first native ModUp mismatch group [0,2) target 2146959361 boundary 0: got 1107910782 want 1039048578
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=11 of 28
+    grouped_switch_test.go:410: first native ModUp mismatch group [7,8) target 1099512938497 boundary 0: got 21474590719 want 1078038347777
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=8 of 34
+    grouped_switch_test.go:435: N=256 Q=[1099512938497 2147352577 2146959361 2148728833 34359410689 34359214081 34357444609 36028797019488257 36028797020209153 36028797017456641 36028797020602369 36028797020864513 36028797023420417 36028797014704129 36028797014573057 4503599627763713 4503599628353537] grouped/singleton P=[4398047232001 4398044938241] native P=[72057594038321153]
+    grouped_switch_test.go:436: trials=5 grouped/singleton/native incremental coefficient errors=[11 11 82] native_key_serialized_bytes=1259104
+--- PASS: TestUnequalGroupedSwitch (0.37s)
+=== RUN   TestUnequalGroupedSwitch
+    grouped_switch_test.go:391: native ModDown boundary=0 limb=0 got=1 want=0
+    grouped_switch_test.go:391: native ModDown boundary=3 limb=0 got=0 want=1099512938496
+    grouped_switch_test.go:410: first native ModUp mismatch group [0,2) target 2146959361 boundary 0: got 1107910782 want 1039048578
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=11 of 28
+    grouped_switch_test.go:410: first native ModUp mismatch group [7,8) target 1099512938497 boundary 0: got 21474590719 want 1078038347777
+    grouped_switch_test.go:410: native ModUp first-complement boundary mismatches=8 of 34
+    grouped_switch_test.go:435: N=256 Q=[1099512938497 2147352577 2146959361 2148728833 34359410689 34359214081 34357444609 36028797019488257 36028797020209153 36028797017456641 36028797020602369 36028797020864513 36028797023420417 36028797014704129 36028797014573057 4503599627763713 4503599628353537] grouped/singleton P=[4398047232001 4398044938241] native P=[72057594038321153]
+    grouped_switch_test.go:436: trials=5 grouped/singleton/native incremental coefficient errors=[10 12 94] native_key_serialized_bytes=1259104
+--- PASS: TestUnequalGroupedSwitch (0.36s)
+goos: darwin
+goarch: arm64
+pkg: mollu/experiments/ckks
+cpu: Apple M1 Max
+BenchmarkUnequalGroupedSwitch
+BenchmarkUnequalGroupedSwitch/singleton-17-rows
+BenchmarkUnequalGroupedSwitch/singleton-17-rows-2         	      30	   3883950 ns/op	       323.0 digit_NTT_limbs/op	   5292032 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/singleton-17-rows-2         	      27	   3946688 ns/op	       323.0 digit_NTT_limbs/op	   5292032 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/singleton-17-rows-2         	      31	   3856168 ns/op	       323.0 digit_NTT_limbs/op	   5292032 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/grouped-14-rows
+BenchmarkUnequalGroupedSwitch/grouped-14-rows-2           	      33	   3500203 ns/op	       266.0 digit_NTT_limbs/op	   4358144 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/grouped-14-rows-2           	      33	   3499184 ns/op	       266.0 digit_NTT_limbs/op	   4358144 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/grouped-14-rows-2           	      33	   3502556 ns/op	       266.0 digit_NTT_limbs/op	   4358144 key_coeff_B	    1640 B/op	      69 allocs/op
+BenchmarkUnequalGroupedSwitch/native-one-56
+BenchmarkUnequalGroupedSwitch/native-one-56-2             	      34	   3130626 ns/op	   5019232 key_serialized_B	   45491 B/op	     250 allocs/op
+BenchmarkUnequalGroupedSwitch/native-one-56-2             	      37	   3122989 ns/op	   5019232 key_serialized_B	   16089 B/op	     244 allocs/op
+BenchmarkUnequalGroupedSwitch/native-one-56-2             	      37	   3128408 ns/op	   5019232 key_serialized_B	   15270 B/op	     243 allocs/op
+PASS
+ok  	mollu/experiments/ckks	2.845s

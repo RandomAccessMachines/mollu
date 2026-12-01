@@ -1,6 +1,6 @@
 # Baselines and structural bottlenecks
 
-This map records the computational interfaces and costs needed for batch 001. Concrete precision, restored levels, evaluation-key sizes, failure probability and security targets depend on the complete parameter profile. The literature registry gives the primary paper and implementation for each family.
+This map records computational interfaces and costs for the current batches. Concrete precision, restored levels, evaluation-key sizes, failure probability and security targets depend on the complete parameter profile. The literature registry gives the primary paper and implementation for each family.
 
 ## Arithmetic and refresh baselines
 
@@ -30,3 +30,12 @@ Let $N$ be ring degree, $\ell$ the number of active ciphertext modulus limbs, an
 | Layer amortization and heterogeneous state | Work per useful token depends on input width, layout, cache state and conversion cadence. Arithmetic and comparisons may prefer different encodings. | Run prefill and single-token decoding separately. Price bridges, full key exposure and metadata. Maintain Pareto points across accuracy, time, peak live memory and communication. |
 
 Current results establish conditional algebra or local cost constraints. General infeasibility claims require separate proofs. [Workload map and priorities](agenda.md), [Nearest sources](literature.md)
+
+## Continuation baselines
+
+| Interface | Current comparison and limit |
+| --- | --- |
+| Refresh plus public projection | Native Lattigo refresh, optimized separate transform and all eight contiguous fusion cuts use common ciphertexts and a shared key superset. The measured profile, auxiliary modulus screens and per-output-level results have distinct evidence. [Refresh comparison](batch-002-refresh.md) |
+| Matrix-native contraction and switching | Optimized slot fixture measures both rectangular encrypted contractions and repeated positioned/shifted appends. The exact coefficient path and GL SmallSwitch, BigSwitch, trace factoring and PairSwitch have analytic comparisons. The GL executable at an equivalent contract remains unavailable. [Attention comparison](batch-002-matrix.md) |
+| Keys and decomposition | Native canonical and compositional rotation schedules, actual rebased BSGS, seeded on-demand and expanded-resident rotation modes, and Grafting's fixed-width hybrid key switch. Distinguish group/rotation counts, level-priced bytes, oracle assumptions, RNS-limb traffic and latency. [Planning](batch-002-planner.md) · [Seeded keys](literature/evaluation-key-security.md) · [RNS partitions](constructions/rns-partitions.md) |
+| Variable-precision computation | Offline real refresh outputs enter the verified finite selector. No end-to-end mode has all required error and security certificates. Compare with Focal Units, EvalRound+, typed sparse bootstrap placement and matrix-native error transfer. [Refresh calibration](batch-002-refresh.md) · [Precision sources](literature/precision-and-schedules.md) |

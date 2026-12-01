@@ -1,0 +1,27 @@
+# Row-indexed evaluation-key masks
+
+## Abstract
+
+FHE-008 tests random-access regeneration of a public pseudorandom mask row. Public compressed keys and in-kernel counter-mode regeneration already exist. This artifact compares access patterns, identifies a reproducible namespace failure and scopes a forward-only ideal-oracle security argument. FHE-004's identical-mask refutation is retained separately.
+
+## Construction and costs
+
+Generate fresh 256-bit seed `S` per bank or namespace. The indexed mask for row `i` is rejection sampling of SHAKE256 words under a fixed expansion domain, a framed public context, `q` and `i`. The context identifies the ring, logical RNS limb and key namespace. For each row publish the body `g_i(s_src)+e_i−a_i s_dst`. The seed and row bodies together define the joint transcript. In the ideal finite-residue version distinct oracle labels give independent mask components. Same labels reconstruct bit-for-bit, and a row made with a separately prepared mask representation has the same payload semantics.
+
+The wire size is one seed plus all row bodies, excluding shared metadata. A fully expanded bank also includes all masks. On-demand expansion saves that resident component only if it avoids caching it elsewhere. With `R` rows, `M` words per row and ordered chosen rows `I`, a naive serial stream reader advances through `(1+max I)M` accepted words, while an indexed reader needs `|I|M`. An already expanded key reads the selected words without SHAKE cost. A counter-mode reader is a stronger random-access baseline. The CPU microbenchmark measures actual mask expansion and copies into preallocated outputs. The four-row scattered slice took a median 94.6 µs with indexed expansion, 3.01 ms for the sequential scan and 0.897 µs for an expanded in-memory copy. Dense expansion medians were about 3.03 ms indexed and 3.00 ms sequential. It excludes complete key switching, NTT, body reads, storage IO and simultaneous key traffic. [Go reference](../../experiments/ckks/seed_index.go) · [Tests and workload](../../experiments/ckks/seed_index_test.go) · [Samples](../../benchmarks/batch-002-003-local.txt)
+
+## Adversarial checks
+
+Independent review found that a frame without modulus would couple two different modulus residues to the same raw 64-bit word. For coprime `q₁=1152921504606830593` and `q₂=1152921504606855169`, both rejection samplers accept their shared first word with probability above 0.93 in the ideal raw-word model. The resulting CRT representative is then below `2^64`, an event with probability about `1.39·10⁻¹⁷` for a uniform residue pair. The current prototype frames the exact modulus in both modes and tests the fixed correspondence fixture. Logical key, ring and limb contexts still have to be assigned injectively by a calling key generator.
+
+A second distinguishing test follows from public reconstruction itself. Run the public expansion and check consistency. If the advertised experiment publishes a seed and an independent uniform mask array with `U` possibilities, the independent pair passes with probability `1/U`. Even without seeing the seed, the range has cardinality at most the seed count for a fixed oracle and context. Lean proves this support bound. The independent published-mask game is invalid for this format. [Lean](../../Mollu/IndexedSeeds.lean) · [Independent review](../reviews/batch-002-006.md)
+
+## Security game and conditional path
+
+In the two-key forward game, sample independent secret keys at a fixed public parameter profile and publish both public keys, the seed, labeled row bodies and a source-key challenge encrypting one of a nominated pair. Errors are independent and use the target assumption's sampler. The adversary queries the public residue oracle and receives no decryption or secret-key exposure. Challenge advantage is the difference of challenge-world output probabilities. The intended ROM hybrid takes a batch of same-target-secret RLWE mask-body samples rather than independently drawing any suffix rows under a new secret. It chooses the fresh seed and programs its unused labels to the challenge masks, adding gadget-scaled payloads using the known source key. With `u` fresh seed domains and at most `Q` earlier guesses of unseen seeds, premature queries have probability at most `uQ/2^256` under the declared labels, plus a seed collision allowance if labels can collide. Replacing all such target samples by uniform ones leaves independent uniform bodies and permits a source IND-CPA hop. A forward DAG with independent keys would process edges in reverse topological order, with an explicit per-vertex accounting of samples and exposure.
+
+The conditional argument concerns programmable uniform residues, not the concrete SHAKE construction, and raw byte programming would require modeling rejected words as well. Same-key secret powers, automorphisms, cycles and result decryption need other games. Distinct labeled seeds do not prove them secure. [Assumptions](../assumptions.json) · [Prior art and limits](../literature/evaluation-key-security.md)
+
+## Decision
+
+The indexing mechanism is known at the level of seeded reconstruction and counter addressing. Keep the domain-bound format and timing comparison as an engineering artifact and compare sparse row use to a real counter-mode implementation before pursuing production integration. Full mask expansions and reuse of live resident keys can reverse an isolated random-access advantage. [Perseus §2(i)](https://arxiv.org/html/2611.04488#S2.SS1)

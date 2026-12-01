@@ -12,7 +12,18 @@ Mollu is a Lean 4 laboratory for discovering and falsifying homomorphic computat
 | Evaluation-key masks | Reused masks expose a bounded gadget payload. Lean verifies 17/18 distinguishing success in the specified finite game. [Manuscript](research/shared-mask.md) |
 | Public BSGS origins | Rebasing the two rotation groups can use a preexisting key set. On the exact 16-slot example, four rotations and two new keys became three rotations and zero new keys. [Manuscript](research/rebased-bsgs.md) |
 
-The CKKS experiment uses an unestimated reduced-size profile with matched parameters for both paths. Its results cover the local workload. The corresponding security, complex error bound and executable refinement are open. [Candidate registry](research/candidates.json)
+The CKKS experiment uses an unestimated reduced-size profile with matched parameters for both paths. Its results cover the local workload. Batch 001 leaves concrete security and executable refinement open. [Candidate registry](research/candidates.json)
+
+## Batches 002–006
+
+| Workstream | Verified or measured outcome |
+| --- | --- |
+| Refresh and precision | Lean checks periodic quotient fusion and complex error propagation. On the N32768 paired run, partial aligned fusion cut suffix median from 162 to 149 ms and retained an extra level. Full-refresh timing ranges overlapped. Expanding fusion and a shallower EvalMod mode regressed. One auxiliary prime passed the numerical screen with a larger key bank. [Refresh and precision](research/batch-002-refresh.md) |
+| Attention and rotations | Actual CKKS rectangular contractions, persistent cache updates, and rebased and arbitrary rotation schedules. Exact graph optimization separates key bytes, levels and switch counts. Equivalent native GL execution remains open. [Attention](research/batch-002-matrix.md) · [Planning](research/batch-002-planner.md) |
+| New representations and multiplication | Exact closure and seam obstructions reject two fixed public multiplication models. The projected degree-two switch avoids a source self-switch when the graph permits it, and equals the optimized kept-output fused construction. [Obstructions](research/constructions/feature-closure.md) · [Projected product](research/constructions/projected-product.md) |
+| Switching and key memory | Indexed mask replay found a modulus-framing fault, then tested the corrected interface. Prefix-optimal unequal groups use 14 instead of 17 rows. The standalone encrypted RNS prototype passes phase tests with the full Q chain, while native one-56 is faster in the CPU fixture. [Indexed keys](research/constructions/indexed-eval-keys.md) · [RNS groups](research/constructions/rns-partitions.md) |
+
+The [candidate registry](research/candidates.json), [compatibility matrix](research/literature/compatibility.md), [independent review](research/reviews/batch-002-006.md) and [continuation](research/continuation.md) describe the exact security, reproducibility and refinement scope. The current phase results leave full-FHE security and novelty unresolved.
 
 ## Run locally
 
@@ -43,4 +54,4 @@ Run from the project root.
 python3 -m experiments.finite
 ```
 
-The saved timing samples, parameter primes, error observations and analysis are in [benchmarks](benchmarks/README.md). The [frozen targets](research/batch-001-spec.md), [assumptions](research/assumptions.json), [baseline map](research/baselines.md), [literature](research/literature.md), [counterexamples](research/rejected/batch-001.md), [independent review](research/reviews/batch-001.md), and [next batch](research/agenda.md) preserve the research decisions. [Verification record](research/reviews/batch-001-verification.md), [Tooling survey](research/tooling.md)
+The saved timing samples, parameter primes, error observations and analysis are in [benchmarks](benchmarks/README.md). The [frozen targets](research/batch-001-spec.md), [assumptions](research/assumptions.json), [baseline map](research/baselines.md), [literature](research/literature.md), [counterexamples](research/rejected/batch-001.md), [independent review](research/reviews/batch-001.md), and [current agenda](research/agenda.md) preserve the research decisions. [Verification record](research/reviews/batch-001-verification.md), [Tooling survey](research/tooling.md)

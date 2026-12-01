@@ -1,0 +1,33 @@
+# Projection to a smaller ring before refresh
+
+## Abstract
+
+FHE-007 evaluates a restrictively typed ciphertext transition. A power-of-two cyclotomic ciphertext can be split into two parity channels, and the even channel can switch to an independent smaller-ring key directly. The exact prototype uses four rather than six small-ring products per gadget digit in its switch, relative to a full-output Karatsuba convolution. The comparison retains the even coefficients in both paths. The base field switch fits prior art. A complete secure and cheaper refresh remains open.
+
+## Construction and correctness
+
+Let `S = Z_q[Y]/(Y^m + 1)` for a power of two `m`. Write `R = S[X]/(X² − Y)`, so `f(X)=f_e(Y)+Xf_o(Y)`. Let `E` be the even projection. At odd `q` it is normalized degree-two trace. Ordinary affine input `(b,a)` has phase `b+a s`, and
+$$
+E(b+a s)=b_e+a_e s_e+Y a_o s_o.
+$$
+A rank-two intermediate carries the body `b_e` and mask `(a_e,Y a_o)`. It is a deterministic representation of an incoming ciphertext, with no independent-mask assumption. Under the destination secret `t∈S`, sample independent uniform masks `A_{ij}` for both source-channel digits and independent error polynomials `e_{ij}`. With gadget `g_j=B^j`, publish rows `(g_j s_i+e_{ij}−A_{ij}t,A_{ij})` for `i∈{e,o}`. When the chosen errors are multiples of the plaintext modulus for the exact toy model, the reduction after centered decoding uses the same modulus. The result is an affine pair over `S`, with phase equal to the projected input phase plus `∑d_{ij}e_{ij}`. Noise bound for each coefficient is `m∑‖d_ij‖∞ ‖e_ij‖∞`. The governing lemmas are `even_phase`, `head_action_iff` and `switch_phase`. [Frozen target](../batches/002-foundations.md) · [Lean](../../Mollu/Parity.lean)
+
+Uniform `a_e,a_o` arise jointly by bijective splitting of one uniform full-ring mask. The mask `(a_e,Y a_o)` is uniform when its input is uniform, yet the two masks of the two projected phases of a single ciphertext are explicitly related by permutation and multiplication by a unit. Those two samples cannot be treated as independently generated Module-LWE rows. Projecting a preexisting public-key ciphertext can also have a nonuniform mask distribution.
+
+For a public factor `h`, `E(h f)=h_e E(f)` for all `f` exactly when `h_o=0`. A multiplication of two inputs may need the odd cross term. The smallest witness `E(X)=0` and `E(X·X)=Y≠0` prohibits dropping the odd limb when it is live for a downstream multiply. The costed interface requires a public liveness analysis. Discarded state cannot be recovered from the small-ring ciphertext.
+
+## Complexity and experimental comparison
+
+The conventional full switch in `R` encrypts gadget multiples of `s` under the embedded destination `t`. Splitting each row produces the same joint distribution and hence gives coupled exact comparisons. Two-component Karatsuba in `R` costs `6d` ring-size-`m` multiplications for `d` digits. Evaluating only the even output costs `4d`. Balanced odd-base coefficient digits commute with multiplication by `Y` because it is a signed permutation. Preprocessing and storage still require four size-`m` polynomials per digit across the two keys' channels. This is an operation saving from discarding a dead output. An optimized field switch computing only the retained channel has the same work.
+
+The exact Python reference uses `m=16,q=65537,B=5,d=7,p=7`, centered digits and ternary secrets and errors. Row error coefficients are multiples of `p`. In 24 paired runs the two output pairs coincide exactly. Local median switch times were 1.32 ms for full output and 0.80 ms for the retained output, without NTT or parameter normalization. The deterministic absolute coefficient bound, with source error at most `p`, is `p(1+2md⌊B/2⌋)`; the small-message case stays in the centered domain. The Lean executable and Python share finite field witnesses. These comparisons concern size and algebra. The toy parameter set does not estimate concrete security. [Reference](../../experiments/foundations.py) · [Lean vectors](../../experiments/ReferenceBatch002.lean) · [Raw results](../../benchmarks/batch-002-foundations.json)
+
+## Candidate refresh and security scope
+
+The proposed refresh would keep the output in `S` and refresh only that retained channel. In a finite scalar-prime toy model, the centered residue decode polynomial over `F_q` is `∑_a (cent_q(a) mod p)(1−(z−a)^(q−1))`, with canonical scalar lifts as outputs. The CPU reference exhausts the clear table for two primes. Encrypted evaluation would require an appropriate exact scheme with plaintext `F_q`, a destination with independent larger ciphertext modulus and fresh computation budget, and evaluation material encrypting the small-ring secret coefficients under the fresh output key. Naive coefficient phase construction takes `m²` public weights and additions over the output scheme. Straightforward per-coefficient lookup uses `O(m q log q)` multiplications, depth `⌈log₂(q−1)⌉` for each exponentiation, and coefficient extraction or packing must also be paid for. An actual depth- and security-normalized refresh has not been implemented. Repeated forward-key transitions consume new material. Cycles and same-key refresh require a distinct KDM argument.
+
+For a single forward edge, the public transcript comprises independent source and destination public keys, the rows above, and a challenge source PKE ciphertext for a chosen allowed message pair. No target key, decryption service or further evaluation key is exposed. A conditional hybrid samples the source secret, obtains enough same-secret destination decisional RLWE samples to generate the destination public material and switch rows, and adds the known gadget payloads. The uniform hop strips their source dependence. Source PKE IND-CPA then handles the message challenge. Error distributions must match the assumption, including scaled errors where used. Constituent source security, destination ring dimension and switch error at a usable modulus need real calibration. Approximate decryption exposure is outside this game. [Ring-switching antecedent](https://eprint.iacr.org/2012/240) · [Coefficient-dependent trace analysis](https://eprint.iacr.org/2026/1604)
+
+## Decision
+
+The independent review confirmed the exact scope and the normalized-trace overlap. Keep the combined architecture under study only where a workload has a provably dead parity channel and enough consecutive small-ring work. Compare direct projection against optimized field switch and budget-restoring alternatives, not the full-output straw comparator. [Review](../reviews/batch-002-006.md)

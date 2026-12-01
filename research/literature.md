@@ -1,6 +1,14 @@
 # Literature and novelty registry
 
-Reviewed through 2026-12-01. These are primary papers or public implementation sources. EPrint identifiers refer to the linked revisions, and performance claims in those papers are external evidence.
+Reviewed through 2026-12-02. These are primary papers or public implementation sources. ePrint identifiers refer to the linked revisions. Reported performance from those papers is external evidence.
+
+## Construction and compatibility surveys
+
+- [Ciphertext representations, multiplication and AI](literature/ciphertexts-and-ai.md) covers GSW, Mali, Gentry–Lee, Park, Trace-Factored BigSwitch, generalized batched switching, Tricycle and Perseus. It follows the closest matrix-native literature and derives an error interface for direct and trace-factored switching.
+- [Bootstrapping and refresh](literature/refresh.md) covers NeuJeans, Fast and Fused, EvalRound+, General Functional Bootstrapping, SHIP, PaCo, GL refresh and Zheng's repeated-slot construction.
+- [Precision, scheduling and hardware](literature/precision-and-schedules.md) covers ELASM, DaCapo, Orbit, Focal Units, Halevi–Shoup, ARK, efficient keyset design, triple-hoisted BSGS, Lodia and Osiris. It derives an extension to the level-aware contextual dominance criterion.
+- [Evaluation-key security](literature/evaluation-key-security.md) covers related randomness, affine and polynomial KDM, approximate decryption exposure, concrete-parameter guidance and counter-based key regeneration.
+- The [compatibility matrix](literature/compatibility.md) records conditions, failed transfers and exact construction overlap. [RNS grouping](constructions/rns-partitions.md) follows the hybrid switching and modulus design in Grafting.
 
 ## Scheme baselines
 

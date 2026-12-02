@@ -360,6 +360,17 @@ Mollu.Precision.select_correct (request : Mollu.Precision.Request) (catalog : Li
 Mollu.Precision.trace_bounded {steps : List Mollu.Precision.Step} {current final incoming : ℕ}
   (trace : Mollu.Precision.Trace steps current final) (bound : current ≤ incoming) :
   final ≤ (Mollu.Precision.envelope steps).apply incoming
+Mollu.ProgressionPacking.midpoint (d i j k : ℕ)
+  (progression :
+    Mollu.ProgressionPacking.ternaryWord d i + Mollu.ProgressionPacking.ternaryWord d j =
+      2 * Mollu.ProgressionPacking.ternaryWord d k) :
+  Mollu.ProgressionPacking.ternaryWord d i = Mollu.ProgressionPacking.ternaryWord d k ∧
+    Mollu.ProgressionPacking.ternaryWord d j = Mollu.ProgressionPacking.ternaryWord d k
+Mollu.ProgressionPacking.target_of_residue (n stride cls target offset : ℤ) (modulus_pos : 0 < n)
+  (stride_pos : 0 < stride) (cls_lower : 0 ≤ cls) (cls_upper : cls < stride) (target_lower : 0 ≤ target)
+  (target_upper : target < stride) (difference_lower : -n < cls + stride * offset - target)
+  (difference_upper : cls + stride * offset - target < n) (residue : (cls + stride * offset) % n = target) :
+  cls = target ∧ offset = 0
 Mollu.ProjectedProduct.product_phase.{u_1} {R : Type u_1} [CommRing R] (y : R) (b a d e s : R × R) :
   Mollu.ProjectedProduct.quadraticPhase y (Mollu.Parity.mulPair y b d)
       (Mollu.Parity.mulPair y b e + Mollu.Parity.mulPair y a d) (Mollu.Parity.mulPair y a e) s =

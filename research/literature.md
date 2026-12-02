@@ -122,3 +122,24 @@ passes uses the same ciphertext basis for both output encodings.
 [CKKS](https://eprint.iacr.org/2016/421) ·
 [Halevi–Shoup](https://eprint.iacr.org/2018/244) ·
 [Experimental decision](decisions/batches-040-041.md)
+
+## Batches 042–044 quadratic coefficient paths
+
+Cheetah's convolution encodings give the direct precedent for
+rotation-free public linear maps and selected coefficient release.
+Kim–Li–Lin–Liu's interval encoding isolates products in two
+different coefficient embeddings and uses trace-based cleanup in
+an HSS setting. The same-input terminal square here uses an
+explicit midpoint-free support, a missing-edge anchor and
+unrelinearized evaluation in each of BGV and CKKS. These are
+workload-specific distinctions. BGV's precision advantage comes
+from centered mask lifting and a joint exact output basis under
+the bounded support gate. At equal one-limb width, the sampled
+matched path does not show a consistent online gain. The natural
+nonterminal comparator is to pay for projection or use an
+extension with a base-ring secret, as in matrix-native GL. The
+complete result gives no general novelty or security claim.
+[Cheetah §§1.1.2 and 3](https://www.usenix.org/system/files/sec22-huang-zhicong.pdf) ·
+[Interval encoding §2.2](https://eprint.iacr.org/2026/485) ·
+[GL](https://eprint.iacr.org/2025/1935) ·
+[Coefficient comparison](decisions/batches-042-044.md)

@@ -1,0 +1,262 @@
+{
+  "assumed_symmetric_fresh_error_coefficient_interval": [
+    -19,
+    19
+  ],
+  "bgv": {
+    "centers": [
+      1502,
+      -5,
+      634,
+      2500,
+      4293,
+      -1960,
+      -148,
+      -730,
+      87,
+      3432
+    ],
+    "groups": [
+      {
+        "centered_score_intervals": [
+          [
+            -15253,
+            15254
+          ],
+          [
+            -18721,
+            18722
+          ],
+          [
+            -15979,
+            15980
+          ],
+          [
+            -15930,
+            15931
+          ],
+          [
+            -17308,
+            17309
+          ]
+        ],
+        "centered_score_radius": 18722,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "edge_adjoint_product_squared_l1": 175468511,
+        "edge_mask_l1": 355,
+        "edge_spectral_norm_upper_bound": 116,
+        "gradient_l1_upper_bound": 755332,
+        "linear_error_upper_bound": 14351308,
+        "linear_mask_l1": 28292,
+        "quadratic_error_upper_bound": 171524096,
+        "required_strict_q_lower_bound": 575568640098175452
+      },
+      {
+        "centered_score_intervals": [
+          [
+            -15329,
+            15329
+          ],
+          [
+            -16627,
+            16628
+          ],
+          [
+            -13503,
+            13504
+          ],
+          [
+            -20073,
+            20073
+          ],
+          [
+            -5337,
+            5337
+          ]
+        ],
+        "centered_score_radius": 20073,
+        "classes": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "edge_adjoint_product_squared_l1": 96930319,
+        "edge_mask_l1": 299,
+        "edge_spectral_norm_upper_bound": 100,
+        "gradient_l1_upper_bound": 645941,
+        "linear_error_upper_bound": 12272879,
+        "linear_mask_l1": 33589,
+        "quadratic_error_upper_bound": 147865600,
+        "required_strict_q_lower_bound": 496179854048388784
+      }
+    ],
+    "joint_inverse_fixture_records_checked": 56,
+    "last_coordinate": "sum of ten original scores",
+    "plaintext_modulus": 40961,
+    "retained_original_scores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "screened_primes": [
+      {
+        "bit_length": 59,
+        "passes": true,
+        "q": 576460752303415297
+      },
+      {
+        "bit_length": 60,
+        "passes": true,
+        "q": 1152921504606830593
+      }
+    ],
+    "selected_q": 576460752303415297,
+    "selected_q_bit_length": 59,
+    "selected_q_centering_margin_doubled": 892112205239845,
+    "strict_q_lower_bound": 575568640098175452
+  },
+  "ckks": {
+    "groups": [
+      {
+        "centered_score_intervals": [
+          [
+            -15253,
+            15254
+          ],
+          [
+            -18721,
+            18722
+          ],
+          [
+            -15979,
+            15980
+          ],
+          [
+            -15930,
+            15931
+          ],
+          [
+            -17308,
+            17309
+          ]
+        ],
+        "centered_score_radius": 18722,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "edge_adjoint_product_squared_l1": 175468511,
+        "edge_mask_l1": 355,
+        "edge_spectral_norm_upper_bound": 116,
+        "gradient_l1_upper_bound": 755332,
+        "linear_error_upper_bound": 14351308,
+        "linear_mask_l1": 28292,
+        "quadratic_error_upper_bound": 171524096,
+        "raw_score_error_numerator_at_selected_scale": 963100148318208,
+        "required_strict_q_lower_bound_at_selected_scale": 168634710647557488640
+      },
+      {
+        "centered_score_intervals": [
+          [
+            -15329,
+            15329
+          ],
+          [
+            -16627,
+            16628
+          ],
+          [
+            -13503,
+            13504
+          ],
+          [
+            -20073,
+            20073
+          ],
+          [
+            -21266,
+            21267
+          ]
+        ],
+        "centered_score_radius": 21267,
+        "classes": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "edge_adjoint_product_squared_l1": 169784111,
+        "edge_mask_l1": 345,
+        "edge_spectral_norm_upper_bound": 115,
+        "gradient_l1_upper_bound": 749317,
+        "linear_error_upper_bound": 14237023,
+        "linear_mask_l1": 42757,
+        "quadratic_error_upper_bound": 170045440,
+        "raw_score_error_numerator_at_selected_scale": 955430610317312,
+        "required_strict_q_lower_bound_at_selected_scale": 191558017411797311488
+      }
+    ],
+    "narrower_balanced_profile_passes_bound": false,
+    "narrower_balanced_q": [
+      8589852673,
+      17179926529
+    ],
+    "q": [
+      17179926529,
+      17179967489
+    ],
+    "q_product": 295150579231628615681,
+    "q_product_bit_length": 69,
+    "raw_score_error_denominator_at_selected_scale": 4503599627370496,
+    "selected_input_log2_scale": 26,
+    "selected_scale": 67108864,
+    "smallest_dyadic_scale_status": "smallest satisfying these public norm bounds",
+    "strict_q_lower_bound": 191558017411797311488
+  },
+  "ckks_one_limb_witness": {
+    "centered_score": 1766,
+    "error_coefficients": "positive bit at index i means +19, zero bit means -19",
+    "fixture_index": 0,
+    "largest_dyadic_scale_under_declared_score_guard": 4194304,
+    "linear_term": 2876980,
+    "named_profile_absolute_error_denominator": 17592186044416,
+    "named_profile_absolute_error_numerator": 12066931118238,
+    "named_profile_phase_before_centering": 31079867485556894,
+    "named_profile_scale": 4194304,
+    "named_q": 1152921504606830593,
+    "positive_coefficient_mask_little_endian_hex": "5e7def1588df3badbdfabf56857d7ea82aa59662d4d225b431d47d32b38a7b3d5ceb59b93eeaecb395fa6aab425a72d217edc79863e87fc7187d8c3c20c7fdee4fc60fe3cc73fcf7ff9c7b4e0a37f9abf926a15c8fb4f6e4f8552f9b5f367c3dc3f3e072aed7da5f72f68c93ed4f599d87a15d0b5ff728b5fc5dfed98be5c7499753943e999f7b944ab73cfde945f2e3560f414752fc873fe79f13fefec75c63bebef854c5aabafb18b38cb1d75e63b831be70a4696d7c94a1bd4af55b8fd1f8d7ffdb3e9394733ec2d0c67463aec7ce986b8c3f8fe10bfd1f877363b335a7636ece38fae3cff008e747753cc7795ef331476c9eefe127e9985331d4f7e3e42729f8ffcbfe9f8e0ccce8d8a70cfcf1a6977cfc071fe71fdcd1292e730cdf7dda234b6a5ee6f2e5e9e143038507ad6338fdf70f342d61d902a5ff6d881abf713584eeef5e7a97a2d479be702854a9d1f288475565214dcb53e4001d3ed141d7cfc948d8d7cb50210bdeb2c1ff0fce3d9e8fd8e2d2b559a284f295e38b0f1ef63cfc75997cc6b57165c8086efd7d39222df0e398663a48eefad226849efead511d77d1fb7d2e87906d5d0f82808df70f1e0c0b7d3e6297c6a3f66f4f0ae0c75b1d1f1cf5791e91056b3adb315997b337f97affdf4bff3f9e7e342efabbc1c6b78ebb78a36dbaf4df24c1a72a508656e5281f78d4b550a2f7bf8c93b3553c48aba2",
+    "quadratic_term": 2396318,
+    "single_limb_exclusive_q_upper_bound": 2305843009213693952,
+    "single_limb_inclusive_q_lower_bound_for_no_wrap": 799167805,
+    "smallest_scale_where_score_guard_alone_prevents_wrap": 256,
+    "source": "deterministically constructed coefficient-error vector",
+    "target_class": 0
+  },
+  "class_stride": 5,
+  "input_pixel_interval": [
+    0,
+    16
+  ],
+  "model_sha256": "852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702",
+  "ring_degree": 4096,
+  "schema": "mollu/batch-044-coefficient-precision/v1",
+  "scope": "exact conditional norm bounds and an admissible phase witness"
+}

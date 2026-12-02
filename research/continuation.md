@@ -1,4 +1,23 @@
-# Resume Mollu after Batch 041
+# Resume Mollu after Batch 044
+
+The one-query trained classifier has a rotation-free coefficient
+path and zero evaluation keys in both schemes. Centered BGV at
+T=40,961 meets a full-support bounded-error certificate with one
+prime, while the matched coefficient CKKS certificate uses two.
+The optimized recipient comparison reduced serialized bytes by
+49.9% and paired total time by 55.0% on one diagnostic host.
+The equal-precision comparison with a sampled one-prime contract
+ties on wire size and shows no consistent speed gain.
+[Batches 042–044 decisions](decisions/batches-042-044.md) ·
+[Independent review](reviews/batches-042-044.md)
+
+The unused output coefficients inject a large deterministic error
+if the output is squared directly. The next research question is
+whether projecting a contraction axis in a base-secret extension
+can preserve clean encrypted scores at an affordable cost. Compare
+the full two-stage workload against strong packed CKKS, including
+the base secret dimension and effective number of exposed samples.
+The terminal release does not resolve the broader goal.
 
 The trained digit classifier preserves its 1,670/1,797 held-out
 accuracy under exact integer inference. Its same-packing BGV and

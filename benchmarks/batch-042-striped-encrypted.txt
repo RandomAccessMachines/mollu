@@ -1,0 +1,28 @@
+=== RUN   TestBatch042StripedDigitsEncrypted
+=== RUN   TestBatch042StripedDigitsEncrypted/bgv/1
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=1 outputs_bytes=262478 raw_error=0
+=== RUN   TestBatch042StripedDigitsEncrypted/bgv/8
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=1 outputs_bytes=262478 raw_error=0
+=== RUN   TestBatch042StripedDigitsEncrypted/bgv/16
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=2 outputs_bytes=524956 raw_error=0
+=== RUN   TestBatch042StripedDigitsEncrypted/bgv/32
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=3 outputs_bytes=787434 raw_error=0
+=== RUN   TestBatch042StripedDigitsEncrypted/ckks/1
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=1 outputs_bytes=262478 raw_error=0.1406602445
+=== RUN   TestBatch042StripedDigitsEncrypted/ckks/8
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=1 outputs_bytes=262478 raw_error=0.1687693358
+=== RUN   TestBatch042StripedDigitsEncrypted/ckks/16
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=2 outputs_bytes=524956 raw_error=0.1856499418
+=== RUN   TestBatch042StripedDigitsEncrypted/ckks/32
+    striped_digits_test.go:274: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 stride=64 keys=5506630 input=262478 outputs=3 outputs_bytes=787434 raw_error=0.1678390406
+--- PASS: TestBatch042StripedDigitsEncrypted (1.81s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/bgv/1 (0.57s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/bgv/8 (0.08s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/bgv/16 (0.08s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/bgv/32 (0.05s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/ckks/1 (0.71s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/ckks/8 (0.10s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/ckks/16 (0.10s)
+    --- PASS: TestBatch042StripedDigitsEncrypted/ckks/32 (0.07s)
+PASS
+ok  	mollu/experiments/quantized	2.055s

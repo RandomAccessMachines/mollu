@@ -1,20 +1,26 @@
 # Next bounded research batches
 
-The trained integer classifier confirms exact BGV feasibility.
-At the same packing and ciphertext shape its diagnostic online
-cost and wire sizes closely match CKKS. Replacing one score
-with the total reduces the usable plaintext prime at degree
-4,096. The three tested low-budget ciphertext profiles all fail.
-[Batches 040–041 decisions](decisions/batches-040-041.md)
+The terminal quadratic classifier runs without rotations or
+evaluation keys in both coefficient schemes. With centered
+lifts and the joint score basis, BGV uses one prime under the
+uniform bounded-error contract. It uses nearly half the wire
+bytes of the two-prime CKKS control and has a diagnostic complete
+paired ratio of 0.450. The equal-width sampled control is a tie
+on wire and shows no clear total time advantage.
+[Batches 042–044 decisions](decisions/batches-042-044.md)
 
 ## Highest-value discriminating experiment
 
-Test class stripes in both schemes on the frozen classifier.
-At degree 8,192 a physical row holds four class pairs at width
-16 or two at width 32. Derive how many ciphertexts and rotations
-the same full-score release needs, including every mask. Establish
-the clear layout semantics first and preserve both schemes' output
-gates before pricing the shared schedule. [Continuation](continuation.md)
+Test a base-secret extension that projects unwanted coefficient
+terms before a second encrypted nonlinear stage. Start from the
+exact next-square failure, then compare a traced extension with an
+optimized packed CKKS second stage. Charge the full extension,
+its base-ring sample exposure and phase degree growth. Include a
+direct feature-column contraction that computes the same projection
+without materializing the extension. Retain the
+same input and output contract for both architectures and stop the
+branch if the restored layout costs more than the work it removes.
+[Continuation](continuation.md)
 
 ## Discovery tracks
 

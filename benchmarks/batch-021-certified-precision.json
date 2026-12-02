@@ -1,0 +1,185 @@
+{
+  "batch": "021",
+  "conditional_modes": [
+    {
+      "catalog_mode": {
+        "errorUnits": 5839228,
+        "level": 3,
+        "medianNs": 140000000,
+        "name": "conditional-logN11-K16-deg30"
+      },
+      "name": "conditional-logN11-K16-deg30",
+      "parameters": {
+        "K": 16,
+        "cts_row_gain_linf": 8.0,
+        "dense_H": 64,
+        "double_angle": 3,
+        "ephemeral_H": 32,
+        "log_cts_scale": 56,
+        "log_eval_scale": 60,
+        "log_msg_scale": 40,
+        "log_n": 11,
+        "log_q0": 55,
+        "log_slots": 6,
+        "log_stc_scale": 39,
+        "max_msg_amp": 1.0,
+        "mod1_degree": 30,
+        "rho": 3.0517578125e-05,
+        "slots": 64,
+        "stc_row_gain_linf": 8.0
+      },
+      "poly_approx_audit": {
+        "d2_analytical_bound": 13305.31320617183,
+        "degree": 30,
+        "double_angle": 3,
+        "grid_cushion": 1.5489423189046593e-12,
+        "grid_max_err": 1.7556917050965066e-11,
+        "k_bound": 16,
+        "lattigo_cosdiscrete_feasible": true,
+        "upper_bound_norm_units": 1.9105859369869726e-11
+      },
+      "stage_bounds_msg_units": {
+        "cts_operator_noise_dense": 9.895167581197967e-09,
+        "evalmod_operator_noise_dense": 1.484275137179695e-08,
+        "evalmod_poly_approx_computed": 6.260607998318912e-07,
+        "sin_truncation_lean_bound": 6.1278569208391994e-09,
+        "stc_operator_noise_dense": 2.96855027435939e-08,
+        "total_certified_error_linf": 5.839227492936483e-06
+      },
+      "tail_assumptions": {
+        "delta_noise_subgaussian_per_level": 2.842170943040401e-14,
+        "delta_wrap_hoeffding_shifted": 0.0012336232531152754,
+        "meets_2e_neg40_tail_gate": false,
+        "tail_multiplier_tau": 8.889250732420239,
+        "total_failure_prob_union_bound": 0.0012336232536552878
+      }
+    },
+    {
+      "catalog_mode": {
+        "errorUnits": 34048460,
+        "level": 3,
+        "medianNs": 2100000000,
+        "name": "conditional-logN15-K26-deg54"
+      },
+      "name": "conditional-logN15-K26-deg54",
+      "parameters": {
+        "K": 26,
+        "cts_row_gain_linf": 11.313708498984761,
+        "dense_H": 16384,
+        "double_angle": 3,
+        "ephemeral_H": 32,
+        "log_cts_scale": 56,
+        "log_eval_scale": 60,
+        "log_msg_scale": 40,
+        "log_n": 15,
+        "log_q0": 55,
+        "log_slots": 7,
+        "log_stc_scale": 39,
+        "max_msg_amp": 1.0,
+        "mod1_degree": 54,
+        "rho": 3.0517578125e-05,
+        "slots": 128,
+        "stc_row_gain_linf": 11.313708498984761
+      },
+      "poly_approx_audit": {
+        "d2_analytical_bound": 23870.13652381456,
+        "degree": 54,
+        "double_angle": 3,
+        "grid_cushion": 2.778849625472743e-12,
+        "grid_max_err": 1.9832758075795723e-14,
+        "k_bound": 26,
+        "lattigo_cosdiscrete_feasible": true,
+        "upper_bound_norm_units": 2.7986823835485385e-12
+      },
+      "stage_bounds_msg_units": {
+        "cts_operator_noise_dense": 2.2262253649129256e-07,
+        "evalmod_operator_noise_dense": 3.3393380473693884e-07,
+        "evalmod_poly_approx_computed": 9.170722434411851e-08,
+        "sin_truncation_lean_bound": 6.1278569208391994e-09,
+        "stc_operator_noise_dense": 6.678676094738777e-07,
+        "total_certified_error_linf": 3.404845959551617e-05
+      },
+      "tail_assumptions": {
+        "delta_noise_subgaussian_per_level": 2.842170943040401e-14,
+        "delta_wrap_hoeffding_shifted": 1.4673137858948315e-13,
+        "meets_2e_neg40_tail_gate": true,
+        "tail_multiplier_tau": 9.195866246760733,
+        "total_failure_prob_union_bound": 6.867438577671593e-13
+      }
+    }
+  ],
+  "domain_violation_half_err": 0.5,
+  "lean_replay_cases": [
+    {
+      "errorBudget": 200000000,
+      "minLevel": 2,
+      "modes": [
+        {
+          "errorUnits": 5839228,
+          "level": 3,
+          "medianNs": 140000000,
+          "name": "conditional-logN11-K16-deg30"
+        },
+        {
+          "errorUnits": 34048460,
+          "level": 3,
+          "medianNs": 2100000000,
+          "name": "conditional-logN15-K26-deg54"
+        }
+      ],
+      "name": "conditional-refresh/budget-2e-4/min-2"
+    },
+    {
+      "errorBudget": 200000000,
+      "minLevel": 2,
+      "modes": [
+        {
+          "errorUnits": 34048460,
+          "level": 3,
+          "medianNs": 2100000000,
+          "name": "conditional-logN15-K26-deg54"
+        }
+      ],
+      "name": "conditional-refresh/full-ring-only/budget-2e-4/min-2"
+    },
+    {
+      "errorBudget": 100000,
+      "minLevel": 2,
+      "modes": [
+        {
+          "errorUnits": 5839228,
+          "level": 3,
+          "medianNs": 140000000,
+          "name": "conditional-logN11-K16-deg30"
+        },
+        {
+          "errorUnits": 34048460,
+          "level": 3,
+          "medianNs": 2100000000,
+          "name": "conditional-logN15-K26-deg54"
+        }
+      ],
+      "name": "conditional-refresh/budget-1e-7/min-2-infeasible"
+    }
+  ],
+  "lean_verified_selections": [
+    {
+      "case": "conditional-refresh/budget-2e-4/min-2",
+      "selected": "conditional-logN11-K16-deg30"
+    },
+    {
+      "case": "conditional-refresh/full-ring-only/budget-2e-4/min-2",
+      "selected": "conditional-logN15-K26-deg54"
+    },
+    {
+      "case": "conditional-refresh/budget-1e-7/min-2-infeasible",
+      "selected": null
+    }
+  ],
+  "rejected_infeasible_counterexample_k25_deg30": {
+    "lattigo_cosdiscrete_feasible": false,
+    "msg_unit_lower_bound_err": 1.3878006786282602
+  },
+  "scope": "Conditional analytic-model precision bridge (not Go-refined end-to-end or IND-CPA^D certified)",
+  "units_per_slot": 1000000000000
+}

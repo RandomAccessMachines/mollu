@@ -1,5 +1,5 @@
 {
-  "batch": "014",
+  "batch": "022",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1307,6 +1307,275 @@
       },
       "decision": "Retain capping with the documented caller closure. The 800 MiB savings apply separately to native and mixed. Mixed's incremental 120 MiB misses the target against the stronger capped native baseline.",
       "next": "Run the prepared balanced four-arm comparison during a confirmed CPU reservation to settle the capped mixed latency target."
+    },
+    {
+      "id": "FHE-018",
+      "title": "Conjugate-invariant real subring and paired real refresh",
+      "origin": "Batch 019 fundamental real-subring track (agenda.md CI-CKKS)",
+      "prior_art": [
+        "Kim–Song CI-CKKS (ePrint 2018/952)",
+        "Lattigo v6.2.0 ring.ConjugateInvariant and EvaluateConjugateInvariant",
+        "CI-CKKS (ePrint 2026/2618)",
+        "CI-GL (ePrint 2026/2887)"
+      ],
+      "novelty": "CI-CKKS and two-real-to-one-complex packing are known prior art. Contribution is the kernel-checked Lean subring/Galois/packing formalization contrasting directly with Batch 007 negacyclic branch-projection obstructions, plus a symmetric-timer comparison against a packed Standard CKKS counter-baseline.",
+      "hypothesis": "Restricting to the fixed subring R^+ of conjugation tau : X -> -X^(n-1) preserves multiplication and odd-exponent Galois actions while permitting two-real-to-one-complex packing for refresh.",
+      "construction": "Define tau, IsCI, negMul, galois, and mulXh on Fin n -> A, prove subring closure, midpoint vanishing, odd-substitution commutation, two-real recovery p = f + X^h g, and anti-symmetric imaginary obstruction.",
+      "specification": "research/batches/019-conjugate-invariant-spec.md",
+      "manuscript": "research/decisions/batches-019-022.md",
+      "formal": [
+        "Mollu/ConjugateInvariant.lean"
+      ],
+      "theorems": [
+        "Mollu.ConjugateInvariant.tau_involutive",
+        "Mollu.ConjugateInvariant.tau_add",
+        "Mollu.ConjugateInvariant.tau_mul",
+        "Mollu.ConjugateInvariant.isCI_add",
+        "Mollu.ConjugateInvariant.isCI_mul",
+        "Mollu.ConjugateInvariant.isCI_midpoint_zero",
+        "Mollu.ConjugateInvariant.galois_commutes_tau",
+        "Mollu.ConjugateInvariant.isCI_galois",
+        "Mollu.ConjugateInvariant.packTwo_recover",
+        "Mollu.ConjugateInvariant.imaginary_obstruction"
+      ],
+      "assumptions": [
+        "ALG-19",
+        "EXP-05",
+        "SEC-08"
+      ],
+      "expected_correctness": "Exact subring closure, odd-Galois preservation, and 2-real recovery when 2 is regular.",
+      "complexity": "Single-ct CI yields ~0% refresh speedup and +9.25% key bytes. Paired CI matches packed Standard CKKS on sparse real slots; equal-security deployment (fixed N) yields 2x real slots during nonlinear real arithmetic.",
+      "memory": "At equal slot count (half degree, unequal security), residual CI ciphertexts are ~2x smaller (65.9 vs 131.4 KiB) while bootstrapping keys are +9.25% larger due to DomainSwitcher keys.",
+      "weaknesses": [
+        "No imaginary slot channel",
+        "+9.25% DomainSwitcher key bytes",
+        "New s_CI <-> s_Std KDM 2-cycle",
+        "Half-degree CI is unequal RLWE security vs full-degree Standard"
+      ],
+      "counterexamples": [
+        "research/reviews/batches-019-022-independent.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceConjugateInvariant.lean",
+        "experiments/conjugate_invariant.py",
+        "experiments/ckks/ci_real_refresh_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-019-conjugate-invariant.json"
+      ],
+      "review": "research/reviews/batches-019-022-independent.md",
+      "status": {
+        "exact_algebra": "formally proved",
+        "encrypted_correctness": "tested on reduced LogN=11/10 fixture",
+        "single_ct_refresh_speedup": "falsified",
+        "equal_security_full_ring_comparison": "open",
+        "domain_switcher_kdm_security": "open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Verified real-subring formalization and symmetric-timer counter-baseline comparison."
+      },
+      "decision": "Retain as a verified real-subring foundation; reject unconditional single-ct or sparse-slot refresh speedup claims.",
+      "next": "Evaluate equal-security (matched N) full-slot real ML workloads where 2x real-slot capacity amortizes DomainSwitcher keys."
+    },
+    {
+      "id": "FHE-019",
+      "title": "Projective numerator/denominator RMSNorm",
+      "origin": "Batch 020 fundamental numerator/denominator track (agenda.md)",
+      "prior_art": [
+        "Standard Chebyshev and Newton-Raphson encrypted RMSNorm/LayerNorm approximations"
+      ],
+      "novelty": "Provisional/incremental. Scale-invariant cancellation of d > 0 is elementary; contribution is the Lean public-parameter perturbation bound, sign/residual-merge obstructions, and exact Chebyshev BSGS regime cutoff.",
+      "hypothesis": "Carrying a projective pair (n, d) with public d >= d_min > 0 eliminates an explicit 1/d before RMSNorm, subject to denominator condition-number growth and cross-denominator residual merges.",
+      "construction": "Evaluate n / sqrt(mean(n^2) + eps * d^2) directly; bound worst-case perturbation over public (B, dMin, dMax, eps, eta_n, eta_d) and track syntactic AST degree/depth of cross-denominator merges.",
+      "specification": "research/batches/020-projective-rmsnorm-spec.md",
+      "manuscript": "research/decisions/batches-019-022.md",
+      "formal": [
+        "Mollu/ProjectiveRMSNorm.lean"
+      ],
+      "theorems": [
+        "Mollu.ProjectiveRMSNorm.rmsNorm_projective_cancel",
+        "Mollu.ProjectiveRMSNorm.rmsNorm_negative_sign_obstruction",
+        "Mollu.ProjectiveRMSNorm.invSqrt_lipschitz",
+        "Mollu.ProjectiveRMSNorm.projRmsNorm_perturbation_le",
+        "Mollu.ProjectiveRMSNorm.balancedCross_degree_and_depth",
+        "Mollu.ProjectiveRMSNorm.linearCross_degree_and_depth"
+      ],
+      "assumptions": [
+        "ALG-20",
+        "NUM-06"
+      ],
+      "expected_correctness": "Exact equality with RMSNorm(n/d) for d > 0; exact negation for d < 0; conditional public-parameter perturbation bound.",
+      "complexity": "Saves 3 multiplicative levels against worst-case Chebyshev BSGS when d_max/d_min <= 4, but becomes infeasible (degree > 127) at d_max/d_min = 16 (cond 5376) and regresses across cross-denominator merges.",
+      "memory": "Carries one additional scalar denominator ciphertext per projective vector.",
+      "weaknesses": [
+        "Quadratic (d_max/d_min)^2 condition-number blowup in invSqrt",
+        "Exact sign reversal if d < 0",
+        "Exponential 2^k denominator degree across balanced cross-denominator merges",
+        "Fixed-Newton schedules fail uniform convergence across wide [d_min, d_max]"
+      ],
+      "counterexamples": [
+        "research/reviews/batches-019-022-independent.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceProjectiveRMSNorm.lean",
+        "experiments/projective_rmsnorm.py",
+        "experiments/ckks/projective_rmsnorm_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-020-projective-rmsnorm.json"
+      ],
+      "review": "research/reviews/batches-019-022-independent.md",
+      "status": {
+        "exact_cancellation_and_obstructions": "formally proved",
+        "public_perturbation_bound": "formally proved",
+        "chebyshev_tight_ratio_savings": "verified (3 levels for d_max/d_min <= 4)",
+        "wide_ratio_and_residual_merges": "falsified",
+        "encrypted_ckks_witnesses": "tested"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "Narrow single-head win (d_max/d_min <= 4) with sharp formal and empirical obstructions."
+      },
+      "decision": "Retain narrowly for isolated single-head d > 0 cuts with tight d_max/d_min <= 4 under Chebyshev BSGS; reject across residual merges or wide denominator ranges.",
+      "next": "Gate any LLM inference use on a certified public [d_min, d_max] ratio <= 4 before entering RMSNorm."
+    },
+    {
+      "id": "FHE-020",
+      "title": "Conditional-tail certified precision bridge for EvalMod and refresh",
+      "origin": "Batch 021 foundational precision track (NUM-03 closure effort)",
+      "prior_art": [
+        "Cheon et al. / Bossuat et al. CKKS bootstrapping error analysis",
+        "Costache et al. CKKS error bounds",
+        "Mollu.Precision and Mollu.RefreshModel"
+      ],
+      "novelty": "Known trigonometric/Hoeffding error analysis; repository-new kernel-checked bridge composing global sine truncation, periodic EvalMod error, RefreshModel l_inf row bounds, and Mollu.Precision.select soundness.",
+      "hypothesis": "Composing analytic EvalMod error with l_inf RefreshModel gains and ceiling-rounded integer catalog units guarantees real post-suffix precision under an explicit tail event.",
+      "construction": "Prove global |sin(x)-x| <= |x|^3/6, periodic EvalMod bound, refresh_total_error_le via RefreshModel.segmented_error_le, and certified_select_sound; pair with numerically computed CosDiscrete + MVT h^2/8 cushion and true l_inf/dense-H Python model.",
+      "specification": "research/batches/021-certified-precision-spec.md",
+      "manuscript": "research/decisions/batches-019-022.md",
+      "formal": [
+        "Mollu/CertifiedPrecision.lean"
+      ],
+      "theorems": [
+        "Mollu.CertifiedPrecision.abs_sin_sub_self_le",
+        "Mollu.CertifiedPrecision.sin_scaled_sub_self_le",
+        "Mollu.CertifiedPrecision.evalMod_certified_error_le",
+        "Mollu.CertifiedPrecision.domain_violation_half_witness",
+        "Mollu.CertifiedPrecision.refresh_total_error_le",
+        "Mollu.CertifiedPrecision.certified_fits_implies_real_bound",
+        "Mollu.CertifiedPrecision.certified_select_sound"
+      ],
+      "assumptions": [
+        "NUM-02",
+        "NUM-03",
+        "NUM-07"
+      ],
+      "expected_correctness": "Under the declared tail event and per-stage operator bounds, any mode returned by Mollu.Precision.select guarantees post-suffix real error <= budget / U.",
+      "complexity": "Catalog mode costs remain declared model weights; PrecisionReplay.lean runs in milliseconds.",
+      "memory": "No additional runtime ciphertext memory; K=26, deg=54 requires deeper EvalMod modulus chain than K=16, deg=30.",
+      "weaknesses": [
+        "End-to-end Go refinement of operator noise formulas remains open",
+        "Excludes Li–Micciancio IND-CPA^D approximate-decryption smudging noise",
+        "K=16 shifted Hoeffding tail (1.23e-3) does not meet 2^-40 without larger K=26"
+      ],
+      "counterexamples": [
+        "research/reviews/batches-019-022-independent.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceCertifiedPrecision.lean",
+        "experiments/certified_precision.py",
+        "experiments/PrecisionReplay.lean",
+        "experiments/ckks/certified_precision_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-021-certified-precision.json"
+      ],
+      "review": "research/reviews/batches-019-022-independent.md",
+      "status": {
+        "lean_analytic_and_catalog_bridge": "formally proved",
+        "computed_cosdiscrete_model_with_linf_and_dense_h": "verified (3.38x slack at LogN=11; 3.40e-5 at LogN=15 K=26 deg=54)",
+        "infeasible_k25_deg30_counterexample": "falsified and archived",
+        "wrapping_boundary_falsifier": "verified (0.5000 exact)",
+        "end_to_end_go_refinement": "open",
+        "ind_cpa_d_smudging": "open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Kernel-checked conditional-tail precision bridge and non-vacuous analytical model; Go refinement and IND-CPA^D remain open."
+      },
+      "decision": "Retain as NUM-07 conditional-tail precision bridge while keeping NUM-03 Go-refined certification explicitly open.",
+      "next": "Derive deterministic per-stage switch/Trace primitive bounds directly from the exact grouped RNS lowering semantics."
+    },
+    {
+      "id": "FHE-021",
+      "title": "Joint evaluation-key security boundary and concrete lattice audit",
+      "origin": "Batch 022 foundational security track (SEC-01/05/06/07 audit)",
+      "prior_art": [
+        "Brakerski–Vaikuntanathan (CRYPTO 2011)",
+        "Brakerski–Goldwasser–Kalai (ePrint 2009/485)",
+        "Bossuat et al. FHE Security Guidelines (ePrint 2024/463)",
+        "Hou–Jiang Ring-Aware Hybrid Decoding (ePrint 2026/366)"
+      ],
+      "novelty": "Known security theory and lattice estimation; contribution is the Lean key-graph peeling obstruction isolating KDM cycles in Mollu's realized refresh pipeline plus a calibrated self-contained primal/dual/MITM-hybrid audit across all realized Mollu profiles.",
+      "hypothesis": "Directed cycles in an evaluation-key graph forbid strict topological peeling reductions to forward-only RLWE, and weight-splitting MITM-hybrid + bias-adjusted primal/dual screening cleanly separates safe, borderline, and broken realized Mollu profiles.",
+      "construction": "Prove cycle/self-loop/2-cycle topological peeling obstructions, telescoping hybrid bound, admissible-class postprocessing monotonicity, and multi-basis dominance in Lean; audit realized benchmark primes in Python.",
+      "specification": "research/batches/022-key-graph-security-spec.md",
+      "manuscript": "research/decisions/batches-019-022.md",
+      "formal": [
+        "Mollu/KeyGraphSecurity.lean"
+      ],
+      "theorems": [
+        "Mollu.KeyGraphSecurity.dirPath_rank_lt",
+        "Mollu.KeyGraphSecurity.cycle_forbids_topological_order",
+        "Mollu.KeyGraphSecurity.self_loop_forbids_topological_order",
+        "Mollu.KeyGraphSecurity.two_cycle_forbids_topological_order",
+        "Mollu.KeyGraphSecurity.acyclic_hybrid_peeling",
+        "Mollu.KeyGraphSecurity.postprocessing_advantage_le",
+        "Mollu.KeyGraphSecurity.multi_basis_transcript_dominates",
+        "Mollu.KeyGraphSecurity.mollu_refresh_graph_has_cycles",
+        "Mollu.KeyGraphSecurity.forward_only_graph_acyclic"
+      ],
+      "assumptions": [
+        "SEC-01",
+        "SEC-05",
+        "SEC-06",
+        "SEC-07",
+        "SEC-08"
+      ],
+      "expected_correctness": "Exact graph-theoretic obstruction on realized Batch 011-018 key graphs; BDGL16 estimator calibrated within 0.12-2.30 bits of Bossuat et al. Table 5.2.",
+      "complexity": "Offline Python audit runs in <50 ms.",
+      "memory": "Negligible.",
+      "weaknesses": [
+        "Omits full Sage MATZOV dual-hybrid and Hou–Jiang ring-aware hybrid decoding",
+        "+2.30-bit optimistic bias at N=32768 requires explicit bias-adjusted verdicts",
+        "Circular/KDM security of refresh self-loops, dense<->sparse, and s_CI<->s_Std remains unproved"
+      ],
+      "counterexamples": [
+        "research/reviews/batches-019-022-independent.md"
+      ],
+      "implementation": [
+        "experiments/ReferenceKeyGraphSecurity.lean",
+        "experiments/lattice_security_audit.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-022-lattice-security-audit.json"
+      ],
+      "review": "research/reviews/batches-019-022-independent.md",
+      "status": {
+        "key_graph_peeling_obstructions": "formally proved",
+        "primal_dual_mitm_hybrid_audit": "calibrated and verified on 10 profiles",
+        "b002_894bit_profile": "flagged below 128 bits (123.91 / 112.13 adj)",
+        "b011_018_native_and_grouped_dense": "clears 128-bit ordinary LWE (132.96 / 130.63 adj)",
+        "borderline_profiles_and_sparse_bridge": "flagged for external Sage MATZOV / Hou–Jiang audit",
+        "joint_kdm_security": "open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Verified key-graph KDM boundary and reproducible internal lattice-security screening guardrail."
+      },
+      "decision": "Retain as Mollu's internal security guardrail; require external Sage MATZOV / Hou–Jiang verification for borderline and sparse profiles.",
+      "next": "Cross-check borderline profiles (two-42, p56-p28, sparse H=32 at Q0*P0=96) with external Sage lattice-estimator and Hou–Jiang ring-aware decoding."
     }
   ],
   "batches": [
@@ -1327,6 +1596,10 @@
     "015",
     "016",
     "017",
-    "018"
+    "018",
+    "019",
+    "020",
+    "021",
+    "022"
   ]
 }

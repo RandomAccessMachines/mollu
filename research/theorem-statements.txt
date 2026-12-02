@@ -73,6 +73,71 @@ Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [C
       restore (Mollu.BranchProjection.project u p) (label p) =
         Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
   Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
+Mollu.CertifiedPrecision.abs_sin_sub_self_le (x : ℝ) : |Real.sin x - x| ≤ |x| ^ 3 / 6
+Mollu.CertifiedPrecision.certified_fits_implies_real_bound {U : ℕ} (hU : 0 < U) (req : Mollu.Precision.Request)
+  (cm : Mollu.CertifiedPrecision.CertifiedMode U) (hfits : Mollu.Precision.Fits req cm.mode)
+  (realIncoming realSuffixGain realSuffixLocal realOutErr : ℝ) (hgain_nonneg : 0 ≤ realSuffixGain)
+  (hin : realIncoming * ↑U ≤ ↑req.incoming) (hgain : realSuffixGain ≤ ↑req.suffix.gain)
+  (hloc : realSuffixLocal * ↑U ≤ ↑req.suffix.localError)
+  (hprop : realOutErr ≤ realSuffixGain * (realIncoming + cm.realError) + realSuffixLocal) :
+  realOutErr ≤ ↑req.budget / ↑U
+Mollu.CertifiedPrecision.certified_select_sound {U : ℕ} (hU : 0 < U) (req : Mollu.Precision.Request)
+  (catalog : List (Mollu.CertifiedPrecision.CertifiedMode U)) (m : Mollu.Precision.Mode)
+  (hsel : Mollu.Precision.select req (List.map Mollu.CertifiedPrecision.CertifiedMode.mode catalog) = some m)
+  (realIncoming realSuffixGain realSuffixLocal : ℝ) (hgain_nonneg : 0 ≤ realSuffixGain)
+  (hin : realIncoming * ↑U ≤ ↑req.incoming) (hgain : realSuffixGain ≤ ↑req.suffix.gain)
+  (hloc : realSuffixLocal * ↑U ≤ ↑req.suffix.localError) :
+  ∃ cm ∈ catalog,
+    cm.mode = m ∧
+      req.depth ≤ cm.mode.restoredDepth ∧
+        realSuffixGain * (realIncoming + cm.realError) + realSuffixLocal ≤ ↑req.budget / ↑U
+Mollu.CertifiedPrecision.domain_violation_half_witness :
+  |Real.sin (2 * Real.pi * (1 / 2)) / (2 * Real.pi) - 1 / 2| = 1 / 2
+Mollu.CertifiedPrecision.evalMod_certified_error_le (k : ℤ) (m ρ εPoly εEval evalP : ℝ) (P : ℝ → ℝ) (hm : |m| ≤ ρ)
+  (hpoly : |P (↑k + m) - Real.sin (2 * Real.pi * (↑k + m)) / (2 * Real.pi)| ≤ εPoly)
+  (heval : |evalP - P (↑k + m)| ≤ εEval) : |evalP - m| ≤ 2 * Real.pi ^ 2 / 3 * ρ ^ 3 + εPoly + εEval
+Mollu.CertifiedPrecision.refresh_total_error_le.{u_1} {I : Type u_1} [Fintype I] [DecidableEq I]
+  (stages : List (Mollu.RefreshModel.Segment I ℝ)) (k : I → ℤ) (m : I → ℝ) (P : ℝ → ℝ) (evalError : I → ℝ)
+  (ρ εPoly εEval : ℝ) (hm : ∀ (j : I), |m j| ≤ ρ)
+  (hpoly : ∀ (j : I), |P (↑(k j) + m j) - Real.sin (2 * Real.pi * (↑(k j) + m j)) / (2 * Real.pi)| ≤ εPoly)
+  (heval : ∀ (j : I), |evalError j| ≤ εEval) (hstages : ∀ s ∈ stages, ∀ (j : I), ‖s.error j‖ ≤ s.bound j) (i : I) :
+  have poly := fun (j : I) => P (↑(k j) + m j);
+  have slotBound := fun (x : I) => 2 * Real.pi ^ 2 / 3 * ρ ^ 3 + εPoly;
+  have evalBound := fun (x : I) => εEval;
+  ‖(Mollu.RefreshModel.run stages (poly + evalError) - (Mollu.RefreshModel.suffix stages).mulVec m) i‖ ≤
+    Mollu.RefreshModel.rowBound (Mollu.RefreshModel.suffix stages) (slotBound + evalBound) i +
+      (Mollu.RefreshModel.errorBounds stages).sum i
+Mollu.CertifiedPrecision.sin_scaled_sub_self_le {m ρ : ℝ} (hm : |m| ≤ ρ) :
+  |Real.sin (2 * Real.pi * m) / (2 * Real.pi) - m| ≤ 2 * Real.pi ^ 2 / 3 * ρ ^ 3
+Mollu.ConjugateInvariant.galois_commutes_tau.{u_1} {A : Type u_1} [AddCommGroup A] (n : ℕ) [NeZero n] (g : ℕ)
+  (hodd : Odd g) (f : Fin n → A) :
+  Mollu.ConjugateInvariant.tau (Mollu.ConjugateInvariant.galois n g f) =
+    Mollu.ConjugateInvariant.galois n g (Mollu.ConjugateInvariant.tau f)
+Mollu.ConjugateInvariant.imaginary_obstruction.{u_1} {A : Type u_1} [AddCommGroup A] {n : ℕ} [NeZero n]
+  (two_inj : ∀ (x : A), x + x = 0 → x = 0) (w : Fin n → A) (hanti : Mollu.ConjugateInvariant.tau w = -w) (hne : w ≠ 0) :
+  ¬Mollu.ConjugateInvariant.IsCI w ∧ w + Mollu.ConjugateInvariant.tau w = 0
+Mollu.ConjugateInvariant.isCI_add.{u_1} {A : Type u_1} [AddCommGroup A] {n : ℕ} [NeZero n] {f g : Fin n → A}
+  (hf : Mollu.ConjugateInvariant.IsCI f) (hg : Mollu.ConjugateInvariant.IsCI g) : Mollu.ConjugateInvariant.IsCI (f + g)
+Mollu.ConjugateInvariant.isCI_galois.{u_1} {A : Type u_1} [AddCommGroup A] (n : ℕ) [NeZero n] (g : ℕ) (hodd : Odd g)
+  {f : Fin n → A} (hf : Mollu.ConjugateInvariant.IsCI f) :
+  Mollu.ConjugateInvariant.IsCI (Mollu.ConjugateInvariant.galois n g f)
+Mollu.ConjugateInvariant.isCI_midpoint_zero.{u_1} {A : Type u_1} [AddCommGroup A] {h : ℕ} [NeZero h]
+  (two_inj : ∀ (x : A), x + x = 0 → x = 0) (f : Fin (2 * h) → A) (hf : Mollu.ConjugateInvariant.IsCI f) : f ⟨h, ⋯⟩ = 0
+Mollu.ConjugateInvariant.isCI_mul.{u_1} {A : Type u_1} [CommRing A] {n : ℕ} [NeZero n] {f g : Fin n → A}
+  (hf : Mollu.ConjugateInvariant.IsCI f) (hg : Mollu.ConjugateInvariant.IsCI g) :
+  Mollu.ConjugateInvariant.IsCI (Mollu.ConjugateInvariant.negMul f g)
+Mollu.ConjugateInvariant.packTwo_recover.{u_1} {A : Type u_1} {h : ℕ} [NeZero h] [AddCommGroup A]
+  (f g : Fin (2 * h) → A) (hf : Mollu.ConjugateInvariant.IsCI f) (hg : Mollu.ConjugateInvariant.IsCI g) :
+  have p := f + Mollu.ConjugateInvariant.mulXh g;
+  p + Mollu.ConjugateInvariant.tau p = f + f ∧
+    -Mollu.ConjugateInvariant.mulXh (p - Mollu.ConjugateInvariant.tau p) = g + g
+Mollu.ConjugateInvariant.tau_add.{u_1} {A : Type u_1} [AddCommGroup A] {n : ℕ} [NeZero n] (f g : Fin n → A) :
+  Mollu.ConjugateInvariant.tau (f + g) = Mollu.ConjugateInvariant.tau f + Mollu.ConjugateInvariant.tau g
+Mollu.ConjugateInvariant.tau_involutive.{u_1} {A : Type u_1} [AddCommGroup A] {n : ℕ} [NeZero n] (f : Fin n → A) :
+  Mollu.ConjugateInvariant.tau (Mollu.ConjugateInvariant.tau f) = f
+Mollu.ConjugateInvariant.tau_mul.{u_1} {A : Type u_1} [CommRing A] {n : ℕ} [NeZero n] (f g : Fin n → A) :
+  Mollu.ConjugateInvariant.tau (Mollu.ConjugateInvariant.negMul f g) =
+    Mollu.ConjugateInvariant.negMul (Mollu.ConjugateInvariant.tau f) (Mollu.ConjugateInvariant.tau g)
 Mollu.ConsumerDemand.required_le_iff.{u_1} {Key : Type u_1} [DecidableEq Key] (uses : Finset (Key × ℕ))
   (cap : Key → ℕ) :
   (∀ (key : Key), Mollu.ConsumerDemand.required uses key ≤ cap key) ↔ Mollu.ConsumerDemand.Satisfies uses cap
@@ -184,6 +249,36 @@ Mollu.FeatureClosure.sandwich_seam_eq.{u_4, u_5, u_6} {A : Type u_4} {B : Type u
   seam = right * left
 Mollu.IndexedSeeds.support_bound.{u_1, u_2} {Seed : Type u_1} {Mask : Type u_2} [DecidableEq Mask] (seeds : Finset Seed)
   (expand : Seed → Mask) : (Finset.image expand seeds).card ≤ seeds.card
+Mollu.KeyGraphSecurity.acyclic_hybrid_peeling (k : ℕ) (prob : ℕ → ℝ) (ε : Fin k → ℝ)
+  (hstep : ∀ (j : Fin k), |prob ↑j - prob (↑j + 1)| ≤ ε j) : |prob 0 - prob k| ≤ ∑ j : Fin k, ε j
+Mollu.KeyGraphSecurity.cycle_forbids_topological_order.{u_1} {V : Type u_1}
+  (edges : List (Mollu.KeyGraphSecurity.KeyEdge V)) (v : V) (hcycle : Mollu.KeyGraphSecurity.DirPath edges v v) :
+  ¬∃ (rank : V → ℕ), Mollu.KeyGraphSecurity.IsTopoOrder edges rank
+Mollu.KeyGraphSecurity.dirPath_rank_lt.{u_1} {V : Type u_1} {edges : List (Mollu.KeyGraphSecurity.KeyEdge V)}
+  {rank : V → ℕ} (htopo : Mollu.KeyGraphSecurity.IsTopoOrder edges rank) {u v : V}
+  (p : Mollu.KeyGraphSecurity.DirPath edges u v) : rank u < rank v
+Mollu.KeyGraphSecurity.forward_only_graph_acyclic :
+  ∃ (rank : Mollu.KeyGraphSecurity.RefreshKey → ℕ),
+    Mollu.KeyGraphSecurity.IsTopoOrder Mollu.KeyGraphSecurity.forwardOnlyGraph rank
+Mollu.KeyGraphSecurity.mollu_refresh_graph_has_cycles :
+  ¬∃ (rank : Mollu.KeyGraphSecurity.RefreshKey → ℕ),
+      Mollu.KeyGraphSecurity.IsTopoOrder Mollu.KeyGraphSecurity.molluRefreshGraph rank
+Mollu.KeyGraphSecurity.multi_basis_transcript_dominates.{u_1} {V : Type u_1}
+  (base extra : List (Mollu.KeyGraphSecurity.KeyEdge V)) :
+  Mollu.KeyGraphSecurity.totalRows base ≤ Mollu.KeyGraphSecurity.totalRows (base ++ extra) ∧
+    Mollu.KeyGraphSecurity.maxModBits base ≤ Mollu.KeyGraphSecurity.maxModBits (base ++ extra)
+Mollu.KeyGraphSecurity.postprocessing_advantage_le.{u_1, u_2} {T₁ : Type u_1} {T₂ : Type u_2} (cap : T₁ → T₂)
+  (Admissible : (T₁ → Bool) → Prop) (probReal probIdeal : (T₁ → Bool) → ℝ) (bound : ℝ)
+  (hfull : ∀ (D : T₁ → Bool), Admissible D → |probReal D - probIdeal D| ≤ bound) (D₂ : T₂ → Bool)
+  (hclosed : Admissible fun (x : T₁) => D₂ (cap x)) :
+  |(probReal fun (x : T₁) => D₂ (cap x)) - probIdeal fun (x : T₁) => D₂ (cap x)| ≤ bound
+Mollu.KeyGraphSecurity.self_loop_forbids_topological_order.{u_1} {V : Type u_1}
+  (edges : List (Mollu.KeyGraphSecurity.KeyEdge V)) (e : Mollu.KeyGraphSecurity.KeyEdge V) (he : e ∈ edges)
+  (hloop : e.src = e.dst) : ¬∃ (rank : V → ℕ), Mollu.KeyGraphSecurity.IsTopoOrder edges rank
+Mollu.KeyGraphSecurity.two_cycle_forbids_topological_order.{u_1} {V : Type u_1}
+  (edges : List (Mollu.KeyGraphSecurity.KeyEdge V)) (e₁ e₂ : Mollu.KeyGraphSecurity.KeyEdge V) (h₁ : e₁ ∈ edges)
+  (h₂ : e₂ ∈ edges) (h12 : e₁.dst = e₂.src) (h21 : e₂.dst = e₁.src) :
+  ¬∃ (rank : V → ℕ), Mollu.KeyGraphSecurity.IsTopoOrder edges rank
 Mollu.KeySwitch.phase_switch.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semiring R] [Fintype I] (source target : R)
   (c : Mollu.Affine R) (digits gadget errors : I → R) (rows : I → Mollu.Affine R)
   (expand : ∑ i : I, digits i * gadget i = c.linear)
@@ -273,6 +368,27 @@ Mollu.ProjectedProduct.single_hop_phase.{u_1, u_2} {R : Type u_1} [CommRing R] {
       Mollu.Affine.phase target (rows i j) = gadget j * Mollu.ProjectedProduct.features y s i + errors i j) :
   Mollu.Affine.phase target (Mollu.Parity.switch (Mollu.ProjectedProduct.projected y b a c) digits rows) =
     (Mollu.ProjectedProduct.quadraticPhase y b a c s).1 + ∑ i : Fin 4, ∑ j : J, digits i j * errors i j
+Mollu.ProjectiveRMSNorm.balancedCross_degree_and_depth (k : ℕ) :
+  Mollu.ProjectiveRMSNorm.denomDegree (Mollu.ProjectiveRMSNorm.balancedCross k) = 2 ^ k ∧
+    Mollu.ProjectiveRMSNorm.denomDepth (Mollu.ProjectiveRMSNorm.balancedCross k) = k
+Mollu.ProjectiveRMSNorm.invSqrt_lipschitz {sMin a b : ℝ} (hs : 0 < sMin) (ha : sMin ≤ a) (hb : sMin ≤ b) :
+  |(√a)⁻¹ - (√b)⁻¹| ≤ |a - b| / (2 * sMin * √sMin)
+Mollu.ProjectiveRMSNorm.linearCross_degree_and_depth (k : ℕ) :
+  Mollu.ProjectiveRMSNorm.denomDegree (Mollu.ProjectiveRMSNorm.linearCross k) = k + 1 ∧
+    Mollu.ProjectiveRMSNorm.denomDepth (Mollu.ProjectiveRMSNorm.linearCross k) = k
+Mollu.ProjectiveRMSNorm.projRmsNorm_perturbation_le {h : ℕ} (hh : 0 < h) (n δn : Fin h → ℝ)
+  (d δd ε dMin dMax B ηn ηd : ℝ) (hε : 0 < ε) (hdMin : 0 < dMin) (hd : dMin ≤ d) (hdMax : d ≤ dMax)
+  (hηd_nonneg : 0 ≤ ηd) (hηd_lt : ηd < dMin) (hn : ∀ (j : Fin h), |n j| ≤ B) (hδn : ∀ (j : Fin h), |δn j| ≤ ηn)
+  (hδd : |δd| ≤ ηd) (i : Fin h) :
+  have sMin := ε * (dMin - ηd) ^ 2;
+  have ΔS := 2 * B * ηn + ηn ^ 2 + ε * (2 * dMax * ηd + ηd ^ 2);
+  |Mollu.ProjectiveRMSNorm.projRmsNorm (n + δn) (d + δd) ε i - Mollu.ProjectiveRMSNorm.projRmsNorm n d ε i| ≤
+    ηn / √sMin + B * ΔS / (2 * sMin * √sMin)
+Mollu.ProjectiveRMSNorm.rmsNorm_negative_sign_obstruction {h : ℕ} (n : Fin h → ℝ) (d ε : ℝ) (hd : d < 0) (hε : 0 < ε)
+  (i : Fin h) :
+  Mollu.ProjectiveRMSNorm.rmsNorm (fun (j : Fin h) => n j / d) ε i = -Mollu.ProjectiveRMSNorm.projRmsNorm n d ε i
+Mollu.ProjectiveRMSNorm.rmsNorm_projective_cancel {h : ℕ} (n : Fin h → ℝ) (d ε : ℝ) (hd : 0 < d) (hε : 0 < ε) :
+  Mollu.ProjectiveRMSNorm.rmsNorm (fun (i : Fin h) => n i / d) ε = Mollu.ProjectiveRMSNorm.projRmsNorm n d ε
 Mollu.RNSPartition.endpoints_dominance (feasible : ℕ → ℕ → Prop)
   (suffix_feasible : ∀ ⦃i i' j : ℕ⦄, i ≤ i' → i' ≤ j → feasible i j → feasible i' j) (greedy alternative : ℕ → ℕ)
   (same_start : greedy 0 = alternative 0) (monotone_step : ∀ (k : ℕ), greedy k ≤ greedy (k + 1))

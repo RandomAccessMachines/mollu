@@ -176,6 +176,36 @@
       "scope": "Least sufficient cap and coefficient cost for native/grouped Trace consumer sets",
       "statement": "Each compatible family identity designates the same realized ordered material. Cap zero means unused. Sufficient prefix count entails support at the actual fixed consumer level. Grouped and fixed material retain their full objects when used. Selection uses a finite inventory with explicit maximum counts. The cap minimality argument assumes monotone per-family storage curves.",
       "nonvacuity": "The shared first-step family needs count 15 for suffix only and upgrades to count 17 for native Trace. The 33 MiB upgrade and the separate 133 MiB grouped choice make the net first-step difference 100 MiB. The manifest-derived replay prices all 128 assignments."
+    },
+    "ALG-19": {
+      "scope": "Conjugate-invariant negacyclic subring, odd monomial substitutions, and two-real packing",
+      "statement": "Commutative ring A and positive even degree 2h for packing/midpoint theorems. Midpoint vanishing and unique division by 2 require 2 to be regular in A. Odd g gives a ring endomorphism commuting with tau; bijectivity requires Nat.Coprime g (2*n) (automatic for odd g at power-of-two n).",
+      "nonvacuity": "ZMod 97 at degree 8 in Lean and ZMod 65537 at degree 16 in Python, verifying subring closure, all 16 odd substitutions, exact two-real recovery, and an anti-symmetric imaginary obstruction."
+    },
+    "EXP-05": {
+      "scope": "Reduced-size symmetric-timer CI-CKKS vs Standard CKKS real refresh comparison",
+      "statement": "Matched real affine -> square -> refresh -> affine cut on 64 real slots per vector with symmetric online timers (encode/encrypt/decrypt/decode excluded from all arms), including an optimized Standard 128-slot packed counter-baseline. Toy LogN=11/10 profile is unequal-security and correctness-only.",
+      "status": "Tested in Lattigo v6.2.0. Equal-security deployment requires matching lattice dimension N rather than half ring degree."
+    },
+    "ALG-20": {
+      "scope": "Exact projective RMSNorm cancellation, negative-d obstruction, and syntactic residual merge depth",
+      "statement": "Real vector n of dimension h, positive stabilization epsilon > 0, and scalar denominator d != 0. Cancellation requires d > 0; d < 0 reverses output sign identically. Residual-merge degree/depth bounds track distinct-denominator cross-multiplications in a syntactic AST without common-factor cancellation.",
+      "nonvacuity": "Executable Lean witnesses at h=2, d=2/-2, balanced and linear trees of depth 3, plus Python and Lattigo CKKS verification at h=8."
+    },
+    "NUM-06": {
+      "scope": "Public-parameter projective RMSNorm worst-case perturbation bound and Chebyshev BSGS comparison",
+      "statement": "Requires public bounds 0 < dMin <= d <= dMax, |n_j| <= B, |dn_j| <= eta_n, |dd| <= eta_d < dMin, and exact Real.sqrt evaluation (polynomial/Newton approximation error is analyzed separately in Python/Go). Exhibits 1 / (dMin - eta_d)^3 sensitivity near zero.",
+      "nonvacuity": "Instantiated in Lean ReferenceProjectiveRMSNorm and verified against adversarial perturbations and Chebyshev BSGS across d_max/d_min in {2, 4, 16}."
+    },
+    "NUM-07": {
+      "scope": "Conditional-tail analytic EvalMod/RefreshModel error bridge into Mollu.Precision",
+      "statement": "EvalMod inputs satisfy |m_j| <= rho with integer wrap k_j under the declared shifted-Hoeffding and sub-Gaussian tail event. Polynomial error uses numerical CosDiscrete evaluation plus an exact analytical MVT + h^2/8 second-derivative cushion; linear stages use true l_inf row sums (sqrt(S)) and dense secret weight H.",
+      "status": "Lean bridge (`refresh_total_error_le`, `certified_select_sound`) proved and replayed via PrecisionReplay.lean. End-to-end Go refinement and IND-CPA^D smudging remain open."
+    },
+    "SEC-08": {
+      "scope": "Directed key-switching graph topological peeling boundary and calibrated primal/dual/MITM-hybrid screening",
+      "statement": "Cycle obstructions rule out strict topological peeling orders (IsTopoOrder) for self-loops and 2-cycles (dense<->sparse, s_CI<->s_Std). Postprocessing monotonicity requires an adversary class closed under precomposition. Concrete bit-security estimates use BDGL16 primal uSVP, dual BKZ, and weight-splitting MITM-hybrid calibrated against Bossuat et al. Table 5.2.",
+      "status": "Screening guardrail verified. External Sage MATZOV dual-hybrid and Hou-Jiang ring-aware decoding remain required for borderline/sparse profiles, and circular/KDM assumptions remain open."
     }
   }
 }

@@ -25,3 +25,7 @@ import Mollu.SparseReturnLowering
 import Mollu.TraceSchedule
 import Mollu.NativeKeyPrefix
 import Mollu.ConsumerDemand
+import Mollu.ConjugateInvariant
+import Mollu.ProjectiveRMSNorm
+import Mollu.CertifiedPrecision
+import Mollu.KeyGraphSecurity

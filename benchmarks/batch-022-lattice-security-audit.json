@@ -1,0 +1,409 @@
+{
+  "audited_profiles": [
+    {
+      "batch_scope": "Batches 002-006 timed refresh (dense fixed-weight H=16384)",
+      "best_raw_bdgl16_bits": 126.21,
+      "calibration_bias_adjusted_bits": 123.91,
+      "dual_attack": {
+        "bdgl16_classical_bits": 127.09,
+        "beta": 314,
+        "lattice_dim_d": 65747
+      },
+      "id": "B002-refresh-two56-dense-H16384",
+      "log2_qp": 894.0,
+      "mitm_hybrid_sparse": null,
+      "note": "Exceeds Bossuat et al. 868-bit guideline by +26 bits",
+      "odlyzko_mitm_bits": null,
+      "ordinary_lwe_verdict": "fails_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 126.21,
+        "beta": 311,
+        "core_svp_classical_bits": 90.81,
+        "core_svp_quantum_bits": 82.42,
+        "lattice_dim_d": 65537
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 16384
+    },
+    {
+      "batch_scope": "Batch 002 declared Lattigo default H=192 at QP=894",
+      "best_raw_bdgl16_bits": 114.43,
+      "calibration_bias_adjusted_bits": 112.13,
+      "dual_attack": {
+        "bdgl16_classical_bits": 126.5,
+        "beta": 312,
+        "lattice_dim_d": 65488
+      },
+      "id": "B002-refresh-two56-lattigo-H192",
+      "log2_qp": 894.0,
+      "mitm_hybrid_sparse": {
+        "bdgl16_mitm_hybrid_bits": 114.43,
+        "beta": 241,
+        "bkz_bits": 105.53,
+        "guessed_coords_k": 4915,
+        "guessed_weight_w": 16,
+        "mitm_bits": 83.96,
+        "remaining_dim": 27853,
+        "remaining_weight": 176,
+        "split_penalty_bits": 8.9
+      },
+      "note": "Below 128 bits even under plain primal uSVP; sparser than uniform ternary",
+      "odlyzko_mitm_bits": 943.38,
+      "ordinary_lwe_verdict": "fails_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 125.62,
+        "beta": 309,
+        "core_svp_classical_bits": 90.23,
+        "core_svp_quantum_bits": 81.89,
+        "lattice_dim_d": 65279
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 192
+    },
+    {
+      "batch_scope": "Batch 004/007 two-42 auxiliary profile (realized prime sum)",
+      "best_raw_bdgl16_bits": 130.59,
+      "calibration_bias_adjusted_bits": 128.29,
+      "dual_attack": {
+        "bdgl16_classical_bits": 131.47,
+        "beta": 329,
+        "lattice_dim_d": 65728
+      },
+      "id": "B004-refresh-two42-dense",
+      "log2_qp": 866.0,
+      "mitm_hybrid_sparse": null,
+      "note": "Borderline at 866 bits; requires external Sage MATZOV verification",
+      "odlyzko_mitm_bits": null,
+      "ordinary_lwe_verdict": "borderline_requires_sage_matzov",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 130.59,
+        "beta": 326,
+        "core_svp_classical_bits": 95.19,
+        "core_svp_quantum_bits": 86.39,
+        "lattice_dim_d": 65526
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 16384
+    },
+    {
+      "batch_scope": "Batches 011-018 native one-56 full-ring refresh",
+      "best_raw_bdgl16_bits": 135.26,
+      "calibration_bias_adjusted_bits": 132.96,
+      "dual_attack": {
+        "bdgl16_classical_bits": 136.14,
+        "beta": 345,
+        "lattice_dim_d": 65699
+      },
+      "id": "B011-018-native-one56-dense",
+      "log2_qp": 838.0,
+      "mitm_hybrid_sparse": null,
+      "note": "Clears 128-bit ordinary LWE even after -2.30b bias adjustment; KDM open",
+      "odlyzko_mitm_bits": null,
+      "ordinary_lwe_verdict": "clears_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 135.26,
+        "beta": 342,
+        "core_svp_classical_bits": 99.86,
+        "core_svp_quantum_bits": 90.63,
+        "lattice_dim_d": 65506
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 16384
+    },
+    {
+      "batch_scope": "Batches 010-018 grouped two-35 / mixed Trace (max QP across bases)",
+      "best_raw_bdgl16_bits": 132.93,
+      "calibration_bias_adjusted_bits": 130.63,
+      "dual_attack": {
+        "bdgl16_classical_bits": 133.81,
+        "beta": 337,
+        "lattice_dim_d": 65723
+      },
+      "id": "B010-018-grouped-two35-mixed-dense",
+      "log2_qp": 852.0,
+      "mitm_hybrid_sparse": null,
+      "note": "Clears 128-bit ordinary LWE after bias adjustment; multi-basis joint exposure open",
+      "odlyzko_mitm_bits": null,
+      "ordinary_lwe_verdict": "clears_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 132.93,
+        "beta": 334,
+        "core_svp_classical_bits": 97.53,
+        "core_svp_quantum_bits": 88.51,
+        "lattice_dim_d": 65526
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 16384
+    },
+    {
+      "batch_scope": "Batch 011 p56-p28 auxiliary profile",
+      "best_raw_bdgl16_bits": 130.59,
+      "calibration_bias_adjusted_bits": 128.29,
+      "dual_attack": {
+        "bdgl16_classical_bits": 131.47,
+        "beta": 329,
+        "lattice_dim_d": 65728
+      },
+      "id": "B011-p56-p28-dense",
+      "log2_qp": 866.004,
+      "mitm_hybrid_sparse": null,
+      "note": "Borderline after -2.30b bias adjustment (~128.3b); do not treat as comfortably >=128b without Sage MATZOV",
+      "odlyzko_mitm_bits": null,
+      "ordinary_lwe_verdict": "borderline_requires_sage_matzov",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 130.59,
+        "beta": 326,
+        "core_svp_classical_bits": 95.19,
+        "core_svp_quantum_bits": 86.39,
+        "lattice_dim_d": 65526
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 16384
+    },
+    {
+      "batch_scope": "Batches 011-018 dense-to-sparse encapsulation row at Q0*P0=96b",
+      "best_raw_bdgl16_bits": 130.74,
+      "calibration_bias_adjusted_bits": 128.44,
+      "dual_attack": {
+        "bdgl16_classical_bits": 910.97,
+        "beta": 3000,
+        "lattice_dim_d": 48509
+      },
+      "id": "B011-018-sparse-bridge-Q0P0",
+      "log2_qp": 96.0,
+      "mitm_hybrid_sparse": {
+        "bdgl16_mitm_hybrid_bits": 130.74,
+        "beta": 191,
+        "bkz_bits": 87.48,
+        "guessed_coords_k": 30147,
+        "guessed_weight_w": 13,
+        "mitm_bits": 86.95,
+        "remaining_dim": 2621,
+        "remaining_weight": 19,
+        "split_penalty_bits": 42.51
+      },
+      "note": "MITM-hybrid cuts estimate from 193.7b (zero-drop) to ~141-167b; Hou-Jiang ring-aware dual-hybrid remains required check",
+      "odlyzko_mitm_bits": 197.16,
+      "ordinary_lwe_verdict": "borderline_requires_sage_matzov",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 910.97,
+        "beta": 3000,
+        "core_svp_classical_bits": 876.0,
+        "core_svp_quantum_bits": 795.0,
+        "lattice_dim_d": 48510
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 32
+    },
+    {
+      "batch_scope": "Falsifier: publishing sparse-target H=32 rows at full QP=838",
+      "best_raw_bdgl16_bits": 68.54,
+      "calibration_bias_adjusted_bits": 66.24,
+      "dual_attack": {
+        "bdgl16_classical_bits": 135.55,
+        "beta": 343,
+        "lattice_dim_d": 65393
+      },
+      "id": "COUNTEREXAMPLE-sparse-H32-at-full-QP",
+      "log2_qp": 838.0,
+      "mitm_hybrid_sparse": {
+        "bdgl16_mitm_hybrid_bits": 68.54,
+        "beta": 65,
+        "bkz_bits": 53.05,
+        "guessed_coords_k": 19661,
+        "guessed_weight_w": 8,
+        "mitm_bits": 53.4,
+        "remaining_dim": 13107,
+        "remaining_weight": 24,
+        "split_penalty_bits": 14.31
+      },
+      "note": "Catastrophic sparse-secret MITM-hybrid collapse if encapsulation target modulus is raised",
+      "odlyzko_mitm_bits": 197.16,
+      "ordinary_lwe_verdict": "fails_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 134.38,
+        "beta": 339,
+        "core_svp_classical_bits": 98.99,
+        "core_svp_quantum_bits": 89.84,
+        "lattice_dim_d": 65135
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 32768,
+      "secret_weight_h": 32
+    },
+    {
+      "batch_scope": "Batches 019-021 reduced-ring CI/precision Go test profile (LogN=11)",
+      "best_raw_bdgl16_bits": 37.75,
+      "calibration_bias_adjusted_bits": 37.75,
+      "dual_attack": {
+        "bdgl16_classical_bits": 37.75,
+        "beta": 2,
+        "lattice_dim_d": 6144
+      },
+      "id": "DEV-toy-LogN11-unit-test",
+      "log2_qp": 850.0,
+      "mitm_hybrid_sparse": {
+        "bdgl16_mitm_hybrid_bits": 37.76,
+        "beta": 2,
+        "bkz_bits": 37.76,
+        "guessed_coords_k": 0,
+        "guessed_weight_w": 0,
+        "mitm_bits": 0.0,
+        "remaining_dim": 2048,
+        "remaining_weight": 64,
+        "split_penalty_bits": -0.0
+      },
+      "note": "Poly-time LLL-broken toy test profile; correctness-only",
+      "odlyzko_mitm_bits": 235.28,
+      "ordinary_lwe_verdict": "fails_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 37.76,
+        "beta": 2,
+        "core_svp_classical_bits": 0.58,
+        "core_svp_quantum_bits": 0.53,
+        "lattice_dim_d": 6145
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 2048,
+      "secret_weight_h": 64
+    },
+    {
+      "batch_scope": "Small-ring N=256 differential test fixture",
+      "best_raw_bdgl16_bits": 28.75,
+      "calibration_bias_adjusted_bits": 28.75,
+      "dual_attack": {
+        "bdgl16_classical_bits": 28.75,
+        "beta": 2,
+        "lattice_dim_d": 768
+      },
+      "id": "DEV-toy-LogN8-N256",
+      "log2_qp": 200.0,
+      "mitm_hybrid_sparse": {
+        "bdgl16_mitm_hybrid_bits": 28.76,
+        "beta": 2,
+        "bkz_bits": 28.76,
+        "guessed_coords_k": 0,
+        "guessed_weight_w": 0,
+        "mitm_bits": 0.0,
+        "remaining_dim": 256,
+        "remaining_weight": 32,
+        "split_penalty_bits": -0.0
+      },
+      "note": "Poly-time LLL-broken toy test fixture; correctness-only",
+      "odlyzko_mitm_bits": 83.71,
+      "ordinary_lwe_verdict": "fails_128_ordinary_lwe",
+      "primal_usvp": {
+        "bdgl16_classical_bits": 28.76,
+        "beta": 2,
+        "core_svp_classical_bits": 0.58,
+        "core_svp_quantum_bits": 0.53,
+        "lattice_dim_d": 769
+      },
+      "requires_kdm_or_circular_assumption": true,
+      "ring_degree": 256,
+      "secret_weight_h": 32
+    }
+  ],
+  "batch": "022",
+  "calibration_bossuat2024_table52": [
+    {
+      "best_bdgl16_bits": 127.88,
+      "delta_from_128": -0.12,
+      "dual_bdgl16_bits": 134.92,
+      "log2_q": 109.0,
+      "primal_bdgl16_bits": 127.88,
+      "reference": "Bossuat24 Table 5.2 N=4096 Q=109",
+      "ring_degree": 4096,
+      "target_bits": 128.0
+    },
+    {
+      "best_bdgl16_bits": 128.3,
+      "delta_from_128": 0.3,
+      "dual_bdgl16_bits": 131.53,
+      "log2_q": 218.0,
+      "primal_bdgl16_bits": 128.3,
+      "reference": "Bossuat24 Table 5.2 N=8192 Q=218",
+      "ring_degree": 8192,
+      "target_bits": 128.0
+    },
+    {
+      "best_bdgl16_bits": 128.13,
+      "delta_from_128": 0.13,
+      "dual_bdgl16_bits": 129.89,
+      "log2_q": 438.0,
+      "primal_bdgl16_bits": 128.13,
+      "reference": "Bossuat24 Table 5.2 N=16384 Q=438",
+      "ring_degree": 16384,
+      "target_bits": 128.0
+    },
+    {
+      "best_bdgl16_bits": 130.3,
+      "delta_from_128": 2.3,
+      "dual_bdgl16_bits": 131.18,
+      "log2_q": 868.0,
+      "primal_bdgl16_bits": 130.3,
+      "reference": "Bossuat24 Table 5.2 N=32768 Q=868",
+      "ring_degree": 32768,
+      "target_bits": 128.0
+    }
+  ],
+  "key_graph_acyclicity": {
+    "ci_ckks_domain_switcher": {
+      "edges": [
+        [
+          "s_CI",
+          "s_CI"
+        ],
+        [
+          "s_CI",
+          "s_Std"
+        ],
+        [
+          "s_Std",
+          "s_CI"
+        ],
+        [
+          "s_Std",
+          "s_Std"
+        ]
+      ],
+      "is_acyclic": false,
+      "reduction_status": "Requires circular/KDM assumption (adds s_CI<->s_Std domain-switching 2-cycle)"
+    },
+    "forward_only_bridge": {
+      "edges": [
+        [
+          "dense",
+          "sparse"
+        ]
+      ],
+      "is_acyclic": true,
+      "reduction_status": "Admits topological hybrid peeling under standard RLWE + IND-CPA"
+    },
+    "mollu_refresh_pipeline": {
+      "edges": [
+        [
+          "dense",
+          "dense"
+        ],
+        [
+          "dense",
+          "sparse"
+        ],
+        [
+          "sparse",
+          "dense"
+        ]
+      ],
+      "is_acyclic": false,
+      "reduction_status": "Requires circular/KDM assumption (self-loops + dense<->sparse 2-cycle)"
+    }
+  }
+}

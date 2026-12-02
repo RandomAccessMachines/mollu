@@ -95,5 +95,15 @@ python3 -m experiments.consumer_demand_oracle --lean-output .check/b018-planner-
   --access benchmarks/batch-018-native-consumer-access.json \
   | diff - benchmarks/batch-018-consumer-demand-oracle.json
 python3 -m experiments.replay_consumer_access > .check/b018-consumer-access-replayed.json
+lake env lean experiments/ReferenceConjugateInvariant.lean
+python3 -m experiments.conjugate_invariant | diff - benchmarks/batch-019-conjugate-invariant.json
+lake env lean experiments/ReferenceProjectiveRMSNorm.lean
+python3 -m experiments.projective_rmsnorm | diff - benchmarks/batch-020-projective-rmsnorm.json
+lake env lean experiments/ReferenceCertifiedPrecision.lean
+python3 -m experiments.certified_precision --lean-input > .check/b021-cert-modes.json
+lake env lean --run experiments/PrecisionReplay.lean .check/b021-cert-modes.json > .check/b021-cert-lean.json
+python3 -m experiments.certified_precision --lean .check/b021-cert-lean.json | diff - benchmarks/batch-021-certified-precision.json
+lake env lean experiments/ReferenceKeyGraphSecurity.lean
+python3 -m experiments.lattice_security_audit | diff - benchmarks/batch-022-lattice-security-audit.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

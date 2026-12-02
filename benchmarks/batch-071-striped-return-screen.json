@@ -1,0 +1,3712 @@
+{
+  "source_base": "a10add3f5b217256def28cb28dea48dd3d994d9b",
+  "oracle_sha256": "38881c22a49f11d493a30ac02a6ea81216c855ade505b6ca3a3e7596799e3073",
+  "fixture_sha256": "54c5272faa352aeb8701f6563689cc2c1ff9de67affacdf5eb8c77ea23c4c451",
+  "parameter_receipt_sha256": "b4fce00314b9fd2be14309730d74e585b5f5e5d53a2a664e0ff37b3db37c2189",
+  "integer_sparse_permutation_check": "passed",
+  "q": [
+    140737488486401,
+    17179672577,
+    17180262401,
+    17179410433,
+    17180393473,
+    17181442049,
+    17183014913
+  ],
+  "p": [
+    4503599627763713
+  ],
+  "ring_degree": 16384,
+  "slots": 8192,
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "machine": "arm64",
+  "system": "Darwin",
+  "operands": {
+    "down_diagonals": 127,
+    "direct_scatter": 64,
+    "factored_scatter": 2
+  },
+  "log2_hidden_scale": 35.535429477471766,
+  "log2_total_operand_scale": 32.46455401218326,
+  "ideal_maximum_absolute": {
+    "calibration": {
+      "direct": 2.6645352591003757e-15,
+      "factored": 2.6645352591003757e-15
+    },
+    "holdout": {
+      "direct": 1.7763568394002505e-15,
+      "factored": 1.7763568394002505e-15
+    }
+  },
+  "full_scale_down_and_ideal_scatter": {
+    "calibration": {
+      "maximum_absolute": 3.7905579453045846e-07,
+      "aggregate_original_model_relative": 0.004964974408721527,
+      "maximum_original_model_relative": 0.03167010008871806,
+      "maximum_off_anchor_down_leakage": 1.8667031791581269e-07,
+      "passes": true,
+      "rows": [
+        {
+          "index": 0,
+          "maximum_absolute": 1.4521526425781417e-07,
+          "rms": 5.3332529565167425e-08,
+          "original_model_relative": 0.005365675736238105,
+          "off_anchor_down_leakage": 1.1575704148768116e-07
+        },
+        {
+          "index": 1,
+          "maximum_absolute": 6.904688273218218e-08,
+          "rms": 2.6886986606535194e-08,
+          "original_model_relative": 0.01283098284584286,
+          "off_anchor_down_leakage": 5.566698924480552e-08
+        },
+        {
+          "index": 2,
+          "maximum_absolute": 3.5760611916124674e-07,
+          "rms": 1.1898796478185745e-07,
+          "original_model_relative": 0.002758446081835866,
+          "off_anchor_down_leakage": 1.7798471587984265e-07
+        },
+        {
+          "index": 3,
+          "maximum_absolute": 3.7905579453045846e-07,
+          "rms": 1.2474982556215737e-07,
+          "original_model_relative": 0.0030567267732263567,
+          "off_anchor_down_leakage": 1.8667031791581269e-07
+        },
+        {
+          "index": 4,
+          "maximum_absolute": 3.6871006880989654e-07,
+          "rms": 1.221610289723116e-07,
+          "original_model_relative": 0.0030868539277541106,
+          "off_anchor_down_leakage": 1.8464388869519667e-07
+        },
+        {
+          "index": 5,
+          "maximum_absolute": 3.5881082621758154e-07,
+          "rms": 1.186298227350859e-07,
+          "original_model_relative": 0.0031475642842608447,
+          "off_anchor_down_leakage": 1.8253007386024275e-07
+        },
+        {
+          "index": 6,
+          "maximum_absolute": 5.3769077412724187e-08,
+          "rms": 2.5817217559111995e-08,
+          "original_model_relative": 0.013057197533831272,
+          "off_anchor_down_leakage": 4.928026574612893e-08
+        },
+        {
+          "index": 7,
+          "maximum_absolute": 6.128357360468684e-08,
+          "rms": 2.8178949867616957e-08,
+          "original_model_relative": 0.016517385988397262,
+          "off_anchor_down_leakage": 5.1178798621891576e-08
+        },
+        {
+          "index": 8,
+          "maximum_absolute": 5.3027769439384365e-08,
+          "rms": 2.5325949569430202e-08,
+          "original_model_relative": 0.01141476163612557,
+          "off_anchor_down_leakage": 5.429930211524367e-08
+        },
+        {
+          "index": 9,
+          "maximum_absolute": 3.3034054477965036e-08,
+          "rms": 1.5386610138212135e-08,
+          "original_model_relative": 0.03167010008871806,
+          "off_anchor_down_leakage": 4.8180125753699157e-08
+        },
+        {
+          "index": 10,
+          "maximum_absolute": 5.623091590126932e-08,
+          "rms": 1.7089494452546788e-08,
+          "original_model_relative": 0.010714116180608788,
+          "off_anchor_down_leakage": 4.435873521434281e-08
+        },
+        {
+          "index": 11,
+          "maximum_absolute": 5.946251310090522e-08,
+          "rms": 2.60318322618304e-08,
+          "original_model_relative": 0.018467553806666193,
+          "off_anchor_down_leakage": 6.369683751201472e-08
+        },
+        {
+          "index": 12,
+          "maximum_absolute": 5.39938692090125e-08,
+          "rms": 2.179821591628745e-08,
+          "original_model_relative": 0.024895396709520765,
+          "off_anchor_down_leakage": 4.2566290377606817e-08
+        },
+        {
+          "index": 13,
+          "maximum_absolute": 4.497827756078099e-08,
+          "rms": 1.7560223488877273e-08,
+          "original_model_relative": 0.021204637919984604,
+          "off_anchor_down_leakage": 4.4950938571331945e-08
+        },
+        {
+          "index": 14,
+          "maximum_absolute": 7.20075407495413e-08,
+          "rms": 2.916842635400525e-08,
+          "original_model_relative": 0.013069153066052577,
+          "off_anchor_down_leakage": 6.653731557648389e-08
+        },
+        {
+          "index": 15,
+          "maximum_absolute": 8.6897618267745e-08,
+          "rms": 2.3286669941726287e-08,
+          "original_model_relative": 0.014600654659001878,
+          "off_anchor_down_leakage": 5.249672905726902e-08
+        }
+      ]
+    },
+    "holdout": {
+      "maximum_absolute": 1.8905631064825013e-07,
+      "aggregate_original_model_relative": 0.007174590910156993,
+      "maximum_original_model_relative": 0.03577445809478115,
+      "maximum_off_anchor_down_leakage": 1.1829493900992178e-07,
+      "passes": true,
+      "rows": [
+        {
+          "index": 256,
+          "maximum_absolute": 1.4521526425781417e-07,
+          "rms": 5.3332529565167425e-08,
+          "original_model_relative": 0.005365675736238105,
+          "off_anchor_down_leakage": 1.1575704148768116e-07
+        },
+        {
+          "index": 257,
+          "maximum_absolute": 6.904688273218218e-08,
+          "rms": 2.6886986606535194e-08,
+          "original_model_relative": 0.01283098284584286,
+          "off_anchor_down_leakage": 5.566698924480552e-08
+        },
+        {
+          "index": 258,
+          "maximum_absolute": 4.443403721354766e-08,
+          "rms": 1.997433869549925e-08,
+          "original_model_relative": 0.009124621672268813,
+          "off_anchor_down_leakage": 4.024726659262809e-08
+        },
+        {
+          "index": 259,
+          "maximum_absolute": 5.00287423432777e-08,
+          "rms": 2.351116947417526e-08,
+          "original_model_relative": 0.03577445809478115,
+          "off_anchor_down_leakage": 3.9590016823744224e-08
+        },
+        {
+          "index": 260,
+          "maximum_absolute": 4.828873202689099e-08,
+          "rms": 2.0405319607746446e-08,
+          "original_model_relative": 0.016600625396531187,
+          "off_anchor_down_leakage": 4.945935668976449e-08
+        },
+        {
+          "index": 261,
+          "maximum_absolute": 7.825869032321298e-08,
+          "rms": 2.982695076145246e-08,
+          "original_model_relative": 0.010674629042048625,
+          "off_anchor_down_leakage": 5.353008938863716e-08
+        },
+        {
+          "index": 262,
+          "maximum_absolute": 7.909696367325303e-08,
+          "rms": 3.0894688128346806e-08,
+          "original_model_relative": 0.02183933768860889,
+          "off_anchor_down_leakage": 7.709209152636153e-08
+        },
+        {
+          "index": 263,
+          "maximum_absolute": 1.3952535143912925e-07,
+          "rms": 5.618320598819227e-08,
+          "original_model_relative": 0.004538514489999456,
+          "off_anchor_down_leakage": 8.066800615369948e-08
+        },
+        {
+          "index": 264,
+          "maximum_absolute": 1.8027324236169484e-07,
+          "rms": 7.105135384626261e-08,
+          "original_model_relative": 0.004031835868753796,
+          "off_anchor_down_leakage": 1.0115373503651838e-07
+        },
+        {
+          "index": 265,
+          "maximum_absolute": 7.972447277349026e-08,
+          "rms": 3.0010040828508345e-08,
+          "original_model_relative": 0.023845202527518268,
+          "off_anchor_down_leakage": 6.312738425745053e-08
+        },
+        {
+          "index": 266,
+          "maximum_absolute": 1.8905631064825013e-07,
+          "rms": 7.642399103948078e-08,
+          "original_model_relative": 0.004081793434354301,
+          "off_anchor_down_leakage": 1.1829493900992178e-07
+        },
+        {
+          "index": 267,
+          "maximum_absolute": 5.591930413162416e-08,
+          "rms": 2.2060651542394295e-08,
+          "original_model_relative": 0.010459565062718583,
+          "off_anchor_down_leakage": 5.3808777379022495e-08
+        },
+        {
+          "index": 268,
+          "maximum_absolute": 6.396721607959677e-08,
+          "rms": 2.6627945652679286e-08,
+          "original_model_relative": 0.01428506238193674,
+          "off_anchor_down_leakage": 6.208579712460998e-08
+        },
+        {
+          "index": 269,
+          "maximum_absolute": 5.190843899161024e-08,
+          "rms": 2.4827056616176694e-08,
+          "original_model_relative": 0.0062515657934117935,
+          "off_anchor_down_leakage": 6.317040266597088e-08
+        },
+        {
+          "index": 270,
+          "maximum_absolute": 6.383615773486451e-08,
+          "rms": 2.4459504439573283e-08,
+          "original_model_relative": 0.01061302422989062,
+          "off_anchor_down_leakage": 5.023124493607076e-08
+        },
+        {
+          "index": 271,
+          "maximum_absolute": 7.657051293019634e-08,
+          "rms": 3.012000032476585e-08,
+          "original_model_relative": 0.0063420321704214,
+          "off_anchor_down_leakage": 5.946375970500888e-08
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "direct": [
+      {
+        "log2_scatter_scale": 10,
+        "maximum_absolute": 4.838152069381608,
+        "aggregate_original_model_relative": 0.9994950958460141,
+        "maximum_original_model_relative": 0.9999947953130638,
+        "maximum_off_anchor_down_leakage": 0.00022651757981901623,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 2.53866910948089,
+            "rms": 0.7441327910680583,
+            "original_model_relative": 0.9999080856701714,
+            "off_anchor_down_leakage": 0.00011876650896433053
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 1.4696834004061239,
+            "rms": 0.29536199489763026,
+            "original_model_relative": 0.9999643922473199,
+            "off_anchor_down_leakage": 6.477801878728883e-05
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 4.654134259506893,
+            "rms": 1.533892784188361,
+            "original_model_relative": 0.9994553178042872,
+            "off_anchor_down_leakage": 0.0002179581006694401
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 4.838152069381608,
+            "rms": 1.601690057913825,
+            "original_model_relative": 0.9995144699297666,
+            "off_anchor_down_leakage": 0.00022651757981901623
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 4.712286146857201,
+            "rms": 1.5610315161793302,
+            "original_model_relative": 0.9995178666472199,
+            "off_anchor_down_leakage": 0.00022458296978234912
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 4.523578841552994,
+            "rms": 1.5122422117530094,
+            "original_model_relative": 0.999471701269337,
+            "off_anchor_down_leakage": 0.00021836298834187437
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 1.6287442287989375,
+            "rms": 0.28482239507253143,
+            "original_model_relative": 0.9982763744898453,
+            "off_anchor_down_leakage": 5.1441243002868225e-05
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.6754105810960243,
+            "rms": 0.23272138676301748,
+            "original_model_relative": 0.9999837645830486,
+            "off_anchor_down_leakage": 6.277949432045199e-05
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.8858954904335562,
+            "rms": 0.3289560571680191,
+            "original_model_relative": 0.9997553019640789,
+            "off_anchor_down_leakage": 6.686658403081136e-05
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.38725990282741674,
+            "rms": 0.1306248412154611,
+            "original_model_relative": 0.9993651806317672,
+            "off_anchor_down_leakage": 4.0411289572894726e-05
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 1.0024861521731019,
+            "rms": 0.21219499444491252,
+            "original_model_relative": 0.9977982007370266,
+            "off_anchor_down_leakage": 5.2189186061256474e-05
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.965236638063593,
+            "rms": 0.2645459005163231,
+            "original_model_relative": 0.9983030939374579,
+            "off_anchor_down_leakage": 6.601974543191264e-05
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.5313652730198791,
+            "rms": 0.16897134220085694,
+            "original_model_relative": 0.9984523431619178,
+            "off_anchor_down_leakage": 4.752806163470864e-05
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.6781754798946756,
+            "rms": 0.19263543840461084,
+            "original_model_relative": 0.9996891781334384,
+            "off_anchor_down_leakage": 3.786374809508999e-05
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 1.511564403556449,
+            "rms": 0.3138582859282424,
+            "original_model_relative": 0.9992893518460838,
+            "off_anchor_down_leakage": 7.16130131579932e-05
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.5176199743545438,
+            "rms": 0.21711586610813452,
+            "original_model_relative": 0.9999947953130638,
+            "off_anchor_down_leakage": 6.0673009081549904e-05
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 11,
+        "maximum_absolute": 0.504021071947772,
+        "aggregate_original_model_relative": 0.10202237478551138,
+        "maximum_original_model_relative": 0.11206757477364931,
+        "maximum_off_anchor_down_leakage": 0.00046230321196337985,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.2648113829053611,
+            "rms": 0.07613023707300225,
+            "original_model_relative": 0.10532195113767907,
+            "off_anchor_down_leakage": 0.0002578187938850588
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.1555555376216715,
+            "rms": 0.030918604458725192,
+            "original_model_relative": 0.11206757477364931,
+            "off_anchor_down_leakage": 0.00011579913533008939
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.4845703761312743,
+            "rms": 0.15848536281467945,
+            "original_model_relative": 0.10180517242226712,
+            "off_anchor_down_leakage": 0.0004365342838945232
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.504021071947772,
+            "rms": 0.1654892700074425,
+            "original_model_relative": 0.10120121860843395,
+            "off_anchor_down_leakage": 0.00046230321196337985
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.49223798894239224,
+            "rms": 0.16159500176633282,
+            "original_model_relative": 0.10157828531275379,
+            "off_anchor_down_leakage": 0.00044428869066344623
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.4736672326308602,
+            "rms": 0.1568164403975695,
+            "original_model_relative": 0.10183675541104091,
+            "off_anchor_down_leakage": 0.0004247738066178987
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.16641518934422272,
+            "rms": 0.0295982467947648,
+            "original_model_relative": 0.11096041749558082,
+            "off_anchor_down_leakage": 0.0001438818192090261
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.06947112135639921,
+            "rms": 0.0240676831946847,
+            "original_model_relative": 0.096477119541894,
+            "off_anchor_down_leakage": 0.00014386030609196647
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.09066751908219861,
+            "rms": 0.0341286197974768,
+            "original_model_relative": 0.09956975140180613,
+            "off_anchor_down_leakage": 0.00011801520105693735
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.0401724083552078,
+            "rms": 0.013498677192089931,
+            "original_model_relative": 0.11118076965589431,
+            "off_anchor_down_leakage": 0.00011601448692595594
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.10606206651934258,
+            "rms": 0.022295380665884493,
+            "original_model_relative": 0.1008565554356321,
+            "off_anchor_down_leakage": 9.161328936625613e-05
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.10064152915241698,
+            "rms": 0.02772335686280208,
+            "original_model_relative": 0.0992440259334678,
+            "off_anchor_down_leakage": 0.000136925793796258
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.05618139842894354,
+            "rms": 0.017662644120395442,
+            "original_model_relative": 0.10624115634610191,
+            "off_anchor_down_leakage": 9.570608316061667e-05
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.07226907536407645,
+            "rms": 0.020027157448680926,
+            "original_model_relative": 0.10665662962719198,
+            "off_anchor_down_leakage": 9.687798019520761e-05
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.15675763937951337,
+            "rms": 0.032690636238618606,
+            "original_model_relative": 0.11166356029749074,
+            "off_anchor_down_leakage": 0.00013966017478838776
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.05640532045662816,
+            "rms": 0.022684648413926527,
+            "original_model_relative": 0.10177171675031653,
+            "off_anchor_down_leakage": 9.138480201448265e-05
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 12,
+        "maximum_absolute": 0.17769517746875785,
+        "aggregate_original_model_relative": 0.03905683916657022,
+        "maximum_original_model_relative": 0.051492737567526176,
+        "maximum_off_anchor_down_leakage": 0.0008918084303396413,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.09926526081479858,
+            "rms": 0.03007958883706223,
+            "original_model_relative": 0.04315973902693415,
+            "off_anchor_down_leakage": 0.0004677785149373521
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.05722499359559863,
+            "rms": 0.011807192512628045,
+            "original_model_relative": 0.04824918522661502,
+            "off_anchor_down_leakage": 0.0003265261622869943
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.17126590144861087,
+            "rms": 0.0618495774203185,
+            "original_model_relative": 0.03903550457839678,
+            "off_anchor_down_leakage": 0.0008531020403826266
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.17769517746875785,
+            "rms": 0.06467104701490724,
+            "original_model_relative": 0.03851171082447285,
+            "off_anchor_down_leakage": 0.0008918084303396413
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.17177456984638262,
+            "rms": 0.06281288715376439,
+            "original_model_relative": 0.038544372910079026,
+            "off_anchor_down_leakage": 0.0008421936999336337
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.16389244034667616,
+            "rms": 0.060637996415578356,
+            "original_model_relative": 0.03848536303761374,
+            "off_anchor_down_leakage": 0.0008164654067690093
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.06325378491510625,
+            "rms": 0.011008872082436024,
+            "original_model_relative": 0.04639809766301512,
+            "off_anchor_down_leakage": 0.00021858050230389294
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.02690443441005863,
+            "rms": 0.008805272970590595,
+            "original_model_relative": 0.03367077329346252,
+            "off_anchor_down_leakage": 0.0002044943529329319
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.031891553218989954,
+            "rms": 0.012705194587160965,
+            "original_model_relative": 0.035981189011787644,
+            "off_anchor_down_leakage": 0.0002706354675640455
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.014637814105293412,
+            "rms": 0.005189715857140155,
+            "original_model_relative": 0.051492737567526176,
+            "off_anchor_down_leakage": 0.00017232250035071584
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.03754337706523114,
+            "rms": 0.007850945877180973,
+            "original_model_relative": 0.03387904448778928,
+            "off_anchor_down_leakage": 0.00020537037595676685
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.03730146715008753,
+            "rms": 0.00980001255570879,
+            "original_model_relative": 0.034927764590539576,
+            "off_anchor_down_leakage": 0.0002581029996524128
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.019597542638811305,
+            "rms": 0.006600296628431102,
+            "original_model_relative": 0.044451049102978216,
+            "off_anchor_down_leakage": 0.00023350284579121524
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.024075868347287255,
+            "rms": 0.007167297573485654,
+            "original_model_relative": 0.04278768064029851,
+            "off_anchor_down_leakage": 0.0001608377898341635
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.05588928853419839,
+            "rms": 0.011997104084307196,
+            "original_model_relative": 0.04551519177646763,
+            "off_anchor_down_leakage": 0.00029040132605102946
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.01761950781012156,
+            "rms": 0.008177539786921921,
+            "original_model_relative": 0.03786569323851452,
+            "off_anchor_down_leakage": 0.00023990854368701616
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 13,
+        "maximum_absolute": 0.06791262292569122,
+        "aggregate_original_model_relative": 0.01349716599821561,
+        "maximum_original_model_relative": 0.03661145148888542,
+        "maximum_off_anchor_down_leakage": 0.0020137271432576357,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.03453958341565855,
+            "rms": 0.010195683900788543,
+            "original_model_relative": 0.01697699024973567,
+            "off_anchor_down_leakage": 0.0010074924689550948
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.02052059868797218,
+            "rms": 0.004107925083614793,
+            "original_model_relative": 0.02270500137699597,
+            "off_anchor_down_leakage": 0.0006272434448555466
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.0650580700133041,
+            "rms": 0.021094348698633535,
+            "original_model_relative": 0.012584069497954846,
+            "off_anchor_down_leakage": 0.0019038701233794746
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.06791262292569122,
+            "rms": 0.021985856120212168,
+            "original_model_relative": 0.012113459969847303,
+            "off_anchor_down_leakage": 0.0020137271432576357
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.06676478919306206,
+            "rms": 0.021712839973138356,
+            "original_model_relative": 0.012448341449463336,
+            "off_anchor_down_leakage": 0.0019353765562343838
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.06455119205943127,
+            "rms": 0.021290642268851363,
+            "original_model_relative": 0.01268572699561714,
+            "off_anchor_down_leakage": 0.0018548455523734219
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.02251741348713021,
+            "rms": 0.004569126640731282,
+            "original_model_relative": 0.02474372303642441,
+            "off_anchor_down_leakage": 0.0005189972840213438
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.008425945337793894,
+            "rms": 0.0035601409192279653,
+            "original_model_relative": 0.01727677018246475,
+            "off_anchor_down_leakage": 0.0004033474540203437
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.010845914387639932,
+            "rms": 0.004936607422749833,
+            "original_model_relative": 0.0149139575726872,
+            "off_anchor_down_leakage": 0.000780700606025683
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.004992453573095246,
+            "rms": 0.001941034953680254,
+            "original_model_relative": 0.03661145148888542,
+            "off_anchor_down_leakage": 0.0003718030332935652
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.01483086752228191,
+            "rms": 0.00342154495196944,
+            "original_model_relative": 0.01592717600850853,
+            "off_anchor_down_leakage": 0.0005519539888108548
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.014277448906965362,
+            "rms": 0.0045786580149903494,
+            "original_model_relative": 0.021025036262392202,
+            "off_anchor_down_leakage": 0.0010774159426098426
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.00731028104602649,
+            "rms": 0.002682717223719691,
+            "original_model_relative": 0.029739368201875387,
+            "off_anchor_down_leakage": 0.00036790870831849957
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.01086233865485231,
+            "rms": 0.0030567617679920587,
+            "original_model_relative": 0.027186944721152018,
+            "off_anchor_down_leakage": 0.00034864975134238336
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.021300678808360285,
+            "rms": 0.004856066231624826,
+            "original_model_relative": 0.024149073839181294,
+            "off_anchor_down_leakage": 0.0005079831653401001
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.00910987335734259,
+            "rms": 0.0035956724079238916,
+            "original_model_relative": 0.01932691229890775,
+            "off_anchor_down_leakage": 0.0003910279899467463
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 14,
+        "maximum_absolute": 0.022622887786301504,
+        "aggregate_original_model_relative": 0.006801478472352717,
+        "maximum_original_model_relative": 0.032637127720993094,
+        "maximum_off_anchor_down_leakage": 0.003889451363746788,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.012616874396182975,
+            "rms": 0.004811852660702465,
+            "original_model_relative": 0.009822107616815044,
+            "off_anchor_down_leakage": 0.003889451363746788
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.007989802647043964,
+            "rms": 0.0017412425200093178,
+            "original_model_relative": 0.016462866358106797,
+            "off_anchor_down_leakage": 0.0010790553501633425
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.021960287277290824,
+            "rms": 0.009658837200108215,
+            "original_model_relative": 0.005466580220510922,
+            "off_anchor_down_leakage": 0.0032240620070397305
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.022622887786301504,
+            "rms": 0.010082447371553107,
+            "original_model_relative": 0.005092783519087587,
+            "off_anchor_down_leakage": 0.003374633462163923
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.02190524680450423,
+            "rms": 0.009755239160453984,
+            "original_model_relative": 0.005215192110902333,
+            "off_anchor_down_leakage": 0.0032218827758467893
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.02108946090577568,
+            "rms": 0.009404931873756173,
+            "original_model_relative": 0.005276559261010081,
+            "off_anchor_down_leakage": 0.0030782993373235667
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.007595597060548354,
+            "rms": 0.0016181115076660607,
+            "original_model_relative": 0.016141439514332792,
+            "off_anchor_down_leakage": 0.000864667645003551
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.003567301976545534,
+            "rms": 0.0015187883143691083,
+            "original_model_relative": 0.014978663804978015,
+            "off_anchor_down_leakage": 0.0012028669330715527
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.004943338199948855,
+            "rms": 0.002003718989617782,
+            "original_model_relative": 0.010887099355197764,
+            "off_anchor_down_leakage": 0.0012845992730030052
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.002667297319392914,
+            "rms": 0.0009104707795221981,
+            "original_model_relative": 0.032637127720993094,
+            "off_anchor_down_leakage": 0.0007419746015676565
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.005021739510198797,
+            "rms": 0.0012556333250941546,
+            "original_model_relative": 0.010004912787086893,
+            "off_anchor_down_leakage": 0.001906476698879752
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.005741932522686288,
+            "rms": 0.001705224805716325,
+            "original_model_relative": 0.017159113862081153,
+            "off_anchor_down_leakage": 0.0009762739202116874
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.0033418717930817077,
+            "rms": 0.0010443212981447688,
+            "original_model_relative": 0.024580811287864685,
+            "off_anchor_down_leakage": 0.0009123968052888707
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.002758930341856314,
+            "rms": 0.0011024321111702232,
+            "original_model_relative": 0.022068497037373777,
+            "off_anchor_down_leakage": 0.000736530657504889
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.007414206152013936,
+            "rms": 0.0017895074349012564,
+            "original_model_relative": 0.015683236133724097,
+            "off_anchor_down_leakage": 0.0011811521152623866
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.003192423992225135,
+            "rms": 0.00133772207650658,
+            "original_model_relative": 0.015204297453454921,
+            "off_anchor_down_leakage": 0.0026930230070582968
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 15,
+        "maximum_absolute": 0.012539366832912346,
+        "aggregate_original_model_relative": 0.005643318888023101,
+        "maximum_original_model_relative": 0.03290190479473339,
+        "maximum_off_anchor_down_leakage": 0.010587647342123179,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.0072330346989697425,
+            "rms": 0.0030896020564184163,
+            "original_model_relative": 0.0074135733908931726,
+            "off_anchor_down_leakage": 0.00601069233440942
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.002874990672342731,
+            "rms": 0.0010897617282886766,
+            "original_model_relative": 0.01423079296970218,
+            "off_anchor_down_leakage": 0.0029873322202170266
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.01195464127603696,
+            "rms": 0.0051870122034674655,
+            "original_model_relative": 0.003727574731565443,
+            "off_anchor_down_leakage": 0.0070650631052498625
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.012539366832912346,
+            "rms": 0.005421280761052154,
+            "original_model_relative": 0.003761187171721997,
+            "off_anchor_down_leakage": 0.007407615447888527
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.011786767407571563,
+            "rms": 0.005238371695770963,
+            "original_model_relative": 0.0037950176944585422,
+            "off_anchor_down_leakage": 0.007191881073039239
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.01095701580373154,
+            "rms": 0.005046966590751193,
+            "original_model_relative": 0.003841806446041796,
+            "off_anchor_down_leakage": 0.007078067190526784
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.002646607921199917,
+            "rms": 0.0011965906007781802,
+            "original_model_relative": 0.014135704425589405,
+            "off_anchor_down_leakage": 0.002080858924962176
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.002463385957552945,
+            "rms": 0.0010227301267923905,
+            "original_model_relative": 0.01628818687373454,
+            "off_anchor_down_leakage": 0.0031211793045638233
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.002965364738142476,
+            "rms": 0.0013490469201892102,
+            "original_model_relative": 0.010650007148875958,
+            "off_anchor_down_leakage": 0.002029558218463106
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.0014302130189541573,
+            "rms": 0.0006596065496770862,
+            "original_model_relative": 0.03290190479473339,
+            "off_anchor_down_leakage": 0.0013883931556740977
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.0021304476818053697,
+            "rms": 0.0007962897366340395,
+            "original_model_relative": 0.010889934813495011,
+            "off_anchor_down_leakage": 0.010587647342123179
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.0028568549198848547,
+            "rms": 0.0012901733807325804,
+            "original_model_relative": 0.01914792698147308,
+            "off_anchor_down_leakage": 0.0046647349316589455
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.0019541112844169706,
+            "rms": 0.00070925833239267,
+            "original_model_relative": 0.024358839483499144,
+            "off_anchor_down_leakage": 0.003026195820900808
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.002433967498247952,
+            "rms": 0.0008376481412217942,
+            "original_model_relative": 0.021599692151931804,
+            "off_anchor_down_leakage": 0.003615229878698101
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.003946194115779247,
+            "rms": 0.0013050745570025825,
+            "original_model_relative": 0.015573089563114074,
+            "off_anchor_down_leakage": 0.004878686253633293
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.0024959020242135144,
+            "rms": 0.0008934326191677607,
+            "original_model_relative": 0.014758049106133634,
+            "off_anchor_down_leakage": 0.0028771779700805665
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 16,
+        "maximum_absolute": 0.022445528311873783,
+        "aggregate_original_model_relative": 0.007636789740209874,
+        "maximum_original_model_relative": 0.033268751518560624,
+        "maximum_off_anchor_down_leakage": 0.02798263861391177,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.020772899513581786,
+            "rms": 0.005014494973535347,
+            "original_model_relative": 0.009110085499194667,
+            "off_anchor_down_leakage": 0.009465245930571069
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.00519326848650753,
+            "rms": 0.0018997928813771563,
+            "original_model_relative": 0.014802514248380375,
+            "off_anchor_down_leakage": 0.003480911792050286
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.021028493352259037,
+            "rms": 0.00829389169783794,
+            "original_model_relative": 0.006205016570921542,
+            "off_anchor_down_leakage": 0.01761572470904778
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.021684012207517422,
+            "rms": 0.00869670299418114,
+            "original_model_relative": 0.0063251213508035906,
+            "off_anchor_down_leakage": 0.018837846497558174
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.02226377170367949,
+            "rms": 0.00848936447584449,
+            "original_model_relative": 0.006371615846362344,
+            "off_anchor_down_leakage": 0.018236887223905898
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.022445528311873783,
+            "rms": 0.008238829228377941,
+            "original_model_relative": 0.006431188767726963,
+            "off_anchor_down_leakage": 0.017840092975355798
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.007709852848016563,
+            "rms": 0.002446529023231832,
+            "original_model_relative": 0.015298045642890664,
+            "off_anchor_down_leakage": 0.003510942590355266
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.004289019593233134,
+            "rms": 0.0018313501193759174,
+            "original_model_relative": 0.01795855974078686,
+            "off_anchor_down_leakage": 0.006050149699791537
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.006227629299224768,
+            "rms": 0.002384953128357108,
+            "original_model_relative": 0.013317541757886945,
+            "off_anchor_down_leakage": 0.003684719522950507
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.002674537929692189,
+            "rms": 0.0011016892241545119,
+            "original_model_relative": 0.033268751518560624,
+            "off_anchor_down_leakage": 0.0035623073480256662
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.003822500564158008,
+            "rms": 0.0014583368231065325,
+            "original_model_relative": 0.012678983718797282,
+            "off_anchor_down_leakage": 0.02798263861391177
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.006607148927375239,
+            "rms": 0.002389376056931403,
+            "original_model_relative": 0.019460004971410476,
+            "off_anchor_down_leakage": 0.00913566832975773
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.004456262547698209,
+            "rms": 0.0016443766778740463,
+            "original_model_relative": 0.025415524463021682,
+            "off_anchor_down_leakage": 0.004292482547944658
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.0049780084760343846,
+            "rms": 0.0015340234098738335,
+            "original_model_relative": 0.022537511454242824,
+            "off_anchor_down_leakage": 0.0029433698821966304
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.006314344408147821,
+            "rms": 0.002529194739159984,
+            "original_model_relative": 0.016319385522700562,
+            "off_anchor_down_leakage": 0.005304215227392143
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.004549198927901649,
+            "rms": 0.0015993714713198662,
+            "original_model_relative": 0.015127641362372587,
+            "off_anchor_down_leakage": 0.0033253411230523625
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 17,
+        "maximum_absolute": 0.04134089590173647,
+        "aggregate_original_model_relative": 0.011279746276553142,
+        "maximum_original_model_relative": 0.03584410290743189,
+        "maximum_off_anchor_down_leakage": 0.03586467197795488,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.04134089590173647,
+            "rms": 0.010901753715391446,
+            "original_model_relative": 0.01575964277341393,
+            "off_anchor_down_leakage": 0.01887585764752576
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.01397244160713664,
+            "rms": 0.0045409786332906744,
+            "original_model_relative": 0.01926890366437341,
+            "off_anchor_down_leakage": 0.008843817904329802
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.031221746392583793,
+            "rms": 0.013586957726976226,
+            "original_model_relative": 0.009237689156099006,
+            "off_anchor_down_leakage": 0.034331243708171096
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.033147754246544925,
+            "rms": 0.014304405234795335,
+            "original_model_relative": 0.009427975674137043,
+            "off_anchor_down_leakage": 0.035536638955893006
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.03283818451884446,
+            "rms": 0.014099242008515424,
+            "original_model_relative": 0.009523835684578952,
+            "off_anchor_down_leakage": 0.035694616583451556
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.03241541553783378,
+            "rms": 0.013813622781118256,
+            "original_model_relative": 0.009637922382228077,
+            "off_anchor_down_leakage": 0.03586467197795488
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.012929295149318686,
+            "rms": 0.004507137342346016,
+            "original_model_relative": 0.023866646089200458,
+            "off_anchor_down_leakage": 0.01018548229272797
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.008492944681772582,
+            "rms": 0.0036799558571306776,
+            "original_model_relative": 0.023985984368102623,
+            "off_anchor_down_leakage": 0.010062448617266665
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.014077204744629368,
+            "rms": 0.004304095390245977,
+            "original_model_relative": 0.017684799803382452,
+            "off_anchor_down_leakage": 0.01099234125123903
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.006726155751806087,
+            "rms": 0.002353143242106475,
+            "original_model_relative": 0.03498299590557378,
+            "off_anchor_down_leakage": 0.009262490710112677
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.00894238371571579,
+            "rms": 0.0030264990232805526,
+            "original_model_relative": 0.018017030593502372,
+            "off_anchor_down_leakage": 0.00788762023453388
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.021787998371867207,
+            "rms": 0.00650079733760592,
+            "original_model_relative": 0.030456019144431586,
+            "off_anchor_down_leakage": 0.02294769061522342
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.008190731725156747,
+            "rms": 0.0033812009907908673,
+            "original_model_relative": 0.03584410290743189,
+            "off_anchor_down_leakage": 0.011494525890517082
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.008703757073439886,
+            "rms": 0.00368831349959988,
+            "original_model_relative": 0.03107376940333477,
+            "off_anchor_down_leakage": 0.005484984961341437
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.012790374284793002,
+            "rms": 0.0047955160848761474,
+            "original_model_relative": 0.020059396141919126,
+            "off_anchor_down_leakage": 0.011137268765513682
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.009671487971201487,
+            "rms": 0.0038178349547562354,
+            "original_model_relative": 0.024319907914944445,
+            "off_anchor_down_leakage": 0.01028257485748937
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 18,
+        "maximum_absolute": 0.1441351490308833,
+        "aggregate_original_model_relative": 0.029839158844830238,
+        "maximum_original_model_relative": 0.08072580856579767,
+        "maximum_off_anchor_down_leakage": 0.0949858759520112,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.13036360571169814,
+            "rms": 0.03264147128579441,
+            "original_model_relative": 0.04512540028564464,
+            "off_anchor_down_leakage": 0.04671720213441399
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.042979224410750416,
+            "rms": 0.012668534426650198,
+            "original_model_relative": 0.04788713160197685,
+            "off_anchor_down_leakage": 0.020944241704214953
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.1376461843043182,
+            "rms": 0.04064157963078188,
+            "original_model_relative": 0.026434617610083606,
+            "off_anchor_down_leakage": 0.09035965665508454
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.1441351490308833,
+            "rms": 0.04260495494514572,
+            "original_model_relative": 0.026392282046955946,
+            "off_anchor_down_leakage": 0.0949858759520112
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.13743868499999845,
+            "rms": 0.041714182591680866,
+            "original_model_relative": 0.026574240009882382,
+            "off_anchor_down_leakage": 0.0916229881656025
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.13078231048512734,
+            "rms": 0.0406337010238186,
+            "original_model_relative": 0.02679096816084056,
+            "off_anchor_down_leakage": 0.08845110497179562
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.03135995460967448,
+            "rms": 0.013421167651720628,
+            "original_model_relative": 0.049298801244851496,
+            "off_anchor_down_leakage": 0.018671360448905775
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.032743013592560544,
+            "rms": 0.010315033061346708,
+            "original_model_relative": 0.04760454944875737,
+            "off_anchor_down_leakage": 0.03659397777261608
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.03264308830060603,
+            "rms": 0.01187801159006608,
+            "original_model_relative": 0.036847129702794655,
+            "off_anchor_down_leakage": 0.024773582358622582
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.025328000365230183,
+            "rms": 0.007619613011101002,
+            "original_model_relative": 0.061359029238536075,
+            "off_anchor_down_leakage": 0.01651049176669427
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.018432701744391197,
+            "rms": 0.007684675833388425,
+            "original_model_relative": 0.03748484305755749,
+            "off_anchor_down_leakage": 0.01688200857889363
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.10504225060563167,
+            "rms": 0.020611722893516926,
+            "original_model_relative": 0.08072580856579767,
+            "off_anchor_down_leakage": 0.04727044619603202
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.0191476357424558,
+            "rms": 0.009113480197514748,
+            "original_model_relative": 0.06096335403489427,
+            "off_anchor_down_leakage": 0.01846905145181923
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.026013575652825627,
+            "rms": 0.008285708871794228,
+            "original_model_relative": 0.044280198055591045,
+            "off_anchor_down_leakage": 0.02739209310234013
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.03938973833494813,
+            "rms": 0.015252703316312755,
+            "original_model_relative": 0.04995288657072257,
+            "off_anchor_down_leakage": 0.022961216655338016
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.01859011278507272,
+            "rms": 0.0084999136993764,
+            "original_model_relative": 0.0432178404681279,
+            "off_anchor_down_leakage": 0.01646838180918052
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 19,
+        "maximum_absolute": 0.5659318034175957,
+        "aggregate_original_model_relative": 0.09178823619001994,
+        "maximum_original_model_relative": 0.1676722819620401,
+        "maximum_off_anchor_down_leakage": 0.2858068624811134,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.5659318034175957,
+            "rms": 0.10421874873028818,
+            "original_model_relative": 0.14031819671539505,
+            "off_anchor_down_leakage": 0.15669267518577235
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.1040733015345045,
+            "rms": 0.03662697384248383,
+            "original_model_relative": 0.1248624477477904,
+            "off_anchor_down_leakage": 0.05440848307985149
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.2963891290440879,
+            "rms": 0.13025433215481075,
+            "original_model_relative": 0.08454064056461448,
+            "off_anchor_down_leakage": 0.271971012245599
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.30972360402716204,
+            "rms": 0.13661971516155966,
+            "original_model_relative": 0.084802324718398,
+            "off_anchor_down_leakage": 0.2858068624811134
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.30108798442011586,
+            "rms": 0.13405965198798378,
+            "original_model_relative": 0.08544320677455361,
+            "off_anchor_down_leakage": 0.27713636912598083
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.29329378819609986,
+            "rms": 0.13023822847110708,
+            "original_model_relative": 0.08569418485972406,
+            "off_anchor_down_leakage": 0.2679808386845272
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.09669432621482846,
+            "rms": 0.03184168268395914,
+            "original_model_relative": 0.11225508476822857,
+            "off_anchor_down_leakage": 0.052209031274178135
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.1320377762238822,
+            "rms": 0.03241829745245823,
+            "original_model_relative": 0.1413224448214875,
+            "off_anchor_down_leakage": 0.06495879231815027
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.07713133703025857,
+            "rms": 0.030807676064097452,
+            "original_model_relative": 0.09391985374716175,
+            "off_anchor_down_leakage": 0.06519847768371428
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.0581711562959626,
+            "rms": 0.02155176163850272,
+            "original_model_relative": 0.1676722819620401,
+            "off_anchor_down_leakage": 0.035105173168406514
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.060216489743716975,
+            "rms": 0.01981934889525572,
+            "original_model_relative": 0.09403524323671131,
+            "off_anchor_down_leakage": 0.042083887966242794
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.13629440558338177,
+            "rms": 0.04279429063856974,
+            "original_model_relative": 0.165453669298842,
+            "off_anchor_down_leakage": 0.10143275913214159
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.08396593509300207,
+            "rms": 0.025790183970399446,
+            "original_model_relative": 0.1527026291282789,
+            "off_anchor_down_leakage": 0.04134768517211905
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.07013283472934806,
+            "rms": 0.023460040085838366,
+            "original_model_relative": 0.125137129738335,
+            "off_anchor_down_leakage": 0.04042162690641016
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.11750915502616882,
+            "rms": 0.03860147480294276,
+            "original_model_relative": 0.12602463735275035,
+            "off_anchor_down_leakage": 0.0675002887751783
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.10478128209487918,
+            "rms": 0.02942587388842876,
+            "original_model_relative": 0.1354618535191742,
+            "off_anchor_down_leakage": 0.0398167550719633
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 20,
+        "maximum_absolute": 1.182253663515147,
+        "aggregate_original_model_relative": 0.22432348378003925,
+        "maximum_original_model_relative": 0.5882905505311355,
+        "maximum_off_anchor_down_leakage": 0.7054824687453767,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 1.182253663515147,
+            "rms": 0.2958983350727483,
+            "original_model_relative": 0.3973040635758363,
+            "off_anchor_down_leakage": 0.2184978135596272
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.391758308453208,
+            "rms": 0.10644194099701482,
+            "original_model_relative": 0.3614817161012136,
+            "off_anchor_down_leakage": 0.10329182753056178
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.7435372213765553,
+            "rms": 0.29941397640085027,
+            "original_model_relative": 0.1951654840942872,
+            "off_anchor_down_leakage": 0.6643089663449149
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.7787886781757802,
+            "rms": 0.3125844271202554,
+            "original_model_relative": 0.19513666234527358,
+            "off_anchor_down_leakage": 0.7054824687453767
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.7912192876698771,
+            "rms": 0.30762843232602777,
+            "original_model_relative": 0.1971025177140768,
+            "off_anchor_down_leakage": 0.6900411364003142
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.7927768438723175,
+            "rms": 0.3011872811849271,
+            "original_model_relative": 0.19922385594701864,
+            "off_anchor_down_leakage": 0.6743440061438237
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.3319588067911949,
+            "rms": 0.08937466590802139,
+            "original_model_relative": 0.3138724617616832,
+            "off_anchor_down_leakage": 0.09926187469042545
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.2295635068598017,
+            "rms": 0.0841962537687731,
+            "original_model_relative": 0.35939122266779694,
+            "off_anchor_down_leakage": 0.09937781272029023
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.2448115405275827,
+            "rms": 0.08072493498479746,
+            "original_model_relative": 0.24246569041837868,
+            "off_anchor_down_leakage": 0.12657733145525032
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.13739674973095,
+            "rms": 0.057740032003450195,
+            "original_model_relative": 0.4456908058974948,
+            "off_anchor_down_leakage": 0.0949187822360925
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.14204561237199287,
+            "rms": 0.05355664235584578,
+            "original_model_relative": 0.2521980712910457,
+            "off_anchor_down_leakage": 0.09112835564802334
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.604760618068664,
+            "rms": 0.15618365434519182,
+            "original_model_relative": 0.5882905505311355,
+            "off_anchor_down_leakage": 0.1317782523672445
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.19444392382836811,
+            "rms": 0.0741068859055026,
+            "original_model_relative": 0.43762868254021187,
+            "off_anchor_down_leakage": 0.07985307590492925
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.159808016425032,
+            "rms": 0.05785977277650916,
+            "original_model_relative": 0.30262556538868673,
+            "off_anchor_down_leakage": 0.0688223313980487
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.20890543015363022,
+            "rms": 0.09063518643386347,
+            "original_model_relative": 0.28780187047361366,
+            "off_anchor_down_leakage": 0.1018677389234292
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.21484153382237464,
+            "rms": 0.08356872490333321,
+            "original_model_relative": 0.3863686666694379,
+            "off_anchor_down_leakage": 0.07864966745390677
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 21,
+        "maximum_absolute": 1.923213587053352,
+        "aggregate_original_model_relative": 0.49763629089147504,
+        "maximum_original_model_relative": 1.0560882763119916,
+        "maximum_off_anchor_down_leakage": 1.1175645420437208,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 1.923213587053352,
+            "rms": 0.5447699858154387,
+            "original_model_relative": 0.7312836302238808,
+            "off_anchor_down_leakage": 0.28401035799890373
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.5277756107270917,
+            "rms": 0.1990277297558545,
+            "original_model_relative": 0.6774734472369499,
+            "off_anchor_down_leakage": 0.24134662096986512
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 1.829598639952901,
+            "rms": 0.6974302378108354,
+            "original_model_relative": 0.45475243864863335,
+            "off_anchor_down_leakage": 1.0624627353816019
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 1.9047327089886426,
+            "rms": 0.7334315173119603,
+            "original_model_relative": 0.45811165112519686,
+            "off_anchor_down_leakage": 1.1175645420437208
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 1.8253174611669785,
+            "rms": 0.7143764322506803,
+            "original_model_relative": 0.457783191560044,
+            "off_anchor_down_leakage": 1.0850009853042697
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 1.7178472907280637,
+            "rms": 0.6908254052619975,
+            "original_model_relative": 0.45689867361938663,
+            "off_anchor_down_leakage": 1.0568093759304864
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.6417867427836071,
+            "rms": 0.18555135591285507,
+            "original_model_relative": 0.6518017467526835,
+            "off_anchor_down_leakage": 0.19490827167592198
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.4321921637586107,
+            "rms": 0.15607399238168387,
+            "original_model_relative": 0.6707276954382421,
+            "off_anchor_down_leakage": 0.19788932165604492
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.4765773387791087,
+            "rms": 0.19519056437421034,
+            "original_model_relative": 0.5930235893247838,
+            "off_anchor_down_leakage": 0.19144106346278714
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.26873649497746055,
+            "rms": 0.10828154135497912,
+            "original_model_relative": 0.8352026197410956,
+            "off_anchor_down_leakage": 0.19000301721316518
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.38699721667956777,
+            "rms": 0.13842869342797606,
+            "original_model_relative": 0.650862483447248,
+            "off_anchor_down_leakage": 0.14660214831332283
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.7704132769167722,
+            "rms": 0.2805367284751148,
+            "original_model_relative": 1.0560882763119916,
+            "off_anchor_down_leakage": 0.16145392202031122
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.321573905477507,
+            "rms": 0.14317295948447337,
+            "original_model_relative": 0.8476682935181977,
+            "off_anchor_down_leakage": 0.1700768129907411
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.35076997070159216,
+            "rms": 0.13321642122200758,
+            "original_model_relative": 0.6939439116789379,
+            "off_anchor_down_leakage": 0.11069223301865067
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 1.0592632735480971,
+            "rms": 0.2680865467306229,
+            "original_model_relative": 0.856772737180464,
+            "off_anchor_down_leakage": 0.19815257930281802
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.41860409825979206,
+            "rms": 0.16626486401702886,
+            "original_model_relative": 0.7664710837428084,
+            "off_anchor_down_leakage": 0.15054199635379184
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 22,
+        "maximum_absolute": 4.387817174277226,
+        "aggregate_original_model_relative": 0.9814593027624465,
+        "maximum_original_model_relative": 1.0431842011249608,
+        "maximum_off_anchor_down_leakage": 0.39885624406562215,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 2.585233250223871,
+            "rms": 0.706368705298007,
+            "original_model_relative": 0.9490898079812714,
+            "off_anchor_down_leakage": 0.17093122055045623
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 1.5072595513117157,
+            "rms": 0.298209355314006,
+            "original_model_relative": 1.0092711152029397,
+            "off_anchor_down_leakage": 0.1069130847604739
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 4.222982133090406,
+            "rms": 1.5049065339074896,
+            "original_model_relative": 0.9805541359764322,
+            "off_anchor_down_leakage": 0.37450727930902594
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 4.387817174277226,
+            "rms": 1.5730094777327668,
+            "original_model_relative": 0.9816032265027865,
+            "off_anchor_down_leakage": 0.39885624406562215
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 4.276110757937678,
+            "rms": 1.5357871865373334,
+            "original_model_relative": 0.9833318163726943,
+            "off_anchor_down_leakage": 0.38250204505821145
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 4.100034778342384,
+            "rms": 1.4885979637980737,
+            "original_model_relative": 0.98380738598416,
+            "off_anchor_down_leakage": 0.3657084950290245
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 1.5239259196264878,
+            "rms": 0.2866719836695951,
+            "original_model_relative": 1.0052009260189765,
+            "off_anchor_down_leakage": 0.08368625621266243
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.6552264053525367,
+            "rms": 0.23821660698418423,
+            "original_model_relative": 1.0227882498252325,
+            "off_anchor_down_leakage": 0.12193744181005878
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.999955396529475,
+            "rms": 0.30457819804545955,
+            "original_model_relative": 0.9254101474264944,
+            "off_anchor_down_leakage": 0.17133033467807093
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.31182394624192133,
+            "rms": 0.12376397246714921,
+            "original_model_relative": 0.9499156084349091,
+            "off_anchor_down_leakage": 0.058814078161089495
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 1.0217874228109114,
+            "rms": 0.22191997172405706,
+            "original_model_relative": 1.0431842011249608,
+            "off_anchor_down_leakage": 0.06879361277288912
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.8473189427819202,
+            "rms": 0.2612827488308293,
+            "original_model_relative": 0.9851327104590129,
+            "off_anchor_down_leakage": 0.12272966390541751
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.6030903159369023,
+            "rms": 0.17600725121857488,
+            "original_model_relative": 1.0403634766252379,
+            "off_anchor_down_leakage": 0.09071340675028594
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.5376978439356639,
+            "rms": 0.18788728311967098,
+            "original_model_relative": 0.9757398805507088,
+            "off_anchor_down_leakage": 0.06885140618588308
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 1.5638617362050145,
+            "rms": 0.31564578320438846,
+            "original_model_relative": 1.005656044814935,
+            "off_anchor_down_leakage": 0.10339655096579019
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.5299063556844229,
+            "rms": 0.22198303716741338,
+            "original_model_relative": 1.0233189074047093,
+            "off_anchor_down_leakage": 0.0686850687175455
+          }
+        ]
+      }
+    ],
+    "factored": [
+      {
+        "log2_scatter_scale": 10,
+        "maximum_absolute": 0.5226946807746803,
+        "aggregate_original_model_relative": 0.1424934873368629,
+        "maximum_original_model_relative": 0.15777028243071287,
+        "maximum_off_anchor_down_leakage": 0.00022651757981901623,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.2463347633678754,
+            "rms": 0.11019628559552425,
+            "original_model_relative": 0.14852716910888275,
+            "off_anchor_down_leakage": 0.00011876650896433053
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.12009608687967416,
+            "rms": 0.0441485912192367,
+            "original_model_relative": 0.15006768657362063,
+            "off_anchor_down_leakage": 6.477801878728883e-05
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.4947686806174524,
+            "rms": 0.21725463356038532,
+            "original_model_relative": 0.14166446921988568,
+            "off_anchor_down_leakage": 0.0002179581006694401
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.5226946807746803,
+            "rms": 0.2275618339756869,
+            "original_model_relative": 0.14207480464525507,
+            "off_anchor_down_leakage": 0.00022651757981901623
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.5062895184211433,
+            "rms": 0.2218307472421762,
+            "original_model_relative": 0.14208037499195192,
+            "off_anchor_down_leakage": 0.00022458296978234912
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.5011563875181275,
+            "rms": 0.21479983788407933,
+            "original_model_relative": 0.1419654103064812,
+            "off_anchor_down_leakage": 0.00021836298834187437
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.09403737449328509,
+            "rms": 0.038958372449721876,
+            "original_model_relative": 0.136874219522156,
+            "off_anchor_down_leakage": 5.1441243002868225e-05
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.07709789160413238,
+            "rms": 0.028460891149013384,
+            "original_model_relative": 0.12407697076259551,
+            "off_anchor_down_leakage": 6.277949432045199e-05
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.1380057218675555,
+            "rms": 0.04868476177100025,
+            "original_model_relative": 0.14742897527586118,
+            "off_anchor_down_leakage": 6.686658403081136e-05
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.05548712498527998,
+            "rms": 0.01957909172102356,
+            "original_model_relative": 0.1542110730431981,
+            "off_anchor_down_leakage": 4.0411289572894726e-05
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.0902481972856537,
+            "rms": 0.030577234121915983,
+            "original_model_relative": 0.14188011731117608,
+            "off_anchor_down_leakage": 5.2189186061256474e-05
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.07683305294834991,
+            "rms": 0.03689731561838308,
+            "original_model_relative": 0.14130428281777313,
+            "off_anchor_down_leakage": 6.601974543191264e-05
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.06162685304126285,
+            "rms": 0.026943654881286843,
+            "original_model_relative": 0.15777028243071287,
+            "off_anchor_down_leakage": 4.752806163470864e-05
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.07928786907000789,
+            "rms": 0.025234188668441907,
+            "original_model_relative": 0.13409022644672663,
+            "off_anchor_down_leakage": 3.786374809508999e-05
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.09212455239051368,
+            "rms": 0.04822824531915239,
+            "original_model_relative": 0.15608921646668347,
+            "off_anchor_down_leakage": 7.16130131579932e-05
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.07874263086427574,
+            "rms": 0.032855343372625044,
+            "original_model_relative": 0.15036807217669662,
+            "off_anchor_down_leakage": 6.0673009081549904e-05
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 11,
+        "maximum_absolute": 0.3502936159211608,
+        "aggregate_original_model_relative": 0.07653476734085701,
+        "maximum_original_model_relative": 0.07940923490256202,
+        "maximum_off_anchor_down_leakage": 0.00046230321196337985,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.16149431756717192,
+            "rms": 0.05574343491413861,
+            "original_model_relative": 0.07527836448840772,
+            "off_anchor_down_leakage": 0.0002578187938850588
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.04965087805585425,
+            "rms": 0.021992473487216824,
+            "original_model_relative": 0.07818008579803254,
+            "off_anchor_down_leakage": 0.00011579913533008939
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.33189957100121203,
+            "rms": 0.11743539901177931,
+            "original_model_relative": 0.07689401501296986,
+            "off_anchor_down_leakage": 0.0004365342838945232
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.3502936159211608,
+            "rms": 0.12281876843225455,
+            "original_model_relative": 0.0770988280509655,
+            "off_anchor_down_leakage": 0.00046230321196337985
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.34262207081781265,
+            "rms": 0.1195427019074184,
+            "original_model_relative": 0.07695341774752405,
+            "off_anchor_down_leakage": 0.00044428869066344623
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.32956718976067134,
+            "rms": 0.1155821444782981,
+            "original_model_relative": 0.07678153648906365,
+            "off_anchor_down_leakage": 0.0004247738066178987
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.05093001944170383,
+            "rms": 0.021595541206578615,
+            "original_model_relative": 0.0779375670762146,
+            "off_anchor_down_leakage": 0.0001438818192090261
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.0459418975088805,
+            "rms": 0.017597882757127693,
+            "original_model_relative": 0.07678013128408002,
+            "off_anchor_down_leakage": 0.00014386030609196647
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.04715900953321943,
+            "rms": 0.020605531218217232,
+            "original_model_relative": 0.0618475505350365,
+            "off_anchor_down_leakage": 0.00011801520105693735
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.021853720084718503,
+            "rms": 0.009096890709216814,
+            "original_model_relative": 0.07381459147664213,
+            "off_anchor_down_leakage": 0.00011601448692595594
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.034057582853072865,
+            "rms": 0.013011071206941768,
+            "original_model_relative": 0.05939111007565781,
+            "off_anchor_down_leakage": 9.161328936625613e-05
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.04065844239341329,
+            "rms": 0.015982796282686795,
+            "original_model_relative": 0.06332108593903878,
+            "off_anchor_down_leakage": 0.000136925793796258
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.030217089476878317,
+            "rms": 0.010975243673266816,
+            "original_model_relative": 0.06857849344822725,
+            "off_anchor_down_leakage": 9.570608316061667e-05
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.038842199833683505,
+            "rms": 0.015299763374301114,
+            "original_model_relative": 0.07940923490256202,
+            "off_anchor_down_leakage": 9.687798019520761e-05
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.06208835236228115,
+            "rms": 0.02358775682648225,
+            "original_model_relative": 0.07372519337919739,
+            "off_anchor_down_leakage": 0.00013966017478838776
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.03442727102977812,
+            "rms": 0.015975526103202763,
+            "original_model_relative": 0.07520330849566646,
+            "off_anchor_down_leakage": 9.138480201448265e-05
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 12,
+        "maximum_absolute": 0.12370043944893516,
+        "aggregate_original_model_relative": 0.03288398235963183,
+        "maximum_original_model_relative": 0.04804117663200911,
+        "maximum_off_anchor_down_leakage": 0.0008918084303396413,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.056937229905114184,
+            "rms": 0.028141791565967477,
+            "original_model_relative": 0.03837829573757355,
+            "off_anchor_down_leakage": 0.0004677785149373521
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.020046360832025035,
+            "rms": 0.009780447825711544,
+            "original_model_relative": 0.03730875458987403,
+            "off_anchor_down_leakage": 0.0003265261622869943
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.11895790503416048,
+            "rms": 0.049988191626358036,
+            "original_model_relative": 0.0322038040097842,
+            "off_anchor_down_leakage": 0.0008531020403826266
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.12370043944893516,
+            "rms": 0.052316023253898836,
+            "original_model_relative": 0.032168180266408004,
+            "off_anchor_down_leakage": 0.0008918084303396413
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.12000975658922797,
+            "rms": 0.05085665302557879,
+            "original_model_relative": 0.032112101630757374,
+            "off_anchor_down_leakage": 0.0008421936999336337
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.11520896399602476,
+            "rms": 0.04916970330906272,
+            "original_model_relative": 0.03206383928987321,
+            "off_anchor_down_leakage": 0.0008164654067690093
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.025645819898073963,
+            "rms": 0.009697992104887017,
+            "original_model_relative": 0.035320075031981576,
+            "off_anchor_down_leakage": 0.00021858050230389294
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.028621425674547354,
+            "rms": 0.009263903800016935,
+            "original_model_relative": 0.042178125909365746,
+            "off_anchor_down_leakage": 0.0002044943529329319
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.022529488479753335,
+            "rms": 0.009237401462300945,
+            "original_model_relative": 0.02744050740393304,
+            "off_anchor_down_leakage": 0.0002706354675640455
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.01568467940806846,
+            "rms": 0.0047743758529749285,
+            "original_model_relative": 0.04592961974144999,
+            "off_anchor_down_leakage": 0.00017232250035071584
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.017546776284533994,
+            "rms": 0.00673013402515444,
+            "original_model_relative": 0.03569664323153917,
+            "off_anchor_down_leakage": 0.00020537037595676685
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.02367901439107834,
+            "rms": 0.009443296650542377,
+            "original_model_relative": 0.03920004424622032,
+            "off_anchor_down_leakage": 0.0002581029996524128
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.01322506550778528,
+            "rms": 0.0058188835781732865,
+            "original_model_relative": 0.04261783071362613,
+            "off_anchor_down_leakage": 0.00023350284579121524
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.020023903612171157,
+            "rms": 0.008089349398743242,
+            "original_model_relative": 0.04804117663200911,
+            "off_anchor_down_leakage": 0.0001608377898341635
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.029381260006007714,
+            "rms": 0.011323315407333714,
+            "original_model_relative": 0.03975898006333777,
+            "off_anchor_down_leakage": 0.00029040132605102946
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.01860883608489719,
+            "rms": 0.008296852787247193,
+            "original_model_relative": 0.04322882216822965,
+            "off_anchor_down_leakage": 0.00023990854368701616
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 13,
+        "maximum_absolute": 0.07039267145219918,
+        "aggregate_original_model_relative": 0.017373983040363035,
+        "maximum_original_model_relative": 0.03871005489228336,
+        "maximum_off_anchor_down_leakage": 0.0020137271432576357,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.029756769847604905,
+            "rms": 0.011572339382001327,
+            "original_model_relative": 0.016118605698438357,
+            "off_anchor_down_leakage": 0.0010074924689550948
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.015389194272886084,
+            "rms": 0.006315366959629919,
+            "original_model_relative": 0.02331493257072424,
+            "off_anchor_down_leakage": 0.0006272434448555466
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.06786001761893923,
+            "rms": 0.025848145450278387,
+            "original_model_relative": 0.016820395068483946,
+            "off_anchor_down_leakage": 0.0019038701233794746
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.07039267145219918,
+            "rms": 0.02702480291904656,
+            "original_model_relative": 0.016798334101219004,
+            "off_anchor_down_leakage": 0.0020137271432576357
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.06772218700514321,
+            "rms": 0.026362712409052618,
+            "original_model_relative": 0.01685004322876789,
+            "off_anchor_down_leakage": 0.0019353765562343838
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.06369384154907864,
+            "rms": 0.025562322719034164,
+            "original_model_relative": 0.016875266877310884,
+            "off_anchor_down_leakage": 0.0018548455523734219
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.012822361614576096,
+            "rms": 0.005298021902103066,
+            "original_model_relative": 0.022878619142587275,
+            "off_anchor_down_leakage": 0.0005189972840213438
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.012698822045957008,
+            "rms": 0.004702643780825284,
+            "original_model_relative": 0.02580754749367913,
+            "off_anchor_down_leakage": 0.0004033474540203437
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.014569607135503038,
+            "rms": 0.005807036917678245,
+            "original_model_relative": 0.022046657713639246,
+            "off_anchor_down_leakage": 0.000780700606025683
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.00617370159733055,
+            "rms": 0.0023756889190957604,
+            "original_model_relative": 0.03871005489228336,
+            "off_anchor_down_leakage": 0.0003718030332935652
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.009506817142809057,
+            "rms": 0.0036097595805256776,
+            "original_model_relative": 0.019862913945133943,
+            "off_anchor_down_leakage": 0.0005519539888108548
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.011686675378281887,
+            "rms": 0.0050337929066088015,
+            "original_model_relative": 0.028189057983934198,
+            "off_anchor_down_leakage": 0.0010774159426098426
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.005583418444392113,
+            "rms": 0.00276028494785498,
+            "original_model_relative": 0.0281922936254471,
+            "off_anchor_down_leakage": 0.00036790870831849957
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.009368394908323863,
+            "rms": 0.0037000170830879665,
+            "original_model_relative": 0.03052392005424291,
+            "off_anchor_down_leakage": 0.00034864975134238336
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.017124569566771754,
+            "rms": 0.005562623098155032,
+            "original_model_relative": 0.02201301295942184,
+            "off_anchor_down_leakage": 0.0005079831653401001
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.008250144885787056,
+            "rms": 0.003419946377314884,
+            "original_model_relative": 0.021646908203836798,
+            "off_anchor_down_leakage": 0.0003910279899467463
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 14,
+        "maximum_absolute": 0.035238499441408,
+        "aggregate_original_model_relative": 0.010645776835885148,
+        "maximum_original_model_relative": 0.033334678695574695,
+        "maximum_off_anchor_down_leakage": 0.003889451363746788,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.022760939355946364,
+            "rms": 0.008844764584848723,
+            "original_model_relative": 0.013193114327490582,
+            "off_anchor_down_leakage": 0.003889451363746788
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.010304904298434059,
+            "rms": 0.0035213418104132594,
+            "original_model_relative": 0.018567374957688235,
+            "off_anchor_down_leakage": 0.0010790553501633425
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.033186550982944985,
+            "rms": 0.015249319885645509,
+            "original_model_relative": 0.009579979355594848,
+            "off_anchor_down_leakage": 0.0032240620070397305
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.035238499441408,
+            "rms": 0.015979941724855225,
+            "original_model_relative": 0.009627869744681218,
+            "off_anchor_down_leakage": 0.003374633462163923
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.0343817755618117,
+            "rms": 0.015573785922039833,
+            "original_model_relative": 0.009695562870234561,
+            "off_anchor_down_leakage": 0.0032218827758467893
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.03287389549751771,
+            "rms": 0.015039310633296322,
+            "original_model_relative": 0.00970742145464826,
+            "off_anchor_down_leakage": 0.0030782993373235667
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.005816349133102163,
+            "rms": 0.0029699721465000503,
+            "original_model_relative": 0.017079170922284684,
+            "off_anchor_down_leakage": 0.000864667645003551
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.008521139280776885,
+            "rms": 0.0030433792412067878,
+            "original_model_relative": 0.019462718593933122,
+            "off_anchor_down_leakage": 0.0012028669330715527
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.011163207744006406,
+            "rms": 0.004176190293692273,
+            "original_model_relative": 0.015280413143589818,
+            "off_anchor_down_leakage": 0.0012845992730030052
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.004253228195416646,
+            "rms": 0.0018936979396652967,
+            "original_model_relative": 0.033334678695574695,
+            "off_anchor_down_leakage": 0.0007419746015676565
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.00801029974241976,
+            "rms": 0.002287178274695083,
+            "original_model_relative": 0.015470912854381964,
+            "off_anchor_down_leakage": 0.001906476698879752
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.008665151386792254,
+            "rms": 0.002698721748913177,
+            "original_model_relative": 0.02010768030962684,
+            "off_anchor_down_leakage": 0.0009762739202116874
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.005376865014018899,
+            "rms": 0.0021446512429514376,
+            "original_model_relative": 0.025794364369527277,
+            "off_anchor_down_leakage": 0.0009123968052888707
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.006858772329064594,
+            "rms": 0.002328682738190137,
+            "original_model_relative": 0.022584545711028987,
+            "off_anchor_down_leakage": 0.000736530657504889
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.008762939402622266,
+            "rms": 0.003003210101775281,
+            "original_model_relative": 0.01737330876093834,
+            "off_anchor_down_leakage": 0.0011811521152623866
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.006654089444089406,
+            "rms": 0.0024969580446268266,
+            "original_model_relative": 0.016431978475254107,
+            "off_anchor_down_leakage": 0.0026930230070582968
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 15,
+        "maximum_absolute": 0.029212157307459075,
+        "aggregate_original_model_relative": 0.010615070375039917,
+        "maximum_original_model_relative": 0.045935036025016786,
+        "maximum_off_anchor_down_leakage": 0.010587647342123179,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.017264339363115527,
+            "rms": 0.006123105489851633,
+            "original_model_relative": 0.010292149353560686,
+            "off_anchor_down_leakage": 0.00601069233440942
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.014121329502688185,
+            "rms": 0.004823709136357466,
+            "original_model_relative": 0.01890467786692828,
+            "off_anchor_down_leakage": 0.0029873322202170266
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.02716523906551971,
+            "rms": 0.012596259747559553,
+            "original_model_relative": 0.009218207411351237,
+            "off_anchor_down_leakage": 0.0070650631052498625
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.029078731639602395,
+            "rms": 0.013239002359657234,
+            "original_model_relative": 0.009468543521490347,
+            "off_anchor_down_leakage": 0.007407615447888527
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.029212157307459075,
+            "rms": 0.012756314913914662,
+            "original_model_relative": 0.00936139324752551,
+            "off_anchor_down_leakage": 0.007191881073039239
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.028626821445720152,
+            "rms": 0.0123090758242327,
+            "original_model_relative": 0.00932245584722203,
+            "off_anchor_down_leakage": 0.007078067190526784
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.009140634453850743,
+            "rms": 0.0029697486390057527,
+            "original_model_relative": 0.017043560187155388,
+            "off_anchor_down_leakage": 0.002080858924962176
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.008447154204091617,
+            "rms": 0.0037654628313321657,
+            "original_model_relative": 0.0254790461363799,
+            "off_anchor_down_leakage": 0.0031211793045638233
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.012319485568346944,
+            "rms": 0.004125952023649064,
+            "original_model_relative": 0.018270379249210978,
+            "off_anchor_down_leakage": 0.002029558218463106
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.012197693114321506,
+            "rms": 0.004088280663204208,
+            "original_model_relative": 0.045935036025016786,
+            "off_anchor_down_leakage": 0.0013883931556740977
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.008674958573812938,
+            "rms": 0.003123421978732688,
+            "original_model_relative": 0.01754309362468897,
+            "off_anchor_down_leakage": 0.010587647342123179
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.010092530395624216,
+            "rms": 0.004444775822404338,
+            "original_model_relative": 0.022793408912012623,
+            "off_anchor_down_leakage": 0.0046647349316589455
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.008534820100061291,
+            "rms": 0.003495332002191033,
+            "original_model_relative": 0.03427028989125925,
+            "off_anchor_down_leakage": 0.003026195820900808
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.007877351913243513,
+            "rms": 0.0035004906970565906,
+            "original_model_relative": 0.023672233812483148,
+            "off_anchor_down_leakage": 0.003615229878698101
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.009682412012805564,
+            "rms": 0.004074856267618197,
+            "original_model_relative": 0.018345137392766907,
+            "off_anchor_down_leakage": 0.004878686253633293
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.009889585725269087,
+            "rms": 0.00340147161895931,
+            "original_model_relative": 0.022747742147099986,
+            "off_anchor_down_leakage": 0.0028771779700805665
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 16,
+        "maximum_absolute": 0.08855332131688654,
+        "aggregate_original_model_relative": 0.01998677078587259,
+        "maximum_original_model_relative": 0.054684597138290346,
+        "maximum_off_anchor_down_leakage": 0.02798263861391177,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.03321593817821922,
+            "rms": 0.01319709745582682,
+            "original_model_relative": 0.019428690448444016,
+            "off_anchor_down_leakage": 0.009465245930571069
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.019587869025853702,
+            "rms": 0.008279764406183335,
+            "original_model_relative": 0.03017546983706246,
+            "off_anchor_down_leakage": 0.003480911792050286
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.08590622159215622,
+            "rms": 0.02846101816834997,
+            "original_model_relative": 0.018560808144274844,
+            "off_anchor_down_leakage": 0.01761572470904778
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.08855332131688654,
+            "rms": 0.0298476286639843,
+            "original_model_relative": 0.01862694300972777,
+            "off_anchor_down_leakage": 0.018837846497558174
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.08619923425113352,
+            "rms": 0.02899318793684884,
+            "original_model_relative": 0.0186332939272701,
+            "off_anchor_down_leakage": 0.018236887223905898
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.0852927914127215,
+            "rms": 0.028187511198239944,
+            "original_model_relative": 0.01879907004661129,
+            "off_anchor_down_leakage": 0.017840092975355798
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.016340003343646693,
+            "rms": 0.0072560163086828776,
+            "original_model_relative": 0.028961818582914568,
+            "off_anchor_down_leakage": 0.003510942590355266
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.0213277070170865,
+            "rms": 0.007412454996339031,
+            "original_model_relative": 0.03932436471734847,
+            "off_anchor_down_leakage": 0.006050149699791537
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.01866909323012156,
+            "rms": 0.008601387692857615,
+            "original_model_relative": 0.025623496943017077,
+            "off_anchor_down_leakage": 0.003684719522950507
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.015555583442731447,
+            "rms": 0.006195890653316819,
+            "original_model_relative": 0.054684597138290346,
+            "off_anchor_down_leakage": 0.0035623073480256662
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.018590336699633177,
+            "rms": 0.00683669153773475,
+            "original_model_relative": 0.03553385693159733,
+            "off_anchor_down_leakage": 0.02798263861391177
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.01801127411599062,
+            "rms": 0.007346093744161573,
+            "original_model_relative": 0.03551564318031411,
+            "off_anchor_down_leakage": 0.00913566832975773
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.018965159178953042,
+            "rms": 0.0074418533576705815,
+            "original_model_relative": 0.051303899020277745,
+            "off_anchor_down_leakage": 0.004292482547944658
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.01658105119176667,
+            "rms": 0.006468135335913344,
+            "original_model_relative": 0.04213143482581477,
+            "off_anchor_down_leakage": 0.0029433698821966304
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.019375771027266175,
+            "rms": 0.007849093047534422,
+            "original_model_relative": 0.02811227685728872,
+            "off_anchor_down_leakage": 0.005304215227392143
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.0185730801091573,
+            "rms": 0.007265329345733886,
+            "original_model_relative": 0.03597814598669859,
+            "off_anchor_down_leakage": 0.0033253411230523625
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 17,
+        "maximum_absolute": 0.13870109794897756,
+        "aggregate_original_model_relative": 0.0361811726562397,
+        "maximum_original_model_relative": 0.10785577744403094,
+        "maximum_off_anchor_down_leakage": 0.03586467197795488,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.07178917706322607,
+            "rms": 0.027493652146530764,
+            "original_model_relative": 0.0370227704885536,
+            "off_anchor_down_leakage": 0.01887585764752576
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.04468236327048687,
+            "rms": 0.016569189387222665,
+            "original_model_relative": 0.05947388296315624,
+            "off_anchor_down_leakage": 0.008843817904329802
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.13125704676935523,
+            "rms": 0.05097071545260299,
+            "original_model_relative": 0.03322665919973245,
+            "off_anchor_down_leakage": 0.034331243708171096
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.137756794695439,
+            "rms": 0.05347963357247264,
+            "original_model_relative": 0.03330112450352931,
+            "off_anchor_down_leakage": 0.035536638955893006
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.13870109794897756,
+            "rms": 0.052380519237598094,
+            "original_model_relative": 0.033451141697232026,
+            "off_anchor_down_leakage": 0.035694616583451556
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.1372007984866459,
+            "rms": 0.05101502523601135,
+            "original_model_relative": 0.03361069339557504,
+            "off_anchor_down_leakage": 0.03586467197795488
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.03199813307881792,
+            "rms": 0.015978823843052853,
+            "original_model_relative": 0.059961933506053916,
+            "off_anchor_down_leakage": 0.01018548229272797
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.03667095356262029,
+            "rms": 0.014599980654481494,
+            "original_model_relative": 0.06457899574391243,
+            "off_anchor_down_leakage": 0.010062448617266665
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.04725960147952484,
+            "rms": 0.017059200976039884,
+            "original_model_relative": 0.054636518532375035,
+            "off_anchor_down_leakage": 0.01099234125123903
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.04174710087241017,
+            "rms": 0.012986485846081336,
+            "original_model_relative": 0.10785577744403094,
+            "off_anchor_down_leakage": 0.009262490710112677
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.03783570284336395,
+            "rms": 0.013022502555946605,
+            "original_model_relative": 0.06141829092573882,
+            "off_anchor_down_leakage": 0.00788762023453388
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.0421215046454336,
+            "rms": 0.016552127233514794,
+            "original_model_relative": 0.0657107284455918,
+            "off_anchor_down_leakage": 0.02294769061522342
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.044498362805850414,
+            "rms": 0.016527816614040198,
+            "original_model_relative": 0.09679256014712238,
+            "off_anchor_down_leakage": 0.011494525890517082
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.03626528036864404,
+            "rms": 0.012956539024937801,
+            "original_model_relative": 0.0705407743773669,
+            "off_anchor_down_leakage": 0.005484984961341437
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.03748880841661527,
+            "rms": 0.014374748027717018,
+            "original_model_relative": 0.048986363028907666,
+            "off_anchor_down_leakage": 0.011137268765513682
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.03760541189012381,
+            "rms": 0.014224648226256076,
+            "original_model_relative": 0.06706914373216925,
+            "off_anchor_down_leakage": 0.01028257485748937
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 18,
+        "maximum_absolute": 0.3749101473230856,
+        "aggregate_original_model_relative": 0.08170276612651116,
+        "maximum_original_model_relative": 0.19388162874863582,
+        "maximum_off_anchor_down_leakage": 0.0949858759520112,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.13225611557797368,
+            "rms": 0.05696683099002777,
+            "original_model_relative": 0.07803838085994831,
+            "off_anchor_down_leakage": 0.04671720213441399
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.07347454921519991,
+            "rms": 0.028745084333359188,
+            "original_model_relative": 0.10242751697610791,
+            "off_anchor_down_leakage": 0.020944241704214953
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.3541739326478477,
+            "rms": 0.12063498185386172,
+            "original_model_relative": 0.0779134317631608,
+            "off_anchor_down_leakage": 0.09035965665508454
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.3749101473230856,
+            "rms": 0.12578203739795918,
+            "original_model_relative": 0.0775845539005179,
+            "off_anchor_down_leakage": 0.0949858759520112
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.36753884130474046,
+            "rms": 0.12379248970746856,
+            "original_model_relative": 0.07836842892321776,
+            "off_anchor_down_leakage": 0.0916229881656025
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.3595319187546626,
+            "rms": 0.12246094906422894,
+            "original_model_relative": 0.08003304398929474,
+            "off_anchor_down_leakage": 0.08845110497179562
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.05224321196479145,
+            "rms": 0.02405245352529697,
+            "original_model_relative": 0.08522349214807974,
+            "off_anchor_down_leakage": 0.018671360448905775
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.09796407433792376,
+            "rms": 0.03551807891729522,
+            "original_model_relative": 0.14958053534981142,
+            "off_anchor_down_leakage": 0.03659397777261608
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.07972837868303811,
+            "rms": 0.030628849011460096,
+            "original_model_relative": 0.09116904887975626,
+            "off_anchor_down_leakage": 0.024773582358622582
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.05862616437811504,
+            "rms": 0.024989592041560083,
+            "original_model_relative": 0.19388162874863582,
+            "off_anchor_down_leakage": 0.01651049176669427
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.055351268874546174,
+            "rms": 0.028501561858117152,
+            "original_model_relative": 0.13298469518742626,
+            "off_anchor_down_leakage": 0.01688200857889363
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.09661520467340799,
+            "rms": 0.03189023295889866,
+            "original_model_relative": 0.1236489524059116,
+            "off_anchor_down_leakage": 0.04727044619603202
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.06355476598045257,
+            "rms": 0.03058349620898283,
+            "original_model_relative": 0.17915848976312415,
+            "off_anchor_down_leakage": 0.01846905145181923
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.08363413111129805,
+            "rms": 0.027943432186728644,
+            "original_model_relative": 0.14593631453068276,
+            "off_anchor_down_leakage": 0.02739209310234013
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.09391105537815456,
+            "rms": 0.03293060658212315,
+            "original_model_relative": 0.10751632403683627,
+            "off_anchor_down_leakage": 0.022961216655338016
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.06819460573787567,
+            "rms": 0.029201745464631907,
+            "original_model_relative": 0.1359709164466217,
+            "off_anchor_down_leakage": 0.01646838180918052
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 19,
+        "maximum_absolute": 0.7187097671030946,
+        "aggregate_original_model_relative": 0.159241488448556,
+        "maximum_original_model_relative": 0.38617474701245774,
+        "maximum_off_anchor_down_leakage": 0.2858068624811134,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 0.579373106834983,
+            "rms": 0.13118891251789197,
+            "original_model_relative": 0.17660197176684994,
+            "off_anchor_down_leakage": 0.15669267518577235
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.19197577286867307,
+            "rms": 0.07521413674246488,
+            "original_model_relative": 0.25703016759430297,
+            "off_anchor_down_leakage": 0.05440848307985149
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 0.6718151809347315,
+            "rms": 0.2297131366378816,
+            "original_model_relative": 0.1488887426804454,
+            "off_anchor_down_leakage": 0.271971012245599
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 0.7187097671030946,
+            "rms": 0.2414833167612973,
+            "original_model_relative": 0.14985839430954984,
+            "off_anchor_down_leakage": 0.2858068624811134
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 0.6944471727095085,
+            "rms": 0.23579009063309536,
+            "original_model_relative": 0.15013323168039716,
+            "off_anchor_down_leakage": 0.27713636912598083
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 0.6761273812148865,
+            "rms": 0.23018013145245322,
+            "original_model_relative": 0.15126080773066786,
+            "off_anchor_down_leakage": 0.2679808386845272
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.11260445329746278,
+            "rms": 0.0514275858052649,
+            "original_model_relative": 0.18016915046763807,
+            "off_anchor_down_leakage": 0.052209031274178135
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.18826511821925318,
+            "rms": 0.06565766860992224,
+            "original_model_relative": 0.28050290416447904,
+            "off_anchor_down_leakage": 0.06495879231815027
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.1747545966053547,
+            "rms": 0.06522709742216302,
+            "original_model_relative": 0.19729488915476145,
+            "off_anchor_down_leakage": 0.06519847768371428
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.1007720560109436,
+            "rms": 0.05065979988343439,
+            "original_model_relative": 0.38617474701245774,
+            "off_anchor_down_leakage": 0.035105173168406514
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.17406874456820026,
+            "rms": 0.05646422414572505,
+            "original_model_relative": 0.2658418962023285,
+            "off_anchor_down_leakage": 0.042083887966242794
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.14265453442902062,
+            "rms": 0.0644220664524276,
+            "original_model_relative": 0.24330059980646684,
+            "off_anchor_down_leakage": 0.10143275913214159
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.1575409226393734,
+            "rms": 0.05279310398623023,
+            "original_model_relative": 0.31147237660050076,
+            "off_anchor_down_leakage": 0.04134768517211905
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.14713582488486426,
+            "rms": 0.05757017524450023,
+            "original_model_relative": 0.2990890933626487,
+            "off_anchor_down_leakage": 0.04042162690641016
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.2102678190794247,
+            "rms": 0.07929794858086239,
+            "original_model_relative": 0.2551170894728613,
+            "off_anchor_down_leakage": 0.0675002887751783
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.10309492314483365,
+            "rms": 0.04653280817036791,
+            "original_model_relative": 0.21567769292218783,
+            "off_anchor_down_leakage": 0.0398167550719633
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 20,
+        "maximum_absolute": 1.4564153898552417,
+        "aggregate_original_model_relative": 0.3766217431200567,
+        "maximum_original_model_relative": 0.8999260252475609,
+        "maximum_off_anchor_down_leakage": 0.7054824687453767,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 1.4564153898552417,
+            "rms": 0.3541090773523665,
+            "original_model_relative": 0.4758464076983367,
+            "off_anchor_down_leakage": 0.2184978135596272
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.4484991071597022,
+            "rms": 0.13522294128946585,
+            "original_model_relative": 0.4592861198776722,
+            "off_anchor_down_leakage": 0.10329182753056178
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 1.2670921429807627,
+            "rms": 0.5463038213431731,
+            "original_model_relative": 0.3564607119450863,
+            "off_anchor_down_leakage": 0.6643089663449149
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 1.3199117397359217,
+            "rms": 0.5726691685157365,
+            "original_model_relative": 0.35787367278208665,
+            "off_anchor_down_leakage": 0.7054824687453767
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 1.3184151528883354,
+            "rms": 0.5601792339376381,
+            "original_model_relative": 0.3592514351189472,
+            "off_anchor_down_leakage": 0.6900411364003142
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 1.3196559385721758,
+            "rms": 0.5460311699935468,
+            "original_model_relative": 0.36151039293041054,
+            "off_anchor_down_leakage": 0.6743440061438237
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.3444147559615479,
+            "rms": 0.12236517066705233,
+            "original_model_relative": 0.4297106912641376,
+            "off_anchor_down_leakage": 0.09926187469042545
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.3256062465307896,
+            "rms": 0.1315348919776302,
+            "original_model_relative": 0.5638820542268654,
+            "off_anchor_down_leakage": 0.09937781272029023
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.2749473742619629,
+            "rms": 0.10129055431132429,
+            "original_model_relative": 0.30607813669900025,
+            "off_anchor_down_leakage": 0.12657733145525032
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.32256519308614734,
+            "rms": 0.1172525059942064,
+            "original_model_relative": 0.8999260252475609,
+            "off_anchor_down_leakage": 0.0949187822360925
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.2257160762487574,
+            "rms": 0.0949047364277403,
+            "original_model_relative": 0.44382074907294483,
+            "off_anchor_down_leakage": 0.09112835564802334
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.6388462161291937,
+            "rms": 0.16824478140686627,
+            "original_model_relative": 0.6350893365060811,
+            "off_anchor_down_leakage": 0.1317782523672445
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.3182853151164629,
+            "rms": 0.11874498676313752,
+            "original_model_relative": 0.7023195738590522,
+            "off_anchor_down_leakage": 0.07985307590492925
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.2804620624505621,
+            "rms": 0.10415923602100745,
+            "original_model_relative": 0.5444509075812346,
+            "off_anchor_down_leakage": 0.0688223313980487
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.36345754449028095,
+            "rms": 0.15653644489829235,
+            "original_model_relative": 0.49928703308031996,
+            "off_anchor_down_leakage": 0.1018677389234292
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.30202783244582676,
+            "rms": 0.12170406122316502,
+            "original_model_relative": 0.5588567621248635,
+            "off_anchor_down_leakage": 0.07864966745390677
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 21,
+        "maximum_absolute": 2.583376630618797,
+        "aggregate_original_model_relative": 0.5969755141168048,
+        "maximum_original_model_relative": 1.2088673897324482,
+        "maximum_off_anchor_down_leakage": 1.1175645420437208,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 1.9651852751789693,
+            "rms": 0.5699850055996213,
+            "original_model_relative": 0.7653539139477539,
+            "off_anchor_down_leakage": 0.28401035799890373
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 0.6624221608281871,
+            "rms": 0.24902484655239293,
+            "original_model_relative": 0.8467621349177284,
+            "off_anchor_down_leakage": 0.24134662096986512
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 2.4600147262618473,
+            "rms": 0.8577972590530085,
+            "original_model_relative": 0.5589775940513476,
+            "off_anchor_down_leakage": 1.0624627353816019
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 2.583376630618797,
+            "rms": 0.8993474570548985,
+            "original_model_relative": 0.5612476410714623,
+            "off_anchor_down_leakage": 1.1175645420437208
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 2.509116114064697,
+            "rms": 0.8773266010236168,
+            "original_model_relative": 0.5617409065747002,
+            "off_anchor_down_leakage": 1.0850009853042697
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 2.413394563871252,
+            "rms": 0.8514696045143104,
+            "original_model_relative": 0.5626760733894846,
+            "off_anchor_down_leakage": 1.0568093759304864
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 0.5309056611295773,
+            "rms": 0.18781467912432614,
+            "original_model_relative": 0.6605578776485047,
+            "off_anchor_down_leakage": 0.19490827167592198
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.547258266870783,
+            "rms": 0.2103501655702206,
+            "original_model_relative": 0.8996859477048236,
+            "off_anchor_down_leakage": 0.19788932165604492
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.6589479230955457,
+            "rms": 0.2245145658679239,
+            "original_model_relative": 0.6825026597021293,
+            "off_anchor_down_leakage": 0.19144106346278714
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.39305397762155847,
+            "rms": 0.156636848356617,
+            "original_model_relative": 1.2088673897324482,
+            "off_anchor_down_leakage": 0.19000301721316518
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 0.4801146598425434,
+            "rms": 0.1659902586686982,
+            "original_model_relative": 0.778938867503211,
+            "off_anchor_down_leakage": 0.14660214831332283
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.8351041652921052,
+            "rms": 0.29481915090936706,
+            "original_model_relative": 1.1084777818835632,
+            "off_anchor_down_leakage": 0.16145392202031122
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.5125244177542397,
+            "rms": 0.1978906626549739,
+            "original_model_relative": 1.1706929149952168,
+            "off_anchor_down_leakage": 0.1700768129907411
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.36592517686822534,
+            "rms": 0.15655344865273757,
+            "original_model_relative": 0.8148125794793728,
+            "off_anchor_down_leakage": 0.11069223301865067
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 0.9882762531815682,
+            "rms": 0.27783752381866006,
+            "original_model_relative": 0.8892847751343703,
+            "off_anchor_down_leakage": 0.19815257930281802
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.5298070505193394,
+            "rms": 0.2054072704593087,
+            "original_model_relative": 0.9480501845222623,
+            "off_anchor_down_leakage": 0.15054199635379184
+          }
+        ]
+      },
+      {
+        "log2_scatter_scale": 22,
+        "maximum_absolute": 4.494489426715797,
+        "aggregate_original_model_relative": 1.0031773023590516,
+        "maximum_original_model_relative": 1.1439529460683504,
+        "maximum_off_anchor_down_leakage": 0.39885624406562215,
+        "passes": false,
+        "rows": [
+          {
+            "index": 0,
+            "maximum_absolute": 2.489159224706595,
+            "rms": 0.7219984969322691,
+            "original_model_relative": 0.9701737653743833,
+            "off_anchor_down_leakage": 0.17093122055045623
+          },
+          {
+            "index": 1,
+            "maximum_absolute": 1.4590500087107057,
+            "rms": 0.3001155320864793,
+            "original_model_relative": 1.0153592242341567,
+            "off_anchor_down_leakage": 0.1069130847604739
+          },
+          {
+            "index": 2,
+            "maximum_absolute": 4.333932041842414,
+            "rms": 1.5357575563296946,
+            "original_model_relative": 1.0006162734599218,
+            "off_anchor_down_leakage": 0.37450727930902594
+          },
+          {
+            "index": 3,
+            "maximum_absolute": 4.494489426715797,
+            "rms": 1.6022789238287962,
+            "original_model_relative": 0.9998140397883633,
+            "off_anchor_down_leakage": 0.39885624406562215
+          },
+          {
+            "index": 4,
+            "maximum_absolute": 4.388976353366612,
+            "rms": 1.5699326952638544,
+            "original_model_relative": 1.0051340840278187,
+            "off_anchor_down_leakage": 0.38250204505821145
+          },
+          {
+            "index": 5,
+            "maximum_absolute": 4.220104342529775,
+            "rms": 1.5284330256390384,
+            "original_model_relative": 1.0100649207227157,
+            "off_anchor_down_leakage": 0.3657084950290245
+          },
+          {
+            "index": 6,
+            "maximum_absolute": 1.569427463791016,
+            "rms": 0.2905547222027142,
+            "original_model_relative": 1.0189080622951083,
+            "off_anchor_down_leakage": 0.08368625621266243
+          },
+          {
+            "index": 7,
+            "maximum_absolute": 0.6694059631459319,
+            "rms": 0.24489313934179666,
+            "original_model_relative": 1.050789045606933,
+            "off_anchor_down_leakage": 0.12193744181005878
+          },
+          {
+            "index": 8,
+            "maximum_absolute": 0.9879716841437797,
+            "rms": 0.31684849226129974,
+            "original_model_relative": 0.9623240581947932,
+            "off_anchor_down_leakage": 0.17133033467807093
+          },
+          {
+            "index": 9,
+            "maximum_absolute": 0.3567721411467857,
+            "rms": 0.14125911042492625,
+            "original_model_relative": 1.0818607183452151,
+            "off_anchor_down_leakage": 0.058814078161089495
+          },
+          {
+            "index": 10,
+            "maximum_absolute": 1.062835883622786,
+            "rms": 0.2312821530523894,
+            "original_model_relative": 1.0867898459096261,
+            "off_anchor_down_leakage": 0.06879361277288912
+          },
+          {
+            "index": 11,
+            "maximum_absolute": 0.7799805139951488,
+            "rms": 0.25314160410746983,
+            "original_model_relative": 0.9547828457034343,
+            "off_anchor_down_leakage": 0.12272966390541751
+          },
+          {
+            "index": 12,
+            "maximum_absolute": 0.6192172319689352,
+            "rms": 0.1934893869139519,
+            "original_model_relative": 1.1439529460683504,
+            "off_anchor_down_leakage": 0.09071340675028594
+          },
+          {
+            "index": 13,
+            "maximum_absolute": 0.6215818054515253,
+            "rms": 0.20160816365861717,
+            "original_model_relative": 1.0470285835931357,
+            "off_anchor_down_leakage": 0.06885140618588308
+          },
+          {
+            "index": 14,
+            "maximum_absolute": 1.551568322828973,
+            "rms": 0.3142187826635067,
+            "original_model_relative": 1.0013205701196604,
+            "off_anchor_down_leakage": 0.10339655096579019
+          },
+          {
+            "index": 15,
+            "maximum_absolute": 0.6417776929467617,
+            "rms": 0.23296329794189347,
+            "original_model_relative": 1.0736840784176573,
+            "off_anchor_down_leakage": 0.0686850687175455
+          }
+        ]
+      }
+    ]
+  },
+  "holdout": {
+    "direct": {
+      "log2_scatter_scale": 15,
+      "maximum_absolute": 0.007315771622032452,
+      "aggregate_original_model_relative": 0.008289142822488594,
+      "maximum_original_model_relative": 0.035204066554769806,
+      "maximum_off_anchor_down_leakage": 0.00601069233440942,
+      "passes": false,
+      "rows": [
+        {
+          "index": 256,
+          "maximum_absolute": 0.0072330346989697425,
+          "rms": 0.0030896020564184163,
+          "original_model_relative": 0.0074135733908931726,
+          "off_anchor_down_leakage": 0.00601069233440942
+        },
+        {
+          "index": 257,
+          "maximum_absolute": 0.002874990672342731,
+          "rms": 0.0010897617282886766,
+          "original_model_relative": 0.01423079296970218,
+          "off_anchor_down_leakage": 0.0029873322202170266
+        },
+        {
+          "index": 258,
+          "maximum_absolute": 0.0027343419813365827,
+          "rms": 0.0009249728878923542,
+          "original_model_relative": 0.010032767967427773,
+          "off_anchor_down_leakage": 0.0013137266756330199
+        },
+        {
+          "index": 259,
+          "maximum_absolute": 0.001706812248861142,
+          "rms": 0.0007830779096564814,
+          "original_model_relative": 0.035204066554769806,
+          "off_anchor_down_leakage": 0.001297230775686451
+        },
+        {
+          "index": 260,
+          "maximum_absolute": 0.002169802258131015,
+          "rms": 0.0008955768919882379,
+          "original_model_relative": 0.018101190721125517,
+          "off_anchor_down_leakage": 0.001918104015273766
+        },
+        {
+          "index": 261,
+          "maximum_absolute": 0.004620640292574141,
+          "rms": 0.0012360231206652737,
+          "original_model_relative": 0.011631711424778032,
+          "off_anchor_down_leakage": 0.00197752103323107
+        },
+        {
+          "index": 262,
+          "maximum_absolute": 0.0024680754941034944,
+          "rms": 0.0010843573390425052,
+          "original_model_relative": 0.023233259445199727,
+          "off_anchor_down_leakage": 0.003969278779360915
+        },
+        {
+          "index": 263,
+          "maximum_absolute": 0.00586608022050375,
+          "rms": 0.0025551618152822283,
+          "original_model_relative": 0.0056554037574901034,
+          "off_anchor_down_leakage": 0.0032416421791547265
+        },
+        {
+          "index": 264,
+          "maximum_absolute": 0.0070255789647328815,
+          "rms": 0.0031990630141164058,
+          "original_model_relative": 0.005427684768788791,
+          "off_anchor_down_leakage": 0.004300006593534685
+        },
+        {
+          "index": 265,
+          "maximum_absolute": 0.002334283055590941,
+          "rms": 0.001059928949595129,
+          "original_model_relative": 0.025425791494789983,
+          "off_anchor_down_leakage": 0.003324487906616278
+        },
+        {
+          "index": 266,
+          "maximum_absolute": 0.007315771622032452,
+          "rms": 0.0033579678554278864,
+          "original_model_relative": 0.005427418660065224,
+          "off_anchor_down_leakage": 0.004677533291509621
+        },
+        {
+          "index": 267,
+          "maximum_absolute": 0.0021827093617176954,
+          "rms": 0.0009424631524207967,
+          "original_model_relative": 0.01193300058498332,
+          "off_anchor_down_leakage": 0.001456030933528612
+        },
+        {
+          "index": 268,
+          "maximum_absolute": 0.0032126987235452376,
+          "rms": 0.0010107827627352968,
+          "original_model_relative": 0.015248203205708329,
+          "off_anchor_down_leakage": 0.0027066245185149696
+        },
+        {
+          "index": 269,
+          "maximum_absolute": 0.004002979756224351,
+          "rms": 0.0013143005675237567,
+          "original_model_relative": 0.007370363499317561,
+          "off_anchor_down_leakage": 0.0015313508610743688
+        },
+        {
+          "index": 270,
+          "maximum_absolute": 0.0032826691297632438,
+          "rms": 0.0012228831424050078,
+          "original_model_relative": 0.010756766914370606,
+          "off_anchor_down_leakage": 0.0018054295010217875
+        },
+        {
+          "index": 271,
+          "maximum_absolute": 0.0035098692420322125,
+          "rms": 0.0014806478846634164,
+          "original_model_relative": 0.0076257762641251696,
+          "off_anchor_down_leakage": 0.002263854767444852
+        }
+      ]
+    },
+    "factored": {
+      "log2_scatter_scale": 15,
+      "maximum_absolute": 0.019403984209651837,
+      "aggregate_original_model_relative": 0.012289274911139954,
+      "maximum_original_model_relative": 0.04477710731111964,
+      "maximum_off_anchor_down_leakage": 0.00601069233440942,
+      "passes": false,
+      "rows": [
+        {
+          "index": 256,
+          "maximum_absolute": 0.017264339363115527,
+          "rms": 0.006123105489851633,
+          "original_model_relative": 0.010292149353560686,
+          "off_anchor_down_leakage": 0.00601069233440942
+        },
+        {
+          "index": 257,
+          "maximum_absolute": 0.014121329502688185,
+          "rms": 0.004823709136357466,
+          "original_model_relative": 0.01890467786692828,
+          "off_anchor_down_leakage": 0.0029873322202170266
+        },
+        {
+          "index": 258,
+          "maximum_absolute": 0.008865141261199083,
+          "rms": 0.0032720381964805763,
+          "original_model_relative": 0.014090068600976023,
+          "off_anchor_down_leakage": 0.0013137266756330199
+        },
+        {
+          "index": 259,
+          "maximum_absolute": 0.008047545816078791,
+          "rms": 0.0031070183838798845,
+          "original_model_relative": 0.04477710731111964,
+          "off_anchor_down_leakage": 0.001297230775686451
+        },
+        {
+          "index": 260,
+          "maximum_absolute": 0.01208941395895849,
+          "rms": 0.004241011207480943,
+          "original_model_relative": 0.026348209732935668,
+          "off_anchor_down_leakage": 0.001918104015273766
+        },
+        {
+          "index": 261,
+          "maximum_absolute": 0.008938920240810978,
+          "rms": 0.0040034397642982975,
+          "original_model_relative": 0.01754841905102414,
+          "off_anchor_down_leakage": 0.00197752103323107
+        },
+        {
+          "index": 262,
+          "maximum_absolute": 0.01596642887826026,
+          "rms": 0.004682185650839467,
+          "original_model_relative": 0.030689712465513573,
+          "off_anchor_down_leakage": 0.003969278779360915
+        },
+        {
+          "index": 263,
+          "maximum_absolute": 0.014258032988959668,
+          "rms": 0.006562645124971355,
+          "original_model_relative": 0.009639916053716948,
+          "off_anchor_down_leakage": 0.0032416421791547265
+        },
+        {
+          "index": 264,
+          "maximum_absolute": 0.018270174183294005,
+          "rms": 0.007910589335386761,
+          "original_model_relative": 0.009100887926135733,
+          "off_anchor_down_leakage": 0.004300006593534685
+        },
+        {
+          "index": 265,
+          "maximum_absolute": 0.012372758069893325,
+          "rms": 0.004359611446887695,
+          "original_model_relative": 0.03257100597647971,
+          "off_anchor_down_leakage": 0.003324487906616278
+        },
+        {
+          "index": 266,
+          "maximum_absolute": 0.019403984209651837,
+          "rms": 0.008488639310080863,
+          "original_model_relative": 0.0093993854475027,
+          "off_anchor_down_leakage": 0.004677533291509621
+        },
+        {
+          "index": 267,
+          "maximum_absolute": 0.01276578210566498,
+          "rms": 0.0034837476679766633,
+          "original_model_relative": 0.015675827728866977,
+          "off_anchor_down_leakage": 0.001456030933528612
+        },
+        {
+          "index": 268,
+          "maximum_absolute": 0.009832275543254776,
+          "rms": 0.004127353202301772,
+          "original_model_relative": 0.021304802833312514,
+          "off_anchor_down_leakage": 0.0027066245185149696
+        },
+        {
+          "index": 269,
+          "maximum_absolute": 0.010374301524160634,
+          "rms": 0.004047963067467901,
+          "original_model_relative": 0.011902958271708425,
+          "off_anchor_down_leakage": 0.0015313508610743688
+        },
+        {
+          "index": 270,
+          "maximum_absolute": 0.008932138984446336,
+          "rms": 0.003838824661751423,
+          "original_model_relative": 0.015987573456303084,
+          "off_anchor_down_leakage": 0.0018054295010217875
+        },
+        {
+          "index": 271,
+          "maximum_absolute": 0.011428258453374668,
+          "rms": 0.0039758891108853155,
+          "original_model_relative": 0.011475910652998671,
+          "off_anchor_down_leakage": 0.002263854767444852
+        }
+      ]
+    }
+  },
+  "passing_schedules": [],
+  "preferred_schedule": null
+}

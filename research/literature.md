@@ -381,3 +381,18 @@ schedule from both diagonal CKKS and the matched coefficient
 trace on the same pretrained FFN. It leaves ciphertext
 transition cost between layers open.
 [Batch 069](decisions/batch-069.md)
+
+## Batches 070–072 paired row folds and ordinary output addressing
+
+HELiKs uses input-aligned products and rotate-and-sum on CKKS slots.
+Fhelipe accounts for physical layout conversion. Rotom §6.2 uses
+fixed-step BSGS and prearranges matrix slots for layout alignment.
+The tested specialization puts successive 32-term windows at
+stride 33 on the inherited period-64 payload, then writes each
+public W2 output at the anchor in the corresponding residue class.
+A rotation sum returns ordinary addresses while preserving the
+single full-scale down product. A split-scale scatter on the
+stride-32 geometry failed the sampled public accuracy gate. The
+measured ordinary-output FFN advantage is workload-specific and
+literature priority remains provisional.
+[HELiKs §4](https://escholarship.org/content/qt30q2b7x0/qt30q2b7x0.pdf#page=7) · [Fhelipe](https://doi.org/10.1145/3656382) · [Rotom §6.2](https://opencryptology.org/2025/1319/versions/20260428T172000Z.pdf#page=9) · [Batches 070–072](decisions/batches-070-072.md)

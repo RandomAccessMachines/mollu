@@ -504,6 +504,9 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
   Mollu.RefreshModel.run stages (poly + evalError) - (Mollu.RefreshModel.suffix stages).mulVec ideal =
     (Mollu.RefreshModel.suffix stages).mulVec (poly - ideal) + (Mollu.RefreshModel.suffix stages).mulVec evalError +
       (Mollu.RefreshModel.errors stages).sum
+Mollu.ResidueFold.fold_eq_sum.{u_1} {R : Type u_1} [AddCommMonoid R] (period t : ℕ) (f : ℕ → R) (s : ℕ) :
+  Mollu.ResidueFold.fold period t f s = ∑ i ∈ Finset.range (2 ^ t), f (s + period * i)
+Mollu.ResidueFold.odd_stride_residue (g k : ℕ) : 33 * (64 * g + 33 * k % 64) % 64 = k % 64
 Mollu.ScoreBasis.liftResidue_of_bounds (modulus lower residue value : ℤ) (lowerBound : lower ≤ value)
   (upperBound : value < lower + modulus) (congruent : residue % modulus = value % modulus) :
   Mollu.ScoreBasis.liftResidue modulus lower residue = value
@@ -533,6 +536,12 @@ Mollu.SparseReturnLowering.lower_integer_phase {n : ℕ} (P Q : ℤ) (u₀ u₁ 
     Q ∣
       (u₀ k - ρ₀ k) / P + Mollu.SparseReturnLowering.productCoeff (fun (j : Fin n) => (u₁ j - ρ₁ j) / P) s k -
         (v k + (e k - ρ₀ k - Mollu.SparseReturnLowering.productCoeff ρ₁ s k) / P)
+Mollu.StripedAffine.anchor_pair_dot.{u_1} {R : Type u_1} [CommSemiring R] (m row : ℕ) (x w : ℕ → R)
+  (periodic : ∀ (i : ℕ), x (i + 2 * m) = x i) :
+  ∑ i ∈ Finset.range m,
+      ((if row % 2 = 0 then w i else w (i + m)) * x (row * m + i) +
+        (if row % 2 = 0 then w (i + m) else w i) * x (row * m + i + m)) =
+    ∑ i ∈ Finset.range (2 * m), w i * x i
 Mollu.TangentProjection.derivative_hidden_from_nonzero_samples.{u_1} {K : Type u_1} [Field K] (s : Finset K)
   (hzero : 0 ∉ s) :
   ∃ (f : Polynomial K),

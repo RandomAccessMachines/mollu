@@ -162,6 +162,11 @@ python3 -m experiments.adaptive_extension_replay --check-current-sources | diff 
 python3 -m experiments.stories_ffn_convolution_footprint self-test
 python3 -m experiments.stories_ffn_affine_rank self-test
 python3 -m experiments.stories_ffn_single_query_replay --check-current-sources | diff - benchmarks/batch-069-single-query-replay.json
+lake env lean experiments/ReferenceStripedFFN.lean
+python3 -m experiments.stories_ffn_inherited_replay --batch 070 --check-current-sources \
+  | diff - benchmarks/batch-070-inherited-ffn-replay.json
+python3 -m experiments.stories_ffn_inherited_replay --batch 072 --check-current-sources \
+  | diff - benchmarks/batch-072-odd-stride-ffn-replay.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

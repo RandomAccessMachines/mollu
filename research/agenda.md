@@ -11,12 +11,14 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-The compact one-query CKKS schedule cuts time and key storage
-on the real FFN cut with a client-prepared input. It remains
-open whether the same win survives a predecessor ciphertext.
-Measure conversion from ordinary encrypted feature slots and
-its key union, then evaluate a fused upstream map if needed.
-[Batch 069](decisions/batch-069.md) · [Continuation](continuation.md)
+Odd-stride CKKS preserves ordinary encrypted addresses throughout
+the single-query FFN interface. It reduces paired diagnostic server
+time by 22.03% and serialized evaluation keys by 40.04% on the
+pretrained cut. Feed an actual predecessor ciphertext and verify
+the residual and one encrypted successor, including its level
+and refresh cost at the same graph endpoint. Use this test before
+interpreting the isolated cut as a model-session improvement.
+[Batches 070–072](decisions/batches-070-072.md) · [Continuation](continuation.md)
 
 The exact adaptive carry loses on both uniform conversion
 shapes. One coefficient convolution is too wide for the

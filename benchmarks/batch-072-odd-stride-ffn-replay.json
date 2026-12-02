@@ -1,0 +1,143 @@
+{
+  "schema": "mollu/batch-072/inherited-ffn-replay/v1",
+  "diagnostic": true,
+  "timing_sha256": "c6450c05f34be2655bc52416b716182ec4406d5d1c2cea126f3c6d28c8b14437",
+  "process_observations": 36,
+  "other_processes": [
+    "Activity Monitor",
+    "PerfPowerService",
+    "com.docker.backe",
+    "launchd",
+    "loginwindow",
+    "mdworker_shared",
+    "searchpartyd",
+    "sysmond"
+  ],
+  "process_peak_rss_bytes": 809517056,
+  "qualification": {
+    "calibration": {
+      "diagonal": {
+        "aggregate_error": 0.0049654434,
+        "max_backend_error": 0.00015568385750290854,
+        "max_projection_error": 1.6076957413684464e-06,
+        "max_garbage_magnitude": 0
+      },
+      "odd_stride": {
+        "aggregate_error": 0.0049653165,
+        "max_backend_error": 0.00013415109332300866,
+        "max_projection_error": 1.50125780742428e-06,
+        "max_garbage_magnitude": 0.7565736482748429
+      }
+    },
+    "held_out": {
+      "diagonal": {
+        "aggregate_error": 0.0071735711,
+        "max_backend_error": 0.00018052491897507214,
+        "max_projection_error": 1.5608649824106682e-06,
+        "max_garbage_magnitude": 0
+      },
+      "odd_stride": {
+        "aggregate_error": 0.0071766319,
+        "max_backend_error": 0.00011778705838034119,
+        "max_projection_error": 1.8357843113230565e-06,
+        "max_garbage_magnitude": 0.8484078395725672
+      }
+    }
+  },
+  "arm_stats": {
+    "diagonal": {
+      "medians": {
+        "online_ns": 211813854.5,
+        "complete_ns": 212150896.0,
+        "projections_ns": 125145708.5,
+        "activation_ns": 36598500.0,
+        "down_ns": 47543479.0,
+        "real_output_ns": 2613979.5,
+        "response_codec_ns": 123770.5,
+        "decrypt_ns": 38812.5,
+        "decode_ns": 162916.5,
+        "allocated_bytes": 31516224.0,
+        "allocations": 4573.0,
+        "gc_cycles": 0.0
+      },
+      "key_bytes": 231756414,
+      "wire_bytes": 2097884,
+      "modeled_key_coefficient_bytes": 231735296,
+      "prepared_coefficient_bytes": 117047296,
+      "median_keygen_ns": 404946167.0,
+      "aggregate_error": 0.0066889499,
+      "max_backend_error": 2.9719485453757103e-05
+    },
+    "odd_stride": {
+      "medians": {
+        "online_ns": 165376958.5,
+        "complete_ns": 165730166.5,
+        "projections_ns": 83652666.5,
+        "activation_ns": 36514042.0,
+        "down_ns": 42480812.5,
+        "real_output_ns": 2590312.5,
+        "response_codec_ns": 122521.0,
+        "decrypt_ns": 37604.0,
+        "decode_ns": 163291.5,
+        "allocated_bytes": 16298864.0,
+        "allocations": 4501.0,
+        "gc_cycles": 0.0
+      },
+      "key_bytes": 138951110,
+      "wire_bytes": 2097884,
+      "modeled_key_coefficient_bytes": 138936320,
+      "prepared_coefficient_bytes": 51773440,
+      "median_keygen_ns": 247216166.5,
+      "aggregate_error": 0.0066901367,
+      "max_backend_error": 0.00015671097742385773
+    }
+  },
+  "online": {
+    "median_ratio": 0.779728999,
+    "minimum_ratio": 0.762925861,
+    "maximum_ratio": 0.787930068,
+    "block_ratios": [
+      0.784173464,
+      0.780053371,
+      0.770216652,
+      0.779575537,
+      0.781007202,
+      0.7807746,
+      0.780204223,
+      0.771536838,
+      0.77799807,
+      0.779520443
+    ],
+    "candidate_first_median_ratio": 0.778954751,
+    "candidate_second_median_ratio": 0.780187224,
+    "median_difference_ns": -46657083.5,
+    "favorable_key_blocks": 10,
+    "individual_wins": 20,
+    "speed_gate": true
+  },
+  "through_release": {
+    "median_ratio": 0.779975621,
+    "minimum_ratio": 0.763286733,
+    "maximum_ratio": 0.788237784,
+    "block_ratios": [
+      0.784512772,
+      0.780313933,
+      0.77059058,
+      0.779886585,
+      0.781308848,
+      0.781125151,
+      0.780508374,
+      0.771959231,
+      0.778264406,
+      0.779831663
+    ],
+    "candidate_first_median_ratio": 0.779296735,
+    "candidate_second_median_ratio": 0.780494107,
+    "median_difference_ns": -46664271.0,
+    "favorable_key_blocks": 10,
+    "individual_wins": 20,
+    "speed_gate": true
+  },
+  "storage_gate": true,
+  "diagnostic_joint_gate": true
+}

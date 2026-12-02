@@ -1,0 +1,138 @@
+{
+  "schema": "mollu/batch-070/inherited-ffn-replay/v1",
+  "diagnostic": true,
+  "timing_sha256": "cdbbbf4808a17c7a56f01516762464c2c9c669c0dd727e15b673f2d312965209",
+  "process_observations": 36,
+  "other_processes": [
+    "Activity Monitor",
+    "Google Chrome He",
+    "sysmond"
+  ],
+  "process_peak_rss_bytes": 798507008,
+  "qualification": {
+    "calibration": {
+      "diagonal": {
+        "aggregate_error": 0.0049645774,
+        "max_backend_error": 0.00019653206492955988,
+        "max_projection_error": 1.5621221879743614e-06,
+        "max_garbage_magnitude": 0
+      },
+      "striped": {
+        "aggregate_error": 0.004966067,
+        "max_backend_error": 0.00010445187141936189,
+        "max_projection_error": 1.5717968405733383e-06,
+        "max_garbage_magnitude": 0.7229861403180617
+      }
+    },
+    "held_out": {
+      "diagonal": {
+        "aggregate_error": 0.0071749087,
+        "max_backend_error": 0.00019416710543632018,
+        "max_projection_error": 1.800618602455805e-06,
+        "max_garbage_magnitude": 0
+      },
+      "striped": {
+        "aggregate_error": 0.0071742965,
+        "max_backend_error": 0.00011239848041242313,
+        "max_projection_error": 1.6095715068375627e-06,
+        "max_garbage_magnitude": 0.805101458385315
+      }
+    }
+  },
+  "arm_stats": {
+    "diagonal": {
+      "medians": {
+        "online_ns": 215300562.5,
+        "complete_ns": 215625396.0,
+        "projections_ns": 125352354.0,
+        "activation_ns": 36714229.5,
+        "down_ns": 50515563.0,
+        "real_output_ns": 2619541.5,
+        "response_codec_ns": 131604.0,
+        "decrypt_ns": 39792.0,
+        "decode_ns": 163625.0,
+        "allocated_bytes": 31516224.0,
+        "allocations": 4573.0,
+        "gc_cycles": 0.0
+      },
+      "key_bytes": 231756414,
+      "wire_bytes": 2097884,
+      "modeled_key_coefficient_bytes": 231735296,
+      "prepared_coefficient_bytes": 117047296,
+      "median_keygen_ns": 405913021.0,
+      "aggregate_error": 0.0066887583,
+      "max_backend_error": 1.9529405022051554e-05
+    },
+    "striped": {
+      "medians": {
+        "online_ns": 173853375.0,
+        "complete_ns": 174368750.0,
+        "projections_ns": 83813458.0,
+        "activation_ns": 36790354.0,
+        "down_ns": 50425104.0,
+        "real_output_ns": 2608729.0,
+        "response_codec_ns": 130541.5,
+        "decrypt_ns": 39500.0,
+        "decode_ns": 357271.0,
+        "allocated_bytes": 20614824.0,
+        "allocations": 4121.0,
+        "gc_cycles": 0.0
+      },
+      "key_bytes": 134755974,
+      "wire_bytes": 2097884,
+      "modeled_key_coefficient_bytes": 134742016,
+      "prepared_coefficient_bytes": 51773440,
+      "median_keygen_ns": 238294187.0,
+      "aggregate_error": 0.0066872331,
+      "max_backend_error": 9.750153126191991e-05
+    }
+  },
+  "online": {
+    "median_ratio": 0.807239784,
+    "minimum_ratio": 0.762846067,
+    "maximum_ratio": 0.82555274,
+    "block_ratios": [
+      0.807122381,
+      0.800805164,
+      0.781898745,
+      0.803879655,
+      0.80636884,
+      0.817301989,
+      0.80123048,
+      0.809283701,
+      0.806337651,
+      0.809371151
+    ],
+    "candidate_first_median_ratio": 0.809375639,
+    "candidate_second_median_ratio": 0.805426818,
+    "median_difference_ns": -41473021.5,
+    "favorable_key_blocks": 10,
+    "individual_wins": 20,
+    "speed_gate": true
+  },
+  "through_release": {
+    "median_ratio": 0.808460679,
+    "minimum_ratio": 0.764064231,
+    "maximum_ratio": 0.826511842,
+    "block_ratios": [
+      0.808439602,
+      0.801978776,
+      0.783093535,
+      0.805015007,
+      0.807554155,
+      0.818392969,
+      0.802331732,
+      0.810495962,
+      0.807595662,
+      0.81053209
+    ],
+    "candidate_first_median_ratio": 0.810577558,
+    "candidate_second_median_ratio": 0.806729876,
+    "median_difference_ns": -41250729.5,
+    "favorable_key_blocks": 10,
+    "individual_wins": 20,
+    "speed_gate": true
+  },
+  "storage_gate": true,
+  "diagnostic_joint_gate": true
+}

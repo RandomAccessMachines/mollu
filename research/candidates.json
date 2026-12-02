@@ -2420,6 +2420,32 @@
       "outcome": {"class": "C", "scope": "Excludes the proposed one-term 32-coordinate exact shortcut at the frozen checkpoint."},
       "decision": "Retain the conjugate term for this compact exact projection.",
       "next": "Measure the complete two-term circuit with both output shards and key levels charged as applicable."
+    },
+    {
+      "id": "FHE-042",
+      "title": "Odd-stride paired affine rows with ordinary CKKS output",
+      "origin": "Batch 070 folds two feature planes from a common ordinary encrypted input. The Batch 071 split-scale scatter misses its public precision gate. Batch 072 chooses W2 destinations by residue to restore the ordinary layout without another weighted scatter.",
+      "prior_art": ["HELiKs input-aligned row products and rotation reduction", "Fhelipe layout conversion", "Rotom fixed-step BSGS and layout alignment"],
+      "novelty": "The composition of a coprime window placement with output residue relabeling is distinct from the measured diagonal evaluator. Priority relative to the literature remains unestablished. The underlying CKKS primitives and fixed-step BSGS are known.",
+      "hypothesis": "An odd row stride lets a folded two-plane gate keep ordinary encrypted addresses at both ends of a pretrained single-query FFN and preserve useful latency and key-bank gains.",
+      "construction": "Window 32 slots at each stride-33 anchor, index the two plain weights by the inherited feature residues, and write each W2 partial to the anchor congruent to its output feature modulo 64. Sum the seven commuting level-zero orbit folds into the ordinary result. Factor the W2 diagonals by width-16 BSGS in the logical stride coordinate.",
+      "specification": "research/batches/072-odd-stride-ordinary-output.md",
+      "manuscript": "research/decisions/batches-070-072.md",
+      "formal": ["Mollu/StripedAffine.lean", "Mollu/ResidueFold.lean"],
+      "theorems": ["Mollu.StripedAffine.anchor_pair_dot", "Mollu.ResidueFold.fold_eq_sum", "Mollu.ResidueFold.odd_stride_residue"],
+      "assumptions": ["ALG-40"],
+      "expected_correctness": "Exact support and dense-map agreement, including arbitrary nonanchor values. The encrypted ordinary release passes qualification and all paired timed gates.",
+      "complexity": "The paired projection uses two public products and six cap-six rotations before one rescale. The selected width-16 down map uses 22 shifts plus real extraction and seven level-zero residue folds. The paired server ratio is 0.779729 on the diagnostic campaign.",
+      "memory": "231756414 to 138951110 serialized key bytes. Equal 2097884-byte wire. Prepared data and allocation counters are reported separately. A joint process high-water mark does not establish per-arm residency.",
+      "weaknesses": ["The 64-feature cut is freshly test-encrypted at its inherited input boundary and finishes at level zero.", "Timing is diagnostic and the complete Transformer circuit was not executed.", "Uniform decoded precision, joint key security and semantic Go refinement remain open."],
+      "counterexamples": ["benchmarks/batch-071-striped-return-screen.json"],
+      "implementation": ["experiments/quantized/stories_ffn_inherited_test.go", "experiments/quantized/stories_ffn_odd_stride_test.go", "experiments/quantized/stories_ffn_odd_stride_campaign_test.go", "experiments/stories_ffn_inherited_replay.py", "experiments/stories_ffn_odd_stride_screen.py"],
+      "benchmarks": ["benchmarks/batch-070-inherited-ffn-replay.json", "benchmarks/batch-072-odd-stride-screen.json", "benchmarks/batch-072-odd-stride-ffn-qualification.json", "benchmarks/batch-072-odd-stride-ffn-m1max.json", "benchmarks/batch-072-odd-stride-ffn-process.json", "benchmarks/batch-072-odd-stride-ffn-replay.json"],
+      "review": "research/reviews/batch-072-independent.md",
+      "status": {"algebra": "Exact proof and exact finite checks", "model_accuracy": "Passes sampled ordinary encrypted output gates", "runtime": "Diagnostic paired win, eligible timing open", "backend_refinement": "Differentially checked", "joint_security": "Open"},
+      "outcome": {"class": "D", "scope": "Lower diagnostic runtime and smaller serialized key bank for the same ordinary-input, ordinary-output encrypted FFN cut."},
+      "decision": "Retain odd stride with ordinary output and close the split-scale scatter roster. Provision a matched predecessor and successor before claiming a Transformer-level gain.",
+      "next": "Use the actual encrypted predecessor output, add the residual and run the next ordinary-slot consumer with matched depth and any refresh charged."
     }
   ],
   "batches": [
@@ -2491,6 +2517,9 @@
     "066",
     "067",
     "068",
-    "069"
+    "069",
+    "070",
+    "071",
+    "072"
   ]
 }

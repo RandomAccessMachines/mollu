@@ -316,6 +316,11 @@
       "scope": "Dimension of a latent complex-linear affine reproduction",
       "statement": "The chosen columns are linearly independent over the scalar field. A single linear map on latent coordinates reproduces them on the input basis probes. The checkpoint calculation treats the stored binary32 weights and the public scales as exact rational values. Modular rank uses a prime, a root of minus one and unit denominators.",
       "status": "Lean proves the rank inequality under independence and factorization. The pinned checkpoint minor is nonzero under multiple independent exact computations. Approximate output, nonlinear decompositions and latency are outside the bound."
+    },
+    "ALG-40": {
+      "scope": "Periodic inherited input and output-residue placement for row-folded FFN",
+      "statement": "The input carries its feature vector periodically in the full slot orbit. Positive rotation follows the pinned backend. The down map reads only the declared anchors and places each partial in the residue class assigned to its model feature. The orbit size is a multiple of the feature count.",
+      "status": "Lean proves exact paired anchor algebra, the doubling sum and the stride-33 destination residue. Exact integer probes check the complete support, down indexing and ordinary-slot restoration. A matched backend campaign checks complex output at the real checkpoint. Approximation uniformly over future predecessors, related-key security and implementation refinement remain open."
     }
   }
 }

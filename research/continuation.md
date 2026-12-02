@@ -1,4 +1,29 @@
-# Resume Mollu after Batch 069
+# Resume Mollu after Batch 072
+
+Odd-stride row folding now takes ordinary CKKS feature slots and
+returns ordinary feature slots with the same degree, scale, level and
+wire bytes as the diagonal E′ comparator. The strongest measured cut
+has 22.03% lower diagnostic paired server time and 40.04% smaller
+serialized evaluation keys on the pretrained single-query
+Stories260K FFN. The test begins with fresh encryption of the correct
+inherited layout. Batch 070 provides the striped-output control.
+The Batch 071 two-mask and direct same-level scatter plans miss
+the unchanged absolute accuracy gate in the public quantization screen.
+[Batches 070–072 decision](decisions/batches-070-072.md) · [Frozen odd stride](batches/072-odd-stride-ordinary-output.md) · [Independent review](reviews/batch-072-independent.md)
+
+The decisive next experiment is a paired composition using actual
+predecessor ciphertext from the model, with the residual path and an
+ordinary encrypted successor. Start with position zero, where each
+attention head has one causal key and its exact softmax weight is
+one. This lets the actual value and output matrices form one public
+map. Use distinct single-token fixtures to avoid testing only the
+shared BOS token. Include the residual and fitted pre-FFN RMSNorm
+before splitting the arms. Check the ordinary phase and usable scale.
+Keep the same depth, error and key exposure contracts and charge any
+refresh needed by the successor. Uniform precision, joint key
+security, and secure full-model comparison remain open.
+
+## Earlier decisions
 
 The compact repeated-slot schedule now has a useful measured
 advantage over conventional diagonal CKKS on the single-query
@@ -11,21 +36,10 @@ gives only a 0.57% diagnostic time difference. Retain the
 compact slot schedule as the strongest one-query reference.
 [Batch 069](decisions/batch-069.md) · [Independent review](reviews/batch-069-independent.md) · [Verification](reviews/batch-069-verification.md)
 
-Next, start both paths from an already-encrypted ordinary
-width-64 feature vector under the shared full-ring transcript.
-To feed the compact path, combine each feature-plane pair as
-`z_i=x_i+i x_{i+32}`, then place its 256 repetitions
-in the corresponding block. Measure actual rotations, masks,
-rescalings, output fidelity and key union of this conversion.
-The isolated complete paired margin is 39.057 ms and 97,000,440
-bytes of serialized keys. Treat these as a cost budget to test.
-At the cap-six boundary, a separate linear repack with at most
-two rotations per term necessarily adds more coefficient
-payload than this margin, even after crediting the existing
-bank. Prioritize lower-cap or fused upstream computation with
-the exact same compact output layout.
-Only a passing inherited-layout boundary can transfer this
-gain toward a layered encrypted model.
+The Batch 069 cost budget for a separate compact-input repack was
+39.057 ms and 97,000,440 bytes. A separate cap-six linear repack
+with at most two rotations per term exceeds that payload budget.
+The inherited row-folding path avoids that upfront conversion.
 [Cap-six bound and replay](decisions/batch-069.md#screen-for-standalone-encrypted-repacking)
 
 The early-rescale single-query campaign stopped at its first

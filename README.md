@@ -1,113 +1,154 @@
-# Mollu
+<p align="center">
+  <img src="assets/mollu-banner.png" alt="MOLLU (몰?루) — Machine-checked Oblivious Lattice Lab for Unknowns" width="100%" />
+</p>
 
-Mollu is a Lean 4 laboratory for discovering and falsifying homomorphic computation algorithms. It pairs mathematical specifications with exact finite models and encrypted CPU experiments.
+<h1 align="center">MOLLU (몰?루)</h1>
 
-## Batch 001
+<p align="center">
+  <strong>M</strong>achine-checked <strong>O</strong>blivious <strong>L</strong>attice <strong>L</strong>ab for <strong>U</strong>nknowns
+</p>
+
+<p align="center">
+  <img alt="Lean 4.29.1" src="https://img.shields.io/badge/Lean-4.29.1-3b82f6?style=flat-square&logo=lean&logoColor=white" />
+  <img alt="Go 1.25.2" src="https://img.shields.io/badge/CKKS_CPU-Go_1.25.2-00ADD8?style=flat-square&logo=go&logoColor=white" />
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Finite_Models-Python_3.10+-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img alt="Verification" src="https://img.shields.io/badge/Proofs-Kernel_Checked-10b981?style=flat-square" />
+</p>
+
+<p align="center">
+  <em>"What's inside the ciphertext?" — <strong>몰?루</strong> (dunno?)</em><br />
+  <em>"Does this clever new FHE trick actually work?" — <strong>몰?루</strong>, let's prove or break it.</em>
+</p>
+
+---
+
+## Why *Mollu* (`몰?루`)?
+
+In Korean internet culture, **`몰?루`** (*mollu*) is the art of cheerfully shrugging *"I have no idea?"*. Turns out that's the single most honest motto for **Fully Homomorphic Encryption (FHE)** research:
+
+- **M** — **Machine-checked**: every accepted mathematical claim is proved in Lean 4, replayed by the kernel, tracked in an axiom inventory, and optionally cross-checked by a standalone Rust checker.
+- **O** — **Oblivious**: homomorphic computation operates on encrypted data without ever peeking at the plaintext.
+- **L** — **Lattice**: RLWE/RNS polynomial rings, CKKS bootstrapping & refresh, rotations, switching keys, and matrix contractions.
+- **L** — **Lab**: small, fast, falsifiable research batches—where counterexamples and dead ends are documented just as proudly as wins.
+- **U** — **Unknowns**: both the encrypted values you *cannot* know and the open cryptographic questions we test against reality.
+
+## What Mollu Is For
+
+FHE literature is packed with clever ideas that look great on a whiteboard until noise blows up, a key bank balloons by 800 MiB, or a subtle mask reuse leaks the secret. **Mollu** is a CPU-first cryptography research lab built to separate real FHE breakthroughs from wishful thinking:
+
+1. **Specify & Prove (`Mollu/`)** — Freeze theorem targets before writing proofs; check algebraic identities, error envelopes, Pareto planners, and finite security games in Lean 4 + Mathlib.
+2. **Attack & Falsify (`research/`)** — Independently stress-test assumptions, hunt for distinguishing attacks and algebraic obstructions, and archive rejected ideas with reproducible counterexamples.
+3. **Measure on Real Ciphertexts (`experiments/`)** — Pair exact finite Python models with real encrypted Go CKKS benchmarks on CPU (`N = 32768`), keeping correctness, security games, complexity models, numerical precision, and wall-clock latency strictly separate.
+
+### Lab Snapshot
+
+| Track | Headline verified or measured outcome |
+| --- | --- |
+| **Compact key prefixes** | Consumer-specific native key caps cut key loading & peak RSS by ~800 MiB across two real `N = 32768` refresh-and-projection cycles; compact key shrinks from 153 MiB to 21 MiB, with a Lean-verified least-sufficient cap selector matching all 128 oracle schedules. |
+| **Joint RNS & Trace planning** | Verified Pareto frontier pruning & grouped switching cuts `N = 32768` paired switch latency (`173.7 → 147.2 ms` with two 42-bit primes; `158.97 → 146.16 ms` indexed with two 35-bit primes) and reduces isolated Trace/return latency while passing 128-slot two-cycle encrypted replays. |
+| **Refresh & rotation schedules** | Exact Lean bounds for aligned refresh-boundary fusion and rebased BSGS rotation origins (e.g., 4 rotations & 2 new keys → 3 rotations & 0 new keys on the 16-slot model; partial aligned fusion cuts `N = 32768` suffix median `162 → 149 ms` with an extra level kept). |
+| **Falsifications & attacks** | Reused evaluation-key masks expose a bounded gadget payload with a Lean-verified `17/18` distinguisher; exact closure, seam, and negacyclic rotation obstructions formally rule out broken multiplication and single-branch shortcuts. |
+
+---
+
+## Research Log
+
+Every batch links its frozen claims, proofs, measurements, and independent reviews.
+
+### Recent Batches (014–018)
+
+| Batch | Summary | Evidence |
+| --- | --- | --- |
+| **Batch 018** | Untimed full-ring audit observed `native-24129` at `Q5/P0` in both StC cycles and verified every retained residue and serialized checkpoint byte. Compact key occupies **21 MiB** (down from 153 MiB). Lean proves the least sufficient cap from maximum compatible demand, agreeing with the independent oracle on all 128 schedules. Balanced timing protocol is ready (launch blocked by shared CPU contention). | [Decisions](research/decisions/batch-018.md) · [Independent review](research/reviews/batch-018-independent.md) |
+| **Batch 017** | Consumer-specific native key caps preserve every matched ciphertext output across two real refresh-and-projection cycles at `N = 32768`. Native and mixed each load **800 MiB fewer** key coefficients and show ~800 MiB lower peak RSS. Mixed saves 120 MiB against capped native (below the 10% target); timing window excluded for sampled interference. Lean proves active-prefix accumulator and lowering equality for the same realized rows. | [Results](research/decisions/batch-017.md) · [Independent review](research/reviews/batch-017-independent.md) |
+| **Batch 016** | Launch-bound CPU observer rejects the stale-window regression. The eligible frozen run measured 3.73% lower median paired latency for all-grouped Trace with asymmetric return (below the 5% target). With one realized return shared by all arms, mixed Trace passes the sampled full-ring contract and loads 120 MiB fewer key coefficients than native (timing windows diagnostic). The 128-schedule oracle identifies the minimum resident union; Lean checks conditional phase recurrence, selection, and CRT centering handoff. | [Results](research/decisions/batch-016.md) · [Verification](research/reviews/batch-016-verification.md) |
+| **Batch 015** | Both minimal refresh workers carry actual encrypted output into a second refresh and projection, loading one aggregate return row each. The suffix still needs one native Trace key (+13.5 MiB on the grouped full-prefix bank). Two complete encrypted campaigns pass the output contract (timing diagnostic due to CPU overlap). Lean checks exact integer lowering under stated accumulator and remainder assumptions. | [Results and commands](research/decisions/batch-015.md) · [Independent review](research/reviews/batch-015-independent.md) |
+| **Batch 014** | Controlled Trace on the same pre-Trace ciphertext reproduces identical native and exact 9-row failures, while smaller-digit exact paths pass every full-ring draw. Fixed 14-row Trace cut median paired latency by **14.45%** vs exact singleton at the same basis; one resident return row cut isolated online latency by **28.08%** vs optimized lazy accumulation while preserving every matched output. Stage-dependent modeling shows conditional tradeoffs, while the best uniform sample already meets the complex projection contract at lower work. | [Results and commands](research/decisions/batch-014.md) · [Independent review](research/reviews/batch-014-independent.md) |
+
+### Earlier Batches (001–013)
+
+<details>
+<summary><strong>Batches 010–013</strong> — Balanced two-35 replay, two-cycle refresh contract &amp; branch recovery lower bounds</summary>
+
+The balanced two-35 switch replay gave a median indexed-to-contiguous latency ratio of **0.949** over 24 pairs sharing the complete key bank. At degree `32768`, a grouped sparse-to-dense return followed by native one-prime Trace and the remaining refresh passed the 128-slot output contract, including a two-cycle replay (stock two-prime refresh first lost precision at Trace). Lean proves a restricted full-phase branch recovery lower bound and a deterministic shared-error contrast bound. The richer secret-basis oracle ties or loses against rewritten lazy baselines on two small graphs. A normalized deployment comparison, uniform refresh certification, and joint evaluation-key security remain open.
+
+[Results and reproduction](research/decisions/batches-010-013.md) · [Verification record](research/reviews/batches-010-013-verification.md) · [Next research](research/continuation.md)
+
+</details>
+
+<details>
+<summary><strong>Batches 007–009</strong> — Joint RNS Pareto planning &amp; quadratic-tower branch projection</summary>
+
+Joint RNS planning compares fixed-chain grouping and real auxiliary bases using exact error weights, transform counts, and live-key payload. Lean verifies Pareto pruning and frontier composition. The model and Go implementation cover all 17 `Q` prefixes, with a separate exact comparator for nonadjacent pairs. At `N = 32768`, paired same-basis switch medians fell from **173.729 to 147.175 ms** with two 42-bit primes, and from **158.969 to 146.156 ms** using indexed pairs with two 35-bit primes (standalone kernel results; KLSS and Seo–Min are direct precursors).
+
+The fundamental track verified that evaluating one branch of a quadratic tower preserves products when a root exists, established an all-root energy lower bound for the standard even-degree negacyclic branch, and found a rotation obstruction. Rotation and relinearization over the indexed RNS kernel passed separate small tests. Full refresh, the joint key-dependent-message game, and backend refinement remain open.
+
+[Planning and CPU evidence](research/constructions/joint-rns-planning.md) · [Prior art and security](research/literature/rns-joint-planning.md) · [Branch projection](research/constructions/branch-projection.md) · [Current research state](research/continuation.md)
+
+</details>
+
+<details>
+<summary><strong>Batches 002–006</strong> — Refresh/precision, CKKS attention contractions, obstructions &amp; RNS partitions</summary>
+
+| Workstream | Verified or measured outcome |
+| --- | --- |
+| Refresh and precision | Lean checks periodic quotient fusion and complex error propagation. On the `N = 32768` paired run, partial aligned fusion cut suffix median from 162 to 149 ms and retained an extra level. Full-refresh timing ranges overlapped; expanding fusion and a shallower EvalMod mode regressed. One auxiliary prime passed the numerical screen with a larger key bank. [Refresh and precision](research/batch-002-refresh.md) |
+| Attention and rotations | Actual CKKS rectangular contractions, persistent cache updates, and rebased/arbitrary rotation schedules. Exact graph optimization separates key bytes, levels, and switch counts. Equivalent native GL execution remains open. [Attention](research/batch-002-matrix.md) · [Planning](research/batch-002-planner.md) |
+| New representations and multiplication | Exact closure and seam obstructions reject two fixed public multiplication models. The projected degree-two switch avoids a source self-switch when the graph permits it and equals the optimized kept-output fused construction. [Obstructions](research/constructions/feature-closure.md) · [Projected product](research/constructions/projected-product.md) |
+| Switching and key memory | Indexed mask replay found a modulus-framing fault, then tested the corrected interface. Prefix-optimal unequal groups use 14 instead of 17 rows. The standalone encrypted RNS prototype passes phase tests with the full `Q` chain, while native one-56 is faster in the CPU fixture. [Indexed keys](research/constructions/indexed-eval-keys.md) · [RNS groups](research/constructions/rns-partitions.md) |
+
+The [candidate registry](research/candidates.json), [compatibility matrix](research/literature/compatibility.md), [independent review](research/reviews/batch-002-006.md), and [continuation](research/continuation.md) describe the exact security, reproducibility, and refinement scope. Full-FHE security and novelty remain unresolved.
+
+</details>
+
+<details>
+<summary><strong>Batch 001</strong> — Refresh fusion, matrix-native arithmetic, precision selection, mask distinguisher &amp; rebased BSGS</summary>
 
 | Candidate | Result |
 | --- | --- |
 | Refresh-boundary fusion | Exact cyclic support and rotation bounds in Lean. With 128 complex slots, aligned fusion removed one rescale and reduced suffix rotations from 5 to 4. A support-expanding workload raised rotations from 10 to 22. [Manuscript](research/fusion.md) |
-| Matrix-native arithmetic | Ordinary coefficient convolution evaluates multiplicatively for all operands exactly when the matrix secret is central. A separate Lean lemma connects Gentry–Lee’s constant-coefficient contraction to ordinary matrix multiplication. [Manuscript](research/matrix.md) |
+| Matrix-native arithmetic | Ordinary coefficient convolution evaluates multiplicatively for all operands exactly when the matrix secret is central. A separate Lean lemma connects Gentry–Lee's constant-coefficient contraction to ordinary matrix multiplication. [Manuscript](research/matrix.md) |
 | Precision selection | Verified error-envelope composition, guarded feasibility, and least-cost selection for a finite public catalog. [Manuscript](research/precision.md) |
-| Evaluation-key masks | Reused masks expose a bounded gadget payload. Lean verifies 17/18 distinguishing success in the specified finite game. [Manuscript](research/shared-mask.md) |
-| Public BSGS origins | Rebasing the two rotation groups can use a preexisting key set. On the exact 16-slot example, four rotations and two new keys became three rotations and zero new keys. [Manuscript](research/rebased-bsgs.md) |
+| Evaluation-key masks | Reused masks expose a bounded gadget payload. Lean verifies `17/18` distinguishing success in the specified finite game. [Manuscript](research/shared-mask.md) |
+| Public BSGS origins | Rebasing the two rotation groups can reuse a preexisting key set. On the exact 16-slot example, four rotations and two new keys became three rotations and zero new keys. [Manuscript](research/rebased-bsgs.md) |
 
-The CKKS experiment uses an unestimated reduced-size profile with matched parameters for both paths. Its results cover the local workload. Batch 001 leaves concrete security and executable refinement open. [Candidate registry](research/candidates.json)
+The CKKS experiment uses an unestimated reduced-size profile with matched parameters for both paths and covers the local workload. Batch 001 leaves concrete security and executable refinement open. [Candidate registry](research/candidates.json)
 
-## Batches 002–006
+</details>
 
-| Workstream | Verified or measured outcome |
-| --- | --- |
-| Refresh and precision | Lean checks periodic quotient fusion and complex error propagation. On the N32768 paired run, partial aligned fusion cut suffix median from 162 to 149 ms and retained an extra level. Full-refresh timing ranges overlapped. Expanding fusion and a shallower EvalMod mode regressed. One auxiliary prime passed the numerical screen with a larger key bank. [Refresh and precision](research/batch-002-refresh.md) |
-| Attention and rotations | Actual CKKS rectangular contractions, persistent cache updates, and rebased and arbitrary rotation schedules. Exact graph optimization separates key bytes, levels and switch counts. Equivalent native GL execution remains open. [Attention](research/batch-002-matrix.md) · [Planning](research/batch-002-planner.md) |
-| New representations and multiplication | Exact closure and seam obstructions reject two fixed public multiplication models. The projected degree-two switch avoids a source self-switch when the graph permits it, and equals the optimized kept-output fused construction. [Obstructions](research/constructions/feature-closure.md) · [Projected product](research/constructions/projected-product.md) |
-| Switching and key memory | Indexed mask replay found a modulus-framing fault, then tested the corrected interface. Prefix-optimal unequal groups use 14 instead of 17 rows. The standalone encrypted RNS prototype passes phase tests with the full Q chain, while native one-56 is faster in the CPU fixture. [Indexed keys](research/constructions/indexed-eval-keys.md) · [RNS groups](research/constructions/rns-partitions.md) |
+---
 
-The [candidate registry](research/candidates.json), [compatibility matrix](research/literature/compatibility.md), [independent review](research/reviews/batch-002-006.md) and [continuation](research/continuation.md) describe the exact security, reproducibility and refinement scope. The current phase results leave full-FHE security and novelty unresolved.
+## Run Locally
 
-## Batches 007–009
-
-Joint RNS planning now compares fixed-chain grouping and real auxiliary bases using exact error weights, transform counts and live-key payload. Lean verifies Pareto pruning and the composition of frontiers. The model and Go implementation cover all 17 Q prefixes, with a separate exact comparator for nonadjacent pairs. At N=32768, the paired same-basis switch medians fell from 173.729 to 147.175 ms with two 42-bit primes, and from 158.969 to 146.156 ms using indexed pairs with two 35-bit primes. These are standalone kernel results. KLSS and Seo–Min are direct precursors for grouping and auxiliary-modulus selection. [Planning and CPU evidence](research/constructions/joint-rns-planning.md) · [Prior art and security](research/literature/rns-joint-planning.md)
-
-The fundamental track verified that evaluating one branch of a quadratic tower preserves products when a root exists. For the standard even-degree negacyclic branch it established an all-root energy lower bound and found a rotation obstruction. Rotation and relinearization over the indexed RNS kernel also passed separate small tests. Full refresh, the joint key-dependent-message game and backend refinement remain open. [Branch projection](research/constructions/branch-projection.md) · [Current research state](research/continuation.md)
-
-## Batches 010–013
-
-The balanced two-35 switch replay gave a median indexed-to-contiguous latency ratio of 0.949 over 24 pairs sharing the complete key bank. At degree 32768, a grouped sparse-to-dense return followed by native one-prime Trace and the remaining refresh passed the 128-slot output contract, including a two-cycle replay. Stock two-prime refresh first lost precision at Trace. Lean proves a restricted full-phase branch recovery lower bound and a deterministic shared-error contrast bound. The richer secret-basis oracle ties or loses against the rewritten lazy baselines on two small graphs. A normalized deployment comparison, uniform refresh certification, and joint evaluation-key security remain open. [Results and reproduction](research/decisions/batches-010-013.md) · [Verification record](research/reviews/batches-010-013-verification.md) · [Next research](research/continuation.md)
-
-## Batch 014
-
-Controlled Trace on the same pre-Trace ciphertext reproduces identical native and exact nine-row failures, with smaller-digit exact paths passing on every full-ring draw. Fixed 14-row Trace reduced median paired latency by 14.45% against exact singleton at the same basis. One resident return row reduced isolated online latency by 28.08% against optimized lazy accumulation and preserved every matched output. The stage-dependent model yields conditional coefficient tradeoffs, while the best uniform sample already meets the complex projection contract at lower work. [Results and commands](research/decisions/batch-014.md) · [Independent review](research/reviews/batch-014-independent.md)
-
-## Batch 015
-
-Both minimal refresh workers carry their actual encrypted output into
-a second refresh and projection, loading one aggregate return row
-each. The suffix still requires one native Trace key, which makes the
-grouped full-prefix bank 13.5 MiB larger. Two complete encrypted
-campaigns pass the output contract. CPU overlap leaves their
-performance evidence diagnostic. Lean checks exact integer lowering
-under the stated accumulator and remainder assumptions.
-[Results and commands](research/decisions/batch-015.md) · [Independent review](research/reviews/batch-015-independent.md)
-
-## Batch 016
-
-A launch-bound CPU observer rejects the stale-window regression. The
-eligible frozen run measured 3.73% lower median paired latency for all
-grouped Trace with the asymmetric return, below the 5% target. With
-one realized return shared by all arms, mixed Trace passes the sampled
-full-ring contract and loads 120 MiB fewer key coefficients than native.
-Both mixed timing windows are diagnostic. The 128-schedule oracle
-identifies the minimum resident union, and Lean checks the conditional
-phase recurrence, selection and CRT centering handoff.
-[Results](research/decisions/batch-016.md) · [Verification](research/reviews/batch-016-verification.md)
-
-## Batch 017
-
-Consumer-specific native key caps preserve every matched ciphertext
-output across two real refresh-and-projection cycles at N=32768.
-Native and mixed each load 800 MiB fewer key coefficients and show
-about 800 MiB lower peak RSS. Mixed saves 120 MiB against capped
-native, below the independent 10% target. The timing window was
-excluded for sampled interference. Lean proves active-prefix
-accumulator and lowering equality for the same realized rows.
-[Results](research/decisions/batch-017.md) ·
-[Independent review](research/reviews/batch-017-independent.md)
-
-## Batch 018
-
-An untimed full-ring audit observed `native-24129` at Q5/P0 in
-both StC cycles and checked every retained residue and the
-serialized checkpoint bytes. The compact key occupies 21 MiB,
-down from 153 MiB. Lean proves the least sufficient cap from
-maximum compatible demand, and its selector agrees with the
-independent oracle on all 128 schedules. The balanced timing
-protocol is ready. Shared CPU contention blocked launch.
-[Decisions](research/decisions/batch-018.md) ·
-[Independent review](research/reviews/batch-018-independent.md)
-
-## Run locally
-
-Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.
+Requires **Elan**, **Git**, **Python 3.10+**, and **Go 1.25.2**. Lake loads the pinned Lean 4 and Mathlib revisions automatically; the encrypted CPU experiments live in a separate pinned Go module.
 
 ```sh
 tools/cache.sh
 tools/verify.sh
 ```
 
-`tools/cache.sh` fetches Mathlib artifacts for the imported modules. Lake otherwise builds the same pinned dependencies from source. Later verification runs reuse existing object files. Verification checks the library with the bundled Lean kernel replay, generates the axiom inventory, compares the current theorem signatures with the [reviewed snapshot](research/theorem-statements.txt), checks exact references, and runs the CPU CKKS fixture. See `.check/axioms.json` for the declaration-level axiom inventory.
+- `tools/cache.sh` fetches Mathlib oleans for the imported modules (otherwise Lake builds the pinned dependencies from source).
+- `tools/verify.sh` replays the library through the Lean kernel, emits the declaration-level axiom inventory (`.check/axioms.json`), checks theorem signatures against the [reviewed snapshot](research/theorem-statements.txt), verifies exact finite references, and runs the CPU CKKS fixture.
 
-A standalone Rust checker is available as an additional check with a Rust and Cargo installation. It builds the pinned exporter and checker inside the ignored `.tools/checkers` directory and exports the accepted declarations and their dependencies. The ordinary Lake build stays independent of those tools.
+### Optional Independent Checker (Rust)
+
+With Rust and Cargo installed, you can export accepted declarations and run an independent standalone checker inside the ignored `.tools/checkers` directory:
 
 ```sh
 tools/check-independent.sh
 ```
 
-To inspect module dependencies, run `lake env lean --deps Mollu/Diagonal.lean`. After the independent check, the emitted `.check/theorems.ndjson` contains the dependency closure of the registered proofs. Selected theorem dependencies can also be queried with `#print axioms Mollu.Diagonal.apply_compose` in Lean.
+To inspect module dependencies or axioms directly:
 
-## Reproduce the CPU evidence
+```sh
+lake env lean --deps Mollu/Diagonal.lean
+```
 
-Run from the project root.
+After the independent check, `.check/theorems.ndjson` contains the full dependency closure of registered proofs (or run `#print axioms Mollu.Diagonal.apply_compose` inside Lean).
+
+## Reproduce the CPU Evidence
+
+Run from the repository root:
 
 ```sh
 (cd experiments/ckks && GOMAXPROCS=2 go test -v -count=10 ./...)
@@ -115,4 +156,9 @@ Run from the project root.
 python3 -m experiments.finite
 ```
 
-The saved timing samples, parameter primes, error observations and analysis are in [benchmarks](benchmarks/README.md). The [frozen targets](research/batch-001-spec.md), [assumptions](research/assumptions.json), [baseline map](research/baselines.md), [literature](research/literature.md), [counterexamples](research/rejected/batch-001.md), [independent review](research/reviews/batch-001.md), and [current agenda](research/agenda.md) preserve the research decisions. [Verification record](research/reviews/batch-001-verification.md), [Tooling survey](research/tooling.md)
+## Explore Further
+
+- **Benchmarks & raw samples**: [benchmarks/README.md](benchmarks/README.md)
+- **Research state & next questions**: [Current agenda](research/agenda.md) · [Continuation](research/continuation.md) · [Candidate registry](research/candidates.json)
+- **Assumptions, baselines & literature**: [Assumptions](research/assumptions.json) · [Baseline map](research/baselines.md) · [Literature](research/literature.md) · [Tooling survey](research/tooling.md)
+- **Batch 001 archive**: [Frozen targets](research/batch-001-spec.md) · [Counterexamples](research/rejected/batch-001.md) · [Independent review](research/reviews/batch-001.md) · [Verification record](research/reviews/batch-001-verification.md)

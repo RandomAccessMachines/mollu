@@ -1,4 +1,14 @@
-# Resume Mollu after Batch 048
+# Resume Mollu after Batch 049
+
+At width 512 and degree 4,096, the actual tight-packing round
+trip ties request bytes and saves 128,000 response bytes with
+exact BGV. Its paired ratios against standard and real CKKS
+are 0.626 and 0.634, including all transport stages. Compact
+words tie on bytes and show the same direction on timing.
+The result is diagnostic on the one trained two-stage classifier.
+The next comparison starts from the real pretrained gated
+feed-forward model and its exact numerator range.
+[Batch 049 decision](decisions/batch-049.md)
 
 At degree 4,096 and width 512, BGV's two-prime path returns
 exact sampled scores. Against the tuned three-prime standard
@@ -11,12 +21,9 @@ exact profile still lacks a sufficient uniform precision
 bound and concrete security estimate.
 [Batch 048 decision](decisions/batch-048.md)
 
-The next experiment implements a shared canonical compact
-transport and charges the actual pack and unpack costs in
-both directions. Keep the physical ring, sparse arithmetic
-and all numerical gates fixed. Use isolated paired runs
-where available. After the best transport comparison, test
-transfer to a pretrained gated feed-forward block.
+Batch 049 executes the canonical compact transport test with
+fixed physical rings. Its compact-word comparison realizes
+the tie predicted by the Batch 048 word oracle.
 
 With 512 queries, the key-free sparse BGV column pipeline uses
 20,079,052 request-plus-response bytes and takes 56.26 ms complete

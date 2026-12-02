@@ -28,12 +28,15 @@ and real CKKS controls on complete diagnostic time and native
 wire. The two small CKKS residues fit a single transport word
 and could tie BGV's bytes. [Batch 048](decisions/batch-048.md)
 
-Implement shared compact transport at the same degree and
-512-query contract. Measure packing, serialization, upload
-volume and unpacking with the full inference path. Optimize
-both schemes under the same canonical format. Treat a switch
-to CRT-combined arithmetic as a separate intervention after
-the transport comparison.
+Compact transport preserves the BGV latency advantage including
+all pack and unpack stages. Tight bits leave only a 128,000-byte
+difference, and compact words tie. [Batch 049](decisions/batch-049.md)
+
+Transfer the pipeline to the pretrained Stories260K gated
+feed-forward block. Gate the candidate by float-model fidelity
+and the exact modulus required for the full integer numerator.
+Evaluate the complete gate, up and down projections before
+investing in an encrypted trial.
 [Continuation](continuation.md)
 
 ## Discovery tracks

@@ -330,6 +330,7 @@ type columnPlan struct {
 	decryptor     *rlwe.Decryptor
 	first, second *columnLayer
 	centers       []int64
+	transport     *columnTransport
 }
 
 type columnJointReceipt struct {
@@ -385,12 +386,7 @@ func (a *columnPlan) encryptCases(t *testing.T, cases []twoStageCase) []*rlwe.Ci
 		features[i] = point.Features()
 	}
 	words := make([]int64, len(cases))
-	level := a.codec.p.MaxLevel()
-	plain := a.codec.newPlain(level)
-	plain.Scale = a.codec.inputScale
-	if a.profile.sparse && !a.profile.exact {
-		plain.LogDimensions.Cols = bits.Len(uint(len(cases) - 1))
-	}
+	plain := a.inputPlain(len(cases))
 	input := make([]*rlwe.Ciphertext, 64)
 	for j := range input {
 		for i, feature := range features {
@@ -404,14 +400,27 @@ func (a *columnPlan) encryptCases(t *testing.T, cases []twoStageCase) []*rlwe.Ci
 	return input
 }
 
+func (a *columnPlan) inputPlain(width int) *rlwe.Plaintext {
+	plain := a.codec.newPlain(a.codec.p.MaxLevel())
+	plain.Scale = a.codec.inputScale
+	if a.profile.sparse && !a.profile.exact {
+		plain.LogDimensions.Cols = bits.Len(uint(width - 1))
+	}
+	return plain
+}
+
 type columnResult struct {
 	Passed       bool             `json:"passed"`
 	Failure      string           `json:"failure,omitempty"`
 	HiddenError  float64          `json:"maximum_hidden_raw_error"`
 	OutputError  float64          `json:"maximum_output_raw_error"`
 	EncodeNS     int64            `json:"layout_encode_encrypt_ns"`
+	RequestPack  int64            `json:"request_pack_ns,omitempty"`
+	RequestOpen  int64            `json:"request_unpack_ns,omitempty"`
 	FirstNS      int64            `json:"first_stage_ns"`
 	SecondNS     int64            `json:"second_stage_ns"`
+	ReplyPack    int64            `json:"response_pack_ns,omitempty"`
+	ReplyOpen    int64            `json:"response_unpack_ns,omitempty"`
 	ReleaseNS    int64            `json:"decrypt_decode_release_ns"`
 	CompleteNS   int64            `json:"complete_ns"`
 	RequestBytes int              `json:"request_serialized_bytes"`
@@ -443,14 +452,28 @@ func (a *columnPlan) sample(t *testing.T, cases []twoStageCase) columnResult {
 	start := time.Now()
 	input := a.encryptCases(t, cases)
 	encoded := time.Now()
+	result := columnResult{}
+	serverStart := encoded
+	if a.transport != nil {
+		var packed time.Time
+		input, result.RequestBytes, packed, serverStart = a.transport.request.transfer(t, input)
+		result.RequestPack = packed.Sub(encoded).Nanoseconds()
+		result.RequestOpen = serverStart.Sub(packed).Nanoseconds()
+	}
 	hidden, err := a.first.compute(input)
 	checkSignedCKKSError(t, err)
 	first := time.Now()
 	output, err := a.second.compute(hidden)
 	checkSignedCKKSError(t, err)
 	second := time.Now()
+	clientStart := second
+	if a.transport != nil {
+		var packed time.Time
+		output, result.ReplyBytes, packed, clientStart = a.transport.reply.transfer(t, output)
+		result.ReplyPack = packed.Sub(second).Nanoseconds()
+		result.ReplyOpen = clientStart.Sub(packed).Nanoseconds()
+	}
 	decoded := a.decodeColumns(t, output, len(cases), a.second.ringQ.Level()-a.second.drop, 4, a.second.finalScale)
-	result := columnResult{}
 	for i, point := range cases {
 		var known complex128
 		for j, want := range point.Scores {
@@ -472,9 +495,9 @@ func (a *columnPlan) sample(t *testing.T, cases []twoStageCase) columnResult {
 	}
 	released := time.Now()
 	result.EncodeNS = encoded.Sub(start).Nanoseconds()
-	result.FirstNS = first.Sub(encoded).Nanoseconds()
+	result.FirstNS = first.Sub(serverStart).Nanoseconds()
 	result.SecondNS = second.Sub(first).Nanoseconds()
-	result.ReleaseNS = released.Sub(second).Nanoseconds()
+	result.ReleaseNS = released.Sub(clientStart).Nanoseconds()
 	result.CompleteNS = released.Sub(start).Nanoseconds()
 	decoded = a.decodeColumns(t, hidden, len(cases), a.first.ringQ.Level()-a.first.drop, 2, a.first.finalScale)
 	for i, point := range cases {
@@ -495,11 +518,13 @@ func (a *columnPlan) sample(t *testing.T, cases []twoStageCase) columnResult {
 		result.Failure = "hidden or final accuracy gate"
 	}
 	result.Passed = result.Failure == ""
-	for _, ct := range input {
-		result.RequestBytes += ct.BinarySize()
-	}
-	for _, ct := range output {
-		result.ReplyBytes += ct.BinarySize()
+	if a.transport == nil {
+		for _, ct := range input {
+			result.RequestBytes += ct.BinarySize()
+		}
+		for _, ct := range output {
+			result.ReplyBytes += ct.BinarySize()
+		}
 	}
 	return result
 }

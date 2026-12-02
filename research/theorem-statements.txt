@@ -330,6 +330,14 @@ Mollu.NegacyclicLift.energy_of_modular_square_coeff_one {h : ℕ} [NeZero h] (q 
   ↑q - 1 ≤ ∑ i : Fin h, (even i ^ 2 + odd i ^ 2)
 Mollu.NegacyclicLift.folded_square_coeff_one {h : ℕ} [NeZero h] (even odd : Fin h → ℤ) :
   Mollu.NegacyclicLift.foldedSquareOne even odd = Mollu.BranchProjection.squareCoeffOne even odd
+Mollu.PackedTransport.field_after_split (R M D a v tail : ℕ) (hR : 0 < R) (_hM : 0 < M) (_hD : 0 < D) (hRM : R ∣ M)
+  (ha : a < R) (hv : v < D) :
+  have x := a + R * (v + D * tail);
+  (x % M / R + M / R * (x / M)) % D = v
+Mollu.PackedTransport.field_after_word_split (R M D a v tail : ℕ) (hR : 0 < R) (hM : 0 < M) (hD : 0 < D) (hRM : R ∣ M)
+  (ha : a < R) (hv : v < D) (hWord : D ∣ M / R * M) :
+  have x := a + R * (v + D * tail);
+  (x % M / R + M / R * (x / M % M)) % D = v
 Mollu.Parity.even_phase.{u_1} {R : Type u_1} [CommRing R] (y : R) (b a s : R × R) :
   Mollu.Parity.modulePhase (Mollu.Parity.coordinates s) (Mollu.Parity.evenProjection y b a) =
     (b + Mollu.Parity.mulPair y a s).1

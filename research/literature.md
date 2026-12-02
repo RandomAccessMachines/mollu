@@ -200,3 +200,14 @@ arithmetic word must be compared as a separate algorithm.
 [Bossuat et al. Table 5.2](https://cic.iacr.org/p/1/4/26/pdf) ·
 [Grafting Appendix A.2.1](https://opencryptology.org/2024/1014/versions/20260428T172000Z.pdf#page=16) ·
 [Batch 048 decision](decisions/batch-048.md)
+
+## Batch 049 complete compact transport
+
+SEAL's serialization example gives the closest byte-representation
+precedent. Batch 049 compares exact fixed-width residue packing on
+both passing inference paths and charges all four codec steps.
+Decoding restores native residues before either evaluator runs.
+The contribution is a same-workload deployment measurement and
+an exact bit-boundary correspondence check.
+[Pinned SEAL example](https://github.com/microsoft/SEAL/blob/61cc4c779e4fac2ef13f8d3daab716298d345e2e/native/examples/7_serialization.cpp) ·
+[Batch 049 decision](decisions/batch-049.md)

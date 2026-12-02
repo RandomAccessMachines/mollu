@@ -2080,16 +2080,20 @@
       "specification": "research/batches/047-scalar-column-protocol.md",
       "manuscript": "research/decisions/batch-047.md",
       "formal": [
-        "Mollu/KeylessColumns.lean"
+        "Mollu/KeylessColumns.lean",
+        "Mollu/PackedTransport.lean"
       ],
       "theorems": [
         "Mollu.KeylessColumns.normalized_square_two",
-        "Mollu.KeylessColumns.normalized_lower_phase"
+        "Mollu.KeylessColumns.normalized_lower_phase",
+        "Mollu.PackedTransport.field_after_split",
+        "Mollu.PackedTransport.field_after_word_split"
       ],
       "assumptions": [
         "ALG-24",
         "ALG-27",
-        "NUM-11"
+        "NUM-11",
+        "ALG-28"
       ],
       "expected_correctness": "The two trained nonlinear layers and all ten scores are executed under encryption. The high-modulus worst-case bound is exact arithmetic. The narrow profile is sampled.",
       "complexity": "64 input columns, 24 plus 10 unique squares, no rotations or switching and a degree-four response. A relative trace after full decryption reduces encode and decode work without changing the ciphertext ring.",
@@ -2109,7 +2113,8 @@
         "experiments/quantized/two_stage_column_codec_test.go",
         "experiments/two_stage_columns_fixture.py",
         "experiments/two_stage_column_compare.py",
-        "experiments/two_stage_column_bounds.py"
+        "experiments/two_stage_column_bounds.py",
+        "experiments/quantized/two_stage_transport_test.go"
       ],
       "benchmarks": [
         "benchmarks/batch-047-columns-fixture.json",
@@ -2119,23 +2124,25 @@
         "benchmarks/batch-047-columns-prefix-comparison.json",
         "benchmarks/batch-047-columns-equal-footprint-comparison.json",
         "benchmarks/batch-048-half-ring-comparison.json",
-        "benchmarks/batch-048-half-ring-transport-check.json"
+        "benchmarks/batch-048-half-ring-transport-check.json",
+        "benchmarks/batch-049-column-transport-comparison.json"
       ],
-      "review": "research/reviews/batch-047-independent.md",
+      "review": "research/reviews/batch-049-independent.md",
       "status": {
         "tensor_and_lowering": "Formally proved algebra with sampled backend correspondence",
         "two_prime_approximate": "Fresh extrema fail and fixed-scale uniform window refuted",
         "direct_comparison": "The exact-prefix win survives in scope. Wider-prime CKKS ties on bytes and the complete latency target is missed.",
         "uniform_precision": "108-bit profile open",
         "novelty": "Provisional",
-        "half_degree": "Both same-degree CKKS controls pass and BGV improves diagnostic CPU time and native wire. Exact projection shows a compact CKKS transport could tie wire."
+        "half_degree": "Both same-degree CKKS controls pass and BGV improves diagnostic CPU time and native wire. Exact projection shows a compact CKKS transport could tie wire.",
+        "compact_transport": "Both compact-word formats tie on bytes; tight bits save 128,000 B for exact BGV and retain over 36% lower paired median time at the same degree."
       },
       "outcome": {
         "class": "B",
-        "scope": "Sparse key-free execution with a narrower arithmetic modulus and an exact-prefix comparison. The strongest equal-footprint controls defeat a general deployment win."
+        "scope": "Faster tight-packed execution and smaller frames for one sampled two-stage classifier at the same ring degree."
       },
-      "decision": "Keep the reduced-ring CPU and native-wire advantage under the sampled model contract. Challenge the result with shared compact transport.",
-      "next": "Implement and time compact residue transport for the strongest same-degree CKKS and BGV paths before claiming a transport advantage."
+      "decision": "Keep the measured tight-wire improvement within the sampled classifier contract.",
+      "next": "Test the real pretrained Stories260K feed-forward block with the complete gated input and output projections."
     }
   ],
   "batches": [
@@ -2186,6 +2193,7 @@
     "045",
     "046",
     "047",
-    "048"
+    "048",
+    "049"
   ]
 }

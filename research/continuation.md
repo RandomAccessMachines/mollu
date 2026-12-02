@@ -1,4 +1,21 @@
-# Resume Mollu after Batch 073
+# Resume Mollu after Batch 081
+
+Both composed layouts now pass the actual encrypted first layer on
+eight position-zero inputs. Adjusting only two square primes repairs
+the normalization scales. Peak fitted full-slot errors are `4.820e-4`
+for diagonal and `3.607e-4` for odd stride. Their total serialized key
+banks are about 2.327 GB and 2.377 GB, so the earlier isolated bank
+saving is absent in this composition.
+[Full-layer qualification](batches/081-composed-layer-qualification.md) · [Independent replay](reviews/batches-078-081-independent.md) · [Local verification](reviews/batches-074-081-verification.md)
+
+The retained one-P prefix bank alone limits any suffix-only storage
+saving to `1.307%` against the measured deployment. The next
+decisive experiment combines the corrected normalization scales
+with the smaller two-P precursor bank. Qualify the complete layer
+against the one-P counterpart. Use the stronger output-residue
+quotient in both arms and count the actual cap unions, different
+public exposures and wire. If both pass, time the whole layer first.
+Compare striped and ordinary layouts as a separate ablation.
 
 Odd-stride row folding now takes ordinary CKKS feature slots and
 returns ordinary feature slots with the same degree, scale, level and
@@ -11,17 +28,35 @@ The Batch 071 two-mask and direct same-level scatter plans miss
 the unchanged absolute accuracy gate in the public quantization screen.
 [Batches 070–072 decision](decisions/batches-070-072.md) · [Frozen odd stride](batches/072-odd-stride-ordinary-output.md) · [Independent review](reviews/batch-072-independent.md)
 
-The public first-token composition reaches the real pre-FFN
-normalization. On all 512 token IDs the prior fit meets the aggregate
-gate but fails for token 340, with 36.04% relative error at the
-complex-step output. The direct real degree-eight polynomial also
-fails. The independent pinned C check reproduces the counterexample.
-First refit a same-depth gate to an explicitly bounded public
-domain. Screen on the whole token roster and the previous held-out
-sequence traces. Then start the paired composition from the
-real predecessor, including the residual, pre-FFN RMSNorm and
-one ordinary successor. Charge any refresh the successor requires.
-[Batch 073](batches/073-first-token-domain.md) · [Independent replay](reviews/batch-073-independent.md)
+The wider degree-eight fit repairs the token-340 public counterexample
+and passes all 512 first-token inputs and the 256 prior sequence
+holdouts. On the full encrypted graph the native inverse-root path
+fails before the FFN. Factor-64 scale transport improves the earliest
+deviation. The later normalization still fails, including in the
+matched one-/two-special-prime probe. The two-prime bank is smaller
+under the tested decomposition, with a distinct public exposure.
+Changing only the two square primes brings both polynomial input
+scales close to `2^34` and passes all 16 predecessor requests, with
+pre-FFN normalization error at most `1.409e-5`. Continue through
+the actual FFN and residual before timing. The observed full-layer
+bank pays for the predecessor's rotations and can absorb previous
+component savings.
+[Refit](batches/074-first-layer-refit.md) · [Stock and scale-balanced checks](reviews/batches-074-075-independent.md) · [Two-prime probe](batches/078-normalization-key-switch-basis.md) · [Targeted square primes](batches/080-normalizer-square-primes.md)
+
+Batch 079 identifies a stronger down map for both arms. Select mask
+locations by the residue of the final feature and merge 127 prepared
+diagonals into 64. It passes isolated encrypted checks and reduces
+the ordinary map's stored key bytes by 33.8%. The striped controls
+pay for six additional terminal fold keys. Reuse the actual cap
+union from the real predecessor rather than adding isolated savings.
+[Output-residue quotient](batches/079-output-residue-quotient.md)
+
+The terminal monomial table for the public first-layer output has the
+same two server component products and the same wire width in BGV
+and coefficient CKKS. The smaller CKKS prime has an explicit native
+BGV wrap witness. This closes the scoped alternative scheme claim.
+Any future version must supply an encrypted continuation and charge
+the conversion. [Terminal comparison](batches/077-terminal-first-layer-table.md)
 
 ## Earlier decisions
 

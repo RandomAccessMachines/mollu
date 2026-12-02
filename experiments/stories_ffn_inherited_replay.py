@@ -18,6 +18,9 @@ SOURCES = ("stories_ffn_inherited_test.go", "stories_ffn_inherited_campaign_test
            "stories_ffn_blocked_eight_test.go", "stories_ffn_real_ci_test.go",
            "circuit_ckks_test.go", "go.mod", "go.sum")
 ODD_SOURCES = ("stories_ffn_odd_stride_test.go", "stories_ffn_odd_stride_campaign_test.go", *SOURCES)
+LAYER_SOURCES = ("stories_first_layer_campaign_test.go", "stories_first_layer_prefix_test.go", *ODD_SOURCES)
+ADJUSTED_LAYER_SOURCES = ("stories_first_layer_adjusted_test.go", "stories_first_layer_square_primes_test.go",
+                          "stories_first_layer_wide_p_test.go", *LAYER_SOURCES)
 PARTS = ("projections_ns", "activation_ns", "down_ns", "real_output_ns",
          "response_codec_ns", "decrypt_ns", "decode_ns")
 
@@ -27,18 +30,19 @@ def source_digest(names):
     return digest(b"".join((source / n).read_bytes() for n in names))
 
 
-def read_receipt(path, observer_path, mode, batch):
+def read_receipt(path, observer_path, mode, batch, *, fixture=FIXTURE, degree=16_384, primes=Q, completed=True):
     raw = path.read_bytes()
     run, observed = json.loads(raw), json.loads(observer_path.read_bytes())
     fields = ("pid", "execution_id", "source_sha256", "binary_sha256")
-    require(run["mode"] == mode and run["completed"] is True
+    require(run["mode"] == mode and run["completed"] is completed
             and observed["schema"] == f"mollu/batch-{batch}/process/v1"
-            and observed["exit_code"] == 0 and observed["reservation"] is False
+            and (observed["exit_code"] == 0 if completed else observed["exit_code"] != 0)
+            and observed["reservation"] is False
             and observed["artifact_sha256"] == digest(raw)
             and all(run[k] == observed[k] for k in fields), "incomplete or unbound execution")
     require(str(UUID(run["execution_id"])) == run["execution_id"]
-            and run["fixture_sha256"] == FIXTURE and run["ring_degree"] == 16_384
-            and tuple(run["q"]) == Q and tuple(run["p"]) == P and run["default_log_scale"] == 34
+            and run["fixture_sha256"] == fixture and run["ring_degree"] == degree
+            and tuple(run["q"]) == primes and tuple(run["p"]) == P and run["default_log_scale"] == 34
             and run["gomaxprocs"] == 1 and run["gogc"] == "100", "experiment contract changed")
     clock = [observed["preflight"], observed["launch"], *observed["active"],
              observed["finish"], observed["postflight"]]

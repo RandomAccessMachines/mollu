@@ -459,6 +459,10 @@ Mollu.ProjectiveRMSNorm.rmsNorm_projective_cancel {h : ℕ} (n : Fin h → ℝ) 
   Mollu.ProjectiveRMSNorm.rmsNorm (fun (i : Fin h) => n i / d) ε = Mollu.ProjectiveRMSNorm.projRmsNorm n d ε
 Mollu.ProjectiveRMSNorm.rootNewton_iterate_scale (a s z : ℝ) (k : ℕ) :
   (Mollu.ProjectiveRMSNorm.rootNewton s)^[k] (a * z) = a * (Mollu.ProjectiveRMSNorm.rootNewton (a ^ 2 * s))^[k] z
+Mollu.QuotientDestination.quotient_destination (d n s k : ℤ) (hd : d ∣ n) :
+  have shift := (s - k) % d;
+  have destination := (s - shift) % n;
+  destination % d = k % d ∧ (destination + shift) % n = s % n
 Mollu.RNSPartition.endpoints_dominance (feasible : ℕ → ℕ → Prop)
   (suffix_feasible : ∀ ⦃i i' j : ℕ⦄, i ≤ i' → i' ≤ j → feasible i j → feasible i' j) (greedy alternative : ℕ → ℕ)
   (same_start : greedy 0 = alternative 0) (monotone_step : ∀ (k : ℕ), greedy k ≤ greedy (k + 1))

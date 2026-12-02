@@ -1,0 +1,130 @@
+{
+  "schema": "mollu/batch-075/first-layer-replay/v1",
+  "qualification_sha256": "d2237b8f712eac524279f58b0667598ac6c45eb4876c1ed6dd0d90f5f10a63d8",
+  "qualification_passed": false,
+  "tokens": [
+    1
+  ],
+  "qualification_violations": [
+    [
+      "diagonal",
+      1,
+      "output_max_error",
+      0.003960591847656005
+    ],
+    [
+      "diagonal",
+      1,
+      "attention_normalized",
+      0.04381352979687335
+    ],
+    [
+      "diagonal",
+      1,
+      "attention_residual",
+      0.005531379524501567
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn",
+      0.05207504564572079
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn_energy_coordinate",
+      0.005689780607390025
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn_normalized",
+      0.014138184738317641
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn_residual",
+      0.052708162367025545
+    ],
+    [
+      "odd_stride",
+      1,
+      "output_max_error",
+      0.01070197704043945
+    ],
+    [
+      "odd_stride",
+      1,
+      "attention_normalized",
+      0.04381352979687335
+    ],
+    [
+      "odd_stride",
+      1,
+      "attention_residual",
+      0.005531379524501567
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn",
+      0.010713477477276745
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn_energy_coordinate",
+      0.005689780607390025
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn_normalized",
+      0.014138184738317641
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn_residual",
+      0.013849600721996745
+    ]
+  ],
+  "qualification_stages": {
+    "diagonal": {
+      "attention_energy_coordinate": 3.889737280161143e-06,
+      "attention_normalized": 0.04381352979687335,
+      "attention_residual": 0.005531379524501567,
+      "ffn": 0.05207504564572079,
+      "ffn_energy_coordinate": 0.005689780607390025,
+      "ffn_normalized": 0.014138184738317641,
+      "ffn_residual": 0.052708162367025545
+    },
+    "odd_stride": {
+      "attention_energy_coordinate": 3.889737280161143e-06,
+      "attention_normalized": 0.04381352979687335,
+      "attention_residual": 0.005531379524501567,
+      "ffn": 0.010713477477276745,
+      "ffn_energy_coordinate": 0.005689780607390025,
+      "ffn_normalized": 0.014138184738317641,
+      "ffn_residual": 0.013849600721996745
+    }
+  },
+  "key_payloads": {
+    "diagonal": 2326790144,
+    "odd_stride": 2377121792
+  },
+  "sizes": {
+    "diagonal": [
+      2326874942,
+      10486382,
+      524606
+    ],
+    "odd_stride": [
+      2377210558,
+      10486382,
+      524606
+    ]
+  }
+}

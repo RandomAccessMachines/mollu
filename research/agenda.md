@@ -14,11 +14,17 @@ on wire and shows no clear total time advantage.
 Odd-stride CKKS preserves ordinary encrypted addresses throughout
 the single-query FFN interface. It reduces paired diagnostic server
 time by 22.03% and serialized evaluation keys by 40.04% on the
-pretrained cut. The frozen polynomial fails the full-vocabulary
-first-token screen for token 340, with 36.04% relative output error.
-Fit a same-depth gate for the public expanded domain and screen it
-before the real predecessor, residual and encrypted successor run.
-[Batches 070–072](decisions/batches-070-072.md) · [Batch 073](batches/073-first-token-domain.md) · [Continuation](continuation.md)
+pretrained cut. The wider degree-eight fit passes the public domain.
+The original target-ring predecessor fails after scale transport
+and with a wider special basis. Adjusting the two square primes
+qualifies the actual first encrypted layer for both layouts on
+eight sampled inputs. The down-map quotient merges 127 diagonals
+into 64 for ordinary and both striped hidden layouts. Holding
+the one-P prefix bank fixed rules out a 5% suffix-only storage
+gain in the composed workload. Combine the corrected scales
+with the smaller two-P precursor bank before full-layer timing.
+Use the quotient in both arms and report the different exposures.
+[Batches 070–072](decisions/batches-070-072.md) · [Full encrypted layer](batches/081-composed-layer-qualification.md) · [Quotient](batches/079-output-residue-quotient.md) · [Continuation](continuation.md)
 
 The exact adaptive carry loses on both uniform conversion
 shapes. One coefficient convolution is too wide for the

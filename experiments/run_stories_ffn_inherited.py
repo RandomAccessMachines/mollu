@@ -9,7 +9,7 @@ import subprocess
 import time
 import uuid
 
-from experiments.stories_ffn_inherited_replay import ODD_SOURCES, SOURCES, source_digest
+from experiments.stories_ffn_inherited_replay import ADJUSTED_LAYER_SOURCES, LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest
 from experiments.stories_ffn_single_query_replay import ROOT, digest, require
 
 
@@ -29,9 +29,14 @@ def snapshot():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("batch", choices=("070", "072"))
+    profiles = {"070": ("INHERITED", "TestBatch070StoriesInherited", SOURCES),
+                "072": ("ODD_STRIDE", "TestBatch072StoriesOddStride", ODD_SOURCES),
+                "075": ("FIRST_LAYER", "TestBatch075FirstLayer", LAYER_SOURCES),
+                "076": ("FIRST_LAYER", "TestBatch076FirstLayer", LAYER_SOURCES),
+                "081": ("FIRST_LAYER", "TestBatch081FirstLayer", ADJUSTED_LAYER_SOURCES)}
+    p.add_argument("batch", choices=profiles)
     p.add_argument("mode", choices=("qualification", "timing"))
-    p.add_argument("--fixture", type=Path, default=ROOT / ".check/b054/encrypted-fixture.json")
+    p.add_argument("--fixture", type=Path)
     p.add_argument("--qualification", type=Path)
     a = p.parse_args()
     batch, mode = a.batch, a.mode
@@ -41,10 +46,10 @@ def main():
     receipt_dir = folder / execution
     receipt_dir.mkdir()
     artifact = receipt_dir / f"{mode}.json"
-    tag, test, names = ("INHERITED", "TestBatch070StoriesInherited", SOURCES) if batch == "070" else (
-        "ODD_STRIDE", "TestBatch072StoriesOddStride", ODD_SOURCES)
+    tag, test, names = profiles[batch]
+    fixture = a.fixture or ROOT / (".check/b075/composition-fixture.json" if tag == "FIRST_LAYER" else ".check/b054/encrypted-fixture.json")
     prefix = f"MOLLU_B{batch}"
-    env = dict(os.environ, GOMAXPROCS="1", GOGC="100", MOLLU_STORIES_FFN_FIXTURE=str(a.fixture.resolve()))
+    env = dict(os.environ, GOMAXPROCS="1", GOGC="100", MOLLU_STORIES_FFN_FIXTURE=str(fixture.resolve()))
     source_sha, binary_sha = source_digest(names), digest(binary.read_bytes())
     env.update({f"{prefix}_EXECUTION_ID": execution, f"{prefix}_SOURCE_SHA256": source_sha,
                 f"{prefix}_SOURCE_REVISION": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),

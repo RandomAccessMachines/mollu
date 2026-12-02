@@ -1,0 +1,52 @@
+{
+  "schema": "mollu/batch-081/first-layer-replay/v1",
+  "qualification_sha256": "b1a18c0de2982d44c1721099eb16f6b1edcc50a41833b9b4baf617af9cef2ffa",
+  "qualification_passed": true,
+  "tokens": [
+    1,
+    304,
+    340,
+    0,
+    64,
+    128,
+    256,
+    511
+  ],
+  "qualification_violations": [],
+  "qualification_stages": {
+    "diagonal": {
+      "attention_energy_coordinate": 2.1039744863301646e-05,
+      "attention_normalized": 1.6170492336530064e-05,
+      "attention_residual": 3.472830297854502e-06,
+      "ffn": 0.00048279657153005713,
+      "ffn_energy_coordinate": 1.9702131334989964e-05,
+      "ffn_normalized": 1.4400328184537254e-05,
+      "ffn_residual": 0.00048196327115257264
+    },
+    "odd_stride": {
+      "attention_energy_coordinate": 2.1039744863301646e-05,
+      "attention_normalized": 1.6170492336530064e-05,
+      "attention_residual": 3.472830297854502e-06,
+      "ffn": 0.0003596828145393978,
+      "ffn_energy_coordinate": 1.9702131334989964e-05,
+      "ffn_normalized": 1.4400328184537254e-05,
+      "ffn_residual": 0.000360690058713533
+    }
+  },
+  "key_payloads": {
+    "diagonal": 2326790144,
+    "odd_stride": 2377121792
+  },
+  "sizes": {
+    "diagonal": [
+      2326874942,
+      10486382,
+      524606
+    ],
+    "odd_stride": [
+      2377210558,
+      10486382,
+      524606
+    ]
+  }
+}

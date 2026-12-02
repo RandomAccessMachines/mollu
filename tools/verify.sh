@@ -167,6 +167,13 @@ python3 -m experiments.stories_ffn_inherited_replay --batch 070 --check-current-
   | diff - benchmarks/batch-070-inherited-ffn-replay.json
 python3 -m experiments.stories_ffn_inherited_replay --batch 072 --check-current-sources \
   | diff - benchmarks/batch-072-odd-stride-ffn-replay.json
+for batch in 075 076; do
+  python3 -m experiments.stories_first_layer_replay "$batch" --failure --check-current-sources \
+    | diff - "benchmarks/batch-$batch-first-layer-replay.json"
+done
+python3 -m experiments.stories_first_layer_replay 081 --check-current-sources \
+  | diff - benchmarks/batch-081-first-layer-replay.json
+lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

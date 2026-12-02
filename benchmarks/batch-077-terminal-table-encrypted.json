@@ -1,0 +1,64 @@
+{
+  "component_products_per_query": 2,
+  "evaluation_keys": 0,
+  "fresh_independent_keys_per_arm": 12,
+  "go_version": "go1.25.2",
+  "gomaxprocs": 1,
+  "lattigo": "v6.2.0",
+  "manifest_sha256": "f2e4238fd1b7300b8aebc6afe392ee8ed25598209d847707da979cd03f1ed83e",
+  "native_bgv_wrap_witness_verified": true,
+  "platform": "darwin/arm64",
+  "results": [
+    {
+      "scheme": "centered_coefficient_bgv",
+      "q": 12007342276609,
+      "native_bgv_plaintext_ring_degree": 8,
+      "selected_words_verified": 768,
+      "request_bytes": 524606,
+      "response_bytes": 524606,
+      "maximum_scaled_residual": 25095166226
+    },
+    {
+      "scheme": "coefficient_ckks",
+      "q": 12007342276609,
+      "selected_words_verified": 768,
+      "request_bytes": 524606,
+      "response_bytes": 524606,
+      "maximum_scaled_residual": 2285532
+    },
+    {
+      "scheme": "coefficient_ckks",
+      "q": 11981279526913,
+      "selected_words_verified": 768,
+      "request_bytes": 524606,
+      "response_bytes": 524606,
+      "maximum_scaled_residual": 2722503
+    }
+  ],
+  "schema": "mollu/batch-077/terminal-table-encrypted/v1",
+  "source_sha256": "62236b5eadc3e872d4863c944dbad661abf7a67a1a42c15cb3b585ca55b68f1c",
+  "table_sha256": "d6bf1c8453bb2c6daa9c0668a2fdbb0aae9678c055e840f38e214c497d9f141d",
+  "tokens": [
+    0,
+    1,
+    24,
+    69,
+    128,
+    208,
+    255,
+    256,
+    304,
+    340,
+    420,
+    511
+  ],
+  "xe": {
+    "Type": "DiscreteGaussian",
+    "Sigma": 3.2,
+    "Bound": 19.2
+  },
+  "xs": {
+    "Type": "Ternary",
+    "P": 0.6666666666666666
+  }
+}

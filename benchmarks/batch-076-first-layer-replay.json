@@ -1,0 +1,106 @@
+{
+  "schema": "mollu/batch-076/first-layer-replay/v1",
+  "qualification_sha256": "23f1f2b244923afc49229db87c133c4dc3166999e12023ac38e856616ec8a764",
+  "qualification_passed": false,
+  "tokens": [
+    1
+  ],
+  "qualification_violations": [
+    [
+      "diagonal",
+      1,
+      "output_max_error",
+      0.0010421809397269165
+    ],
+    [
+      "diagonal",
+      1,
+      "attention_normalized",
+      0.0008401617818514075
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn",
+      0.044252234174871174
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn_normalized",
+      0.013084472987439436
+    ],
+    [
+      "diagonal",
+      1,
+      "ffn_residual",
+      0.04425360191839883
+    ],
+    [
+      "odd_stride",
+      1,
+      "output_max_error",
+      0.0028490246366592365
+    ],
+    [
+      "odd_stride",
+      1,
+      "attention_normalized",
+      0.0008401617818514075
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn",
+      0.0028526475975134006
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn_normalized",
+      0.013084472987439436
+    ],
+    [
+      "odd_stride",
+      1,
+      "ffn_residual",
+      0.002878440741604255
+    ]
+  ],
+  "qualification_stages": {
+    "diagonal": {
+      "attention_energy_coordinate": 4.257510449292821e-06,
+      "attention_normalized": 0.0008401617818514075,
+      "attention_residual": 7.650982596478826e-05,
+      "ffn": 0.044252234174871174,
+      "ffn_energy_coordinate": 0.00010110493397690524,
+      "ffn_normalized": 0.013084472987439436,
+      "ffn_residual": 0.04425360191839883
+    },
+    "odd_stride": {
+      "attention_energy_coordinate": 4.257510449292821e-06,
+      "attention_normalized": 0.0008401617818514075,
+      "attention_residual": 7.650982596478826e-05,
+      "ffn": 0.0028526475975134006,
+      "ffn_energy_coordinate": 0.00010110493397690524,
+      "ffn_normalized": 0.013084472987439436,
+      "ffn_residual": 0.002878440741604255
+    }
+  },
+  "key_payloads": {
+    "diagonal": 2326790144,
+    "odd_stride": 2377121792
+  },
+  "sizes": {
+    "diagonal": [
+      2326874942,
+      10486382,
+      524606
+    ],
+    "odd_stride": [
+      2377210558,
+      10486382,
+      524606
+    ]
+  }
+}

@@ -396,3 +396,22 @@ stride-32 geometry failed the sampled public accuracy gate. The
 measured ordinary-output FFN advantage is workload-specific and
 literature priority remains provisional.
 [HELiKs §4](https://escholarship.org/content/qt30q2b7x0/qt30q2b7x0.pdf#page=7) · [Fhelipe](https://doi.org/10.1145/3656382) · [Rotom §6.2](https://opencryptology.org/2025/1319/versions/20260428T172000Z.pdf#page=9) · [Batches 070–072](decisions/batches-070-072.md)
+
+## Batches 074–079 composed normalization and terminal coefficient controls
+
+EncryptedLLM evaluates polynomial normalization on pretrained weights.
+The pinned Lattigo evaluator needs an affine normalization of the
+Chebyshev argument before its polynomial schedule. The first-token
+study observes a bounded clear fit and a separate encrypted
+normalization failure. The output-residue quotient uses the final
+subgroup sum to coalesce placement in the down map. Its stage agrees
+with slot-layout and BSGS methods already used in layout compilers.
+[EncryptedLLM](https://proceedings.mlr.press/v267/de-castro25a.html) · [Lattigo v6.2.0](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/polynomial/polynomial_evaluator.go#L33-L58) · [Quotient study](batches/079-output-residue-quotient.md)
+
+Cheetah uses coefficient-addressed products. HELUT and IVE-PEL
+construct encrypted embeddings for later operations. Batch 077 tests
+an isolated public table with a direct coefficient CKKS control. It
+shares the server primitive and wire width with BGV, and the released
+coefficients expose the table. Terminal readout leaves a separately
+charged conversion for a nonlinear successor.
+[Cheetah](https://eprint.iacr.org/2022/207) · [HELUT](https://proceedings.mlr.press/v235/kim24ab.html) · [IVE-PEL §1.4](https://arxiv.org/html/2606.03191v1#S1.SS4) · [Exact terminal comparison](batches/077-terminal-first-layer-table.md)

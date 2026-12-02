@@ -1,0 +1,111 @@
+{
+  "cohort": "uniform-window-witness",
+  "complete_scope": "public quantization through rounded returned logits; excludes setup, hidden check and network",
+  "entropy": "fresh independent symmetric key and masks per block and arm",
+  "fixture_sha256": "",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gogc_environment": "100",
+  "gomaxprocs": 1,
+  "goos": "darwin",
+  "model_sha256": "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab",
+  "observations": [
+    {
+      "expected_score_9": -15999,
+      "extremum": 1,
+      "observation": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 36706500,
+        "first_stage_ns": 10673583,
+        "second_stage_ns": 14620917,
+        "decrypt_decode_release_ns": 674500,
+        "complete_ns": 62675500,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      },
+      "p": [],
+      "profile": "bgv-116-drop-sparse",
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "repeated_queries": 512
+    },
+    {
+      "expected_score_9": 95662,
+      "extremum": 19,
+      "observation": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 36044750,
+        "first_stage_ns": 9949125,
+        "second_stage_ns": 14742000,
+        "decrypt_decode_release_ns": 720875,
+        "complete_ns": 61456750,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      },
+      "p": [],
+      "profile": "bgv-116-drop-sparse",
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "repeated_queries": 512
+    },
+    {
+      "expected_score_9": -15999,
+      "extremum": 1,
+      "observation": {
+        "passed": false,
+        "failure": "incorrect final rounding",
+        "maximum_hidden_raw_error": 0.0001931283808285849,
+        "maximum_output_raw_error": 65536.09949398399,
+        "layout_encode_encrypt_ns": 38534750,
+        "first_stage_ns": 14585459,
+        "second_stage_ns": 14984208,
+        "decrypt_decode_release_ns": 1331125,
+        "complete_ns": 69435542,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      },
+      "p": [],
+      "profile": "std-116-s25-drop-sparse",
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "repeated_queries": 512
+    },
+    {
+      "expected_score_9": 95662,
+      "extremum": 19,
+      "observation": {
+        "passed": false,
+        "failure": "incorrect final rounding",
+        "maximum_hidden_raw_error": 0.00024629562199542424,
+        "maximum_output_raw_error": 65536.34010791345,
+        "layout_encode_encrypt_ns": 38488209,
+        "first_stage_ns": 14247000,
+        "second_stage_ns": 14835125,
+        "decrypt_decode_release_ns": 1296791,
+        "complete_ns": 68867125,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      },
+      "p": [],
+      "profile": "std-116-s25-drop-sparse",
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "repeated_queries": 512
+    }
+  ],
+  "online_scope": "both server layers",
+  "schema": "mollu/batch-047/columns/v1",
+  "timing_eligibility": "diagnostic"
+}

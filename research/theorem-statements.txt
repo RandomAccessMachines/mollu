@@ -285,6 +285,16 @@ Mollu.KeySwitch.phase_switch.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semiring 
   (row_phase : ∀ (i : I), Mollu.Affine.phase target (rows i) = gadget i * source + errors i) :
   Mollu.Affine.phase target (Mollu.KeySwitch.switch c digits rows) =
     Mollu.Affine.phase source c + ∑ i : I, digits i * errors i
+Mollu.KeylessColumns.normalized_lower_phase.{u_1, u_2} {R : Type u_1} {I : Type u_2} [CommRing R] [Fintype I]
+  (q t s : R) (power : I → ℕ) (before after remainder : I → R)
+  (lower : ∀ (i : I), q * after i = before i - remainder i) :
+  q * (t * ∑ i : I, after i * s ^ power i) =
+    t * ∑ i : I, before i * s ^ power i - t * ∑ i : I, remainder i * s ^ power i
+Mollu.KeylessColumns.normalized_square_two.{u_1} {R : Type u_1} [CommRing R] (t a b c s : R) :
+  t *
+      (t * a ^ 2 + t * (2 * a * b) * s + t * (b ^ 2 + 2 * a * c) * s ^ 2 + t * (2 * b * c) * s ^ 3 +
+        t * c ^ 2 * s ^ 4) =
+    (t * (a + b * s + c * s ^ 2)) ^ 2
 Mollu.MaskGame.balanced_challenge_count (mask : ℤ × ℤ) :
   {draw : Mollu.MaskGame.Outcome | Mollu.MaskGame.wins mask draw = true}.card = 1377 ∧
     Fintype.card Mollu.MaskGame.Outcome = 1458

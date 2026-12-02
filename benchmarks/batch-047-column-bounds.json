@@ -1,0 +1,553 @@
+{
+  "coefficient_error_bound": 19,
+  "difference_abs_max": 5750822,
+  "final_abs_max_by_transformed_coordinate": [
+    238113883848226738221459911529625023379931,
+    208048999526262333160932694882676424585893,
+    140102360957468192013943041036427986590234,
+    143710147077603886182943799711726636734719,
+    193617855049203989491316947252444893033646,
+    171971138338268766075993939770295418171145,
+    294635866374151358799744493445538058663996,
+    174977626774001971956978860870057084073959,
+    280806019596747881384546039821551756675586,
+    134089384087329183289372270936780365132639
+  ],
+  "hidden_abs_max_by_coordinate": [
+    1896478111730820084,
+    1896478111722193851,
+    1083701778174206821,
+    812776333671629720,
+    1896478111722193861,
+    1083701778191459277,
+    2167403556224770954,
+    541850889160426392,
+    1625552667254121689,
+    2709254445290308762
+  ],
+  "initial_required_odd_modulus": 589271732748302717599488986891076117327993,
+  "input_abs_max": 2875411,
+  "key_tail": {
+    "assumptions": "independent centered real coefficients in [-1,1]",
+    "event_scope": "one sampled secret and all evaluations under that secret",
+    "exception_probability_upper_bound": "2^-40",
+    "exp_series_partial_sum": "12013/6000",
+    "fourier_threshold": 800,
+    "hoeffding_exponent": "625/16",
+    "ln_two_upper": "7/10",
+    "negacyclic_root_factor": 32768
+  },
+  "pilot_bgv_profiles": {
+    "bgv-100-drop": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271732747035066995940341302424524091512,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 1267650603548645588651593236481,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -523379099711036038139646204,
+            "level": 0,
+            "phase_abs_max": 261689549856080969023834238,
+            "q_prefix_product": 1125899908022273,
+            "scale_mod_t": 103300,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271732747035066995940341302424524091512,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 1267650603548645588651593236481,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -523378436161924096907120418,
+            "level": 0,
+            "phase_abs_max": 261689218081524998407571345,
+            "q_prefix_product": 1125899908022273,
+            "scale_mod_t": 103300,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        1125899908022273,
+        1125899908612097
+      ],
+      "sampled_pilot_gate": false,
+      "t": 147457
+    },
+    "bgv-108-drop": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271732423784163939291336649322566021240,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 324518553660197650241753551306753,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -32711816421105425749170854,
+            "level": 0,
+            "phase_abs_max": 16355908219559912128785747,
+            "q_prefix_product": 18014398508400641,
+            "scale_mod_t": 116712,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271732423784163939291336649322566021240,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 324518553660197650241753551306753,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -32711152871993484516092552,
+            "level": 0,
+            "phase_abs_max": 16355576445003941512246596,
+            "q_prefix_product": 18014398508400641,
+            "scale_mod_t": 116712,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        18014398508400641,
+        18014398510661633
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    },
+    "bgv-116-drop": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271649671552980626678103449421048180856,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 83076749736972810883441655069147137,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -2045110897183935311570574,
+            "level": 0,
+            "phase_abs_max": 1022555592707155731854151,
+            "q_prefix_product": 288230376152137729,
+            "scale_mod_t": 4519,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271649671552980626678103449421048180856,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 83076749736972810883441655069147137,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          },
+          {
+            "excess_modulus_over_signed_window": -2044447348071994078457740,
+            "level": 0,
+            "phase_abs_max": 1022223818151185115297734,
+            "q_prefix_product": 288230376152137729,
+            "scale_mod_t": 4519,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    },
+    "bgv-116-full": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271649671552980626678103449421048180856,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 83076749736972810883441655069147137,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": -589271649671552980626678103449421048180856,
+            "level": 1,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 83076749736972810883441655069147137,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "output_drop": 0,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    },
+    "bgv-144-drop-one": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": 77134647954414210802997500776,
+            "level": 1,
+            "phase_abs_max": 1046757201526682589196317260,
+            "q_prefix_product": 79228162357467575981390135297,
+            "scale_mod_t": 96966,
+            "signed_window_sufficient": true
+          }
+        ],
+        "sufficient_at_every_prefix": true
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": 77134648617963322744228258512,
+            "level": 1,
+            "phase_abs_max": 1046756869752126618580938392,
+            "q_prefix_product": 79228162357467575981390135297,
+            "scale_mod_t": 96966,
+            "signed_window_sufficient": true
+          }
+        ],
+        "sufficient_at_every_prefix": true
+      },
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        281474976546817,
+        281474976317441,
+        281474977595393
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    },
+    "bgv-144-drop-two": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": 77134647954414210802997500776,
+            "level": 1,
+            "phase_abs_max": 1046757201526682589196317260,
+            "q_prefix_product": 79228162357467575981390135297,
+            "scale_mod_t": 96966,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": -664168091455777946004,
+            "level": 0,
+            "phase_abs_max": 332084186465377246410,
+            "q_prefix_product": 281474976546817,
+            "scale_mod_t": 7369,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": 77134648617963322744228258512,
+            "level": 1,
+            "phase_abs_max": 1046756869752126618580938392,
+            "q_prefix_product": 79228162357467575981390135297,
+            "scale_mod_t": 96966,
+            "signed_window_sufficient": true
+          },
+          {
+            "excess_modulus_over_signed_window": -618979514544830868,
+            "level": 0,
+            "phase_abs_max": 309630494760688842,
+            "q_prefix_product": 281474976546817,
+            "scale_mod_t": 7369,
+            "signed_window_sufficient": false
+          }
+        ],
+        "sufficient_at_every_prefix": false
+      },
+      "output_drop": 2,
+      "p": [],
+      "q": [
+        281474976546817,
+        281474976317441,
+        281474977595393
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    },
+    "bgv-144-full": {
+      "bounded_secret": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          }
+        ],
+        "sufficient_at_every_prefix": true
+      },
+      "conditional_key_tail": {
+        "prefixes": [
+          {
+            "excess_modulus_over_signed_window": 21711473491744042280507744240146703876558728,
+            "level": 2,
+            "phase_abs_max": 294635866374151358799744493445538058663996,
+            "q_prefix_product": 22300745224492344998107233227037779993886721,
+            "scale_mod_t": 1,
+            "signed_window_sufficient": true
+          }
+        ],
+        "sufficient_at_every_prefix": true
+      },
+      "output_drop": 0,
+      "p": [],
+      "q": [
+        281474976546817,
+        281474976317441,
+        281474977595393
+      ],
+      "sampled_pilot_gate": true,
+      "t": 147457
+    }
+  },
+  "pilot_same_q_p_and_drop_pairs": [
+    {
+      "bgv": "bgv-116-drop",
+      "both_sampled_pilot_gates": false,
+      "ci_ckks": "ci-116-s25-drop",
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ]
+    },
+    {
+      "bgv": "bgv-116-full",
+      "both_sampled_pilot_gates": false,
+      "ci_ckks": "ci-116-s23",
+      "output_drop": 0,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ]
+    },
+    {
+      "bgv": "bgv-116-full",
+      "both_sampled_pilot_gates": false,
+      "ci_ckks": "ci-116-s24",
+      "output_drop": 0,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ]
+    },
+    {
+      "bgv": "bgv-116-full",
+      "both_sampled_pilot_gates": false,
+      "ci_ckks": "ci-116-s25",
+      "output_drop": 0,
+      "p": [],
+      "q": [
+        288230376152137729,
+        288230376152727553
+      ]
+    },
+    {
+      "bgv": "bgv-144-drop-one",
+      "both_sampled_pilot_gates": true,
+      "ci_ckks": "ci-144-s30-drop-one",
+      "output_drop": 1,
+      "p": [],
+      "q": [
+        281474976546817,
+        281474976317441,
+        281474977595393
+      ]
+    }
+  ],
+  "plaintext_prime": 147457,
+  "prospective_two_terminal_drops": {
+    "bounded_secret": {
+      "prefixes": [
+        {
+          "excess_modulus_over_signed_window": 4985913569967976225791507489174534727045000,
+          "level": 2,
+          "phase_abs_max": 294635866374151358799744493445538058663996,
+          "q_prefix_product": 5575185302716278943390996476065610844372993,
+          "scale_mod_t": 1,
+          "signed_window_sufficient": true
+        },
+        {
+          "excess_modulus_over_signed_window": 2267331324885306443865029561868,
+          "level": 1,
+          "phase_abs_max": 133984900007112692071006017786,
+          "q_prefix_product": 2535301124899531828007041597441,
+          "scale_mod_t": 56886,
+          "signed_window_sufficient": true
+        },
+        {
+          "excess_modulus_over_signed_window": -663137302548496465304,
+          "level": 0,
+          "phase_abs_max": 332145112026551606988,
+          "q_prefix_product": 1152921504606748673,
+          "scale_mod_t": 49979,
+          "signed_window_sufficient": false
+        }
+      ],
+      "sufficient_at_every_prefix": false
+    },
+    "conditional_key_tail": {
+      "prefixes": [
+        {
+          "excess_modulus_over_signed_window": 4985913569967976225791507489174534727045000,
+          "level": 2,
+          "phase_abs_max": 294635866374151358799744493445538058663996,
+          "q_prefix_product": 5575185302716278943390996476065610844372993,
+          "scale_mod_t": 1,
+          "signed_window_sufficient": true
+        },
+        {
+          "excess_modulus_over_signed_window": 2267331325548855555805960929758,
+          "level": 1,
+          "phase_abs_max": 133984899675338136100540333841,
+          "q_prefix_product": 2535301124899531828007041597441,
+          "scale_mod_t": 56886,
+          "signed_window_sufficient": true
+        },
+        {
+          "excess_modulus_over_signed_window": 411809392736649832,
+          "level": 0,
+          "phase_abs_max": 370556055935049420,
+          "q_prefix_product": 1152921504606748673,
+          "scale_mod_t": 49979,
+          "signed_window_sufficient": true
+        }
+      ],
+      "sufficient_at_every_prefix": true
+    },
+    "execution_status": "analytical profile with checked primes",
+    "output_drop": 2,
+    "p": [],
+    "q": [
+      1152921504606748673,
+      2199023190017,
+      2199022927873
+    ],
+    "q0_source": "same public q0 as pilot ci-144-s30-drop-two"
+  },
+  "ring_degree": 8192,
+  "schema": "mollu/batch-047/raw-column-phase-bounds/v1",
+  "scope": [
+    "Centered input lift M plus T times integer error with coefficient magnitude at most 19.",
+    "The standard tensor multiplies the secret-polynomial product by T. Public raw pixels and server differences use scale one.",
+    "At a terminal rounded drop, each ciphertext component subtracts its signed q residue before division by q.",
+    "The integer prefix check uses a sufficient centered window. Failure of the check leaves correctness unresolved.",
+    "The bounded-secret result uses coefficients of magnitude at most one. The key-tail result additionally assumes independence and mean zero.",
+    "These calculations assume the declared arithmetic and sampler contracts. They leave backend refinement, CKKS error and security open."
+  ],
+  "secret_power_l1": {
+    "bounded_secret": [
+      1,
+      8192,
+      67108864,
+      549755813888,
+      4503599627370496
+    ],
+    "key_tail": [
+      1,
+      8192,
+      6553600,
+      5242880000,
+      4194304000000
+    ]
+  },
+  "source": {
+    "fixture_file_sha256": "b466a96d0d6c71b25a56dfe56b90324d768c94065c32c26b4320609d78a50da1",
+    "joint_file_sha256": "4327155670129975488ec7ec14388b421956bbc744898b64b5b0dd696c76bda6",
+    "model_file_sha256": "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab",
+    "pilot_file_sha256": "2e8b1c258a173e19204440f67ba9e47544a727e54a98ba212ff4605ee257caba"
+  }
+}

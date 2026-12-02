@@ -137,6 +137,16 @@ python3 -m experiments.two_stage_compare \
   benchmarks/batch-046-joint-ci-ckks-213-two-split-m1max.json \
   benchmarks/batch-046-fresh-holdout-m1max.json \
   | diff - benchmarks/batch-046-comparison.json
+python3 -m experiments.two_stage_columns_fixture
+python3 -m experiments.two_stage_forest_basis
+python3 -m experiments.two_stage_column_bounds
+python3 -m experiments.two_stage_column_compare benchmarks/batch-047-columns-fresh-m1max.json \
+  | diff - benchmarks/batch-047-columns-comparison.json
+python3 -m experiments.two_stage_column_compare benchmarks/batch-047-columns-prefix-followup-m1max.json \
+  | diff - benchmarks/batch-047-columns-prefix-comparison.json
+python3 -m experiments.two_stage_column_compare benchmarks/batch-047-columns-equal-footprint-m1max.json \
+  | diff - benchmarks/batch-047-columns-equal-footprint-comparison.json
+python3 -m experiments.two_stage_column_compare --uniform-window benchmarks/batch-047-columns-uniform-window-m1max.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

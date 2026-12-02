@@ -2063,6 +2063,76 @@
       "outcome": {"class": "B", "scope": "Faster prepared execution with smaller provisioned bank at one two-stage learned inference contract."},
       "decision": "Keep both the scoped observed advantage and same-modulus negative. Continue to higher occupancy and stronger profile-matched comparison.",
       "next": "Evaluate true scalar public-weight columns for both schemes, with actual transport and reusable-state costs."
+    },
+    {
+      "id": "FHE-034",
+      "title": "Sparse key-free integer columns for two-stage inference",
+      "origin": "Batch 047 removes rotations from both schemes and resolves a same-geometry precision obstruction.",
+      "prior_art": [
+        "CryptoNets",
+        "BGV, ePrint 2011/277",
+        "Han Xia, Algebraic Analysis of Homomorphic Trace Evaluation, §3",
+        "Lattigo sparse NTT v6.2.0"
+      ],
+      "novelty": "Workload-specific composition of established sparse embedding, scalar weighting and leveled exact tensoring. Literature-level novelty is unresolved.",
+      "hypothesis": "An exact scalar-column pipeline can fit the trained two-stage model in two input limbs while the initial passing same-model CKKS controls need a third limb.",
+      "construction": "Embed original pixel columns in a 512-slot plaintext subring, retain the full RLWE ring and raw secret powers through the second square stage, and take the relative trace of the fully decrypted phase for sparse release.",
+      "specification": "research/batches/047-scalar-column-protocol.md",
+      "manuscript": "research/decisions/batch-047.md",
+      "formal": [
+        "Mollu/KeylessColumns.lean"
+      ],
+      "theorems": [
+        "Mollu.KeylessColumns.normalized_square_two",
+        "Mollu.KeylessColumns.normalized_lower_phase"
+      ],
+      "assumptions": [
+        "ALG-24",
+        "ALG-27",
+        "NUM-11"
+      ],
+      "expected_correctness": "The two trained nonlinear layers and all ten scores are executed under encryption. The high-modulus worst-case bound is exact arithmetic. The narrow profile is sampled.",
+      "complexity": "64 input columns, 24 plus 10 unique squares, no rotations or switching and a degree-four response. A relative trace after full decryption reduces encode and decode work without changing the ciphertext ring.",
+      "memory": "20,079,052 request plus response bytes in BGV versus 31,745,884 in the exact-prefix standard CKKS control and 28,468,684 in its CI comparison. Wider two-prime CKKS ties at 20,079,052 bytes. All banks are empty.",
+      "weaknesses": [
+        "Comparison is one trained classifier at 512-query occupancy with diagnostic CPU time.",
+        "No accepted uniform 108-bit correctness certificate.",
+        "Related-key exposure is absent here, but comparative security is conditional on the ordinary RLWE transcript and does not cover the CI subring."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-047-columns-fresh-m1max.json",
+        "benchmarks/batch-047-columns-uniform-window-m1max.json",
+        "benchmarks/batch-047-forest-basis.json"
+      ],
+      "implementation": [
+        "experiments/quantized/two_stage_columns_test.go",
+        "experiments/quantized/two_stage_column_codec_test.go",
+        "experiments/two_stage_columns_fixture.py",
+        "experiments/two_stage_column_compare.py",
+        "experiments/two_stage_column_bounds.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-047-columns-fixture.json",
+        "benchmarks/batch-047-column-bounds.json",
+        "benchmarks/batch-047-columns-comparison.json",
+        "benchmarks/batch-047-columns-prefix-followup-m1max.json",
+        "benchmarks/batch-047-columns-prefix-comparison.json",
+        "benchmarks/batch-047-columns-equal-footprint-comparison.json"
+      ],
+      "review": "research/reviews/batch-047-independent.md",
+      "status": {
+        "tensor_and_lowering": "Formally proved algebra with sampled backend correspondence",
+        "two_prime_approximate": "Fresh extrema fail and fixed-scale uniform window refuted",
+        "direct_comparison": "The exact-prefix win survives in scope. Wider-prime CKKS ties on bytes and the complete latency target is missed.",
+        "uniform_precision": "108-bit profile open",
+        "novelty": "Provisional"
+      },
+      "outcome": {
+        "class": "B",
+        "scope": "Sparse key-free execution with a narrower arithmetic modulus and an exact-prefix comparison. The strongest equal-footprint controls defeat a general deployment win."
+      },
+      "decision": "Keep sparse BGV exactness and the conditional contrast. Pursue actual footprint reduction by halving the ring degree in both schemes.",
+      "next": "Test degree 4096 at the same payload and use an early-drop CKKS control under its modulus screen."
     }
   ],
   "batches": [
@@ -2111,6 +2181,7 @@
     "043",
     "044",
     "045",
-    "046"
+    "046",
+    "047"
   ]
 }

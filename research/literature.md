@@ -169,3 +169,19 @@ serialized bank differences apply to those measured profiles.
 [CryptoNets](https://proceedings.mlr.press/v48/gilad-bachrach16.html) ·
 [CI-CKKS](https://eprint.iacr.org/2018/952) ·
 [Two-stage decision](decisions/batch-046.md)
+
+## Batch 047 key-free scalar columns
+
+CryptoNets §3.3 packs same-feature values for multiple inferences
+and uses polynomial activations. Lattigo supplies sparse NTT
+expansion in its CKKS encoder. Han Xia §3 formalizes trace and
+projection over subextensions. Batch 047 compares ordinary
+integer and approximate scalar evaluation with those layout
+capabilities. It applies the BGV trace to the fully decrypted
+phase, retains the original physical secret dimension, and
+uses a strictly divisible same-ring control for its ordinary
+RLWE exposure argument.
+[CryptoNets](https://proceedings.mlr.press/v48/gilad-bachrach16.pdf) ·
+[Lattigo sparse transform](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/utils.go) ·
+[Trace analysis](https://cic.iacr.org/p/3/2/16/pdf) ·
+[Batch 047 decision](decisions/batch-047.md)

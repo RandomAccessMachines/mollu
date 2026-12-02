@@ -1,0 +1,205 @@
+{
+  "arms": {
+    "bgv-108-drop-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 0,
+      "input_scale": 1,
+      "median_allocated_per_observation_bytes": 30123884.0,
+      "median_complete_ns": 56258437.5,
+      "median_online_ns": 25134562.5,
+      "median_process_cpu_per_observation_ns": 57466000.0,
+      "median_setup_ns": 11722687.5,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 654791.5,
+        "first_stage_ns": 10137958.5,
+        "layout_encode_encrypt_ns": 30402645.5,
+        "second_stage_ns": 14932979.0
+      },
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "q": [
+        18014398508400641,
+        18014398510661633
+      ],
+      "request_serialized_bytes": 16798592,
+      "response_serialized_bytes": 3280460,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": 147457
+    },
+    "ci-128-s38-early-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 9.096166390065719e-05,
+        "maximum_output_raw_error": 0.061812399377231486
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 1,
+      "input_scale": 274877906944,
+      "median_allocated_per_observation_bytes": 43145776.0,
+      "median_complete_ns": 81423999.5,
+      "median_online_ns": 43130250.0,
+      "median_process_cpu_per_observation_ns": 85484000.0,
+      "median_setup_ns": 2732104.0,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 1409896.0,
+        "first_stage_ns": 27438146.0,
+        "layout_encode_encrypt_ns": 36748937.5,
+        "second_stage_ns": 15641562.5
+      },
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "q": [
+        1152921504606748673,
+        67043329,
+        4398046150657
+      ],
+      "request_serialized_bytes": 25188224,
+      "response_serialized_bytes": 3280460,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": null
+    },
+    "std-124-prefix-early-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 6.9669598586709045e-06,
+        "maximum_output_raw_error": 0.0075222027606583804
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 1,
+      "input_scale": 1073741824,
+      "median_allocated_per_observation_bytes": 50104306.0,
+      "median_complete_ns": 91728521.0,
+      "median_online_ns": 35993541.5,
+      "median_process_cpu_per_observation_ns": 97156750.0,
+      "median_setup_ns": 2340854.5,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 5801625.0,
+        "first_stage_ns": 27183583.5,
+        "layout_encode_encrypt_ns": 49668479.0,
+        "second_stage_ns": 8747187.5
+      },
+      "output_degree": 4,
+      "output_drop": 0,
+      "output_level": 1,
+      "p": [],
+      "q": [
+        18014398508400641,
+        18014398510661633,
+        65537
+      ],
+      "request_serialized_bytes": 25188224,
+      "response_serialized_bytes": 6557660,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": null
+    }
+  },
+  "input_sha256": "6e722667b452780abed8f0d107494090ba030f1516fa9d06ce0e392b0418e770",
+  "paired": [
+    {
+      "diagnostic_latency_target": true,
+      "key_block_median_ratios": [
+        0.618365664996197,
+        0.6100263554451946,
+        0.618338722965206,
+        0.6121978360164957
+      ],
+      "left": "bgv-108-drop-sparse",
+      "left_first_median_ratio": 0.617788165665049,
+      "paired_diff_median_ns": -35165166.5,
+      "paired_median_ratio": 0.6150833663095556,
+      "paired_ratio_quartiles": [
+        0.6083877803978787,
+        0.6150833663095556,
+        0.6189838085363036
+      ],
+      "passes_both_accuracy": true,
+      "right": "std-124-prefix-early-sparse",
+      "right_first_median_ratio": 0.6111067085566827,
+      "strict_smaller_wire": true,
+      "warm_and_cold_byte_difference": -11666832,
+      "whole_workload_paired_ratios": [
+        0.6168812724593684,
+        0.6198500575330257,
+        0.6067672507306464,
+        0.6132854601597427,
+        0.6277494889767894,
+        0.6089279569536227,
+        0.6186950588707296,
+        0.6057006131622619
+      ]
+    },
+    {
+      "diagnostic_latency_target": true,
+      "key_block_median_ratios": [
+        0.6965986816066112,
+        0.6808810360543589,
+        0.7027576375184549,
+        0.6911702520859785
+      ],
+      "left": "bgv-108-drop-sparse",
+      "left_first_median_ratio": 0.6916043426775376,
+      "paired_diff_median_ns": -25271812.5,
+      "paired_median_ratio": 0.6890450021143522,
+      "paired_ratio_quartiles": [
+        0.6874261749680768,
+        0.6890450021143522,
+        0.6962267621137008
+      ],
+      "passes_both_accuracy": true,
+      "right": "ci-128-s38-early-sparse",
+      "right_first_median_ratio": 0.6867111395013918,
+      "strict_smaller_wire": true,
+      "warm_and_cold_byte_difference": -8389632,
+      "whole_workload_paired_ratios": [
+        0.6894790927059112,
+        0.7037182705073111,
+        0.6852810685680217,
+        0.676481003540696,
+        0.7173740646021479,
+        0.6881412104347618,
+        0.693729592649164,
+        0.688610911522793
+      ]
+    }
+  ],
+  "timing_eligibility": "diagnostic"
+}

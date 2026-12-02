@@ -1,0 +1,143 @@
+{
+  "cohort": "pilot",
+  "complete_scope": "public quantization through rounded returned logits; excludes setup, hidden check and network",
+  "entropy": "fresh independent symmetric key and masks per block and arm",
+  "fixture_sha256": "b466a96d0d6c71b25a56dfe56b90324d768c94065c32c26b4320609d78a50da1",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gogc_environment": "100",
+  "gomaxprocs": 1,
+  "goos": "darwin",
+  "model_sha256": "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab",
+  "observations": [
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 30,
+      "input_scale": 1073741824,
+      "key_block": 0,
+      "observation_loop_alloc_bytes": 49933064,
+      "observation_loop_process_cpu_ns": 99706000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.000003104622431449401,
+          "maximum_output_raw_error": 0.0006975782509546168,
+          "layout_encode_encrypt_ns": 51877083,
+          "first_stage_ns": 26976084,
+          "second_stage_ns": 8627000,
+          "decrypt_decode_release_ns": 5793125,
+          "complete_ns": 93273292,
+          "request_serialized_bytes": 25188224,
+          "response_serialized_bytes": 6557660
+        }
+      ],
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 0,
+      "output_level": 1,
+      "p": [],
+      "profile": "std-124-prefix-early-sparse",
+      "q": [
+        18014398508400641,
+        18014398510661633,
+        65537
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 6873167,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.000006884977978656689,
+        "maximum_output_raw_error": 0.008133520547083339,
+        "layout_encode_encrypt_ns": 66195750,
+        "first_stage_ns": 27243000,
+        "second_stage_ns": 9236333,
+        "decrypt_decode_release_ns": 5793875,
+        "complete_ns": 108468958,
+        "request_serialized_bytes": 25188224,
+        "response_serialized_bytes": 6557660
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 30,
+      "input_scale": 1073741824,
+      "key_block": 1,
+      "observation_loop_alloc_bytes": 49932352,
+      "observation_loop_process_cpu_ns": 96794000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.000003339998207034441,
+          "maximum_output_raw_error": 0.0006974709847218527,
+          "layout_encode_encrypt_ns": 49883875,
+          "first_stage_ns": 27492875,
+          "second_stage_ns": 8583958,
+          "decrypt_decode_release_ns": 5704875,
+          "complete_ns": 91665583,
+          "request_serialized_bytes": 25188224,
+          "response_serialized_bytes": 6557660
+        }
+      ],
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 0,
+      "output_level": 1,
+      "p": [],
+      "profile": "std-124-prefix-early-sparse",
+      "q": [
+        18014398508400641,
+        18014398510661633,
+        65537
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 3153833,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.000007173454582562294,
+        "maximum_output_raw_error": 0.008089442852858123,
+        "layout_encode_encrypt_ns": 50687500,
+        "first_stage_ns": 26949542,
+        "second_stage_ns": 8905542,
+        "decrypt_decode_release_ns": 7579583,
+        "complete_ns": 94122167,
+        "request_serialized_bytes": 25188224,
+        "response_serialized_bytes": 6557660
+      }
+    }
+  ],
+  "online_scope": "both server layers",
+  "schema": "mollu/batch-047/columns/v1",
+  "timing_eligibility": "diagnostic"
+}

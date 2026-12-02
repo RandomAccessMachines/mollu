@@ -1,4 +1,28 @@
-# Resume Mollu after Batch 046
+# Resume Mollu after Batch 047
+
+With 512 queries, the key-free sparse BGV column pipeline uses
+20,079,052 request-plus-response bytes and takes 56.26 ms complete
+on the diagnostic CPU host. Its passing standard exact-prefix
+and sparse real CKKS controls use 31,745,884 and 28,468,684 bytes,
+with BGV paired latency ratios 0.615 and 0.689. The smaller
+standard-ring transcript is an exact modulus projection of the
+larger ordinary RLWE law. At Q≈116 bits the two-prime standard
+CKKS schedule misses frozen extrema and a uniform centered-window
+witness. The stronger Q≈120-bit standard and real schedules both
+pass and tie on bytes. BGV's paired median complete gains against
+them are 1.73% and 3.36%, below target. The narrow BGV profile has
+sampled exactness. The 144-bit profile has a sufficient coefficient
+envelope.
+[Batch 047 decision](decisions/batch-047.md)
+
+Test degree 4,096 for the same 512-query contract, with exact
+Q below the ordinary dense-ternary screening ceiling. Measure both
+schemes. An early drop of a small prime gives CKKS a stronger
+fallback than a fixed initial scale. Treat exact prime and
+sampler evidence separately from concrete security and from
+the effects of changing ring degree. Transfer to a pretrained
+gated feed-forward block after establishing a physical size
+and complete-cost advantage against the strongest control.
 
 Base-secret projection clears the encrypted next-square boundary.
 Direct contraction gives identical coefficients and avoids the
@@ -12,14 +36,10 @@ Security and uniform ciphertext precision remain open.
 [Contraction decision](decisions/batch-045.md) ·
 [Two-stage decision](decisions/batch-046.md)
 
-The next test uses true scalar public weights at high query
-occupancy in both schemes. The frozen weights use 62 of the
-64 input columns and square only 24. Charge those input
-columns and all ten output ciphertexts in each direct arm.
-Compare the direct scalar graph with the strongest measured slot
-layouts. Determine whether removing the rotation decomposition
-preserves the bank and time advantage, and test the same exact
-modulus basis where possible.
+Batch 047's original-pixel layout uses all 64 columns when the
+active edge endpoints and linear terms are combined. It squares
+only 24 first-layer differences and ten hidden columns. This
+replaces the earlier preliminary support count.
 
 The one-query trained classifier has a rotation-free coefficient
 path and zero evaluation keys in both schemes. Centered BGV at

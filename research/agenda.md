@@ -18,13 +18,18 @@ against split real CKKS. The equal-modulus BGV control fails the
 final accuracy gate. [Batch 045](decisions/batch-045.md) ·
 [Batch 046](decisions/batch-046.md)
 
-Test true scalar-weight feature columns at high query occupancy
-in both schemes. Removing feature rotations also removes the
-split keys that account for the current bank difference. Count
-the 62 used input columns, ten response columns, reusable state
-and both nonlinear stages. Keep the width-optimized slot pipelines as
-crossovers. Choose precision profiles against the same model
-and exact output contract before measuring them.
+Sparse key-free BGV with 64 original pixel columns beats the
+passing three-prime CKKS controls at 512 queries. A stronger
+two-prime CKKS choice ties on bytes and reduces BGV's
+complete latency gain below 5%. [Batch 047](decisions/batch-047.md)
+
+Test half-degree execution at the same 512-query payload. Keep
+the two-prime sparse layout and all release gates. Use the
+ordinary dense-ternary modulus ceiling as a screen, and
+search for strong early-drop CKKS controls at the smaller
+degree. Charge actual serialized arrays and both sparse
+client codecs. Compare the realized ordinary security
+profiles before ranking a smaller-ring result.
 [Continuation](continuation.md)
 
 ## Discovery tracks

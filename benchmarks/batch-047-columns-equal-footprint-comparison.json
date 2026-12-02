@@ -1,0 +1,203 @@
+{
+  "arms": {
+    "bgv-108-drop-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 0,
+      "input_scale": 1,
+      "median_allocated_per_observation_bytes": 30120950.0,
+      "median_complete_ns": 55903604.0,
+      "median_online_ns": 24788167.0,
+      "median_process_cpu_per_observation_ns": 56888500.0,
+      "median_setup_ns": 11410708.5,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 628854.5,
+        "first_stage_ns": 10054666.5,
+        "layout_encode_encrypt_ns": 30410021.0,
+        "second_stage_ns": 14562374.5
+      },
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "q": [
+        18014398508400641,
+        18014398510661633
+      ],
+      "request_serialized_bytes": 16798592,
+      "response_serialized_bytes": 3280460,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": 147457
+    },
+    "ci-120-s25p58-drop-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 0.00019087002507944817,
+        "maximum_output_raw_error": 0.2256517377390992
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 0,
+      "input_scale": 50331648,
+      "median_allocated_per_observation_bytes": 31459466.0,
+      "median_complete_ns": 58069812.5,
+      "median_online_ns": 30226292.0,
+      "median_process_cpu_per_observation_ns": 62193750.0,
+      "median_setup_ns": 2519750.0,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 1404500.0,
+        "first_stage_ns": 14477937.5,
+        "layout_encode_encrypt_ns": 26463208.5,
+        "second_stage_ns": 15670667.0
+      },
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "request_serialized_bytes": 16798592,
+      "response_serialized_bytes": 3280460,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": null
+    },
+    "std-120-s25p58-drop-sparse": {
+      "accuracy_gate": true,
+      "error_sampler": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "errors_including_warmups": {
+        "maximum_hidden_raw_error": 0.00014676825103344135,
+        "maximum_output_raw_error": 0.1947983018675702
+      },
+      "evaluation_bank_bytes": 0,
+      "failed_key_blocks": [],
+      "hidden_drop": 0,
+      "input_scale": 50331648,
+      "median_allocated_per_observation_bytes": 32704572.0,
+      "median_complete_ns": 56963562.5,
+      "median_online_ns": 29416083.0,
+      "median_process_cpu_per_observation_ns": 62422750.0,
+      "median_setup_ns": 1740583.0,
+      "median_stages_ns": {
+        "decrypt_decode_release_ns": 1326854.5,
+        "first_stage_ns": 14277250.0,
+        "layout_encode_encrypt_ns": 26121187.5,
+        "second_stage_ns": 15089958.5
+      },
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "request_serialized_bytes": 16798592,
+      "response_serialized_bytes": 3280460,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "t": null
+    }
+  },
+  "input_sha256": "50c137bba0a5948335e08313c323f5a3927d83f475b0684c06e60c37cc89b86c",
+  "paired": [
+    {
+      "diagnostic_latency_target": false,
+      "key_block_median_ratios": [
+        0.9823215333733905,
+        0.9882872191098189,
+        0.9802733279198204,
+        0.9833474283210935
+      ],
+      "left": "bgv-108-drop-sparse",
+      "left_first_median_ratio": 0.9830475767362818,
+      "paired_diff_median_ns": -978353.5,
+      "paired_median_ratio": 0.9827065642579502,
+      "paired_ratio_quartiles": [
+        0.9788100104838593,
+        0.9827065642579502,
+        0.9851293855677082
+      ],
+      "passes_both_accuracy": true,
+      "right": "std-120-s25p58-drop-sparse",
+      "right_first_median_ratio": 0.9802733279198204,
+      "strict_smaller_wire": false,
+      "warm_and_cold_byte_difference": 0,
+      "whole_workload_paired_ratios": [
+        0.9849794597753024,
+        0.9796636069714785,
+        0.9718527423121794,
+        1.0047216959074583,
+        0.9762492210210014,
+        0.9842974348186392,
+        0.9811156936972614,
+        0.9855791629449255
+      ]
+    },
+    {
+      "diagnostic_latency_target": false,
+      "key_block_median_ratios": [
+        0.9705069248379001,
+        0.956113936327131,
+        0.9613927510893248,
+        0.9355985752887135
+      ],
+      "left": "bgv-108-drop-sparse",
+      "left_first_median_ratio": 0.9677316649146188,
+      "paired_diff_median_ns": -1944125.0,
+      "paired_median_ratio": 0.9664403788802147,
+      "paired_ratio_quartiles": [
+        0.9506274268710622,
+        0.9664403788802147,
+        0.9714555969780966
+      ],
+      "passes_both_accuracy": true,
+      "right": "ci-120-s25p58-drop-sparse",
+      "right_first_median_ratio": 0.9613927510893248,
+      "strict_smaller_wire": false,
+      "warm_and_cold_byte_difference": 0,
+      "whole_workload_paired_ratios": [
+        0.9769120150052025,
+        0.9641018346705976,
+        0.9404899702177956,
+        0.9717379024364665,
+        0.9687789230898319,
+        0.9540065790888177,
+        0.8998356554187871,
+        0.97136149515864
+      ]
+    }
+  ],
+  "timing_eligibility": "diagnostic"
+}

@@ -246,6 +246,16 @@
       "scope": "Sampled two-stage integer-model inference and matched raw-score release",
       "statement": "Both circuits receive the same frozen public quantizer, trained weights and hidden centers. The declared layout keeps feature and query lanes disjoint and uses hidden-index-zero output lanes. Exact BGV is conditional on the fitted centered score radius and valid modulus, scaling and key switches. CI-CKKS absolute errors are sampled at the raw hidden and final coordinates. Release uses one requester and the public model.",
       "status": "Exact model archive, degree-four witness and hidden extrema verified. CPU gate outcomes and cost depend on the named profiles. No uniform backend noise proof or full security equivalence is claimed."
+    },
+    "ALG-27": {
+      "scope": "Key-free column phase normalization, terminal dropping and coefficient projection",
+      "statement": "The standard decryption phase is the polynomial in powers of the full-ring secret. BGV squares each tensor with factor T, and a rounded modulus drop satisfies the specified per-component quotient and signed remainder relation. Sparse encoding uses Y=X^(N/m), a matching root fiber and an invertible fiber size. Projection is applied after full-degree decryption.",
+      "status": "Lean proves the normalized tensor and finite lowering relations. Encrypted and differential Go checks bind the tested operations while centered CRT and full backend refinement remain separate."
+    },
+    "NUM-11": {
+      "scope": "Bounded or sampled exactness for the raw-column model",
+      "statement": "Use the frozen public quantizer and weights, center each RingT coefficient before inverse-T embedding, and preserve the specified active Q level and scale. The integer envelope assumes fresh phase coefficients with |e| at most 19, the full secret dimension, and no wrap in the required centered coordinates. The two-prime score gates use the declared warmups and paired image groups.",
+      "status": "Exact no-wrap bounds cover the larger profile under their assumptions. The faster 108-bit profile passes sampled arithmetic only. Ordinary multi-sample security is conditional, with divisible same-ring modulus comparison and no evaluator decryption exposure."
     }
   }
 }

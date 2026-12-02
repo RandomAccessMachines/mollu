@@ -1,0 +1,353 @@
+"""Validate a local CPU campaign against its versioned launch and observation record."""
+
+import hashlib
+import json
+import math
+from pathlib import Path
+import uuid
+
+
+PREPARED_SCHEMA = "mollu-prepared-executable/v1"
+MANIFEST_SCHEMA = "mollu-execution-manifest/v1"
+VERIFIED_OBSERVER_SCHEMA = "mollu-cpu-observer/v1"
+RESERVATION_SCHEMA = "mollu-cpu-reservation/v1"
+CLOCK_DRIFT_NS = 100_000_000
+INTERVAL_NS = 2_000_000_000
+MAX_GAP_NS = 5_000_000_000
+GO_TEST_ARGS = ["-test.run=^TestMinimalPipelineCampaign$", "-test.v", "-test.timeout=10m", "-test.count=1"]
+COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verification"}
+PROTOCOLS = {
+    "confirmation": "mollu-batch015-confirmation/v1",
+    "mixed-one-p": "mollu-batch016-mixed-one-p/v1",
+    "mixed-two-p": "mollu-batch016-mixed-two-p/v1",
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def strict_json(data):
+    def unique(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, f"duplicate JSON key {key!r}")
+            obj[key] = value
+        return obj
+
+    def reject_constant(token):
+        raise ValueError(f"invalid JSON number {token!r}")
+
+    obj = json.loads(data, object_pairs_hook=unique, parse_constant=reject_constant)
+    require(isinstance(obj, dict), "expected a JSON object")
+    return obj
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def digest_json(obj):
+    return sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
+def is_digest(value, size=64):
+    return isinstance(value, str) and len(value) == size and all(ch in "0123456789abcdef" for ch in value)
+
+
+def positive_int(value):
+    return type(value) is int and value > 0
+
+
+def configuration(mode):
+    require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
+    return {
+        "mode": mode,
+        "layout": "indexed",
+        "log_n": 15,
+        "log_slots": 7,
+        "draws": 4,
+        "timed_inputs": 2,
+        "gomaxprocs": 2,
+        "gomemlimit": "6800MiB",
+        "gogc": "100",
+    }
+
+
+def runtime_environment(config, attempt_dir, path, tmpdir):
+    return {
+        "GOMAXPROCS": str(config["gomaxprocs"]),
+        "GOMEMLIMIT": config["gomemlimit"],
+        "GOGC": config["gogc"],
+        "MOLLU_PIPELINE_MODE": config["mode"],
+        "MOLLU_PIPELINE_LAYOUT": config["layout"],
+        "MOLLU_PIPELINE_REPORT": str(attempt_dir / "campaign.json"),
+        "MOLLU_EXECUTION_UUID": attempt_dir.name,
+        "MOLLU_EXECUTION_MANIFEST": str(attempt_dir / "expected.json"),
+        "LC_ALL": "C",
+        "PATH": path,
+        "TMPDIR": tmpdir,
+    }
+
+
+def validate_reservation(reservation, host, start_wall_ns, end_wall_ns):
+    require(reservation["schema"] == RESERVATION_SCHEMA, "missing versioned coordinator reservation")
+    for field in ("reservation_id", "coordinator", "evidence"):
+        require(isinstance(reservation[field], str) and bool(reservation[field].strip()),
+                f"missing reservation {field}")
+    require(reservation["host"] == host["name"], "reservation belongs to another host")
+    require(isinstance(reservation["covered_work"], list)
+            and COVERED_WORK <= set(reservation["covered_work"]), "reservation scope is incomplete")
+    start, end = reservation["start_wall_ns"], reservation["end_wall_ns"]
+    require(positive_int(start) and positive_int(end) and start < end, "invalid reservation interval")
+    require(start <= start_wall_ns <= end_wall_ns <= end, "reservation does not cover the execution interval")
+
+
+def validate_prepared(prepared):
+    require(prepared["schema"] == PREPARED_SCHEMA, "missing versioned executable receipt")
+    require(is_digest(prepared["source_revision"], 40) and type(prepared["source_dirty"]) is bool
+            and is_digest(prepared["source_tree_sha256"]), "invalid prepared source identity")
+    binary = Path(prepared["executable"])
+    workdir = Path(prepared["working_directory"])
+    require(binary.is_absolute() and workdir.is_absolute() and is_digest(prepared["executable_sha256"]),
+            "invalid prepared executable identity")
+    require(prepared["command"] == ["go", "test", "-c", "-p=2", "-o", str(binary), "."]
+            and prepared["exit"] == 0 and prepared["go_version"].startswith("go version "),
+            "invalid prepared build receipt")
+    return binary, workdir
+
+
+def validate_manifest(manifest):
+    require(manifest["schema"] == MANIFEST_SCHEMA, "missing versioned launch manifest")
+    run_id = manifest["run_uuid"]
+    require(isinstance(run_id, str) and str(uuid.UUID(run_id, version=4)) == run_id, "invalid execution UUID")
+    mode = manifest["configuration"]["mode"]
+    config = configuration(mode)
+    require(manifest["protocol"] == PROTOCOLS[mode] and manifest["configuration"] == config
+            and manifest["configuration_sha256"] == digest_json(config), "configuration or protocol mismatch")
+    prepared = manifest["prepared"]
+    binary, workdir = validate_prepared(prepared)
+    require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
+    for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
+        require(manifest[field] == prepared[field], f"manifest {field} differs from prepared receipt")
+    require(manifest["command"] == [str(binary), *GO_TEST_ARGS] and manifest["working_directory"] == str(workdir),
+            "manifest does not record the prepared binary command")
+    env = manifest["environment"]
+    attempt_dir = Path(env["MOLLU_EXECUTION_MANIFEST"]).parent
+    require(attempt_dir.is_absolute() and attempt_dir.name == run_id and env["PATH"] and env["TMPDIR"]
+            and env == runtime_environment(config, attempt_dir, env["PATH"], env["TMPDIR"]),
+            "manifest launch environment mismatch")
+    host = manifest["host"]
+    for field in ("name", "system", "machine", "boot_identity", "clock"):
+        require(isinstance(host[field], str) and bool(host[field]), f"missing host {field}")
+    require(manifest["reservation_sha256"] == digest_json(manifest["reservation"]), "reservation receipt mismatch")
+    return config
+
+
+def clock_point(stamp, origin):
+    mono, wall = stamp["monotonic_ns"], stamp["wall_ns"]
+    require(positive_int(mono) and positive_int(wall), "missing or invalid clock sample")
+    drift = abs((wall - origin["wall_ns"]) - (mono - origin["monotonic_ns"]))
+    require(drift <= CLOCK_DRIFT_NS, "observer wall and monotonic clocks diverged")
+    return mono
+
+
+def valid_process(proc):
+    return (isinstance(proc, dict) and positive_int(proc["pid"])
+            and type(proc["ppid"]) is int and proc["ppid"] >= 0
+            and type(proc["cpu_percent"]) in (int, float) and math.isfinite(proc["cpu_percent"])
+            and proc["cpu_percent"] >= 0 and isinstance(proc["program"], str) and bool(proc["program"]))
+
+
+def validate_observations(observer):
+    origin = observer["clock_origin"]
+    start = clock_point(origin, origin)
+    launch = observer["launch"]
+    require(positive_int(launch["pid"]) and positive_int(launch["parent_pid"])
+            and launch["pid"] != launch["parent_pid"], "invalid Popen process identity")
+    before = clock_point(launch["before"], origin)
+    after = clock_point(launch["after"], origin)
+    exit_at = clock_point(observer["exit"]["at"], origin)
+    completion_at = clock_point(observer["completion"]["at"], origin)
+    require(start <= before <= after < exit_at <= completion_at, "invalid launch or completion order")
+
+    require(observer["sample_interval_ns"] == INTERVAL_NS and observer["maximum_gap_ns"] == MAX_GAP_NS,
+            "observer sampling policy mismatch")
+    samples = observer["samples"]
+    require(isinstance(samples, list) and len(samples) >= 3 and observer["checks"] == len(samples),
+            "missing or truncated observations")
+    require(samples[0]["phase"] == "before_launch" and samples[-1]["phase"] == "after_exit",
+            "observations do not cover launch and exit")
+    previous_end = start
+    previous_start = None
+    maximum_gap = 0
+    running_program = None
+    interfering = 0
+    for index, sample in enumerate(samples):
+        require(sample["index"] == index and sample["parser_success"] is True
+                and positive_int(sample["processes_seen"]), "malformed or failed process observation")
+        t0 = clock_point(sample["start"], origin)
+        t1 = clock_point(sample["end"], origin)
+        require(previous_end <= t0 <= t1 and t1 - t0 <= MAX_GAP_NS, "invalid observation timestamp")
+        if previous_start is not None:
+            maximum_gap = max(maximum_gap, t1 - previous_start)
+        phase, process = sample["phase"], sample["campaign_process"]
+        if index == 0:
+            require(t1 <= before and process is None, "preflight check does not precede Popen")
+        elif index == len(samples) - 1:
+            require(exit_at <= t0 and t1 <= completion_at and process is None, "missing terminal observation")
+        else:
+            require(phase == "running" and after <= t0 < exit_at, "observation is out of execution order")
+            # A child can exit while ps is running. A missing witness is
+            # allowed only in the final running snapshot that saw it exit.
+            if process is None:
+                require(index == len(samples) - 2 and sample["exit_observed"] is True and t1 <= exit_at,
+                        "missing campaign process witness")
+            else:
+                require(valid_process(process) and process["pid"] == launch["pid"]
+                        and process["ppid"] == launch["parent_pid"] and t1 <= exit_at,
+                        "process witness differs from actual Popen identity")
+                require(running_program is None or process["program"] == running_program,
+                        "observed campaign process image changed")
+                running_program = process["program"]
+
+        competitors = sample["competing_processes"]
+        require(isinstance(competitors, list) and all(valid_process(proc) for proc in competitors)
+                and len({proc["pid"] for proc in competitors}) == len(competitors)
+                and all(proc["pid"] != launch["pid"] for proc in competitors)
+                and len(competitors) + int(process is not None) <= sample["processes_seen"],
+                "malformed competing process observation")
+        interfering += len(competitors)
+        previous_start, previous_end = t0, t1
+
+    require(maximum_gap <= MAX_GAP_NS and observer["observed_maximum_gap_ns"] == maximum_gap,
+            "excessive or inconsistent sampling gaps")
+    require(running_program is not None, "no live campaign process witness")
+    return maximum_gap, interfering, exit_at - before
+
+
+def validate_report(report, manifest, observer, manifest_sha256, config):
+    exec_info = report["execution"]
+    launch, exit_event = observer["launch"], observer["exit"]
+    require(exec_info["run_uuid"] == manifest["run_uuid"]
+            and exec_info["expected_manifest_sha256"] == manifest_sha256
+            and exec_info["executable_sha256"] == manifest["executable_sha256"],
+            "runner was not bound to this execution manifest or executable")
+    require(exec_info["runner_pid"] == launch["pid"] and exec_info["runner_ppid"] == launch["parent_pid"],
+            "runner PID or parent PID differs from the launched process")
+    started, ended = exec_info["started_wall_ns"], exec_info["ended_wall_ns"]
+    require(positive_int(started) and positive_int(ended)
+            and launch["before"]["wall_ns"] <= started <= ended <= exit_event["at"]["wall_ns"],
+            "runner timestamps are outside actual Popen interval")
+    for field, key in {
+        "mode": "mode", "grouped_trace_layout": "layout", "log_n": "log_n", "log_slots": "log_slots",
+        "required_independent_draws": "draws", "required_timed_inputs_per_draw": "timed_inputs",
+        "gomaxprocs": "gomaxprocs", "gomemlimit": "gomemlimit",
+    }.items():
+        require(report[field] == config[key], f"runner configuration mismatch for {field}")
+    require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
+    require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
+            and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
+    blocks = report["key_blocks"]
+    require(isinstance(blocks, list) and len(blocks) == config["draws"], "missing campaign block")
+    count, previous_end = 0, started
+    for block in blocks:
+        workers = block["workers_in_execution_order"]
+        require(isinstance(workers, list) and len(workers) == (2 if config["mode"] == "confirmation" else 3),
+                "missing campaign worker")
+        for worker in workers:
+            require(positive_int(worker["pid"]) and worker["pid"] != launch["pid"], "invalid worker PID")
+            samples = worker["samples"]
+            require(isinstance(samples, list) and len(samples) == config["timed_inputs"], "missing timed input")
+            for sample in samples:
+                s = sample["execution"]
+                a, b = s["started_wall_ns"], s["ended_wall_ns"]
+                require(s["run_uuid"] == manifest["run_uuid"] and positive_int(a) and positive_int(b)
+                        and previous_end <= a < b <= ended, "unbound or unordered sample timestamps")
+                elapsed = sample["two_cycle_online_ns"]
+                require(positive_int(elapsed) and abs((b - a) - elapsed) <= CLOCK_DRIFT_NS,
+                        "sample wall interval disagrees with its measured duration")
+                previous_end = b
+                count += 1
+    return count
+
+
+def inspect_execution(observer_path, report_path):
+    """Bind completed execution evidence and report independent eligibility decisions."""
+    try:
+        observer = strict_json(observer_path.read_bytes())
+        require(observer["schema"] == VERIFIED_OBSERVER_SCHEMA, "legacy observer cannot qualify timings")
+        manifest_bytes = (observer_path.parent / "expected.json").read_bytes()
+        manifest = strict_json(manifest_bytes)
+        config = validate_manifest(manifest)
+        manifest_sha = sha256(manifest_bytes)
+        require(observer["expected_manifest_sha256"] == manifest_sha
+                and observer["run_uuid"] == manifest["run_uuid"] and observer["protocol"] == manifest["protocol"]
+                and observer["host"] == manifest["host"], "observer does not match its launch manifest")
+        require(observer["observer_error"] is None, "observer terminated abnormally")
+        exit_code = observer["exit"]["code"]
+        require(type(exit_code) is int, "missing wait status")
+        end = observer["completion"]
+        report_bytes = report_path.read_bytes()
+        require(end["expected_manifest_sha256"] == manifest_sha
+                and end["campaign_sha256"] == sha256(report_bytes)
+                and end["stdout_sha256"] == file_sha256(observer_path.parent / "process.log")
+                and end["observations_sha256"] == digest_json(observer["samples"])
+                and end["executable_sha256_after"] == manifest["executable_sha256"],
+                "completion artifact or executable hash mismatch")
+        report = strict_json(report_bytes)
+        count = validate_report(report, manifest, observer, manifest_sha, config)
+        gap, interference, duration = validate_observations(observer)
+        try:
+            validate_reservation(manifest["reservation"], manifest["host"],
+                                 observer["samples"][0]["start"]["wall_ns"], observer["exit"]["at"]["wall_ns"])
+        except ValueError:
+            reserved = "does_not_cover_execution"
+        else:
+            reserved = "covers_execution"
+        complete = report["execution_complete"]
+        numerical = report["numerical_status"]
+        failure = None
+        if not complete or numerical != "pass" or not report["accepted"]:
+            failure = "complete accepted numerical execution required"
+        elif exit_code != 0:
+            failure = "campaign terminated abnormally"
+        elif reserved != "covers_execution":
+            failure = "reservation does not cover actual execution"
+        elif interference:
+            failure = "observed competing processes in timing window"
+        return {
+            "run_uuid": manifest["run_uuid"], "protocol": manifest["protocol"],
+            "configuration_sha256": manifest["configuration_sha256"], "expected_manifest_sha256": manifest_sha,
+            "campaign_sha256": end["campaign_sha256"], "executable_sha256": manifest["executable_sha256"],
+            "source_revision": manifest["source_revision"], "source_tree_sha256": manifest["source_tree_sha256"],
+            "source_dirty": manifest["source_dirty"], "campaign_pid": observer["launch"]["pid"],
+            "samples_bound_to_execution": count, "observer_checks": observer["checks"],
+            "launch_to_exit_ns": duration, "maximum_gap_ns": gap, "host": manifest["host"],
+            "eligibility_failure": failure,
+            "eligibility": {
+                "execution_completeness": "complete" if complete else "incomplete",
+                "numerical_and_metadata_correctness": numerical,
+                "provenance_validation": "pass", "reservation": reserved,
+                "observed_interference": "observed" if interference else "none_sampled",
+                "timing_eligibility": "eligible" if failure is None else "ineligible",
+            },
+        }
+    except (AttributeError, IndexError, KeyError, OSError, TypeError, OverflowError) as exc:
+        raise ValueError(f"invalid or missing versioned execution evidence: {exc}") from exc
+
+
+def audit_execution(observer_path, report_path):
+    """Return eligible timing provenance and fail closed otherwise."""
+    outcome = inspect_execution(observer_path, report_path)
+    require(outcome["eligibility_failure"] is None, outcome["eligibility_failure"])
+    return outcome

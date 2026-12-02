@@ -2,6 +2,7 @@ package refresh
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -117,6 +118,7 @@ type pipelineReport struct {
 	ExecutionComplete bool                     `json:"execution_complete"`
 	NumericalStatus   string                   `json:"numerical_status"`
 	AcceptanceFailure string                   `json:"acceptance_failure,omitempty"`
+	IdentityFailure   bool                     `json:"projection_identity_failure,omitempty"`
 }
 
 func pipelineCipherPath(dir string, index int, cycle int) string {
@@ -166,10 +168,10 @@ func TestMinimalPipelineWorker(t *testing.T) {
 	keys := loadPipelineKeys(t, job.MaterialDir, p, manifest)
 	w.KeyLoadNS = time.Since(start).Nanoseconds()
 	w.LoadedHeap = pipelineHeap()
+	w.LoadedCoeff = keys.coefficientBytes
 	for _, key := range manifest.Keys {
 		w.LoadedIDs = append(w.LoadedIDs, key.ID)
 		w.LoadedSerialized += key.SerializedBytes
-		w.LoadedCoeff += key.CoefficientBytes
 	}
 
 	start = time.Now()
@@ -363,7 +365,17 @@ func runPipelineBlock(t *testing.T, dir string, p pipelineProfile, mode, layout 
 	return b
 }
 
+var balancedCapOrders = [4][4]string{
+	{pipelineNative, pipelineNativeCap, pipelineMixedOneCap, pipelineMixedOne},
+	{pipelineNativeCap, pipelineMixedOne, pipelineNative, pipelineMixedOneCap},
+	{pipelineMixedOne, pipelineMixedOneCap, pipelineNativeCap, pipelineNative},
+	{pipelineMixedOneCap, pipelineNative, pipelineMixedOne, pipelineNativeCap},
+}
+
 func pipelineOrder(mode string, draw int) []string {
+	if mode == pipelineBalancedCap {
+		return slices.Clone(balancedCapOrders[draw][:])
+	}
 	if mode == pipelineCapMode {
 		order := []string{pipelineNative, pipelineNativeCap, pipelineMixedOne, pipelineMixedOneCap}
 		if draw%2 == 1 {
@@ -392,7 +404,7 @@ func pipelineOrder(mode string, draw int) []string {
 
 func pipelineFixtureID(mode string, draw, input int) int {
 	start := map[string]int{"small": 1000, "pilot": 1500, "confirmation": 1600, "crossed": 1700,
-		"mixed-one-p": 1800, "mixed-two-p": 1900, pipelineCapMode: 2000}[mode]
+		"mixed-one-p": 1800, "mixed-two-p": 1900, pipelineCapMode: 2000, pipelineBalancedCap: 2100}[mode]
 	return start + 10*draw + input
 }
 
@@ -406,7 +418,7 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 	}
 	report := pipelineReport{
 		Mode: mode, Layout: layout, Revision: revision,
-		LogN: logN, LogSlots: logSlots, Bases: p.bases(mode == pipelineCapMode), DenseWeight: 1 << (logN - 1), SparseWeight: 32,
+		LogN: logN, LogSlots: logSlots, Bases: p.bases(isCapComparison(mode)), DenseWeight: 1 << (logN - 1), SparseWeight: 32,
 		ErrorSampler: rlwe.DefaultXe,
 		Randomness:   "fresh private entropy for secrets, row masks, Gaussian errors and encryption per independent key draw",
 		Fixtures:     "public deterministic waveform, ID = mode_offset + 10*draw + index, index zero reserved for warmup",
@@ -420,6 +432,9 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 	}
 	if mode == pipelineCapMode {
 		report.Schedule = "ABCD then DCBA by key draw, then one warmup and fixed timed input order"
+	}
+	if mode == pipelineBalancedCap {
+		report.Schedule = "ABDC, BCAD, CDBA, DACB by key draw, then one warmup and fixed timed input order"
 	}
 	if reportPath != "" {
 		defer func() {
@@ -436,6 +451,7 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 	}
 	if err := acceptPipelineReport(report); err != nil {
 		report.AcceptanceFailure = err.Error()
+		report.IdentityFailure = errors.Is(err, errCappedPipelineIdentity)
 		t.Fatal(err)
 	}
 	report.Complete = true
@@ -453,6 +469,33 @@ func TestMinimalPipelineSmall(t *testing.T) {
 	})
 }
 
+func TestBalancedCappedOrder(t *testing.T) {
+	labels := map[string]byte{pipelineNative: 'A', pipelineNativeCap: 'B',
+		pipelineMixedOne: 'C', pipelineMixedOneCap: 'D'}
+	positions := [4][4]int{}
+	precedes := [4][4]int{}
+	for draw, want := range []string{"ABDC", "BCAD", "CDBA", "DACB"} {
+		arms := pipelineOrder(pipelineBalancedCap, draw)
+		for i, arm := range arms {
+			got := labels[arm]
+			if got != want[i] {
+				t.Fatalf("draw %d position %d has wrong arm %q", draw, i, arm)
+			}
+			positions[got-'A'][i]++
+			for _, later := range arms[i+1:] {
+				precedes[got-'A'][labels[later]-'A']++
+			}
+		}
+	}
+	for arm, counts := range positions {
+		for other, count := range counts {
+			if count != 1 || (arm != other && precedes[arm][other] != 2) {
+				t.Fatalf("imbalanced positions or pairwise orders for arm %c", 'A'+arm)
+			}
+		}
+	}
+}
+
 func TestMinimalPipelineCampaign(t *testing.T) {
 	path := os.Getenv(pipelineReportEnv)
 	if path == "" {
@@ -463,12 +506,12 @@ func TestMinimalPipelineCampaign(t *testing.T) {
 	draws := 1
 	switch mode {
 	case "pilot":
-	case "confirmation", "mixed-one-p", "mixed-two-p":
+	case "confirmation", "mixed-one-p", "mixed-two-p", pipelineBalancedCap:
 		draws = 4
 	case "crossed", pipelineCapMode:
 		draws = 2
 	default:
-		t.Fatal("select an explicit pilot, confirmation, crossed, or mixed campaign")
+		t.Fatal("select an explicit deployment campaign")
 	}
 	runMinimalPipelineCampaign(t, 15, 7, mode, layout, draws, 2, path)
 }

@@ -133,6 +133,35 @@ class BoundExecutionTests(unittest.TestCase):
         self.assertEqual(summary["samples_bound_to_execution"], 16)
         self.assertEqual(summary["eligibility"]["timing_eligibility"], "eligible")
 
+    def test_balanced_cap_order_is_bound(self):
+        mode = "cap-one-p-balanced"
+        self.manifest = observer.make_expected(
+            self.manifest["prepared"], self.manifest["reservation"], mode, self.attempt, self.host)
+        self.window["protocol"] = self.manifest["protocol"]
+        self.report["mode"] = mode
+        blocks = self.report["key_blocks"] = []
+        start = NOW + NS // 2
+        for draw, order in enumerate(self.manifest["configuration"]["arm_order"]):
+            workers = []
+            for position, arm in enumerate(order):
+                samples = []
+                for _ in range(2):
+                    end = start + NS // 16
+                    samples.append({"two_cycle_online_ns": end - start,
+                                    "execution": {"run_uuid": self.run_id,
+                                                  "started_wall_ns": start, "ended_wall_ns": end}})
+                    start += NS // 8
+                workers.append({"arm": arm, "pid": 1400 + draw * 4 + position, "samples": samples})
+            blocks.append({"independent_key_draw": draw, "workers_in_execution_order": workers,
+                           "manifests_in_execution_order": [{"arm": arm} for arm in order]})
+        self.write_bundle()
+        self.assertEqual(provenance.audit_execution(self.obs, self.report_path)["samples_bound_to_execution"], 32)
+
+        manifests = blocks[0]["manifests_in_execution_order"]
+        manifests[1], manifests[2] = manifests[2], manifests[1]
+        self.write_bundle()
+        self.assert_rejected("balanced campaign arm order")
+
     def test_legacy_stale_2020_window(self):
         observer.atomic_json(self.obs, {"start": "2020-06-05T12:30:00+00:00",
                                         "end": "2020-06-05T12:40:00+00:00", "checks": 1, "exit": 0,

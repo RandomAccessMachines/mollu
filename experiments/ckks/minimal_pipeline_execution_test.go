@@ -30,15 +30,16 @@ type pipelineExpectedExecution struct {
 }
 
 type pipelineConfiguration struct {
-	Mode     string `json:"mode"`
-	Layout   string `json:"layout"`
-	LogN     int    `json:"log_n"`
-	LogSlots int    `json:"log_slots"`
-	Draws    int    `json:"draws"`
-	Inputs   int    `json:"timed_inputs"`
-	Procs    int    `json:"gomaxprocs"`
-	MemLimit string `json:"gomemlimit"`
-	GOGC     string `json:"gogc"`
+	Mode     string       `json:"mode"`
+	Layout   string       `json:"layout"`
+	LogN     int          `json:"log_n"`
+	LogSlots int          `json:"log_slots"`
+	Draws    int          `json:"draws"`
+	Inputs   int          `json:"timed_inputs"`
+	Procs    int          `json:"gomaxprocs"`
+	MemLimit string       `json:"gomemlimit"`
+	GOGC     string       `json:"gogc"`
+	ArmOrder [4][4]string `json:"arm_order"`
 }
 
 type pipelineExecution struct {
@@ -63,6 +64,9 @@ func pipelineExecutionProtocol(mode string) string {
 	}
 	if mode == pipelineCapMode {
 		return "mollu-batch017-cap-one-p/v1"
+	}
+	if mode == pipelineBalancedCap {
+		return "mollu-batch018-cap-one-p-balanced/v1"
 	}
 	return "mollu-batch016-" + mode + "/v1"
 }
@@ -124,7 +128,7 @@ func bindPipelineExecution(t *testing.T, config pipelineConfiguration) (*pipelin
 func (r *pipelineReport) classifyExecution() {
 	r.NumericalStatus = "unknown"
 	complete := len(r.Blocks) == r.ExpectedDraws
-	numericalFailure := false
+	numericalFailure := r.IdentityFailure
 	for i, block := range r.Blocks {
 		complete = complete && len(block.Workers) == len(pipelineOrder(r.Mode, i))
 		for _, worker := range block.Workers {
@@ -148,8 +152,14 @@ func (r *pipelineReport) classifyExecution() {
 }
 
 func pipelineConfigurationFor(mode, layout string, logN, logSlots, draws, inputs int) pipelineConfiguration {
-	return pipelineConfiguration{mode, layout, logN, logSlots, draws, inputs,
-		runtime.GOMAXPROCS(0), os.Getenv("GOMEMLIMIT"), os.Getenv("GOGC")}
+	c := pipelineConfiguration{
+		Mode: mode, Layout: layout, LogN: logN, LogSlots: logSlots, Draws: draws, Inputs: inputs,
+		Procs: runtime.GOMAXPROCS(0), MemLimit: os.Getenv("GOMEMLIMIT"), GOGC: os.Getenv("GOGC"),
+	}
+	if mode == pipelineBalancedCap {
+		c.ArmOrder = balancedCapOrders
+	}
+	return c
 }
 
 func assertPipelineWorkerProcess(w pipelineWorker, child *os.Process) error {
@@ -177,6 +187,12 @@ func TestPipelineExecutionClassifiesNumericalFailure(t *testing.T) {
 	bad.classifyExecution()
 	if !bad.ExecutionComplete || bad.NumericalStatus != "fail" {
 		t.Fatal("completed numerical failure cannot become a retryable incomplete run")
+	}
+	changed := makeReport()
+	changed.IdentityFailure = true
+	changed.classifyExecution()
+	if !changed.ExecutionComplete || changed.NumericalStatus != "fail" {
+		t.Fatal("a full-to-cap mismatch cannot become a retryable campaign")
 	}
 	incomplete := makeReport()
 	incomplete.Blocks[0].Workers[0].Samples = nil

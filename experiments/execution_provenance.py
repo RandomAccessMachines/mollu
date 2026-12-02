@@ -21,6 +21,7 @@ PROTOCOLS = {
     "mixed-one-p": "mollu-batch016-mixed-one-p/v1",
     "mixed-two-p": "mollu-batch016-mixed-two-p/v1",
     "cap-one-p": "mollu-batch017-cap-one-p/v1",
+    "cap-one-p-balanced": "mollu-batch018-cap-one-p-balanced/v1",
 }
 
 
@@ -71,7 +72,7 @@ def positive_int(value):
 
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
-    return {
+    config = {
         "mode": mode,
         "layout": "indexed",
         "log_n": 15,
@@ -82,6 +83,13 @@ def configuration(mode):
         "gomemlimit": "6800MiB",
         "gogc": "100",
     }
+    if mode == "cap-one-p-balanced":
+        arms = {
+            "A": "native", "B": "native-capped",
+            "C": "one-p-return-mixed-trace", "D": "one-p-return-mixed-trace-capped",
+        }
+        config["arm_order"] = [[arms[arm] for arm in order] for order in ("ABDC", "BCAD", "CDBA", "DACB")]
+    return config
 
 
 def runtime_environment(config, attempt_dir, path, tmpdir):
@@ -261,11 +269,18 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     blocks = report["key_blocks"]
     require(isinstance(blocks, list) and len(blocks) == config["draws"], "missing campaign block")
     count, previous_end = 0, started
-    workers_per_block = {"confirmation": 2, "mixed-one-p": 3, "mixed-two-p": 3, "cap-one-p": 4}[config["mode"]]
-    for block in blocks:
+    workers_per_block = {"confirmation": 2, "mixed-one-p": 3, "mixed-two-p": 3,
+                         "cap-one-p": 4, "cap-one-p-balanced": 4}[config["mode"]]
+    for i, block in enumerate(blocks):
         workers = block["workers_in_execution_order"]
         require(isinstance(workers, list) and len(workers) == workers_per_block,
                 "missing campaign worker")
+        if "arm_order" in config:
+            order = config["arm_order"][i]
+            require(block["independent_key_draw"] == i
+                    and [worker["arm"] for worker in workers] == order
+                    and [m["arm"] for m in block["manifests_in_execution_order"]] == order,
+                    "balanced campaign arm order differs from the bound configuration")
         for worker in workers:
             require(positive_int(worker["pid"]) and worker["pid"] != launch["pid"], "invalid worker PID")
             samples = worker["samples"]

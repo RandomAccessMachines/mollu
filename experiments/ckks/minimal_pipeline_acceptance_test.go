@@ -65,6 +65,10 @@ func acceptPipelineSample(s pipelineSample, want pipelineInput, logSlots int) er
 }
 
 func acceptPipelineReport(r pipelineReport) error {
+	if r.Mode == pipelineBalancedCap &&
+		(r.ExpectedDraws != len(balancedCapOrders) || r.ExpectedPairs != 2) {
+		return fmt.Errorf("invalid balanced cap campaign dimensions")
+	}
 	if len(r.Blocks) != r.ExpectedDraws || r.ExpectedDraws < 1 || r.ExpectedPairs < 1 {
 		return fmt.Errorf("missing required independent key draws or timed inputs")
 	}
@@ -112,7 +116,7 @@ func acceptPipelineReport(r pipelineReport) error {
 				return fmt.Errorf("draw %d: %w", i, err)
 			}
 		}
-		if r.Mode == pipelineCapMode {
+		if isCapComparison(r.Mode) {
 			if err := acceptCappedPipelineBlock(block); err != nil {
 				return fmt.Errorf("draw %d: %w", i, err)
 			}

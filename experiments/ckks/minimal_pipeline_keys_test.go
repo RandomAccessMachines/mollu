@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
+	"github.com/tuneinsight/lattigo/v6/ring"
+	"github.com/tuneinsight/lattigo/v6/ring/ringqp"
 	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
 )
 
@@ -348,10 +350,11 @@ func issuePipelineKeys(t testing.TB, dir string, p pipelineProfile, f asymmetric
 }
 
 type pipelineLoadedKeys struct {
-	low       *rlwe.EvaluationKey
-	aggregate sparseReturnRow
-	native    *rlwe.MemEvaluationKeySet
-	trace     []prefixKeyBank
+	low              *rlwe.EvaluationKey
+	aggregate        sparseReturnRow
+	native           *rlwe.MemEvaluationKeySet
+	trace            []prefixKeyBank
+	coefficientBytes int64
 }
 
 func pipelineWriteRow(t testing.TB, w io.Writer, row sparseReturnRow) {
@@ -374,11 +377,37 @@ func pipelineReadRow(t testing.TB, r io.Reader, p ckks.Parameters) sparseReturnR
 	return row
 }
 
-func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.EvaluationKey, levelQ, rows int) {
+// Check freshly decoded coefficient allocations. A worker starts with empty
+// receivers, and the pinned reader allocates each vector at the recorded size.
+// Count the capacity actually exposed by those vectors, excluding Go headers.
+func decodedPipelineRowBytes(t testing.TB, row []ringqp.Poly) int64 {
+	t.Helper()
+	var size int64
+	for _, part := range row {
+		for _, poly := range [2]ring.Poly{part.Q, part.P} {
+			if cap(poly.Coeffs) != len(poly.Coeffs) {
+				t.Fatal("key component retains extra limb slots")
+			}
+			for _, limb := range poly.Coeffs {
+				if cap(limb) != len(limb) {
+					t.Fatal("key limb retains extra coefficient slots")
+				}
+				size += int64(cap(limb)) * 8
+			}
+		}
+	}
+	return size
+}
+
+func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.EvaluationKey, levelQ, rows int) int64 {
 	t.Helper()
 	if key == nil || key.Seed != nil || key.BaseTwoDecomposition != 0 || len(key.Value) != rows {
 		t.Fatal("incorrect native gadget base or row count")
 	}
+	if cap(key.Value) != len(key.Value) {
+		t.Fatal("native key retains extra gadget row slots")
+	}
+	var size int64
 	for _, row := range key.Value {
 		if len(row) != 1 || len(row[0]) != 2 {
 			t.Fatal("incorrect native uncompressed sample width")
@@ -388,7 +417,9 @@ func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.Evaluatio
 				t.Fatal("incorrect native evaluation-key residue dimensions")
 			}
 		}
+		size += decodedPipelineRowBytes(t, row[0])
 	}
+	return size
 }
 
 func loadPipelineKeys(t testing.TB, dir string, p pipelineProfile, m pipelineManifest) pipelineLoadedKeys {
@@ -401,34 +432,42 @@ func loadPipelineKeys(t testing.TB, dir string, p pipelineProfile, m pipelineMan
 	var native []*rlwe.GaloisKey
 	grouped := make(map[uint64]prefixKeyBank)
 	for _, key := range m.Keys {
+		var loadedBytes int64
 		pipelineReadKey(t, dir, key, func(r io.Reader) {
 			switch key.Kind {
 			case pipelineBridgeKind:
 				result.low = new(rlwe.EvaluationKey)
 				pipelineReadObject(t, r, result.low)
-				validateNativeMaterial(t, one, result.low, 0, 1)
+				loadedBytes = validateNativeMaterial(t, one, result.low, 0, 1)
 			case pipelineReturnKind:
 				result.aggregate = pipelineReadRow(t, r, p.returnParams(m.Arm))
+				loadedBytes = decodedPipelineRowBytes(t, result.aggregate[:])
 			case pipelineRelinKind:
 				relin = new(rlwe.RelinearizationKey)
 				pipelineReadObject(t, r, relin)
-				validateNativeMaterial(t, one, &relin.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
+				loadedBytes = validateNativeMaterial(t, one, &relin.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
 			case pipelineNativeKind:
 				g := new(rlwe.GaloisKey)
 				pipelineReadObject(t, r, g)
 				if g.GaloisElement != key.Galois || g.NthRoot != one.RingQ().NthRoot() {
 					t.Fatal("incorrect native Galois key identity")
 				}
-				validateNativeMaterial(t, one, &g.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
+				loadedBytes = validateNativeMaterial(t, one, &g.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
 				native = append(native, g)
 			case pipelineGroupedKind:
 				rows := make(map[groupedIndices]prefixKeyRow, key.Rows)
 				for _, group := range p.layout(t, m.Layout) {
-					rows[group] = prefixKeyRow{row: pipelineReadRow(t, r, p.two)}
+					row := pipelineReadRow(t, r, p.two)
+					loadedBytes += decodedPipelineRowBytes(t, row[:])
+					rows[group] = prefixKeyRow{row: row}
 				}
 				grouped[key.Galois] = prefixKeyBank{p.two.Parameters, rows}
 			}
 		})
+		if loadedBytes != key.CoefficientBytes {
+			t.Fatalf("loaded coefficient allocation for %s: got %d bytes, require %d", key.ID, loadedBytes, key.CoefficientBytes)
+		}
+		result.coefficientBytes += loadedBytes
 	}
 	for _, g := range p.gals {
 		if bank, ok := grouped[g]; ok {

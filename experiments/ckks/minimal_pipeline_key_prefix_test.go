@@ -1,6 +1,7 @@
 package refresh
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"path/filepath"
@@ -14,9 +15,16 @@ import (
 
 const (
 	pipelineCapMode     = "cap-one-p"
+	pipelineBalancedCap = "cap-one-p-balanced"
 	pipelineNativeCap   = "native-capped"
 	pipelineMixedOneCap = "one-p-return-mixed-trace-capped"
 )
+
+var errCappedPipelineIdentity = errors.New("capped key changed ciphertext output")
+
+func isCapComparison(mode string) bool {
+	return mode == pipelineCapMode || mode == pipelineBalancedCap
+}
 
 func isNativePipeline(arm string) bool {
 	return arm == pipelineNative || arm == pipelineNativeCap
@@ -141,7 +149,7 @@ func acceptCappedPipelineBlock(block pipelineBlock) error {
 		for i, sample := range a.Samples {
 			for j, cycle := range sample.Cycles {
 				if cycle.Output != b.Samples[i].Cycles[j].Output {
-					return fmt.Errorf("%s prefix cap changed sample %d cycle %d output", capped.Arm, i, j+1)
+					return fmt.Errorf("%w: %s sample %d cycle %d", errCappedPipelineIdentity, capped.Arm, i, j+1)
 				}
 			}
 		}

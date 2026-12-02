@@ -118,6 +118,10 @@ python3 -m experiments.parity_prime_plan | diff - benchmarks/batch-034-parity-pr
 python3 -m experiments.parity_prime_plan --hybrid | diff - benchmarks/batch-035-parity-prime-plan.json
 python3 -m experiments.signed_activation | diff - benchmarks/batch-036-signed-activation-exact.json
 python3 -m experiments.batchboot_mask --exact | diff - benchmarks/batch-038-batchboot-windows.json
+python3 -m experiments.batchboot_signed --exact | diff - benchmarks/batch-039-signed-halo-exact.json
+python3 -m experiments.batchboot_signed --compare \
+  benchmarks/batch-039-batchboot-signed-macos-arm64.json \
+  benchmarks/batch-039-ckks-delta34-macos-arm64.json | diff - benchmarks/batch-039-signed-comparison.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

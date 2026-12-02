@@ -1,5 +1,5 @@
 {
-  "batch": "038",
+  "batch": "039",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1838,6 +1838,49 @@
       "outcome": {"class": "E", "scope": "Reproducible artifact audit and isolated arithmetic corrections for a stock identity-refresh primitive."},
       "decision": "Use the corrected lookup and zero rotation to screen future candidates. Exclude stock prototype measurements from security-matched AI comparisons.",
       "next": "Construct one signed packed affine-activation-affine path with defensively sampled keys, and compare it against packed CKKS under a matched output contract."
+    },
+    {
+      "id": "FHE-026",
+      "title": "Coefficient halos around a packed signed activation",
+      "origin": "Batch 039 combines FHE-024's signed table and FHE-025's backend fixes",
+      "prior_art": ["BatchBoot, USENIX Security 2026", "Cheetah, ePrint 2022/207"],
+      "novelty": "Public coefficient packing for a fixed two-affine circuit. No new scheme claim.",
+      "hypothesis": "A single packed signed bootstrap could connect two dependent affine maps using public negative monomial shifts instead of affine switches.",
+      "construction": "Pad each width-eight cyclic row to 22 coefficients, keep 15 valid windows across activation, and keep eight final words under the destination key.",
+      "specification": "research/batches/039-batchboot-signed-halo.md",
+      "manuscript": "research/decisions/batch-039.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-23"],
+      "expected_correctness": "Exhaustive clear check and sampled full-polynomial encrypted checks pass.",
+      "complexity": "Two tap convolutions and one full packed bootstrap with 89 fixed radix-four digits and 2,047 repacking switches.",
+      "memory": "Native evaluation coefficient payload 41,189,376 B and pair of ciphertexts 65,536 B. Whole-process peak 382,304,256 B in the native runs.",
+      "weaknesses": [
+        "Padding limits capacity to 93 complete rows at degree 2,048.",
+        "Joint security, selective output release, and cost of switching back to the input key remain open.",
+        "Measured complete online latency and process peak memory favor CKKS by a wide margin."
+      ],
+      "counterexamples": ["benchmarks/batch-039-signed-halo-exact.json", "benchmarks/batch-039-ckks-delta31-failure.txt"],
+      "implementation": [
+        "experiments/batchboot_signed.py",
+        "experiments/batchboot_signed_main.c",
+        "experiments/quantized/circuit_ckks_timing_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-039-batchboot-signed-macos-arm64.json",
+        "benchmarks/batch-039-ckks-delta34-macos-arm64.json",
+        "benchmarks/batch-039-signed-comparison.json"
+      ],
+      "review": "research/reviews/batch-039-signed-halo.md",
+      "status": {
+        "signed_full_pipeline": "Sampled exact outputs across 12 native evaluations",
+        "same_width_diagnostic": "Native wall ratios around 175 at 16 and 64 queries; distinct security profiles",
+        "packed_shallow_adoption": "Rejected",
+        "full_deployment": "Unresolved beyond this shallow graph"
+      },
+      "outcome": {"class": "E", "scope": "Fixed-circuit correctness, cost measurement and negative engineering selection."},
+      "decision": "Stop optimizing the native shallow profile for adoption. Compare an exact leveled route on a trained classifier.",
+      "next": "Use exact score ranges and common packing for matched BGV and CKKS inference."
     }
   ],
   "batches": [
@@ -1878,6 +1921,7 @@
     "035",
     "036",
     "037",
-    "038"
+    "038",
+    "039"
   ]
 }

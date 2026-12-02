@@ -95,7 +95,14 @@ func signedCKKSAffine(t *testing.T, eval *ckks.Evaluator, x *rlwe.Ciphertext, ba
 	return sum
 }
 
-func TestBatch036SignedCKKS(t *testing.T) {
+type signedCKKSPlan struct {
+	fixture signedFixture
+	poly    bignum.Polynomial
+	params  ckks.Parameters
+}
+
+func newSignedCKKSPlan(t *testing.T, logScale int) signedCKKSPlan {
+	t.Helper()
 	fixture := loadFixture(t)
 	if fixture.First.Kernel != [8]int{1, 1, -1, 1, -1, -1, 1, 1} ||
 		fixture.Second.Kernel != [8]int{1, -1, 1, 1, 1, -1, 1, 1} {
@@ -106,98 +113,175 @@ func TestBatch036SignedCKKS(t *testing.T) {
 	logQ := make([]int, depth+1)
 	logQ[0] = 36
 	for i := 1; i < len(logQ); i++ {
-		logQ[i] = 31
+		logQ[i] = logScale
 	}
 	params, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
-		LogN: 13, LogQ: logQ, LogP: []int{34}, LogDefaultScale: 31,
+		LogN: 13, LogQ: logQ, LogP: []int{34}, LogDefaultScale: logScale,
 	})
 	checkSignedCKKSError(t, err)
 	if params.MaxLevel() != depth || params.LevelsConsumedPerRescaling() != 1 {
 		t.Fatal("unexpected CKKS polynomial depth or rescale schedule")
 	}
-	width := len(fixture.First.Bias)
-	divisor := float64(fixture.PolynomialInputDivisor)
-	scaleRatio := float64(fixture.InputRadius) / divisor
+	return signedCKKSPlan{fixture: fixture, poly: poly, params: params}
+}
+
+func issueSignedCKKSKeys(p ckks.Parameters, queries int) (sk *rlwe.SecretKey, keys *rlwe.MemEvaluationKeySet, elements []uint64) {
+	gen := rlwe.NewKeyGenerator(p)
+	sk = gen.GenSecretKeyNew()
+	elements = make([]uint64, 4)
+	for i := range elements {
+		elements[i] = p.GaloisElement((i + 1) * queries)
+	}
+	galois := gen.GenGaloisKeysNew(elements, sk)
+	keys = rlwe.NewMemEvaluationKeySet(gen.GenRelinearizationKeyNew(sk), galois...)
+	return
+}
+
+type signedCKKSBatch struct {
+	plan                 signedCKKSPlan
+	queries, slots       int
+	divisor              float64
+	normalization        rlwe.Scale
+	eval                 *ckks.Evaluator
+	polyEval             *polynomial.Evaluator
+	enc                  *ckks.Encoder
+	encryptor            *rlwe.Encryptor
+	decryptor            *rlwe.Decryptor
+	firstBias, finalBias *rlwe.Plaintext
+}
+
+func prepareSignedCKKSBatch(t *testing.T, plan signedCKKSPlan, queries int, sk *rlwe.SecretKey, keys *rlwe.MemEvaluationKeySet) *signedCKKSBatch {
+	t.Helper()
+	slots := len(plan.fixture.First.Bias) * queries
+	if slots <= 0 || slots&(slots-1) != 0 || slots > plan.params.MaxSlots() {
+		t.Fatal("fixture does not meet the full-batch packing contract")
+	}
+	eval := ckks.NewEvaluator(plan.params, keys)
+	divisor := float64(plan.fixture.PolynomialInputDivisor)
+	runner := &signedCKKSBatch{
+		plan: plan, queries: queries, slots: slots, divisor: divisor,
+		normalization: rlwe.NewScale(float64(plan.fixture.InputRadius) / divisor),
+		eval:          eval, polyEval: polynomial.NewEvaluator(plan.params, eval),
+		enc: ckks.NewEncoder(plan.params), encryptor: rlwe.NewEncryptor(plan.params, sk),
+		decryptor: rlwe.NewDecryptor(plan.params, sk),
+	}
+	fillBias := func(bias [8]int, denominator float64) []float64 {
+		out := make([]float64, slots)
+		for i := range out {
+			out[i] = float64(bias[i/queries]) / denominator
+		}
+		return out
+	}
+	runner.firstBias = runner.encode(t, fillBias(plan.fixture.First.Bias, divisor), plan.params.MaxLevel())
+	runner.finalBias = runner.encode(t, fillBias(plan.fixture.Second.Bias, 1), 0)
+	return runner
+}
+
+func (r *signedCKKSBatch) encode(t *testing.T, data []float64, level int) *rlwe.Plaintext {
+	t.Helper()
+	pt := ckks.NewPlaintext(r.plan.params, level)
+	pt.LogDimensions = ring.Dimensions{Cols: bits.TrailingZeros(uint(r.slots))}
+	pt.Scale = r.plan.params.DefaultScale()
+	checkSignedCKKSError(t, r.enc.Encode(data, pt))
+	return pt
+}
+
+// Repeat the public case sequence when a packed batch exceeds its length.
+func (r *signedCKKSBatch) caseIndex(start, slot int) int {
+	return (start + slot%r.queries) % len(r.plan.fixture.Cases)
+}
+
+func (r *signedCKKSBatch) encodeInputs(t *testing.T, start int) *rlwe.Plaintext {
+	t.Helper()
+	input := make([]float64, r.slots)
+	for i := range input {
+		input[i] = float64(r.plan.fixture.Cases[r.caseIndex(start, i)].Input[i/r.queries]) / r.divisor
+	}
+	return r.encode(t, input, r.plan.params.MaxLevel())
+}
+
+func (r *signedCKKSBatch) affine1(t *testing.T, x *rlwe.Ciphertext) *rlwe.Ciphertext {
+	t.Helper()
+	z := signedCKKSAffine(t, r.eval, x, r.queries, true)
+	checkSignedCKKSError(t, r.eval.Add(z, r.firstBias, z))
+	return z
+}
+
+func (r *signedCKKSBatch) activate(t *testing.T, z *rlwe.Ciphertext) *rlwe.Ciphertext {
+	t.Helper()
+	// The phase encoded z/divisor. Reinterpret it as z/radius using the
+	// exact power-of-two-denominator scale ratio.
+	z.Scale = z.Scale.Mul(r.normalization)
+	h, err := r.polyEval.Evaluate(z, r.plan.poly, r.plan.params.DefaultScale())
+	checkSignedCKKSError(t, err)
+	return h
+}
+
+func (r *signedCKKSBatch) affine2(t *testing.T, h *rlwe.Ciphertext) *rlwe.Ciphertext {
+	t.Helper()
+	out := signedCKKSAffine(t, r.eval, h, r.queries, false)
+	checkSignedCKKSError(t, r.eval.Add(out, r.finalBias, out))
+	return out
+}
+
+func (r *signedCKKSBatch) checkOutput(t *testing.T, out *rlwe.Ciphertext, got []complex128, start int) float64 {
+	t.Helper()
+	if out.Level() != 0 || out.Degree() != 1 || out.Slots() != r.slots || len(got) != r.slots ||
+		!out.IsNTT || !out.IsBatched ||
+		!(math.Abs(out.Scale.Float64()/r.plan.params.DefaultScale().Float64()-1) <= 1e-10) {
+		t.Fatalf("CKKS final metadata mismatch: level=%d degree=%d slots=%d scale=%g",
+			out.Level(), out.Degree(), out.Slots(), out.Scale.Float64())
+	}
+	var maxError float64
+	for i, value := range got {
+		number, feature := r.caseIndex(start, i), i/r.queries
+		want := r.plan.fixture.Cases[number].Output[feature]
+		delta := math.Hypot(real(value)-float64(want), imag(value))
+		if !(delta <= 0.25) {
+			t.Fatalf("CKKS case %d feature %d at slot %d: got %v want %d, complex error %g", number, feature, i, value, want, delta)
+		}
+		maxError = max(maxError, delta)
+	}
+	return maxError
+}
+
+func signedCKKSWireBytes(t *testing.T, value interface {
+	io.WriterTo
+	BinarySize() int
+}) int64 {
+	t.Helper()
+	written, err := value.WriteTo(io.Discard)
+	checkSignedCKKSError(t, err)
+	if written != int64(value.BinarySize()) {
+		t.Fatal("CKKS serialization size mismatch")
+	}
+	return written
+}
+
+func TestBatch036SignedCKKS(t *testing.T) {
+	plan := newSignedCKKSPlan(t, 31)
+	params, fixture := plan.params, plan.fixture
 	for _, batch := range []int{1, 8, 16} {
 		t.Run(strconv.Itoa(batch)+"_queries", func(t *testing.T) {
-			slots := width * batch
-			if len(fixture.Cases)%batch != 0 || slots > params.MaxSlots() {
+			if len(fixture.Cases)%batch != 0 {
 				t.Fatal("fixture does not meet the full-batch packing contract")
 			}
-			gen := rlwe.NewKeyGenerator(params)
-			sk := gen.GenSecretKeyNew()
-			elements := make([]uint64, 4)
-			for i := range elements {
-				elements[i] = params.GaloisElement((i + 1) * batch)
-			}
-			galois := gen.GenGaloisKeysNew(elements, sk)
-			keys := rlwe.NewMemEvaluationKeySet(gen.GenRelinearizationKeyNew(sk), galois...)
-			keySize, err := keys.WriteTo(io.Discard)
-			checkSignedCKKSError(t, err)
-			if keySize != int64(keys.BinarySize()) {
-				t.Fatal("CKKS key serialization size mismatch")
-			}
-			eval := ckks.NewEvaluator(params, keys)
-			polyEval := polynomial.NewEvaluator(params, eval)
-			enc := ckks.NewEncoder(params)
-			encryptor, decryptor := rlwe.NewEncryptor(params, sk), rlwe.NewDecryptor(params, sk)
-			encode := func(data []float64, level int, scale rlwe.Scale) *rlwe.Plaintext {
-				pt := ckks.NewPlaintext(params, level)
-				pt.LogDimensions = ring.Dimensions{Cols: bits.TrailingZeros(uint(slots))}
-				pt.Scale = scale
-				checkSignedCKKSError(t, enc.Encode(data, pt))
-				return pt
-			}
-			fillBias := func(bias [8]int, denominator float64) []float64 {
-				out := make([]float64, slots)
-				for i := range out {
-					out[i] = float64(bias[i/batch]) / denominator
-				}
-				return out
-			}
-			bias1 := encode(fillBias(fixture.First.Bias, divisor), params.MaxLevel(), params.DefaultScale())
-			bias2 := encode(fillBias(fixture.Second.Bias, 1), 0, params.DefaultScale())
+			sk, keys, elements := issueSignedCKKSKeys(params, batch)
+			keySize := signedCKKSWireBytes(t, keys)
+			runner := prepareSignedCKKSBatch(t, plan, batch, sk, keys)
 			var inputBytes, outputBytes int64
 			var maxError, outputLogScale float64
 			for start := 0; start < len(fixture.Cases); start += batch {
-				input := make([]float64, slots)
-				for i := range input {
-					input[i] = float64(fixture.Cases[start+i%batch].Input[i/batch]) / divisor
-				}
-				x, err := encryptor.EncryptNew(encode(input, params.MaxLevel(), params.DefaultScale()))
+				x, err := runner.encryptor.EncryptNew(runner.encodeInputs(t, start))
 				checkSignedCKKSError(t, err)
-				nIn, err := x.WriteTo(io.Discard)
-				checkSignedCKKSError(t, err)
-				z := signedCKKSAffine(t, eval, x, batch, true)
-				checkSignedCKKSError(t, eval.Add(z, bias1, z))
-				// The phase encoded z/divisor. Reinterpret it as z/radius
-				// using the exact power-of-two-denominator scale ratio.
-				z.Scale = z.Scale.Mul(rlwe.NewScale(scaleRatio))
-				h, err := polyEval.Evaluate(z, poly, params.DefaultScale())
-				checkSignedCKKSError(t, err)
-				out := signedCKKSAffine(t, eval, h, batch, false)
-				checkSignedCKKSError(t, eval.Add(out, bias2, out))
-				if out.Level() != 0 || out.Degree() != 1 || out.Slots() != slots ||
-					!out.IsNTT || !out.IsBatched ||
-					!(math.Abs(out.Scale.Float64()/params.DefaultScale().Float64()-1) <= 1e-10) {
-					t.Fatalf("CKKS final metadata mismatch: level=%d degree=%d slots=%d scale=%g",
-						out.Level(), out.Degree(), out.Slots(), out.Scale.Float64())
-				}
-				got := make([]complex128, slots)
-				checkSignedCKKSError(t, enc.Decode(decryptor.DecryptNew(out), got))
-				for i, value := range got {
-					record, feature := start+i%batch, i/batch
-					want := fixture.Cases[record].Output[feature]
-					delta := math.Hypot(real(value)-float64(want), imag(value))
-					if !(delta <= 0.25) {
-						t.Fatalf("CKKS case %d feature %d: got %v want %d, complex error %g", record, feature, value, want, delta)
-					}
-					maxError = max(maxError, delta)
-				}
-				nOut, err := out.WriteTo(io.Discard)
-				checkSignedCKKSError(t, err)
-				if (nIn != int64(x.BinarySize()) || nOut != int64(out.BinarySize())) ||
-					(start != 0 && (nIn != inputBytes || nOut != outputBytes)) {
+				z := runner.affine1(t, x)
+				h := runner.activate(t, z)
+				out := runner.affine2(t, h)
+				got := make([]complex128, runner.slots)
+				checkSignedCKKSError(t, runner.enc.Decode(runner.decryptor.DecryptNew(out), got))
+				maxError = max(maxError, runner.checkOutput(t, out, got, start))
+				nIn, nOut := signedCKKSWireBytes(t, x), signedCKKSWireBytes(t, out)
+				if start != 0 && (nIn != inputBytes || nOut != outputBytes) {
 					t.Fatal("unexpected CKKS ciphertext wire size")
 				}
 				inputBytes, outputBytes = nIn, nOut
@@ -206,8 +290,8 @@ func TestBatch036SignedCKKS(t *testing.T) {
 			t.Logf("backend=CKKS N=%d Q=%v P=%v Xs=%v Xe=%v",
 				params.N(), params.Q(), params.P(), params.Xs(), params.Xe())
 			t.Logf("queries=%d cases=%d slots=%d key_bytes=%d input_bytes_per_batch=%d output_bytes_per_batch=%d galois_elements=%v rotation_key_Q_cap=%d input_level=%d output_level=0 input_log2_scale=%d output_log2_scale=%.12f activated_poly_degree=%d affine_rotations=4/3 max_complex_error=%.9g",
-				batch, len(fixture.Cases), slots, keySize, inputBytes, outputBytes, elements,
-				params.MaxLevel(), params.MaxLevel(), params.LogDefaultScale(), outputLogScale, poly.Degree(), maxError)
+				batch, len(fixture.Cases), runner.slots, keySize, inputBytes, outputBytes, elements,
+				params.MaxLevel(), params.MaxLevel(), params.LogDefaultScale(), outputLogScale, plan.poly.Degree(), maxError)
 		})
 	}
 }

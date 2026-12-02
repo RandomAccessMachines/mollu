@@ -1,21 +1,19 @@
 # Next bounded research batches
 
-Batch 036 folds a 19-point signed activation into one 16-entry
-negacyclic table and reduces the wider TFHE key bank by 18.24%.
-Packed CKKS keeps a smaller bank and uses less wire I/O per
-vector at widths 8 and 16. The exact graph needs degree 17 if
-its activation is one shared polynomial under the 0.25 gate.
-[Activation study](decisions/batch-036.md)
+Batch 039 evaluates both affine maps and a folded signed
+activation in one torus ciphertext. The exact native profile
+reduces per-batch input and output bytes. Its complete online
+time is about 175 times that of packed CKKS on the tested
+shallow graph. [Batch 039 decision](decisions/batch-039.md)
 
 ## Highest-value discriminating experiment
 
-Test one packed signed activation followed by a dependent affine
-map with defensively sampled, initialized keys. The stock
-BatchBoot artifact's full-torus smoke requires both a centered
-test table and a valid zero-exponent rotation. The corrected
-three-bit identity passes. Use the exact five-bit signed table,
-then charge actual key storage, packing, and conversions before
-choosing a wider experiment. [BatchBoot audit](decisions/batches-037-038.md) ·
+Test leveled exact BGV and packed CKKS on identical scores of a
+trained integer classifier with one quadratic layer. Compile
+the output range from the input domain and account for
+operation count, retained levels, and actual key and ciphertext
+sizes. Use a CKKS schedule that can carry the terminal scale.
+[Frozen classifier comparison](batches/040-centered-integer-classifier.md) ·
 [Continuation](continuation.md)
 
 ## Discovery tracks

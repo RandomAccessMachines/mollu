@@ -1,0 +1,158 @@
+{
+  "activated_poly_degree": 17,
+  "affine_rotation_counts": [
+    4,
+    3
+  ],
+  "available_logical_cpus": 10,
+  "blocks": [
+    {
+      "queries": 16,
+      "key_block": 0,
+      "slots": 128,
+      "key_issue_ns": 60908583,
+      "prepare_ns": 473583,
+      "key_bytes": 27530102,
+      "galois_elements": [
+        12225,
+        12161,
+        16193,
+        7937
+      ],
+      "measured_loop_allocated_bytes": 52118744,
+      "measured_loop_allocations": 20848,
+      "measured_loop_gc_cycles": 1,
+      "measured_loop_user_cpu_ns": 204250000,
+      "measured_loop_system_cpu_ns": 2048000,
+      "samples": [
+        {
+          "index": 0,
+          "start_offset_ns": 180868917,
+          "client_encode_ns": 113083,
+          "client_encrypt_ns": 1055333,
+          "online_affine1_ns": 17091209,
+          "online_activation_ns": 31570166,
+          "online_affine2_ns": 1910792,
+          "online_ns": 50572167,
+          "client_decrypt_ns": 22708,
+          "client_decode_ns": 77708,
+          "input_bytes": 786830,
+          "output_bytes": 131390,
+          "output_level": 0,
+          "output_log2_scale": 31,
+          "max_complex_error": 0.051696302153074
+        },
+        {
+          "index": 1,
+          "start_offset_ns": 232873708,
+          "client_encode_ns": 106875,
+          "client_encrypt_ns": 1051500,
+          "online_affine1_ns": 17125500,
+          "online_activation_ns": 31026000,
+          "online_affine2_ns": 1925209,
+          "online_ns": 50076709,
+          "client_decrypt_ns": 17292,
+          "client_decode_ns": 85542,
+          "input_bytes": 786830,
+          "output_bytes": 131390,
+          "output_level": 0,
+          "output_log2_scale": 31,
+          "max_complex_error": 0.07718813081921228
+        },
+        {
+          "index": 2,
+          "start_offset_ns": 284385750,
+          "client_encode_ns": 86708,
+          "client_encrypt_ns": 1008625,
+          "online_affine1_ns": 17139792,
+          "online_activation_ns": 31030333,
+          "online_affine2_ns": 1869167,
+          "online_ns": 50039292,
+          "client_decrypt_ns": 16875,
+          "client_decode_ns": 80458,
+          "input_bytes": 786830,
+          "output_bytes": 131390,
+          "output_level": 0,
+          "output_log2_scale": 31,
+          "max_complex_error": 0.13474440034363608
+        },
+        {
+          "index": 3,
+          "start_offset_ns": 335794042,
+          "client_encode_ns": 87708,
+          "client_encrypt_ns": 1001500,
+          "online_affine1_ns": 16939750,
+          "online_activation_ns": 30997042,
+          "online_affine2_ns": 1920958,
+          "online_ns": 49857750,
+          "client_decrypt_ns": 20625,
+          "client_decode_ns": 80750,
+          "input_bytes": 786830,
+          "output_bytes": 131390,
+          "output_level": 0,
+          "output_log2_scale": 31,
+          "max_complex_error": 0.20602998550681517
+        }
+      ]
+    }
+  ],
+  "clock": "Go process-monotonic elapsed wall time in nanoseconds",
+  "completed": false,
+  "finished_at": "2026-12-02T16:12:35.21897Z",
+  "fixture_sha256": "927ab355bd289a1b33f400784bbf071fc6ad6381f9b8873d220afe2a1193706c",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gogc_environment": "100",
+  "gomaxprocs": 1,
+  "gomemlimit_environment": "",
+  "goos": "darwin",
+  "input_level": 5,
+  "input_log2_scale": 31,
+  "key_blocks_per_width": 2,
+  "n": 8192,
+  "p": [
+    17179967489
+  ],
+  "process_peak_rss_bytes": 112246784,
+  "profile_setup_ns": 10883958,
+  "public_cases": 16,
+  "q": [
+    68719230977,
+    2147565569,
+    2147352577,
+    2147205121,
+    2147074049,
+    2146959361
+  ],
+  "queries": [
+    16,
+    64
+  ],
+  "rotation_key_q_cap": 5,
+  "samples_per_block": 4,
+  "schema": "mollu/batch-039-ckks/v1",
+  "started_at": "2026-12-02T16:12:34.735103Z",
+  "timing_scope": {
+    "allocations": "process-wide allocation deltas over a measured block including client work, checks and serialization",
+    "bytes": "actual key, input, and output WriteTo counts collected outside timed spans",
+    "client_decode": "decryption and decoding into complex slots are separate client spans",
+    "client_encode": "feature-major packing of the repeated fixture sequence and CKKS encoding",
+    "cpu": "process user and system CPU deltas over the same measured block",
+    "key_issue": "one fresh secret, four Galois keys and one relinearization key per block",
+    "online": "two biased affine maps and shared degree-17 evaluation with the coordinate scale adjustment",
+    "peak_rss": "whole test process high-water mark through all blocks and widths, before writing the receipt",
+    "prepare": "client and server contexts and pre-encoding both public biases",
+    "profile_setup": "fixture load, ring parameters and exact coefficient preparation",
+    "verification": "all slots checked against the clear output in every warmup and measured evaluation"
+  },
+  "warmups_per_block": 2,
+  "xe": {
+    "Type": "DiscreteGaussian",
+    "Sigma": 3.2,
+    "Bound": 19.2
+  },
+  "xs": {
+    "Type": "Ternary",
+    "P": 0.6666666666666666
+  }
+}

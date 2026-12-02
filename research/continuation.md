@@ -1,4 +1,13 @@
-# Resume Mollu after Batch 038
+# Resume Mollu after Batch 039
+
+At 16 and 64 queries, the native packed signed activation and
+two affine maps compute the intended integer outputs. Their
+complete diagnostic online times are about 175 times the
+passing CKKS profile. The native path reduces per-batch
+ciphertext traffic and requires a larger evaluation bank. Put
+shallow native adoption aside and try exact leveled arithmetic
+on the trained integer classifier. [Signed profile](decisions/batch-039.md) ·
+[Classifier specification](batches/040-centered-integer-classifier.md)
 
 The published BatchBoot stock fixture bypasses nonzero-mask
 correction. Full-torus issuance exposed several hundred output
@@ -30,18 +39,10 @@ activity makes that timing diagnostic. Standard and mixed tensoring
 attempts did not preserve exactness. [CPU comparison](decisions/batches-033-034.md) ·
 [Mixed tensoring](decisions/batch-035.md)
 
-Advance one batched functional-bootstrap path. Use the corrected
-five-bit folded table on the same signed network, with correctly
-initialized and sampled keys, a dependent affine after the
-activation, and the actual provisioned key inventory. Test
-whether a contiguous padded coefficient layout can carry both
-affine maps using only fixed shifts. Extending an eight-feature
-periodic row to 22 coefficients leaves 15 valid positions after
-one eight-tap map and eight after the second. At degree 2,048
-this fits at most 93 complete rows before extra alignment.
-Charge that occupancy loss. A shallow CKKS control needs no
-refresh. For repeated activation, include a batched
-discrete CKKS comparator and both return conversions. [BatchBoot artifact](https://doi.org/10.5281/zenodo.17936945) ·
+Reopen the signed BatchBoot path only for a workload that needs
+repeated refresh and can account for the return conversion and
+release contract. Use batched discrete CKKS as a comparator.
+[BatchBoot artifact](https://doi.org/10.5281/zenodo.17936945) ·
 [Batched CKKS functional bootstrap](https://eprint.iacr.org/2024/1623)
 
 ## Deferred Batch 018 resource experiment

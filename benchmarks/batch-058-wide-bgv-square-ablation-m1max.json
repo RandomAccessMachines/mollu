@@ -1,0 +1,515 @@
+{
+  "executable_sha256": "ef524c84fe6e53006107a1ff23874dce9af05bfeb690bca09a2bebfed65e7951",
+  "fixture_sha256": "35b657333782cc65b50229b6a8849332b440e157eef5ff1831e65e551a72519f",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gomaxprocs": 2,
+  "goos": "darwin",
+  "lattigo_version": "v6.2.0",
+  "profiles": [
+    {
+      "profile": "four-rescales",
+      "plaintext_prime": 166951923053936641,
+      "q": [
+        2305843009208795137,
+        4295049217,
+        4295294977,
+        4295344129,
+        4294475777
+      ],
+      "p": [
+        16760833
+      ],
+      "arms": [
+        {
+          "source": "projected-gate",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "2725354502481074689231131464485373",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 14233590936396225,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "392336193769194502676735556086938244520132650717204250119",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 14233590936396225,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "392336193769194502676735556086938244520132671173220189337",
+              "degree": 1
+            },
+            {
+              "stage": "square_after_rescale",
+              "level": 3,
+              "scale_mod_t": 161767892879082928,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 14233590936396225,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "91358343635429592196471610482887174641090697988",
+              "degree": 1
+            }
+          ]
+        },
+        {
+          "source": "fresh-gate-oracle",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "13",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "1065798730463086826236",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "1065798720876105101817",
+              "degree": 1
+            },
+            {
+              "stage": "square_after_rescale",
+              "level": 3,
+              "scale_mod_t": 161767892879082928,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "248179003946",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_raw_tensor",
+              "level": 3,
+              "scale_mod_t": 44030494607684869,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 86079472143186101,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "2051738284923184373570390963516929856666383",
+              "degree": 2
+            },
+            {
+              "stage": "fourth_after_relinearization",
+              "level": 3,
+              "scale_mod_t": 44030494607684869,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 86079472143186101,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "2051738284923184373570390963497603120689988",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_after_rescale",
+              "level": 2,
+              "scale_mod_t": 132738422459578411,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 86079472143186101,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "477665635931445150473155712897578",
+              "degree": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "four-rescales",
+      "plaintext_prime": 166951923054542849,
+      "q": [
+        2305843009208795137,
+        4295049217,
+        4295294977,
+        4295344129,
+        4294475777
+      ],
+      "p": [
+        16760833
+      ],
+      "arms": [
+        {
+          "source": "projected-gate",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "3671292689126477770322424419515489",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 6823962743972856,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "392198712679422349914070298609481369041008279598475316889",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 6823962743972856,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "392198712679422349914070298609481369041008290504602912561",
+              "degree": 1
+            },
+            {
+              "stage": "square_after_rescale",
+              "level": 3,
+              "scale_mod_t": 160413725073064749,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 6823962743972856,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "91326330161163777805160105484390852821198318400",
+              "degree": 1
+            }
+          ]
+        },
+        {
+          "source": "fresh-gate-oracle",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "12",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "1165944302271667163853",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 4,
+              "scale_mod_t": 1,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "1165944283341874314344",
+              "degree": 1
+            },
+            {
+              "stage": "square_after_rescale",
+              "level": 3,
+              "scale_mod_t": 160413725073064749,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "271498628448",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_raw_tensor",
+              "level": 3,
+              "scale_mod_t": 149694496777518187,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 87903993677194290,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "3051472772225830437614691668181160342057284",
+              "degree": 2
+            },
+            {
+              "stage": "fourth_after_relinearization",
+              "level": 3,
+              "scale_mod_t": 149694496777518187,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 87903993677194290,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "3051472772225830437614691668206051879439891",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_after_rescale",
+              "level": 2,
+              "scale_mod_t": 135879993765875674,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 87903993677194290,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "710414039150861813897447486263093",
+              "degree": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "retained-scale-invariant",
+      "plaintext_prime": 166951923053936641,
+      "q": [
+        2305843009208795137,
+        1152921504606830593,
+        1152921504606748673
+      ],
+      "p": [
+        4295049217
+      ],
+      "arms": [
+        {
+          "source": "projected-gate",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "16470710971712226178984505588689",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 10679378088162665,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "6064110313651945057350139618305252386244674533142236",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 10679378088162665,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "6064110313651945057350139618305252386244744157093349",
+              "degree": 1
+            }
+          ]
+        },
+        {
+          "source": "fresh-gate-oracle",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "12",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "9013084701053398174237",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "9013084701006659657739",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 152179270301625524,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "7682346290940002470379791391883795734658089",
+              "degree": 2
+            },
+            {
+              "stage": "fourth_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 62937312272279757,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 152179270301625524,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "7682346290940002470379791391883731836354191",
+              "degree": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "retained-scale-invariant",
+      "plaintext_prime": 166951923054542849,
+      "q": [
+        2305843009208795137,
+        1152921504606830593,
+        1152921504606748673
+      ],
+      "p": [
+        4295049217
+      ],
+      "arms": [
+        {
+          "source": "projected-gate",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "16942273021277568495893222172863",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 114249267193913922,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "6251915709317540138621777901557974547352995079385831",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 114249267193913922,
+              "first_mismatching_want": 253009,
+              "max_centered_phase_difference": "6251915709317540138621777901557974547353035765621935",
+              "degree": 1
+            }
+          ]
+        },
+        {
+          "source": "fresh-gate-oracle",
+          "stages": [
+            {
+              "stage": "input_gate",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "13",
+              "degree": 1
+            },
+            {
+              "stage": "square_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "7836454837192181038355",
+              "degree": 2
+            },
+            {
+              "stage": "square_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 0,
+              "max_centered_phase_difference": "7836454837279253599938",
+              "degree": 1
+            },
+            {
+              "stage": "fourth_raw_tensor",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 54783986951079494,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "10044152623504800254630187762178769159755732",
+              "degree": 2
+            },
+            {
+              "stage": "fourth_after_relinearization",
+              "level": 2,
+              "scale_mod_t": 51733184733778488,
+              "checked_slots": 8192,
+              "mismatches": 8192,
+              "first_mismatching_slot": 0,
+              "first_mismatching_got": 54783986951079494,
+              "first_mismatching_want": 64013554081,
+              "max_centered_phase_difference": "10044152623504800254630187762178764048577199",
+              "degree": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schema": "mollu/batch-058/stories260k-wide-bgv-square-isolation/v1",
+  "source_sha256": "acabaa641fa717db69bea9f0ba08165e1b9aeb3d396a414fd9a8947b1110d92e"
+}

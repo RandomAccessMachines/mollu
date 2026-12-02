@@ -9,6 +9,12 @@ Mollu.Affine.phase_mul_iff_central.{u_1} {R : Type u_1} [Semiring R] (s : R) :
     ∀ (r : R), s * r = r * s
 Mollu.Affine.phase_rightMul_conjugated.{u_1} {R : Type u_1} [Semiring R] (s : R) (p : Rˣ) (c : Mollu.Affine R) :
   Mollu.Affine.phase (↑p⁻¹ * s * ↑p) (Mollu.Affine.rightMul (↑p) c) = Mollu.Affine.phase s c * ↑p
+Mollu.BGVDecode.centered_decode_exact_iff (q t m e : ℤ) (coprime : IsCoprime t q) :
+  Mollu.MaskReuse.centered q (m + t * e) ≡ m [ZMOD t] ↔ t ∣ Mollu.BGVDecode.wrapQuotient q (m + t * e)
+Mollu.BGVDecode.phase_support_collision (q t e : ℤ) (lower : q < 2 * (t * e)) (upper : 2 * (t * e) < q + t) :
+  ∃ (m : ℤ), 0 < m ∧ m < t ∧ t * e ≡ m + t * -e [ZMOD q]
+Mollu.BGVDecode.zero_message_wrap_failure (q t e : ℤ) (fits : t < q) (he : 0 < e ∧ e < t) (wraps : q < 2 * (t * e))
+  (coprime : IsCoprime t q) : ¬Mollu.MaskReuse.centered q (t * e) ≡ 0 [ZMOD t]
 Mollu.BranchProjection.flip_does_not_factor.{u_1} {S : Type u_1} [CommRing S] (u : S) (nonzero : 2 * u ≠ 0) :
   ¬∃ (f : S → S),
       ∀ (p : S × S),

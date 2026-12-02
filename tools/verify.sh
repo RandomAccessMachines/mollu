@@ -154,6 +154,7 @@ python3 -m experiments.two_stage_transport_compare | diff - benchmarks/batch-049
 python3 -m experiments.stories_ffn_compare | diff - benchmarks/batches-052-053-stories-ffn-comparison.json
 python3 -m experiments.stories_ffn_degree_eight_compare | diff - benchmarks/batch-054-stories-ffn-degree-eight-comparison.json
 python3 -m experiments.stories_ffn_matched_blocked_compare | diff - benchmarks/batch-056-stories-ffn-matched-blocked-comparison.json
+python3 -m experiments.stories_ffn_bgv_replay | diff - benchmarks/batches-057-059-bgv-replay.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

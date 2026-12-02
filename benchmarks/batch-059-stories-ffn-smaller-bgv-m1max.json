@@ -1,0 +1,515 @@
+{
+  "exact_clear_crt_outputs": 2048,
+  "executable_sha256": "a3507ebe8f960644c108bd3a34df3d8f6f3cdc5943264274072fe3ed0808a8ca",
+  "fixture_sha256": "35b657333782cc65b50229b6a8849332b440e157eef5ff1831e65e551a72519f",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gomaxprocs": 2,
+  "goos": "darwin",
+  "lattigo_version": "v6.2.0",
+  "profiles": [
+    {
+      "profile": "smaller-fields-retained",
+      "plaintext_prime": 303198896129,
+      "q": [
+        2305843009208795137,
+        549755731969,
+        549756026881
+      ],
+      "p": [
+        1152921504606830593
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 2,
+        "12161": 2,
+        "12225": 2,
+        "12289": 2,
+        "12801": 2,
+        "13313": 2,
+        "13825": 2,
+        "14337": 2,
+        "14849": 2,
+        "15361": 2,
+        "1537": 2,
+        "15873": 2,
+        "16193": 2,
+        "2049": 2,
+        "2561": 2,
+        "3073": 2,
+        "3585": 2,
+        "3713": 2,
+        "3777": 2,
+        "4097": 2,
+        "513": 2,
+        "7745": 2,
+        "7937": 2,
+        "8193": 2
+      },
+      "relinearization_key_cap": 2,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 39330982,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13",
+                  "fresh_zero_wrapped_coefficients": 0
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "98668634652349793"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "106271552677010892"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 19151701376,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "76431427238000354832220479035086"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 139657819159,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "348418118171680872198801879870135493313617"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 70906642293,
+                  "first_mismatching_want": 185473800221,
+                  "max_centered_phase_difference": "348445512179818807936620436788890673170542"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 22272661121,
+                  "first_mismatching_want": 213364087644,
+                  "max_centered_phase_difference": "348415120302994791250089218703708501520415"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 141285826131,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 170143593746,
+                  "first_mismatching_want": 121260578177,
+                  "max_centered_phase_difference": "348419946767608150817193456108633530786391"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "smaller-fields-retained",
+      "plaintext_prime": 303198994433,
+      "q": [
+        2305843009208795137,
+        549755731969,
+        549756026881
+      ],
+      "p": [
+        1152921504606830593
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 2,
+        "12161": 2,
+        "12225": 2,
+        "12289": 2,
+        "12801": 2,
+        "13313": 2,
+        "13825": 2,
+        "14337": 2,
+        "14849": 2,
+        "15361": 2,
+        "1537": 2,
+        "15873": 2,
+        "16193": 2,
+        "2049": 2,
+        "2561": 2,
+        "3073": 2,
+        "3585": 2,
+        "3713": 2,
+        "3777": 2,
+        "4097": 2,
+        "513": 2,
+        "7745": 2,
+        "7937": 2,
+        "8193": 2
+      },
+      "relinearization_key_cap": 2,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 39330982,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 0
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "11"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "100749471786430635"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "102420238443141153"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 244942938591,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "90708658946748113828121380163905"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 127316445418,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "348443060410399754512782834580199669828126"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 268329764866,
+                  "first_mismatching_want": 292039871322,
+                  "max_centered_phase_difference": "348409278031981837476444345820249855049350"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 8287029688,
+                  "first_mismatching_want": 128561457694,
+                  "max_centered_phase_difference": "348391946422456855742245950511981573328225"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 103392609646,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 153002062749,
+                  "first_mismatching_want": 162751666758,
+                  "max_centered_phase_difference": "348295791698108658862340742909068513730805"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "smaller-fields-retained",
+      "plaintext_prime": 303199191041,
+      "q": [
+        2305843009208795137,
+        549755731969,
+        549756026881
+      ],
+      "p": [
+        1152921504606830593
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 2,
+        "12161": 2,
+        "12225": 2,
+        "12289": 2,
+        "12801": 2,
+        "13313": 2,
+        "13825": 2,
+        "14337": 2,
+        "14849": 2,
+        "15361": 2,
+        "1537": 2,
+        "15873": 2,
+        "16193": 2,
+        "2049": 2,
+        "2561": 2,
+        "3073": 2,
+        "3585": 2,
+        "3713": 2,
+        "3777": 2,
+        "4097": 2,
+        "513": 2,
+        "7745": 2,
+        "7937": 2,
+        "8193": 2
+      },
+      "relinearization_key_cap": 2,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 39330982,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 0
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "15"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "105398523306460471"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "96857127980412477"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 90935981451,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "72928081096121155250804639437072"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 83636034403,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "348430415070965110577689411439512043380705"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 227695774152,
+                  "first_mismatching_want": 64089405731,
+                  "max_centered_phase_difference": "348422150436575374396515335442639413687270"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 196309310186,
+                  "first_mismatching_want": 37351785954,
+                  "max_centered_phase_difference": "348406925830457666542243457995058673502432"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 288786656988,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 75238542126,
+                  "first_mismatching_want": 279100603947,
+                  "max_centered_phase_difference": "348405860960494110757971816347403553664732"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queries_per_request": 32,
+  "ring_degree": 8192,
+  "schema": "mollu/batch-059/stories260k-smaller-bgv-cpu/v1",
+  "source_sha256": "35dc412b71042283e625d66200399be125a62dc7cdac1da375b4dc64a1073035",
+  "whole_encrypted_crt_exact": false
+}

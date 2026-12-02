@@ -1,0 +1,202 @@
+{
+  "schema": "mollu/batches-057-059/bgv-replay/v1",
+  "fixture_receipt_sha256": "5cb20610e523a762664de6c19d76ea9f3c0092b61ce86e3eb1cf5405713600fa",
+  "wide_receipt_sha256": "bda1c9bb84d4ed3a85d9f48c7c4b0f97fcbea250298cea00261bb0d465064d15",
+  "square_receipt_sha256": "2c89d6181725d6e60b9f14a4aa4dce2911f82f78a6c1f55bcee64e5f585caa74",
+  "smaller_receipt_sha256": "41697d6ada8b2bd63d0df7a0d22b034eac795fcfcf50c2980f588d7aa4783767",
+  "ckks_receipt_sha256": "e0108af874e288f565a6d62bc2a99e96162fc416607b22a42a3c71e19403c401",
+  "ckks": {
+    "native_wire_bytes": 2097884,
+    "strict_coefficient_floor": 1245184,
+    "serialized_evaluation_bank_bytes": 246437750
+  },
+  "wide_standard": {
+    "q": [
+      2305843009208795137,
+      4295049217,
+      4295294977,
+      4295344129,
+      4294475777
+    ],
+    "p": [
+      16760833
+    ],
+    "qp_product": "13152084624645426554548194721658618658607113354276332909069172737",
+    "plaintext_primes": [
+      166951923053936641,
+      166951923054542849
+    ],
+    "square_failures": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192
+    ],
+    "fresh_zero_wraps": [
+      362,
+      360,
+      369,
+      364,
+      346,
+      318
+    ],
+    "evaluated_key_draws_per_lane": 3,
+    "serialized_evaluation_bank_bytes_all_lanes": 123232844,
+    "request_bytes_all_lanes": 1311484,
+    "invalid_reply_bytes_all_lanes": 262780,
+    "native_wire_bytes_with_invalid_reply": 1574264,
+    "strict_coefficient_floor_by_exit_limbs": {
+      "1": 1036288,
+      "2": 1171456,
+      "3": 1306624,
+      "4": 1441792,
+      "5": 1572864
+    }
+  },
+  "wide_scale_invariant": {
+    "q": [
+      2305843009208795137,
+      1152921504606830593,
+      1152921504606748673
+    ],
+    "p": [
+      4295049217
+    ],
+    "qp_product": "13164287545674777555531096764494497269238092666765589849214074881",
+    "plaintext_primes": [
+      166951923053936641,
+      166951923054542849
+    ],
+    "square_failures": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192
+    ],
+    "fresh_zero_wraps": [
+      359,
+      391,
+      315,
+      359,
+      328,
+      356
+    ],
+    "evaluated_key_draws_per_lane": 3,
+    "serialized_evaluation_bank_bytes_all_lanes": 78661964,
+    "request_bytes_all_lanes": 787132,
+    "invalid_reply_bytes_all_lanes": 787132,
+    "native_wire_bytes_with_invalid_reply": 1574264,
+    "strict_coefficient_floor_by_exit_limbs": {
+      "1": 991232,
+      "2": 1236992,
+      "3": 1482752
+    }
+  },
+  "isolated_tensor_slots_wrong": [
+    {
+      "projected-gate": {
+        "input_gate": 0,
+        "square_raw_tensor": 8192,
+        "square_after_relinearization": 8192,
+        "square_after_rescale": 8192
+      },
+      "fresh-gate-oracle": {
+        "input_gate": 0,
+        "square_raw_tensor": 0,
+        "square_after_relinearization": 0,
+        "square_after_rescale": 0,
+        "fourth_raw_tensor": 8192,
+        "fourth_after_relinearization": 8192,
+        "fourth_after_rescale": 8192
+      }
+    },
+    {
+      "projected-gate": {
+        "input_gate": 0,
+        "square_raw_tensor": 8192,
+        "square_after_relinearization": 8192,
+        "square_after_rescale": 8192
+      },
+      "fresh-gate-oracle": {
+        "input_gate": 0,
+        "square_raw_tensor": 0,
+        "square_after_relinearization": 0,
+        "square_after_rescale": 0,
+        "fourth_raw_tensor": 8192,
+        "fourth_after_relinearization": 8192,
+        "fourth_after_rescale": 8192
+      }
+    },
+    {
+      "projected-gate": {
+        "input_gate": 0,
+        "square_raw_tensor": 8192,
+        "square_after_relinearization": 8192
+      },
+      "fresh-gate-oracle": {
+        "input_gate": 0,
+        "square_raw_tensor": 0,
+        "square_after_relinearization": 0,
+        "fourth_raw_tensor": 8192,
+        "fourth_after_relinearization": 8192
+      }
+    },
+    {
+      "projected-gate": {
+        "input_gate": 0,
+        "square_raw_tensor": 8192,
+        "square_after_relinearization": 8192
+      },
+      "fresh-gate-oracle": {
+        "input_gate": 0,
+        "square_raw_tensor": 0,
+        "square_after_relinearization": 0,
+        "fourth_raw_tensor": 8192,
+        "fourth_after_relinearization": 8192
+      }
+    }
+  ],
+  "smaller_scale_invariant": {
+    "q": [
+      2305843009208795137,
+      549755731969,
+      549756026881
+    ],
+    "p": [
+      1152921504606830593
+    ],
+    "qp_product": "803469213692595958493812612169231106426292313572070361858049",
+    "plaintext_primes": [
+      303198896129,
+      303198994433,
+      303199191041
+    ],
+    "square_failures": [
+      8192,
+      8192,
+      8192
+    ],
+    "fresh_zero_wraps": [
+      0,
+      0,
+      0
+    ],
+    "evaluated_key_draws_per_lane": 1,
+    "serialized_evaluation_bank_bytes_all_lanes": 117992946,
+    "request_bytes_all_lanes": 1180698,
+    "invalid_reply_bytes_all_lanes": 1180698,
+    "native_wire_bytes_with_invalid_reply": 2361396,
+    "strict_coefficient_floor_by_exit_limbs": {
+      "1": 1234944,
+      "2": 1474560,
+      "3": 1720320
+    },
+    "three_prime_product": "27872980479917326041847741331931137",
+    "preceding_triple_product": "27872939813203847664748661715189761"
+  },
+  "eligible_timing": false
+}

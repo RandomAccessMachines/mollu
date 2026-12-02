@@ -1,0 +1,1625 @@
+{
+  "executable_sha256": "246cdb3314752d1d65d12c55920f98f71a121c2607d25aeac67450fd0f7e8ada",
+  "fixture_id": "stories260k-layer0-central-factorials-b055-heldout-b054-v1",
+  "fixture_sha256": "35b657333782cc65b50229b6a8849332b440e157eef5ff1831e65e551a72519f",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gomaxprocs": 2,
+  "goos": "darwin",
+  "kind": "correctness-only CPU screen with fresh entropy",
+  "lattigo_version": "v6.2.0",
+  "profiles": [
+    {
+      "profile": "four-rescales",
+      "plaintext_prime": 166951923053936641,
+      "q": [
+        2305843009208795137,
+        4295049217,
+        4295294977,
+        4295344129,
+        4294475777
+      ],
+      "p": [
+        16760833
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 0,
+        "12161": 4,
+        "12225": 4,
+        "12289": 0,
+        "12801": 4,
+        "13313": 4,
+        "13825": 4,
+        "14337": 4,
+        "14849": 4,
+        "15361": 4,
+        "1537": 0,
+        "15873": 4,
+        "16193": 4,
+        "2049": 0,
+        "2561": 0,
+        "3073": 0,
+        "3585": 0,
+        "3713": 4,
+        "3777": 4,
+        "4097": 0,
+        "513": 0,
+        "7745": 4,
+        "7937": 4,
+        "8193": 0
+      },
+      "relinearization_key_cap": 4,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 61616422,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 138299628726077769,
+                  "max_centered_phase_difference": "14",
+                  "fresh_zero_wrapped_coefficients": 362
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 69098122738336945,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "4673482800477250945376475724668563"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "5488475964125432068749968191716567"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 161767892879082928,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 18415784853981711,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91358323063228548359449263093197033865004965434"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 132738422459578411,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 27994587384807921,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21269595031490032194350188330451690393"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 125346764768126967,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 83586953999426666,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "4949430275754307246045542718"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 84261721184059901,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1152820977415767017"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 58333670562618291,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1152523692326466217"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 105015699378002732,
+                  "max_centered_phase_difference": "13",
+                  "fresh_zero_wrapped_coefficients": 360
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 162778935087148092,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "5128565281257326594536870733723361"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "5606457345146419485960349398931879"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 161767892879082928,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 141611237899702194,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91358961168421083598985784236180033778234969706"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 132738422459578411,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 141259301088618122,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21268043283608553766130476521834674486"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 125346764768126967,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 96184863412933562,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "4951458599055537946909881960"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 85523684953086102,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1152280258373095115"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 21374973058729837,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1152669109049407408"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 76375056767302657,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 369
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 11716746374262044,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "3187462601478188431129583655598694"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "3525290586904792914267210582609931"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 161767892879082928,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 7101204459375276,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91350793678251796399695435217094450871181970838"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 132738422459578411,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 144468761674551870,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21269543800689893061912764650996252996"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 125346764768126967,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 130508870054953577,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "4951460149837243853720310718"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 37590777943522768,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1152871197733913282"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 36679444157352150,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 115837212856374764,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1152850763770823042"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "four-rescales",
+      "plaintext_prime": 166951923054542849,
+      "q": [
+        2305843009208795137,
+        4295049217,
+        4295294977,
+        4295344129,
+        4294475777
+      ],
+      "p": [
+        16760833
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 0,
+        "12161": 4,
+        "12225": 4,
+        "12289": 0,
+        "12801": 4,
+        "13313": 4,
+        "13825": 4,
+        "14337": 4,
+        "14849": 4,
+        "15361": 4,
+        "1537": 0,
+        "15873": 4,
+        "16193": 4,
+        "2049": 0,
+        "2561": 0,
+        "3073": 0,
+        "3585": 0,
+        "3713": 4,
+        "3777": 4,
+        "4097": 0,
+        "513": 0,
+        "7745": 4,
+        "7937": 4,
+        "8193": 0
+      },
+      "relinearization_key_cap": 4,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 61616422,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 1468742316565159,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 364
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 40953503460061463,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "14"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "4844444928925553536950094614145307"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "4822872622695121122285857543025859"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 160413725073064749,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 95186746468491889,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91355567317453259365786280489868934477871100004"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 135879993765875674,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 157343228368510123,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21268638234441064073671743956892065742"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 36810443693051910,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 102899002816629721,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "4950522156639686797855419528"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 56453968187275768,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1152557698568287943"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 158082913199900890,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1152855056263608588"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 132311870847428254,
+                  "max_centered_phase_difference": "11",
+                  "fresh_zero_wrapped_coefficients": 346
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 1261585263301842,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "5079830260815657438352594691525521"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "4752612330391708229094736248650620"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 160413725073064749,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 159781719258118284,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91351461191824298209363574731237117686961616278"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 135879993765875674,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 80656784929804199,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21267278170987026344683600298574323649"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 36810443693051910,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 58187079676654854,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "4951817302438706869419013685"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 49459898223662028,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1152907962039579518"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 53305588074228539,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1152650643239206389"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 114538729189161877,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 318
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 153372818757399142,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "input",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "gate",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "3549599551333284059247001663092148"
+                },
+                {
+                  "stage": "up",
+                  "level": 4,
+                  "scale_mod_t": 1,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "2948651309515141654099478807703559"
+                },
+                {
+                  "stage": "square",
+                  "level": 3,
+                  "scale_mod_t": 160413725073064749,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 40733212560557626,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "91356899597048166905453032385530970644811716625"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 135879993765875674,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 116374099310904749,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "21269588016179114019075996177009719189"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 1,
+                  "scale_mod_t": 36810443693051910,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 160710126822590552,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "4951191914629538778395692380"
+                },
+                {
+                  "stage": "gated",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 7305831254355080,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1152806133233699792"
+                },
+                {
+                  "stage": "down",
+                  "level": 0,
+                  "scale_mod_t": 71039946146456371,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 153227131469831593,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1152908706610098506"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 655742,
+              "unreduced_reply_bytes": 131390,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "retained-scale-invariant",
+      "plaintext_prime": 166951923053936641,
+      "q": [
+        2305843009208795137,
+        1152921504606830593,
+        1152921504606748673
+      ],
+      "p": [
+        4295049217
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 2,
+        "12161": 2,
+        "12225": 2,
+        "12289": 2,
+        "12801": 2,
+        "13313": 2,
+        "13825": 2,
+        "14337": 2,
+        "14849": 2,
+        "15361": 2,
+        "1537": 2,
+        "15873": 2,
+        "16193": 2,
+        "2049": 2,
+        "2561": 2,
+        "3073": 2,
+        "3585": 2,
+        "3713": 2,
+        "3777": 2,
+        "4097": 2,
+        "513": 2,
+        "7745": 2,
+        "7937": 2,
+        "8193": 2
+      },
+      "relinearization_key_cap": 2,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 39330982,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 87714602224794917,
+                  "max_centered_phase_difference": "14",
+                  "fresh_zero_wrapped_coefficients": 359
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 123302040797323937,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12215711792567660135803642074205"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13210263158916936064642478664231"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 36109816656384434,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "7008089445069819744389331411812312890176303704188356"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 1286602865065131,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1532198142345707976609236206765012673577106526926631596"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 39880430192167532,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "1531898419757223189957980287551503682178743630234873630"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 14915224541684942,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1532311732446093894397607929739341355468352518166969174"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 17441553785903212,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1531803950240285762220768344759529832809932030563409175"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 38215048399253893,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 391
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 165006190213432704,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "11"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12397433462312593735523619925026"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12884839079304096862157208626463"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 113103649080166532,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "7178337279740006536999166874797016629963797087447148"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 74172873049289522,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1532313531298392151771388924696425661598723193486899706"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 130426894260410889,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "1532482425303410562925812920205372634457098641272162994"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 128825859825851461,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1532109503190800399766224021987787941757769477812184664"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 47456367726540816,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1532225917410010215710997000263071526312734468344213832"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 139197616887070023,
+                  "max_centered_phase_difference": "12",
+                  "fresh_zero_wrapped_coefficients": 315
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 23896719359034549,
+                  "first_mismatching_want": 166951923053936628,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "19510920240450095509071101501813"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "20616305783756493283555167516202"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 120364389255098950,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "8444333458317813961950855588832006947991262006017200"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 71264700014399390,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1531957213625556657214435578805828082958945927520252806"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 146688178919650774,
+                  "first_mismatching_want": 114103884528471217,
+                  "max_centered_phase_difference": "1532093111835645132345483959928113304274540438845969835"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 55870211635143068,
+                  "first_mismatching_want": 165297907500348406,
+                  "max_centered_phase_difference": "1532421780002797666248967178766401901199362081748523923"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 62937312272279757,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 25637045366381937,
+                  "first_mismatching_want": 44685166133696807,
+                  "max_centered_phase_difference": "1530389184798238176860335241818926876508905785113511090"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "retained-scale-invariant",
+      "plaintext_prime": 166951923054542849,
+      "q": [
+        2305843009208795137,
+        1152921504606830593,
+        1152921504606748673
+      ],
+      "p": [
+        4295049217
+      ],
+      "secret_distribution": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "error_distribution": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "galois_key_caps": {
+        "1025": 2,
+        "12161": 2,
+        "12225": 2,
+        "12289": 2,
+        "12801": 2,
+        "13313": 2,
+        "13825": 2,
+        "14337": 2,
+        "14849": 2,
+        "15361": 2,
+        "1537": 2,
+        "15873": 2,
+        "16193": 2,
+        "2049": 2,
+        "2561": 2,
+        "3073": 2,
+        "3585": 2,
+        "3713": 2,
+        "3777": 2,
+        "4097": 2,
+        "513": 2,
+        "7745": 2,
+        "7937": 2,
+        "8193": 2
+      },
+      "relinearization_key_cap": 2,
+      "prepared_diagonal_counts": [
+        64,
+        64,
+        127
+      ],
+      "serialized_evaluation_bank_bytes": 39330982,
+      "key_draws": [
+        {
+          "index": 0,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 65751543659303665,
+                  "max_centered_phase_difference": "13",
+                  "fresh_zero_wrapped_coefficients": 359
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 109229232927248518,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "11943249328990467128712036198838"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "11643247936001420004019412807619"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 103504123163690614,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "6618131098176024166943113500122130028577557213065759"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 109497427910581711,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1532405651464477994363645225416642398705798744785812746"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 37770405520378416,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "1532493782480928190757693466394409310999195148285571519"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 72324709681479871,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1532338423251416546057222078698597341882826338240742046"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 5001880328342142,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1531722179990199260453764397850347772315040513452689712"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 65023688848871049,
+                  "max_centered_phase_difference": "13",
+                  "fresh_zero_wrapped_coefficients": 328
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 55691187331388730,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "14"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "9788202291914094714333024275695"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "11369173981795496340591945981998"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 87001835503274144,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "5684218624282726926463538710230150119646535451038054"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 48813535635025117,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1532237880712126562236921092750549146005193383860499015"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 154330353077967717,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "1532489413812046869213935858699939792736011852093210874"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 137642625097567711,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1532176715145518851619314010230042282503361599401530049"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 87611067412077152,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1531876512449681760010303932158155703622359854900198214"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "requests": [
+            {
+              "first_held_out_row": 0,
+              "stage_observations": [
+                {
+                  "stage": "fresh_zero_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 27741997787039641,
+                  "max_centered_phase_difference": "14",
+                  "fresh_zero_wrapped_coefficients": 356
+                },
+                {
+                  "stage": "fresh_input_level_zero",
+                  "level": 0,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 43359216076528969,
+                  "first_mismatching_want": 166951923054542836,
+                  "max_centered_phase_difference": "12"
+                },
+                {
+                  "stage": "input",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "13"
+                },
+                {
+                  "stage": "gate",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "9592955467350629789511785877615"
+                },
+                {
+                  "stage": "up",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 0,
+                  "max_centered_phase_difference": "10546220508552763013449272757917"
+                },
+                {
+                  "stage": "square",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 74235632921636233,
+                  "first_mismatching_want": 253009,
+                  "max_centered_phase_difference": "5192998607213349532868035370735478391611200613800976"
+                },
+                {
+                  "stage": "fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 164839437840263225,
+                  "first_mismatching_want": 64013554081,
+                  "max_centered_phase_difference": "1532013395561963601410844000621482814099737014656297515"
+                },
+                {
+                  "stage": "weighted_fourth",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 17620979393205793,
+                  "first_mismatching_want": 77533459133462834,
+                  "max_centered_phase_difference": "1532417265273027438509565353105189813759374112969252525"
+                },
+                {
+                  "stage": "gated",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 160882198946011917,
+                  "first_mismatching_want": 30791656756917273,
+                  "max_centered_phase_difference": "1532361136341459689024539276981960350539288213850768792"
+                },
+                {
+                  "stage": "down",
+                  "level": 2,
+                  "scale_mod_t": 51733184733778488,
+                  "checked_slots": 8192,
+                  "mismatches": 8192,
+                  "first_mismatching_slot": 0,
+                  "first_mismatching_got": 161907690533916927,
+                  "first_mismatching_want": 104545823995723089,
+                  "max_centered_phase_difference": "1531926693768589460669385923388573580853549557059010400"
+                }
+              ],
+              "first_pipeline_residue_failure": "square",
+              "request_bytes": 393566,
+              "unreduced_reply_bytes": 393566,
+              "whole_pipeline_exact": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "queries_per_request": 32,
+  "ring_degree": 8192,
+  "schema": "mollu/batch-057/stories260k-wide-bgv-cpu/v1",
+  "source_sha256": "21e3492c5abc9771bcbae59a8691ec28d2a82fe35443d40a6c6319298c0a60b1"
+}

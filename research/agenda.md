@@ -51,16 +51,17 @@ comparisons going forward.
 [Batch 053](decisions/batch-053.md) ·
 [Batch 056](decisions/batch-056.md)
 
-Passing exact fixed-point FFN models still need three
-residues at the present earliest ciphertext limb. The
-simultaneously packed field tangent closes on occupancy
-at width 32, despite an exact BGV toy. A capacity-only
-58-bit central-basis threshold opens a concrete different
-basis. Test actual encrypted one-exit-limb precision at
-that basis before comparing throughput. Two exit limbs
-per residue already exhaust the optimistic wire budget.
-[Batch 055](decisions/batch-055.md)
-[Continuation](continuation.md)
+The clear fixed-point FFN still passes. At the 58-bit
+two-field basis, both tested profiles fail their first
+raw square. A fresh gate reset passes the first square
+and fails the raw fourth power. Three smaller fields
+restore fresh single-limb decoding. Their first encrypted
+square still fails with the tested wire-plausible modulus
+allocation. The next test reallocates the exit modulus
+budget to the tensor prefix while preserving the exact
+program and strict wire floor. Require both raw squares
+to pass before any full-pipeline performance work.
+[Batch 057](decisions/batch-057.md) · [Batch 058](decisions/batch-058.md) · [Batch 059](decisions/batch-059.md) · [Continuation](continuation.md)
 
 ## Discovery tracks
 

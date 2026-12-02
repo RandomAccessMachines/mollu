@@ -1,4 +1,38 @@
-# Resume Mollu after Batch 056
+# Resume Mollu after Batch 059
+
+The wider two-field exact BGV FFN does not reach release.
+Both tested backends pass projections and fail their first
+encrypted square before relinearization or rescaling. A
+fresh-gate control shifts failure to the fourth power. The
+ordinary full-domain fresh single-limb decoder also has a
+proved opposite-error collision at the 58-bit fields.
+Three 39-bit fields preserve exact clear CRT and pass fresh
+single-limb decoding. Their first encrypted square fails
+at the tested allocation. Keep these three profiles closed.
+[Batch 057](decisions/batch-057.md) · [Batch 058](decisions/batch-058.md) · [Batch 059](decisions/batch-059.md)
+
+The next discriminating experiment is one joint input and
+exit width allocation. Use the same three field primes and
+ring degree 8192 with exactly one terminal limb. Test one
+NTT prime strictly below `2^52` as q0, two primes strictly
+below `2^49` for the retained tensor, and one P prime near
+`2^60`. This gives at most 150 input bits plus 52 output
+bits per coefficient per lane and a 1,241,088-byte ideal
+floor. An exact prime search gives the ordered Q values
+`4503599627124737, 562949952847873, 562949952798721` and
+P `1152921504606830593`. The larger retained input adds
+roughly eleven physical modulus bits relative to Batch 059.
+For a dense ternary secret with coefficient ℓ₁ norm at most 8192, two
+ordinary modulus drops have a sufficient centered-phase
+margin if `||center_Q(T·phase)||∞/Q < 0.22420` before the
+drops. This estimate uses the worst of the three T values
+and both rounding operations. It is conditional on a
+correct full-basis output that has yet to be observed.
+Run the same first two raw square diagnostics with actual
+projections before the full workload. If either fails, close
+this direct three-lane scale-invariant path under the tested
+endpoint shape. A different circuit or representation must
+then reduce the loss before the failing tensor boundary.
 
 Fresh degree-eight model fidelity passes. The original
 library integral loses to the new blocked real CKKS control.
@@ -9,18 +43,6 @@ result misses the 5% criterion. These are the stronger CKKS
 controls for future measurements on this block.
 [Batch 054](decisions/batch-054.md) ·
 [Batch 056](decisions/batch-056.md)
-
-The next discriminating experiment is a wider two-residue
-BGV precision probe. Use the already passing degree-eight
-central-factorial model, the actual 58-bit batching primes,
-and a declared total Q/P budget under ordinary same-ring
-screening. Identify whether the blocked computation and
-down map can preserve a single transmitted exit limb per
-residue. Check exact residues before timing. At degree 8192
-the optimistic two-exit-limb geometry already uses nearly
-the whole CKKS endpoint byte count before headers, so a
-noise-driven extra limb changes the research decision.
-[Exact capacity and width](decisions/batch-055.md)
 
 The literal simultaneous 16-direction field tangent
 passes a six-Q encrypted toy and exceeds packed width at

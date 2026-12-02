@@ -280,3 +280,28 @@ arithmetic and a conditional plaintext-normalization handoff.
 [Smart–Vercauteren](https://eprint.iacr.org/2011/133) ·
 [HElib](https://eprint.iacr.org/2020/1481) ·
 [Exact field and range results](decisions/batch-055.md)
+
+## Batches 057–059 large-plaintext headroom and finite pipeline failures
+
+BGV modulus switching preserves scaled messages using a
+rounding condition. Kim, Polyakov and Zucca compare the
+BGV and BFV encodings, tensoring and modulus-management
+costs for finite fields. Lattigo v6.2.0 uses the same scalar
+plaintext modulus T and centered decoder for its standard
+and scale-invariant tensor paths. Scaling an exact output
+with T before centering makes both physical noise and
+plaintext width relevant. Batch 057 binds that rule to the
+actual backend and gives an exact fresh-support collision.
+Batch 058 isolates the first raw tensor failure on actual
+encrypted gate vectors, and Batch 059 shows the same sampled
+failure at a particular smaller three-field allocation. The
+decryption method and multiplication schemes are established.
+The findings narrow the project's concrete design space.
+[BGV](https://eprint.iacr.org/2011/277) · [Kim, Polyakov and Zucca](https://eprint.iacr.org/2021/204) · [Pinned encoder](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/bgv/encoder.go) · [Pinned evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/bgv/evaluator.go) · [Batch 057](decisions/batch-057.md)
+
+Spiral §3.4 uses unequal component moduli at a terminal
+boundary. Unequal rounding could improve the output codec
+after a passing exact pipeline. It cannot address the raw
+tensor failure measured here. Compiler or backend changes
+must first supply a correct retained phase.
+[Spiral §3.4 and Theorem 3.4](https://eprint.iacr.org/2022/368.pdf) · [Batch 058](decisions/batch-058.md)

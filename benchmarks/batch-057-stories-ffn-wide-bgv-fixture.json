@@ -1,0 +1,70 @@
+{
+  "schema": "mollu/batch-057/stories260k-wide-bgv-fixture-receipt/v1",
+  "fixture_id": "stories260k-layer0-central-factorials-b055-heldout-b054-v1",
+  "sources": {
+    "batch_055_receipt_sha256": "6fc4e2aca4a923465c014d8dd3c4c74a4fa7f51b6eb9b62e668ac45954dee81f",
+    "batch_055_calibration_sha256": "77d8d766bab5b94cfaeb7ecff51853f7d7bf2d9b7262ca72d2466534896ba0e2",
+    "batch_054_manifest_sha256": "b571212125b6efa1e6bab622730da5588bba66f090be401b5bd5ffe6950b2c7d",
+    "batch_054_trace_sha256": "f393f80f4588b33398637d77c68d483b1aaa43f7e1b0e763dde0b82444a2405e",
+    "prompts_sha256": "b4af584d9f020851b4a03ae0e0ac5b89d3a8727d732f4066ed439cb86f388d00",
+    "weights_sha256": "c266b296ab25327db55c088bc9ce93411e606786c74499e2170cee2e6e70c9aa",
+    "model": {
+      "checkpoint_sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+      "checkpoint_url": "https://huggingface.co/karpathy/tinyllamas/resolve/cbffbc90324256436c13dc6b4592c82c1e716354/stories260K/stories260K.bin",
+      "revision": "cbffbc90324256436c13dc6b4592c82c1e716354",
+      "tokenizer_sha256": "e6e45b754b603ab1fb1a31e59c1ebbee92a789504c3ddf6debb6bd3c106222d6",
+      "tokenizer_url": "https://huggingface.co/karpathy/tinyllamas/resolve/cbffbc90324256436c13dc6b4592c82c1e716354/stories260K/tok512.bin"
+    },
+    "capture_source": {
+      "extractor_sha256": "9d1073e3f74b969f73226f511597c514910808a7673fd6b9d7edff6fb3e26590",
+      "instrumented_sha256": "cc76f75c8158504e927428ee861f7eb2fc19e78dcba218f86670df085bdf94f5",
+      "license": "https://raw.githubusercontent.com/karpathy/llama2.c/350e04fe35433e6d2941dce5a1f53308f87058eb/LICENSE",
+      "revision": "350e04fe35433e6d2941dce5a1f53308f87058eb",
+      "sha256": "9c4f2d5c6ae01b71726d1cc37530d71e60bff0ec7cc012565f16a43c1ca658bd",
+      "url": "https://raw.githubusercontent.com/karpathy/llama2.c/350e04fe35433e6d2941dce5a1f53308f87058eb/run.c"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.3.5"
+  },
+  "held_out_positions": 256,
+  "coordinates_per_position": 64,
+  "layout": {
+    "rows": 2,
+    "queries_per_row": 16,
+    "hidden": 172,
+    "padded_hidden": 256
+  },
+  "ring_degree": 8192,
+  "queries_per_request": 32,
+  "plaintext_primes": [
+    "166951923053936641",
+    "166951923054542849"
+  ],
+  "plaintext_modulus_product": "27872944611508788464501128065630209",
+  "batch_055_required_width": "27872944611470220518644996847955385",
+  "held_out_required_width": "27872944611470220518644996847955385",
+  "frozen_width_witness": {
+    "combined_row": 3,
+    "output_coordinate": 51,
+    "distance": "13936472305735110259322498423977692",
+    "frozen_center": "-11811936974137397800684265533843672",
+    "numerator": "-25748409279872508060006763957821364"
+  },
+  "signed_input_range": [
+    -62,
+    73
+  ],
+  "checked_nearest_even_coefficients": 65792,
+  "checked_blocked_field_coordinates": 32768,
+  "checked_centered_crt_coordinates": 16384,
+  "held_out_fidelity": {
+    "aggregate": 0.036768309673145885,
+    "worst_row": 0.14350224649622106,
+    "worst_row_index": 69,
+    "passes": true
+  },
+  "fixture_sha256": "35b657333782cc65b50229b6a8849332b440e157eef5ff1831e65e551a72519f",
+  "fixture_bytes": 1093244
+}

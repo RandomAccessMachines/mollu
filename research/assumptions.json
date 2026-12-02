@@ -221,6 +221,11 @@
       "scope": "Adjacent negacyclic compatibility for signed ternary activation",
       "statement": "Inputs are in the integer interval [-r,r], positive threshold t is at most r, and positive stride m imposes f(x+m)=-f(x) whenever both points are in the interval. The arithmetic theorem excludes backend phase errors, sampling guarantees, and security.",
       "nonvacuity": "The [-9,9] threshold-2 table fails at stride 10 and fits at stride 11. The stock torus execution uses stride 16, with signed values checked through two affine maps."
+    },
+    "ALG-24": {
+      "scope": "Exact integer release from separately lifted retained scores and a lifted score sum",
+      "statement": "A reachable score lies in its declared half-open interval of length T. The backend must supply the corresponding valid congruence modulo T. Sum recovery assumes all retained scores are exact and places an interval requirement on the total. The certified instance uses pixels from 0 through 16 and the frozen public integer weights.",
+      "nonvacuity": "The replay at T=40961 checks a collision in the omitted score and short intervals for all transmitted coordinates. The Lean example recovers the omitted integer 19 from total residue 1 modulo 7."
     }
   }
 }

@@ -1,0 +1,41 @@
+=== RUN   TestBatch040CenteredDigits
+=== RUN   TestBatch040CenteredDigits/bgv/16
+    centered_digits_test.go:402: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0 0 0
+    centered_digits_test.go:402: zero-mask terminal error pair 0: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 1: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 2: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 3: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 4: 0 raw units
+    centered_digits_test.go:411: bgv case 0 class 0 slot 0: centered got 29490 want 1766, error 27724 exceeds 0
+=== RUN   TestBatch040CenteredDigits/ckks/16
+    centered_digits_test.go:402: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0.00263255266 3.69915885 0.521994786
+    centered_digits_test.go:402: zero-mask terminal error pair 0: 0.045057385 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 1: 0.0387221983 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 2: 0.0383747004 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 3: 0.0557296851 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 4: 0.0512593173 raw units
+    centered_digits_test.go:411: ckks case 0 class 1 slot 0: centered got -754.3677514189349 want -755, error 0.6322485810651415 exceeds 0.25
+=== RUN   TestBatch040CenteredDigits/bgv/32
+    centered_digits_test.go:402: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0 0 0
+    centered_digits_test.go:402: zero-mask terminal error pair 0: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 1: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 2: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 3: 0 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 4: 0 raw units
+    centered_digits_test.go:411: bgv case 0 class 0 slot 0: centered got 23823 want 1766, error 22057 exceeds 0
+=== RUN   TestBatch040CenteredDigits/ckks/32
+    centered_digits_test.go:402: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0.00412384431 4.97399792 0.942905805
+    centered_digits_test.go:402: zero-mask terminal error pair 0: 0.0709619145 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 1: 0.0663349732 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 2: 0.0571102017 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 3: 0.0762214803 raw units
+    centered_digits_test.go:402: zero-mask terminal error pair 4: 0.0706703131 raw units
+    centered_digits_test.go:411: ckks case 0 class 0 slot 0: centered got 1767.286594259454 want 1766, error 1.2865942594539774 exceeds 0.25
+--- FAIL: TestBatch040CenteredDigits (0.42s)
+    --- FAIL: TestBatch040CenteredDigits/bgv/16 (0.12s)
+    --- FAIL: TestBatch040CenteredDigits/ckks/16 (0.10s)
+    --- FAIL: TestBatch040CenteredDigits/bgv/32 (0.10s)
+    --- FAIL: TestBatch040CenteredDigits/ckks/32 (0.10s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/quantized	0.963s

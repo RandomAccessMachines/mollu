@@ -1,4 +1,14 @@
-# Resume Mollu after Batch 039
+# Resume Mollu after Batch 041
+
+The trained digit classifier preserves its 1,670/1,797 held-out
+accuracy under exact integer inference. Its same-packing BGV and
+CKKS timing probe shows no consistent online advantage and has
+equal wire sizes. Replacing one wide score by the total unlocks
+exact recovery modulo 40,961 on a wider two-limb ciphertext
+control. All three reduced-modulus profiles failed. Lean proves
+the conditional integer recovery step. Next compare a class-striped
+layout in both schemes with retained coordinates and actual costs
+verified before timing. [Batches 040–041 decisions](decisions/batches-040-041.md)
 
 At 16 and 64 queries, the native packed signed activation and
 two affine maps compute the intended integer outputs. Their

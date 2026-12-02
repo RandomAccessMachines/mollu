@@ -122,6 +122,8 @@ python3 -m experiments.batchboot_signed --exact | diff - benchmarks/batch-039-si
 python3 -m experiments.batchboot_signed --compare \
   benchmarks/batch-039-batchboot-signed-macos-arm64.json \
   benchmarks/batch-039-ckks-delta34-macos-arm64.json | diff - benchmarks/batch-039-signed-comparison.json
+python3 -m experiments.centered_digits --verify benchmarks/batch-040-centered-digits-model.json
+python3 -m experiments.joint_score_basis | diff - benchmarks/batch-041-joint-digits-basis.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

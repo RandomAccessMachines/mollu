@@ -1,0 +1,40 @@
+=== RUN   TestBatch040CenteredDigits
+=== RUN   TestBatch040CenteredDigits/bgv/16
+    centered_digits_test.go:434: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0 0 0
+    centered_digits_test.go:434: zero-mask terminal error pair 0: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 1: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 2: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 3: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 4: 0 raw units
+    centered_digits_test.go:450: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 arm=bgv width=16 n=8192 q=[17592186028033 17592186175489] p=[35184372121601] xs={0.6666666666666666 0} xe={3.2 19.2} plaintext_modulus=65537 level=1 score_scale=1 galois=[12225 12161 7937 15873 15361 14337] key_bytes=5506630 input_bytes=262478 output_bytes=1312390 batches=4 max_error_raw=0
+=== RUN   TestBatch040CenteredDigits/ckks/16
+    centered_digits_test.go:434: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0.00285836953 0.0805676875 0.0130990272
+    centered_digits_test.go:434: zero-mask terminal error pair 0: 0.0025079798 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 1: 0.00180973693 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 2: 0.00287282435 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 3: 0.00238470922 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 4: 0.00304943472 raw units
+    centered_digits_test.go:450: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 arm=ckks width=16 n=8192 q=[17592186028033 17592186175489] p=[35184372121601] xs={0.6666666666666666 0} xe={3.2 19.2} plaintext_modulus=<nil> level=1 score_scale=1.9342813113834067e+25 galois=[12225 12161 7937 15873 15361 14337] key_bytes=5506630 input_bytes=262478 output_bytes=1312390 batches=4 max_error_raw=0.09272382411
+=== RUN   TestBatch040CenteredDigits/bgv/32
+    centered_digits_test.go:434: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0 0 0
+    centered_digits_test.go:434: zero-mask terminal error pair 0: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 1: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 2: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 3: 0 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 4: 0 raw units
+    centered_digits_test.go:450: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 arm=bgv width=32 n=8192 q=[17592186028033 17592186175489] p=[35184372121601] xs={0.6666666666666666 0} xe={3.2 19.2} plaintext_modulus=65537 level=1 score_scale=1 galois=[12161 7937 15873 15361 14337 12289] key_bytes=5506630 input_bytes=262478 output_bytes=1312390 batches=2 max_error_raw=0
+=== RUN   TestBatch040CenteredDigits/ckks/32
+    centered_digits_test.go:434: encrypted boundary errors (x, delta^2, class-0/1 weighted terms), decoder units: 0.00426173672 0.152283429 0.0312978893
+    centered_digits_test.go:434: zero-mask terminal error pair 0: 0.00642729962 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 1: 0.00359715037 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 2: 0.00293921158 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 3: 0.00322497365 raw units
+    centered_digits_test.go:434: zero-mask terminal error pair 4: 0.00383828875 raw units
+    centered_digits_test.go:450: fixture=852bdcdbb3e50c689bb6f6537167bb0ef030bdbf4f6017057a825638d854e702 arm=ckks width=32 n=8192 q=[17592186028033 17592186175489] p=[35184372121601] xs={0.6666666666666666 0} xe={3.2 19.2} plaintext_modulus=<nil> level=1 score_scale=1.9342813113834067e+25 galois=[12161 7937 15873 15361 14337 12289] key_bytes=5506630 input_bytes=262478 output_bytes=1312390 batches=2 max_error_raw=0.1183794626
+--- PASS: TestBatch040CenteredDigits (0.78s)
+    --- PASS: TestBatch040CenteredDigits/bgv/16 (0.25s)
+    --- PASS: TestBatch040CenteredDigits/ckks/16 (0.23s)
+    --- PASS: TestBatch040CenteredDigits/bgv/32 (0.14s)
+    --- PASS: TestBatch040CenteredDigits/ckks/32 (0.15s)
+PASS
+ok  	mollu/experiments/quantized	1.311s

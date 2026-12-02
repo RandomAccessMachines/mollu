@@ -1,20 +1,20 @@
 # Next bounded research batches
 
-Batch 039 evaluates both affine maps and a folded signed
-activation in one torus ciphertext. The exact native profile
-reduces per-batch input and output bytes. Its complete online
-time is about 175 times that of packed CKKS on the tested
-shallow graph. [Batch 039 decision](decisions/batch-039.md)
+The trained integer classifier confirms exact BGV feasibility.
+At the same packing and ciphertext shape its diagnostic online
+cost and wire sizes closely match CKKS. Replacing one score
+with the total reduces the usable plaintext prime at degree
+4,096. The three tested low-budget ciphertext profiles all fail.
+[Batches 040–041 decisions](decisions/batches-040-041.md)
 
 ## Highest-value discriminating experiment
 
-Test leveled exact BGV and packed CKKS on identical scores of a
-trained integer classifier with one quadratic layer. Compile
-the output range from the input domain and account for
-operation count, retained levels, and actual key and ciphertext
-sizes. Use a CKKS schedule that can carry the terminal scale.
-[Frozen classifier comparison](batches/040-centered-integer-classifier.md) ·
-[Continuation](continuation.md)
+Test class stripes in both schemes on the frozen classifier.
+At degree 8,192 a physical row holds four class pairs at width
+16 or two at width 32. Derive how many ciphertexts and rotations
+the same full-score release needs, including every mask. Establish
+the clear layout semantics first and preserve both schemes' output
+gates before pricing the shared schedule. [Continuation](continuation.md)
 
 ## Discovery tracks
 

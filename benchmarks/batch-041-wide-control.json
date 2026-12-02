@@ -1,0 +1,188 @@
+{
+  "fixture": "first 32 held-out images, 20 individual extrema, 2 collision inputs and 2 summed extrema",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gomaxprocs": 1,
+  "goos": "darwin",
+  "p": [
+    35184372121601
+  ],
+  "profile": "unreserved correctness diagnostic; no profile selection on time",
+  "q": [
+    17592186028033,
+    17592186175489
+  ],
+  "query_width": 16,
+  "results": [
+    {
+      "correct": true,
+      "evaluation_key_bytes": 2754118,
+      "first_error": "",
+      "joint_coordinates": false,
+      "plaintext_modulus": 65537,
+      "scale_invariant": false,
+      "validated_batches": [
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 2629500,
+          "output_ns": 25656958,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 1440667,
+          "output_ns": 19222833,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 1256125,
+          "output_ns": 17608375,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 1240416,
+          "output_ns": 17570292,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        }
+      ]
+    },
+    {
+      "correct": true,
+      "evaluation_key_bytes": 2754118,
+      "first_error": "",
+      "joint_coordinates": true,
+      "plaintext_modulus": 40961,
+      "scale_invariant": false,
+      "validated_batches": [
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 1223958,
+          "output_ns": 17355208,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 1177959,
+          "output_ns": 17749625,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 1165792,
+          "output_ns": 17342041,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 1165125,
+          "output_ns": 17432250,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        }
+      ]
+    },
+    {
+      "correct": true,
+      "evaluation_key_bytes": 2754118,
+      "first_error": "",
+      "joint_coordinates": false,
+      "plaintext_modulus": 65537,
+      "scale_invariant": true,
+      "validated_batches": [
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 2399084,
+          "output_ns": 17694041,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 2344334,
+          "output_ns": 17724708,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 2317625,
+          "output_ns": 17592500,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 2286375,
+          "output_ns": 17473417,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        }
+      ]
+    },
+    {
+      "correct": true,
+      "evaluation_key_bytes": 2754118,
+      "first_error": "",
+      "joint_coordinates": true,
+      "plaintext_modulus": 40961,
+      "scale_invariant": true,
+      "validated_batches": [
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 2471500,
+          "output_ns": 17365541,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "held_out",
+          "square_ns": 2259958,
+          "output_ns": 17548459,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 2353458,
+          "output_ns": 17397792,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        },
+        {
+          "queries": 16,
+          "workload": "extrema_and_collisions",
+          "square_ns": 2253750,
+          "output_ns": 17664000,
+          "input_serialized_bytes": 131406,
+          "output_serialized_bytes": 657030
+        }
+      ]
+    }
+  ],
+  "ring_degree": 4096,
+  "shape": "wide-control"
+}

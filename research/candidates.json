@@ -1,5 +1,5 @@
 {
-  "batch": "039",
+  "batch": "041",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1881,6 +1881,58 @@
       "outcome": {"class": "E", "scope": "Fixed-circuit correctness, cost measurement and negative engineering selection."},
       "decision": "Stop optimizing the native shallow profile for adoption. Compare an exact leveled route on a trained classifier.",
       "next": "Use exact score ranges and common packing for matched BGV and CKKS inference."
+    },
+    {
+      "id": "FHE-027",
+      "title": "Exact output ranges for a trained quadratic classifier",
+      "origin": "Batch 040 exact leveled baseline after the BatchBoot latency result",
+      "prior_art": ["CryptoNets, ICML 2016", "CKKS, ASIACRYPT 2017", "BGV, ITCS 2012"],
+      "novelty": "Task-specific application of cyclic dynamic programming and matched encrypted baselines. No new scheme claim.",
+      "hypothesis": "Exact score ranges could reduce the plaintext prime and expose a cheaper same-output integer inference profile.",
+      "construction": "Fit and freeze integer quadratic local features, bound every score by conditioning on the first cyclic pixel, and center each coordinate at its exact interval midpoint.",
+      "specification": "research/batches/040-centered-integer-classifier.md",
+      "manuscript": "research/decisions/batches-040-041.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-24"],
+      "expected_correctness": "The exact replay verifies tight bounds on the frozen domain. Both encrypted controls must return all scores under their exact or per-coordinate rounding gates.",
+      "complexity": "The per-class cyclic solver tries 17 starting states and uses a 17-by-17 local transition per boundary. Each timed pipeline has one square, 31 rotations and ten weighted products.",
+      "memory": "Identical serialized key, input and output sizes on the matched balanced profile. Process residency was not measured.",
+      "weaknesses": ["Exact range tightening leaves the discrete prime choice unchanged.", "Online timings are unreserved and cover the five-output layout. Stronger class packing is open."],
+      "counterexamples": ["benchmarks/batch-040-original-profiles.txt"],
+      "implementation": ["experiments/centered_digits.py", "experiments/quantized/centered_digits_test.go"],
+      "benchmarks": ["benchmarks/batch-040-centered-digits-model.json", "benchmarks/batch-040-balanced-correctness.txt", "benchmarks/batch-040-balanced-m1-max.json"],
+      "review": "research/reviews/batches-040-041.md",
+      "status": {"range": "Exact replay", "model": "1,670 of 1,797 held-out predictions correct", "encrypted": "Balanced profile passes sampled score gates", "online_advantage": "Unestablished"},
+      "outcome": {"class": "E", "scope": "Matched encrypted feasibility and exact bounded-domain analysis for a trained classifier."},
+      "decision": "Keep the trained integer workload and the passing CKKS control. Single-coordinate bounds did not change the batching prime.",
+      "next": "Test an output basis adapted to the fitted score sum."
+    },
+    {
+      "id": "FHE-028",
+      "title": "Joint score recovery at a smaller batching prime",
+      "origin": "Batch 041 replaces the wide score with its short affine total",
+      "prior_art": ["CryptoNets, ICML 2016", "BGV, ITCS 2012", "Halevi and Shoup, CRYPTO 2018"],
+      "novelty": "Workload-specific output-coordinate choice for a discrete batching-prime constraint. Interval lifting, public basis composition and SIMD reduction are established arithmetic techniques.",
+      "hypothesis": "Replacing the widest score by a narrow total preserves full integer release and may permit a smaller ciphertext basis.",
+      "construction": "Keep nine coordinates and fold the total into the tenth public affine evaluation. Lift each short interval and subtract the other nine at the recipient.",
+      "specification": "research/batches/041-joint-score-recovery.md",
+      "manuscript": "research/decisions/batches-040-041.md",
+      "formal": ["Mollu/ScoreBasis.lean"],
+      "theorems": ["Mollu.ScoreBasis.liftResidue_of_bounds", "Mollu.ScoreBasis.recoverLast_of_total"],
+      "assumptions": ["ALG-24"],
+      "expected_correctness": "Exact recovery under genuine modular coordinates. The wider encrypted control passes both original and joint choices on 56 fixture records covering 55 distinct pixel vectors.",
+      "complexity": "The public basis is folded into existing prepared weights. The evaluated graph is unchanged and client recovery adds nine subtractions.",
+      "memory": "The passing controls have identical key and ciphertext wire sizes. Joint recovery changes T from 65537 to 40961 at degree 4096.",
+      "weaknesses": ["The sum is narrow for this model because of its fitted one-hot targets. Other models need an independent certificate.", "The smaller plaintext prime failed every tested low-budget ciphertext profile.", "The class-9 collision only obstructs class-9-only decoding."],
+      "counterexamples": ["benchmarks/batch-041-single-58-50.json", "benchmarks/batch-041-single-balanced.json", "benchmarks/batch-041-two-limb.json"],
+      "implementation": ["experiments/joint_score_basis.py", "experiments/quantized/joint_digits_test.go"],
+      "benchmarks": ["benchmarks/batch-041-joint-digits-basis.json", "benchmarks/batch-041-wide-control.json"],
+      "review": "research/reviews/batches-040-041.md",
+      "status": {"integer_recovery": "Lean-proved conditional on valid congruence", "prime_selection": "Exact at both tested ring degrees", "wider_encrypted_control": "Sampled exact", "low_budget_deployment": "Rejected for the three tested shapes", "resource_saving": "Unestablished"},
+      "outcome": {"class": "C", "scope": "Exact standalone residue collision and a full-score recovery construction at a smaller batching prime. Novelty beyond the instance is open."},
+      "decision": "Retain exact recovery and the counterexample. Do not adopt a reduced ciphertext basis on this graph.",
+      "next": "Give both schemes a common class-striped graph before drawing further latency or modulus conclusions."
     }
   ],
   "batches": [
@@ -1922,6 +1974,8 @@
     "036",
     "037",
     "038",
-    "039"
+    "039",
+    "040",
+    "041"
   ]
 }

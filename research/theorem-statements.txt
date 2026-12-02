@@ -440,6 +440,13 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
   Mollu.RefreshModel.run stages (poly + evalError) - (Mollu.RefreshModel.suffix stages).mulVec ideal =
     (Mollu.RefreshModel.suffix stages).mulVec (poly - ideal) + (Mollu.RefreshModel.suffix stages).mulVec evalError +
       (Mollu.RefreshModel.errors stages).sum
+Mollu.ScoreBasis.liftResidue_of_bounds (modulus lower residue value : ℤ) (lowerBound : lower ≤ value)
+  (upperBound : value < lower + modulus) (congruent : residue % modulus = value % modulus) :
+  Mollu.ScoreBasis.liftResidue modulus lower residue = value
+Mollu.ScoreBasis.recoverLast_of_total (modulus lower : ℤ) (known : List ℤ) (totalResidue omitted : ℤ)
+  (lowerBound : lower ≤ known.sum + omitted) (upperBound : known.sum + omitted < lower + modulus)
+  (congruent : totalResidue % modulus = (known.sum + omitted) % modulus) :
+  Mollu.ScoreBasis.recoverLast modulus lower known totalResidue = omitted
 Mollu.SharedError.margin_abs_le.{u_1} {I : Type u_1} [Fintype I] (left right source : I → ℝ) (r₁ r₂ e₁ e₂ : ℝ)
   (unit : ∀ (i : I), |source i| ≤ 1) (left_bound : |r₁| ≤ e₁) (right_bound : |r₂| ≤ e₂) :
   |∑ i : I, left i * source i + r₁ - (∑ i : I, right i * source i + r₂)| ≤ ∑ i : I, |left i - right i| + e₁ + e₂

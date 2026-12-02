@@ -104,3 +104,21 @@ compare matched capped inventories.
 [ARK §IV](https://arxiv.org/html/2205.00922#S4) ·
 [Level-aware switching](https://eprint.iacr.org/2023/1328) ·
 [Mixed Trace](constructions/mixed-trace.md)
+
+## Batches 040–041 terminal integer inference
+
+CryptoNets already uses batched polynomial inference on digit
+images. Its network and score semantics differ from the frozen
+local quadratic UCI classifier. BGV supplies modular arithmetic
+and CKKS supplies approximate scaling. Both paths here use the
+same rotate-and-sum structure. Halevi–Shoup gives the direct
+packing and transformation precedent. The tested design choice
+is to compare exact certified output intervals with a public
+integer basis whose narrow total permits a smaller discrete
+batching prime. The only smaller-degree encrypted control that
+passes uses the same ciphertext basis for both output encodings.
+[CryptoNets](https://proceedings.mlr.press/v48/gilad-bachrach16.html) ·
+[BGV](https://eprint.iacr.org/2011/277) ·
+[CKKS](https://eprint.iacr.org/2016/421) ·
+[Halevi–Shoup](https://eprint.iacr.org/2018/244) ·
+[Experimental decision](decisions/batches-040-041.md)

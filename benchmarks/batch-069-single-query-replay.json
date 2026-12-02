@@ -1,0 +1,181 @@
+{
+  "schema": "mollu/batch-069/single-query-replay/v1",
+  "diagnostic": true,
+  "timing_sha256": "c0f66c24ed543513b7e78066c963b258d6eefec359f6f81b500f3b81fa6cc4e6",
+  "best_slot_control": "compact_slots",
+  "arm_stats": {
+    "diagonal": {
+      "medians": {
+        "complete_ns": 216019854.5,
+        "online_ns": 211802854.0,
+        "encode_ns": 201396.0,
+        "projections_ns": 124721021.0,
+        "activation_ns": 36642854.0,
+        "down_ns": 47532251.0,
+        "real_output_ns": 2601979.0,
+        "allocated_bytes": 37980760.0
+      },
+      "median_keygen_ns": 407283187.5,
+      "key_bytes": 231756414,
+      "modeled_key_coefficient_bytes": 231735296,
+      "prepared_coefficient_bytes": 117047296,
+      "input_bytes": 1835422,
+      "output_bytes": 262462,
+      "aggregate_error": 0.0066885335,
+      "worst_row_error": 0.02922026435548091,
+      "max_backend_error": 2.1015234577698586e-05
+    },
+    "repeated_slots": {
+      "medians": {
+        "complete_ns": 334832479.0,
+        "online_ns": 328621104.5,
+        "encode_ns": 1959250.0,
+        "projections_ns": 167547104.0,
+        "activation_ns": 73446416.5,
+        "down_ns": 84981104.5,
+        "real_output_ns": 2587979.0,
+        "allocated_bytes": 42868360.0
+      },
+      "median_keygen_ns": 238934750.5,
+      "key_bytes": 135280254,
+      "modeled_key_coefficient_bytes": 135266304,
+      "prepared_coefficient_bytes": 93847552,
+      "input_bytes": 1835422,
+      "output_bytes": 262462,
+      "aggregate_error": 0.0066891275,
+      "worst_row_error": 0.02923007839118042,
+      "max_backend_error": 2.1477543935795956e-05
+    },
+    "coefficient_trace": {
+      "medians": {
+        "complete_ns": 333674708.0,
+        "online_ns": 328536666.5,
+        "encode_ns": 956896.0,
+        "projections_ns": 167406479.0,
+        "activation_ns": 73264104.0,
+        "down_ns": 84963875.0,
+        "real_output_ns": 2604521.0,
+        "allocated_bytes": 39909792.0
+      },
+      "median_keygen_ns": 238243041.5,
+      "key_bytes": 135280254,
+      "modeled_key_coefficient_bytes": 135266304,
+      "prepared_coefficient_bytes": 93847552,
+      "input_bytes": 1835422,
+      "output_bytes": 262462,
+      "aggregate_error": 0.0066883178,
+      "worst_row_error": 0.029234225150831353,
+      "max_backend_error": 2.6962923357135184e-05
+    },
+    "compact_slots": {
+      "medians": {
+        "complete_ns": 177001667.0,
+        "online_ns": 170761583.5,
+        "encode_ns": 2063604.0,
+        "projections_ns": 84066812.5,
+        "activation_ns": 36687709.0,
+        "down_ns": 47421646.5,
+        "real_output_ns": 2604521.0,
+        "allocated_bytes": 29853432.0
+      },
+      "median_keygen_ns": 238546000.0,
+      "key_bytes": 134755974,
+      "modeled_key_coefficient_bytes": 134742016,
+      "prepared_coefficient_bytes": 51773440,
+      "input_bytes": 1835422,
+      "output_bytes": 262462,
+      "aggregate_error": 0.0066886449,
+      "worst_row_error": 0.029225205507251033,
+      "max_backend_error": 1.837709355390312e-05
+    },
+    "compact_coefficients": {
+      "medians": {
+        "complete_ns": 175854521.0,
+        "online_ns": 170826770.5,
+        "encode_ns": 980542.0,
+        "projections_ns": 84223041.5,
+        "activation_ns": 36693708.5,
+        "down_ns": 47579958.5,
+        "real_output_ns": 2611270.5,
+        "allocated_bytes": 27013504.0
+      },
+      "median_keygen_ns": 238959979.0,
+      "key_bytes": 134755974,
+      "modeled_key_coefficient_bytes": 134742016,
+      "prepared_coefficient_bytes": 51773440,
+      "input_bytes": 1835422,
+      "output_bytes": 262462,
+      "aggregate_error": 0.0066881877,
+      "worst_row_error": 0.029226979830867937,
+      "max_backend_error": 2.5990904121928373e-05
+    }
+  },
+  "pairs": [
+    {
+      "target": "coefficient_trace",
+      "base": "repeated_slots",
+      "median_ratio": 0.99549319,
+      "minimum_ratio": 0.987417842,
+      "maximum_ratio": 1.005775499,
+      "median_difference_ns": -1505708.0,
+      "favorable_key_blocks": 9,
+      "individual_wins": 17,
+      "passes_speed": false,
+      "passes_storage": false,
+      "joint_gate": false
+    },
+    {
+      "target": "compact_coefficients",
+      "base": "compact_slots",
+      "median_ratio": 0.994295485,
+      "minimum_ratio": 0.96641275,
+      "maximum_ratio": 1.043025765,
+      "median_difference_ns": -1008542.0,
+      "favorable_key_blocks": 8,
+      "individual_wins": 18,
+      "passes_speed": false,
+      "passes_storage": false,
+      "joint_gate": false
+    },
+    {
+      "target": "compact_slots",
+      "base": "diagonal",
+      "median_ratio": 0.819104497,
+      "minimum_ratio": 0.80565505,
+      "maximum_ratio": 0.854332091,
+      "median_difference_ns": -39057083.0,
+      "favorable_key_blocks": 10,
+      "individual_wins": 20,
+      "passes_speed": true,
+      "passes_storage": true,
+      "joint_gate": true
+    },
+    {
+      "target": "compact_coefficients",
+      "base": "diagonal",
+      "median_ratio": 0.814953849,
+      "minimum_ratio": 0.805170651,
+      "maximum_ratio": 0.842732701,
+      "median_difference_ns": -39867416.0,
+      "favorable_key_blocks": 10,
+      "individual_wins": 20,
+      "passes_speed": true,
+      "passes_storage": true,
+      "joint_gate": true
+    },
+    {
+      "target": "coefficient_trace",
+      "base": "compact_slots",
+      "median_ratio": 1.881653074,
+      "minimum_ratio": 1.820641188,
+      "maximum_ratio": 1.896388469,
+      "median_difference_ns": 156201708.0,
+      "favorable_key_blocks": 0,
+      "individual_wins": 0,
+      "passes_speed": false,
+      "passes_storage": false,
+      "joint_gate": false
+    }
+  ],
+  "peak_process_bytes": 1862549504
+}

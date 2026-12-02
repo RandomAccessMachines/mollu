@@ -1,13 +1,40 @@
-# Resume Mollu after Batch 068
+# Resume Mollu after Batch 069
+
+The compact repeated-slot schedule now has a useful measured
+advantage over conventional diagonal CKKS on the single-query
+pretrained block. Folding before rescale passes the matched
+accuracy contract in all five layouts. The compact slot arm
+reduces paired median request time by 18.09% and serialized
+keys by 41.85% against E′, with identical wire. The coefficient
+version ties the strongest slot control on keys and wire and
+gives only a 0.57% diagnostic time difference. Retain the
+compact slot schedule as the strongest one-query reference.
+[Batch 069](decisions/batch-069.md) · [Independent review](reviews/batch-069-independent.md) · [Verification](reviews/batch-069-verification.md)
+
+Next, start both paths from an already-encrypted ordinary
+width-64 feature vector under the shared full-ring transcript.
+To feed the compact path, combine each feature-plane pair as
+`z_i=x_i+i x_{i+32}`, then place its 256 repetitions
+in the corresponding block. Measure actual rotations, masks,
+rescalings, output fidelity and key union of this conversion.
+The isolated complete paired margin is 39.057 ms and 97,000,440
+bytes of serialized keys. Treat these as a cost budget to test.
+At the cap-six boundary, a separate linear repack with at most
+two rotations per term necessarily adds more coefficient
+payload than this margin, even after crediting the existing
+bank. Prioritize lower-cap or fused upstream computation with
+the exact same compact output layout.
+Only a passing inherited-layout boundary can transfer this
+gain toward a layered encrypted model.
+[Cap-six bound and replay](decisions/batch-069.md#screen-for-standalone-encrypted-repacking)
 
 The early-rescale single-query campaign stopped at its first
 failed release. The one-query diagonal E′ arm passed qualification.
 Two-shard repeated slots passed the projection check on the first
 failing row, then exceeded the output error gate on slot 15.
-The remaining three arms did not reach target-ring qualification.
-Compare a distinct schedule that keeps the projection product
-at its full scale until after all orbit folds. Charge cap-six
-keys and check the same original-model and backend gates.
+The remaining three arms did not reach target-ring qualification
+in that run. The later distinct fold-before-rescale schedule
+charges cap-six keys and passes the unchanged gates.
 [Batch 067](decisions/batch-067.md)
 
 The exact paired affine map has complex rank 64 on the frozen
@@ -29,7 +56,7 @@ finite fidelity results. Keep the 32-query monomial branch
 closed and retain packed CKKS as the cost control.
 [Batch 066](batches/066-single-convolution-ffn.md) · [Independent review](reviews/batch-066-independent.md)
 
-A one-query candidate uses a
+A checked one-query coefficient layout uses a
 coefficient contraction whose public column weights already
 contain the slot embedding. At ring degree N with
 `Y=X^m`, take `C=Σ_i x_i X^i` for `0≤i<m` and
@@ -45,10 +72,10 @@ The width-172 paired gate and up layout needs two output
 shards or another representation. Compare against a one-query
 CKKS control that repeats input slots at encryption, multiplies
 by packed weight columns, and sums those same fibers. That
-control can also reach six automorphisms per shard. Advance
-only if the application cut saves real cost under the same
-encrypted output and accuracy contract. Retain the ambient
-secret and charge all conversion that remains online.
+control reaches the same six automorphisms per two-shard
+output. The compact schedule narrows the input representation
+and fits one nonlinear shard. The matched coefficient change
+misses the incremental gain criterion at both widths.
 [Single-query geometry](batches/066-single-convolution-ffn.md#result) · [Existing grade-zero projection](../Mollu/NegacyclicLift.lean)
 
 The adaptive three-limb conversion returns exact centered

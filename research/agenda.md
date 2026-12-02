@@ -11,6 +11,13 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
+The compact one-query CKKS schedule cuts time and key storage
+on the real FFN cut with a client-prepared input. It remains
+open whether the same win survives a predecessor ciphertext.
+Measure conversion from ordinary encrypted feature slots and
+its key union, then evaluate a fused upstream map if needed.
+[Batch 069](decisions/batch-069.md) · [Continuation](continuation.md)
+
 The exact adaptive carry loses on both uniform conversion
 shapes. One coefficient convolution is too wide for the
 exact 32-query FFN at the same footprint, and every sampled
@@ -22,8 +29,8 @@ the strongest measured comparator at 32 queries.
 [Batch 065](decisions/batch-065.md) · [Batch 066](batches/066-single-convolution-ffn.md) · [Continuation](continuation.md)
 
 Early rescaling blocks the first one-query repeated-slot
-schedule on the post-nonlinear accuracy gate. Preserve the
-failure and test one post-fold rescale with its larger key caps.
+schedule on the post-nonlinear accuracy gate. The later
+post-fold rescale passes, with its larger key caps charged.
 The exact rank certificate requires retaining both terms
 of the compact real-linear projection.
 [Batch 067](decisions/batch-067.md) · [Batch 068](decisions/batch-068.md)

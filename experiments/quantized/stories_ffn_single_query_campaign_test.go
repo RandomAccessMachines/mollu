@@ -127,6 +127,18 @@ func TestBatch067StoriesSingleQuery(t *testing.T) {
 	if mode != "qualification" && mode != "timing" || runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" {
 		t.Fatal("specify qualification or timing with one worker and GOGC=100")
 	}
+	foldOrder := os.Getenv("MOLLU_SINGLE_QUERY_FOLD_ORDER")
+	if foldOrder == "" {
+		foldOrder = "rescale-then-fold"
+	}
+	if foldOrder != "rescale-then-fold" && foldOrder != "fold-then-rescale" {
+		t.Fatal("unsupported fold and rescale order")
+	}
+	schema := "mollu/batch-067/stories260k-single-query/v1"
+	late := foldOrder == "fold-then-rescale"
+	if late {
+		schema = "mollu/batch-069/stories260k-single-query/v1"
+	}
 	f, fixtureSHA := storiesReadFixture(t, fixture)
 	if fixtureSHA != storiesCIFixture {
 		t.Fatal("model or fixture changed")
@@ -161,7 +173,7 @@ func TestBatch067StoriesSingleQuery(t *testing.T) {
 			peak *= 1024
 		}
 		receipt := map[string]any{
-			"schema": "mollu/batch-067/stories260k-single-query/v1", "mode": mode,
+			"schema": schema, "mode": mode, "fold_schedule": foldOrder,
 			"completed": completed && !t.Failed(), "fixture_sha256": fixtureSHA,
 			"execution_id": executionID, "source_revision": revision, "source_sha256": sourceSHA,
 			"binary_sha256": hex.EncodeToString(codeSHA[:]), "qualification_sha256": qualSHA,
@@ -180,6 +192,7 @@ func TestBatch067StoriesSingleQuery(t *testing.T) {
 	}()
 	plans := make([]*singleQueryPlan, len(singleQueryLayouts))
 	for i, layout := range singleQueryLayouts {
+		layout.foldBeforeRescale = late && layout.name != "diagonal"
 		plan := newSingleQueryPlan(t, &f, p, layout)
 		plans[i] = plan
 		manifests[layout.name] = singleQueryManifest(plan)

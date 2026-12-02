@@ -372,3 +372,12 @@ complex-linear factorization through half as many coordinates
 on the frozen checkpoint. This is a switched representation and
 rounding comparison at one pretrained FFN boundary.
 [HELiKs](https://escholarship.org/uc/item/30q2b7x0) · [nGraph-HE2](https://eprint.iacr.org/2019/947.pdf) · [Batch 067](decisions/batch-067.md) · [Batch 068](decisions/batch-068.md)
+
+Batch 069 joins both parts of the real-linear projection
+at their product scale and shares the trace. The CKKS
+operations and the product/rounding order are established.
+The measurement distinguishes their compact single-query
+schedule from both diagonal CKKS and the matched coefficient
+trace on the same pretrained FFN. It leaves ciphertext
+transition cost between layers open.
+[Batch 069](decisions/batch-069.md)

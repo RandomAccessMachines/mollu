@@ -17,9 +17,10 @@ import (
 )
 
 type singleQueryLayout struct {
-	name        string
-	coefficient bool
-	compact     bool
+	name              string
+	coefficient       bool
+	compact           bool
+	foldBeforeRescale bool
 }
 
 var singleQueryLayouts = []singleQueryLayout{
@@ -135,12 +136,16 @@ func newSingleQueryPlan(t *testing.T, f *storiesFFNFixture, params ckks.Paramete
 	p.shared = &storiesFFNPlan{arm: storiesStepRealBlockedEight, step: true, params: params,
 		shape: s, hLevel: 1, gatedLevel: 1, keyLevels: map[uint64]int{},
 		blockedEight: c.antiderivativeOddFactor(), blockedEightTrailingSquare: c.linear / 2}
+	foldLevel := params.MaxLevel() - 1
+	if layout.foldBeforeRescale {
+		foldLevel++
+	}
 	for shift := p.orbit; shift < params.MaxSlots(); shift *= 2 {
-		p.shared.requireKey(params.GaloisElementForRotation(shift), params.MaxLevel()-1)
+		p.shared.requireKey(params.GaloisElementForRotation(shift), foldLevel)
 	}
 	p.shared.requireKey(params.GaloisElementForComplexConjugation(), 1)
 	if layout.compact {
-		p.shared.requireKey(params.GaloisElementForComplexConjugation(), params.MaxLevel()-1)
+		p.shared.requireKey(params.GaloisElementForComplexConjugation(), foldLevel)
 	}
 	for shift := model; shift < p.orbit; shift *= 2 {
 		p.shared.collapse = append(p.shared.collapse, shift)
@@ -209,13 +214,15 @@ func (p *singleQueryPlan) project(t *testing.T, e *storiesFFNEvaluator, ct *rlwe
 	for i, weight := range p.operands {
 		product, err := e.eval.MulNew(ct, weight)
 		checkSignedCKKSError(t, err)
-		checkSignedCKKSError(t, e.eval.Rescale(product, product))
+		if !p.layout.foldBeforeRescale {
+			checkSignedCKKSError(t, e.eval.Rescale(product, product))
+		}
 		result[i] = product
 	}
-	tmp := ckks.NewCiphertext(p.shared.params, 1, p.shared.params.MaxLevel()-1)
+	tmp := ckks.NewCiphertext(p.shared.params, 1, result[0].Level())
 	if p.layout.compact {
-		// Rescale before conjugating. Both layouts use the same level-five
-		// key and the same two operands, in their respective representations.
+		// The negative operand is preconjugated in its column slots.
+		// The two products share a level and scale when they are added.
 		checkSignedCKKSError(t, e.eval.Conjugate(result[1], tmp))
 		checkSignedCKKSError(t, e.eval.Add(result[0], tmp, result[0]))
 		result = result[:1]
@@ -225,6 +232,9 @@ func (p *singleQueryPlan) project(t *testing.T, e *storiesFFNEvaluator, ct *rlwe
 			gal := p.shared.params.GaloisElementForRotation(shift)
 			checkSignedCKKSError(t, e.eval.Automorphism(z, gal, tmp))
 			checkSignedCKKSError(t, e.eval.Add(z, tmp, z))
+		}
+		if p.layout.foldBeforeRescale {
+			checkSignedCKKSError(t, e.eval.Rescale(z, z))
 		}
 		z.IsBatched = true
 		z.LogDimensions = p.shared.shape.dim
@@ -397,11 +407,17 @@ func TestBatch067SingleQueryToy(t *testing.T) {
 	f.validate(t)
 	params := storiesCIParameters(t, 8, ring.Standard)
 	sk := rlwe.NewKeyGenerator(params).GenSecretKeyNew()
-	for _, layout := range singleQueryLayouts {
-		p := newSingleQueryPlan(t, &f, params, layout)
-		e := newStoriesFFNEvaluator(t, p.shared, sk)
-		for row := range f.Inputs {
-			p.run(t, e, &f, row, true)
+	for _, late := range []bool{false, true} {
+		for _, layout := range singleQueryLayouts {
+			if late && layout.name == "diagonal" {
+				continue
+			}
+			layout.foldBeforeRescale = late
+			p := newSingleQueryPlan(t, &f, params, layout)
+			e := newStoriesFFNEvaluator(t, p.shared, sk)
+			for row := range f.Inputs {
+				p.run(t, e, &f, row, true)
+			}
 		}
 	}
 }

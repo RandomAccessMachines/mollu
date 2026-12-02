@@ -1,0 +1,69 @@
+{
+  "source_base": "615703f980e5fe159e0cd964420be8d3584e7cc0",
+  "source_sha256": "77e25d5eafd3ef421a70538912c7be09ba764da5f65b824cc528dca1dd253ecf",
+  "model_revision": "cbffbc90324256436c13dc6b4592c82c1e716354",
+  "checkpoint_sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+  "fixture_sha256": "54c5272faa352aeb8701f6563689cc2c1ff9de67affacdf5eb8c77ea23c4c451",
+  "vocab_rows": 512,
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.10",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "epsilon": 1e-05,
+  "bos_max_error": 4.220578759817073e-07,
+  "attention_rmsnorm_energy": [
+    0.03196265385591875,
+    0.15521531908257902
+  ],
+  "ffn_rmsnorm_energy": [
+    0.06389277320303302,
+    0.21144964075387235
+  ],
+  "normalized_input_range": [
+    -1.9777714454081963,
+    2.083233852757298
+  ],
+  "normalized_gate_range": [
+    -1.0790478275786792,
+    0.907846796137297
+  ],
+  "outside_fitted_interval_tokens": [
+    304,
+    340
+  ],
+  "polynomial_comparisons": {
+    "real_chebyshev": {
+      "aggregate_relative": 0.004595656719487154,
+      "worst_token": 340,
+      "worst_relative": 0.4596702128251553,
+      "worst_token_absolute": 0.2327569221352211,
+      "failing_tokens": [
+        340
+      ],
+      "passes": false
+    },
+    "complex_step": {
+      "aggregate_relative": 0.004556836205835659,
+      "worst_token": 340,
+      "worst_relative": 0.3604343193970484,
+      "worst_token_absolute": 0.18420577727109883,
+      "failing_tokens": [
+        340
+      ],
+      "passes": false
+    }
+  },
+  "witnesses": [
+    {
+      "token": 340,
+      "normalized_gate_range": [
+        -1.0790478275786792,
+        0.8584170374245534
+      ],
+      "output_norm": 1.478369074575256,
+      "maximum_affine_input": 1.5045986175799948
+    }
+  ]
+}

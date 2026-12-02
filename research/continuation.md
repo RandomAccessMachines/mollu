@@ -1,4 +1,4 @@
-# Resume Mollu after Batch 072
+# Resume Mollu after Batch 073
 
 Odd-stride row folding now takes ordinary CKKS feature slots and
 returns ordinary feature slots with the same degree, scale, level and
@@ -11,17 +11,17 @@ The Batch 071 two-mask and direct same-level scatter plans miss
 the unchanged absolute accuracy gate in the public quantization screen.
 [Batches 070–072 decision](decisions/batches-070-072.md) · [Frozen odd stride](batches/072-odd-stride-ordinary-output.md) · [Independent review](reviews/batch-072-independent.md)
 
-The decisive next experiment is a paired composition using actual
-predecessor ciphertext from the model, with the residual path and an
-ordinary encrypted successor. Start with position zero, where each
-attention head has one causal key and its exact softmax weight is
-one. This lets the actual value and output matrices form one public
-map. Use distinct single-token fixtures to avoid testing only the
-shared BOS token. Include the residual and fitted pre-FFN RMSNorm
-before splitting the arms. Check the ordinary phase and usable scale.
-Keep the same depth, error and key exposure contracts and charge any
-refresh needed by the successor. Uniform precision, joint key
-security, and secure full-model comparison remain open.
+The public first-token composition reaches the real pre-FFN
+normalization. On all 512 token IDs the prior fit meets the aggregate
+gate but fails for token 340, with 36.04% relative error at the
+complex-step output. The direct real degree-eight polynomial also
+fails. The independent pinned C check reproduces the counterexample.
+First refit a same-depth gate to an explicitly bounded public
+domain. Screen on the whole token roster and the previous held-out
+sequence traces. Then start the paired composition from the
+real predecessor, including the residual, pre-FFN RMSNorm and
+one ordinary successor. Charge any refresh the successor requires.
+[Batch 073](batches/073-first-token-domain.md) · [Independent replay](reviews/batch-073-independent.md)
 
 ## Earlier decisions
 

@@ -2438,14 +2438,14 @@
       "complexity": "The paired projection uses two public products and six cap-six rotations before one rescale. The selected width-16 down map uses 22 shifts plus real extraction and seven level-zero residue folds. The paired server ratio is 0.779729 on the diagnostic campaign.",
       "memory": "231756414 to 138951110 serialized key bytes. Equal 2097884-byte wire. Prepared data and allocation counters are reported separately. A joint process high-water mark does not establish per-arm residency.",
       "weaknesses": ["The 64-feature cut is freshly test-encrypted at its inherited input boundary and finishes at level zero.", "Timing is diagnostic and the complete Transformer circuit was not executed.", "Uniform decoded precision, joint key security and semantic Go refinement remain open."],
-      "counterexamples": ["benchmarks/batch-071-striped-return-screen.json"],
-      "implementation": ["experiments/quantized/stories_ffn_inherited_test.go", "experiments/quantized/stories_ffn_odd_stride_test.go", "experiments/quantized/stories_ffn_odd_stride_campaign_test.go", "experiments/stories_ffn_inherited_replay.py", "experiments/stories_ffn_odd_stride_screen.py"],
+      "counterexamples": ["benchmarks/batch-071-striped-return-screen.json", "benchmarks/batch-073-single-token-domain.json", "benchmarks/batch-073-single-token-c-reference.json"],
+      "implementation": ["experiments/quantized/stories_ffn_inherited_test.go", "experiments/quantized/stories_ffn_odd_stride_test.go", "experiments/quantized/stories_ffn_odd_stride_campaign_test.go", "experiments/stories_ffn_inherited_replay.py", "experiments/stories_ffn_odd_stride_screen.py", "experiments/stories_first_token_domain.py"],
       "benchmarks": ["benchmarks/batch-070-inherited-ffn-replay.json", "benchmarks/batch-072-odd-stride-screen.json", "benchmarks/batch-072-odd-stride-ffn-qualification.json", "benchmarks/batch-072-odd-stride-ffn-m1max.json", "benchmarks/batch-072-odd-stride-ffn-process.json", "benchmarks/batch-072-odd-stride-ffn-replay.json"],
       "review": "research/reviews/batch-072-independent.md",
-      "status": {"algebra": "Exact proof and exact finite checks", "model_accuracy": "Passes sampled ordinary encrypted output gates", "runtime": "Diagnostic paired win, eligible timing open", "backend_refinement": "Differentially checked", "joint_security": "Open"},
+      "status": {"algebra": "Exact proof and exact finite checks", "model_accuracy": "Passes sampled ordinary encrypted output gates. In the separate full-vocabulary first-token public screen, the frozen fit fails for token 340.", "runtime": "Diagnostic paired win, eligible timing open", "backend_refinement": "Differentially checked", "joint_security": "Open"},
       "outcome": {"class": "D", "scope": "Lower diagnostic runtime and smaller serialized key bank for the same ordinary-input, ordinary-output encrypted FFN cut."},
       "decision": "Retain odd stride with ordinary output and close the split-scale scatter roster. Provision a matched predecessor and successor before claiming a Transformer-level gain.",
-      "next": "Use the actual encrypted predecessor output, add the residual and run the next ordinary-slot consumer with matched depth and any refresh charged."
+      "next": "Screen a same-depth fit on the public expanded domain before comparing the composed encrypted block, residual and ordinary-slot successor."
     }
   ],
   "batches": [
@@ -2520,6 +2520,7 @@
     "069",
     "070",
     "071",
-    "072"
+    "072",
+    "073"
   ]
 }

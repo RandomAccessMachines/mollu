@@ -1,15 +1,19 @@
-# Resume Mollu after Batch 023
+# Resume Mollu after Batch 024
 
-The pinned ratio-256 EvalMod scalar profile has an outward-enclosed
-error over its declared wraps and a lower witness above `0.001507`
-at the outer wrap. Record a fresh Go manifest for degree 32 at
-the same ratio, re-enclose the same domain, and account for the
-level cost. Use the witness to assess the approximation before
-attempting uniform complex precision or a tail certificate.
-The certified catalog is empty. The external screening data
-leave joint key security unresolved. Folded Newton scaling used
-one less level than physical scaling in the tested projective
-residual computation. [Batch 023 decisions](decisions/batch-023.md)
+Degree 32 met the provisional fixed-wrap ideal scalar screen at
+one extra EvalMod level. The three encrypted complex samples
+showed no practical accuracy gain. The certified complex catalog,
+wrap-law proof, and joint security remain open.
+[Batch 024 decisions and reproduction](decisions/batch-024.md)
+
+The next experiment compares the same Batch 002 quantized score,
+value contraction and cache updates in exact-integer BGV and CKKS.
+The matching input and output contracts must account for public
+scales, signed no-wrap bounds, key material and both batching rows.
+Test the optimized CKKS terminal mask path. The ordinary integer
+path must charge private rounded division at any later layer that
+requires it. Keep fixed-square GL gated on a denser prefill case
+with a credible layout and matched security.
 
 ## Deferred Batch 018 resource experiment
 

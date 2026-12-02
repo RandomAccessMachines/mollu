@@ -1,18 +1,19 @@
 # Next bounded research batches
 
-Batch 023 binds the EvalMod scalar enclosure to the executed ratio
-and polynomial. The strict precision catalog remains empty. The
-normalized RMSNorm test rules out physical common scaling as an
-independent gain in the tested residual schedule. [Decisions](decisions/batch-023.md)
+Batch 024 encloses the degree-32 EvalMod error below the declared
+scalar target across all 33 wraps at ratio 256. The result costs an
+extra level and 60-bit prime. The certified complex catalog is still
+empty. [Decisions](decisions/batch-024.md)
 
 ## Highest-value discriminating experiment
 
-Change only CosDiscrete degree from 30 to 32 at the realized ratio
-of 256. Export the new polynomial from Go, compute the outward scalar
-enclosure on the same 33 wrap intervals, and count the extra level cost.
-The recorded edge witness gives a concrete failure case to retest.
-Keep the test in normalized scalar coordinates before attempting
-whole-refresh admission. [Continuation](continuation.md)
+Run the same quantized attention contractions and cache updates in
+packed BGV, scale-invariant BGV and the best applicable CKKS layout.
+Keep fixed public scales through the first segment, then price any
+required private rounded rescale separately. Use the actual
+bounded workload and preserve all-lane correctness. The exact-integer
+layout must retain its cost advantage after including input, output
+and key material. [Continuation](continuation.md)
 
 ## Discovery tracks
 

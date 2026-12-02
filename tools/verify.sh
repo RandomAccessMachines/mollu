@@ -110,6 +110,7 @@ for variant in "" -linux-amd64; do
   python3 -m experiments.certified_precision --manifest "$manifest" --lean "$selections" \
     | diff - "benchmarks/batch-021-realized-precision${variant}.json"
 done
+python3 -m experiments.evalmod_degree | diff - benchmarks/batch-024-evalmod-degree-comparison.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

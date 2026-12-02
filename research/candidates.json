@@ -1,5 +1,5 @@
 {
-  "batch": "023",
+  "batch": "024",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1496,7 +1496,9 @@
         "experiments/certified_precision.py",
         "experiments/PrecisionReplay.lean",
         "experiments/ckks/certified_precision_test.go",
-        "experiments/ckks/certified_precision_profile_test.go"
+        "experiments/ckks/certified_precision_profile_test.go",
+        "experiments/ckks/evalmod_degree_test.go",
+        "experiments/evalmod_degree.py"
       ],
       "benchmarks": [
         "benchmarks/batch-021-certified-precision.json",
@@ -1505,7 +1507,9 @@
         "benchmarks/batch-021-realized-precision.json",
         "benchmarks/batch-021-realized-profile-linux-amd64.json",
         "benchmarks/batch-021-realized-stages-linux-amd64.json",
-        "benchmarks/batch-021-realized-precision-linux-amd64.json"
+        "benchmarks/batch-021-realized-precision-linux-amd64.json",
+        "benchmarks/batch-024-evalmod-degree32-darwin-arm64.json",
+        "benchmarks/batch-024-evalmod-degree-comparison.json"
       ],
       "review": "research/decisions/batch-023.md",
       "status": {
@@ -1516,14 +1520,15 @@
         "tail_admission": "legacy small mode rejects under the strict policy",
         "certified_backend_catalog": "empty",
         "uniform_complex_and_end_to_end_go_refinement": "open",
-        "ind_cpa_d_smudging": "open"
+        "ind_cpa_d_smudging": "open",
+        "degree32_fixed_wrap": "Passes the realized ideal scalar wrap screen at one added EvalMod level and no demonstrated runtime improvement"
       },
       "outcome": {
         "class": "D",
         "scope": "Conditional Lean bridge, realized parameter binding, and exact scalar enclosure with an empty operational certified catalog."
       },
       "decision": "Retain NUM-07 at its conditional scope. Keep NUM-03 open and admit no certified backend modes.",
-      "next": "Compare exported CosDiscrete degree 30 and 32 enclosures with the same realized ratio and wrap domain, recording level cost."
+      "next": "Bind the actual wrap tail and CKKS stage noise before admitting a complex backend mode."
     },
     {
       "id": "FHE-021",
@@ -1623,6 +1628,7 @@
     "020",
     "021",
     "022",
-    "023"
+    "023",
+    "024"
   ]
 }

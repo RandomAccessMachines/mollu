@@ -130,3 +130,55 @@ credit to KLSS for unequal-group CRT gadget structure and to Seo-Min
 for shared-prefix grouping and auxiliary basis selection. The
 contribution concerns key allocation in this declared workload.
 [Prior-art record](../literature.md)
+
+## Implemented mixed path and encrypted receipt
+
+I inspected `9d01874`. The mixed evaluator checks the ordered shared
+Q limbs and their primitive roots. It normalizes once and calls the
+suffix's native evaluator for the first rotation with its resident key.
+The following rotations use the same grouped digit layout and exact
+path as the all-grouped arm. The first step reuses the existing
+rotation buffer. The mixed worker reads only its manifest. The paired
+issuer still serializes the separate first grouped key for the
+all-grouped control. That file belongs to the control's inventory.
+
+I replayed the archived N=2048, eight-slot worker receipt with
+independent DFT support, consumers, Galois order, full serialized
+headers, and same-key checks. The mixed path loads 127 MiB of key
+coefficients, versus 134.5 MiB native and 135.3125 MiB all-grouped.
+The corresponding serialized sizes are 133,243,728 B, 141,114,288 B
+and 141,964,720 B. Peak process RSS for this single fixture was
+188.67, 192.94 and 196.92 MiB respectively. These are small-fixture
+memory observations. This receipt carries one independent key draw
+and no eligible latency comparison. Both cycles pass the complex
+output contract for all configurations. Mixed errors are about
+$3.85\times10^{-7}$ and $1.19\times10^{-7}$.
+
+The trusted phase rerun checks the same input and output digests in
+both cycles, verifying exact recurrence at every step outside the
+worker timers. In the small fixture the first native step's local
+centered coefficient norms are 293 and 226. The six later grouped
+step norms lie between 32 and 39. I validated the key identities and
+necessary scalar norm inequalities independently in Python. Those
+inequalities are consistency checks on the recorded norms. The Go
+trace rerun observes exact coefficient-array equality. The normalized
+incoming residual can be large because the normalization multiplies
+by the *modular* inverse of 128. Its centered coefficient norm is
+incomparable to a real division by 128 and to the decoded slot error.
+[Mixed evaluator and diagnostic](../../experiments/ckks/minimal_pipeline_mixed_test.go) · [Small encrypted receipt](../../benchmarks/batch-016-mixed-seven-step-small-m1-max.json) · [Independent audit output](../../benchmarks/batch-016-independent-receipts.json)
+
+I also checked all 256 schedule rows across the two fixed-return
+tables using the independent union and operation formulas, with
+source-artifact digest and actual byte-receipt matching. The minimum
+payload selection is 0111111 in both tables. The isolated Trace-only
+key-read objective favors 1111111. The Batch 014 planner enumerates
+digit widths at fixed P under a coefficient budget, so comparing its
+old isolated sum with the full union requires this scope change.
+[Exact finite output](../../benchmarks/batch-016-trace-schedule-oracle.json) · [Old fixed-basis planner](../../experiments/trace_planning.py)
+
+~~~sh
+python3 experiments/replay_batch015_review.py \
+  --schedule-oracle benchmarks/batch-016-trace-schedule-oracle.json \
+  --small-mixed benchmarks/batch-016-mixed-seven-step-small-m1-max.json \
+  | diff - benchmarks/batch-016-independent-receipts.json
+~~~

@@ -3,7 +3,7 @@
 import argparse
 from fractions import Fraction
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, product
 import json
 import math
 from pathlib import Path
@@ -106,9 +106,9 @@ def skew_two_bsgs_rotations(terms, slots):
     return (baby | giant) - {0}
 
 
-def dft_supports(encode, factors):
+def dft_supports(encode, factors, log_slots=LOG_SLOTS):
     """Form the possible diagonals by composing cyclic butterfly supports."""
-    remaining = LOG_SLOTS
+    remaining = log_slots
     merge = []
     for factors_left in range(factors, 0, -1):
         layers = (remaining + factors_left - 1) // factors_left
@@ -116,25 +116,26 @@ def dft_supports(encode, factors):
         remaining -= layers
     if not encode:
         merge.reverse()
-    remaining = LOG_SLOTS
+    remaining = log_slots
+    active_slots = 1 << log_slots
     for factor, layers in enumerate(merge):
         # The first inverse repacking factor combines the two slot halves.
         repack = not encode and factor == 0
-        slots = 2 * SLOTS if repack else SLOTS
-        terms = {0, SLOTS} if repack else {0}
+        slots = 2 * active_slots if repack else active_slots
+        terms = {0, active_slots} if repack else {0}
         for step in range(remaining, remaining - layers, -1):
-            roll = 1 << (step - 1 if encode else LOG_SLOTS - step)
+            roll = 1 << (step - 1 if encode else log_slots - step)
             terms = {(base + offset) % slots for base in terms for offset in (0, -roll, roll)}
         yield terms
         remaining -= layers
 
 
-def galois(offset):
-    return pow(5, offset, 2 * N)
+def galois(offset, n=N):
+    return pow(5, offset, 2 * n)
 
 
-def trace_galois_sequence():
-    return [galois(1 << j) for j in range(LOG_SLOTS, N.bit_length() - 2)]
+def trace_galois_sequence(n=N, log_slots=LOG_SLOTS):
+    return [galois(1 << j, n) for j in range(log_slots, n.bit_length() - 2)]
 
 
 def use(stage, detail, q_level, p_level=0, q_max=None):
@@ -147,7 +148,7 @@ def use(stage, detail, q_level, p_level=0, q_max=None):
     }
 
 
-def suffix_key_uses():
+def suffix_key_uses(n=N, log_slots=LOG_SLOTS):
     """Derive active prefixes independently from the frozen factorization and rescale schedule."""
     uses = {}
 
@@ -156,12 +157,12 @@ def suffix_key_uses():
 
     for encode, factors, stage, level in ((True, 2, "coeffs_to_slots", 16),
                                           (False, 3, "slots_to_coeffs", 6)):
-        for factor, terms in enumerate(dft_supports(encode, factors)):
-            for rotation in skew_two_bsgs_rotations(terms, 2 * SLOTS):
-                need(galois(rotation), use(stage, f"factor_{factor}", level - factor))
-    need(2 * N - 1, use("coeffs_to_slots", "conjugate", 14))
-    need(galois(SLOTS), use("coeffs_to_slots", "repack", 14))
-    need(galois(SLOTS // 2), use("application", "projection", 3))
+        for factor, terms in enumerate(dft_supports(encode, factors, log_slots)):
+            for rotation in skew_two_bsgs_rotations(terms, 2 << log_slots):
+                need(galois(rotation, n), use(stage, f"factor_{factor}", level - factor))
+    need(2 * n - 1, use("coeffs_to_slots", "conjugate", 14))
+    need(galois(1 << log_slots, n), use("coeffs_to_slots", "repack", 14))
+    need(galois(1 << (log_slots - 1), n), use("application", "projection", 3))
     return uses
 
 
@@ -216,7 +217,7 @@ def expected_bases():
     }
 
 
-def expected_manifest(arm, layout):
+def expected_manifest(arm, layout, n=N, log_slots=LOG_SLOTS):
     bases = expected_bases()
     native_basis, asymmetric_basis = "full-q-p0", "full-q-p0p1"
     require(arm in (NATIVE, GROUPED, ONE_P_GROUPED, *MIXED_ARMS), "unknown pipeline arm")
@@ -239,7 +240,7 @@ def expected_manifest(arm, layout):
     }
 
     def record(id_, kind, basis, source, target, rows, payload, consumers):
-        coefficient_bytes = rows * 2 * LIMB_BYTES * (len(bases[basis]["q"]) + len(bases[basis]["p"]))
+        coefficient_bytes = rows * 2 * n * 8 * (len(bases[basis]["q"]) + len(bases[basis]["p"]))
         limb_count = len(bases[basis]["q"]) + len(bases[basis]["p"])
         # Each row has two QP polynomials, each containing two length-prefixed
         # limb matrices. Native gadget rows add their base-two/vector lengths.
@@ -266,8 +267,8 @@ def expected_manifest(arm, layout):
     record("relin", "relinearization", native_basis, "dense^2", "dense",
            len(Q), singletons, [use("eval_mod", "consumed-stage interval", 6, q_max=14)])
 
-    native_uses = suffix_key_uses()
-    trace_ids = trace_galois_sequence()
+    native_uses = suffix_key_uses(n, log_slots)
+    trace_ids = trace_galois_sequence(n, log_slots)
     native_trace_count = len(trace_ids) if arm == NATIVE else int(arm in MIXED_ARMS)
     for step, g in enumerate(trace_ids[:native_trace_count]):
         native_uses.setdefault(g, []).append(use("trace", f"step_{step}", 16))
@@ -295,11 +296,12 @@ def key_identity(item):
     return item["kind"], item["basis"], item.get("galois")
 
 
-def audit_manifest(manifest):
+def audit_manifest(manifest, n=N, log_slots=LOG_SLOTS):
     arm = manifest["arm"]
     layout = manifest.get("grouped_trace_layout", "")
-    require(manifest["log_n"] == 15 and manifest["log_slots"] == LOG_SLOTS, "wrong manifest profile")
-    expected = expected_manifest(arm, layout)
+    require(manifest["log_n"] == n.bit_length() - 1 and manifest["log_slots"] == log_slots,
+            "wrong manifest profile")
+    expected = expected_manifest(arm, layout, n, log_slots)
     entries = manifest["keys"]
     ids = [item["id"] for item in entries]
     actual = {key_identity(item): item for item in entries}
@@ -324,6 +326,8 @@ def audit_manifest(manifest):
 
 
 def five_number(values):
+    if len(values) == 1:
+        return values * 5
     q1, _, q3 = quantiles(values, n=4, method="inclusive")
     return [min(values), q1, median(values), q3, max(values)]
 
@@ -339,8 +343,8 @@ SETUP_FIELDS = ("public_plan_preparation_ns", "key_loading_and_validation_ns",
                 "bind_and_explicit_scratch_preparation_ns", "input_loading_and_validation_ns")
 
 
-def audit_accuracy(accuracy, *, enforce_contract=True):
-    expected = {"level": 2, "degree": 1, "log_slots": LOG_SLOTS, "log_rows": 0,
+def audit_accuracy(accuracy, *, enforce_contract=True, log_slots=LOG_SLOTS):
+    expected = {"level": 2, "degree": 1, "log_slots": log_slots, "log_rows": 0,
                 "ntt": True, "montgomery": False, "batched": True, "bit_reversed": False}
     for name, value in expected.items():
         require(accuracy[name] == value, f"incorrect projection metadata for {name}")
@@ -354,13 +358,14 @@ def audit_accuracy(accuracy, *, enforce_contract=True):
         require(max_error <= TOLERANCE, "projection tolerance failure")
     require(accuracy["rms"] <= max_error + 1e-15 and accuracy["max_imaginary_error"] <= max_error + 1e-15,
             "inconsistent complex error summaries")
-    require(0 <= accuracy["relative_slots"] <= SLOTS, "invalid number of relative-error slots")
+    require(0 <= accuracy["relative_slots"] <= 1 << log_slots, "invalid number of relative-error slots")
 
 
-def audit_worker(worker, manifest, inputs, seen_outputs):
+def audit_worker(worker, manifest, inputs, seen_outputs, n, log_slots):
+    limb_bytes = 8 * n
     arm = worker["arm"]
     require(arm == manifest["arm"] and not worker.get("worker_failure"), "incorrect or failed worker")
-    bank = audit_manifest(manifest)
+    bank = audit_manifest(manifest, n, log_slots)
     require(set(worker["loaded_key_ids"]) == set(bank)
             and len(worker["loaded_key_ids"]) == len(bank), "incorrect loaded key inventory")
     for metric, entry in (("loaded_key_serialized_bytes", "serialized_bytes"),
@@ -369,10 +374,10 @@ def audit_worker(worker, manifest, inputs, seen_outputs):
     require(worker["completed_two_cycle_warmups"] == 1 and worker["warmup_input"] == inputs[0],
             "warmup mismatch")
     iq, ip = len(Q), len(ASYMMETRIC_P) if arm in TWO_P_RETURN_ARMS else len(ONE_P)
-    require(worker["return_scratch_coefficient_bytes"] == LIMB_BYTES * (1 + 2 * iq + 3 * (iq + ip)),
+    require(worker["return_scratch_coefficient_bytes"] == limb_bytes * (1 + 2 * iq + 3 * (iq + ip)),
             "unexpected explicit return scratch size")
-    require(worker["return_output_buffer_bytes"] == LIMB_BYTES * 2 * iq, "wrong return output size")
-    trace_scratch = 0 if arm == "native" else LIMB_BYTES * (8 * iq + 3 * (iq + len(ASYMMETRIC_P)))
+    require(worker["return_output_buffer_bytes"] == limb_bytes * 2 * iq, "wrong return output size")
+    trace_scratch = 0 if arm == "native" else limb_bytes * (8 * iq + 3 * (iq + len(ASYMMETRIC_P)))
     require(worker["grouped_trace_scratch_coefficient_bytes"] == trace_scratch, "wrong grouped Trace scratch size")
     for metric in MEMORY_FIELDS + SETUP_FIELDS:
         require(worker[metric] >= 0, f"invalid {metric}")
@@ -391,7 +396,7 @@ def audit_worker(worker, manifest, inputs, seen_outputs):
             source = cycle["projected_output_sha256"]
             require(valid_hash(source) and source not in seen_outputs, "invalid or repeated output ciphertext")
             seen_outputs.add(source)
-            audit_accuracy(cycle["accuracy"])
+            audit_accuracy(cycle["accuracy"], log_slots=log_slots)
             require(tuple(observation["name"] for observation in cycle["stages"]) == STAGES,
                     "missing or invalid timing stage")
             for observation in cycle["stages"]:
@@ -498,23 +503,28 @@ def audit_layout(report):
     }
 
 
-def audit_campaign(report):
+def audit_campaign(report, *, small_mixed=False):
     mode = report["mode"]
     require(mode in MODES, "unknown campaign mode")
+    n, log_slots, inputs_per_draw = N, LOG_SLOTS, 2
     offset, draws, arms = MODES[mode]
+    if small_mixed:
+        require(mode == "mixed-one-p", "wrong mode for small mixed receipt")
+        n, log_slots, draws, inputs_per_draw = 2048, 3, 1, 1
     require(report["accepted"] is True and draws == report["required_independent_draws"] == len(report["key_blocks"]),
             "comparison failed or lacks independent blocks")
     require(report["grouped_trace_layout"] == "indexed", "campaign layout differs from frozen indexed layout")
-    require(report["required_timed_inputs_per_draw"] == 2, "wrong within-block count")
-    require(report["log_n"] == 15 and report["log_slots"] == LOG_SLOTS, "wrong workload geometry")
+    require(report["required_timed_inputs_per_draw"] == inputs_per_draw, "wrong within-block count")
+    require(report["log_n"] == n.bit_length() - 1 and report["log_slots"] == log_slots, "wrong workload geometry")
     require(report["gomaxprocs"] == 2 and report["gomemlimit"] == "6800MiB", "wrong worker environment")
     require(report["row_error_sampler"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}, "wrong row error law")
     bases = report["exact_bases"]
     require(bases == expected_bases()
             and all(type(p) is int for basis in bases.values() for limb in ("q", "p") for p in basis[limb]),
             "wrong exact Q/P data")
-    require(report["dense_ternary_weight"] == N // 2 and report["sparse_ternary_weight"] == 32,
+    require(report["dense_ternary_weight"] == n // 2 and report["sparse_ternary_weight"] == 32,
             "wrong key law")
+    suffix_count = len(suffix_key_uses(n, log_slots))
     seen_inputs, seen_outputs, seen_bridge, seen_worker_pids = set(), set(), set(), set()
     positions = {arm: [0] * len(arms) for arm in arms}
     observations = {arm: [] for arm in arms}
@@ -527,7 +537,7 @@ def audit_campaign(report):
         require(block["independent_key_draw"] == draw, "wrong block identity")
         inputs = block["inputs_warmup_then_timed"]
         require([item["public_fixture"] for item in inputs]
-                == [offset + 10 * draw + index for index in range(3)], "wrong fixture sequence")
+                == [offset + 10 * draw + index for index in range(inputs_per_draw + 1)], "wrong fixture sequence")
         for item in inputs:
             digest = item["ciphertext_sha256"]
             require(valid_hash(digest) and digest not in seen_inputs, "invalid or repeated input")
@@ -545,7 +555,7 @@ def audit_campaign(report):
             arm = worker["arm"]
             require(manifest.get("grouped_trace_layout", "") == ("" if arm == NATIVE else report["grouped_trace_layout"]),
                     "grouped layout mismatch")
-            keys[arm], stages[arm] = audit_worker(worker, manifest, inputs, seen_outputs)
+            keys[arm], stages[arm] = audit_worker(worker, manifest, inputs, seen_outputs, n, log_slots)
             workers[arm] = worker
             observations[arm].append(worker)
             positions[arm][position] += 1
@@ -556,8 +566,8 @@ def audit_campaign(report):
             material_a = {key_identity(key): key for key in keys[arm_a].values()}
             material_b = {key_identity(key): key for key in keys[arm_b].values()}
             shared = material_a.keys() & material_b.keys()
-            expected_shared = (28 if arm_a != NATIVE else
-                               21 + (arm_b not in TWO_P_RETURN_ARMS))
+            expected_shared = (len(material_b) if arm_a != NATIVE else
+                               suffix_count + 2 + (arm_b not in TWO_P_RETURN_ARMS))
             require(len(shared) == expected_shared, "unexpected shared material count")
             for identity in shared:
                 # Each manifest validates basis, payload, source, target and
@@ -615,8 +625,111 @@ def audit_campaign(report):
             for (a, b), pairs in comparisons.items()
         }
         evidence["process_position_counts"] = positions
+        evidence["mixed_phase_outside_timing"] = audit_mixed_phases(report["key_blocks"][0], n, log_slots)
     evidence["worker_metrics"] = metrics
     return evidence
+
+
+def integer_norm(value, modulus):
+    require(isinstance(value, str) and value.isdigit(), "missing exact integer phase norm")
+    result = int(value)
+    require(result <= modulus // 2 and str(result) == value, "noncanonical centered phase norm")
+    return result
+
+
+def audit_mixed_phases(block, n, log_slots):
+    worker, = (w for w in block["workers_in_execution_order"] if w["arm"] in MIXED_ARMS)
+    projection_cycles = worker["samples"][0]["cycles"]
+    phases = block["mixed_phase_outside_timing"]
+    require(len(phases) == len(projection_cycles) == 2, "missing mixed phase diagnostics")
+    gals = trace_galois_sequence(n, log_slots)
+    modulus = math.prod(Q)
+    for cycle_index, (cycle, phase) in enumerate(zip(projection_cycles, phases, strict=True), 1):
+        require(phase["cycle"] == cycle_index and phase["input_sha256"] == cycle["pre_drop_input_sha256"]
+                and phase["projection_sha256"] == cycle["projected_output_sha256"]
+                and valid_hash(phase["final_trace_ciphertext_sha256"]), "phase diagnostics lost the output chain")
+        integer_norm(phase["input_phase_residual_linf_q0"], Q[0])
+        integer_norm(phase["bridge_phase_residual_linf_q0"], Q[0])
+        integer_norm(phase["return_phase_residual_linf_q"], modulus)
+        return_norm = integer_norm(phase["normalized_return_residual_linf_q"], modulus)
+        combined_norm, trace_norm = return_norm, 0
+        require([step["galois"] for step in phase["steps"]] == gals, "wrong observed phase order")
+        for index, step in enumerate(phase["steps"]):
+            kind = "native" if index == 0 else "grouped"
+            require(step["key_id"] == f"{kind}-{gals[index]}" and step["key_id"] in worker["loaded_key_ids"],
+                    "phase observations name a different execution key")
+            local = integer_norm(step["local_residual_linf"], modulus)
+            next_trace = integer_norm(step["trace_only_residual_linf"], modulus)
+            next_return = integer_norm(step["propagated_return_residual_linf"], modulus)
+            next_combined = integer_norm(step["residual_with_return_linf"], modulus)
+            require(next_trace <= 2 * trace_norm + local and next_return <= 2 * return_norm
+                    and next_combined <= 2 * combined_norm + local
+                    and abs(next_trace - next_return) <= next_combined <= next_trace + next_return,
+                    "mixed phase scalar norms violate a necessary composition bound")
+            trace_norm, return_norm, combined_norm = next_trace, next_return, next_combined
+    return phases
+
+
+def audit_schedule_oracle(path, source):
+    """Check both exhaustive tables from independent geometry and byte formulas."""
+    raw = source.read_bytes()
+    report, oracle = json.loads(raw), json.loads(path.read_bytes())
+    require(oracle["schema"] == "mollu-trace-schedule-oracle/v1"
+            and oracle["source_artifact_sha256"] == sha256(raw).hexdigest()
+            and oracle["source_key_draw"] == 0 and oracle["n"] == N, "unexpected oracle source")
+    audit_campaign(report)
+    block = report["key_blocks"][0]
+    receipts = {k["id"]: {name: value for name, value in k.items() if not name.endswith("_ns")}
+                for m in block["manifests_in_execution_order"] for k in m["keys"]}
+    require(oracle["key_receipts"] == receipts and oracle["q_and_p"] == expected_bases(),
+            "oracle receipt or exact basis mismatch")
+    gals = trace_galois_sequence()
+    fixed = {f"native-{g}" for g in suffix_key_uses()} | {"bridge", "relin"}
+    require(oracle["resident_besides_return"] == sorted(fixed)
+            and oracle["choices_native_grouped_by_step"] == [[f"native-{g}", f"grouped-{g}"] for g in gals],
+            "oracle uses the wrong suffix closure or Trace order")
+    mib = 1 << 20
+    require(oracle["ten_percent_threshold_against_actual_native_p0_bytes"] == 9 * 3988 * mib // 10,
+            "wrong material payload threshold")
+    checked = {}
+    for basis, is_two in (("full-q-p0", 0), ("full-q-p0p1", 1)):
+        table = oracle["by_return_basis"][basis]
+        records = table["schedules"]
+        require(table["count"] == len(records) == 128 and table["return_key"] == f"return-{basis}",
+                "incomplete finite catalog")
+        for record, bits in zip(records, product((0, 1), repeat=7), strict=True):
+            label = "".join(map(str, bits))
+            selections = [f'{"grouped" if bit else "native"}-{g}' for bit, g in zip(bits, gals, strict=True)]
+            union = sorted(fixed | set(selections) | {table["return_key"]})
+            count = sum(bits)
+            grouped_weight = sum(1 << (6 - i) for i, bit in enumerate(bits) if bit)
+            expectations = {
+                "schedule": label,
+                "trace_keys": selections,
+                "resident_union": union,
+                "coefficient_bytes": (3988 - 20 * (count - bits[0]) + 133 * bits[0]) * mib + is_two * mib // 2,
+                "serialized_bytes_from_source_receipts": sum(receipts[k]["serialized_bytes"] for k in union),
+                "trace_limb_transforms_per_cycle": 2513 - 55 * count,
+                "trace_gadget_coeff_multiplications_per_cycle": 2 * N * (7 * 306 - 40 * count),
+                "trace_logical_key_bytes_per_cycle": (7 * 153 - 20 * count) * mib,
+                "explicit_grouped_trace_scratch_bytes": 193 * LIMB_BYTES if count else 0,
+                "conditional_local_error_weights": {"native": 127 - grouped_weight, "grouped": grouped_weight},
+                "precision": "no uniform certificate",
+            }
+            require(record["structurally_eligible"] is True and all(record[x] == value for x, value in expectations.items()),
+                    f"{basis} / {label}: independently calculated schedule fields disagree")
+        volumes = [point["coefficient_bytes"] for point in records]
+        ordered_min = [point["schedule"] for point in records if point["coefficient_bytes"] == min(volumes)]
+        require(ordered_min == ["0111111"] and table["exhaustive_minimum_payload_schedule"] == ordered_min[0]
+                and table["resident_union_marginal_plan"] == ordered_min[0]
+                and table["trace_only_key_bytes_minimum"] == "1111111"
+                and table["payload_and_transform_frontier"] == ["0111111", "1111111"]
+                and table["any_meets_ten_percent_payload_target"] is False,
+                "oracle decisions disagree with exact finite comparison")
+        checked[basis] = {"schedules_checked": len(records), "minimum_schedule": ordered_min[0],
+                          "minimum_coefficient_bytes": min(volumes),
+                          "payload_transform_frontier": table["payload_and_transform_frontier"]}
+    return checked
 
 
 def comparison_summary(a, b, data):
@@ -689,13 +802,18 @@ def main():
     parser.add_argument("--layout", type=Path, help="replay a full-ring Trace layout pilot")
     parser.add_argument("--campaign", type=Path, help="replay a measured full-pipeline artifact")
     parser.add_argument("--window", type=Path, help="match a qualifying sampled CPU window to the campaign")
+    parser.add_argument("--small-mixed", type=Path, help="check the small seven-step correctness receipt")
+    parser.add_argument("--schedule-oracle", type=Path, help="check all exact schedule rows")
+    parser.add_argument("--schedule-source", type=Path,
+                        default=Path("benchmarks/batch-015-pipeline-build-overlap-m1-max.json"),
+                        help="source key receipts for the exact oracle")
     parser.add_argument("--diagnostic", type=Path, action="append", default=[],
                         help="replay a functionally complete campaign excluded for resource contention")
     args = parser.parse_args()
     if args.window and not args.campaign:
         parser.error("--window requires --campaign")
-    if not (args.geometry or args.layout or args.campaign or args.diagnostic):
-        parser.error("specify --geometry, --layout, --campaign, or --diagnostic")
+    if not (args.geometry or args.layout or args.campaign or args.diagnostic or args.small_mixed or args.schedule_oracle):
+        parser.error("specify --geometry, --layout, --campaign, --diagnostic, --small-mixed, or --schedule-oracle")
     evidence = {}
     if args.geometry:
         evidence["geometry"] = geometry()
@@ -716,6 +834,21 @@ def main():
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],
                 "campaign layout differs from pilot selection")
+    if args.schedule_oracle:
+        evidence["validated_schedule_oracle"] = audit_schedule_oracle(args.schedule_oracle, args.schedule_source)
+    if args.small_mixed:
+        small = json.loads(args.small_mixed.read_bytes())
+        metrics = audit_campaign(small, small_mixed=True)
+        evidence["small_mixed_correctness_only"] = {
+            "compiled_source_revision": metrics["compiled_source_revision"],
+            "worker_metrics": {
+                arm: {field: values[field] for field in MEMORY_FIELDS + (
+                    "cycle_max_errors", "cycle_median_rms_errors", "cycle_max_imaginary_errors"
+                )} for arm, values in metrics["worker_metrics"].items()
+            },
+            "mixed_phase_outside_timing": metrics["mixed_phase_outside_timing"],
+            "timing_eligibility": "ineligible",
+        }
     if args.diagnostic:
         evidence["diagnostic_only_due_to_cpu_contention"] = {
             item.name: audit_campaign(json.loads(item.read_text())) for item in args.diagnostic

@@ -127,6 +127,31 @@ class CampaignReviewTest(unittest.TestCase):
                         cycle.update(pre_drop_input_sha256=source_hash, projected_output_sha256=target)
                         source_hash = target
                 block["workers_in_execution_order"].append(worker)
+                if arm == review.ONE_P_MIXED and draw == 0:
+                    block["mixed_phase_outside_timing"] = [
+                        {
+                            "cycle": i + 1,
+                            "input_sha256": cycle["pre_drop_input_sha256"],
+                            "projection_sha256": cycle["projected_output_sha256"],
+                            "final_trace_ciphertext_sha256": digest(f"synthetic-trace:{i}"),
+                            "input_phase_residual_linf_q0": "0",
+                            "bridge_phase_residual_linf_q0": "0",
+                            "return_phase_residual_linf_q": "0",
+                            "normalized_return_residual_linf_q": "0",
+                            "steps": [
+                                {
+                                    "galois": g,
+                                    "key_id": f'{"native" if step == 0 else "grouped"}-{g}',
+                                    "local_residual_linf": "0",
+                                    "trace_only_residual_linf": "0",
+                                    "propagated_return_residual_linf": "0",
+                                    "residual_with_return_linf": "0",
+                                }
+                                for step, g in enumerate(review.trace_galois_sequence())
+                            ],
+                        }
+                        for i, cycle in enumerate(worker["samples"][0]["cycles"])
+                    ]
         evidence = review.audit_campaign(report)
         self.assertEqual(evidence["process_position_counts"], {
             review.NATIVE: [2, 0, 2], review.ONE_P_GROUPED: [1, 2, 1], review.ONE_P_MIXED: [1, 2, 1],

@@ -143,3 +143,29 @@ complete result gives no general novelty or security claim.
 [Interval encoding §2.2](https://eprint.iacr.org/2026/485) ·
 [GL](https://eprint.iacr.org/2025/1935) ·
 [Coefficient comparison](decisions/batches-042-044.md)
+
+## Batches 045–046 clean encrypted continuation
+
+Gentry–Lee §§3.3–3.4 give the base-ring trace and reciprocal
+product construction. HERMES uses dimension exchange for ring
+packing. MOAI §3 gives a column-packed encrypted linear algebra
+baseline. These are direct precedents for separating base-secret
+dimension from physical layout and for applying direct feature
+contractions. Batch 045 checks a clean phase through a second
+square and measures direct contraction against both materialized
+paths on fresh base-ring rows.
+[Gentry–Lee](https://opencryptology.org/2025/1935/versions/20260428T172000Z.pdf) ·
+[HERMES](https://eprint.iacr.org/2023/1244) ·
+[MOAI](https://opencryptology.org/2025/991/versions/20250607T061600Z.pdf) ·
+[Contraction decision](decisions/batch-045.md)
+
+CryptoNets establishes polynomial digit inference and batching
+across input columns. Kim and Song give the real-vector CKKS
+representation. Batch 046 compares the joint output envelope of
+one distinct trained integer graph with a real CI-CKKS control
+that passes its sampled release gate. Both paths use established
+encryption and switching primitives. The observed latency and
+serialized bank differences apply to those measured profiles.
+[CryptoNets](https://proceedings.mlr.press/v48/gilad-bachrach16.html) ·
+[CI-CKKS](https://eprint.iacr.org/2018/952) ·
+[Two-stage decision](decisions/batch-046.md)

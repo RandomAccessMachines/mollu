@@ -483,6 +483,17 @@ Mollu.SparseReturnLowering.lower_integer_phase {n : ℕ} (P Q : ℤ) (u₀ u₁ 
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k
+Mollu.TraceContinuation.contract_square_phase.{u_1, u_2} {R : Type u_1} {J : Type u_2} [CommRing R] [Fintype J]
+  (body mask linear quadratic : J → R) (bias s : R) :
+  bias + ∑ j : J, (linear j * body j + quadratic j * body j ^ 2) +
+        (∑ j : J, (linear j * mask j + 2 * quadratic j * body j * mask j)) * s +
+      (∑ j : J, quadratic j * mask j ^ 2) * s ^ 2 =
+    bias + ∑ j : J, (linear j * (body j + mask j * s) + quadratic j * (body j + mask j * s) ^ 2)
+Mollu.TraceContinuation.full_secret_projection.{u_1} {A : Type u_1} [Monoid A] (project : A → A)
+  (unital : project 1 = 1) (commutes : ∀ (a s : A), project (a * s) = project a * s) (a : A) : project a = a
+Mollu.TraceContinuation.project_phase.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {J : Type u_3} [CommRing R]
+  [AddCommMonoid A] [Module R A] [Fintype J] (project : A →ₗ[R] R) (s : R) (power : J → ℕ) (coeff : J → A) :
+  project (∑ j : J, s ^ power j • coeff j) = ∑ j : J, s ^ power j * project (coeff j)
 Mollu.TraceExact.centered_representative_unique (p a b : ℤ) (pos : 0 < p) (a_lower : -p < 2 * a) (a_upper : 2 * a < p)
   (b_lower : -p < 2 * b) (b_upper : 2 * b < p) (same : p ∣ a - b) : a = b
 Mollu.TraceExact.lower_phase.{u_1} {R : Type u_1} [CommRing R] (p : Rˣ) (u₀ u₁ ρ₀ ρ₁ s v e : R)

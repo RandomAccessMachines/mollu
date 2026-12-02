@@ -1,0 +1,141 @@
+{
+  "feature_sets": 1,
+  "fixture_scope": "24 held-out plus 20 hidden extrema",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "goos": "darwin",
+  "model_sha256": "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab",
+  "profiles": [
+    {
+      "degree": 8192,
+      "failed": null,
+      "first_rotation_digit_bits": 0,
+      "hidden_level": 1,
+      "input_log_scale": 0,
+      "joint_output": false,
+      "key_bank_bytes": 7342262,
+      "log2_qp": 200.00000001079098,
+      "maximum_hidden_raw_error": 0,
+      "maximum_output_raw_error": 0,
+      "name": "bgv-200-two-drops",
+      "output_level": 0,
+      "p": [
+        17592186175489
+      ],
+      "pass": true,
+      "plaintext_modulus": 188417,
+      "q": [
+        4503599627763713,
+        4503599627796481,
+        4503599626682369
+      ],
+      "scale_invariant_tensor": true
+    },
+    {
+      "degree": 8192,
+      "failed": null,
+      "first_rotation_digit_bits": 0,
+      "hidden_level": 1,
+      "input_log_scale": 0,
+      "joint_output": false,
+      "key_bank_bytes": 7342262,
+      "log2_qp": 211.00000000075974,
+      "maximum_hidden_raw_error": 0,
+      "maximum_output_raw_error": 0,
+      "name": "bgv-211-standard-two-drops",
+      "output_level": 0,
+      "p": [
+        70368744210433
+      ],
+      "pass": true,
+      "plaintext_modulus": 188417,
+      "q": [
+        36028797019389953,
+        36028797019488257,
+        36028797020209153
+      ],
+      "scale_invariant_tensor": false
+    },
+    {
+      "degree": 8192,
+      "failed": [
+        {
+          "case_index": 42,
+          "failure": "final gate"
+        }
+      ],
+      "first_rotation_digit_bits": 0,
+      "hidden_level": 1,
+      "input_log_scale": 28,
+      "joint_output": false,
+      "key_bank_bytes": 7342262,
+      "log2_qp": 212.0000000107339,
+      "maximum_hidden_raw_error": 0.0003789294059277637,
+      "maximum_output_raw_error": 0.3359639362170128,
+      "name": "ci-ckks-212-balanced-phase",
+      "output_level": 0,
+      "p": [
+        72057594037338113
+      ],
+      "pass": false,
+      "plaintext_modulus": 0,
+      "q": [
+        72057594038321153,
+        72057594037370881,
+        17592186175489
+      ],
+      "scale_invariant_tensor": false
+    },
+    {
+      "degree": 8192,
+      "failed": null,
+      "first_rotation_digit_bits": 0,
+      "hidden_level": 1,
+      "input_log_scale": 28,
+      "joint_output": false,
+      "key_bank_bytes": 7342262,
+      "log2_qp": 213.00000002151359,
+      "maximum_hidden_raw_error": 0.00035468961540097155,
+      "maximum_output_raw_error": 0.12394533323822543,
+      "name": "ci-ckks-213-wide-hidden",
+      "output_level": 0,
+      "p": [
+        72057594038321153
+      ],
+      "pass": true,
+      "plaintext_modulus": 0,
+      "q": [
+        288230376152137729,
+        288230376152727553,
+        2199023288321
+      ],
+      "scale_invariant_tensor": false
+    },
+    {
+      "degree": 8192,
+      "failed": null,
+      "first_rotation_digit_bits": 32,
+      "hidden_level": 1,
+      "input_log_scale": 30,
+      "joint_output": false,
+      "key_bank_bytes": 12061910,
+      "log2_qp": 205.99999988188492,
+      "maximum_hidden_raw_error": 0.00008064625392378844,
+      "maximum_output_raw_error": 0.06040843980372301,
+      "name": "ci-ckks-206-split-rotation",
+      "output_level": 0,
+      "p": [
+        4398046150657
+      ],
+      "pass": true,
+      "plaintext_modulus": 0,
+      "q": [
+        72057594038321153,
+        72057594037370881,
+        4503599627763713
+      ],
+      "scale_invariant_tensor": false
+    }
+  ],
+  "schema": "mollu/batch-046-two-stage-screen/v1"
+}

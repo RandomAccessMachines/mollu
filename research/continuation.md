@@ -1,4 +1,25 @@
-# Resume Mollu after Batch 044
+# Resume Mollu after Batch 046
+
+Base-secret projection clears the encrypted next-square boundary.
+Direct contraction gives identical coefficients and avoids the
+materialized transforms. The trained two-stage joint-output BGV
+profile at width eight shows 14.9–15.5% lower paired median complete
+time and 39.1% less serialized evaluation material across two
+diagnostic cohorts than the passing split CI-CKKS profile. Both
+send the same ciphertext bytes. With the control's exact modulus
+basis, BGV fails every final gate despite exact hidden scores.
+Security and uniform ciphertext precision remain open.
+[Contraction decision](decisions/batch-045.md) ·
+[Two-stage decision](decisions/batch-046.md)
+
+The next test uses true scalar public weights at high query
+occupancy in both schemes. The frozen weights use 62 of the
+64 input columns and square only 24. Charge those input
+columns and all ten output ciphertexts in each direct arm.
+Compare the direct scalar graph with the strongest measured slot
+layouts. Determine whether removing the rotation decomposition
+preserves the bank and time advantage, and test the same exact
+modulus basis where possible.
 
 The one-query trained classifier has a rotation-free coefficient
 path and zero evaluation keys in both schemes. Centered BGV at
@@ -12,12 +33,10 @@ ties on wire size and shows no consistent speed gain.
 [Independent review](reviews/batches-042-044.md)
 
 The unused output coefficients inject a large deterministic error
-if the output is squared directly. The next research question is
-whether projecting a contraction axis in a base-secret extension
-can preserve clean encrypted scores at an affordable cost. Compare
-the full two-stage workload against strong packed CKKS, including
-the base secret dimension and effective number of exposed samples.
-The terminal release does not resolve the broader goal.
+if the output is squared directly. Batch 045 resolves that phase
+obstruction for a base-ring secret and prices the projection at the
+base secret dimension. The terminal and two-stage experiments leave
+general FHE and the broader inference goal open.
 
 The trained digit classifier preserves its 1,670/1,797 held-out
 accuracy under exact integer inference. Its same-packing BGV and

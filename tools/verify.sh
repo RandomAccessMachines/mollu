@@ -126,6 +126,17 @@ python3 -m experiments.centered_digits --verify benchmarks/batch-040-centered-di
 python3 -m experiments.joint_score_basis | diff - benchmarks/batch-041-joint-digits-basis.json
 python3 -m experiments.coefficient_digits | diff - benchmarks/batch-043-coefficient-exact.json
 python3 -m experiments.coefficient_precision | diff - benchmarks/batch-044-uniform-coefficient-precision.json
+python3 -m experiments.traced_continuation | diff - benchmarks/batch-045-traced-continuation-exact.json
+python3 -m experiments.two_stage_digits
+python3 -m experiments.two_stage_joint_basis
+python3 -m experiments.two_stage_holdout
+python3 -m experiments.two_stage_compare \
+  benchmarks/batch-046-matched-bank-m1max.json \
+  benchmarks/batch-046-alternate-m1max.json \
+  benchmarks/batch-046-joint-ci-ckks-206-split-rotation-m1max.json \
+  benchmarks/batch-046-joint-ci-ckks-213-two-split-m1max.json \
+  benchmarks/batch-046-fresh-holdout-m1max.json \
+  | diff - benchmarks/batch-046-comparison.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

@@ -1,5 +1,5 @@
 {
-  "batch": "044",
+  "batch": "046",
   "candidates": [
     {
       "id": "FHE-001",
@@ -2011,6 +2011,58 @@
       "outcome": {"class": "B", "scope": "Faster and smaller measured terminal pipeline under one uniform output contract."},
       "decision": "Keep the uniform result and the sampled tie. Require a usable encrypted continuation to claim broader relevance.",
       "next": "Evaluate a traced extension phase that projects clean retained scores under a base-ring key, then price running a second encrypted nonlinear stage."
+    },
+    {
+      "id": "FHE-032",
+      "title": "Direct reciprocal contraction under a base-ring secret",
+      "origin": "Batch 045 tests the clean nonterminal phase after the Batch 043 next-square obstruction",
+      "prior_art": ["Gentry–Lee, ePrint 2025/1935", "HERMES, ePrint 2023/1244", "MOAI, ePrint 2025/991"],
+      "novelty": "Specializes established reciprocal trace and direct contractions to a scalar learned quadratic output. The main result is a measured rejection of materialization at a specific boundary.",
+      "hypothesis": "A base-ring secret permits projection of a clean degree-two score before another square, with direct contraction eliminating materialized extension transforms.",
+      "construction": "Pair reciprocal extension coefficients, project grade zero or directly contract the weighted coefficient rows in the base NTT domain. Carry a degree-four phase through the next square.",
+      "specification": "research/batches/045-traced-continuation.md",
+      "manuscript": "research/decisions/batch-045.md",
+      "formal": ["Mollu/TraceContinuation.lean"],
+      "theorems": ["Mollu.TraceContinuation.project_phase", "Mollu.TraceContinuation.contract_square_phase", "Mollu.TraceContinuation.full_secret_projection"],
+      "assumptions": ["ALG-26"],
+      "expected_correctness": "Exact quotient-ring agreement through a subsequent base-ring square, with scoped Lean phase identities and separate executable negacyclic checks.",
+      "complexity": "Direct evaluates the projected weighted sum in base NTT form. Materialized projections use larger transform domains even after replacing inverse transforms by matched root averaging.",
+      "memory": "Direct scratch 131,072 coefficient bytes versus 1,900,544 or 7,405,568 before root-table overhead in the tested extension arms. Their input and final ciphertext serializers match at each width.",
+      "weaknesses": ["A full-extension secret fails the coefficient projection commute condition.", "The measured boundary begins with base rows and compares a kernel rather than full inference.", "The effective secret dimension stays at the base ring and exposure scales with the row count."],
+      "counterexamples": ["benchmarks/batch-045-traced-continuation-exact.json"],
+      "implementation": ["experiments/traced_continuation.py", "experiments/quantized/traced_continuation_test.go"],
+      "benchmarks": ["benchmarks/batch-045-traced-continuation-m1max.json"],
+      "review": "research/reviews/batch-045-traced-continuation.md",
+      "status": {"phase": "Three Lean results and exact replay", "materialized_execution": "Loses to direct at both tested widths", "cpu_scope": "Diagnostic kernel only"},
+      "outcome": {"class": "D", "scope": "Clean continuation verified and faster direct representation selected for fresh base rows."},
+      "decision": "Carry the direct contraction into a trained two-stage comparison. Avoid materializing the extension at this boundary.",
+      "next": "Test both nonlinear stages with real CI-CKKS and exact BGV feature blocking."
+    },
+    {
+      "id": "FHE-033",
+      "title": "Joint output basis restores full-slot two-stage integer inference",
+      "origin": "Batch 046 evaluates a frozen quartic two-stage classifier with a learned exact output basis",
+      "prior_art": ["CryptoNets, ICML 2016", "Kim–Song CI-CKKS, ePrint 2018/952", "MOAI, ePrint 2025/991"],
+      "novelty": "Uses exact input-domain affine relaxation of the fitted second head and a joint score range to reach a lower fully batching prime. The constituent arithmetic and slot reductions are established techniques.",
+      "hypothesis": "The smaller fully batching exact basis can remove one source ciphertext in width-eight two-stage inference and beat a passing optimized real CKKS control on both time and key-bank footprint.",
+      "construction": "Quantize four symbols publicly, compile two learned square stages and use weighted slot reductions with at most one relinearization at each merged layer. Center the hidden and terminal words. Keep the first nine outputs and the total to restore all ten at the requester.",
+      "specification": "research/batches/046-learned-two-stage.md",
+      "manuscript": "research/decisions/batch-046.md",
+      "formal": ["Mollu/TraceContinuation.lean", "Mollu/ScoreBasis.lean"],
+      "theorems": ["Mollu.TraceContinuation.contract_square_phase", "Mollu.ScoreBasis.recoverLast_of_total"],
+      "assumptions": ["ALG-24", "NUM-10"],
+      "expected_correctness": "Exact frozen model fixture replay and two-stage sampled agreement for the named passing profiles. Independent clear certificate proves the centered word range but leaves uniform backend noise open.",
+      "complexity": "At one feature set, execute two encrypted nonlinearities and two reductions. CKKS split rotation uses more digit rows for first-stage precision. BGV and CKKS both use three input limbs and return one.",
+      "memory": "At width eight the passing exact candidate serializes 7,342,262 B of keys versus 12,061,910 B for split CI. Both serialize 524,956 B of ciphertexts per batch.",
+      "weaknesses": ["Same-modulus BGV fails all final gate cases.", "The latency and key-bank advantage depends on the comparator's sampled precision strategy and full-slot basis.", "This compares one trained digit model on a diagnostic CPU host without a verified equal security claim."],
+      "counterexamples": ["benchmarks/batch-046-matched-moduli-screen-m1max.json", "benchmarks/batch-046-joint-ci-ckks-213-two-split-m1max.json"],
+      "implementation": ["experiments/two_stage_digits.py", "experiments/two_stage_joint_basis.py", "experiments/two_stage_holdout.py", "experiments/two_stage_compare.py", "experiments/quantized/two_stage_digits_test.go", "experiments/quantized/two_stage_ckks_test.go"],
+      "benchmarks": ["benchmarks/batch-046-learned-two-stage-model.json", "benchmarks/batch-046-joint-output-basis.json", "benchmarks/batch-046-fresh-holdout.json", "benchmarks/batch-046-joint-ci-ckks-206-split-rotation-m1max.json", "benchmarks/batch-046-fresh-holdout-m1max.json", "benchmarks/batch-046-comparison.json"],
+      "review": "research/reviews/batch-046-two-stage-independent.md",
+      "status": {"model": "1612 of 1797 test predictions correct; genuinely quartic", "matched_moduli": "Final gate fails for exact BGV", "two_stage_joint_comparison": "Scoped complete latency and serialized bank advantage replicated on 32 fresh archived test images", "uniform_precision_and_joint_security": "Open"},
+      "outcome": {"class": "B", "scope": "Faster prepared execution with smaller provisioned bank at one two-stage learned inference contract."},
+      "decision": "Keep both the scoped observed advantage and same-modulus negative. Continue to higher occupancy and stronger profile-matched comparison.",
+      "next": "Evaluate true scalar public-weight columns for both schemes, with actual transport and reusable-state costs."
     }
   ],
   "batches": [
@@ -2057,6 +2109,8 @@
     "041",
     "042",
     "043",
-    "044"
+    "044",
+    "045",
+    "046"
   ]
 }

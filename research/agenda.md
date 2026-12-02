@@ -11,15 +11,20 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test a base-secret extension that projects unwanted coefficient
-terms before a second encrypted nonlinear stage. Start from the
-exact next-square failure, then compare a traced extension with an
-optimized packed CKKS second stage. Charge the full extension,
-its base-ring sample exposure and phase degree growth. Include a
-direct feature-column contraction that computes the same projection
-without materializing the extension. Retain the
-same input and output contract for both architectures and stop the
-branch if the restored layout costs more than the work it removes.
+Direct contraction supersedes the materialized base-secret
+extension at the fresh base-row boundary. The trained two-stage
+classifier then shows a scoped latency and evaluation-bank advantage
+against split real CKKS. The equal-modulus BGV control fails the
+final accuracy gate. [Batch 045](decisions/batch-045.md) ·
+[Batch 046](decisions/batch-046.md)
+
+Test true scalar-weight feature columns at high query occupancy
+in both schemes. Removing feature rotations also removes the
+split keys that account for the current bank difference. Count
+the 62 used input columns, ten response columns, reusable state
+and both nonlinear stages. Keep the width-optimized slot pipelines as
+crossovers. Choose precision profiles against the same model
+and exact output contract before measuring them.
 [Continuation](continuation.md)
 
 ## Discovery tracks

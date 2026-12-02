@@ -236,6 +236,16 @@
       "scope": "Uniform terminal selected-coefficient precision under bounded fresh phase error",
       "statement": "The requester has integer pixels in [0,16], exact encoding at the specified scales, and realized fresh symmetric phase error with each coefficient in [-19,19]. Masks are exactly realized in the declared arithmetic, including centered inverse-T BGV lifts. Known exact score intervals, positive scales, strict Q centering and the provided modulus transcript are required.",
       "status": "Integer norm bounds, explicit one-limb approximate precision witness, and executable phase correspondence checks. Concrete security, generalized circuits, and full backend refinement remain open."
+    },
+    "ALG-26": {
+      "scope": "Reciprocal feature contraction and projection under a base-ring secret",
+      "statement": "The grade-zero projector is linear over the base ring, the secret belongs to that ring, and reciprocal exponents differ by less than the extension width. Root averaging additionally uses a correctly matched root fiber and invertible width. All relevant plaintext and ciphertext terms must share the correct scale.",
+      "status": "Lean verifies the base-linear phase and direct weighted square identities. Exact finite and Go checks compare both extension projection paths bitwise and verify one further raw square. Full-extension secret projection fails on an explicit witness. Exposed samples are counted at the base dimension."
+    },
+    "NUM-10": {
+      "scope": "Sampled two-stage integer-model inference and matched raw-score release",
+      "statement": "Both circuits receive the same frozen public quantizer, trained weights and hidden centers. The declared layout keeps feature and query lanes disjoint and uses hidden-index-zero output lanes. Exact BGV is conditional on the fitted centered score radius and valid modulus, scaling and key switches. CI-CKKS absolute errors are sampled at the raw hidden and final coordinates. Release uses one requester and the public model.",
+      "status": "Exact model archive, degree-four witness and hidden extrema verified. CPU gate outcomes and cost depend on the named profiles. No uniform backend noise proof or full security equivalence is claimed."
     }
   }
 }

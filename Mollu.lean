@@ -33,3 +33,4 @@ import Mollu.ParityProjection
 import Mollu.SignedActivation
 import Mollu.ScoreBasis
 import Mollu.ProgressionPacking
+import Mollu.TraceContinuation

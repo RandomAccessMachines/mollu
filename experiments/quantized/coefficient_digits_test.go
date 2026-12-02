@@ -188,10 +188,10 @@ func newCoefficientDigitsLift(t *testing.T, base ckks.Parameters, f centeredDigi
 // Lift small signed integers directly into the ciphertext basis. The
 // canonical coefficient encoder first takes the unsigned residue mod T.
 func coefficientDigitsEmbed(r *ring.Ring, values []int64, destination ring.Poly) error {
-	if len(values) > r.N() {
-		return fmt.Errorf("coefficient input exceeds the ring degree")
+	if len(values) > r.N() || destination.N() != r.N() || destination.Level() != r.Level() {
+		return fmt.Errorf("coefficient operation has incompatible degree or level")
 	}
-	for level, subring := range r.SubRings {
+	for level, subring := range r.SubRings[:r.Level()+1] {
 		q := int64(subring.Modulus)
 		for i, value := range values {
 			if value <= -q || value >= q {

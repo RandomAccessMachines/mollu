@@ -1,0 +1,96 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "c4460f2c-923a-4628-b921-ee1a5d95130d",
+  "protocol": "mollu-batch015-confirmation/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "confirmation",
+    "layout": "indexed",
+    "log_n": 15,
+    "log_slots": 7,
+    "draws": 4,
+    "timed_inputs": 2,
+    "gomaxprocs": 2,
+    "gomemlimit": "6800MiB",
+    "gogc": "100"
+  },
+  "configuration_sha256": "5b75855b557a4d2fe28e662f42c9b23ce3449298c5da56d1e78f60cc73e5554c",
+  "source_revision": "94d72b35d15287a43c151d643ab220252ca21797",
+  "source_dirty": false,
+  "source_tree_sha256": "9964fd69edacaaa3facf8c47db63577be392cbe4e2769656d8ae7d6f28e5bf89",
+  "executable_sha256": "fda0a88ed0927d800e8c5cf78ca3992f89876af73a2f658d8c5802f86081f213",
+  "working_directory": "/Users/leekt/workspace/worktrees/mollu/batch016-confirmation/experiments/ckks",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/b016-confirmation-prepared/ckks.test",
+    "-test.run=^TestMinimalPipelineCampaign$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "6800MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "confirmation",
+    "MOLLU_PIPELINE_LAYOUT": "indexed",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/b016-confirmation/c4460f2c-923a-4628-b921-ee1a5d95130d/campaign.json",
+    "MOLLU_EXECUTION_UUID": "c4460f2c-923a-4628-b921-ee1a5d95130d",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/b016-confirmation/c4460f2c-923a-4628-b921-ee1a5d95130d/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.pyenv/versions/3.12.10/bin:/opt/homebrew/Cellar/pyenv/2.6.10/libexec:/Users/leekt/.pyenv/plugins/python-build/bin:/Users/leekt/.pyenv/plugins/pyenv-virtualenv/bin:/Users/leekt/.pyenv/plugins/pyenv-update/bin:/Users/leekt/.pyenv/plugins/pyenv-installer/bin:/Users/leekt/.pyenv/plugins/pyenv-doctor/bin:/opt/homebrew/Cellar/pyenv/2.6.10/plugins/python-build/bin:/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0kuD0S6:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/b016-confirmation-prepared/ckks.test",
+    "working_directory": "/Users/leekt/workspace/worktrees/mollu/batch016-confirmation/experiments/ckks",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/b016-confirmation-prepared/ckks.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796188731074812000,
+      "monotonic_ns": 422585394220937
+    },
+    "exit": 0,
+    "source_revision": "94d72b35d15287a43c151d643ab220252ca21797",
+    "source_dirty": false,
+    "source_tree_sha256": "9964fd69edacaaa3facf8c47db63577be392cbe4e2769656d8ae7d6f28e5bf89",
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "fda0a88ed0927d800e8c5cf78ca3992f89876af73a2f658d8c5802f86081f213",
+    "ended": {
+      "wall_ns": 1796188732343187000,
+      "monotonic_ns": 422586662590958
+    }
+  },
+  "prepared_sha256": "a08409242fea0e6b415d9fdcccbe64a89a32365bf017c24e795cc75ac7024334",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "a680cc5c-ef56-4f7d-af48-576f108877de",
+    "coordinator": "Mollu lead and Prune FHE workspace wP:p2 through Herdr",
+    "host": "leektui-MacBookPro.local",
+    "start_wall_ns": 1796188801473834000,
+    "end_wall_ns": 1796189521473834000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ],
+    "evidence": "Prune is available from this session, which has no running or queued heavy jobs. The sandbox blocked host process and queue checks, so I couldn\u2019t verify availability across other sessions. Mollu\u2019s notice currently shows no active reservation.\n\nThe earliest candidate is a 12-minute interval from an agreed start after Mollu\u2019s correctness and preparation jobs and any existing Prune jobs finish. Mollu will publish the exact start and end in `/tmp/mollu-prune-fhe-batch016-cpu.txt` and ask separately before any follow-up. This session will hold new benchmarks, test suites, builds, calibration, Sage, lattice estimation, Lean, and nanoda work for either project during the interval. Existing jobs, other sessions, and Prune files were left alone.\n\nThe read-only sandbox blocked writing to `/tmp/mollu-prune-fhe-batch016-prune-ack.txt`. The acknowledgment is recorded here in chat only.\nMollu agents released builds. Mollu host process sweep before launch found no known competing heavy job."
+  },
+  "reservation_sha256": "0ba14f22406395deb1007a0c7e0b047f5db1cc50f14b046ab825469952b0d206"
+}

@@ -22,3 +22,4 @@ import Mollu.SharedScore
 import Mollu.TraceExact
 import Mollu.TracePlanningBound
 import Mollu.SparseReturnLowering
+import Mollu.TraceSchedule

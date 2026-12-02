@@ -1,23 +1,26 @@
 # Next bounded research batches
 
-Batch 015 runs and verifies the two-cycle compact-return deployment
-at 128 complex slots. Independent inspection confirms the layout
-choice and key dependency accounting. Retain the time observations
-as diagnostic while the exclusive CPU gate remains open.
-[Decision record](decisions/batch-015.md) · [Continuation](continuation.md)
+Batch 016 closes the original two-cycle comparison at a measured
+3.73% paired latency reduction, below the frozen target. In the
+shared-return comparison, mixed Trace passes the sampled full-ring
+contract and saves 120 MiB of loaded coefficients. Neither mixed
+timing window qualified. The full-prefix catalog sets an exact
+minimum above the 10% payload target.
+[Decisions](decisions/batch-016.md) · [Continuation](continuation.md)
 
 ## Highest-value discriminating experiment
 
-Repeat the frozen four-block confirmation in an exclusive monitored
-window. Preserve the two-cycle projection, one resident return row,
-indexed layout, paired inputs and independent draws. This will
-decide whether the diagnostic time reduction meets the frozen 5%
-threshold. The full-prefix storage result already has an exact
-explanation. Once the original comparison qualifies, use the shared
-native +128 Galois key for the first Trace step and exact grouped
-switching for the six remaining steps to test a real key-set
-advantage. Gate any consumer-specific prefix trimming separately.
-[Protocol](batches/015-full-pipeline.md) · [Storage restriction](constructions/minimal-refresh-pipeline.md#full-prefix-key-storage-restriction)
+Evaluate consumer-specific Q-prefix capping with a common cap
+policy for the native and mixed baselines. Start from the maximum
+Q level of every actual consumer and compute the compatible key
+union before measuring. Retain key 15873 at full Q wherever Trace
+uses it. Use a suffix-only key to test identical native results
+from the full material and its capped counterpart on every active
+consumer prefix. Check exact key shape, contents and orientation
+and retain both ciphertext cycles. The first gate is a real
+resident union reduction under matched caps. This is a separate
+intervention with its own CPU window, precision and timing rules.
+[Consumer evidence](constructions/mixed-trace.md) · [Level-aware prior art](literature/rns-joint-planning.md)
 
 ## Discovery tracks
 

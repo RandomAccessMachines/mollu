@@ -85,3 +85,22 @@ FPTQuant gives the directly overlapping pre-RoPE query/key and value/output tran
   levels for a separate consumer-based intervention.
   [Hwang, Seo and Song](https://eprint.iacr.org/2023/1328) ·
   [Dependency manifest](../experiments/ckks/minimal_pipeline_keys_test.go)
+
+## Batch 016 mixed Trace
+
+KLSS §4.1 already supports arbitrary unequal RNS digits. Seo–Min
+§§VII–VIII use a shared full-prefix key bank and choose auxiliary
+moduli under a precision objective. ARK uses cross-operation reuse
+to reduce the rotation-key working set. Here the consumer closure
+already includes a full-prefix native rotation. The mixed
+implementation chooses that exact key for the first Trace step and
+removes its grouped counterpart from the deployed union. The lab
+records the measured storage change and the conditional finite
+selection theorem. Novelty beyond this workload-specific result
+remains unestablished. The next consumer-prefix intervention must
+compare matched capped inventories.
+[KLSS](https://eprint.iacr.org/2023/413) ·
+[Seo–Min](https://doi.org/10.1109/ACCESS.2025.3610909) ·
+[ARK §IV](https://arxiv.org/html/2205.00922#S4) ·
+[Level-aware switching](https://eprint.iacr.org/2023/1328) ·
+[Mixed Trace](constructions/mixed-trace.md)

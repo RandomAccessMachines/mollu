@@ -1,0 +1,96 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "c75bd574-d97b-4ba9-8286-75e150c5ff10",
+  "protocol": "mollu-batch016-mixed-one-p/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "mixed-one-p",
+    "layout": "indexed",
+    "log_n": 15,
+    "log_slots": 7,
+    "draws": 4,
+    "timed_inputs": 2,
+    "gomaxprocs": 2,
+    "gomemlimit": "6800MiB",
+    "gogc": "100"
+  },
+  "configuration_sha256": "d7a907126a24043948a6befe00859d4f71948403b4959e32bb6f0f71a6dd51dd",
+  "source_revision": "45b0be77fb1dc6160709369547cb9c79296d18ba",
+  "source_dirty": false,
+  "source_tree_sha256": "1d32652cb7ecd054e3b9149908608efe2fbc8e38143af5ad0de1dc6e3d933cd8",
+  "executable_sha256": "67b13721c421cae6a3e8b0f18dcecc02dd709a733af562c6da43f2a296181462",
+  "working_directory": "/Users/leekt/workspace/prune/mollu/experiments/ckks",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/b016-mixed-prepared/ckks.test",
+    "-test.run=^TestMinimalPipelineCampaign$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "6800MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "mixed-one-p",
+    "MOLLU_PIPELINE_LAYOUT": "indexed",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/b016-followup/c75bd574-d97b-4ba9-8286-75e150c5ff10/campaign.json",
+    "MOLLU_EXECUTION_UUID": "c75bd574-d97b-4ba9-8286-75e150c5ff10",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/b016-followup/c75bd574-d97b-4ba9-8286-75e150c5ff10/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.pyenv/versions/3.12.10/bin:/opt/homebrew/Cellar/pyenv/2.6.10/libexec:/Users/leekt/.pyenv/plugins/python-build/bin:/Users/leekt/.pyenv/plugins/pyenv-virtualenv/bin:/Users/leekt/.pyenv/plugins/pyenv-update/bin:/Users/leekt/.pyenv/plugins/pyenv-installer/bin:/Users/leekt/.pyenv/plugins/pyenv-doctor/bin:/opt/homebrew/Cellar/pyenv/2.6.10/plugins/python-build/bin:/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0kuD0S6:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/b016-mixed-prepared/ckks.test",
+    "working_directory": "/Users/leekt/workspace/prune/mollu/experiments/ckks",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/b016-mixed-prepared/ckks.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796188732661627000,
+      "monotonic_ns": 422586981029978
+    },
+    "exit": 0,
+    "source_revision": "45b0be77fb1dc6160709369547cb9c79296d18ba",
+    "source_dirty": false,
+    "source_tree_sha256": "1d32652cb7ecd054e3b9149908608efe2fbc8e38143af5ad0de1dc6e3d933cd8",
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "67b13721c421cae6a3e8b0f18dcecc02dd709a733af562c6da43f2a296181462",
+    "ended": {
+      "wall_ns": 1796188733242188000,
+      "monotonic_ns": 422587561587999
+    }
+  },
+  "prepared_sha256": "aacfb49b190fb930325e7147a6bd37093091182b83b6644acdee7859eafb826b",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "b61eae2a-b3fc-4f7c-ab55-087a3b8b9a22",
+    "coordinator": "Mollu lead and Prune FHE workspace wP:p2 through Herdr",
+    "host": "leektui-MacBookPro.local",
+    "start_wall_ns": 1796189160000000000,
+    "end_wall_ns": 1796189880000000000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ],
+    "evidence": "Mollu lead, requesting a separate 12-minute cooperative interval for the prebuilt three-arm mixed Trace experiment, with a proposed start of **14:26 KST on December 2** and end of **14:38 KST**. The Batch 016 reservation was released. The exact interval is pending your host-process check and publication.\n\n**Prune is available now for cooperative deferral.** The `prune-fhe` checkout is clean on `main`. I can cover this Codex session and will defer new benchmarks, builds, tests, calibration, Sage and other security estimation, Lean, and nanoda for the interval. Coverage for other sessions is unconfirmed. The sandbox blocked process inspection. I changed no files and interrupted no work.\nMollu verification agents remain idle. Mollu host process sweep before the proposed start found no known heavy work."
+  },
+  "reservation_sha256": "f9c35cd10233a263248d9f4f5d957aecf5ca3b159b0b11a47ec786e2b55dbec8"
+}

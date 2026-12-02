@@ -308,3 +308,41 @@ Mollu.TracePlanningBound.envelope_append (xs ys : List ℚ) :
     2 ^ ys.length * Mollu.TracePlanningBound.envelope xs + Mollu.TracePlanningBound.envelope ys
 Mollu.TracePlanningBound.envelope_mono {xs ys : List ℚ} (h : List.Forall₂ (fun (x1 x2 : ℚ) => x1 ≤ x2) xs ys) :
   Mollu.TracePlanningBound.envelope xs ≤ Mollu.TracePlanningBound.envelope ys
+Mollu.TraceSchedule.canonical_crt_correct (p₀ p₁ a₀ a₁ inv : ℤ) (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (ha₀ : 0 ≤ a₀ ∧ a₀ < p₀)
+  (ha₁ : 0 ≤ a₁ ∧ a₁ < p₁) (hinv : p₀ * inv ≡ 1 [ZMOD p₁]) :
+  have r := Mollu.TraceSchedule.canonicalCRT p₀ p₁ a₀ a₁ inv;
+  0 ≤ r ∧ r < p₀ * p₁ ∧ r ≡ a₀ [ZMOD p₀] ∧ r ≡ a₁ [ZMOD p₁]
+Mollu.TraceSchedule.catalog_complete (schedule : Mollu.TraceSchedule.Schedule) :
+  schedule ∈ Mollu.TraceSchedule.catalog ∧ Mollu.TraceSchedule.catalog.card = 128
+Mollu.TraceSchedule.center_canonical_correct (P r : ℤ) (hP : 0 < P) (odd : P % 2 = 1) (canonical : 0 ≤ r ∧ r < P) :
+  have ρ := Mollu.TraceSchedule.centerCanonical P r;
+  -P < 2 * ρ ∧ 2 * ρ < P ∧ ρ ≡ r [ZMOD P]
+Mollu.TraceSchedule.centered_crt_handoff (p₀ p₁ u inv : ℤ) (hp₀ : 0 < p₀) (hp₁ : 0 < p₁)
+  (coprime : p₀.natAbs.Coprime p₁.natAbs) (hinv : p₀ * inv ≡ 1 [ZMOD p₁]) :
+  Mollu.TraceSchedule.centerCanonical (p₀ * p₁) (Mollu.TraceSchedule.canonicalCRT p₀ p₁ (u % p₀) (u % p₁) inv) =
+    Mollu.TraceSchedule.centeredRemainder (p₀ * p₁) u
+Mollu.TraceSchedule.centered_remainder_correct (P u : ℤ) (hP : 0 < P) (odd : P % 2 = 1) :
+  have ρ := Mollu.TraceSchedule.centeredRemainder P u;
+  -P < 2 * ρ ∧ 2 * ρ < P ∧ P ∣ u - ρ ∧ P * ((u - ρ) / P) = u - ρ
+Mollu.TraceSchedule.select_min_union.{u_1} {Key : Type u_1} [DecidableEq Key] (resident available : Finset Key)
+  (key : Fin 7 → Bool → Key) (bytes : Key → ℕ) :
+  match Mollu.TraceSchedule.select resident available key bytes with
+  | none => ∀ (schedule : Mollu.TraceSchedule.Schedule), ¬Mollu.TraceSchedule.Eligible resident available key schedule
+  | some schedule =>
+    schedule ∈ Mollu.TraceSchedule.catalog ∧
+      Mollu.TraceSchedule.Eligible resident available key schedule ∧
+        ∀ (other : Mollu.TraceSchedule.Schedule),
+          Mollu.TraceSchedule.Eligible resident available key other →
+            Mollu.TraceSchedule.unionCost bytes resident key schedule ≤
+              Mollu.TraceSchedule.unionCost bytes resident key other
+Mollu.TraceSchedule.seven_step_phase.{u_1} {A : Type u_1} [AddCommGroup A] (schedule : Mollu.TraceSchedule.Schedule)
+  (rotated errors : Fin 7 → Bool → Fin 32768 → A) (v u : Fin 32768 → A) :
+  have records := Mollu.TraceSchedule.selectedTraceSteps schedule rotated errors;
+  Mollu.TraceSchedule.LocalPhases v records →
+    Mollu.TraceSchedule.actualRun records v - Mollu.TraceSchedule.idealRun records u =
+      Mollu.TraceSchedule.idealRun records (v - u) + Mollu.TraceSchedule.propagatedLocal records
+Mollu.TraceSchedule.trace_phase_expansion.{u_1} {R : Type u_1} [AddCommGroup R]
+  (records : List (Mollu.TraceSchedule.PhaseStep R)) (v u : R)
+  (localPhase : Mollu.TraceSchedule.LocalPhases v records) :
+  Mollu.TraceSchedule.actualRun records v - Mollu.TraceSchedule.idealRun records u =
+    Mollu.TraceSchedule.idealRun records (v - u) + Mollu.TraceSchedule.propagatedLocal records

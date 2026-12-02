@@ -71,5 +71,18 @@ python3 experiments/replay_batch015_review.py --geometry \
   --diagnostic benchmarks/batch-015-pipeline-overlap-m1-max.json \
   --diagnostic benchmarks/batch-015-pipeline-build-overlap-m1-max.json \
   | diff - benchmarks/batch-015-pipeline-diagnostic-review.json
+lake env lean experiments/ReferenceTraceSchedule.lean
+python3 -m experiments.trace_schedule_oracle | diff - benchmarks/batch-016-trace-schedule-oracle.json
+python3 experiments/replay_batch015_review.py \
+  --schedule-oracle benchmarks/batch-016-trace-schedule-oracle.json \
+  --small-mixed benchmarks/batch-016-mixed-seven-step-small-m1-max.json \
+  | diff - benchmarks/batch-016-independent-receipts.json
+for attempt in batch-016-frozen-confirmation batch-016-mixed-one-p-interference batch-016-mixed-one-p-retry-interference; do
+  bundle="benchmarks/$attempt"
+  gate=--ineligible-window
+  if [[ "$attempt" == batch-016-frozen-confirmation ]]; then gate=--window; fi
+  python3 experiments/replay_batch015_review.py \
+    --campaign "$bundle/campaign.json" "$gate" "$bundle/observer.json" | diff - "$bundle/review.json"
+done
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

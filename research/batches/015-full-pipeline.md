@@ -96,12 +96,10 @@ GOMAXPROCS=2 GOMEMLIMIT=6800MiB MOLLU_PIPELINE_MODE=confirmation \
 
 Two complete executions passed the in-run gates and failed timing
 isolation. A third was terminated when an overlapping estimator
-was identified. Preserve the preregistered source, four blocks,
-layout and output gate for a fresh repeat. From the same source,
-prefix the Go command above with
-`python3 /path/to/mollu/experiments/observe_cpu_window.py /tmp/mollu-b015-window.json`.
-The observer uses process samples every two seconds. Replay the newly
-produced campaign with that window using
-`experiments/replay_batch015_review.py --campaign … --window …`.
-The observer supplements the shared CPU reservation.
-[Actual conflicts and rejected timing windows](../../benchmarks/batch-015-overlap-evidence.txt)
+was identified. These attempts preserve the original diagnostic
+comparison. Batch 016 preserves the numerical contract and replaces
+the legacy observer with a launch-bound harness. Its first
+eligible run closes both frozen targets.
+[Original conflict record](../../benchmarks/batch-015-overlap-evidence.txt) ·
+[Versioned protocol](016-provenance.md) ·
+[Eligible decision](../decisions/batch-016.md#eligible-frozen-comparison)

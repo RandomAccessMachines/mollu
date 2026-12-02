@@ -842,7 +842,8 @@
         "benchmarks/batch-014-trace-plans-m1-max.json",
         "benchmarks/batch-014-trace-transcript.json",
         "benchmarks/batch-015-layout-pilot-m1-max.json",
-        "benchmarks/batch-015-pipeline-diagnostic-review.json"
+        "benchmarks/batch-015-pipeline-diagnostic-review.json",
+        "benchmarks/batch-016-frozen-confirmation/review.json"
       ],
       "review": "research/reviews/batch-015-independent.md",
       "status": {
@@ -880,10 +881,10 @@
         "uniform_complex_certificate": "unresolved",
         "minimal_two_cycle_manifests_and_precision": "tested",
         "full_prefix_loaded_key_reduction": "refuted for the frozen dependency closure and product cap",
-        "exclusive_two_cycle_latency_confirmation": "blocked by concurrent host workloads"
+        "exclusive_two_cycle_latency_confirmation": "eligible, 3.73 percent paired reduction and frozen target missed"
       },
-      "decision": "Keep fixed grouped Trace as an experimental path. Both prepared two-cycle pipelines pass sampled gates. The grouped full-prefix bank is larger, and the observed timings remain diagnostic pending isolation.",
-      "next": "Complete the frozen exclusive four-draw comparison. Then test reusing the retained native Galois key for the first Trace step to eliminate its grouped counterpart.",
+      "decision": "The prepared two-cycle pipelines pass sampled gates. The indexed full-prefix arm is modestly faster on eligible evidence and misses the 5 percent timing target. Its full-prefix loaded key bank is larger.",
+      "next": "Apply consumer-derived Q-prefix capping in an independently compared deployment as defined in the continuation.",
       "outcome": {
         "class": "D with formal cost analysis",
         "scope": "Verified Pareto primitives and CPU gains against matched exact kernels, using known RNS representations."
@@ -1134,7 +1135,8 @@
         "benchmarks/batch-014-sparse-return-lazy-baseline.json",
         "benchmarks/batch-014-sparse-return-lazy-summary.json",
         "benchmarks/batch-014-trace-transcript.json",
-        "benchmarks/batch-015-pipeline-diagnostic-review.json"
+        "benchmarks/batch-015-pipeline-diagnostic-review.json",
+        "benchmarks/batch-016-mixed-one-p-retry-interference/campaign.json"
       ],
       "review": "research/reviews/batch-015-independent.md",
       "status": {
@@ -1144,10 +1146,89 @@
         "fresh_precision_gain": "inconclusive",
         "joint_security": "unresolved",
         "integer_phase_lowering": "formally proved",
-        "prepared_full_pipeline_correspondence": "tested"
+        "prepared_full_pipeline_correspondence": "tested",
+        "realized_one_p_return_shared_in_full_ring": "tested"
       },
       "decision": "Keep aggregate-only deployment. Keep fresh issuance opt-in for cheaper issuance, with no inferred output precision improvement.",
-      "next": "Keep the single-row return in both pipeline comparators and isolate the crossed one-P return. Preserve aggregate-only issuance and analyze its joint error law independently."
+      "next": "Preserve the one-row aggregate and exact return material in both controlled comparators."
+    },
+    {
+      "id": "FHE-016",
+      "title": "Resident-key reuse in mixed Trace",
+      "origin": "The fixed full-prefix suffix already retains native Galois key 15873.",
+      "prior_art": [
+        "KLSS 2023/413 §4.1",
+        "Seo–Min 2025 §§VII–VIII",
+        "Hwang–Seo–Song 2023/1328",
+        "ARK rotation-key reuse"
+      ],
+      "novelty": "A workload-specific scheduling implementation and verified finite comparison using established switching primitives. Novelty priority remains unestablished.",
+      "hypothesis": "A first native step with the retained suffix key and six grouped steps reduces the deployed key union at the same sampled two-cycle contract.",
+      "construction": "Enumerate all seven native/grouped selections over exact compatible realized key receipts. Use native first, then grouped, with the same realized one-P aggregate as both controls.",
+      "specification": "research/batches/016-trace-theorems.md",
+      "manuscript": "research/constructions/mixed-trace.md",
+      "formal": [
+        "Mollu/TraceSchedule.lean"
+      ],
+      "theorems": [
+        "Mollu.TraceSchedule.trace_phase_expansion",
+        "Mollu.TraceSchedule.seven_step_phase",
+        "Mollu.TraceSchedule.catalog_complete",
+        "Mollu.TraceSchedule.select_min_union",
+        "Mollu.TraceSchedule.canonical_crt_correct",
+        "Mollu.TraceSchedule.center_canonical_correct",
+        "Mollu.TraceSchedule.centered_remainder_correct",
+        "Mollu.TraceSchedule.centered_crt_handoff"
+      ],
+      "assumptions": [
+        "ALG-14",
+        "ALG-15",
+        "ALG-16",
+        "EXP-04",
+        "SEC-07"
+      ],
+      "expected_correctness": "The local rotation contracts imply ideal signed Trace plus exact propagated residuals. The exact CRT selection discharges representative and division premises.",
+      "complexity": "128 complete selections per fixed return. The minimum resident union requires 2183 modeled limb transforms per cycle versus 2128 all grouped and 2513 native.",
+      "memory": "The full-ring same-return workers load 3988, 4001 and 3868 MiB of key coefficients in native, all-grouped and mixed. The exact finite minimum is above the 10 percent threshold.",
+      "weaknesses": [
+        "Full-prefix and known consumer closures",
+        "Observed CPU interference in both mixed timing windows",
+        "Uniform precision, joint security, Go refinement and lower-level effects open"
+      ],
+      "counterexamples": [
+        "benchmarks/batch-016-trace-schedule-oracle.json"
+      ],
+      "implementation": [
+        "experiments/trace_schedule_oracle.py",
+        "experiments/ckks/minimal_pipeline_mixed_test.go",
+        "experiments/ckks/trace_schedule_centering_test.go",
+        "experiments/ReferenceTraceSchedule.lean",
+        "experiments/observe_cpu_window.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-016-independent-receipts.json",
+        "benchmarks/batch-016-mixed-seven-step-small-m1-max.json",
+        "benchmarks/batch-016-frozen-confirmation/review.json",
+        "benchmarks/batch-016-mixed-one-p-interference/campaign.json",
+        "benchmarks/batch-016-mixed-one-p-retry-interference/campaign.json"
+      ],
+      "review": "research/reviews/batch-016-independent.md",
+      "status": {
+        "conditional_trace_composition": "formally proved",
+        "catalog_and_union_minimum": "formally proved",
+        "fixed_realized_manifest_oracle": "exhaustive",
+        "centered_crt_arithmetic": "formally proved",
+        "word_and_rns_correspondence": "sampled differential",
+        "same_return_full_ring_correctness": "sampled pass",
+        "mixed_full_ring_correctness_and_loaded_key_payload": "measured",
+        "mixed_material_memory_threshold": "refuted for the full-prefix oracle",
+        "mixed_timing": "ineligible due to observed interference",
+        "uniform_complex_precision": "unresolved",
+        "joint_security": "unresolved",
+        "end_to_end_go_refinement": "unresolved"
+      },
+      "decision": "Keep the mixed schedule as a sampled-correct deployment with 120 MiB less loaded key material than native. Both attempts preserve this result. The full-prefix catalog cannot reach the memory target, and mixed timing remains diagnostic.",
+      "next": "Evaluate consumer-specific Q-prefix key capping in native and mixed deployments with the same cap policy."
     }
   ],
   "batches": [
@@ -1165,6 +1246,7 @@
     "012",
     "013",
     "014",
-    "015"
+    "015",
+    "016"
   ]
 }

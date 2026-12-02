@@ -1,0 +1,4359 @@
+{
+  "schema": "mollu-cpu-observer/v1",
+  "protocol": "mollu-batch016-mixed-one-p/v1",
+  "run_uuid": "4d761803-802d-4a4d-8ea0-b5e635dcb654",
+  "clock_origin": {
+    "wall_ns": 1796189687290414000,
+    "monotonic_ns": 423541606017916
+  },
+  "sample_interval_ns": 2000000000,
+  "maximum_gap_ns": 5000000000,
+  "launch": {
+    "pid": 26255,
+    "parent_pid": 26082,
+    "before": {
+      "wall_ns": 1796189687412461000,
+      "monotonic_ns": 423541728064854
+    },
+    "after": {
+      "wall_ns": 1796189687413930000,
+      "monotonic_ns": 423541729533979
+    }
+  },
+  "exit": {
+    "at": {
+      "wall_ns": 1796190083872719000,
+      "monotonic_ns": 423938186745020
+    },
+    "code": 0
+  },
+  "completion": {
+    "at": {
+      "wall_ns": 1796190083926252000,
+      "monotonic_ns": 423938240278125
+    },
+    "expected_manifest_sha256": "5999fc0a48f7d69e6cf425d1c32a038323581c220d3ee2734ca6116d6afe3e0a",
+    "campaign_sha256": "94b2fcdb6a0999e442b1c8b8642237cf85545369b90686bf9ac4773f00f7fb7f",
+    "stdout_sha256": "c1a3b408ea237e0f5f2a84ebd278c41046b1ce7b4734607a5eaf27d77e3a01ed",
+    "executable_sha256_after": "67b13721c421cae6a3e8b0f18dcecc02dd709a733af562c6da43f2a296181462",
+    "observations_sha256": "9a706098749b5d3a850193dcc5a5e77567607391955198cc6b3d7974efeefd42"
+  },
+  "observer_error": null,
+  "samples": [
+    {
+      "phase": "before_launch",
+      "index": 0,
+      "start": {
+        "wall_ns": 1796189687364889000,
+        "monotonic_ns": 423541680492749
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 1026,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189687412238000,
+        "monotonic_ns": 423541727841354
+      }
+    },
+    {
+      "phase": "running",
+      "index": 1,
+      "start": {
+        "wall_ns": 1796189687414519000,
+        "monotonic_ns": 423541730122145
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189687464364000,
+        "monotonic_ns": 423541779967583
+      }
+    },
+    {
+      "phase": "running",
+      "index": 2,
+      "start": {
+        "wall_ns": 1796189689473596000,
+        "monotonic_ns": 423543789190895
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.5,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189689524091000,
+        "monotonic_ns": 423543839685833
+      }
+    },
+    {
+      "phase": "running",
+      "index": 3,
+      "start": {
+        "wall_ns": 1796189691530829000,
+        "monotonic_ns": 423545846416374
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.3,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189691581914000,
+        "monotonic_ns": 423545897500645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 4,
+      "start": {
+        "wall_ns": 1796189693587560000,
+        "monotonic_ns": 423547903139104
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.3,
+        "program": "ckks.test"
+      },
+      "competing_processes": [
+        {
+          "pid": 1151,
+          "ppid": 1,
+          "cpu_percent": 158.3,
+          "program": "corespotlightd"
+        }
+      ],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189693639851000,
+        "monotonic_ns": 423547955429228
+      }
+    },
+    {
+      "phase": "running",
+      "index": 5,
+      "start": {
+        "wall_ns": 1796189695644378000,
+        "monotonic_ns": 423549959948562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 98.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189695695106000,
+        "monotonic_ns": 423550010675833
+      }
+    },
+    {
+      "phase": "running",
+      "index": 6,
+      "start": {
+        "wall_ns": 1796189697699270000,
+        "monotonic_ns": 423552014832728
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 97.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189697751966000,
+        "monotonic_ns": 423552067527895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 7,
+      "start": {
+        "wall_ns": 1796189699752880000,
+        "monotonic_ns": 423554068433874
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.2,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189699803992000,
+        "monotonic_ns": 423554119546187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 8,
+      "start": {
+        "wall_ns": 1796189701810610000,
+        "monotonic_ns": 423556126156083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 8.9,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189701861935000,
+        "monotonic_ns": 423556177479604
+      }
+    },
+    {
+      "phase": "running",
+      "index": 9,
+      "start": {
+        "wall_ns": 1796189703863272000,
+        "monotonic_ns": 423558178809749
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189703915364000,
+        "monotonic_ns": 423558230901395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 10,
+      "start": {
+        "wall_ns": 1796189705920737000,
+        "monotonic_ns": 423560236266833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189705971535000,
+        "monotonic_ns": 423560287064687
+      }
+    },
+    {
+      "phase": "running",
+      "index": 11,
+      "start": {
+        "wall_ns": 1796189707981663000,
+        "monotonic_ns": 423562297184291
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189708033398000,
+        "monotonic_ns": 423562348918978
+      }
+    },
+    {
+      "phase": "running",
+      "index": 12,
+      "start": {
+        "wall_ns": 1796189710037664000,
+        "monotonic_ns": 423564353176958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189710088657000,
+        "monotonic_ns": 423564404169979
+      }
+    },
+    {
+      "phase": "running",
+      "index": 13,
+      "start": {
+        "wall_ns": 1796189712094470000,
+        "monotonic_ns": 423566409974749
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1034,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189712149778000,
+        "monotonic_ns": 423566465282791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 14,
+      "start": {
+        "wall_ns": 1796189714158771000,
+        "monotonic_ns": 423568474267478
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189714211523000,
+        "monotonic_ns": 423568527019916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 15,
+      "start": {
+        "wall_ns": 1796189716213916000,
+        "monotonic_ns": 423570529404833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189716265452000,
+        "monotonic_ns": 423570580940125
+      }
+    },
+    {
+      "phase": "running",
+      "index": 16,
+      "start": {
+        "wall_ns": 1796189718275597000,
+        "monotonic_ns": 423572591077020
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189718327263000,
+        "monotonic_ns": 423572642743645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 17,
+      "start": {
+        "wall_ns": 1796189720327735000,
+        "monotonic_ns": 423574643207062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189720379429000,
+        "monotonic_ns": 423574694901520
+      }
+    },
+    {
+      "phase": "running",
+      "index": 18,
+      "start": {
+        "wall_ns": 1796189722389562000,
+        "monotonic_ns": 423576705025687
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189722440872000,
+        "monotonic_ns": 423576756336228
+      }
+    },
+    {
+      "phase": "running",
+      "index": 19,
+      "start": {
+        "wall_ns": 1796189724442171000,
+        "monotonic_ns": 423578757626958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189724493883000,
+        "monotonic_ns": 423578809338499
+      }
+    },
+    {
+      "phase": "running",
+      "index": 20,
+      "start": {
+        "wall_ns": 1796189726496863000,
+        "monotonic_ns": 423580812310624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189726548211000,
+        "monotonic_ns": 423580863658395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 21,
+      "start": {
+        "wall_ns": 1796189728549267000,
+        "monotonic_ns": 423582864706728
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189728600634000,
+        "monotonic_ns": 423582916074041
+      }
+    },
+    {
+      "phase": "running",
+      "index": 22,
+      "start": {
+        "wall_ns": 1796189730608506000,
+        "monotonic_ns": 423584923936979
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189730659457000,
+        "monotonic_ns": 423584974888458
+      }
+    },
+    {
+      "phase": "running",
+      "index": 23,
+      "start": {
+        "wall_ns": 1796189732662131000,
+        "monotonic_ns": 423586977554041
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189732714125000,
+        "monotonic_ns": 423587029548103
+      }
+    },
+    {
+      "phase": "running",
+      "index": 24,
+      "start": {
+        "wall_ns": 1796189734719965000,
+        "monotonic_ns": 423589035380270
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189734772581000,
+        "monotonic_ns": 423589087995395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 25,
+      "start": {
+        "wall_ns": 1796189736774171000,
+        "monotonic_ns": 423591089578312
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189736825573000,
+        "monotonic_ns": 423591140979583
+      }
+    },
+    {
+      "phase": "running",
+      "index": 26,
+      "start": {
+        "wall_ns": 1796189738835709000,
+        "monotonic_ns": 423593151107104
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189738887332000,
+        "monotonic_ns": 423593202729895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 27,
+      "start": {
+        "wall_ns": 1796189740891844000,
+        "monotonic_ns": 423595207234374
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189740943087000,
+        "monotonic_ns": 423595258477020
+      }
+    },
+    {
+      "phase": "running",
+      "index": 28,
+      "start": {
+        "wall_ns": 1796189742945390000,
+        "monotonic_ns": 423597260772416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189742997809000,
+        "monotonic_ns": 423597313190791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 29,
+      "start": {
+        "wall_ns": 1796189745007953000,
+        "monotonic_ns": 423599323327416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189745059487000,
+        "monotonic_ns": 423599374861187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 30,
+      "start": {
+        "wall_ns": 1796189747069646000,
+        "monotonic_ns": 423601385011624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189747120818000,
+        "monotonic_ns": 423601436183770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 31,
+      "start": {
+        "wall_ns": 1796189749124093000,
+        "monotonic_ns": 423603439450645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189749176071000,
+        "monotonic_ns": 423603491428541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 32,
+      "start": {
+        "wall_ns": 1796189751179367000,
+        "monotonic_ns": 423605494716562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189751231106000,
+        "monotonic_ns": 423605546455479
+      }
+    },
+    {
+      "phase": "running",
+      "index": 33,
+      "start": {
+        "wall_ns": 1796189753233866000,
+        "monotonic_ns": 423607549207062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189753285704000,
+        "monotonic_ns": 423607601045124
+      }
+    },
+    {
+      "phase": "running",
+      "index": 34,
+      "start": {
+        "wall_ns": 1796189755286914000,
+        "monotonic_ns": 423609602245604
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189755338548000,
+        "monotonic_ns": 423609653881145
+      }
+    },
+    {
+      "phase": "running",
+      "index": 35,
+      "start": {
+        "wall_ns": 1796189757339478000,
+        "monotonic_ns": 423611654803187
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189757390395000,
+        "monotonic_ns": 423611705719729
+      }
+    },
+    {
+      "phase": "running",
+      "index": 36,
+      "start": {
+        "wall_ns": 1796189759400485000,
+        "monotonic_ns": 423613715801666
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189759455303000,
+        "monotonic_ns": 423613770619708
+      }
+    },
+    {
+      "phase": "running",
+      "index": 37,
+      "start": {
+        "wall_ns": 1796189761463894000,
+        "monotonic_ns": 423615779202833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189761515244000,
+        "monotonic_ns": 423615830552853
+      }
+    },
+    {
+      "phase": "running",
+      "index": 38,
+      "start": {
+        "wall_ns": 1796189763525387000,
+        "monotonic_ns": 423617840686999
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189763577152000,
+        "monotonic_ns": 423617892452374
+      }
+    },
+    {
+      "phase": "running",
+      "index": 39,
+      "start": {
+        "wall_ns": 1796189765581215000,
+        "monotonic_ns": 423619896507208
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189765632419000,
+        "monotonic_ns": 423619947710541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 40,
+      "start": {
+        "wall_ns": 1796189767634366000,
+        "monotonic_ns": 423621949650229
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189767685874000,
+        "monotonic_ns": 423622001158041
+      }
+    },
+    {
+      "phase": "running",
+      "index": 41,
+      "start": {
+        "wall_ns": 1796189769693585000,
+        "monotonic_ns": 423624008860958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189769748212000,
+        "monotonic_ns": 423624063487958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 42,
+      "start": {
+        "wall_ns": 1796189771752596000,
+        "monotonic_ns": 423626067863979
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189771804217000,
+        "monotonic_ns": 423626119484770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 43,
+      "start": {
+        "wall_ns": 1796189773805024000,
+        "monotonic_ns": 423628120283624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189773857522000,
+        "monotonic_ns": 423628172780749
+      }
+    },
+    {
+      "phase": "running",
+      "index": 44,
+      "start": {
+        "wall_ns": 1796189775860128000,
+        "monotonic_ns": 423630175379249
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189775911721000,
+        "monotonic_ns": 423630226971729
+      }
+    },
+    {
+      "phase": "running",
+      "index": 45,
+      "start": {
+        "wall_ns": 1796189777912768000,
+        "monotonic_ns": 423632228011166
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189777964822000,
+        "monotonic_ns": 423632280064416
+      }
+    },
+    {
+      "phase": "running",
+      "index": 46,
+      "start": {
+        "wall_ns": 1796189779973532000,
+        "monotonic_ns": 423634288767145
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189780026127000,
+        "monotonic_ns": 423634341361645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 47,
+      "start": {
+        "wall_ns": 1796189782034826000,
+        "monotonic_ns": 423636350052541
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189782086807000,
+        "monotonic_ns": 423636402033541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 48,
+      "start": {
+        "wall_ns": 1796189784092840000,
+        "monotonic_ns": 423638408058083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 90.5,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189784144088000,
+        "monotonic_ns": 423638459306499
+      }
+    },
+    {
+      "phase": "running",
+      "index": 49,
+      "start": {
+        "wall_ns": 1796189786147512000,
+        "monotonic_ns": 423640462721708
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.1,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189786197784000,
+        "monotonic_ns": 423640512994145
+      }
+    },
+    {
+      "phase": "running",
+      "index": 50,
+      "start": {
+        "wall_ns": 1796189788197927000,
+        "monotonic_ns": 423642513129458
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 102.2,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189788249351000,
+        "monotonic_ns": 423642564552770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 51,
+      "start": {
+        "wall_ns": 1796189790251694000,
+        "monotonic_ns": 423644566887437
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189790303106000,
+        "monotonic_ns": 423644618299979
+      }
+    },
+    {
+      "phase": "running",
+      "index": 52,
+      "start": {
+        "wall_ns": 1796189792303346000,
+        "monotonic_ns": 423646618531395
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189792353952000,
+        "monotonic_ns": 423646669137645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 53,
+      "start": {
+        "wall_ns": 1796189794359299000,
+        "monotonic_ns": 423648674476583
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189794410866000,
+        "monotonic_ns": 423648726043624
+      }
+    },
+    {
+      "phase": "running",
+      "index": 54,
+      "start": {
+        "wall_ns": 1796189796413942000,
+        "monotonic_ns": 423650729111958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 98.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189796467542000,
+        "monotonic_ns": 423650782711749
+      }
+    },
+    {
+      "phase": "running",
+      "index": 55,
+      "start": {
+        "wall_ns": 1796189798474658000,
+        "monotonic_ns": 423652789819499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.8,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189798525819000,
+        "monotonic_ns": 423652840980374
+      }
+    },
+    {
+      "phase": "running",
+      "index": 56,
+      "start": {
+        "wall_ns": 1796189800535938000,
+        "monotonic_ns": 423654851091145
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.4,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189800586519000,
+        "monotonic_ns": 423654901671541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 57,
+      "start": {
+        "wall_ns": 1796189802587080000,
+        "monotonic_ns": 423656902224520
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 102.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189802638252000,
+        "monotonic_ns": 423656953396895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 58,
+      "start": {
+        "wall_ns": 1796189804648380000,
+        "monotonic_ns": 423658963516833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.1,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189804700427000,
+        "monotonic_ns": 423659015563708
+      }
+    },
+    {
+      "phase": "running",
+      "index": 59,
+      "start": {
+        "wall_ns": 1796189806703339000,
+        "monotonic_ns": 423661018468166
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 98.8,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189806756460000,
+        "monotonic_ns": 423661071588958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 60,
+      "start": {
+        "wall_ns": 1796189808757945000,
+        "monotonic_ns": 423663073065458
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.8,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189808810356000,
+        "monotonic_ns": 423663125475875
+      }
+    },
+    {
+      "phase": "running",
+      "index": 61,
+      "start": {
+        "wall_ns": 1796189810820219000,
+        "monotonic_ns": 423665135331645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.1,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189810871539000,
+        "monotonic_ns": 423665186650958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 62,
+      "start": {
+        "wall_ns": 1796189812880424000,
+        "monotonic_ns": 423667195527437
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189812932486000,
+        "monotonic_ns": 423667247590145
+      }
+    },
+    {
+      "phase": "running",
+      "index": 63,
+      "start": {
+        "wall_ns": 1796189814935865000,
+        "monotonic_ns": 423669250960562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189814987402000,
+        "monotonic_ns": 423669302497229
+      }
+    },
+    {
+      "phase": "running",
+      "index": 64,
+      "start": {
+        "wall_ns": 1796189816989777000,
+        "monotonic_ns": 423671304864291
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189817042047000,
+        "monotonic_ns": 423671357134187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 65,
+      "start": {
+        "wall_ns": 1796189819044115000,
+        "monotonic_ns": 423673359194374
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189819095089000,
+        "monotonic_ns": 423673410167666
+      }
+    },
+    {
+      "phase": "running",
+      "index": 66,
+      "start": {
+        "wall_ns": 1796189821097168000,
+        "monotonic_ns": 423675412239062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189821148428000,
+        "monotonic_ns": 423675463498708
+      }
+    },
+    {
+      "phase": "running",
+      "index": 67,
+      "start": {
+        "wall_ns": 1796189823153916000,
+        "monotonic_ns": 423677468978729
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189823206685000,
+        "monotonic_ns": 423677521747916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 68,
+      "start": {
+        "wall_ns": 1796189825216758000,
+        "monotonic_ns": 423679531813249
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189825269733000,
+        "monotonic_ns": 423679584787541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 69,
+      "start": {
+        "wall_ns": 1796189827273259000,
+        "monotonic_ns": 423681588305645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189827324133000,
+        "monotonic_ns": 423681639179395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 70,
+      "start": {
+        "wall_ns": 1796189829325142000,
+        "monotonic_ns": 423683640180499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189829376280000,
+        "monotonic_ns": 423683691318728
+      }
+    },
+    {
+      "phase": "running",
+      "index": 71,
+      "start": {
+        "wall_ns": 1796189831384244000,
+        "monotonic_ns": 423685699274645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189831437488000,
+        "monotonic_ns": 423685752518374
+      }
+    },
+    {
+      "phase": "running",
+      "index": 72,
+      "start": {
+        "wall_ns": 1796189833441429000,
+        "monotonic_ns": 423687756450958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189833496753000,
+        "monotonic_ns": 423687811775187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 73,
+      "start": {
+        "wall_ns": 1796189835506922000,
+        "monotonic_ns": 423689821935499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189835558133000,
+        "monotonic_ns": 423689873146791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 74,
+      "start": {
+        "wall_ns": 1796189837563390000,
+        "monotonic_ns": 423691878395937
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189837615004000,
+        "monotonic_ns": 423691930009603
+      }
+    },
+    {
+      "phase": "running",
+      "index": 75,
+      "start": {
+        "wall_ns": 1796189839616635000,
+        "monotonic_ns": 423693931632354
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189839668951000,
+        "monotonic_ns": 423693983948208
+      }
+    },
+    {
+      "phase": "running",
+      "index": 76,
+      "start": {
+        "wall_ns": 1796189841672189000,
+        "monotonic_ns": 423695987177875
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189841723749000,
+        "monotonic_ns": 423696038738520
+      }
+    },
+    {
+      "phase": "running",
+      "index": 77,
+      "start": {
+        "wall_ns": 1796189843731963000,
+        "monotonic_ns": 423698046944729
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189843786680000,
+        "monotonic_ns": 423698101661041
+      }
+    },
+    {
+      "phase": "running",
+      "index": 78,
+      "start": {
+        "wall_ns": 1796189845789351000,
+        "monotonic_ns": 423700104324250
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189845840856000,
+        "monotonic_ns": 423700155828895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 79,
+      "start": {
+        "wall_ns": 1796189847846695000,
+        "monotonic_ns": 423702161660187
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189847898951000,
+        "monotonic_ns": 423702213915458
+      }
+    },
+    {
+      "phase": "running",
+      "index": 80,
+      "start": {
+        "wall_ns": 1796189849906748000,
+        "monotonic_ns": 423704221704895
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189849959037000,
+        "monotonic_ns": 423704273992937
+      }
+    },
+    {
+      "phase": "running",
+      "index": 81,
+      "start": {
+        "wall_ns": 1796189851969172000,
+        "monotonic_ns": 423706284120124
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189852022439000,
+        "monotonic_ns": 423706337386958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 82,
+      "start": {
+        "wall_ns": 1796189854025953000,
+        "monotonic_ns": 423708340893749
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189854077686000,
+        "monotonic_ns": 423708392625999
+      }
+    },
+    {
+      "phase": "running",
+      "index": 83,
+      "start": {
+        "wall_ns": 1796189856082737000,
+        "monotonic_ns": 423710397668749
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189856134285000,
+        "monotonic_ns": 423710449216958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 84,
+      "start": {
+        "wall_ns": 1796189858138477000,
+        "monotonic_ns": 423712453400562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189858190195000,
+        "monotonic_ns": 423712505118916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 85,
+      "start": {
+        "wall_ns": 1796189860190322000,
+        "monotonic_ns": 423714505237104
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189860241555000,
+        "monotonic_ns": 423714556470583
+      }
+    },
+    {
+      "phase": "running",
+      "index": 86,
+      "start": {
+        "wall_ns": 1796189862246089000,
+        "monotonic_ns": 423716560996458
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189862297289000,
+        "monotonic_ns": 423716612196604
+      }
+    },
+    {
+      "phase": "running",
+      "index": 87,
+      "start": {
+        "wall_ns": 1796189864301444000,
+        "monotonic_ns": 423718616343853
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189864352542000,
+        "monotonic_ns": 423718667441395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 88,
+      "start": {
+        "wall_ns": 1796189866357931000,
+        "monotonic_ns": 423720672822104
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189866409587000,
+        "monotonic_ns": 423720724477708
+      }
+    },
+    {
+      "phase": "running",
+      "index": 89,
+      "start": {
+        "wall_ns": 1796189868414202000,
+        "monotonic_ns": 423722729085187
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189868470015000,
+        "monotonic_ns": 423722784897666
+      }
+    },
+    {
+      "phase": "running",
+      "index": 90,
+      "start": {
+        "wall_ns": 1796189870470215000,
+        "monotonic_ns": 423724785089666
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189870521826000,
+        "monotonic_ns": 423724836700666
+      }
+    },
+    {
+      "phase": "running",
+      "index": 91,
+      "start": {
+        "wall_ns": 1796189872526281000,
+        "monotonic_ns": 423726841147562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189872577728000,
+        "monotonic_ns": 423726892594312
+      }
+    },
+    {
+      "phase": "running",
+      "index": 92,
+      "start": {
+        "wall_ns": 1796189874581967000,
+        "monotonic_ns": 423728896825604
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189874632805000,
+        "monotonic_ns": 423728947663645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 93,
+      "start": {
+        "wall_ns": 1796189876636737000,
+        "monotonic_ns": 423730951587624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189876689134000,
+        "monotonic_ns": 423731003983791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 94,
+      "start": {
+        "wall_ns": 1796189878697629000,
+        "monotonic_ns": 423733012471395
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189878748677000,
+        "monotonic_ns": 423733063518937
+      }
+    },
+    {
+      "phase": "running",
+      "index": 95,
+      "start": {
+        "wall_ns": 1796189880758820000,
+        "monotonic_ns": 423735073654999
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189880810531000,
+        "monotonic_ns": 423735125364208
+      }
+    },
+    {
+      "phase": "running",
+      "index": 96,
+      "start": {
+        "wall_ns": 1796189882812479000,
+        "monotonic_ns": 423737127305020
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189882863650000,
+        "monotonic_ns": 423737178475791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 97,
+      "start": {
+        "wall_ns": 1796189884873798000,
+        "monotonic_ns": 423739188614999
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189884925987000,
+        "monotonic_ns": 423739240803833
+      }
+    },
+    {
+      "phase": "running",
+      "index": 98,
+      "start": {
+        "wall_ns": 1796189886926497000,
+        "monotonic_ns": 423741241306062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189886978268000,
+        "monotonic_ns": 423741293076770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 99,
+      "start": {
+        "wall_ns": 1796189888985352000,
+        "monotonic_ns": 423743300153395
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189889037642000,
+        "monotonic_ns": 423743352442791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 100,
+      "start": {
+        "wall_ns": 1796189891037861000,
+        "monotonic_ns": 423745352654562
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189891089275000,
+        "monotonic_ns": 423745404068020
+      }
+    },
+    {
+      "phase": "running",
+      "index": 101,
+      "start": {
+        "wall_ns": 1796189893099408000,
+        "monotonic_ns": 423747414192478
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 97.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189893150488000,
+        "monotonic_ns": 423747465272645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 102,
+      "start": {
+        "wall_ns": 1796189895154907000,
+        "monotonic_ns": 423749469683645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.3,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189895205675000,
+        "monotonic_ns": 423749520451208
+      }
+    },
+    {
+      "phase": "running",
+      "index": 103,
+      "start": {
+        "wall_ns": 1796189897206265000,
+        "monotonic_ns": 423751521033874
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.1,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189897257244000,
+        "monotonic_ns": 423751572011853
+      }
+    },
+    {
+      "phase": "running",
+      "index": 104,
+      "start": {
+        "wall_ns": 1796189899257546000,
+        "monotonic_ns": 423753572306770
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.6,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189899309418000,
+        "monotonic_ns": 423753624177562
+      }
+    },
+    {
+      "phase": "running",
+      "index": 105,
+      "start": {
+        "wall_ns": 1796189901312406000,
+        "monotonic_ns": 423755627157708
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.4,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189901363830000,
+        "monotonic_ns": 423755678582103
+      }
+    },
+    {
+      "phase": "running",
+      "index": 106,
+      "start": {
+        "wall_ns": 1796189903366011000,
+        "monotonic_ns": 423757680755333
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.9,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1027,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189903417115000,
+        "monotonic_ns": 423757731858916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 107,
+      "start": {
+        "wall_ns": 1796189905418229000,
+        "monotonic_ns": 423759732965249
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 50.6,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189905469384000,
+        "monotonic_ns": 423759784120062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 108,
+      "start": {
+        "wall_ns": 1796189907471318000,
+        "monotonic_ns": 423761786045833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189907522523000,
+        "monotonic_ns": 423761837250603
+      }
+    },
+    {
+      "phase": "running",
+      "index": 109,
+      "start": {
+        "wall_ns": 1796189909524119000,
+        "monotonic_ns": 423763838838229
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189909575560000,
+        "monotonic_ns": 423763890279041
+      }
+    },
+    {
+      "phase": "running",
+      "index": 110,
+      "start": {
+        "wall_ns": 1796189911579736000,
+        "monotonic_ns": 423765894446625
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189911631957000,
+        "monotonic_ns": 423765946667770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 111,
+      "start": {
+        "wall_ns": 1796189913639942000,
+        "monotonic_ns": 423767954645229
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189913693465000,
+        "monotonic_ns": 423768008168270
+      }
+    },
+    {
+      "phase": "running",
+      "index": 112,
+      "start": {
+        "wall_ns": 1796189915700796000,
+        "monotonic_ns": 423770015490416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189915752237000,
+        "monotonic_ns": 423770066932145
+      }
+    },
+    {
+      "phase": "running",
+      "index": 113,
+      "start": {
+        "wall_ns": 1796189917753652000,
+        "monotonic_ns": 423772068338500
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189917805375000,
+        "monotonic_ns": 423772120061500
+      }
+    },
+    {
+      "phase": "running",
+      "index": 114,
+      "start": {
+        "wall_ns": 1796189919815533000,
+        "monotonic_ns": 423774130211249
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189919869790000,
+        "monotonic_ns": 423774184467999
+      }
+    },
+    {
+      "phase": "running",
+      "index": 115,
+      "start": {
+        "wall_ns": 1796189921879960000,
+        "monotonic_ns": 423776194629916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189921930181000,
+        "monotonic_ns": 423776244851125
+      }
+    },
+    {
+      "phase": "running",
+      "index": 116,
+      "start": {
+        "wall_ns": 1796189923936980000,
+        "monotonic_ns": 423778251641874
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189923989316000,
+        "monotonic_ns": 423778303978104
+      }
+    },
+    {
+      "phase": "running",
+      "index": 117,
+      "start": {
+        "wall_ns": 1796189925999439000,
+        "monotonic_ns": 423780314092333
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189926053549000,
+        "monotonic_ns": 423780368202645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 118,
+      "start": {
+        "wall_ns": 1796189928060579000,
+        "monotonic_ns": 423782375224041
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189928112967000,
+        "monotonic_ns": 423782427613062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 119,
+      "start": {
+        "wall_ns": 1796189930123100000,
+        "monotonic_ns": 423784437736916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189930174582000,
+        "monotonic_ns": 423784489219416
+      }
+    },
+    {
+      "phase": "running",
+      "index": 120,
+      "start": {
+        "wall_ns": 1796189932184721000,
+        "monotonic_ns": 423786499350020
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189932240728000,
+        "monotonic_ns": 423786555357062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 121,
+      "start": {
+        "wall_ns": 1796189934245796000,
+        "monotonic_ns": 423788560417083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189934297180000,
+        "monotonic_ns": 423788611800541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 122,
+      "start": {
+        "wall_ns": 1796189936307325000,
+        "monotonic_ns": 423790621937937
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189936360753000,
+        "monotonic_ns": 423790675365208
+      }
+    },
+    {
+      "phase": "running",
+      "index": 123,
+      "start": {
+        "wall_ns": 1796189938370598000,
+        "monotonic_ns": 423792685202624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189938423467000,
+        "monotonic_ns": 423792738071270
+      }
+    },
+    {
+      "phase": "running",
+      "index": 124,
+      "start": {
+        "wall_ns": 1796189940427584000,
+        "monotonic_ns": 423794742180624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189940479962000,
+        "monotonic_ns": 423794794558645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 125,
+      "start": {
+        "wall_ns": 1796189942484854000,
+        "monotonic_ns": 423796799441687
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189942536415000,
+        "monotonic_ns": 423796851002916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 126,
+      "start": {
+        "wall_ns": 1796189944540009000,
+        "monotonic_ns": 423798854588833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189944592129000,
+        "monotonic_ns": 423798906708437
+      }
+    },
+    {
+      "phase": "running",
+      "index": 127,
+      "start": {
+        "wall_ns": 1796189946596883000,
+        "monotonic_ns": 423800911454708
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189946648226000,
+        "monotonic_ns": 423800962797999
+      }
+    },
+    {
+      "phase": "running",
+      "index": 128,
+      "start": {
+        "wall_ns": 1796189948651109000,
+        "monotonic_ns": 423802965672624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189948705212000,
+        "monotonic_ns": 423803019775729
+      }
+    },
+    {
+      "phase": "running",
+      "index": 129,
+      "start": {
+        "wall_ns": 1796189950710854000,
+        "monotonic_ns": 423805025409375
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1032,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189950765434000,
+        "monotonic_ns": 423805079988854
+      }
+    },
+    {
+      "phase": "running",
+      "index": 130,
+      "start": {
+        "wall_ns": 1796189952775172000,
+        "monotonic_ns": 423807089719166
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189952827286000,
+        "monotonic_ns": 423807141833187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 131,
+      "start": {
+        "wall_ns": 1796189954832401000,
+        "monotonic_ns": 423809146939854
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189954884716000,
+        "monotonic_ns": 423809199254499
+      }
+    },
+    {
+      "phase": "running",
+      "index": 132,
+      "start": {
+        "wall_ns": 1796189956894603000,
+        "monotonic_ns": 423811209133374
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189956946561000,
+        "monotonic_ns": 423811261091999
+      }
+    },
+    {
+      "phase": "running",
+      "index": 133,
+      "start": {
+        "wall_ns": 1796189958954667000,
+        "monotonic_ns": 423813269189375
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [
+        {
+          "pid": 1151,
+          "ppid": 1,
+          "cpu_percent": 124.9,
+          "program": "corespotlightd"
+        }
+      ],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189959006195000,
+        "monotonic_ns": 423813320717166
+      }
+    },
+    {
+      "phase": "running",
+      "index": 134,
+      "start": {
+        "wall_ns": 1796189961010728000,
+        "monotonic_ns": 423815325241958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189961062129000,
+        "monotonic_ns": 423815376643520
+      }
+    },
+    {
+      "phase": "running",
+      "index": 135,
+      "start": {
+        "wall_ns": 1796189963066528000,
+        "monotonic_ns": 423817381034520
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189963117927000,
+        "monotonic_ns": 423817432433166
+      }
+    },
+    {
+      "phase": "running",
+      "index": 136,
+      "start": {
+        "wall_ns": 1796189965124118000,
+        "monotonic_ns": 423819438616062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189965175448000,
+        "monotonic_ns": 423819489945500
+      }
+    },
+    {
+      "phase": "running",
+      "index": 137,
+      "start": {
+        "wall_ns": 1796189967177345000,
+        "monotonic_ns": 423821491835312
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189967229496000,
+        "monotonic_ns": 423821543985958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 138,
+      "start": {
+        "wall_ns": 1796189969234699000,
+        "monotonic_ns": 423823549180770
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189969286296000,
+        "monotonic_ns": 423823600777666
+      }
+    },
+    {
+      "phase": "running",
+      "index": 139,
+      "start": {
+        "wall_ns": 1796189971295683000,
+        "monotonic_ns": 423825610156604
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189971347353000,
+        "monotonic_ns": 423825661826354
+      }
+    },
+    {
+      "phase": "running",
+      "index": 140,
+      "start": {
+        "wall_ns": 1796189973350557000,
+        "monotonic_ns": 423827665021937
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189973402774000,
+        "monotonic_ns": 423827717238875
+      }
+    },
+    {
+      "phase": "running",
+      "index": 141,
+      "start": {
+        "wall_ns": 1796189975412901000,
+        "monotonic_ns": 423829727358145
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189975465313000,
+        "monotonic_ns": 423829779770020
+      }
+    },
+    {
+      "phase": "running",
+      "index": 142,
+      "start": {
+        "wall_ns": 1796189977466432000,
+        "monotonic_ns": 423831780881062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189977518196000,
+        "monotonic_ns": 423831832645062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 143,
+      "start": {
+        "wall_ns": 1796189979521163000,
+        "monotonic_ns": 423833835604354
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189979572136000,
+        "monotonic_ns": 423833886576312
+      }
+    },
+    {
+      "phase": "running",
+      "index": 144,
+      "start": {
+        "wall_ns": 1796189981582268000,
+        "monotonic_ns": 423835896700520
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189981634215000,
+        "monotonic_ns": 423835948647916
+      }
+    },
+    {
+      "phase": "running",
+      "index": 145,
+      "start": {
+        "wall_ns": 1796189983638183000,
+        "monotonic_ns": 423837952607541
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189983689714000,
+        "monotonic_ns": 423838004138125
+      }
+    },
+    {
+      "phase": "running",
+      "index": 146,
+      "start": {
+        "wall_ns": 1796189985699901000,
+        "monotonic_ns": 423840014315353
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189985751291000,
+        "monotonic_ns": 423840065706791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 147,
+      "start": {
+        "wall_ns": 1796189987761447000,
+        "monotonic_ns": 423842075855291
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 18.7,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189987813018000,
+        "monotonic_ns": 423842127426041
+      }
+    },
+    {
+      "phase": "running",
+      "index": 148,
+      "start": {
+        "wall_ns": 1796189989823175000,
+        "monotonic_ns": 423844137575312
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.6,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189989876415000,
+        "monotonic_ns": 423844190814624
+      }
+    },
+    {
+      "phase": "running",
+      "index": 149,
+      "start": {
+        "wall_ns": 1796189991886535000,
+        "monotonic_ns": 423846200926916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.9,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189991937134000,
+        "monotonic_ns": 423846251525708
+      }
+    },
+    {
+      "phase": "running",
+      "index": 150,
+      "start": {
+        "wall_ns": 1796189993943374000,
+        "monotonic_ns": 423848257757604
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 100.8,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189993995000000,
+        "monotonic_ns": 423848309383229
+      }
+    },
+    {
+      "phase": "running",
+      "index": 151,
+      "start": {
+        "wall_ns": 1796189996005141000,
+        "monotonic_ns": 423850319516479
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 99.3,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189996055460000,
+        "monotonic_ns": 423850369835854
+      }
+    },
+    {
+      "phase": "running",
+      "index": 152,
+      "start": {
+        "wall_ns": 1796189998065616000,
+        "monotonic_ns": 423852379983437
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 101.1,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796189998116637000,
+        "monotonic_ns": 423852431003979
+      }
+    },
+    {
+      "phase": "running",
+      "index": 153,
+      "start": {
+        "wall_ns": 1796190000126754000,
+        "monotonic_ns": 423854441112416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 98.9,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190000177310000,
+        "monotonic_ns": 423854491668603
+      }
+    },
+    {
+      "phase": "running",
+      "index": 154,
+      "start": {
+        "wall_ns": 1796190002187433000,
+        "monotonic_ns": 423856501783583
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 2.2,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190002241168000,
+        "monotonic_ns": 423856555518062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 155,
+      "start": {
+        "wall_ns": 1796190004247204000,
+        "monotonic_ns": 423858561546041
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190004298737000,
+        "monotonic_ns": 423858613079187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 156,
+      "start": {
+        "wall_ns": 1796190006302782000,
+        "monotonic_ns": 423860617116166
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190006354420000,
+        "monotonic_ns": 423860668753791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 157,
+      "start": {
+        "wall_ns": 1796190008360716000,
+        "monotonic_ns": 423862675041083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190008415376000,
+        "monotonic_ns": 423862729701374
+      }
+    },
+    {
+      "phase": "running",
+      "index": 158,
+      "start": {
+        "wall_ns": 1796190010423156000,
+        "monotonic_ns": 423864737473458
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190010474687000,
+        "monotonic_ns": 423864789005854
+      }
+    },
+    {
+      "phase": "running",
+      "index": 159,
+      "start": {
+        "wall_ns": 1796190012484824000,
+        "monotonic_ns": 423866799133624
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190012536638000,
+        "monotonic_ns": 423866850947062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 160,
+      "start": {
+        "wall_ns": 1796190014542619000,
+        "monotonic_ns": 423868856921062
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190014595346000,
+        "monotonic_ns": 423868909647062
+      }
+    },
+    {
+      "phase": "running",
+      "index": 161,
+      "start": {
+        "wall_ns": 1796190016605491000,
+        "monotonic_ns": 423870919783833
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190016659162000,
+        "monotonic_ns": 423870973454937
+      }
+    },
+    {
+      "phase": "running",
+      "index": 162,
+      "start": {
+        "wall_ns": 1796190018665424000,
+        "monotonic_ns": 423872979709375
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190018719185000,
+        "monotonic_ns": 423873033469437
+      }
+    },
+    {
+      "phase": "running",
+      "index": 163,
+      "start": {
+        "wall_ns": 1796190020729341000,
+        "monotonic_ns": 423875043618916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190020782578000,
+        "monotonic_ns": 423875096855083
+      }
+    },
+    {
+      "phase": "running",
+      "index": 164,
+      "start": {
+        "wall_ns": 1796190022789178000,
+        "monotonic_ns": 423877103445187
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1031,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190022840229000,
+        "monotonic_ns": 423877154498020
+      }
+    },
+    {
+      "phase": "running",
+      "index": 165,
+      "start": {
+        "wall_ns": 1796190024846535000,
+        "monotonic_ns": 423879160795478
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190024900113000,
+        "monotonic_ns": 423879214373645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 166,
+      "start": {
+        "wall_ns": 1796190026907080000,
+        "monotonic_ns": 423881221332437
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190026958561000,
+        "monotonic_ns": 423881272812583
+      }
+    },
+    {
+      "phase": "running",
+      "index": 167,
+      "start": {
+        "wall_ns": 1796190028960273000,
+        "monotonic_ns": 423883274516854
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190029014485000,
+        "monotonic_ns": 423883328728499
+      }
+    },
+    {
+      "phase": "running",
+      "index": 168,
+      "start": {
+        "wall_ns": 1796190031017640000,
+        "monotonic_ns": 423885331875437
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190031068907000,
+        "monotonic_ns": 423885383142499
+      }
+    },
+    {
+      "phase": "running",
+      "index": 169,
+      "start": {
+        "wall_ns": 1796190033079054000,
+        "monotonic_ns": 423887393281666
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190033130443000,
+        "monotonic_ns": 423887444670958
+      }
+    },
+    {
+      "phase": "running",
+      "index": 170,
+      "start": {
+        "wall_ns": 1796190035140586000,
+        "monotonic_ns": 423889454805208
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190035191342000,
+        "monotonic_ns": 423889505560729
+      }
+    },
+    {
+      "phase": "running",
+      "index": 171,
+      "start": {
+        "wall_ns": 1796190037201477000,
+        "monotonic_ns": 423891515688125
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190037252986000,
+        "monotonic_ns": 423891567197187
+      }
+    },
+    {
+      "phase": "running",
+      "index": 172,
+      "start": {
+        "wall_ns": 1796190039259412000,
+        "monotonic_ns": 423893573615208
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190039312176000,
+        "monotonic_ns": 423893626378812
+      }
+    },
+    {
+      "phase": "running",
+      "index": 173,
+      "start": {
+        "wall_ns": 1796190041322207000,
+        "monotonic_ns": 423895636401729
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190041373723000,
+        "monotonic_ns": 423895687917833
+      }
+    },
+    {
+      "phase": "running",
+      "index": 174,
+      "start": {
+        "wall_ns": 1796190043377778000,
+        "monotonic_ns": 423897691964499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190043430818000,
+        "monotonic_ns": 423897745004312
+      }
+    },
+    {
+      "phase": "running",
+      "index": 175,
+      "start": {
+        "wall_ns": 1796190045439642000,
+        "monotonic_ns": 423899753820916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190045490282000,
+        "monotonic_ns": 423899804460833
+      }
+    },
+    {
+      "phase": "running",
+      "index": 176,
+      "start": {
+        "wall_ns": 1796190047492002000,
+        "monotonic_ns": 423901806172291
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190047543512000,
+        "monotonic_ns": 423901857682020
+      }
+    },
+    {
+      "phase": "running",
+      "index": 177,
+      "start": {
+        "wall_ns": 1796190049545226000,
+        "monotonic_ns": 423903859388645
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190049600797000,
+        "monotonic_ns": 423903914958791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 178,
+      "start": {
+        "wall_ns": 1796190051602761000,
+        "monotonic_ns": 423905916915520
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190051654166000,
+        "monotonic_ns": 423905968320291
+      }
+    },
+    {
+      "phase": "running",
+      "index": 179,
+      "start": {
+        "wall_ns": 1796190053662604000,
+        "monotonic_ns": 423907976748541
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190053716213000,
+        "monotonic_ns": 423908030358895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 180,
+      "start": {
+        "wall_ns": 1796190055718671000,
+        "monotonic_ns": 423910032808770
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190055771652000,
+        "monotonic_ns": 423910085789749
+      }
+    },
+    {
+      "phase": "running",
+      "index": 181,
+      "start": {
+        "wall_ns": 1796190057777027000,
+        "monotonic_ns": 423912091155958
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190057830108000,
+        "monotonic_ns": 423912144237104
+      }
+    },
+    {
+      "phase": "running",
+      "index": 182,
+      "start": {
+        "wall_ns": 1796190059838079000,
+        "monotonic_ns": 423914152200499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1030,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190059891610000,
+        "monotonic_ns": 423914205730791
+      }
+    },
+    {
+      "phase": "running",
+      "index": 183,
+      "start": {
+        "wall_ns": 1796190061895595000,
+        "monotonic_ns": 423916209707937
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190061947475000,
+        "monotonic_ns": 423916261587437
+      }
+    },
+    {
+      "phase": "running",
+      "index": 184,
+      "start": {
+        "wall_ns": 1796190063949951000,
+        "monotonic_ns": 423918264056416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190064001738000,
+        "monotonic_ns": 423918315843270
+      }
+    },
+    {
+      "phase": "running",
+      "index": 185,
+      "start": {
+        "wall_ns": 1796190066005216000,
+        "monotonic_ns": 423920319312979
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190066060102000,
+        "monotonic_ns": 423920374198354
+      }
+    },
+    {
+      "phase": "running",
+      "index": 186,
+      "start": {
+        "wall_ns": 1796190068069298000,
+        "monotonic_ns": 423922383387083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190068123781000,
+        "monotonic_ns": 423922437869395
+      }
+    },
+    {
+      "phase": "running",
+      "index": 187,
+      "start": {
+        "wall_ns": 1796190070132102000,
+        "monotonic_ns": 423924446182354
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190070183713000,
+        "monotonic_ns": 423924497792645
+      }
+    },
+    {
+      "phase": "running",
+      "index": 188,
+      "start": {
+        "wall_ns": 1796190072184190000,
+        "monotonic_ns": 423926498262499
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190072236243000,
+        "monotonic_ns": 423926550314520
+      }
+    },
+    {
+      "phase": "running",
+      "index": 189,
+      "start": {
+        "wall_ns": 1796190074243556000,
+        "monotonic_ns": 423928557619500
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1028,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190074296191000,
+        "monotonic_ns": 423928610254895
+      }
+    },
+    {
+      "phase": "running",
+      "index": 190,
+      "start": {
+        "wall_ns": 1796190076301701000,
+        "monotonic_ns": 423930615756854
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190076353650000,
+        "monotonic_ns": 423930667705104
+      }
+    },
+    {
+      "phase": "running",
+      "index": 191,
+      "start": {
+        "wall_ns": 1796190078361721000,
+        "monotonic_ns": 423932675768416
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190078414651000,
+        "monotonic_ns": 423932728698166
+      }
+    },
+    {
+      "phase": "running",
+      "index": 192,
+      "start": {
+        "wall_ns": 1796190080420656000,
+        "monotonic_ns": 423934734694854
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190080472202000,
+        "monotonic_ns": 423934786240541
+      }
+    },
+    {
+      "phase": "running",
+      "index": 193,
+      "start": {
+        "wall_ns": 1796190082481926000,
+        "monotonic_ns": 423936795957249
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 26255,
+        "ppid": 26082,
+        "cpu_percent": 0.0,
+        "program": "ckks.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190082533369000,
+        "monotonic_ns": 423936847400041
+      }
+    },
+    {
+      "phase": "after_exit",
+      "index": 194,
+      "start": {
+        "wall_ns": 1796190083872730000,
+        "monotonic_ns": 423938186756103
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 1029,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796190083926019000,
+        "monotonic_ns": 423938240044666
+      }
+    }
+  ],
+  "checks": 195,
+  "observed_maximum_gap_ns": 2118556416,
+  "statuses": {
+    "execution_completeness": "complete",
+    "numerical_and_metadata_correctness": "pass",
+    "provenance_validation": "pass",
+    "reservation": "covers_execution",
+    "observed_interference": "observed",
+    "timing_eligibility": "ineligible",
+    "latency_target": "not_evaluated",
+    "memory_target": "not_evaluated"
+  },
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "expected_manifest_sha256": "5999fc0a48f7d69e6cf425d1c32a038323581c220d3ee2734ca6116d6afe3e0a",
+  "eligibility_failure": "observed competing processes in timing window"
+}

@@ -50,6 +50,18 @@ performance evidence diagnostic. Lean checks exact integer lowering
 under the stated accumulator and remainder assumptions.
 [Results and commands](research/decisions/batch-015.md) · [Independent review](research/reviews/batch-015-independent.md)
 
+## Batch 016
+
+A launch-bound CPU observer rejects the stale-window regression. The
+eligible frozen run measured 3.73% lower median paired latency for all
+grouped Trace with the asymmetric return, below the 5% target. With
+one realized return shared by all arms, mixed Trace passes the sampled
+full-ring contract and loads 120 MiB fewer key coefficients than native.
+Both mixed timing windows are diagnostic. The 128-schedule oracle
+identifies the minimum resident union, and Lean checks the conditional
+phase recurrence, selection and CRT centering handoff.
+[Results](research/decisions/batch-016.md) · [Verification](research/reviews/batch-016-verification.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

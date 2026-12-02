@@ -79,3 +79,9 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Layout pilot](batch-015-layout-pilot-m1-max.json) forks the same pre-Trace ciphertext on each draw. The indexed layout advances by the frozen tie rule. [Pipeline pilot](batch-015-pipeline-pilot-m1-max.json) sets the confirmation budget.
 - [First full campaign](batch-015-pipeline-overlap-m1-max.json) and [second full campaign](batch-015-pipeline-build-overlap-m1-max.json) passed the chained ciphertext gates. Both have overlapping CPU activity. Their timings are diagnostic. [Overlap record](batch-015-overlap-evidence.txt) · [Second window](batch-015-build-overlap-window.json) · [Aborted attempt](batch-015-aborted-window.json)
 - [Independent replay](batch-015-pipeline-diagnostic-review.json) verifies manifest closure, exact products, order, the two output gates and timing summaries. [Decision and commands](../research/decisions/batch-015.md)
+
+## Batch 016
+
+- [Eligible frozen bundle](batch-016-frozen-confirmation/review.json) records the 3.73% paired reduction and both missed targets. Its expected launch, exact report, observer and process log are preserved together.
+- [First same-return bundle](batch-016-mixed-one-p-interference/review.json) and [retry](batch-016-mixed-one-p-retry-interference/review.json) capture bound numerical and memory evidence. CPU interference excludes both from timing targets.
+- [Exact full-prefix oracle](batch-016-trace-schedule-oracle.json) lists all 128 schedules at each fixed return basis. [Small seven-step run](batch-016-mixed-seven-step-small-m1-max.json) and [independent receipts](batch-016-independent-receipts.json) check the measured schedule and phase on the smaller fixture. [Decisions and reproduction](../research/decisions/batch-016.md)

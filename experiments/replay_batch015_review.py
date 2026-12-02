@@ -2,6 +2,7 @@
 
 import argparse
 from fractions import Fraction
+from hashlib import sha256
 from itertools import combinations
 import json
 import math
@@ -646,7 +647,7 @@ def audit_window(window_path, report_path):
 
 def decisions(report, metrics, *, bound):
     status = {
-        "execution_completeness": "pass",
+        "execution_completeness": "complete",
         "numerical_and_metadata_correctness": "pass",
         "provenance_validation": "pass" if bound else "unavailable",
         "reservation": "pass" if bound else "unavailable",
@@ -701,12 +702,16 @@ def main():
     if args.layout:
         evidence["layout_pilot"] = audit_layout(json.loads(args.layout.read_text()))
     if args.campaign:
-        report = json.loads(args.campaign.read_text())
+        report_bytes = args.campaign.read_bytes()
+        report = json.loads(report_bytes)
         evidence["campaign"] = audit_campaign(report)
         if args.window:
             require(report["mode"] in ("confirmation", "mixed-one-p", "mixed-two-p"),
                     "this campaign mode has no eligible timing protocol")
-            evidence["measurement_window"] = audit_window(args.window, args.campaign)
+            audited = audit_window(args.window, args.campaign)
+            require(audited["campaign_sha256"] == sha256(report_bytes).hexdigest(),
+                    "campaign changed between statistical replay and provenance validation")
+            evidence["measurement_window"] = audited
         evidence["decisions"] = decisions(report, evidence["campaign"], bound=bool(args.window))
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],

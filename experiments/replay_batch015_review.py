@@ -593,11 +593,13 @@ def main():
     parser.add_argument("--layout", type=Path, help="replay a full-ring Trace layout pilot")
     parser.add_argument("--campaign", type=Path, help="replay a measured full-pipeline artifact")
     parser.add_argument("--window", type=Path, help="match a qualifying sampled CPU window to the campaign")
+    parser.add_argument("--diagnostic", type=Path, action="append", default=[],
+                        help="replay a functionally complete campaign excluded for resource contention")
     args = parser.parse_args()
     if args.window and not args.campaign:
         parser.error("--window requires --campaign")
-    if not args.geometry and not args.layout and not args.campaign:
-        parser.error("specify --geometry, --layout, or --campaign")
+    if not (args.geometry or args.layout or args.campaign or args.diagnostic):
+        parser.error("specify --geometry, --layout, --campaign, or --diagnostic")
     evidence = {}
     if args.geometry:
         evidence["geometry"] = geometry()
@@ -611,6 +613,10 @@ def main():
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],
                 "campaign layout differs from pilot selection")
+    if args.diagnostic:
+        evidence["diagnostic_only_due_to_cpu_contention"] = {
+            item.name: audit_campaign(json.loads(item.read_text())) for item in args.diagnostic
+        }
     print(json.dumps(evidence, indent=2, allow_nan=False))
 
 

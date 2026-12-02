@@ -164,7 +164,12 @@ estimator expects a dense-only bootstrap. This comparison leaves
 that security obligation open. The exact one-P pilot parameters
 were checked against `tools/lwe-screen.py` at the pinned sibling
 revision. The adapter exited 1 because it requires independent uniform
-ternary coefficients. The local shell did not supply Sage. [Pinned Prune estimator](https://github.com/RandomAccessMachines/prune-fhe/blob/0459df852a094d827ea2e63e2bbabb1211dd5552/security/estimate.py) ·
+ternary coefficients before it loads Sage. The default shell lacked
+a `sage` command. Prune has a separate Sage environment under
+`build/session-v2/estimator/sage` and a verified estimator checkout
+`67e4e7d7f658b572128c22698a0fb6226e1e8358` beside it. That environment
+supports Prune's applicable dense-only study. It leaves the fixed-weight
+and joint transcript requirements here unchanged. [Pinned Prune estimator](https://github.com/RandomAccessMachines/prune-fhe/blob/0459df852a094d827ea2e63e2bbabb1211dd5552/security/estimate.py) ·
 [Parameters and prior screening caveats](../literature/bridge-and-decomposition.md)
 
 Sparse-secret encapsulation precedes this work and Poulpy documents
@@ -214,3 +219,26 @@ Together these differences motivate the measured Trace-stage
 benefit. This comparison does not apportion the time between
 transforms, exact lifting, reduction and key reads. [Pinned single-P branch](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_gadget_product.go) ·
 [Grouped execution](../../experiments/ckks/grouped_prefix_test.go)
+
+A third launch was stopped after the reviewer observed an overlapping
+Prune lattice estimation process and the monitor saw an unrelated
+calibration test. It did not emit a complete campaign. The sampled
+window has exit 1. [Aborted window](../../benchmarks/batch-015-aborted-window.json)
+
+I reproduced both complete diagnostic campaigns with Python 3.12.10.
+The replayer independently derives the modulus products, groups,
+one-P factor dependencies, role/level closure, shared key hashes,
+paired inputs, chained state and output metadata. It checks observed
+error summaries without re-running encryption. Mutating a pilot
+artifact to remove a cycle, add a nonfinite error, exceed tolerance,
+change the chain, remove a sample, drop a key or alter the realized
+bridge digest was rejected. The fresh Go runner performs its
+separate hard gate. [Independent diagnostic summary](../../benchmarks/batch-015-pipeline-diagnostic-review.json)
+
+~~~sh
+python3 experiments/replay_batch015_review.py --geometry \
+  --layout benchmarks/batch-015-layout-pilot-m1-max.json \
+  --diagnostic benchmarks/batch-015-pipeline-overlap-m1-max.json \
+  --diagnostic benchmarks/batch-015-pipeline-build-overlap-m1-max.json \
+  | diff - benchmarks/batch-015-pipeline-diagnostic-review.json
+~~~

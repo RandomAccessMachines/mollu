@@ -12,12 +12,12 @@ key identities, inventory and byte function.
 The standard ring has degree 32768 and 128 complex slots. The evaluator
 first multiplies by the inverse of 128 in the retained Q basis. The
 following theorem starts at the phase immediately after this public
-normalization. Let (g_j=5^{2^{7+j}}\bmod 65536), in the order
-([15873,31745,63489,61441,57345,49153,32769]).
-On coefficient index (i), assign to index (k=i g_j\bmod (2N)).
-When (k\ge N), subtract (N) from the destination and negate its
+normalization. Let $g_j=5^{2^{7+j}}\bmod 65536$, in the order
+`[15873,31745,63489,61441,57345,49153,32769]`.
+On coefficient index $i$, assign to index $k=i g_j\bmod (2N)$.
+When $k\ge N$, subtract $N$ from the destination and negate its
 coefficient. The finite coefficient sum implements this rule as an
-additive map (sigma_j). No magnitude or independence premise is
+additive map $\sigma_j$. No magnitude or independence premise is
 required for additivity. [Native Trace and Galois loop](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/inner_sum.go) · [Coefficient phase diagnostic](../../experiments/ckks/controlled_trace_test.go)
 
 `Schedule` is `Fin 7 → Bool`. `false` uses native one-P rotation
@@ -30,11 +30,11 @@ per-run statement. The local error can depend on the ciphertext, the
 chosen key and the evaluator. Unselected records impose no premise.
 
 `actualRun` folds updates `v + rotated`. `idealRun` folds the
-corresponding operators (A_j(x)=x+sigma_j(x)).
+corresponding operators $A_j(x)=x+\sigma_j(x)$.
 `propagatedLocal` sums the individual local errors acted on by the
 subsequent operators in execution order. Its head term is
 `idealRun tail head.error`. The ordered list from `selectedTraceSteps`
-uses the fixed (g_j) and the native/grouped phase records indexed by
+uses the fixed $g_j$ and the native/grouped phase records indexed by
 the public schedule.
 
 ~~~lean
@@ -57,7 +57,7 @@ theorem seven_step_phase {A : Type*} [AddCommGroup A]
 These theorems compose the real per-step ideal operators and explicit
 local phase equations. They operate in any additive coefficient
 group, including a retained modulus. The existing `TraceExact` local
-lemma supplies the recurrence (e_{j+1}=A_j(e_j)+\delta_j).
+lemma supplies the recurrence $e_{j+1}=A_j(e_j)+\delta_j$.
 The local contracts, coefficient lifts, norm bounds, decoding and
 nonlinear suffix remain separate. The formula gives unit amplification
 only if the actual remaining operator product justifies it.
@@ -99,14 +99,14 @@ precision do not enter the theorem.
 
 ## Exact CRT centering and lowering
 
-The grouped residue path uses canonical limbs (x_0\in[0,p_0))
-and (x_1\in[0,p_1)). With (i p_0\equiv1\pmod {p_1}), its
+The grouped residue path uses canonical limbs $x_0\in[0,p_0)$
+and $x_1\in[0,p_1)$. With $i p_0\equiv1\pmod {p_1}$, its
 mixed-radix integer rule is
 
-[
+$$
 \Delta=(x_1+p_1-(x_0\bmod p_1))\bmod p_1,\quad
 d=(\Delta i)\bmod p_1,\quad r=x_0+p_0d.
-]
+$$
 
 The singleton path starts directly from its canonical residue.
 `centerCanonical P r` is `if P/2 < r then r-P else r`.
@@ -114,7 +114,7 @@ The singleton path starts directly from its canonical residue.
 The integer quotient in the existing
 `SparseReturnLowering.lower_integer_phase` can use these component
 representatives because each component difference is exactly divisible
-by (P).
+by $P$.
 
 ~~~lean
 theorem canonical_crt_correct (p₀ p₁ a₀ a₁ inv : ℤ)
@@ -132,7 +132,18 @@ theorem center_canonical_correct (P r : ℤ) (hP : 0 < P)
 theorem centered_remainder_correct (P u : ℤ) (hP : 0 < P) (odd : P % 2 = 1) :
     let ρ := centeredRemainder P u
     -P < 2 * ρ ∧ 2 * ρ < P ∧ (P ∣ u - ρ) ∧ P * ((u - ρ) / P) = u - ρ
+
+theorem centered_crt_handoff (p₀ p₁ u inv : ℤ)
+    (hp₀ : 0 < p₀) (hp₁ : 0 < p₁) (coprime : p₀.natAbs.Coprime p₁.natAbs)
+    (hinv : p₀ * inv ≡ 1 [ZMOD p₁]) :
+    centerCanonical (p₀ * p₁) (canonicalCRT p₀ p₁ (u % p₀) (u % p₁) inv) =
+      centeredRemainder (p₀ * p₁) u
 ~~~
+
+The handoff requires the actual limbs to equal the residues of the
+same accumulator coefficient. Coprimality of the supplied factors
+lifts the two congruences to the product modulus. The distinct
+pinned primes meet this condition.
 
 The executable witness also applies `lower_integer_phase` with
 `ρ₀ i = centeredRemainder P (u₀ i)` and the corresponding `ρ₁`.
@@ -142,12 +153,12 @@ use a different representative at a boundary, as the existing native
 boundary probes demonstrate. [Go centeredPair](../../experiments/ckks/grouped_switch_test.go) · [Retained-basis lemma](../../Mollu/SparseReturnLowering.lean) · [Native boundaries](../../experiments/ckks/trace_boundary_review_test.go)
 
 For Go, the two-prime reconstruction needs the Montgomery multiply
-to return the intended (d), canonical INTT limbs, the two-word
+to return the intended $d$, canonical INTT limbs, the two-word
 carry and borrow semantics, and correct target reduction of the
 signed result. In the deployed P bases the positive moduli are less
-than (2^{63}), so (x_1+p_1<2^{64}) and
-(x_1+p_1\ge p_1> x_0\bmod p_1). The reconstruction is less than
-(p_0p_1<2^{128}). Reducing the numerator high word before
+than $2^{63}$, so $x_1+p_1<2^{64}$ and
+$x_1+p_1\ge p_1> x_0\bmod p_1$. The reconstruction is less than
+$p_0p_1<2^{128}$. Reducing the numerator high word before
 `bits.Div64` ensures it is less than the target modulus. Mapping
 the surrounding NTT and Montgomery arithmetic to the proved integer
 representatives remains a separate representation and refinement task.

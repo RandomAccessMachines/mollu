@@ -1,19 +1,21 @@
-# Resume Mollu after Batch 024
+# Resume Mollu after Batch 025
 
-Degree 32 met the provisional fixed-wrap ideal scalar screen at
-one extra EvalMod level. The three encrypted complex samples
-showed no practical accuracy gain. The certified complex catalog,
-wrap-law proof, and joint security remain open.
-[Batch 024 decisions and reproduction](decisions/batch-024.md)
+Batch 025 establishes exact packed BGV feasibility for the Batch 002
+attention contractions and updates at the same Q/P as CKKS. Stock
+BGV ties the serialized key footprint and the lazy-mask CKKS output
+levels. BFV tensoring retains extra levels with 58% larger keys.
+Runtime is unmeasured.
+[Decisions and reproduction](decisions/batch-025.md)
 
-The next experiment compares the same Batch 002 quantized score,
-value contraction and cache updates in exact-integer BGV and CKKS.
-The matching input and output contracts must account for public
-scales, signed no-wrap bounds, key material and both batching rows.
-Test the optimized CKKS terminal mask path. The ordinary integer
-path must charge private rounded division at any later layer that
-requires it. Keep fixed-square GL gated on a denser prefill case
-with a credible layout and matched security.
+The next candidate computes a signed quantized projection and exact
+floor-by-two with an encrypted parity sign. Weighted sums add values
+and multiply the selected signs. Recombine using
+`(2z−1+(-1)^z)/4`. A parity tag supplies one bit, so the next rounded
+rescale needs additional provenance. Compare packing and runtime on
+the same field and input/output contract. The direct single-word
+polynomial comparator has the scoped depth-eight lower bound.
+Keep the precision-only degree-32 result as a CKKS reference.
+[Batch 024](decisions/batch-024.md)
 
 ## Deferred Batch 018 resource experiment
 

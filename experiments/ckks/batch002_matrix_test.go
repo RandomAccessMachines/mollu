@@ -206,6 +206,14 @@ func (tr *matrixAttentionTrial) multiply(a, b *rlwe.Ciphertext) (*rlwe.Ciphertex
 }
 
 func (tr *matrixAttentionTrial) evaluate(cache matrixCache) (score, value *rlwe.Ciphertext, err error) {
+	score, value, err = tr.evaluateBeforeMaskRescale(cache)
+	if err != nil {
+		return nil, nil, err
+	}
+	return score, value, tr.eval.Rescale(value, value)
+}
+
+func (tr *matrixAttentionTrial) evaluateBeforeMaskRescale(cache matrixCache) (score, value *rlwe.Ciphertext, err error) {
 	score, err = tr.multiply(tr.query, cache.keys)
 	if err != nil {
 		return nil, nil, err
@@ -225,7 +233,7 @@ func (tr *matrixAttentionTrial) evaluate(cache matrixCache) (score, value *rlwe.
 	if err = tr.eval.Mul(value, tr.outputMask, value); err != nil {
 		return nil, nil, err
 	}
-	return score, value, tr.eval.Rescale(value, value)
+	return score, value, nil
 }
 
 func (p matrixProfile) clear(f matrixFixture, active int) ([]float64, []float64) {
@@ -246,9 +254,13 @@ func (p matrixProfile) clear(f matrixFixture, active int) ([]float64, []float64)
 }
 
 func (tr *matrixAttentionTrial) check(tb testing.TB, ct *rlwe.Ciphertext, want []float64, level int) float64 {
+	return tr.checkAtScale(tb, ct, want, level, tr.params.DefaultScale())
+}
+
+func (tr *matrixAttentionTrial) checkAtScale(tb testing.TB, ct *rlwe.Ciphertext, want []float64, level int, scale rlwe.Scale) float64 {
 	tb.Helper()
-	scaleRatio := ct.Scale.Float64() / tr.params.DefaultScale().Float64()
-	if ct.Level() != level || ct.Degree() != 1 || ct.Slots() != len(want) || math.Abs(scaleRatio-1) > 1e-4 {
+	scaleRatio := ct.Scale.Float64() / scale.Float64()
+	if ct.Level() != level || ct.Degree() != 1 || ct.Slots() != len(want) || !(math.Abs(scaleRatio-1) <= 1e-4) {
 		tb.Fatalf("matrix output metadata: level=%d degree=%d slots=%d scale_ratio=%.12f", ct.Level(), ct.Degree(), ct.Slots(), scaleRatio)
 	}
 	got := make([]complex128, len(want))

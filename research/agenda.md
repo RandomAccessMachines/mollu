@@ -1,19 +1,20 @@
 # Next bounded research batches
 
-Batch 024 encloses the degree-32 EvalMod error below the declared
-scalar target across all 33 wraps at ratio 256. The result costs an
-extra level and 60-bit prime. The certified complex catalog is still
-empty. [Decisions](decisions/batch-024.md)
+Batch 025 reproduces the raw score, masked value, and cache-update
+contract in packed BGV. It ties the CKKS key footprint at fixed Q/P.
+At a following exact rounding boundary, a single encrypted residue
+requires at least eight arithmetic multiplication layers over the
+declared byte domain. [Decisions](decisions/batch-025.md)
 
 ## Highest-value discriminating experiment
 
-Run the same quantized attention contractions and cache updates in
-packed BGV, scale-invariant BGV and the best applicable CKKS layout.
-Keep fixed public scales through the first segment, then price any
-required private rounded rescale separately. Use the actual
-bounded workload and preserve all-lane correctness. The exact-integer
-layout must retain its cost advantage after including input, output
-and key material. [Continuation](continuation.md)
+Test an encrypted value and parity representation for a signed
+quantized projection followed by exact floor-by-two. Price the
+extra encrypted lane, final exchange, key union, and normalization.
+Compare separate-ciphertext and two-row BGV against CKKS that receives
+the same parity information. Use a reserved paired CPU window
+once correctness and the actual output contract are established.
+[Continuation](continuation.md)
 
 ## Discovery tracks
 

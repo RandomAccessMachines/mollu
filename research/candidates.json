@@ -1,5 +1,5 @@
 {
-  "batch": "024",
+  "batch": "025",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1603,6 +1603,59 @@
       },
       "decision": "Retain the corrected local screen and pinned external cross-check. Treat asymmetric and low sparse target estimates as borderline and keep joint security unresolved.",
       "next": "Check the realized low sparse target with an applicable pinned ring-aware estimator."
+    },
+    {
+      "id": "FHE-022",
+      "title": "Delayed public scales in packed exact-integer attention",
+      "origin": "Batch 025 matched alternative to the Batch 002 CKKS attention segment",
+      "prior_art": [
+        "Brakerski–Gentry–Vaikuntanathan, ePrint 2011/277",
+        "CryptoNets, ICML 2016",
+        "Stock Lattigo v6.2 BGV and BFV tensoring"
+      ],
+      "novelty": "Established arithmetic and batching techniques. This batch tests a fixed cross-scheme contract and establishes a scoped obstacle for continuing through exact rounded rescaling.",
+      "hypothesis": "Stock BGV or scale-invariant tensoring may reduce resource use on a fixed quantized attention and cache-update contract.",
+      "construction": "Carry exact signed numerator residues at public denominators 16, 256 and 4096. Repeat the logical block on one batching row, apply the same score and value inner sums, and use an exact scale-one terminal mask.",
+      "specification": "research/batches/025-bgv-attention.md",
+      "manuscript": "research/decisions/batch-025.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "ALG-21"
+      ],
+      "expected_correctness": "The signed output bounds fit T=114689. Verify all BGV physical lanes, padding, and the two append paths.",
+      "complexity": "At fixed parameters, stock BGV and lazy-terminal-mask CKKS both return score/value levels 2 and 1. Scale-invariant BGV retains both at 3. Timing remains open.",
+      "memory": "Stock BGV and CKKS each use 14,945,670 serialized key bytes. Scale-invariant BGV uses 23,597,910 bytes with wider rotation keys.",
+      "weaknesses": [
+        "Delayed public scaling cannot generally implement private rounded rescale.",
+        "Sparse layout uses one BGV batching row.",
+        "Actual runtime and matched security remain open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-025-integer-envelope.json"
+      ],
+      "implementation": [
+        "experiments/bgv_attention.py",
+        "experiments/ckks/bgv_attention_test.go",
+        "experiments/ckks/attention_mask_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-025-integer-envelope.json",
+        "benchmarks/batch-025-encrypted-macos-arm64.jsonl"
+      ],
+      "review": "research/decisions/batch-025.md",
+      "status": {
+        "exact_range": "checked at declared bounds",
+        "matched_encrypted_outputs": "sampled and passed",
+        "serialized_key_bytes": "tied stock BGV and CKKS at fixed Q/P",
+        "uniform_noise_runtime_joint_security": "open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Matched exact-integer feasibility and key-footprint census, with a scoped exact rounding lower bound."
+      },
+      "decision": "Keep stock BGV as an executable comparator. Do not infer a resource win from retaining levels in BFV tensoring.",
+      "next": "Test a parity-augmented projection and exact requantization against CKKS supplied the same parity information."
     }
   ],
   "batches": [
@@ -1629,6 +1682,7 @@
     "021",
     "022",
     "023",
-    "024"
+    "024",
+    "025"
   ]
 }

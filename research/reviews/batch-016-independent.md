@@ -113,6 +113,28 @@ arithmetic and Montgomery constants remain representation premises
 and targets for differential checks. Native centering keeps its
 separate boundary convention.
 
+The accepted implementation in `e9530c8` uses the existing local
+`TraceExact.propagate_step` to expand the difference into the
+propagated entering difference and local residuals. The finite
+selector filters its actual exhaustive list before invoking
+`List.argmin`, with supplied byte counts over distinct identities.
+The Lean reference checks the mixed minimum 3868 MiB, strict
+centered representatives around the odd midpoint and 64-bit
+boundaries, and a wrapped integer phase whose selected residues
+satisfy the earlier division premises.
+
+The differential Go test takes 11 constructed integer inputs on
+two components, 17 Q limbs and two P bases. It compares 748 observed
+lift residues and 748 exact lowered quotients to independently
+shifted Euclidean remainder and integer division. High-word
+reduction preserves the desired modulus residue since subtracting
+a multiple of the target limb from that word changes the represented
+integer by a multiple of the same limb. The reduced high word is
+also below the divisor as required by `bits.Div64`. The test's
+one-P case uses the exact implementation. Native representative
+behavior has its separate evidence.
+[Lean proofs](../../Mollu/TraceSchedule.lean) · [Lean witness](../../experiments/ReferenceTraceSchedule.lean) · [Go differential check](../../experiments/ckks/trace_schedule_centering_test.go)
+
 ## Claim boundary
 
 The schedule depends only on public fixed key-consumer structure.

@@ -1,6 +1,7 @@
 """Independent audit of the frozen two-cycle CKKS comparison."""
 
 import argparse
+from datetime import datetime
 from itertools import combinations
 import json
 import math
@@ -561,12 +562,40 @@ def audit_campaign(report):
     }
 
 
+def audit_window(window, report):
+    require(window["exit"] == 0 and window["checks"] > 0
+            and window["competing_build_or_test_observations"] == [], "CPU window did not qualify")
+    start = datetime.fromisoformat(window["start"])
+    end = datetime.fromisoformat(window["end"])
+    duration = (end - start).total_seconds()
+    serial_online_seconds = sum(
+        sample["two_cycle_online_ns"] * 1e-9
+        for block in report["key_blocks"]
+        for worker in block["workers_in_execution_order"]
+        for sample in worker["samples"]
+    )
+    require(start.tzinfo is not None and end.tzinfo is not None
+            and duration >= serial_online_seconds and window["sample_interval_seconds"] == 2,
+            "CPU window is inconsistent with the serial experiment")
+    return {
+        "start": window["start"],
+        "end": window["end"],
+        "wall_seconds_through_command_exit": duration,
+        "sampled_process_checks": window["checks"],
+        "sample_interval_seconds": window["sample_interval_seconds"],
+        "competing_build_or_test_observations": 0,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--geometry", action="store_true", help="derive key closure without running encryption")
     parser.add_argument("--layout", type=Path, help="replay a full-ring Trace layout pilot")
     parser.add_argument("--campaign", type=Path, help="replay a measured full-pipeline artifact")
+    parser.add_argument("--window", type=Path, help="match a qualifying sampled CPU window to the campaign")
     args = parser.parse_args()
+    if args.window and not args.campaign:
+        parser.error("--window requires --campaign")
     if not args.geometry and not args.layout and not args.campaign:
         parser.error("specify --geometry, --layout, or --campaign")
     evidence = {}
@@ -575,7 +604,10 @@ def main():
     if args.layout:
         evidence["layout_pilot"] = audit_layout(json.loads(args.layout.read_text()))
     if args.campaign:
-        evidence["campaign"] = audit_campaign(json.loads(args.campaign.read_text()))
+        report = json.loads(args.campaign.read_text())
+        evidence["campaign"] = audit_campaign(report)
+        if args.window:
+            evidence["measurement_window"] = audit_window(json.loads(args.window.read_text()), report)
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],
                 "campaign layout differs from pilot selection")

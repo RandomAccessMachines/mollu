@@ -1,0 +1,96 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "93892d17-6674-4a6c-b860-ddae426e8aef",
+  "protocol": "mollu-batch017-cap-one-p/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "cap-one-p",
+    "layout": "indexed",
+    "log_n": 15,
+    "log_slots": 7,
+    "draws": 2,
+    "timed_inputs": 2,
+    "gomaxprocs": 2,
+    "gomemlimit": "6800MiB",
+    "gogc": "100"
+  },
+  "configuration_sha256": "2434e4157e10a419e1637d9df7626bd2d0b606ed0a238ddcbd521e9ccf4af919",
+  "source_revision": "0d8050343f519ae04142124ecd78bc7bcf5a04d7",
+  "source_dirty": false,
+  "source_tree_sha256": "1f8d8c9c4ea52077e6d7cee4ede67d758650877222a638f71a2ef867e45a80bf",
+  "executable_sha256": "2859581e1657fbdddd0568f28b8d2da08089e2531fbd9c3cc7b139b246a7e4fd",
+  "working_directory": "/Users/leekt/workspace/prune/mollu/.check/b017-source/experiments/ckks",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/b017-prepared/ckks.test",
+    "-test.run=^TestMinimalPipelineCampaign$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "6800MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "cap-one-p",
+    "MOLLU_PIPELINE_LAYOUT": "indexed",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/b017-executions/93892d17-6674-4a6c-b860-ddae426e8aef/campaign.json",
+    "MOLLU_EXECUTION_UUID": "93892d17-6674-4a6c-b860-ddae426e8aef",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/b017-executions/93892d17-6674-4a6c-b860-ddae426e8aef/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.pyenv/versions/3.12.10/bin:/opt/homebrew/Cellar/pyenv/2.6.10/libexec:/Users/leekt/.pyenv/plugins/python-build/bin:/Users/leekt/.pyenv/plugins/pyenv-virtualenv/bin:/Users/leekt/.pyenv/plugins/pyenv-update/bin:/Users/leekt/.pyenv/plugins/pyenv-installer/bin:/Users/leekt/.pyenv/plugins/pyenv-doctor/bin:/opt/homebrew/Cellar/pyenv/2.6.10/plugins/python-build/bin:/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0kuD0S6:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/b017-prepared/ckks.test",
+    "working_directory": "/Users/leekt/workspace/prune/mollu/.check/b017-source/experiments/ckks",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/b017-prepared/ckks.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796208021078894000,
+      "monotonic_ns": 441875320867853
+    },
+    "exit": 0,
+    "source_revision": "0d8050343f519ae04142124ecd78bc7bcf5a04d7",
+    "source_dirty": false,
+    "source_tree_sha256": "1f8d8c9c4ea52077e6d7cee4ede67d758650877222a638f71a2ef867e45a80bf",
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "2859581e1657fbdddd0568f28b8d2da08089e2531fbd9c3cc7b139b246a7e4fd",
+    "ended": {
+      "wall_ns": 1796208022379092000,
+      "monotonic_ns": 441876621061978
+    }
+  },
+  "prepared_sha256": "78db079ce73340c0283e7cfb571dc1e1805fdad00535d52521eb4ec1c0ca5a52",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "1459d51b-27dd-43de-8931-b2592eedbc08",
+    "coordinator": "Mollu lead and Prune FHE Codex wP:p3 in Herdr default",
+    "host": "leektui-MacBookPro.local",
+    "start_wall_ns": 1796208084392123000,
+    "end_wall_ns": 1796208804392123000,
+    "covered_work": [
+      "builds",
+      "calibration",
+      "estimation",
+      "mollu",
+      "prune",
+      "verification"
+    ],
+    "evidence": "Prune checked its workspace and acknowledged no running or queued heavy jobs and a hold on new jobs until release or 12 minutes. Mollu held its reviewer and proof jobs and checked host processes. The sampler supplies observations during the run."
+  },
+  "reservation_sha256": "43f874b73c433e4a6e2a8314ed68701101b60ec65b3b5927491c94e7b77e25de"
+}

@@ -1,4 +1,13 @@
-# Resume Mollu after Batch 016
+# Resume Mollu after Batch 017
+
+Consumer caps preserve every paired output in the full-ring
+two-cycle fixture and reduce both native and mixed loaded payload
+by 800 MiB. Both meet the cap-specific memory target. Capped mixed
+saves 120 MiB against capped native, below the mixed target even
+at the static catalog minimum. Browser CPU interference excludes
+the runtime readings from the timing decision.
+[Batch 017 decisions](decisions/batch-017.md) ·
+[Independent review](reviews/batch-017-independent.md)
 
 The frozen comparison is closed below both targets. The same-return
 full-ring deployments pass sampled correctness. Mixed Trace loads
@@ -10,16 +19,50 @@ rules out a 10% payload improvement at these full prefixes.
 
 ## Next bounded mechanism
 
-Test consumer-specific Q-prefix capping on the same two-cycle native
-and mixed deployments. First derive each native key's largest Q
-prefix across its actual consumers while keeping its P basis. Start
-with a suffix-only key at a lower level. Compare a full key and its
-capped compatible row and limb restriction on real same-key inputs
-at each consumer level. Validate the shape and representation of the
-capped rows. Keep native 15873 full where it serves Trace. Compute the
-new resident unions for both baselines before reserving a timing
-window. Apply the same cap policy to both, preserve both output
-checks, and report bytes, heap, peak RSS and time independently.
+Test stage-aware key retention in both capped deployments. Start
+with the exact ordered use trace and the 2304 MiB coefficient-key
+budget. The largest public stage union is 2007 MiB for both arms.
+Loading each complete stage bank separately gives a static reload
+baseline of 5.34 GB per native cycle and 5.21 GB per mixed cycle,
+including serialization framing. Derive the Pareto trade between
+peak resident key bytes and total fetch bytes over both actual
+cycles. Compare a public lookahead policy with a reasonable
+byte-bounded demand loader at the same budget and the eager capped
+reference. Advance only if the planned policy saves charged bytes
+or reduces measured RSS while preserving exact paired outputs.
+Track transient load/evict buffers and allocator reuse separately
+from the storage cap. Preserve the current Q/P, capped material,
+same-input key pairing and projection gate.
+[Inventory](../benchmarks/batch-017-key-prefix-oracle.json)
+
+## Reproduce Batch 017
+
+~~~sh
+bundle=benchmarks/batch-017-capped-key-prefix
+python3 -m experiments.key_prefix_oracle \
+  | diff - benchmarks/batch-017-key-prefix-oracle.json
+python3 -m experiments.key_prefix_oracle --deployment "$bundle/campaign.json" \
+  --window "$bundle/observer.json" | diff - "$bundle/review.json"
+(cd experiments/ckks && +  GOMAXPROCS=2 go test -count=1 -v -run '^Test(NativeConsumerKeyPrefix|MinimalPipelineSmall)$')
+~~~
+
+The historical receipt preserves the numerical passes and timing
+exclusion. To rerun, prepare the measured source and launch in a
+fresh cooperative reservation with a new attempt series.
+
+~~~sh
+git worktree add --detach .check/reproduce-b017-src 0d8050343f519ae04142124ecd78bc7bfc5a04d7
+python3 - <<'PY'
+from pathlib import Path
+from experiments.observe_cpu_window import prepare
+check = Path(".check").resolve()
+prepare(check / "reproduce-b017-prepared", check / "reproduce-b017-src")
+PY
+python3 experiments/observe_cpu_window.py run \
+  --prepared .check/reproduce-b017-prepared/prepared.json \
+  --reservation /path/to/current-confirmed-reservation.json \
+  --attempt .check/reproduce-b017-attempts --mode cap-one-p
+~~~
 
 ## Reproduce the completed experiments
 
@@ -73,7 +116,7 @@ and its ineligibility reason if the sampled window fails.
 | --- | --- |
 | Precision | Certify complex domains and mode bounds with separate encoding, switch, rescale, EvalMod and prior error. Sampled selections stay outside the certified catalog. |
 | Security | Estimate the exact ordinary dense fixed-weight and sparse exposures, then analyze the actual joint related-key graph including the bridge cycle and all published P-bases. |
-| Runtime and memory | Use the eligible frozen control and the recorded mixed deployments when testing consumer-derived Q caps. Mixed timing remains diagnostic. A pinned KLSS smoke test passed at its own parameters. |
+| Runtime and memory | Use the two measured capped deployments as the eager resident controls. Their timed samples and the prior mixed timing remain diagnostic. A pinned KLSS smoke test passed at its own parameters. |
 | Implementation correspondence | Prove the mapping from runtime residue arrays, selected CRT groups, bit representations and rounding to Lean. Existing phase and quotient-coefficient witnesses and Go equality tests supply narrower evidence. |
 | Workload | Keep encrypted projections and contractions separate from full attention and token selection. Add a matched rectangular CKKS/GL comparison with conversion and cache continuation. TFHEpp has an open, pinned CPU path for a small GL starting point. |
 | Cross-basis planning | Preserve key identities, active Q/P, declared error state, cached decomposition provenance and live buffers before intermediate dominance pruning. Compare calibrated costs against held-out runs. |

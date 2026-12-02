@@ -184,6 +184,17 @@ Mollu.MaskReuse.round_bounded_digit (d E t e : ℤ) (gap : 4 * E < d) (he : -2 *
   (d * t + e + d / 2) / d = t
 Mollu.MaskReuse.unique_bounded_digit (d E z t u e f : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E)
   (hf : -2 * E ≤ f ∧ f ≤ 2 * E) (ht : d * t + e = z) (hu : d * u + f = z) : t = u
+Mollu.NativeKeyPrefix.prefix_accumulator_and_switch.{u_1, u_2} {used cap full : ℕ} (useFits : used ≤ cap)
+  (capFits : cap ≤ full) {P : Type u_1} {Q : Fin full → Type u_2} [Semiring P] [(q : Fin full) → Ring (Q q)]
+  (key : Mollu.NativeKeyPrefix.Bank P Q)
+  (digits : Mollu.NativeKeyPrefix.Digits P fun (q : Fin used) => Q (Fin.castLE ⋯ q))
+  (liftP : (q : Fin used) → P → Q (Fin.castLE ⋯ q)) (inverseP : (q : Fin used) → Q (Fin.castLE ⋯ q)) :
+  Mollu.NativeKeyPrefix.accumulate (Mollu.NativeKeyPrefix.restrict ⋯ key) digits =
+      Mollu.NativeKeyPrefix.accumulate
+        (Mollu.NativeKeyPrefix.restrict useFits (Mollu.NativeKeyPrefix.restrict capFits key)) digits ∧
+    Mollu.NativeKeyPrefix.switchAt (Mollu.NativeKeyPrefix.restrict ⋯ key) digits liftP inverseP =
+      Mollu.NativeKeyPrefix.switchAt
+        (Mollu.NativeKeyPrefix.restrict useFits (Mollu.NativeKeyPrefix.restrict capFits key)) digits liftP inverseP
 Mollu.NegacyclicLift.energy_of_modular_square_coeff_one {h : ℕ} [NeZero h] (q : ℕ) (positive : 0 < q)
   (even odd : Fin h → ℤ)
   (root : (Mollu.NegacyclicLift.foldedSquareOne (fun (i : Fin h) => ↑(even i)) fun (i : Fin h) => ↑(odd i)) = 1) :

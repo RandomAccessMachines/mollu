@@ -84,5 +84,10 @@ for attempt in batch-016-frozen-confirmation batch-016-mixed-one-p-interference 
   python3 experiments/replay_batch015_review.py \
     --campaign "$bundle/campaign.json" "$gate" "$bundle/observer.json" | diff - "$bundle/review.json"
 done
+lake env lean experiments/ReferenceNativeKeyPrefix.lean
+python3 -m experiments.key_prefix_oracle | diff - benchmarks/batch-017-key-prefix-oracle.json
+bundle=benchmarks/batch-017-capped-key-prefix
+python3 -m experiments.key_prefix_oracle --deployment "$bundle/campaign.json" --window "$bundle/observer.json" \
+  | diff - "$bundle/review.json"
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

@@ -1,0 +1,3113 @@
+{
+  "audited_draws": 4,
+  "campaign_sha256": "94b2fcdb6a0999e442b1c8b8642237cf85545369b90686bf9ac4773f00f7fb7f",
+  "campaign_source_revision": "45b0be77fb1dc6160709369547cb9c79296d18ba",
+  "degree": 32768,
+  "plans": {
+    "native": [
+      {
+        "basis": "q0-p0",
+        "cap_coefficient_bytes": 1048576,
+        "cap_level_q": 0,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 1048672,
+        "capped_basis": "q0-p0",
+        "capped_id": "bridge",
+        "consumers": [
+          {
+            "detail": "low bridge",
+            "level_p": 0,
+            "level_q_max": 0,
+            "level_q_min": 0,
+            "stage": "dense_to_sparse"
+          }
+        ],
+        "full_coefficient_bytes": 1048576,
+        "full_level_q": 0,
+        "full_rows": 1,
+        "full_serialized_bytes": 1048672,
+        "id": "bridge",
+        "kind": "low-switch",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-125-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-12589-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-12589",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-15625-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-15873",
+        "consumers": [
+          {
+            "detail": "repack",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "step_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15873",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 22020096,
+        "cap_level_q": 5,
+        "cap_rows": 6,
+        "cap_serialized_bytes": 22021088,
+        "capped_basis": "q-prefix-06-p0",
+        "capped_id": "native-24129-q5",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-24129",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-25-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-25",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-2593-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-2593",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-28609",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-28609",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-3105-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3105",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-3125-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-31745",
+        "consumers": [
+          {
+            "detail": "step_1",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-31745",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-32769",
+        "consumers": [
+          {
+            "detail": "step_6",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-32769",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-36481",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-36481",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-40081-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-40081",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-49153",
+        "consumers": [
+          {
+            "detail": "step_5",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-49153",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-5-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-5",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-57345",
+        "consumers": [
+          {
+            "detail": "step_4",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-57345",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-60833",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-60833",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-61313",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-61313",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-61441",
+        "consumers": [
+          {
+            "detail": "step_3",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-61441",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-625-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-62945",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-62945",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-63489",
+        "consumers": [
+          {
+            "detail": "step_2",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-63489",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833712,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "native-65535-q14",
+        "consumers": [
+          {
+            "detail": "conjugate",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-65535",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-7937",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "projection",
+            "level_p": 0,
+            "level_q_max": 3,
+            "level_q_min": 3,
+            "stage": "application"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-7937",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833696,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "relin-q14",
+        "consumers": [
+          {
+            "detail": "consumed-stage interval",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 6,
+            "stage": "eval_mod"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437856,
+        "id": "relin",
+        "kind": "relinearization",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 9437184,
+        "cap_level_q": 16,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 9437504,
+        "capped_basis": "full-q-p0",
+        "capped_id": "return-full-q-p0",
+        "consumers": [
+          {
+            "detail": "shared digit",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "aggregate_return"
+          }
+        ],
+        "full_coefficient_bytes": 9437184,
+        "full_level_q": 16,
+        "full_rows": 1,
+        "full_serialized_bytes": 9437504,
+        "id": "return-full-q-p0",
+        "kind": "aggregate-return",
+        "level_p": 0
+      }
+    ],
+    "one-p-return-grouped-trace": [
+      {
+        "basis": "q0-p0",
+        "cap_coefficient_bytes": 1048576,
+        "cap_level_q": 0,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 1048672,
+        "capped_basis": "q0-p0",
+        "capped_id": "bridge",
+        "consumers": [
+          {
+            "detail": "low bridge",
+            "level_p": 0,
+            "level_q_max": 0,
+            "level_q_min": 0,
+            "stage": "dense_to_sparse"
+          }
+        ],
+        "full_coefficient_bytes": 1048576,
+        "full_level_q": 0,
+        "full_rows": 1,
+        "full_serialized_bytes": 1048672,
+        "id": "bridge",
+        "kind": "low-switch",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-15873",
+        "consumers": [
+          {
+            "detail": "step_0",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-15873",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-31745",
+        "consumers": [
+          {
+            "detail": "step_1",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-31745",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-32769",
+        "consumers": [
+          {
+            "detail": "step_6",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-32769",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-49153",
+        "consumers": [
+          {
+            "detail": "step_5",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-49153",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-57345",
+        "consumers": [
+          {
+            "detail": "step_4",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-57345",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-61441",
+        "consumers": [
+          {
+            "detail": "step_3",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-61441",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-63489",
+        "consumers": [
+          {
+            "detail": "step_2",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-63489",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-125-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-12589-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-12589",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-15625-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833712,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "native-15873-q14",
+        "consumers": [
+          {
+            "detail": "repack",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15873",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 22020096,
+        "cap_level_q": 5,
+        "cap_rows": 6,
+        "cap_serialized_bytes": 22021088,
+        "capped_basis": "q-prefix-06-p0",
+        "capped_id": "native-24129-q5",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-24129",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-25-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-25",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-2593-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-2593",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-28609",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-28609",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-3105-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3105",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-3125-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-36481",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-36481",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-40081-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-40081",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-5-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-5",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-60833",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-60833",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-61313",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-61313",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-625-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-62945",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-62945",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833712,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "native-65535-q14",
+        "consumers": [
+          {
+            "detail": "conjugate",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-65535",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-7937",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "projection",
+            "level_p": 0,
+            "level_q_max": 3,
+            "level_q_min": 3,
+            "stage": "application"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-7937",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833696,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "relin-q14",
+        "consumers": [
+          {
+            "detail": "consumed-stage interval",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 6,
+            "stage": "eval_mod"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437856,
+        "id": "relin",
+        "kind": "relinearization",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 9437184,
+        "cap_level_q": 16,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 9437504,
+        "capped_basis": "full-q-p0",
+        "capped_id": "return-full-q-p0",
+        "consumers": [
+          {
+            "detail": "shared digit",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "aggregate_return"
+          }
+        ],
+        "full_coefficient_bytes": 9437184,
+        "full_level_q": 16,
+        "full_rows": 1,
+        "full_serialized_bytes": 9437504,
+        "id": "return-full-q-p0",
+        "kind": "aggregate-return",
+        "level_p": 0
+      }
+    ],
+    "one-p-return-mixed-trace": [
+      {
+        "basis": "q0-p0",
+        "cap_coefficient_bytes": 1048576,
+        "cap_level_q": 0,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 1048672,
+        "capped_basis": "q0-p0",
+        "capped_id": "bridge",
+        "consumers": [
+          {
+            "detail": "low bridge",
+            "level_p": 0,
+            "level_q_max": 0,
+            "level_q_min": 0,
+            "stage": "dense_to_sparse"
+          }
+        ],
+        "full_coefficient_bytes": 1048576,
+        "full_level_q": 0,
+        "full_rows": 1,
+        "full_serialized_bytes": 1048672,
+        "id": "bridge",
+        "kind": "low-switch",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-31745",
+        "consumers": [
+          {
+            "detail": "step_1",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-31745",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-32769",
+        "consumers": [
+          {
+            "detail": "step_6",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-32769",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-49153",
+        "consumers": [
+          {
+            "detail": "step_5",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-49153",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-57345",
+        "consumers": [
+          {
+            "detail": "step_4",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-57345",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-61441",
+        "consumers": [
+          {
+            "detail": "step_3",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-61441",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0p1",
+        "cap_coefficient_bytes": 139460608,
+        "cap_level_q": 16,
+        "cap_rows": 14,
+        "cap_serialized_bytes": 139465312,
+        "capped_basis": "full-q-p0p1",
+        "capped_id": "grouped-63489",
+        "consumers": [
+          {
+            "detail": "step_2",
+            "level_p": 1,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 139460608,
+        "full_level_q": 16,
+        "full_rows": 14,
+        "full_serialized_bytes": 139465312,
+        "id": "grouped-63489",
+        "kind": "exact-galois",
+        "level_p": 1
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-125-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-12589-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-12589",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-15625-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-15873",
+        "consumers": [
+          {
+            "detail": "repack",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "step_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "trace"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-15873",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 22020096,
+        "cap_level_q": 5,
+        "cap_rows": 6,
+        "cap_serialized_bytes": 22021088,
+        "capped_basis": "q-prefix-06-p0",
+        "capped_id": "native-24129-q5",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-24129",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-25-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-25",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-2593-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-2593",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-28609",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-28609",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-3105-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3105",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 29360128,
+        "cap_level_q": 6,
+        "cap_rows": 7,
+        "cap_serialized_bytes": 29361392,
+        "capped_basis": "q-prefix-07-p0",
+        "capped_id": "native-3125-q6",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-3125",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-36481",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-36481",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-40081-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-40081",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-5-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 6,
+            "level_q_min": 6,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-5",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-60833",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-60833",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-61313",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-61313",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 142606336,
+        "cap_level_q": 15,
+        "cap_rows": 16,
+        "cap_serialized_bytes": 142611488,
+        "capped_basis": "q-prefix-16-p0",
+        "capped_id": "native-625-q15",
+        "consumers": [
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 15,
+            "level_q_min": 15,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-625",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-62945",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_1",
+            "level_p": 0,
+            "level_q_max": 5,
+            "level_q_min": 5,
+            "stage": "slots_to_coeffs"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-62945",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833712,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "native-65535-q14",
+        "consumers": [
+          {
+            "detail": "conjugate",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 14,
+            "stage": "coeffs_to_slots"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-65535",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 160432128,
+        "cap_level_q": 16,
+        "cap_rows": 17,
+        "cap_serialized_bytes": 160437872,
+        "capped_basis": "full-q-p0",
+        "capped_id": "native-7937",
+        "consumers": [
+          {
+            "detail": "factor_0",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "coeffs_to_slots"
+          },
+          {
+            "detail": "factor_2",
+            "level_p": 0,
+            "level_q_max": 4,
+            "level_q_min": 4,
+            "stage": "slots_to_coeffs"
+          },
+          {
+            "detail": "projection",
+            "level_p": 0,
+            "level_q_max": 3,
+            "level_q_min": 3,
+            "stage": "application"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437872,
+        "id": "native-7937",
+        "kind": "native-galois",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 125829120,
+        "cap_level_q": 14,
+        "cap_rows": 15,
+        "cap_serialized_bytes": 125833696,
+        "capped_basis": "q-prefix-15-p0",
+        "capped_id": "relin-q14",
+        "consumers": [
+          {
+            "detail": "consumed-stage interval",
+            "level_p": 0,
+            "level_q_max": 14,
+            "level_q_min": 6,
+            "stage": "eval_mod"
+          }
+        ],
+        "full_coefficient_bytes": 160432128,
+        "full_level_q": 16,
+        "full_rows": 17,
+        "full_serialized_bytes": 160437856,
+        "id": "relin",
+        "kind": "relinearization",
+        "level_p": 0
+      },
+      {
+        "basis": "full-q-p0",
+        "cap_coefficient_bytes": 9437184,
+        "cap_level_q": 16,
+        "cap_rows": 1,
+        "cap_serialized_bytes": 9437504,
+        "capped_basis": "full-q-p0",
+        "capped_id": "return-full-q-p0",
+        "consumers": [
+          {
+            "detail": "shared digit",
+            "level_p": 0,
+            "level_q_max": 16,
+            "level_q_min": 16,
+            "stage": "aggregate_return"
+          }
+        ],
+        "full_coefficient_bytes": 9437184,
+        "full_level_q": 16,
+        "full_rows": 1,
+        "full_serialized_bytes": 9437504,
+        "id": "return-full-q-p0",
+        "kind": "aggregate-return",
+        "level_p": 0
+      }
+    ]
+  },
+  "post_cap_trace_catalog": {
+    "any_schedule_meets_10_percent_storage_target": false,
+    "capped_native_90_percent_byte_floor": 3008574259,
+    "minimum": {
+      "cap_coefficient_bytes": 3217031168,
+      "cap_serialized_bytes": 3217146144,
+      "trace_bits_grouped_is_one": "0111111"
+    },
+    "scope": "Fixed ordered Q and P0/P0P1, one-P return, identical suffix, indexed full-Q grouped keys",
+    "states": [
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342981504,
+        "trace_bits_grouped_is_one": "0000000"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0000001"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0000010"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0000011"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0000100"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0000101"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0000110"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0000111"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0001000"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0001001"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0001010"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0001011"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0001100"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0001101"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0001110"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0001111"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0010000"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0010001"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0010010"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0010011"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0010100"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0010101"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0010110"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0010111"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0011000"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0011001"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0011010"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0011011"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0011100"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0011101"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0011110"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0011111"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322008944,
+        "trace_bits_grouped_is_one": "0100000"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0100001"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0100010"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0100011"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0100100"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0100101"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0100110"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0100111"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0101000"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0101001"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0101010"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0101011"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0101100"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0101101"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0101110"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0101111"
+      },
+      {
+        "cap_coefficient_bytes": 3300917248,
+        "cap_serialized_bytes": 3301036384,
+        "trace_bits_grouped_is_one": "0110000"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0110001"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0110010"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0110011"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0110100"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0110101"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0110110"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0110111"
+      },
+      {
+        "cap_coefficient_bytes": 3279945728,
+        "cap_serialized_bytes": 3280063824,
+        "trace_bits_grouped_is_one": "0111000"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0111001"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0111010"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0111011"
+      },
+      {
+        "cap_coefficient_bytes": 3258974208,
+        "cap_serialized_bytes": 3259091264,
+        "trace_bits_grouped_is_one": "0111100"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0111101"
+      },
+      {
+        "cap_coefficient_bytes": 3238002688,
+        "cap_serialized_bytes": 3238118704,
+        "trace_bits_grouped_is_one": "0111110"
+      },
+      {
+        "cap_coefficient_bytes": 3217031168,
+        "cap_serialized_bytes": 3217146144,
+        "trace_bits_grouped_is_one": "0111111"
+      },
+      {
+        "cap_coefficient_bytes": 3447717888,
+        "cap_serialized_bytes": 3447842656,
+        "trace_bits_grouped_is_one": "1000000"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1000001"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1000010"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1000011"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1000100"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1000101"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1000110"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1000111"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1001000"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1001001"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1001010"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1001011"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1001100"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1001101"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1001110"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1001111"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1010000"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1010001"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1010010"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1010011"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1010100"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1010101"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1010110"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1010111"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1011000"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1011001"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1011010"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1011011"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1011100"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1011101"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1011110"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1011111"
+      },
+      {
+        "cap_coefficient_bytes": 3426746368,
+        "cap_serialized_bytes": 3426870096,
+        "trace_bits_grouped_is_one": "1100000"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1100001"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1100010"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1100011"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1100100"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1100101"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1100110"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1100111"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1101000"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1101001"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1101010"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1101011"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1101100"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1101101"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1101110"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1101111"
+      },
+      {
+        "cap_coefficient_bytes": 3405774848,
+        "cap_serialized_bytes": 3405897536,
+        "trace_bits_grouped_is_one": "1110000"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1110001"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1110010"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1110011"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1110100"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1110101"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1110110"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1110111"
+      },
+      {
+        "cap_coefficient_bytes": 3384803328,
+        "cap_serialized_bytes": 3384924976,
+        "trace_bits_grouped_is_one": "1111000"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1111001"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1111010"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1111011"
+      },
+      {
+        "cap_coefficient_bytes": 3363831808,
+        "cap_serialized_bytes": 3363952416,
+        "trace_bits_grouped_is_one": "1111100"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1111101"
+      },
+      {
+        "cap_coefficient_bytes": 3342860288,
+        "cap_serialized_bytes": 3342979856,
+        "trace_bits_grouped_is_one": "1111110"
+      },
+      {
+        "cap_coefficient_bytes": 3321888768,
+        "cap_serialized_bytes": 3322007296,
+        "trace_bits_grouped_is_one": "1111111"
+      }
+    ]
+  },
+  "rejected_caps": [
+    {
+      "id": "native-15873",
+      "missing_consumer_stage": "trace",
+      "rejected_level_q": 14,
+      "required_level_q": 16
+    },
+    {
+      "id": "native-7937",
+      "missing_consumer_stage": "coeffs_to_slots",
+      "rejected_level_q": 3,
+      "required_level_q": 16
+    }
+  ],
+  "scope": "Minimum per declared consumer union over fixed-basis uncompressed singleton prefix caps",
+  "totals": {
+    "native": {
+      "cap_coefficient_bytes": 3342860288,
+      "cap_serialized_bytes": 3342981504,
+      "full_coefficient_bytes": 4181721088,
+      "full_serialized_bytes": 4181870832
+    },
+    "one-p-return-grouped-trace": {
+      "cap_coefficient_bytes": 3321888768,
+      "cap_serialized_bytes": 3322007296,
+      "full_coefficient_bytes": 4195352576,
+      "full_serialized_bytes": 4195500784
+    },
+    "one-p-return-mixed-trace": {
+      "cap_coefficient_bytes": 3217031168,
+      "cap_serialized_bytes": 3217146144,
+      "full_coefficient_bytes": 4055891968,
+      "full_serialized_bytes": 4056035472
+    }
+  }
+}

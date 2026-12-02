@@ -22,6 +22,19 @@ Yan et al.'s LCR+AKS combines rescaling with a first CoeffsToSlots transform and
 
 ## Same-basis comparison and failure modes
 
+Joo, Ha, Oh and Paek's rotation tables provision keys at required
+levels, including the post-bootstrap cap discussed in §6.4.2.
+Hwang, Seo and Song's §4.1 already describes runtime restriction
+of the active key dimensions and modulus. Batch 017 applies the
+per-identity maximum of actual consumers to one-P native rotations
+and relinearization. It keeps the realized retained residues fixed
+across workers. The resulting storage and exact output comparisons
+concern the declared Trace and suffix workload, with no new claim
+about level-aware key switching.
+[Joo et al.](https://doi.org/10.3390/s25144320) ·
+[Hwang et al.](https://eprint.iacr.org/2023/1328) ·
+[Batch 017 construction](../constructions/consumer-key-prefix.md)
+
 Use the recorded $Q$ and $P=(4398047232001,4398044938241)$, degree 32768, 64-bit RNS limbs and two components per key row. On the first seven prime indices, compare greedy $\{0,1\},\{2,3\},\{4,5\},\{6\}$, an alternative interval partition $\{0\},\{1,2\},\{3,4\},\{5,6\}$, and an arbitrary assignment $\{0\},\{1,4\},\{2,5\},\{3,6\}$. Each uses singleton digits for the ten later primes. Integer enumeration over 65,536 interval partitions gives 21 feasible at cap $\lfloor P/4\rfloor$ and minimum top-level row count 14. The arbitrary assignment illustrates the importance of including the more general published baseline. [Exact chain and partition kernel](../../experiments/ckks/grouped_switch_test.go) · [Prefix count proof](../../Mollu/RNSPartition.lean)
 
 | Partition | Active rows at prefix lengths 1–7 | Rows at full chain | $\sum_G Q_G/P$ at length 7 | $\sum_G Q_G/P$ at full chain |

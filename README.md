@@ -62,6 +62,18 @@ identifies the minimum resident union, and Lean checks the conditional
 phase recurrence, selection and CRT centering handoff.
 [Results](research/decisions/batch-016.md) · [Verification](research/reviews/batch-016-verification.md)
 
+## Batch 017
+
+Consumer-specific native key caps preserve every matched ciphertext
+output across two real refresh-and-projection cycles at N=32768.
+Native and mixed each load 800 MiB fewer key coefficients and show
+about 800 MiB lower peak RSS. Mixed saves 120 MiB against capped
+native, below the independent 10% target. The timing window was
+excluded for sampled interference. Lean proves active-prefix
+accumulator and lowering equality for the same realized rows.
+[Results](research/decisions/batch-017.md) ·
+[Independent review](research/reviews/batch-017-independent.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

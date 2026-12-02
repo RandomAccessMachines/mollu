@@ -1,26 +1,23 @@
 # Next bounded research batches
 
-Batch 016 closes the original two-cycle comparison at a measured
-3.73% paired latency reduction, below the frozen target. In the
-shared-return comparison, mixed Trace passes the sampled full-ring
-contract and saves 120 MiB of loaded coefficients. Neither mixed
-timing window qualified. The full-prefix catalog sets an exact
-minimum above the 10% payload target.
-[Decisions](decisions/batch-016.md) · [Continuation](continuation.md)
+Batch 017 preserves both actual ciphertext cycles and saves
+800 MiB of loaded key payload with consumer-derived prefixes in
+each deployment. Mixed saves 120 MiB against similarly capped
+native. Both 128-schedule catalogs leave mixed below the 10%
+memory target against their respective baselines. Browser CPU
+interference excludes the Batch 017 timing sample.
+[Decisions](decisions/batch-017.md) · [Continuation](continuation.md)
 
 ## Highest-value discriminating experiment
 
-Evaluate consumer-specific Q-prefix capping with a common cap
-policy for the native and mixed baselines. Start from the maximum
-Q level of every actual consumer and compute the compatible key
-union before measuring. Retain key 15873 at full Q wherever Trace
-uses it. Use a suffix-only key to test identical native results
-from the full material and its capped counterpart on every active
-consumer prefix. Check exact key shape, contents and orientation
-and retain both ciphertext cycles. The first gate is a real
-resident union reduction under matched caps. This is a separate
-intervention with its own CPU window, precision and timing rules.
-[Consumer evidence](constructions/mixed-trace.md) · [Level-aware prior art](literature/rns-joint-planning.md)
+Find whether public stage lookahead reduces key reloads at a
+2304 MiB resident coefficient budget. Use the capped native and
+mixed inventories, the full two-cycle use sequence, and a
+byte-bounded demand-loading comparator. Measure actual fetched
+payload, allocations and peak RSS while comparing exact paired
+outputs with eager capped evaluation. Charge loads and transient
+buffer copies to the appropriate timer and memory region.
+[Measured controls](decisions/batch-017.md) · [Next protocol scope](continuation.md)
 
 ## Discovery tracks
 

@@ -1228,7 +1228,68 @@
         "end_to_end_go_refinement": "unresolved"
       },
       "decision": "Keep the mixed schedule as a sampled-correct deployment with 120 MiB less loaded key material than native. Both attempts preserve this result. The full-prefix catalog cannot reach the memory target, and mixed timing remains diagnostic.",
-      "next": "Evaluate consumer-specific Q-prefix key capping in native and mixed deployments with the same cap policy."
+      "next": "Batch 017 evaluated native and mixed under the same cap policy. The capped 128-schedule minimum remains above the material memory target."
+    },
+    {
+      "id": "FHE-017",
+      "title": "Consumer-derived native key prefixes",
+      "origin": "Batch 016 resident key union and fixed-prefix scheduling limit",
+      "prior_art": [
+        "Joo et al., Efficient Keyset Design for Neural Networks Using Homomorphic Encryption, Sensors 2025, §§5.3–5.4 and 6.4.2",
+        "Hwang, Seo and Song, Optimizing HE operations via Level-aware Key-switching Framework, WAHC 2023, §4",
+        "Lattigo v6.2.0 native one-P gadget products"
+      ],
+      "novelty": "Level-specific evaluation keys are established. Batch 017 measures same-realized projections with the actual native and mixed consumer closures.",
+      "hypothesis": "Retain each compatible key through the maximum Q level of all actual consumers. Save at least 10% in resident payload and lower heap and process RSS while preserving the declared ciphertext pair exactly.",
+      "construction": "For expanded one-P native singleton keys, project the full parent into independently allocated capped Q rows and limbs, preserving P0 and the realized retained material. Keep all other deployed keys unchanged.",
+      "specification": "research/batches/017-native-key-prefix-spec.md",
+      "manuscript": "research/constructions/consumer-key-prefix.md",
+      "formal": [
+        "Mollu/NativeKeyPrefix.lean"
+      ],
+      "theorems": [
+        "Mollu.NativeKeyPrefix.prefix_accumulator_and_switch"
+      ],
+      "assumptions": [
+        "ALG-17"
+      ],
+      "expected_correctness": "Both active accumulators and outputs under the unchanged deterministic P lift and inverse agree when the consumer fits. Go checks each supported active prefix and both complete paired cycles.",
+      "complexity": "The active switch arithmetic stays fixed. The per-key resident coefficient payload at cap L is 16N(L+1)(L+2) bytes. The 128 schedules reach a fixed-catalog minimum of 3068 MiB.",
+      "memory": "Native and mixed each load 800 MiB fewer coefficients at N=32768 and observe about 800 MiB lower process peak RSS in two separate paired draws.",
+      "weaknesses": [
+        "Caller levels depend on the pinned evaluator and the declared circuit, including hoisted baby rotations and the first EvalMod square.",
+        "The paired issuer loads full parents. Direct capped issuance is a distinct untested policy.",
+        "Sampled precision and exact paired execution leave full backend refinement, uniform complex precision, and joint security open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-017-key-prefix-oracle.json",
+        "experiments/ReferenceNativeKeyPrefix.lean"
+      ],
+      "implementation": [
+        "experiments/ckks/minimal_pipeline_key_prefix_test.go",
+        "experiments/ckks/minimal_pipeline_keys_test.go",
+        "experiments/key_prefix_oracle.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-017-key-prefix-oracle.json",
+        "benchmarks/batch-017-capped-key-prefix/campaign.json",
+        "benchmarks/batch-017-capped-key-prefix/review.json"
+      ],
+      "review": "research/reviews/batch-017-independent.md",
+      "status": {
+        "conditional_prefix_arithmetic": "formally proved",
+        "active_prefix_backend_correspondence": "sampled exact equality",
+        "full_ring_two_cycle_correctness": "sampled exact paired equality",
+        "resident_payload_and_observed_rss": "measured",
+        "capped_schedule_minimum": "exhaustive static model",
+        "mixed_vs_equivalently_capped_native_memory_target": "missed",
+        "runtime": "diagnostic due to observed competing processes",
+        "uniform_precision": "unresolved",
+        "joint_security": "unresolved",
+        "end_to_end_go_refinement": "unresolved"
+      },
+      "decision": "Retain capping with the documented caller closure. The 800 MiB savings apply separately to native and mixed. Mixed's incremental 120 MiB misses the target against the stronger capped native baseline.",
+      "next": "Test stage-aware retention against a byte-bounded demand-loading control on the same capped two-cycle workload, charging every reload."
     }
   ],
   "batches": [
@@ -1247,6 +1308,7 @@
     "013",
     "014",
     "015",
-    "016"
+    "016",
+    "017"
   ]
 }

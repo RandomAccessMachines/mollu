@@ -1,5 +1,5 @@
 {
-  "batch": "025",
+  "batch": "026",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1656,6 +1656,69 @@
       },
       "decision": "Keep stock BGV as an executable comparator. Do not infer a resource win from retaining levels in BFV tensoring.",
       "next": "Test a parity-augmented projection and exact requantization against CKKS supplied the same parity information."
+    },
+    {
+      "id": "FHE-023",
+      "title": "Parity-tagged projection and exact requantization",
+      "origin": "Batch 026 tests integer continuation after the Batch 025 scale-retention segment",
+      "prior_art": [
+        "Chielle et al., bridging modular and bit-level arithmetic, ICCAD 2022, arXiv 2204.12201",
+        "FDFB, ePrint 2021/1135",
+        "BGV/BFV arithmetic and SIMD layout"
+      ],
+      "novelty": "Known parity identity. The row-fused layout and exact cost/precision trade-off are experimental. No new scheme claim.",
+      "hypothesis": "Combining value and parity in two BGV rows may lower projection and exact floor-by-two work against separate BGV and CKKS with the same encrypted information.",
+      "construction": "Evaluate weight-dependent parity selection and simultaneous sum/product reductions. Recombine by 4*floor(z/2)=2*z-1+paritySign(z) and track the public scale.",
+      "specification": "research/batches/026-parity-projection.md",
+      "manuscript": "research/decisions/batch-026.md",
+      "formal": [
+        "Mollu/ParityProjection.lean"
+      ],
+      "theorems": [
+        "Mollu.ParityProjection.four_mul_floor",
+        "Mollu.ParityProjection.paritySign_add",
+        "Mollu.ParityProjection.paritySign_weight",
+        "Mollu.ParityProjection.cast_floor_via_parity"
+      ],
+      "assumptions": [
+        "ALG-22"
+      ],
+      "expected_correctness": "Exact signed field reconstruction under centered range, with sampled BGV and CKKS backend checks as separate evidence.",
+      "complexity": "Six column rotations and three products in the accepted separate controls. Packed reduces column rotations and adds an exchange and masks. The tested packed variants failed before the exchange.",
+      "memory": "Separate BGV/BFV uses 10,487,950 wire key bytes versus CKKS 8,390,446 bytes at the frozen Q/P. The latter admits the value at a lower level. Latency remains open.",
+      "weaknesses": [
+        "Auxiliary parity must arrive encrypted.",
+        "A one-bit tag does not support cheap successive floors.",
+        "Centered mask proxy differs from Lattigo canonical lift.",
+        "Downstream scale conversion and uniform correctness are open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-026-parity-exact.json",
+        "benchmarks/batch-026-bgv-diagnostics-macos-arm64.txt"
+      ],
+      "implementation": [
+        "experiments/parity_projection.py",
+        "experiments/ckks/parity_projection_bgv_test.go",
+        "experiments/ckks/parity_projection_ckks_test.go",
+        "experiments/ckks/parity_projection_fixture_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-026-parity-macos-arm64.jsonl",
+        "benchmarks/batch-026-parity-exact.json"
+      ],
+      "review": "research/decisions/batch-026.md",
+      "status": {
+        "exact_integer_phase": "proved",
+        "separate_encrypted_sample": "passed",
+        "packed_frozen_profile": "failed",
+        "latency_uniform_noise_joint_security": "open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Exact requantization identities, executable control, and restricted packed failure with actual mask representative discrepancy."
+      },
+      "decision": "Keep the separate controls. Reject the tested packed canonical-mask paths.",
+      "next": "Use an actual centered Q mask lift and replay the same packed stages without changing plaintext modulus or the RNS chain."
     }
   ],
   "batches": [
@@ -1683,6 +1746,7 @@
     "022",
     "023",
     "024",
-    "025"
+    "025",
+    "026"
   ]
 }

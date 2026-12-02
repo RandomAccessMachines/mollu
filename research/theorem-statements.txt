@@ -331,6 +331,13 @@ Mollu.Parity.switch_phase.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {I : Type 
   (row_phase : ∀ (i : I) (j : J), Mollu.Affine.phase target (rows i j) = gadget j * source i + errors i j) :
   Mollu.Affine.phase target (Mollu.Parity.switch c digits rows) =
     Mollu.Parity.modulePhase source c + ∑ i : I, ∑ j : J, digits i j * errors i j
+Mollu.ParityProjection.cast_floor_via_parity.{u_1} {F : Type u_1} [Field F] (x : ℤ) (hfour : 4 ≠ 0) :
+  ↑(x / 2) = (2 * ↑x - 1 + ↑(Mollu.ParityProjection.paritySign x)) / 4
+Mollu.ParityProjection.four_mul_floor (x : ℤ) : 4 * (x / 2) = 2 * x - 1 + Mollu.ParityProjection.paritySign x
+Mollu.ParityProjection.paritySign_add (x y : ℤ) :
+  Mollu.ParityProjection.paritySign (x + y) = Mollu.ParityProjection.paritySign x * Mollu.ParityProjection.paritySign y
+Mollu.ParityProjection.paritySign_weight (w x : ℤ) :
+  Mollu.ParityProjection.paritySign (w * x) = if w % 2 = 0 then 1 else Mollu.ParityProjection.paritySign x
 Mollu.Planner.demand_dominance.{u_1} {K : Type u_1} [Fintype K] (price : K → ℕ → ℕ)
   (monotone : ∀ (k : K), Monotone (price k)) (f g future : K → ℕ) (h : ∀ (k : K), f k ≤ g k) :
   (∀ (k : K), Mollu.Planner.join f future k ≤ Mollu.Planner.join g future k) ∧

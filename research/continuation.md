@@ -1,21 +1,18 @@
-# Resume Mollu after Batch 025
+# Resume Mollu after Batch 026
 
-Batch 025 establishes exact packed BGV feasibility for the Batch 002
-attention contractions and updates at the same Q/P as CKKS. Stock
-BGV ties the serialized key footprint and the lazy-mask CKKS output
-levels. BFV tensoring retains extra levels with 58% larger keys.
-Runtime is unmeasured.
-[Decisions and reproduction](decisions/batch-025.md)
+The signed parity projection works in separate ciphertexts. CKKS
+uses fewer serialized key bytes on the frozen profile. The packed
+BGV arms lose exactness during reduction. Low-norm centered
+coefficients helped the proxy, while the backend still lifted
+canonical representatives. [Decisions and reproduction](decisions/batch-026.md)
 
-The next candidate computes a signed quantized projection and exact
-floor-by-two with an encrypted parity sign. Weighted sums add values
-and multiply the selected signs. Recombine using
-`(2z−1+(-1)^z)/4`. A parity tag supplies one bit, so the next rounded
-rescale needs additional provenance. Compare packing and runtime on
-the same field and input/output contract. The direct single-word
-polynomial comparator has the scoped depth-eight lower bound.
-Keep the precision-only degree-32 result as a CKKS reference.
-[Batch 024](decisions/batch-024.md)
+Hold T and Q/P fixed. Encode the same public masks with centered
+Q representatives and verify each stage against the same exact
+oracle and canonical-lift comparator. A remaining failure should
+close this particular representative change before revisiting
+the plaintext modulus. Check the two-round fourth-root oracle
+separately before testing repeated quantized layers.
+[Batch 025](decisions/batch-025.md) · [Batch 024](decisions/batch-024.md)
 
 ## Deferred Batch 018 resource experiment
 

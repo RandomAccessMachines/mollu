@@ -211,6 +211,11 @@
       "scope": "Signed SIMD integer attention with delayed public scales and a single-word exact rounding obstruction",
       "statement": "The signed numerators fit strictly within half a fully batching prime T. For the rounding lower bound, the input domain consists of 256 distinct consecutive values in a prime field of characteristic above 255. Operations are polynomial arithmetic of multiplicative depth d with no auxiliary encrypted bits or functional bootstrapping.",
       "status": "Exact range and finite differences checked. Matched-prime encrypted feasibility passes. Runtime, uniform backend noise, and joint security remain open."
+    },
+    "ALG-22": {
+      "scope": "Exact signed parity tags for a weighted projection and one floor-by-two",
+      "statement": "Tags are supplied as (-1)^x for integer inputs. Exact addition and integer weights combine these signs. Finite field reconstruction requires 4 nonzero and signed decoding needs the output within the centered representative range. Output availability of a second tag bit and uniform backend noise are separate.",
+      "status": "Exact Lean arithmetic and CPU checks for separate inputs. Packed-row correctness on the frozen Q/P and T failed. Fourth-root recurrence has an exact executable oracle only."
     }
   }
 }

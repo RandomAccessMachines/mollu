@@ -1,0 +1,68 @@
+=== RUN   TestBatch026BGVParityProjection
+=== RUN   TestBatch026BGVParityProjection/separate
+    parity_projection_bgv_test.go:68: wire_key_bytes=10487950 key_Q_caps={columns:[3 3 3] row_exchange:-1 relin:3} planned_output_level=3
+    parity_projection_bgv_test.go:68: checking reduction stage 0 at level 3, scale 62987 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:68: checking reduction stage 1 at level 3, scale 29289 work={columnRotations:[0 0 0 4] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:68: checking reduction stage 2 at level 3, scale 18130 work={columnRotations:[0 0 0 6] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:68: completed input_levels=[3 3] output_level=3 output_scale=72520 work={columnRotations:[0 0 0 6] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:2 rowMasks:0 scaleAligned:0}
+=== RUN   TestBatch026BGVParityProjection/stock_separate_first_rescale
+    parity_projection_bgv_test.go:88: wire_key_bytes=8390446 key_Q_caps={columns:[3 2 2] row_exchange:-1 relin:3} planned_output_level=2
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 2, scale 3503 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 2, scale 113975 work={columnRotations:[0 0 3 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 2 at level 2, scale 51040 work={columnRotations:[0 0 5 1] rowExchanges:[0 0 0 0] products:[0 0 2 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 2 decoded -28629, expected 1
+=== RUN   TestBatch026BGVParityProjection/stock_packed_first_rescale
+    parity_projection_bgv_test.go:88: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_projection_bgv_test.go:88: stage 0 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_projection_bgv_test.go:88: stage 1 public mask units=(3503,1) centered_l1=(106844,85355) canonical_l1=(122534,144023)
+    parity_projection_bgv_test.go:88: stage 2 public mask units=(113975,1) centered_l1=(44325,85355) canonical_l1=(185053,144023)
+    parity_projection_bgv_test.go:88: wire_key_bytes=9963686 key_Q_caps={columns:[3 2 2] row_exchange:2 relin:3} planned_output_level=2
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 2, scale 3503 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:1 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 2, scale 113975 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 0 1] plainProducts:4 rowMasks:3 scaleAligned:1}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 2 decoded -31275, expected 2304
+=== RUN   TestBatch026BGVParityProjection/stock_separate_two_rescales
+    parity_projection_bgv_test.go:88: wire_key_bytes=7603870 key_Q_caps={columns:[3 2 1] row_exchange:-1 relin:3} planned_output_level=1
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 2, scale 3503 work={columnRotations:[0 1 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 1, scale 59572 work={columnRotations:[0 2 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 2 at level 1, scale 1457 work={columnRotations:[0 4 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 0 1 1] plainProducts:2 rowMasks:0 scaleAligned:0}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 1 decoded 25997, expected 1
+=== RUN   TestBatch026BGVParityProjection/stock_packed_two_rescales
+    parity_projection_bgv_test.go:88: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_projection_bgv_test.go:88: stage 0 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_projection_bgv_test.go:88: stage 1 public mask units=(3503,1) centered_l1=(106844,85355) canonical_l1=(122534,144023)
+    parity_projection_bgv_test.go:88: stage 2 public mask units=(59572,1) centered_l1=(83444,85355) canonical_l1=(90817,144023)
+    parity_projection_bgv_test.go:88: wire_key_bytes=8390534 key_Q_caps={columns:[3 2 1] row_exchange:1 relin:3} planned_output_level=1
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 2, scale 3503 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:2 rowMasks:1 scaleAligned:0}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 1, scale 59572 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:4 rowMasks:3 scaleAligned:1}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 1 decoded -45914, expected 2304
+=== RUN   TestBatch026BGVParityProjection/invariant_packed
+    parity_projection_bgv_test.go:88: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_projection_bgv_test.go:88: stage 0 public mask units=(62987,1) centered_l1=(72570,85355) canonical_l1=(156808,144023)
+    parity_projection_bgv_test.go:88: stage 1 public mask units=(40281,1) centered_l1=(37913,85355) canonical_l1=(78194,144023)
+    parity_projection_bgv_test.go:88: stage 2 public mask units=(53678,1) centered_l1=(28507,85355) canonical_l1=(28507,144023)
+    parity_projection_bgv_test.go:88: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 3, scale 62987 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:1}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 3, scale 29289 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:5 rowMasks:4 scaleAligned:2}
+    parity_projection_bgv_test.go:88: checking reduction stage 2 at level 3, scale 18130 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:7 rowMasks:6 scaleAligned:3}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 3 decoded 15546, expected 4590
+=== RUN   TestBatch026BGVParityProjection/invariant_packed_centered_proxy
+    parity_projection_bgv_test.go:88: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_projection_bgv_test.go:88: stage 0 public mask units=(1998,110177) centered_l1=(3253,3902) canonical_l1=(113434,225476)
+    parity_projection_bgv_test.go:88: stage 1 public mask units=(1380,107491) centered_l1=(5677,3683) canonical_l1=(5677,225695)
+    parity_projection_bgv_test.go:88: stage 2 public mask units=(94,110877) centered_l1=(4860,4379) canonical_l1=(109923,115256)
+    parity_projection_bgv_test.go:88: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    parity_projection_bgv_test.go:88: checking reduction stage 0 at level 3, scale 1998 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:1}
+    parity_projection_bgv_test.go:88: checking reduction stage 1 at level 3, scale 4704 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:5 rowMasks:4 scaleAligned:2}
+    parity_projection_bgv_test.go:88: checking reduction stage 2 at level 3, scale 98109 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:7 rowMasks:6 scaleAligned:3}
+    parity_projection_bgv_test.go:88: BGV lane 0 at level 3 decoded -34508, expected 4590
+--- FAIL: TestBatch026BGVParityProjection (0.40s)
+    --- PASS: TestBatch026BGVParityProjection/separate (0.09s)
+    --- FAIL: TestBatch026BGVParityProjection/stock_separate_first_rescale (0.04s)
+    --- FAIL: TestBatch026BGVParityProjection/stock_packed_first_rescale (0.04s)
+    --- FAIL: TestBatch026BGVParityProjection/stock_separate_two_rescales (0.04s)
+    --- FAIL: TestBatch026BGVParityProjection/stock_packed_two_rescales (0.03s)
+    --- FAIL: TestBatch026BGVParityProjection/invariant_packed (0.07s)
+    --- FAIL: TestBatch026BGVParityProjection/invariant_packed_centered_proxy (0.07s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/ckks	0.647s

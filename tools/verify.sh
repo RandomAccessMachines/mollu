@@ -112,6 +112,7 @@ for variant in "" -linux-amd64; do
 done
 python3 -m experiments.evalmod_degree | diff - benchmarks/batch-024-evalmod-degree-comparison.json
 python3 -m experiments.bgv_attention | diff - benchmarks/batch-025-integer-envelope.json
+python3 -m experiments.parity_projection | diff - benchmarks/batch-026-parity-exact.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

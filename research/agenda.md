@@ -1,20 +1,18 @@
 # Next bounded research batches
 
-Batch 025 reproduces the raw score, masked value, and cache-update
-contract in packed BGV. It ties the CKKS key footprint at fixed Q/P.
-At a following exact rounding boundary, a single encrypted residue
-requires at least eight arithmetic multiplication layers over the
-declared byte domain. [Decisions](decisions/batch-025.md)
+Batch 026 proves the signed parity quotient identities and runs
+separate BGV/BFV and CKKS controls for the same tagged projection.
+The packed BGV multiplication and row-mask paths fail on the frozen
+profile. [Decisions](decisions/batch-026.md)
 
 ## Highest-value discriminating experiment
 
-Test an encrypted value and parity representation for a signed
-quantized projection followed by exact floor-by-two. Price the
-extra encrypted lane, final exchange, key union, and normalization.
-Compare separate-ciphertext and two-row BGV against CKKS that receives
-the same parity information. Use a reserved paired CPU window
-once correctness and the actual output contract are established.
-[Continuation](continuation.md)
+Substitute the actual centered Q lift for public packed row masks.
+Hold decoded masks, chosen scale units, encryption, and primes
+fixed, and instrument the first unequal encrypted stage. The
+canonical library lift defeats the previous centered-mask proxy.
+If exactness survives, compare both costs in a reserved paired
+window. [Continuation](continuation.md)
 
 ## Discovery tracks
 

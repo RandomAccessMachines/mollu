@@ -239,3 +239,57 @@ The grouped path misses the memory target. All chained outputs
 pass the common metadata and precision contract, with maximum
 complex error (1.042\times10^{-6}). The historical diagnostic
 windows remain separate from this result. [Eligible replay and dispersion](../../benchmarks/batch-016-frozen-confirmation/review.json)
+
+## Full-ring same-return and mixed campaigns
+
+I independently audited both `mixed-one-p` trials at the exact
+archived configuration. Each trial has four fresh key draws, two
+timed inputs per draw, and identical realized P0 return bytes across
+A, B and C within a draw. The hash, format, payload, destination
+secret relation, level and basis checks agree. The two-P return
+fallback was unnecessary for this sampled contract. All three
+paths returned both chained projections at the requested output
+shape, with worst complex error across the two trials
+$1.133\times10^{-6}$.
+
+Both launches used the same clean prepared executable
+`67b13721c421cae6a3e8b0f18dcecc02dd709a733af562c6da43f2a296181462`.
+The first complete trial `c75bd574` passed the execution-binding
+audit and supplied 196 parseable checks with a 2.118 s maximum
+start gap. A Chrome renderer at 97.9% CPU appears at observation
+107. Retry `4d761803` passed the same binding checks, with 195
+observations and a 2.119 s maximum start gap. Two observations
+registered Core Spotlight at 158.3% and 124.9% CPU. The observer
+excludes both trials from timing. The bounded retry policy closed
+the series after the second operational exclusion.
+[First observer](../../benchmarks/batch-016-mixed-one-p-interference/observer.json) · [Retry observer](../../benchmarks/batch-016-mixed-one-p-retry-interference/observer.json)
+
+| Full-ring Trace | Loaded coefficients MiB, both | Serialized bytes, both | Post-load heap MiB, retry median | Peak worker RSS MiB, retry median |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 3988 | 4181870832 | 4200.290 | 5270.664 |
+| All grouped | 4001 | 4195500784 | 4222.799 | 5332.703 |
+| Mixed | 3868 | 4056035472 | 4089.784 | 5201.898 |
+
+The receipts verify the predicted 120 MiB reduction from native.
+The mixed trial's observed heap and RSS medians are lower in both
+campaigns. This is a scoped memory saving of about 3.01% of key
+coefficients. The exact payload alone leaves the frozen 10% target
+out of reach. The process RSS records setup, warmup and timed
+evaluations for each child, with grouped buffers and pools included
+as used.
+
+For the traced input in both cycles, I confirmed that each phase
+diagnostic points to the isolated worker's actual chained output
+hashes. In the retry the native-first local coefficient norms were
+1002 and 1026. The later grouped local norms ranged from 141 to
+176. The recorded errors satisfy the necessary scalar inequalities
+at all seven steps. This is observation under the chosen key draw
+and phase inputs. A uniform complex certificate remains open.
+[First diagnostic replay](../../benchmarks/batch-016-mixed-one-p-interference/review.json) · [Retry diagnostic replay](../../benchmarks/batch-016-mixed-one-p-retry-interference/review.json)
+
+The bound diagnostic replayer retains the ratios, absolute
+differences, stage deltas and memory observations. Its exclusion
+mode revalidates the exact artifact hash and requires a disqualified
+window, with both target scores left unevaluated. The eligible
+frozen comparison remains the only admitted timing comparison.
+The old Batch 015 diagnostics remain separate.

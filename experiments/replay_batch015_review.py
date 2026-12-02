@@ -749,13 +749,18 @@ def comparison_summary(a, b, data):
     }
 
 
-def audit_window(window_path, report_path):
+def audit_window(window_path, report_path, *, eligible=True):
     """Require the wrapper's receipt for the actual launched execution."""
     if __package__:
-        from .execution_provenance import audit_execution
+        from .execution_provenance import audit_execution, inspect_execution
     else:
-        from execution_provenance import audit_execution
-    return audit_execution(window_path, report_path)
+        from execution_provenance import audit_execution, inspect_execution
+    if eligible:
+        return audit_execution(window_path, report_path)
+    outcome = inspect_execution(window_path, report_path)
+    require(outcome["eligibility"]["timing_eligibility"] == "ineligible",
+            "the bound execution was eligible")
+    return outcome
 
 
 def decisions(report, metrics, *, bound):
@@ -801,7 +806,10 @@ def main():
     parser.add_argument("--geometry", action="store_true", help="derive key closure without running encryption")
     parser.add_argument("--layout", type=Path, help="replay a full-ring Trace layout pilot")
     parser.add_argument("--campaign", type=Path, help="replay a measured full-pipeline artifact")
-    parser.add_argument("--window", type=Path, help="match a qualifying sampled CPU window to the campaign")
+    windows = parser.add_mutually_exclusive_group()
+    windows.add_argument("--window", type=Path, help="match a qualifying sampled CPU window to the campaign")
+    windows.add_argument("--ineligible-window", type=Path,
+                         help="match a bound but disqualified CPU window for diagnostic replay")
     parser.add_argument("--small-mixed", type=Path, help="check the small seven-step correctness receipt")
     parser.add_argument("--schedule-oracle", type=Path, help="check all exact schedule rows")
     parser.add_argument("--schedule-source", type=Path,
@@ -810,8 +818,9 @@ def main():
     parser.add_argument("--diagnostic", type=Path, action="append", default=[],
                         help="replay a functionally complete campaign excluded for resource contention")
     args = parser.parse_args()
-    if args.window and not args.campaign:
-        parser.error("--window requires --campaign")
+    window_path = args.window or args.ineligible_window
+    if window_path and not args.campaign:
+        parser.error("--window and --ineligible-window require --campaign")
     if not (args.geometry or args.layout or args.campaign or args.diagnostic or args.small_mixed or args.schedule_oracle):
         parser.error("specify --geometry, --layout, --campaign, --diagnostic, --small-mixed, or --schedule-oracle")
     evidence = {}
@@ -823,14 +832,16 @@ def main():
         report_bytes = args.campaign.read_bytes()
         report = json.loads(report_bytes)
         evidence["campaign"] = audit_campaign(report)
-        if args.window:
+        if window_path:
             require(report["mode"] in ("confirmation", "mixed-one-p", "mixed-two-p"),
-                    "this campaign mode has no eligible timing protocol")
-            audited = audit_window(args.window, args.campaign)
+                    "this campaign mode has no timed protocol")
+            audited = audit_window(window_path, args.campaign, eligible=bool(args.window))
             require(audited["campaign_sha256"] == sha256(report_bytes).hexdigest(),
                     "campaign changed between statistical replay and provenance validation")
             evidence["measurement_window"] = audited
         evidence["decisions"] = decisions(report, evidence["campaign"], bound=bool(args.window))
+        if args.ineligible_window:
+            evidence["decisions"].update(audited["eligibility"])
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],
                 "campaign layout differs from pilot selection")

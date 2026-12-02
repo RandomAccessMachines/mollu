@@ -306,6 +306,16 @@
       "scope": "Coefficient capacity of an isolated shared-translation product",
       "statement": "Inputs and sampled outputs are single signed monomials at common query translations. Required labels force distinct active differences for each feature/output pair, active taps are nonzero, and every cross-query probe is zero. The checkpoint counts exact binary32 weight pairs up to sign. General mixing, additional products, and approximate cross-query interference are outside these premises.",
       "status": "Lean proves the finite-group packing inequality. Exact checkpoint weights and an independently evaluated small construction check the witness, and a finite quantization roster has separate sampled numerical evidence. Deployment and security were not evaluated."
+    },
+    "ALG-38": {
+      "scope": "Ambient-ring coefficient contractions with two linear parts",
+      "statement": "CKKS uses the standard powers-of-five orbit. The coefficient projection retains exactly the grade-zero part for the declared subgroup. The public coefficient weights absorb the inverse fiber size. Both maps use the same ambient ring and secret. A complex-linear and a conjugate-linear term recover the exact paired affine map on plaintexts.",
+      "status": "Exact finite examples include both wrap signs and the two-term packing. All small encrypted paths run through the nonlinear suffix. The early-rescale two-shard slot control misses the large-fixture output accuracy gate. Timed and uniform evidence remain separate."
+    },
+    "ALG-39": {
+      "scope": "Dimension of a latent complex-linear affine reproduction",
+      "statement": "The chosen columns are linearly independent over the scalar field. A single linear map on latent coordinates reproduces them on the input basis probes. The checkpoint calculation treats the stored binary32 weights and the public scales as exact rational values. Modular rank uses a prime, a root of minus one and unit denominators.",
+      "status": "Lean proves the rank inequality under independence and factorization. The pinned checkpoint minor is nonzero under multiple independent exact computations. Approximate output, nonlinear decompositions and latency are outside the bound."
     }
   }
 }

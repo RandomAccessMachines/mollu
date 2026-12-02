@@ -359,3 +359,16 @@ tap classes and zero cross-query probes. The resulting dimension
 is too large for the exact 32-query checkpoint. Tile reuse and
 subring-embedded public columns are separate representation questions.
 [Cheetah](https://eprint.iacr.org/2022/207.pdf#page=6) · [Iron](https://proceedings.neurips.cc/paper_files/paper/2022/file/64e2449d74f84e5b1a5c96ba7b3d308e-Paper-Conference.pdf#page=5) · [Batch 066](batches/066-single-convolution-ffn.md)
+
+## Batches 067–068 repeated-slot and dual linear coefficient schedules
+
+HELiKs covers input-aligned plaintext matrix products and
+rotate-and-sum. nGraph-HE2 uses each CKKS coordinate for two
+real values. Batch 067 compares these packing operations with
+degree-preserving coefficient contraction whose public columns
+include the slot embedding. Compact input uses both parts of a
+real-linear map. The exact paired affine matrix has no single
+complex-linear factorization through half as many coordinates
+on the frozen checkpoint. This is a switched representation and
+rounding comparison at one pretrained FFN boundary.
+[HELiKs](https://escholarship.org/uc/item/30q2b7x0) · [nGraph-HE2](https://eprint.iacr.org/2019/947.pdf) · [Batch 067](decisions/batch-067.md) · [Batch 068](decisions/batch-068.md)

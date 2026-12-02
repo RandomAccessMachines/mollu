@@ -2363,7 +2363,59 @@
       "status": {"mathematics": "Verified necessary geometry in the declared layout", "accuracy": "No sampled in-capacity calibration pass", "deployment": "Closed before encrypted evaluation"},
       "outcome": {"class": "C", "scope": "Rules out the specified one-product, 32-query monomial family for the exact checkpoint at the baseline footprint."},
       "decision": "Keep the 32-query packed CKKS comparator. A different representation must change the count of active differences or how the output remains encrypted.",
-      "next": "Compare a projected coefficient layout for single-token decode against a strong repeated-input slot baseline under the same complete continuation contract."
+      "next": "Batches 067 and 069 test a different one-query contract with the output embedding in the public coefficient columns."
+    },
+    {
+      "id": "FHE-040",
+      "title": "One-query coefficient-to-slot contraction and paired trace schedule",
+      "origin": "Batch 067 changes the single-query public weight representation after the 32-query coefficient layout exceeded the physical rank.",
+      "prior_art": ["Cheetah §3.2 coefficient dot products", "HELiKs input-aligned packed products", "CKKS canonical embedding", "nGraph-HE2 complex packing"],
+      "novelty": "Established coefficient and complex packing operations. Comparison of ambient-ring coefficient projection against strong repeated-slot controls on the real pretrained gated cut.",
+      "hypothesis": "Weight-embedded coefficient contraction or compact paired folding can reduce complete single-query CPU cost and key bytes while preserving the released model output.",
+      "construction": "Use public columns already encoded in the small plaintext subring and select the intended grade by a full-ring orbit sum. The compact path evaluates a linear and conjugate term before its shared fold.",
+      "specification": "research/batches/067-single-query-trace-ffn.md",
+      "manuscript": "research/decisions/batch-067.md",
+      "formal": ["Mollu/NegacyclicLift.lean", "Mollu/AffinePackingRank.lean"],
+      "theorems": ["Mollu.AffinePackingRank.independent_columns_require_coordinates"],
+      "assumptions": ["ALG-38", "ALG-39"],
+      "expected_correctness": "Exact small coefficient oracle, finite orbit probes and complete encrypted small output. At the target ring the diagonal passes, and the first attempted repeated-slot fold misses the output gate.",
+      "complexity": "Two-shard controls use two six-rotation folds. Compact arms combine two public products with one conjugation and five folds before using a single nonlinear shard. All retain the full ciphertext rank.",
+      "memory": "Early-rescale projected key inventories are smaller than the diagonal bank. The failed large-fixture qualification prevents treating this as a deployment gain.",
+      "weaknesses": ["Full-rank secret retained and all related-key exposure must be charged.", "Fiber folding and low-scale rounding require original-model qualification at the actual output.", "The cut omits autoregressive state and full-model continuation."],
+      "counterexamples": ["benchmarks/batch-067-single-query-qualification-failed.json", "benchmarks/batch-067-single-query-qualification-failure.txt"],
+      "implementation": ["experiments/quantized/stories_ffn_single_query_test.go", "experiments/quantized/stories_ffn_single_query_campaign_test.go"],
+      "benchmarks": ["benchmarks/batch-067-single-query-qualification-failed.json"],
+      "review": "research/reviews/batch-067-independent.md",
+      "status": {"algebra": "Exact under declared embedding", "model_accuracy": "Early-rescale qualification stopped on its first output failure", "runtime": "Gated"},
+      "outcome": {"class": "D", "scope": "A matched single-query implementation with an observed precision obstruction for its early-rescale fold."},
+      "decision": "Archive the failed early-rescale schedule and preserve E′ as a qualifying baseline.",
+      "next": "Test the separate accumulate-before-rescale schedule with its actual larger key caps."
+    },
+    {
+      "id": "FHE-041",
+      "title": "Exact paired affine input rank obstruction",
+      "origin": "Batch 068 tests whether the compact 32-coordinate map can omit its conjugate term.",
+      "prior_art": ["Standard linear factorization rank bound", "CKKS real and imaginary packing"],
+      "novelty": "Established linear algebra. The exact checkpoint witness excludes an attempted shortcut under the original projection contract.",
+      "hypothesis": "A single complex-linear map at latent dimension 32 cannot recover the exact paired W1 and W3 projections for all inputs.",
+      "construction": "Check a complex 64-by-64 minor by reduction into a prime field in which minus one is a square, then use the dimension bound.",
+      "specification": "research/batches/068-packed-affine-rank.md",
+      "manuscript": "research/decisions/batch-068.md",
+      "formal": ["Mollu/AffinePackingRank.lean"],
+      "theorems": ["Mollu.AffinePackingRank.independent_columns_require_coordinates"],
+      "assumptions": ["ALG-39"],
+      "expected_correctness": "Independent exact reductions prove full rank of the named minor. Lean proves that recovering independent columns needs at least as many latent coordinates.",
+      "complexity": "64 complex latent coordinates are necessary for the specified single linear factorization. Other exact or approximate encrypted circuits remain open.",
+      "memory": "No wire or memory bound follows for arbitrary homomorphic inference.",
+      "weaknesses": ["The bound concerns exact affine observations before activation.", "The Lean theorem takes exact column independence as a premise; the witness supplies independent executable evidence."],
+      "counterexamples": ["benchmarks/batch-068-stories-ffn-affine-rank.json"],
+      "implementation": ["experiments/stories_ffn_affine_rank.py"],
+      "benchmarks": ["benchmarks/batch-068-stories-ffn-affine-rank.json"],
+      "review": "research/reviews/batch-068-independent.md",
+      "status": {"mathematics": "Conditional theorem and exact checkpoint rank", "deployment": "Layout-selection obstruction"},
+      "outcome": {"class": "C", "scope": "Excludes the proposed one-term 32-coordinate exact shortcut at the frozen checkpoint."},
+      "decision": "Retain the conjugate term for this compact exact projection.",
+      "next": "Measure the complete two-term circuit with both output shards and key levels charged as applicable."
     }
   ],
   "batches": [
@@ -2432,6 +2484,8 @@
     "063",
     "064",
     "065",
-    "066"
+    "066",
+    "067",
+    "068"
   ]
 }

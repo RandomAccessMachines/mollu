@@ -21,6 +21,13 @@ continuation, and the repeated-input SIMD control. E′ remains
 the strongest measured comparator at 32 queries.
 [Batch 065](decisions/batch-065.md) · [Batch 066](batches/066-single-convolution-ffn.md) · [Continuation](continuation.md)
 
+Early rescaling blocks the first one-query repeated-slot
+schedule on the post-nonlinear accuracy gate. Preserve the
+failure and test one post-fold rescale with its larger key caps.
+The exact rank certificate requires retaining both terms
+of the compact real-linear projection.
+[Batch 067](decisions/batch-067.md) · [Batch 068](decisions/batch-068.md)
+
 Direct contraction supersedes the materialized base-secret
 extension at the fresh base-row boundary. The trained two-stage
 classifier then shows a scoped latency and evaluation-bank advantage

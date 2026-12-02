@@ -1,4 +1,22 @@
-# Resume Mollu after Batch 066
+# Resume Mollu after Batch 068
+
+The early-rescale single-query campaign stopped at its first
+failed release. The one-query diagonal E′ arm passed qualification.
+Two-shard repeated slots passed the projection check on the first
+failing row, then exceeded the output error gate on slot 15.
+The remaining three arms did not reach target-ring qualification.
+Compare a distinct schedule that keeps the projection product
+at its full scale until after all orbit folds. Charge cap-six
+keys and check the same original-model and backend gates.
+[Batch 067](decisions/batch-067.md)
+
+The exact paired affine map has complex rank 64 on the frozen
+checkpoint. A single complex-linear map with 32 latent inputs
+cannot produce those affine columns exactly, even with real
+preprocessing. Keep the conjugate term in the compact one-shard
+comparison. The rank proof concerns the original observations
+before activation.
+[Batch 068](decisions/batch-068.md)
 
 At 32 queries, the pretrained FFN's 11,008 distinct signed
 weight pairs require at least 352,256 coefficient positions
@@ -11,7 +29,7 @@ finite fidelity results. Keep the 32-query monomial branch
 closed and retain packed CKKS as the cost control.
 [Batch 066](batches/066-single-convolution-ffn.md) · [Independent review](reviews/batch-066-independent.md)
 
-The next experiment is one-query encrypted decode with a
+A one-query candidate uses a
 coefficient contraction whose public column weights already
 contain the slot embedding. At ring degree N with
 `Y=X^m`, take `C=Σ_i x_i X^i` for `0≤i<m` and

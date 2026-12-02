@@ -1,5 +1,5 @@
 {
-  "batch": "036",
+  "batch": "038",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1798,6 +1798,46 @@
       },
       "decision": "Keep the narrower signed table for applicable TFHE workloads. Stop widening the scalar test. The packed baseline uses less wire storage and no measured timing win survives.",
       "next": "Exercise a batched functional bootstrapping backend that keeps a dependent activation state encrypted and packed."
+    },
+    {
+      "id": "FHE-025",
+      "title": "Masked blind rotation and centered table audit for BatchBoot",
+      "origin": "Batches 037–038 check the external batched alternative after the scalar activation screen.",
+      "prior_art": ["BatchBoot, USENIX Security 2026", "BatchBoot Zenodo archive 17936945", "MOSFHET"],
+      "novelty": "External artifact audit and representative corrections to an existing algorithm.",
+      "hypothesis": "A properly populated rotation grid plus centered table cells will recover identity under the same nonzero masks.",
+      "construction": "Hold the full-torus ciphertext and key bank fixed. Center the test table under the realized half-cell offset and copy the polynomial for an initial zero rotation.",
+      "specification": "research/batches/038-batchboot-boundary.md",
+      "manuscript": "research/decisions/batches-037-038.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-23"],
+      "expected_correctness": "The exact representative model predicts each observed quantized lookup independently. Portable C results require the actual upstream bootstrapping bank and input sampler. Uniform cryptographic correctness remains open.",
+      "complexity": "The full-occupancy repacker invokes 2,047 switches using 11 distinct automorphism keys. Runtime ranking is open.",
+      "memory": "Source-derived active automorphism payload is 352 KiB versus 64 MiB generated. No residency claim.",
+      "weaknesses": [
+        "The stock artifact uses wall-second seeded key sampling and separate initialization assumptions.",
+        "The paper's return switch is absent from the artifact's tested output path.",
+        "The signed activation clears the integer LUT test only."
+      ],
+      "counterexamples": ["benchmarks/batch-037-batchboot-mask-macos-arm64.json"],
+      "implementation": ["experiments/batchboot_mask.py"],
+      "benchmarks": [
+        "benchmarks/batch-037-batchboot-mask-macos-arm64.json",
+        "benchmarks/batch-038-batchboot-boundary-macos-arm64.json",
+        "benchmarks/batch-038-batchboot-windows.json"
+      ],
+      "review": "research/decisions/batches-037-038.md",
+      "status": {
+        "archived_stock_masked_smoke": "All rounded masks zero and no core nonzero rotation exercised",
+        "full_torus_original": "768 and 803 coefficient errors with valid inputs in two sets",
+        "full_torus_centered_and_zero_copy": "All 4,096 identity outputs and oracle comparisons passed",
+        "signed_activation_deployment": "Exact table only",
+        "joint_security_and_performance": "Open"
+      },
+      "outcome": {"class": "E", "scope": "Reproducible artifact audit and isolated arithmetic corrections for a stock identity-refresh primitive."},
+      "decision": "Use the corrected lookup and zero rotation to screen future candidates. Exclude stock prototype measurements from security-matched AI comparisons.",
+      "next": "Construct one signed packed affine-activation-affine path with defensively sampled keys, and compare it against packed CKKS under a matched output contract."
     }
   ],
   "batches": [
@@ -1836,6 +1876,8 @@
     "033",
     "034",
     "035",
-    "036"
+    "036",
+    "037",
+    "038"
   ]
 }

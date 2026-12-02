@@ -1,0 +1,118 @@
+{
+  "all_tested_arms_correct": false,
+  "archive_sha256": "fef65fa61b9181b80bb3b9b01177b07e435badfcf2c6e3e6efd4e4fe41b29558",
+  "build": [
+    "make",
+    "-B",
+    "PORTABLE_BUILD=1",
+    "FFT_LIB=ffnt",
+    "ENABLE_VAES=false",
+    "A_PRNG=shake",
+    "CC=clang",
+    "CFLAGS=-O3 -std=gnu11 -DUSE_SHAKE -DUSE_COMPRESSED_TRLWE -DPORTABLE_BUILD -Iinclude -Ithird-party/MOSFHET/include -lm"
+  ],
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "experiment": "boundary",
+  "mask_draws": "same realized input",
+  "n": 2048,
+  "observations": [
+    [
+      {
+        "arm": "original",
+        "backend_oracle_disagreements": 1,
+        "coordinates": 2048,
+        "initial_zero_exponents": 1,
+        "input_errors": 0,
+        "max_residual": 7,
+        "min_residual": -6,
+        "oracle_errors": 753,
+        "output_errors": 754
+      },
+      {
+        "arm": "original_zero_copy",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 1,
+        "input_errors": 0,
+        "max_residual": 7,
+        "min_residual": -6,
+        "oracle_errors": 753,
+        "output_errors": 753
+      },
+      {
+        "arm": "centered",
+        "backend_oracle_disagreements": 1,
+        "coordinates": 2048,
+        "initial_zero_exponents": 1,
+        "input_errors": 0,
+        "max_residual": 7,
+        "min_residual": -6,
+        "oracle_errors": 0,
+        "output_errors": 1
+      },
+      {
+        "arm": "centered_zero_copy",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 1,
+        "input_errors": 0,
+        "max_residual": 7,
+        "min_residual": -6,
+        "oracle_errors": 0,
+        "output_errors": 0
+      }
+    ],
+    [
+      {
+        "arm": "original",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 0,
+        "input_errors": 0,
+        "max_residual": 5,
+        "min_residual": -7,
+        "oracle_errors": 779,
+        "output_errors": 779
+      },
+      {
+        "arm": "original_zero_copy",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 0,
+        "input_errors": 0,
+        "max_residual": 5,
+        "min_residual": -7,
+        "oracle_errors": 779,
+        "output_errors": 779
+      },
+      {
+        "arm": "centered",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 0,
+        "input_errors": 0,
+        "max_residual": 5,
+        "min_residual": -7,
+        "oracle_errors": 0,
+        "output_errors": 0
+      },
+      {
+        "arm": "centered_zero_copy",
+        "backend_oracle_disagreements": 0,
+        "coordinates": 2048,
+        "initial_zero_exponents": 0,
+        "input_errors": 0,
+        "max_residual": 5,
+        "min_residual": -7,
+        "oracle_errors": 0,
+        "output_errors": 0
+      }
+    ]
+  ],
+  "os_version": "27.2.1",
+  "patched_source_sha256": "887e13f632dee1e5565889f8c4ee501d7a987f2d2b4fc3c29721d7379e1f3df5",
+  "plaintext_bits": 3,
+  "platform": "Darwin arm64",
+  "python": "3.12.10",
+  "source_target_keys_and_clear_messages_shared_within_block": true
+}

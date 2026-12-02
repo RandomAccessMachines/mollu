@@ -117,6 +117,7 @@ python3 -m experiments.parity_cpu_compare | diff - benchmarks/batch-033-parity-c
 python3 -m experiments.parity_prime_plan | diff - benchmarks/batch-034-parity-prime-plan.json
 python3 -m experiments.parity_prime_plan --hybrid | diff - benchmarks/batch-035-parity-prime-plan.json
 python3 -m experiments.signed_activation | diff - benchmarks/batch-036-signed-activation-exact.json
+python3 -m experiments.batchboot_mask --exact | diff - benchmarks/batch-038-batchboot-windows.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

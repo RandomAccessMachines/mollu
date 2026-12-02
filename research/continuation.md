@@ -1,4 +1,12 @@
-# Resume Mollu after Batch 036
+# Resume Mollu after Batch 038
+
+The published BatchBoot stock fixture bypasses nonzero-mask
+correction. Full-torus issuance exposed several hundred output
+errors. A same-ciphertext exact phase oracle separated the
+one-sided lookup cell from an initial rotation bug. With a
+centered table and explicit identity copy, both full-torus key
+sets pass all 2,048 positions. Treat this as a three-bit identity
+check on stock experimental keys. [BatchBoot audit](decisions/batches-037-038.md)
 
 Lean proves the sharp adjacent-alias threshold for signed ternary
 activation. The folded TFHE mode reduced its padded comparator's
@@ -22,13 +30,18 @@ activity makes that timing diagnostic. Standard and mixed tensoring
 attempts did not preserve exactness. [CPU comparison](decisions/batches-033-034.md) ·
 [Mixed tensoring](decisions/batch-035.md)
 
-Advance one batched functional-bootstrap path. Begin at the
-published BatchBoot stock correctness path, then price the
-smallest common signed-activation workload before adapting it.
-A shallow CKKS control needs no refresh. If comparing a repeated
-activation with replenished budget, include a batched discrete
-CKKS comparator and the actual coefficient/slot conversions.
-Keep the same signed integer and final error contracts. [BatchBoot artifact](https://doi.org/10.5281/zenodo.17936945) ·
+Advance one batched functional-bootstrap path. Use the corrected
+five-bit folded table on the same signed network, with correctly
+initialized and sampled keys, a dependent affine after the
+activation, and the actual provisioned key inventory. Test
+whether a contiguous padded coefficient layout can carry both
+affine maps using only fixed shifts. Extending an eight-feature
+periodic row to 22 coefficients leaves 15 valid positions after
+one eight-tap map and eight after the second. At degree 2,048
+this fits at most 93 complete rows before extra alignment.
+Charge that occupancy loss. A shallow CKKS control needs no
+refresh. For repeated activation, include a batched
+discrete CKKS comparator and both return conversions. [BatchBoot artifact](https://doi.org/10.5281/zenodo.17936945) ·
 [Batched CKKS functional bootstrap](https://eprint.iacr.org/2024/1623)
 
 ## Deferred Batch 018 resource experiment

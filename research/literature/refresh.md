@@ -26,6 +26,20 @@ Alexandru, Kim and Polyakov interpolate lookup table values on the $p$ message r
 
 This supplies a candidate nonlinear block for FHE-001's composition of refresh, a function and a public map. An adjacent linear suffix remains subject to its own layout and scale contract. FHE-003 can expose Hermite order and interpolation radius as catalog choices. The derivative conditions apply around a discrete residue grid; approximate continuous activations and heterogeneous slot transforms would need separate domains and error proofs.
 
+## BatchBoot
+
+BatchBoot uses structured source-secret support and batched
+monomial products to refresh a coefficient-packed message. Its
+repacking uses automorphisms with exponents `2^i+1`, and
+Algorithm 3 ends with a destination-to-source
+key switch. The archived demo stops under the destination key.
+The local audit explains a degenerate stock mask fixture and
+resolves two reproducible lookup/rotation faults for the portable
+identity path. Matched network performance, transcript security,
+and repeated return switching remain open.
+[Paper, §4.2 and Appendix B](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
+[Local audit](../decisions/batches-037-038.md)
+
 ## SHIP
 
 Cheon, Hanrot, Kim and Stehlé transform the low-modulus coefficient phase via $u\mapsto e^{2\pi i u/q_0}$. Negacyclic signed support induces independent secret-indexed rotations of exponentiated public data, followed by a balanced encrypted product. The imaginary component recovers the message up to the sine small-angle error, controlled by the encoding gap and homomorphic errors. SHIP avoids a top-modulus homomorphic DFT. Its high-modulus work is $O(h\log(N/h))$ ring operations in the paper's model, with strongly independent branches. Secret-index selectors, masks and switching keys form part of the exposure. Low-modulus layout conversion and key memory remain relevant. Table 1's six-level, 215 ms result for $N=2^{13}$ uses 32 CPU cores and reports 4.45 bits of precision. The throughput-oriented profile reports 18.1 bits with different $N$, residual levels and latency. The authors estimate security with explicitly chosen sparse low-modulus profiles and a pinned estimator. [Paper, §§1–2 and 4–5, Table 1](https://opencryptology.org/2025/784.pdf)

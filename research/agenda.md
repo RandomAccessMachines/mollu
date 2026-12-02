@@ -9,12 +9,14 @@ its activation is one shared polynomial under the 0.25 gate.
 
 ## Highest-value discriminating experiment
 
-Test whether a batched functional bootstrap can supply the same
-signed activation to a dependent affine layer at useful CPU
-occupancy. Start from the pinned BatchBoot artifact. Count
-packing, native key storage, and conversions to the next layer.
-Use batched discrete CKKS where the equal workload needs a
-refresh. [Continuation](continuation.md)
+Test one packed signed activation followed by a dependent affine
+map with defensively sampled, initialized keys. The stock
+BatchBoot artifact's full-torus smoke requires both a centered
+test table and a valid zero-exponent rotation. The corrected
+three-bit identity passes. Use the exact five-bit signed table,
+then charge actual key storage, packing, and conversions before
+choosing a wider experiment. [BatchBoot audit](decisions/batches-037-038.md) ·
+[Continuation](continuation.md)
 
 ## Discovery tracks
 

@@ -11,13 +11,15 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Benchmark the guarded integer carry in a target-modular loop
-against the pinned conversion and an exact fixed-work control.
-Use matched word reductions and include midpoint-heavy inputs
-so fallback cannot disappear from the decision. E′ remains
-the strongest measured Stories260K FFN comparator. Test an actual
-inference path only if the kernel wins a meaningful boundary.
-[Batch 064](decisions/batch-064.md) · [Batch 061](batches/061-real-ci-timing.md)
+The exact adaptive carry loses on both uniform conversion
+shapes. One coefficient convolution is too wide for the
+exact 32-query FFN at the same footprint, and every sampled
+in-capacity quantizer misses calibration. Test one-query
+decode with the public slot embedding composed into the
+coefficient weights. Include the full-ring trace, nonlinear
+continuation, and the repeated-input SIMD control. E′ remains
+the strongest measured comparator at 32 queries.
+[Batch 065](decisions/batch-065.md) · [Batch 066](batches/066-single-convolution-ffn.md) · [Continuation](continuation.md)
 
 Direct contraction supersedes the materialized base-secret
 extension at the fresh base-row boundary. The trained two-stage

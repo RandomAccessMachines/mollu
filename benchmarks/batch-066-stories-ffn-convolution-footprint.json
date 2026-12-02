@@ -1,0 +1,671 @@
+{
+  "schema": "mollu/batch-066/stories-ffn-convolution-footprint/v1",
+  "exact": {
+    "manifest_sha256": "029eafb9435496427447848555424de9f32230e96c6ecc95407c99e75f75949c",
+    "weights_sha256": "c266b296ab25327db55c088bc9ce93411e606786c74499e2170cee2e6e70c9aa",
+    "queries": 32,
+    "inputs": 64,
+    "hidden_pairs": 172,
+    "gate_real_classes": 11006,
+    "up_real_classes": 11007,
+    "combined_real_classes": 22009,
+    "fused_pair_classes": 11008,
+    "sorted_pair_code_sha256": "aa2f38bbf4bb299eef9d5533892a85c2dece3ed0f6c55e3c18ad5652c10a7175",
+    "necessary_degree": 352256,
+    "minimum_dyadic_degree": 524288,
+    "one_limb_request_native_coefficient_floor_bytes": 8388608,
+    "one_limb_request_tight_ntt_coefficient_floor_bytes": 2752512,
+    "comparator_degree": 16384,
+    "classes_at_comparator_degree": 512,
+    "comparator_complete_request_reply_bytes": 2097884,
+    "comparator_receipt_sha256": "853dfaa3d85e1451e4dc46285ba28f8fc9a5024ed4001cf896b1cfbe38680254",
+    "small_witness": {
+      "degree_seven_layouts_tested": 4704,
+      "degree_seven_solutions_even_with_relaxed_signs": 0,
+      "degree_eight": {
+        "source": [
+          1,
+          0
+        ],
+        "target": [
+          1,
+          3
+        ],
+        "shifts": [
+          0,
+          4
+        ],
+        "polynomial": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "quantized": {
+    "calibration_trace_sha256": "e43ec9a5481648f91c6884df88d2c55020e2d184d84efeda9503b1e665f408db",
+    "heldout_manifest_sha256": "b571212125b6efa1e6bab622730da5588bba66f090be401b5bd5ffe6950b2c7d",
+    "heldout_trace_sha256": "f393f80f4588b33398637d77c68d483b1aaa43f7e1b0e763dde0b82444a2405e",
+    "rows_per_split": 256,
+    "cells": [
+      {
+        "gate_scale": 4,
+        "up_scale": 4,
+        "classes": 12,
+        "calibration": {
+          "aggregate": 0.5086665079726356,
+          "worst_row": 1.874972757939656,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 8,
+        "classes": 21,
+        "calibration": {
+          "aggregate": 0.3709423056922789,
+          "worst_row": 1.5369462815790056,
+          "worst_row_index": 228,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 16,
+        "classes": 36,
+        "calibration": {
+          "aggregate": 0.3197933719469001,
+          "worst_row": 1.2424722334816916,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 32,
+        "classes": 64,
+        "calibration": {
+          "aggregate": 0.3241903434288779,
+          "worst_row": 1.1983375264586265,
+          "worst_row_index": 228,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 64,
+        "classes": 115,
+        "calibration": {
+          "aggregate": 0.32965143262342345,
+          "worst_row": 1.2068855942932029,
+          "worst_row_index": 228,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 128,
+        "classes": 204,
+        "calibration": {
+          "aggregate": 0.3232988721686767,
+          "worst_row": 1.2115845966292706,
+          "worst_row_index": 228,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 4,
+        "up_scale": 256,
+        "classes": 344,
+        "calibration": {
+          "aggregate": 0.3211544753211055,
+          "worst_row": 1.19636953962014,
+          "worst_row_index": 228,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 4,
+        "classes": 23,
+        "calibration": {
+          "aggregate": 0.42785744312788954,
+          "worst_row": 1.726696983863909,
+          "worst_row_index": 9,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 8,
+        "classes": 36,
+        "calibration": {
+          "aggregate": 0.25444626039049323,
+          "worst_row": 1.3219546246576275,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 16,
+        "classes": 64,
+        "calibration": {
+          "aggregate": 0.19013391844164895,
+          "worst_row": 0.7969063244313956,
+          "worst_row_index": 206,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 32,
+        "classes": 112,
+        "calibration": {
+          "aggregate": 0.16462865264490414,
+          "worst_row": 0.7451674872880124,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 64,
+        "classes": 195,
+        "calibration": {
+          "aggregate": 0.1508584544884276,
+          "worst_row": 0.7389163220248958,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 128,
+        "classes": 349,
+        "calibration": {
+          "aggregate": 0.1532912980120897,
+          "worst_row": 0.701739724449288,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 8,
+        "up_scale": 256,
+        "classes": 587,
+        "calibration": {
+          "aggregate": 0.1511887623496436,
+          "worst_row": 0.7177093328948144,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 4,
+        "classes": 40,
+        "calibration": {
+          "aggregate": 0.3926471850001145,
+          "worst_row": 1.5959006477493527,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 8,
+        "classes": 63,
+        "calibration": {
+          "aggregate": 0.2239200995318008,
+          "worst_row": 1.0665542401682075,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 16,
+        "classes": 112,
+        "calibration": {
+          "aggregate": 0.12744278217443436,
+          "worst_row": 0.5813925880381735,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 32,
+        "classes": 193,
+        "calibration": {
+          "aggregate": 0.1034740350267317,
+          "worst_row": 0.4812482003126256,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 64,
+        "classes": 331,
+        "calibration": {
+          "aggregate": 0.09871120802247403,
+          "worst_row": 0.4146642513964184,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 128,
+        "classes": 574,
+        "calibration": {
+          "aggregate": 0.09198492418129535,
+          "worst_row": 0.4241087681519356,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 16,
+        "up_scale": 256,
+        "classes": 958,
+        "calibration": {
+          "aggregate": 0.09134179388513251,
+          "worst_row": 0.4142689344099034,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 4,
+        "classes": 71,
+        "calibration": {
+          "aggregate": 0.38841050376038844,
+          "worst_row": 1.5404147696790393,
+          "worst_row_index": 9,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 8,
+        "classes": 116,
+        "calibration": {
+          "aggregate": 0.21785085676458948,
+          "worst_row": 0.9658635755179322,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 16,
+        "classes": 196,
+        "calibration": {
+          "aggregate": 0.12013181543525482,
+          "worst_row": 0.41436109985376524,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 32,
+        "classes": 332,
+        "calibration": {
+          "aggregate": 0.07447808271030629,
+          "worst_row": 0.2998160719924453,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false,
+        "heldout": {
+          "aggregate": 0.0748929352669425,
+          "worst_row": 0.2953861369990363,
+          "worst_row_index": 180,
+          "passes": false
+        }
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 64,
+        "classes": 563,
+        "calibration": {
+          "aggregate": 0.05624994083444062,
+          "worst_row": 0.2519231319376375,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 128,
+        "classes": 958,
+        "calibration": {
+          "aggregate": 0.049863905495490767,
+          "worst_row": 0.21332654424709682,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 32,
+        "up_scale": 256,
+        "classes": 1574,
+        "calibration": {
+          "aggregate": 0.04978636853782449,
+          "worst_row": 0.21815080339626186,
+          "worst_row_index": 151,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 4,
+        "classes": 119,
+        "calibration": {
+          "aggregate": 0.3822947196788992,
+          "worst_row": 1.5502850023125163,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 8,
+        "classes": 199,
+        "calibration": {
+          "aggregate": 0.20827689801875734,
+          "worst_row": 0.9249474889154412,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 16,
+        "classes": 334,
+        "calibration": {
+          "aggregate": 0.1046119878750735,
+          "worst_row": 0.3941166952083833,
+          "worst_row_index": 196,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 32,
+        "classes": 569,
+        "calibration": {
+          "aggregate": 0.055359421599237686,
+          "worst_row": 0.24526890467750034,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 64,
+        "classes": 944,
+        "calibration": {
+          "aggregate": 0.041644281316161526,
+          "worst_row": 0.1454523447932593,
+          "worst_row_index": 63,
+          "passes": true
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 128,
+        "classes": 1578,
+        "calibration": {
+          "aggregate": 0.02237365744916075,
+          "worst_row": 0.09303314056099227,
+          "worst_row_index": 127,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 64,
+        "up_scale": 256,
+        "classes": 2511,
+        "calibration": {
+          "aggregate": 0.020347669442020735,
+          "worst_row": 0.09070932704977723,
+          "worst_row_index": 196,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 4,
+        "classes": 204,
+        "calibration": {
+          "aggregate": 0.3830504242501552,
+          "worst_row": 1.5243679734230502,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 8,
+        "classes": 347,
+        "calibration": {
+          "aggregate": 0.20830955548358598,
+          "worst_row": 0.9535226669491467,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 16,
+        "classes": 561,
+        "calibration": {
+          "aggregate": 0.10447894852757775,
+          "worst_row": 0.4147340241168496,
+          "worst_row_index": 196,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 32,
+        "classes": 956,
+        "calibration": {
+          "aggregate": 0.05410460651263397,
+          "worst_row": 0.2572095056655222,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 64,
+        "classes": 1562,
+        "calibration": {
+          "aggregate": 0.03316611863437755,
+          "worst_row": 0.10618224853584073,
+          "worst_row_index": 63,
+          "passes": true
+        },
+        "calibration_reserve_passes": true,
+        "heldout": {
+          "aggregate": 0.034290678169825145,
+          "worst_row": 0.12286758716588474,
+          "worst_row_index": 69,
+          "passes": true
+        }
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 128,
+        "classes": 2519,
+        "calibration": {
+          "aggregate": 0.016856389122592696,
+          "worst_row": 0.07453178462634188,
+          "worst_row_index": 196,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 128,
+        "up_scale": 256,
+        "classes": 3883,
+        "calibration": {
+          "aggregate": 0.01112518084278592,
+          "worst_row": 0.056797895159733075,
+          "worst_row_index": 196,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 4,
+        "classes": 359,
+        "calibration": {
+          "aggregate": 0.38302868385404604,
+          "worst_row": 1.5280895856291852,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 8,
+        "classes": 584,
+        "calibration": {
+          "aggregate": 0.20841189508234167,
+          "worst_row": 0.9540379772678604,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 16,
+        "classes": 961,
+        "calibration": {
+          "aggregate": 0.10243835879819595,
+          "worst_row": 0.3914707903739138,
+          "worst_row_index": 196,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 32,
+        "classes": 1578,
+        "calibration": {
+          "aggregate": 0.05313191241847654,
+          "worst_row": 0.25291282629343276,
+          "worst_row_index": 63,
+          "passes": false
+        },
+        "calibration_reserve_passes": false
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 64,
+        "classes": 2507,
+        "calibration": {
+          "aggregate": 0.03357215822750379,
+          "worst_row": 0.10862032230675313,
+          "worst_row_index": 63,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 128,
+        "classes": 3836,
+        "calibration": {
+          "aggregate": 0.01371767144804416,
+          "worst_row": 0.04985066832816116,
+          "worst_row_index": 196,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      },
+      {
+        "gate_scale": 256,
+        "up_scale": 256,
+        "classes": 5527,
+        "calibration": {
+          "aggregate": 0.008114735786752408,
+          "worst_row": 0.03196597580994691,
+          "worst_row_index": 196,
+          "passes": true
+        },
+        "calibration_reserve_passes": true
+      }
+    ],
+    "in_capacity": 28,
+    "in_capacity_reserve_passes": 0,
+    "selected": {
+      "best_in_capacity": [
+        32,
+        32
+      ],
+      "fewest_classes_among_reserve_passes": [
+        128,
+        64
+      ]
+    }
+  }
+}

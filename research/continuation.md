@@ -1,24 +1,48 @@
-# Resume Mollu after Batch 064
+# Resume Mollu after Batch 066
 
-The next experiment is the cost of exact RNS extension at the
-validated three-limb boundary. Compare a fused Montgomery
-loop with the guarded reciprocal carry against the pinned
-float implementation and an exact fixed-work control. Match
-the reduction and output contract across implementations.
-Record ordinary and midpoint-heavy cohorts, the cost of
-fallback, and the exact output for every input. The current
-prototype has two checked scalar lemmas and independent integer
-checks, including seven measured stock mismatches among 16
-public midpoint vectors. It has no runtime result.
-[Batch 064](decisions/batch-064.md) · [Independent review and two-limb follow-up](reviews/batch-064-independent.md) · [Verification](reviews/batches-060-064-verification.md)
+At 32 queries, the pretrained FFN's 11,008 distinct signed
+weight pairs require at least 352,256 coefficient positions
+in the isolated one-convolution, shared-translation family.
+Lean proves the necessary packing inequality. The minimum
+power-of-two degree is 524,288. Even the quantized cell with
+the fewest classes that passed calibration and held-out
+accuracy requires degree 65,536. These are footprint and
+finite fidelity results. Keep the 32-query monomial branch
+closed and retain packed CKKS as the cost control.
+[Batch 066](batches/066-single-convolution-ffn.md) · [Independent review](reviews/batch-066-independent.md)
 
-For the ambiguous case, the independent review derived a short
-signed interval for `sum_i y_i(Q/q_i)−(k+1)Q`. Its length is
-less than a two-limb product for the tested primes. Check that
-two original limbs suffice to recover its sign without a
-big-integer reduction. Compare that recovery with exact CRT
-before timing. Reopen application integration only if a
-measured admitted boundary can benefit from the change.
+The next experiment is one-query encrypted decode with a
+coefficient contraction whose public column weights already
+contain the slot embedding. At ring degree N with
+`Y=X^m`, take `C=Σ_i x_i X^i` for `0≤i<m` and
+`W=Σ_i X^(−i) E(w_i)(Y)`, where `E` embeds the public
+weight column in the degree `N/m` subring. The coefficient
+projection onto powers of `X^m` gives `Σ_i x_i E(w_i)(Y)`.
+This moves the output embedding into public operands.
+The different coefficient contract is outside the closed
+single-tap family. Charge the full-ring trace and confirm
+the projected CKKS orbit and the next nonlinear operation.
+At N=16,384 and m=64, the subring has 128 complex slots.
+The width-172 paired gate and up layout needs two output
+shards or another representation. Compare against a one-query
+CKKS control that repeats input slots at encryption, multiplies
+by packed weight columns, and sums those same fibers. That
+control can also reach six automorphisms per shard. Advance
+only if the application cut saves real cost under the same
+encrypted output and accuracy contract. Retain the ambient
+secret and charge all conversion that remains online.
+[Single-query geometry](batches/066-single-convolution-ffn.md#result) · [Existing grade-zero projection](../Mollu/NegacyclicLift.lean)
+
+The adaptive three-limb conversion returns exact centered
+targets on both tested bases. It resolves the rare branch
+with two source limbs and no bigint. The measured Go path
+loses all ten uniform pairs at either target dimension.
+The fastest exact ratios against stock are 1.632 and 2.314.
+The shared fused float loop also loses. Disassembly finds
+that the stock path groups eight target outputs per call
+and the tested loop handles one. Close this implementation's
+performance claim and retain the exact midpoint alternative.
+[Batch 065](decisions/batch-065.md) · [Batch 064](decisions/batch-064.md) · [Local verification](reviews/batches-065-066-verification.md)
 
 The wider two-field exact BGV FFN never reaches release.
 Both tested backends pass projections and fail their first

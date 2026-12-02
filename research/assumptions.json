@@ -296,6 +296,16 @@
       "scope": "Directed fixed-point CRT carry with an exact fallback",
       "statement": "The denominators and word radix are positive, the limb is smaller than the radix, and the integer reciprocal and product truncations obey the stated division inequalities. The estimated carry is used only when the total open upper error bound cannot cross the next integer.",
       "status": "Lean proves the scalar enclosure and guarded floor decision. Go tests the centered extension on public midpoint and deterministic random vectors. Machine-word refinement, workload timing and execution-metadata analysis remain open."
+    },
+    "ALG-36": {
+      "scope": "Directed shift and centered two-limb carry recovery",
+      "statement": "Shift weights give a positive defect at each positive denominator and the normalized digit is canonical. After refinement, the carry enclosure has the declared open upper bound with positive size at most the radix. Twice its width times the omitted modulus fits the radix. The supplied signed two-limb representative is centered and congruent to the near-boundary residual.",
+      "status": "Lean proves the shift interval and exact carry from the sign of a short lift. Go uses canonical coefficient arrays and checks both inclusive guards and all exact paths against bigint CRT. The reference experiment is a measured local kernel with no full backend refinement or leakage claim."
+    },
+    "ALG-37": {
+      "scope": "Coefficient capacity of an isolated shared-translation product",
+      "statement": "Inputs and sampled outputs are single signed monomials at common query translations. Required labels force distinct active differences for each feature/output pair, active taps are nonzero, and every cross-query probe is zero. The checkpoint counts exact binary32 weight pairs up to sign. General mixing, additional products, and approximate cross-query interference are outside these premises.",
+      "status": "Lean proves the finite-group packing inequality. Exact checkpoint weights and an independently evaluated small construction check the witness, and a finite quantization roster has separate sampled numerical evidence. Deployment and security were not evaluated."
     }
   }
 }

@@ -336,3 +336,26 @@ far is a reproduced pinned-backend midpoint discrepancy and
 the checked arithmetic boundary for this implementation. Exact
 integer base conversion is established prior art.
 [Shenoy–Kumaresan](https://digitalcommons.uri.edu/ele_facpubs/710/) · [Halevi–Polyakov–Shoup](https://eprint.iacr.org/2018/117) · [Qu–Xu](https://eprint.iacr.org/2024/417) · [Batch 064](decisions/batch-064.md)
+
+## Batches 065–066 exact local conversion and convolution capacity
+
+Qu and Xu §3 estimates a carry using a common near-power-of-two
+denominator. Its stated success probability depends on a
+distribution of the rounded sum and permits errors of a unit.
+Batch 065 instead bounds the directed shift error for each modulus
+and resolves the small remaining interval with a centered lift in
+two original limbs. This produces a deterministic carry within
+the declared basis. The timed Go implementation loses to the pinned
+blocked converter and leaves narrower batching questions open.
+[Qu–Xu §3](https://eprint.iacr.org/2024/417.pdf#page=7) · [Batch 065](decisions/batch-065.md)
+
+Cheetah's fully connected layer places dot products at selected
+polynomial coefficients. Iron Theorem 4.1 uses the `m n k`
+coefficient geometry for batched matrix products. Their
+continuations use two-party share protocols. Batch 066 bounds
+one noninteractive convolution with shared query shifts and
+single-coefficient I/O. The proof only needs distinct nonzero
+tap classes and zero cross-query probes. The resulting dimension
+is too large for the exact 32-query checkpoint. Tile reuse and
+subring-embedded public columns are separate representation questions.
+[Cheetah](https://eprint.iacr.org/2022/207.pdf#page=6) · [Iron](https://proceedings.neurips.cc/paper_files/paper/2022/file/64e2449d74f84e5b1a5c96ba7b3d308e-Paper-Conference.pdf#page=5) · [Batch 066](batches/066-single-convolution-ffn.md)

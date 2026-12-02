@@ -158,6 +158,8 @@ python3 -m experiments.stories_ffn_bgv_replay | diff - benchmarks/batches-057-05
 python3 -m experiments.rebalanced_bgv_replay | diff - benchmarks/batch-063-rebalanced-quantizer-check.json
 python3 -m experiments.stories_ffn_ci_replay --check-current-sources | diff - benchmarks/batch-061-stories-ffn-ci-comparison.json
 python3 -m experiments.stories_ffn_output_quartic self-test
+python3 -m experiments.adaptive_extension_replay --check-current-sources | diff - benchmarks/batch-065-adaptive-extension-replay.json
+python3 -m experiments.stories_ffn_convolution_footprint self-test
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

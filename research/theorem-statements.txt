@@ -1,3 +1,12 @@
+Mollu.AdaptiveCarry.carry_from_two_limbs (scale pair omitted size k r Z z : ℤ) (scale_pos : 0 < scale)
+  (pair_pos : 0 < pair) (omitted_pos : 0 < omitted) (size_range : 0 < size ∧ size ≤ scale) (r_range : 0 ≤ r ∧ r < scale)
+  (ambiguous : scale < r + size) (closeness : 2 * size * omitted ≤ scale)
+  (lower : pair * omitted * (scale * k + r) ≤ scale * Z) (upper : scale * Z < pair * omitted * (scale * k + r + size))
+  (z_lower : -pair < 2 * z) (z_upper : 2 * z < pair) (residue : pair ∣ z - (Z - (k + 1) * (pair * omitted))) :
+  Z / (pair * omitted) = if z < 0 then k else k + 1
+Mollu.AdaptiveCarry.shift_interval (scale q weight y : ℤ) (q_pos : 0 < q) (weight_pos : 0 < weight)
+  (defect_pos : 0 < scale - q * weight) (range : 0 ≤ y ∧ y < q) :
+  q * (weight * y) ≤ scale * y ∧ scale * y < q * (weight * y + (scale - q * weight))
 Mollu.Affine.matrix_noncentral_counterexample :
   ∃ (s : Matrix (Fin 2) (Fin 2) (ZMod 31)) (r : Matrix (Fin 2) (Fin 2) (ZMod 31)), s * r ≠ r * s
 Mollu.Affine.phase_leftMul.{u_1} {R : Type u_1} [Semiring R] (s p : R) (c : Mollu.Affine R) :
@@ -593,3 +602,9 @@ Mollu.TraceSchedule.trace_phase_expansion.{u_1} {R : Type u_1} [AddCommGroup R]
   (localPhase : Mollu.TraceSchedule.LocalPhases v records) :
   Mollu.TraceSchedule.actualRun records v - Mollu.TraceSchedule.idealRun records u =
     Mollu.TraceSchedule.idealRun records (v - u) + Mollu.TraceSchedule.propagatedLocal records
+Mollu.TranslationPacking.translated_kernel_capacity.{u_1, u_2, u_3, u_4, u_5} {G : Type u_1} {B : Type u_2}
+  {I : Type u_3} {J : Type u_4} {A : Type u_5} [AddCommGroup G] [Fintype G] [Fintype B] [Fintype I] [Fintype J] [Zero A]
+  (U : B → G) (X : I → G) (Y : J → G) (K : G → A) (d : I × J → G) (fingerprint : Function.Injective d)
+  (difference : ∀ (p : I × J), d p = Y p.2 - X p.1) (nonzero : ∀ (p : I × J), K (d p) ≠ 0)
+  (crossZero : ∀ (a b : B), a ≠ b → ∀ (p : I × J), K (Y p.2 + U a - (X p.1 + U b)) = 0) :
+  Fintype.card B * (Fintype.card I * Fintype.card J) ≤ Fintype.card G

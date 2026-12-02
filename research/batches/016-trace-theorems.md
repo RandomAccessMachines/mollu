@@ -17,8 +17,11 @@ normalization. Let $g_j=5^{2^{7+j}}\bmod 65536$, in the order
 On coefficient index $i$, assign to index $k=i g_j\bmod (2N)$.
 When $k\ge N$, subtract $N$ from the destination and negate its
 coefficient. The finite coefficient sum implements this rule as an
-additive map $\sigma_j$. No magnitude or independence premise is
-required for additivity. [Native Trace and Galois loop](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/inner_sum.go) · [Coefficient phase diagnostic](../../experiments/ckks/controlled_trace_test.go)
+additive map $\sigma_j$. All seven Galois elements are odd, so
+multiplication by each one permutes the indices modulo the
+power-of-two degree. This explains why the coefficient diagnostic
+can write one contribution per destination. Additivity uses only the
+signed sum. [Native Trace and Galois loop](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/inner_sum.go) · [Coefficient phase diagnostic](../../experiments/ckks/controlled_trace_test.go)
 
 `Schedule` is `Fin 7 → Bool`. `false` uses native one-P rotation
 and `true` uses grouped exact rotation with the same automorphism.
@@ -73,8 +76,10 @@ bridge and return inventory with the seven chosen key identities.
 `Eligible resident available key schedule` means this union is a
 subset of the available inventory. `unionCost bytes resident key
 schedule` sums the given byte count once per identity in the union.
-`select` uses `List.argmin` on eligible catalog members.
-It has no precision predicate, and no claim is made about tie order.
+`select` uses `List.argmin` on eligible catalog members, with a
+computable enumeration that prepends each Boolean to each shorter
+assignment. It has no precision predicate. Tie order is outside the
+claim.
 
 ~~~lean
 theorem catalog_complete (schedule : Schedule) :
@@ -126,11 +131,11 @@ theorem canonical_crt_correct (p₀ p₁ a₀ a₁ inv : ℤ)
 
 theorem center_canonical_correct (P r : ℤ) (hP : 0 < P)
     (odd : P % 2 = 1) (canonical : 0 ≤ r ∧ r < P) :
-    let ρ := centerCanonical P r
+    let ρ := centerCanonical P r;
     -P < 2 * ρ ∧ 2 * ρ < P ∧ ρ ≡ r [ZMOD P]
 
 theorem centered_remainder_correct (P u : ℤ) (hP : 0 < P) (odd : P % 2 = 1) :
-    let ρ := centeredRemainder P u
+    let ρ := centeredRemainder P u;
     -P < 2 * ρ ∧ 2 * ρ < P ∧ (P ∣ u - ρ) ∧ P * ((u - ρ) / P) = u - ρ
 
 theorem centered_crt_handoff (p₀ p₁ u inv : ℤ)
@@ -162,3 +167,38 @@ $p_0p_1<2^{128}$. Reducing the numerator high word before
 `bits.Div64` ensures it is less than the target modulus. Mapping
 the surrounding NTT and Montgomery arithmetic to the proved integer
 representatives remains a separate representation and refinement task.
+
+
+## Executable correspondence
+
+| Boundary | Proved arithmetic | Tested implementation and remaining premise |
+| --- | --- | --- |
+| Trace update | The chosen local switch phase contributes the stated additive residual, acted on by each remaining ideal update | The seven source Galois elements are instantiated in Lean, with the modular inverse-128 normalization outside the proved composition. The encrypted diagnostics establish sampled local and accumulated residuals in Q. |
+| Key inventory | Both control bits are covered at every step. The scan returns a minimum-cost eligible union or proves the inventory has no eligible assignment. | The pinned-size fixture uses one shared native Trace identity. Executable receipts supply the actual inventories and byte functions. |
+| Two-limb lift | The reconstructed residue is canonical and agrees on both factors. The strict odd midpoint gives a unique centered representative. Coprimality connects consistent limbs to the integer accumulator. | The Go differential test runs the actual exact lifting branch against a shifted Euclidean reference. The arithmetic proof assumes the limb values and modular inverse handed to it. |
+| Lowering | The centered representative divides the coefficient difference exactly. The wrapped degree-two witness feeds both remainder premises to `lower_integer_phase`. | The Go differential test runs `lowerAccumulated` with ordinary NTT coefficients and its cached Montgomery inverse. Surrounding key generation, NTT, carry, borrow and Montgomery operations remain outside the proof. |
+
+The Go fixture uses both pinned P bases at degree 256 with all 17
+retained Q limbs. Each basis uses 11 test values in two accumulator
+components. Across the bases this gives 748 comparisons for the
+centered lift and 748 for the exact quotient. The values cover the
+odd midpoint, the carry at $2^{64}$, negative magnitudes wider than a
+machine word and positive and negative lifts of the same residues.
+The Lean fixture anchors the deployed two-prime product with literal
+values at the odd midpoint and positive and negative $2^{64}$.
+
+The model fixture runs the complete seven-bit search. In the fixed
+one-P-return inventory it finds 3868 MiB with the first choice native
+and the remaining six grouped. The arithmetic checks also give
+3988 MiB for all native and 4001 MiB for all grouped. The fixture
+counts each compatible resident key once. These values model
+coefficient bytes. The deployment manifests supply independent
+measured storage and RSS evidence.
+
+~~~sh
+lake env lean experiments/ReferenceTraceSchedule.lean
+(cd experiments/ckks
+ GOMAXPROCS=2 go test -p=2 -run '^TestTraceScheduleCenteredLowering$' -count=1 -v .)
+~~~
+
+[Lean proof](../../Mollu/TraceSchedule.lean) · [Lean witness](../../experiments/ReferenceTraceSchedule.lean) · [Go differential fixture](../../experiments/ckks/trace_schedule_centering_test.go)

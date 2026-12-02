@@ -357,9 +357,13 @@ func pipelineFixtureID(mode string, draw, input int) int {
 func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout string, blocks, inputs int, reportPath string) {
 	t.Helper()
 	p := newPipelineProfile(t, logN, logSlots, true)
-	rev, err := exec.Command("git", "rev-parse", "HEAD").Output()
+	revision := ""
+	if reportPath != "" {
+		output, err := exec.Command("git", "rev-parse", "HEAD").Output()
+		revision = strings.TrimSpace(string(must(t, output, err)))
+	}
 	report := pipelineReport{
-		Mode: mode, Layout: layout, Revision: strings.TrimSpace(string(must(t, rev, err))),
+		Mode: mode, Layout: layout, Revision: revision,
 		LogN: logN, LogSlots: logSlots, Bases: p.bases(), DenseWeight: 1 << (logN - 1), SparseWeight: 32,
 		ErrorSampler: rlwe.DefaultXe,
 		Randomness:   "fresh private entropy for secrets, row masks, Gaussian errors and encryption per independent key draw",

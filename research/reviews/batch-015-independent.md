@@ -190,3 +190,27 @@ functional gate passes. Its timing can guide diagnosis and belongs
 outside the exclusive confirmation claim. The observed ratio median
 was 0.962330. The static key geometry and deployment exposure are
 unchanged by that contention.
+
+A second attempt used the same compiled Go files and frozen protocol
+with fresh cryptographic draws. Its wrapper observed a foreign Go
+process and compiler at 09:02:32 KST and rejected the exclusive window.
+I audited its eight paired outputs and found valid dependency closures,
+matching compatible hashes and complete two-cycle metadata and errors.
+Its grouped/native paired median was 0.962053. Both attempts place the
+largest time change in Trace. The second median Trace difference was
+−359.31 ms for two cycles and its return difference was +9.49 ms.
+These timing values are diagnostic. [Initial attempted timing](../../benchmarks/batch-015-pipeline-overlap-m1-max.json) ·
+[Second attempted timing](../../benchmarks/batch-015-pipeline-build-overlap-m1-max.json) ·
+[Second window record](../../benchmarks/batch-015-build-overlap-window.json)
+
+The pinned one-P gadget product runs 17 input Q inverse transforms,
+17 · 18 digit forward transforms and 2 · (1+17) lowering transforms
+per switch. The exact grouped path has 17 input inverse transforms,
+14 · 19 − 17 forward transforms and 2 · (2+17) lowering transforms.
+These source counts give 359 versus 304, with 306 versus 266
+gadget products in limb units per component. The grouped path also
+reduces active key coefficients from 153 to 133 MiB per rotation.
+Together these differences motivate the measured Trace-stage
+benefit. This comparison does not apportion the time between
+transforms, exact lifting, reduction and key reads. [Pinned single-P branch](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_gadget_product.go) ·
+[Grouped execution](../../experiments/ckks/grouped_prefix_test.go)

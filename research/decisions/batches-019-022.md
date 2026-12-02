@@ -1,11 +1,13 @@
 # Batches 019–022 constructions and decisions
 
-This document records the four fundamental and foundational tracks executed after Batch 018 (`6770a8a`), incorporating all post-review remediations documented in [independent review](../reviews/batches-019-022-independent.md):
+These tracks follow Batch 018 (`6770a8a`). The
+[Batch 023 corrections](batch-023.md) supersede the affected numerical,
+timing, and security interpretations while preserving the original receipts.
 
-1. **Batch 019 (`FHE-018`) — Conjugate-Invariant Real Subring & Native Real Refresh (`CI-CKKS`)**
-2. **Batch 020 (`FHE-019`) — Projective Numerator/Denominator RMSNorm**
-3. **Batch 021 (`FHE-020`) — Conditional-Tail Certified Precision Bridge (`NUM-03` / `NUM-07`)**
-4. **Batch 022 (`FHE-021`) — Joint Evaluation-Key Security Boundary & Concrete Lattice Audit (`SEC-08`)**
+1. **Batch 019 (`FHE-018`)** — Conjugate-invariant real subring and stock converted CKKS refresh.
+2. **Batch 020 (`FHE-019`)** — Projective numerator/denominator RMSNorm.
+3. **Batch 021 (`FHE-020`)** — Conditional analytic precision bridge.
+4. **Batch 022 (`FHE-021`)** — Key-graph obstructions and ordinary-LWE screening.
 
 ---
 
@@ -24,7 +26,13 @@ Over any commutative ring `A` and negacyclic ring `R = A[X] / (X^n + 1)` with in
 - Packing two real polynomials `f, g ∈ R^+` via `p = f + X^h g` recovers `p + tau p = f + f` and `-X^h(p - tau p) = g + g` (`packTwo_recover`), matching Lattigo's `EvaluateConjugateInvariant` / `BootstrapMany`.
 - Any nonzero anti-symmetric imaginary component `w` (`tau w = -w`) is excluded from `R^+` and annihilated by `w + tau w = 0` (`imaginary_obstruction`).
 
-### Encrypted Lattigo v6.2.0 CPU comparison (`LogN=11/10`, 64 real slots/vec, symmetric online timers excluding encode/encrypt/decrypt/decode)
+### Exploratory Lattigo v6.2.0 CPU measurements
+
+The CI arms use CI-to-Standard-to-CI refresh through the stock
+`DomainSwitcher`. The fixed-order, single-shot runs use 64 real slots per
+vector and `LogN=11/10`. The timer charges both affine transforms and their
+public weight and bias encoding, activation, and refresh. It excludes input
+encoding, encryption, decryption, and output decoding.
 
 | Arm | Ciphertext bytes | Key bytes | Max real error | Online time per real vector |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,8 +43,10 @@ Over any commutative ring `A` and negacyclic ring `R = A[X] / (X^n + 1)` with in
 
 ### Decision
 
-**Retain as a verified structural real-subring foundation; reject claims of unconditional single-ciphertext or sparse-slot refresh speedup.**
-Single-ciphertext CI yields zero refresh speedup (`139.59 ms` vs `136.80 ms`) and costs `+9.25%` larger bootstrapping keys (`DomainSwitcher` introduces an `s_CI ↔ s_Std` KDM 2-cycle). On sparse real slots, packing two vectors into one Standard 128-slot ciphertext (`71.72 ms/vec`) matches CI paired `BootstrapMany` (`70.55 ms/vec`). At **equal RLWE security (fixed lattice dimension `N`)**, CI's true structural win is `2×` real slot capacity across nonlinear real arithmetic without complex-channel mixing.
+Retain the exact subring and packing results and sampled real-slot
+correctness. Timing observations remain exploratory. The CI keys include
+both directions of the `DomainSwitcher` exposure. Ring dimension alone
+does not establish comparable security. Native CI refresh remains open.
 
 ---
 
@@ -51,15 +61,21 @@ Single-ciphertext CI yields zero refresh speedup (`139.59 ms` vs `136.80 ms`) an
 - Exact projective cancellation (`rmsNorm_projective_cancel`): for `d > 0`, `ε > 0`, `rmsNorm(n / d, ε) = projRmsNorm(n, d, ε) = n / sqrt(mean(n²) + ε d²)`.
 - Sign obstruction (`rmsNorm_negative_sign_obstruction`): for `d < 0`, `rmsNorm(n / d, ε) = -projRmsNorm(n, d, ε)`, proving positivity `d > 0` is strictly required.
 - Public-parameter perturbation stability (`invSqrt_lipschitz`, `projRmsNorm_perturbation_le`): closed-form worst-case uniform perturbation bound depending strictly on public `(B, dMin, dMax, ε, ηn, ηd)` (exhibiting `1 / (dMin - ηd)³` sensitivity near zero).
-- Residual/multi-head obstruction (`balancedCross_degree_and_depth`, `linearCross_degree_and_depth`): `k` levels of balanced cross-denominator additions force denominator degree `2^k` and depth `k` (linear chain: degree `k+1`, depth `k`).
+- The specified cross-denominator recurrences (`balancedCross_degree_and_depth`, `linearCross_degree_and_depth`) have denominator degree `2^k` for a balanced tree and `k+1` for a linear chain, both with depth `k`. The result concerns these expression trees.
 
-### Worst-case Chebyshev BSGS counter-baseline (`|x_i| ≤ 1.0`, `ε = 0.05`, tol `1e-4`)
+### Sampled Chebyshev comparison and modeled depth
+
+The search checks selected degrees on 4,097-point plaintext grids at
+`|x_i| ≤ 1.0`, `ε = 0.05`, and tolerance `1e-4`. These are modeled level
+counts. The experiment supplies neither a global minimum degree nor a
+uniform error enclosure or executed CKKS Chebyshev schedule.
+[Numerical replay](../../benchmarks/batch-020-projective-rmsnorm-regression.json)
 
 | Public `d` range | `d_max / d_min` | `S_proj` cond. number | Explicit Chebyshev total levels | Projective Chebyshev total levels | Net levels saved |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `[0.75, 1.50]` | 2 | 84.0 | 12 | 9 | **3** |
 | `[0.50, 2.00]` | 4 | 336.0 | 13 | 10 | **3** |
-| `[0.25, 4.00]` | 16 | 5,376.0 | 14 | Infeasible (`deg > 127`) | **Regression** |
+| `[0.25, 4.00]` | 16 | 5,376.0 | 14 | No tested degree passed through 127 | **Regression** |
 
 ### Encrypted Lattigo v6.2.0 CKKS checks (`h=8`, `ε=0.05`)
 
@@ -70,7 +86,11 @@ Single-ciphertext CI yields zero refresh speedup (`139.59 ms` vs `136.80 ms`) an
 
 ### Decision
 
-**Retain narrowly for isolated single-head `d > 0` boundaries with tight `d_max/d_min ≤ 4` under Chebyshev BSGS (~3 levels saved); falsify unconditional savings for wide denominator ranges (`d_max/d_min ≥ 16`), fixed-Newton schedules, or cross-denominator residual merges.**
+Retain exact cancellation, the sign obstruction, the conditional
+perturbation bound, and the measured Newton cases on their tested inputs.
+For the residual fixture, Batch 023 replaces the untuned comparison with
+a public-domain initializer and matched encrypted controls.
+[Normalized RMSNorm](batch-023.md#normalized-projective-rmsnorm)
 
 ---
 
@@ -87,17 +107,31 @@ Single-ciphertext CI yields zero refresh speedup (`139.59 ms` vs `136.80 ms`) an
 - Integer-catalog soundness (`certified_fits_implies_real_bound`, `certified_select_sound`): any mode selected by `Mollu.Precision.select` from a `CertifiedMode` list guarantees real post-suffix error `≤ budget / U`.
 - Wrapping boundary falsifier (`domain_violation_half_witness`): at `m = 1/2`, exact error is `1/2`.
 
-### Computed conditional-tail catalog & Lattigo validation (`max |m| = 1.0`, `ρ = 2⁻¹⁵`)
+### Realized profile, scalar enclosure, and catalog
 
-Using numerically computed CosDiscrete + double-angle polynomial errors with exact MVT + `h²/8` second-derivative cushions (`2001` pts/interval), true `ℓ_∞` DFT row-sum gains (`√S`), dense-key `H`, and shifted Hoeffding `K - 0.5 - ρ`:
-- `conditional-logN11-K16-deg30` (`dense H=64`, `ℓ_∞ = 8`): computed `poly_err_norm = 1.91e-11`, total `E_cert = 5.839e-6` (`5,839,228` units), shifted Hoeffding `δ = 1.23e-3` (explicitly below the `2⁻⁴⁰` tail gate at `K=16`); empirical live Lattigo max error at full `max |m| = 1.0` is `1.729e-6` (**3.38× conservatism ratio**; stage levels `ModUp=18, CtS=14, EvalMod=6, StC=3, Bootstrap=3`).
-- `conditional-logN15-K26-deg54` (`dense H=16384`, `ℓ_∞ = 11.31`, Lattigo-feasible `54 ≥ 2*(26-1)`): computed `poly_err_norm = 2.80e-12`, total `E_cert = 3.405e-5` (`34,048,460` units), shifted Hoeffding + 19-level union bound `δ = 6.87e-13 ≤ 2⁻⁴⁰`.
-- **Rejected infeasible counterexample (`K=25, deg=30`)**: violates Lattigo's `Mod1Degree ≥ 2*(K-1)` check and suffers `> 1.38` message-unit approximation error.
-- Lean `experiments/PrecisionReplay.lean` selects the conditional modes under budget `2e-4` and rejects them under `1e-7`. Wrapping falsifier (`m_norm = 0.5`) hits exact normalized error `0.5000`.
+Lattigo explicitly uses `LogMessageRatio=8`. The observed ScaleDown scale
+is `2^47` for the level-zero `2^40` input. The resulting scalar wrapped
+radius for the model is approximately `1/256`. The archived `1/32768`
+radius and the fitted surrogate polynomial cannot be used for this profile.
 
-### Decision
+For the exported real CosDiscrete and double-angle recurrence with integer
+wraps in `[-16,16]`, the exact/outward-rounded enclosure gives a
+polynomial-versus-sine error at most `1509398590/10^12` in normalized
+scalar coordinates. Error relative to the fractional coordinate is at
+most `1509790772/10^12`. These bounds apply to ideal scalar arithmetic.
+Stage replay reports sampled complex errors separately. The rebuilt
+out-of-contract half fixture checks its actual internal coordinate before
+interpreting the output. The earlier sine prediction remains an analytic
+witness. [Realized profile](../../benchmarks/batch-021-realized-profile.json) ·
+[Enclosure](../../benchmarks/batch-021-realized-precision.json) ·
+[Stage samples](../../benchmarks/batch-021-realized-stages.json)
 
-**Retain as a verified conditional-tail analytic precision bridge (`NUM-07`); keep end-to-end Go-refined mode certification and `IND-CPA^D` smudging (`NUM-03`) explicitly open.**
+The legacy small mode's modeled per-refresh total failure probability,
+`0.0012336232536552878`, exceeds `2^-40`. Compatibility, domain, output,
+error, tail scope and evidence checks precede selection. Lean replays two
+empty strict requests and one relaxed historical diagnostic request. The
+operational certified catalog remains empty. `NUM-07` supplies
+conditional composition and selection. `NUM-03` remains open.
 
 ---
 
@@ -105,29 +139,32 @@ Using numerically computed CosDiscrete + double-angle polynomial errors with exa
 
 - **Specification**: [022-key-graph-security-spec.md](../batches/022-key-graph-security-spec.md)
 - **Lean module**: [Mollu/KeyGraphSecurity.lean](../../Mollu/KeyGraphSecurity.lean) · [Witness](../../experiments/ReferenceKeyGraphSecurity.lean)
-- **Audit script & receipt**: [lattice_security_audit.py](../../experiments/lattice_security_audit.py) · [batch-022-lattice-security-audit.json](../../benchmarks/batch-022-lattice-security-audit.json)
+- **Audit and receipts** — [Audit script](../../experiments/lattice_security_audit.py) · [Corrected screening](../../benchmarks/batch-022-lattice-security-corrected.json) · [External estimates](../../benchmarks/batch-022-external-sage.json)
 
 ### Verified mathematics
 
 - Graph obstructions (`dirPath_rank_lt`, `cycle_forbids_topological_order`, `self_loop_forbids_topological_order`, `two_cycle_forbids_topological_order`) with concrete witnesses on Mollu's realized Batches 011–018 native one-56 graph (`838b` self-loop + `96b/838b` dense↔sparse 2-cycle: `mollu_refresh_graph_has_cycles`) vs. forward-only bridge (`forward_only_graph_acyclic`).
 - Abstract helper lemmas: telescoping hybrid inequality (`acyclic_hybrid_peeling`), admissible-class postprocessing monotonicity (`postprocessing_advantage_le`), and multi-basis transcript dominance (`multi_basis_transcript_dominates`).
 
-### Calibrated concrete lattice audit (primal uSVP + dual + weight-splitting MITM-hybrid + Odlyzko MITM; calibrated within `0.12–2.30` bits of Bossuat et al. 2024/463 Table 5.2 across `N = 4096..32768`)
+### Corrected exposure and screening
 
-| Realized Mollu profile | `N` | `log₂(QP)` | `H` | Raw BDGL16 bits | Bias-adjusted bits | Ordinary LWE verdict | KDM cycle? |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | :---: |
-| `B002-refresh-two56-dense-H16384` | 32768 | 894.0 | 16384 | 126.21 | 123.91 | **Fails 128-bit** | Yes |
-| `B002-refresh-two56-lattigo-H192` | 32768 | 894.0 | 192 | 114.43 | 112.13 | **Fails 128-bit** | Yes |
-| `B004-refresh-two42-dense` | 32768 | 866.0 | 16384 | 130.59 | 128.29 | **Borderline (needs Sage MATZOV)** | Yes |
-| `B011-018-native-one56-dense` | 32768 | 838.0 | 16384 | 135.26 | 132.96 | Clears 128-bit ordinary LWE | Yes |
-| `B010-018-grouped-two35-mixed-dense` | 32768 | 852.0 | 16384 | 132.93 | 130.63 | Clears 128-bit ordinary LWE | Yes |
-| `B011-p56-p28-dense` | 32768 | 866.0 | 16384 | 130.59 | 128.29 | **Borderline (needs Sage MATZOV)** | Yes |
-| `B011-018-sparse-bridge-Q0P0` | 32768 | 96.0 | 32 | 130.74 | 128.44 | **Borderline (MITM-hybrid; needs Hou–Jiang)** | Yes |
-| `COUNTEREXAMPLE-sparse-H32-at-full-QP` | 32768 | 838.0 | 32 | 68.54 | 66.24 | **Fails 128-bit (broken)** | Yes |
-| `DEV-toy-LogN11-unit-test` | 2048 | 850.0 | 64 | 37.75 (`β=2`) | 37.75 | **Fails 128-bit (LLL-broken toy)** | Yes |
-| `DEV-toy-LogN8-N256` | 256 | 200.0 | 32 | 28.75 (`β=2`) | 28.75 | **Fails 128-bit (LLL-broken toy)** | Yes |
+The historical two35 grouping and the realized asymmetric banks are
+different exposures. The later dense target has `log₂(QP)=857.585230`
+and local estimates of 132.05 raw and 129.75 adjusted bits, which put it
+in the borderline band. The native and sparse low bridge have 132.96 and
+128.44 adjusted bits respectively. The sparse primal and direct dual
+searches have no feasible endpoint within the local search limit. The
+modeled MITM-hybrid minimum for that profile is unchanged.
 
-### Decision
+At degrees `4096,8192,16384,32768`, the published uniform-ternary
+modulus ceilings are `106,214,430,868` bits. The local model gives offsets
+of `+3.97,+2.93,+2.76,+2.30` bits relative to the target category label.
+The existing N=32768 adjustment is unchanged. [Bossuat et al., Table 5.2](https://cic.iacr.org/p/1/4/26/pdf)
 
-**Retain as Mollu's reproducible concrete security guardrail.**
-Weight-splitting MITM-hybrid cuts the sparse `H=32, Q0*P0=96` bridge estimate down to `130.74` raw / `128.44` bias-adjusted bits—putting the sparse bridge, `B004 two-42`, and `B011 p56-p28` squarely in the **borderline** band that must be verified with external Sage `lattice-estimator` MATZOV dual-hybrid and Hou–Jiang (ePrint 2026/366) ring-aware hybrid decoding before any deployment claim. All refresh deployments (including Batch 019 CI-CKKS's `s_CI ↔ s_Std` 2-cycle) retain explicit circular/KDM obligations.
+The pinned external ordinary-LWE run provides finite MATZOV primal results
+for the two dense targets. The sparse target and dual cases remain
+unresolved under its supported distribution and bounded run. The key-graph
+lemmas establish obstructions to strict topological orders.
+`acyclic_hybrid_peeling` is a telescoping inequality given assumed step
+bounds. Joint multi-basis, circular and KDM security remains open.
+[Corrected exposure review and reproduction](../reviews/batch-022-exposure-correction.md)

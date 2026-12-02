@@ -376,6 +376,9 @@ Mollu.ProjectiveRMSNorm.invSqrt_lipschitz {sMin a b : ℝ} (hs : 0 < sMin) (ha :
 Mollu.ProjectiveRMSNorm.linearCross_degree_and_depth (k : ℕ) :
   Mollu.ProjectiveRMSNorm.denomDegree (Mollu.ProjectiveRMSNorm.linearCross k) = k + 1 ∧
     Mollu.ProjectiveRMSNorm.denomDepth (Mollu.ProjectiveRMSNorm.linearCross k) = k
+Mollu.ProjectiveRMSNorm.projRmsNorm_common_scale {h : ℕ} (n : Fin h → ℝ) (d ε a : ℝ) (hd : 0 < d) (hε : 0 < ε)
+  (ha : 0 < a) :
+  Mollu.ProjectiveRMSNorm.projRmsNorm (fun (i : Fin h) => a * n i) (a * d) ε = Mollu.ProjectiveRMSNorm.projRmsNorm n d ε
 Mollu.ProjectiveRMSNorm.projRmsNorm_perturbation_le {h : ℕ} (hh : 0 < h) (n δn : Fin h → ℝ)
   (d δd ε dMin dMax B ηn ηd : ℝ) (hε : 0 < ε) (hdMin : 0 < dMin) (hd : dMin ≤ d) (hdMax : d ≤ dMax)
   (hηd_nonneg : 0 ≤ ηd) (hηd_lt : ηd < dMin) (hn : ∀ (j : Fin h), |n j| ≤ B) (hδn : ∀ (j : Fin h), |δn j| ≤ ηn)
@@ -389,6 +392,8 @@ Mollu.ProjectiveRMSNorm.rmsNorm_negative_sign_obstruction {h : ℕ} (n : Fin h �
   Mollu.ProjectiveRMSNorm.rmsNorm (fun (j : Fin h) => n j / d) ε i = -Mollu.ProjectiveRMSNorm.projRmsNorm n d ε i
 Mollu.ProjectiveRMSNorm.rmsNorm_projective_cancel {h : ℕ} (n : Fin h → ℝ) (d ε : ℝ) (hd : 0 < d) (hε : 0 < ε) :
   Mollu.ProjectiveRMSNorm.rmsNorm (fun (i : Fin h) => n i / d) ε = Mollu.ProjectiveRMSNorm.projRmsNorm n d ε
+Mollu.ProjectiveRMSNorm.rootNewton_iterate_scale (a s z : ℝ) (k : ℕ) :
+  (Mollu.ProjectiveRMSNorm.rootNewton s)^[k] (a * z) = a * (Mollu.ProjectiveRMSNorm.rootNewton (a ^ 2 * s))^[k] z
 Mollu.RNSPartition.endpoints_dominance (feasible : ℕ → ℕ → Prop)
   (suffix_feasible : ∀ ⦃i i' j : ℕ⦄, i ≤ i' → i' ≤ j → feasible i j → feasible i' j) (greedy alternative : ℕ → ℕ)
   (same_start : greedy 0 = alternative 0) (monotone_step : ∀ (k : ℕ), greedy k ≤ greedy (k + 1))

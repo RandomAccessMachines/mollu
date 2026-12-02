@@ -237,6 +237,27 @@ theorem projRmsNorm_perturbation_le {h : ℕ} (hh : 0 < h)
           B * ((2 * B * ηn + ηn ^ 2) + ε * (2 * dMax * ηd + ηd ^ 2)) /
             (2 * sMin * Real.sqrt sMin) := by ring
 
+/-- A positive public rescaling preserves the projective RMSNorm value. -/
+theorem projRmsNorm_common_scale {h : ℕ} (n : Fin h → ℝ)
+    (d ε a : ℝ) (hd : 0 < d) (hε : 0 < ε) (ha : 0 < a) :
+    projRmsNorm (fun i => a * n i) (a * d) ε = projRmsNorm n d ε := by
+  rw [← rmsNorm_projective_cancel _ (a * d) ε (mul_pos ha hd) hε,
+    ← rmsNorm_projective_cancel n d ε hd hε]
+  congr 1
+  funext i
+  field_simp [ne_of_gt ha, ne_of_gt hd]
+
+noncomputable def rootNewton (s y : ℝ) : ℝ := y * (3 - s * y ^ 2) / 2
+
+/-- Scaling can be moved to the initializer of the finite Newton polynomial. -/
+theorem rootNewton_iterate_scale (a s z : ℝ) (k : ℕ) :
+    (rootNewton s)^[k] (a * z) = a * (rootNewton (a ^ 2 * s))^[k] z := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [Function.iterate_succ_apply', ih, rootNewton]
+    ring
+
 end ExactAndPerturbation
 
 section ResidualObstruction

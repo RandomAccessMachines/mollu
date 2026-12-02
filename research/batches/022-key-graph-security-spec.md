@@ -1,9 +1,8 @@
 # Batch 022 frozen joint evaluation-key security boundary & lattice audit statement
 
 Frozen on 2026-12-02 against Mollu `6770a8a` and Lattigo v6.2.0.
-This batch closes the structural and concrete security gap (`SEC-01`, `SEC-05`–`SEC-07` in `research/assumptions.json`) by:
-1. Formally proving in Lean (`Mollu/KeyGraphSecurity.lean`) the exact boundary between acyclic forward-only evaluation-key transcripts (reducible to standard RLWE + IND-CPA) and cyclic/self-referential transcripts (requiring KDM/circular security); and
-2. Running a concrete, calibrated lattice-security audit of every realized Mollu `Q/P` parameter profile from Batches 001–018 against Bossuat et al. (FHE Security Guidelines, ePrint 2024/463) and Hou–Jiang (Ring-Aware Hybrid Decoding, ePrint 2026/366).
+
+The graph theorems keep their original Lean interfaces. They characterize obstructions to a strict topological order and compose assumed per-step bounds. Constructing the transcript hybrids and establishing those bounds remain open. The concrete work screens selected profiles under an ordinary-LWE model. The corrected inventory and external estimates supersede the historical screening conclusions. [Exposure correction](../reviews/batch-022-exposure-correction.md)
 
 ## Formal security-graph model (`Mollu.KeyGraphSecurity`)
 
@@ -14,16 +13,16 @@ Model an evaluation-key transcript as a finite list of switching banks (`KeyEdge
 
 ## Frozen theorem targets (`Mollu.KeyGraphSecurity`)
 
-1. `acyclic_hybrid_peeling`: Given any real-to-ideal sequence of hybrid distinguishing probabilities `prob : ℕ → ℝ` over a topological peeling of depth `k` where each step `j < k` changes distinguishing probability by at most `ε j` (`|prob j - prob (j + 1)| ≤ ε j`), prove `|prob 0 - prob k| ≤ ∑ j : Fin k, ε j`.
+1. `acyclic_hybrid_peeling` telescopes any sequence of `k` distinguishing probabilities with assumed step bounds `|prob j - prob (j + 1)| ≤ ε j` to obtain `|prob 0 - prob k| ≤ ∑ j : Fin k, ε j`. Instantiating the sequence with a topological peeling is a separate obligation.
 2. `cycle_forbids_topological_order`: If a directed key graph admits a nonempty directed cycle (`DirPath edges v v` with positive length), then `¬ ∃ rank : V → ℕ, IsTopoOrder edges rank`.
-3. `self_loop_forbids_topological_order` and `two_cycle_forbids_topological_order`: Corollaries proving that (a) any relinearization or Galois key (`s → s`) and (b) sparse-secret encapsulation (`dense → sparse → dense`) forbid forward-only peeling, isolating the exact KDM boundary.
+3. `self_loop_forbids_topological_order` and `two_cycle_forbids_topological_order` show that relinearization or Galois self-loops (`s → s`) and sparse-secret encapsulation (`dense → sparse → dense`) forbid this strict topological strategy.
 4. `postprocessing_advantage_le`: Any deterministic restriction/projection of a key transcript (such as Batch 017/018 consumer key-prefix capping) cannot increase the distinguishing advantage of any distinguisher class closed under precomposition (`|P(D (cap X)) - P(D (cap Y))| ≤ bound` whenever all distinguishers `D'` satisfy `|P(D' X) - P(D' Y)| ≤ bound`).
-5. `multi_basis_transcript_dominates`: Appending banks under an additional auxiliary basis `P'` increases total published sample rows (`totalRows (E ++ E') = totalRows E + totalRows E'`) and weakly increases the maximum active modulus bit-length (`maxModBits E ≤ maxModBits (E ++ E')`).
-6. `mollu_refresh_graph_has_cycles` and `forward_only_graph_acyclic`: Explicit finite witnesses contrasting Mollu's Batches 011–018 refresh key graph (dense + sparse keys, Galois/relin self-loops, dense↔sparse bridge) against a forward-only acyclic bridge (`src → dst`).
+5. `multi_basis_transcript_dominates` bounds the total number of rows and the maximum modulus bit length when appending a bank. This counts rows and gives no claim about sample independence.
+6. `mollu_refresh_graph_has_cycles` and `forward_only_graph_acyclic` give finite witnesses for the refresh bridge cycle and an acyclic forward-only bridge. The realized deployment inventory is recorded separately.
 
-## Concrete lattice audit contract (`experiments/lattice_security_audit.py`)
+## Corrected lattice screening contract
 
-- Implement a transparent, auditable Python estimator for primal uSVP (core-SVP under classical BDGL16 `0.292 β`, MATZOV-adjusted classical, and quantum `0.265 β`), dual attack, and sparse-secret hybrid/meet-in-the-middle decoding (for fixed Hamming weight `H`).
-- **Calibration check**: Reproduce the published Bossuat et al. (2024/463) Table 5.2 reference (`N = 32768`, uniform ternary secret, `σ = 3.19`, `log2(Q) = 868` → ~128-bit classical core-SVP) within stated tolerance, and document differences vs. full Sage `lattice-estimator`.
-- **Profile audit**: Audit every realized Mollu profile from Batches 001–018 (toy N=256/4096, Batch 002 894-bit QP dense & `H=192`, Batch 004/007/010 one-56 / two-42 / two-35, Batch 011–018 full-ring `N=32768` native/grouped/mixed, and the sparse encapsulation secret `H=32` at both `Q_0 P_0` and full `QP`).
-- **Falsification / disclosure gate**: Explicitly flag every profile falling below 128-bit classical security.
+- The local model compares primal uSVP, dual, and sparse-secret meet-in-the-middle cost estimates at checked feasible endpoints within its search budget.
+- The uniform-ternary Category 128 modulus ceilings from Bossuat et al. Table 5.2 supply a comparison reference. The local offset is a heuristic. [Published Table 5.2](https://cic.iacr.org/p/1/4/26/pdf#page=12)
+- Profiles tied to actual parameter products are separated from hypothetical and development profiles. Later refresh deployments have per-secret, per-bank exposure inventories, including capped derivation and aggregate error laws.
+- Pinned external estimates cover a bounded attack set on ordinary-LWE projections of the decision profiles. Ring-aware decoding, aggregate error modeling, and joint circular/KDM security remain open.

@@ -1,23 +1,18 @@
 # Next bounded research batches
 
-Batch 018 confirms the actual consumer maxima and exact two-cycle
-checkpoint equality on the same realized rings and key material.
-The verified demand-aware planner agrees with all 128 oracle
-schedules. Mixed saves 120 MiB against similarly capped native,
-below the 10% target. Shared CPU contention prevented a balanced
-timing campaign.
-[Decisions](decisions/batch-018.md) · [Continuation](continuation.md)
+Batch 023 binds the EvalMod scalar enclosure to the executed ratio
+and polynomial. The strict precision catalog remains empty. The
+normalized RMSNorm test rules out physical common scaling as an
+independent gain in the tested residual schedule. [Decisions](decisions/batch-023.md)
 
 ## Highest-value discriminating experiment
 
-Resolve the paired latency of capped mixed against capped native
-with the prepared four-arm balanced protocol in a confirmed CPU
-reservation. Preserve all contrasts and stop at the first eligible
-result. The answer decides whether to carry mixed Trace into
-later memory-traffic work as a latency candidate or a storage
-trade-off.
-[Balanced protocol](batches/018-balanced-key-prefix.md) ·
-[Reproduction](continuation.md)
+Change only CosDiscrete degree from 30 to 32 at the realized ratio
+of 256. Export the new polynomial from Go, compute the outward scalar
+enclosure on the same 33 wrap intervals, and count the extra level cost.
+The recorded edge witness gives a concrete failure case to retest.
+Keep the test in normalized scalar coordinates before attempting
+whole-refresh admission. [Continuation](continuation.md)
 
 ## Discovery tracks
 
@@ -26,7 +21,7 @@ trade-off.
 | Generalized secret-key basis | Keep implementation gated. The two exact graphs favor or tie the rewritten lazy baseline. The verification oracle must show a win with actual retained basis requirements and key costs before expanding this track. [Batch 013](constructions/secret-basis-and-shared-error.md#automorphic-secret-features) |
 | Shared-error precision | Both expensive operations survive the shared score contrast. Held-out client decisions improve over marginal bounds and tie the simplified baseline. Try a graph whose best direct contrast/CSE still requires a different feasible execution policy, with uniform primitive bounds. [Batch 014](constructions/shared-score.md) |
 | FHE-aware public weight coordinates | The pinned Prune Stories260K fixture lowers a held-out error proxy and preserves actual same-input first-block outputs. Work and key inventory are equal, numerical changes mixed, and identity remains default. Larger policy changes must preserve RoPE, persistent cache semantics and actual held-out CKKS gates. [Prune FHE](https://github.com/RandomAccessMachines/prune-fhe/tree/main/research) |
-| Native real refresh | Start with a real affine → activation → refresh → affine cut. Compare complex packing, standard refresh with CI conversion, native CI refresh, and only then compatible grouped switching. Match real payload and output error. One-branch obstructions do not apply to a scheme whose phase and message distributions are chosen on the real subring. [CI-CKKS](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) |
+| Native real refresh | Batch 019 provides stock CI-to-Standard-to-CI refresh and a packed Standard arm on the real affine cut. Native CI refresh remains open. Compare it before adding grouped switching. Match real payload and output error. One-branch obstructions do not apply to a scheme whose phase and message distributions are chosen on the real subring. [CI-CKKS](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) |
 | Ring degree × module rank | Retain all $f_j$ in $f(X)=\sum_jX^j f_j(X^r)$. The $r$-component product includes a wrap by $X^r$ and cross terms, so this is an extension module action. Check inverse and automorphism at small degree, then price entry/exit and keys against direct small-ring and full-ring prefill/decode. Security remains separate from equal $nr$. [HERMES](https://eprint.iacr.org/2023/1244) |
 | Numerator/denominator | For $d>0$ the RMSNorm of $n/d$ has denominator $\sqrt{\|n\|^2/h+\epsilon d^2}$. Count the eliminated reciprocal and all products, magnitudes and ciphertext lifetimes. The first gate is a single-head approximation with a public positive lower bound on $d$. Multiple unrelated head denominators and long residual paths can defeat the trade. |
 | Mixed-radix geometry | Start from the published 2-and-3 cyclotomic design. An exact small rectangular contraction should count padding, native row/column automorphisms, transforms and transitions into the chosen refresh. Apply a different security screen before comparing ring dimensions. [Mixed-radix bootstrapping](https://opencryptology.org/2026/853) |

@@ -24,7 +24,7 @@ rmsNorm (fun i => n i / d) ε i
 4. `projRmsNorm_perturbation_le`: Given public bounds `0 < d_min`, `d_min ≤ d`, `0 < ε`, `∀ i, |n i| ≤ B`, `∀ i, |δn i| ≤ η_n`, `|δd| ≤ η_d`, and `η_d < d_min`, letting `s_min = ε * (d_min - η_d)^2`, the perturbed projective RMSNorm satisfies an explicit closed-form worst-case uniform error bound in terms of `(B, d, ε, d_min, η_n, η_d)` — proving projective RMSNorm is conditionally Lipschitz without any `1/d` blowup when `d - η_d ≥ d_min - η_d > 0`.
 5. `residual_denom_degree_growth`: Formalize a projective arithmetic expression AST (`var`, `scale`, `addSameDenom`, `addCrossDenom`) tracking denominator multiplicative depth and degree:
    - `scale` and `addSameDenom` preserve denominator degree (`deg = 1`, depth `+0`).
-   - A balanced tree of depth `k` of cross-denominator additions produces denominator multiplicative depth `= k` and polynomial degree `= 2^k` (and a linear chain of `k` merges produces degree `k + 1` and depth `k`), formally establishing the multi-head / residual obstruction noted in `research/agenda.md`.
+   - A balanced tree of depth `k` of cross-denominator additions produces denominator multiplicative depth `= k` and polynomial degree `= 2^k` (and a linear chain of `k` merges produces degree `k + 1` and depth `k`), describing these two representations of the residual expression.
 
 ## Falsification and CPU experiment contract
 
@@ -36,3 +36,10 @@ rmsNorm (fun i => n i / d) ε i
   - Projective: form `mean(n^2) + ε * d^2` directly, then approximate `invSqrt` once and multiply by `n`.
   - Adversarial residual gate: add a second unrelated projective branch `(n_2, d_2)` via cross-multiplication `(d_2 n_1 + d_1 n_2, d_1 d_2)` before RMSNorm, and test a negative-denominator `d = -1.0` failure witness.
   Record consumed multiplicative levels, key switches, polynomial degree, and max absolute error against float64 RMSNorm.
+
+## Evidence scope after Batch 023
+
+The plaintext Chebyshev experiment searches selected degrees on a finite
+grid and assigns modeled level counts. It supplies no uniform bound,
+minimum degree across schedules, or executed Chebyshev circuit. The Go
+case executes Newton arithmetic separately. [Correction and follow-up](../decisions/batch-023.md)

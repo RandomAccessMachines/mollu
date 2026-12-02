@@ -59,9 +59,9 @@ theorem two_cycle_forbids_topological_order {V : Type*} (edges : List (KeyEdge V
   rw [← h12] at p₂
   exact DirPath.step h₁ p₂
 
-/-- Telescoping hybrid advantage inequality over `k` sequential steps.
-    When applied to an acyclic key-switching graph (`IsTopoOrder`), each step `j` peels one
-    rank layer under forward-only RLWE/IND-CPA. -/
+/-- Telescoping hybrid advantage inequality over `k` sequential steps with assumed
+    per-step bounds. Applying it to a key transcript requires separate hybrid games
+    and a justification of those bounds. -/
 theorem acyclic_hybrid_peeling (k : ℕ) (prob : ℕ → ℝ) (ε : Fin k → ℝ)
     (hstep : ∀ j : Fin k, |prob j.val - prob (j.val + 1)| ≤ ε j) :
     |prob 0 - prob k| ≤ ∑ j : Fin k, ε j := by
@@ -123,8 +123,9 @@ inductive RefreshKey
   | sparse
   deriving DecidableEq, Repr
 
-/-- Concrete Batches 011–018 native one-56 refresh transcript graph with Galois/relin
-    self-loops (`QP = 838` bits) and dense↔sparse bridge (`Q0*P0 = 96` bits vs `QP = 838` bits). -/
+/-- Representative native one-56 refresh graph with Galois/relin self-loops
+    and the dense↔sparse bridge. The cycle witness uses only the endpoints.
+    Deployment receipts give the realized row inventory. -/
 def molluRefreshGraph : List (KeyEdge RefreshKey) :=
   [ ⟨.dense, .dense, 838, 323⟩,   -- Galois & relin keys under dense secret (native one-56)
     ⟨.dense, .sparse, 96, 1⟩,     -- Dense-to-sparse encapsulation at Q0*P0 (40 + 56 = 96 bits)

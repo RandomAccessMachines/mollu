@@ -1,5 +1,9 @@
 # Independent Review and Cryptanalysis of Batches 019–022
 
+This review records the original Batch 019–022 disposition. The
+[Batch 023 correction](../decisions/batch-023.md) supersedes the affected
+timing, precision, and security interpretations.
+
 Reviewed against Mollu `6770a8a` + Batches 019–022 working changes using two separate
 read-only review contexts (adversarial cryptanalysis under `fhe-cryptanalysis` and
 independent mathematical/experimental review under `fhe-independent-review`).

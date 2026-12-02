@@ -34,4 +34,4 @@ Let `mulXh f` denote multiplication by `X^h` in `R` (the algebraic square root o
   2. Conjugate-Invariant CKKS (`ring.ConjugateInvariant`, `LogN_CI = LogN - 1`, same `S` real slots!) with Lattigo `DomainSwitcher` (`RealToComplex` / `ComplexToReal`) wrapping a single ciphertext refresh;
   3. Amortized two-ciphertext CI refresh via Lattigo `EvaluateConjugateInvariant` packing two CI ciphertexts into one standard refresh.
 - **Success / falsification gate**:
-  Report exact real-slot max error, ciphertext bytes, evaluation-key bytes, consumed levels, and wall-clock work per real ciphertext. Explicitly check whether single-ciphertext `DomainSwitcher` conversion overhead erases CI's half-ring savings while two-ciphertext `EvaluateConjugateInvariant` amortizes refresh across two real ciphertexts.
+  Report exact real-slot max error, ciphertext bytes, evaluation-key bytes, consumed levels, and wall-clock work per real ciphertext. Treat one-shot timings as exploratory. Native CI refresh and matched-security performance remain open.

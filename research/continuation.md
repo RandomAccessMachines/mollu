@@ -1,4 +1,18 @@
-# Resume Mollu after Batch 018
+# Resume Mollu after Batch 023
+
+The pinned ratio-256 EvalMod scalar profile has an outward-enclosed
+error over its declared wraps and a lower witness above `0.001507`
+at the outer wrap. Record a fresh Go manifest for degree 32 at
+the same ratio, re-enclose the same domain, and account for the
+level cost. Use the witness to assess the approximation before
+attempting uniform complex precision or a tail certificate.
+The certified catalog is empty. The external screening data
+leave joint key security unresolved. Folded Newton scaling used
+one less level than physical scaling in the tested projective
+residual computation. [Batch 023 decisions](decisions/batch-023.md)
+
+## Deferred Batch 018 resource experiment
+
 
 The full-ring audit confirmed the native-24129 restriction
 and actual caller maxima across both cycles. All paired
@@ -28,7 +42,7 @@ windows and the three-start budget is spent. The 128-schedule oracle
 rules out a 10% payload improvement at these full prefixes.
 [Decisions](decisions/batch-016.md) · [Independent review](reviews/batch-016-independent.md)
 
-## Next decisive experiment
+### Reproduce the frozen four-arm protocol
 
 Run the frozen four-arm comparison in a confirmed cooperative
 window. Zero started attempts were used in Batch 018. The

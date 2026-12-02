@@ -3,10 +3,6 @@ package refresh
 import (
 	"math"
 	"testing"
-
-	"github.com/tuneinsight/lattigo/v6/core/rlwe"
-	"github.com/tuneinsight/lattigo/v6/ring"
-	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
 )
 
 // TestProjectiveRMSNormCKKS compares encrypted CKKS evaluation of RMSNorm(n / d; eps) on
@@ -20,147 +16,16 @@ import (
 //     (d2*n1 + d1*n2, d1*d2), measuring extra level consumption and wider S range.
 //   - Negative-d falsifier: d = -1.25 flips sign in projective RMSNorm as proved in Lean.
 func TestProjectiveRMSNormCKKS(t *testing.T) {
-	const h = 8
+	const h = rmsSlots
 	const eps = 0.05
 	n1 := []float64{0.45, -0.30, 0.60, -0.15, 0.25, -0.50, 0.35, -0.20}
 	d1 := 1.25
 
-	// Deep enough leveled CKKS chain (no bootstrap needed to compare exact level consumption).
-	logQ := make([]int, 26)
-	logQ[0] = 55
-	for i := 1; i < len(logQ); i++ {
-		logQ[i] = 40
-	}
-	params, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
-		LogN:            11,
-		LogQ:            logQ,
-		LogP:            []int{61, 61},
-		LogDefaultScale: 40,
-		RingType:        ring.Standard,
-		Xs:              ring.Ternary{H: 64},
-	})
-	if err != nil {
-		t.Fatalf("ckks params: %v", err)
-	}
-	kgen := rlwe.NewKeyGenerator(params)
-	sk := kgen.GenSecretKeyNew()
-	rlk := kgen.GenRelinearizationKeyNew(sk)
-	galEls := []uint64{
-		params.GaloisElement(1),
-		params.GaloisElement(2),
-		params.GaloisElement(4),
-	}
-	gks := kgen.GenGaloisKeysNew(galEls, sk)
-	evk := rlwe.NewMemEvaluationKeySet(rlk, gks...)
-	eval := ckks.NewEvaluator(params, evk)
-	enc := ckks.NewEncoder(params)
-	encryptor := rlwe.NewEncryptor(params, sk)
-	decryptor := rlwe.NewDecryptor(params, sk)
-
-	encryptVec := func(vals []float64) *rlwe.Ciphertext {
-		buf := make([]float64, params.MaxSlots())
-		// Replicate across blocks of h so cyclic shifts 1,2,4 sum cleanly over h=8
-		for i := 0; i < len(buf); i++ {
-			buf[i] = vals[i%h]
-		}
-		pt := ckks.NewPlaintext(params, params.MaxLevel())
-		if err := enc.Encode(buf, pt); err != nil {
-			t.Fatalf("encode: %v", err)
-		}
-		ct, err := encryptor.EncryptNew(pt)
-		if err != nil {
-			t.Fatalf("encrypt: %v", err)
-		}
-		return ct
-	}
-	encryptScalar := func(v float64) *rlwe.Ciphertext {
-		s := make([]float64, h)
-		for i := range s {
-			s[i] = v
-		}
-		return encryptVec(s)
-	}
-	decodeHead := func(ct *rlwe.Ciphertext) []float64 {
-		out := make([]float64, params.MaxSlots())
-		if err := enc.Decode(decryptor.DecryptNew(ct), out); err != nil {
-			t.Fatalf("decode: %v", err)
-		}
-		return out[:h]
-	}
-
-	mulRescale := func(a, b *rlwe.Ciphertext) *rlwe.Ciphertext {
-		res, err := eval.MulRelinNew(a, b)
-		if err != nil {
-			t.Fatalf("mulRelin: %v", err)
-		}
-		if err := eval.Rescale(res, res); err != nil {
-			t.Fatalf("rescale: %v", err)
-		}
-		return res
-	}
-	mulConstRescale := func(a *rlwe.Ciphertext, c float64) *rlwe.Ciphertext {
-		res, err := eval.MulNew(a, c)
-		if err != nil {
-			t.Fatalf("mulConst: %v", err)
-		}
-		if err := eval.Rescale(res, res); err != nil {
-			t.Fatalf("rescaleConst: %v", err)
-		}
-		return res
-	}
-	meanSq := func(v *rlwe.Ciphertext) *rlwe.Ciphertext {
-		sq := mulRescale(v, v)
-		acc := sq.CopyNew()
-		for _, rot := range []int{1, 2, 4} {
-			r, err := eval.RotateNew(acc, rot)
-			if err != nil {
-				t.Fatalf("rotate %d: %v", rot, err)
-			}
-			if err := eval.Add(acc, r, acc); err != nil {
-				t.Fatalf("add rot: %v", err)
-			}
-		}
-		return mulConstRescale(acc, 1.0/float64(h))
-	}
-
-	// Encrypted Newton-Raphson for 1/d: y_{k+1} = y_k * (2 - d * y_k)
-	newtonInv := func(d *rlwe.Ciphertext, y0 float64, iters int) *rlwe.Ciphertext {
-		y := encryptScalar(y0)
-		for i := 0; i < iters; i++ {
-			dy := mulRescale(d, y)
-			// 2 - dy
-			negDy, err := eval.MulNew(dy, -1.0)
-			if err != nil {
-				t.Fatalf("neg: %v", err)
-			}
-			twoMinus, err := eval.AddNew(negDy, 2.0)
-			if err != nil {
-				t.Fatalf("add2: %v", err)
-			}
-			y = mulRescale(y, twoMinus)
-		}
-		return y
-	}
-
-	// Encrypted Newton-Raphson for 1/sqrt(S): y_{k+1} = 0.5 * y_k * (3 - S * y_k^2)
-	newtonInvSqrt := func(s *rlwe.Ciphertext, y0 float64, iters int) *rlwe.Ciphertext {
-		y := encryptScalar(y0)
-		for i := 0; i < iters; i++ {
-			y2 := mulRescale(y, y)
-			sy2 := mulRescale(s, y2)
-			negSy2, err := eval.MulNew(sy2, -1.0)
-			if err != nil {
-				t.Fatalf("neg: %v", err)
-			}
-			threeMinus, err := eval.AddNew(negSy2, 3.0)
-			if err != nil {
-				t.Fatalf("add3: %v", err)
-			}
-			halfY := mulConstRescale(y, 0.5)
-			y = mulRescale(halfY, threeMinus)
-		}
-		return y
-	}
+	fixture := newRMSFixture(t, 26)
+	eval := fixture.eval
+	encryptVec, encryptScalar, decodeHead := fixture.encryptVec, fixture.encryptScalar, fixture.decodeHead
+	mulRescale, mulConstRescale, meanSq := fixture.mul, fixture.scalarRescale, fixture.meanSquare
+	newtonInv, newtonInvSqrt := fixture.inv, fixture.invRoot
 
 	idealRMSNorm := func(x []float64) []float64 {
 		ms := 0.0
@@ -176,13 +41,8 @@ func TestProjectiveRMSNormCKKS(t *testing.T) {
 		return out
 	}
 	maxErr := func(a, b []float64) float64 {
-		m := 0.0
-		for i := range a {
-			if d := math.Abs(a[i] - b[i]); d > m {
-				m = d
-			}
-		}
-		return m
+		d, err := realSlotMaxError(a, b)
+		return must(t, d, err)
 	}
 
 	// ---- 1. Baseline explicit reciprocal + RMSNorm ----
@@ -190,14 +50,14 @@ func TestProjectiveRMSNormCKKS(t *testing.T) {
 	ctD1 := encryptScalar(d1)
 	startLvl := ctN1.Level()
 
-	ctInvD := newtonInv(ctD1, 0.8, 3)         // 6 levels
-	ctX := mulRescale(ctN1, ctInvD)           // +1 level
-	ctMeanX2 := meanSq(ctX)                   // +2 levels
+	ctInvD := newtonInv(ctD1, 0.8, 3) // 6 levels
+	ctX := mulRescale(ctN1, ctInvD)   // +1 level
+	ctMeanX2 := meanSq(ctX)           // +2 levels
 	ctSx, err := eval.AddNew(ctMeanX2, eps)
 	if err != nil {
 		t.Fatalf("add eps: %v", err)
 	}
-	ctInvSqrtX := newtonInvSqrt(ctSx, 2.0, 4) // +12 levels (Wait: check depth!)
+	ctInvSqrtX := newtonInvSqrt(ctSx, 2.0, 4)
 	ctOutBase := mulRescale(ctX, ctInvSqrtX)
 	baseDepth := startLvl - ctOutBase.Level()
 	gotBase := decodeHead(ctOutBase)
@@ -270,7 +130,8 @@ func TestProjectiveRMSNormCKKS(t *testing.T) {
 	ctMeanNeg := meanSq(ctNneg)
 	ctDnegSq := mulRescale(ctDneg, ctDneg)
 	ctEpsDnegSq := mulConstRescale(ctDnegSq, eps)
-	ctSneg, _ := eval.AddNew(ctMeanNeg, ctEpsDnegSq)
+	ctSneg, err := eval.AddNew(ctMeanNeg, ctEpsDnegSq)
+	ctSneg = must(t, ctSneg, err)
 	ctInvSqrtNeg := newtonInvSqrt(ctSneg, 1.5, 4)
 	ctOutNeg := mulRescale(ctNneg, ctInvSqrtNeg)
 	gotNeg := decodeHead(ctOutNeg)
@@ -310,7 +171,8 @@ func TestProjectiveRMSNormCKKS(t *testing.T) {
 	ctMeanTiny := meanSq(ctNtiny)
 	ctDlowSq := mulRescale(ctDlow, ctDlow)
 	ctEpsDlowSq := mulConstRescale(ctDlowSq, eps)
-	ctSlow, _ := eval.AddNew(ctMeanTiny, ctEpsDlowSq)
+	ctSlow, err := eval.AddNew(ctMeanTiny, ctEpsDlowSq)
+	ctSlow = must(t, ctSlow, err)
 	ctInvSqrtLow := newtonInvSqrt(ctSlow, 1.5, 4)
 	gotLow := decodeHead(mulRescale(ctNtiny, ctInvSqrtLow))
 	xLowIdeal := make([]float64, h)

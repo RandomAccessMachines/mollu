@@ -1,0 +1,142 @@
+{
+  "admission_rejections": {
+    "archive/diagnostic-tail-rejection": {
+      "conditional-logN11-K16-deg30": [
+        "failure_budget"
+      ]
+    },
+    "archive/relaxed-diagnostic-only": {},
+    "realized/strict-per-refresh": {
+      "batch-021-logn11-ratio8": [
+        "error_bound",
+        "failure_budget",
+        "evidence_class"
+      ],
+      "conditional-logN11-K16-deg30": [
+        "input_domain",
+        "failure_budget",
+        "evidence_class"
+      ]
+    }
+  },
+  "archived_diagnostic": {
+    "assumptions": "conditional wrap summands plus 19 unverified per-level event bounds",
+    "fails_2e_neg40": true,
+    "failure_scope": "archived single modeled refresh; wrap plus 19 assumed per-level events",
+    "original_model_rho": "1/32768",
+    "original_tail_value_rational": "6168116268276439/5000000000000000000",
+    "sha256": "d74b93e3279c61780cfb6d3f6351710835fbd7f7d8bfa9caa6afc93f33e84443",
+    "status": "unsupported as a bound for the realized pipeline"
+  },
+  "certified_backend_modes": [],
+  "lean_replay_cases": [
+    {
+      "errorBudget": 200000000,
+      "minLevel": 2,
+      "modes": [],
+      "name": "realized/strict-per-refresh"
+    },
+    {
+      "errorBudget": 200000000,
+      "minLevel": 2,
+      "modes": [],
+      "name": "archive/diagnostic-tail-rejection"
+    },
+    {
+      "errorBudget": 200000000,
+      "minLevel": 2,
+      "modes": [
+        {
+          "errorUnits": 5839228,
+          "level": 3,
+          "medianNs": 140000000,
+          "name": "conditional-logN11-K16-deg30"
+        }
+      ],
+      "name": "archive/relaxed-diagnostic-only"
+    }
+  ],
+  "lean_verified_selections": [
+    {
+      "case": "realized/strict-per-refresh",
+      "selected": null
+    },
+    {
+      "case": "archive/diagnostic-tail-rejection",
+      "selected": null
+    },
+    {
+      "case": "archive/relaxed-diagnostic-only",
+      "selected": "conditional-logN11-K16-deg30"
+    }
+  ],
+  "numerics": {
+    "arithmetic": "Python standard-library exact rationals and outward dyadic intervals",
+    "external_numerical_library": null
+  },
+  "profile_identity": {
+    "body_sha256": "c933043e936ca93d741681c904680eb46929d1d0a9a5259c9ceca93dd0519095",
+    "file_sha256": "64e7091add30a36f1a755f0d3057c676a81f2d9f86ccfdaf5fbfb36b9ee44fb3",
+    "schema": "mollu-ckks-precision-profile/v1",
+    "source_files_sha256": {
+      "certified_precision_profile_test.go": "eb1ff6410c2e82806114323fabcd7365900d5d39a76384d87e6fa7477bfa6305",
+      "certified_precision_test.go": "7cf3657f485e9c2e43e6fef8c3385923639190424dbdadb42bfe1e8bb1cf585f",
+      "go.mod": "e3a482bf36a5378172b4275064deb038a2e3d3f9ed7cd5289e4aa3e5946e8899",
+      "go.sum": "ba0b56d4f4d13fd01648402ad271b0c27a6722830ca2f652fcd94e4cfdcb508d"
+    },
+    "source_revision": "32726dc24c1d9084375489f883c11f2131a2688b"
+  },
+  "realized_log_message_ratio": 8,
+  "scalar_polynomial_enclosure": {
+    "cells_per_wrap_interval": 128,
+    "composition_derivatives": [
+      {
+        "amplitude_upper": "1140086169441780928367479025874209333115426755141/1461501637330902918203684832716283019655932542976",
+        "d1_upper": "6365719882621797412316315545073506118917068170045/1461501637330902918203684832716283019655932542976",
+        "d2_upper": "1321247240985341607502953004044250297785584297479/365375409332725729550921208179070754913983135744"
+      },
+      {
+        "amplitude_upper": "106950231027238355240057120008662841925663097041/182687704666362864775460604089535377456991567872",
+        "d1_upper": "4965761933713443532874570055400705802654019408205/365375409332725729550921208179070754913983135744",
+        "d2_upper": "63698501949621092431599900949126838036962848596643/730750818665451459101842416358141509827966271488"
+      },
+      {
+        "amplitude_upper": "104684075076895060909436641391120221570179994401/365375409332725729550921208179070754913983135744",
+        "d1_upper": "5814177664630813016030769307527779145965198757825/182687704666362864775460604089535377456991567872",
+        "d2_upper": "1378149061072004146825223622629268801295119775458987/1461501637330902918203684832716283019655932542976"
+      },
+      {
+        "amplitude_upper": "9532906947010458135923700986703496668846556087/1461501637330902918203684832716283019655932542976",
+        "d1_upper": "26653214008733917525157237400871235545493707487649/730750818665451459101842416358141509827966271488",
+        "d2_upper": "3750361041986612450374842791683754910013806619414069/730750818665451459101842416358141509827966271488"
+      }
+    ],
+    "coordinates": "ideal real wrapped coefficients",
+    "fixed_point_bits": 160,
+    "grid_residual_upper_rational": "2202491437194918503612121878346569589949095979/1461501637330902918203684832716283019655932542976",
+    "grid_residual_witness": {
+      "fractional_coordinate": "38685626227663735544078335/9903520314283042199192993792",
+      "lower_rational": "1101245718597459251806060939173284794974271865/730750818665451459101842416358141509827966271488",
+      "wrap": -16
+    },
+    "ideal_vs_fractional_coordinate_upper_units": 1509790772,
+    "interpolation_cushion_upper_rational": "3497072015695231183034088199626321307928571/1461501637330902918203684832716283019655932542976",
+    "polynomial_vs_sine_upper_rational": "1102994254605306867397577983273097955628512275/730750818665451459101842416358141509827966271488",
+    "polynomial_vs_sine_upper_units": 1509398590,
+    "residual_d2_upper_rational": "7509904969585615871843744370301097209296749244175145/1461501637330902918203684832716283019655932542976",
+    "rho_rational": "38685626227663735544078335/9903520314283042199192993792",
+    "scope": "ideal real scalar; exact exported coefficients and constants; conditioned on the wrap domain",
+    "sine_truncation_upper_rational": "573175867080508212034103659985511544603623/1461501637330902918203684832716283019655932542976",
+    "wrap_indices_inclusive": [
+      -16,
+      16
+    ]
+  },
+  "schema": "mollu-evalmod-audit/v1",
+  "units_per_coordinate": 1000000000000,
+  "unresolved": [
+    "coefficient/noise support of the realized wrap domain",
+    "joint wrap and CKKS stage failure probability",
+    "uniform complex CKKS output error including operator/rounding errors"
+  ]
+}

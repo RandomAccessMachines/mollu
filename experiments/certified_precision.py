@@ -1,325 +1,546 @@
-"""Construct and audit conditional-tail analytical precision bounds for Batch 021 (NUM-03).
+"""Analyze the realized scalar EvalMod profile and gate precision requests.
 
-Fixes all blocking review findings:
-- Numerically computes the actual CosDiscrete + double-angle EvalMod polynomial
-  approximation error over integer-centered intervals [-K - rho, K + rho] with an
-  explicit Bernstein derivative grid cushion (zero hardcoded 1e-10 constants).
-- Enforces Lattigo v6.2.0's feasibility constraint `Mod1Degree >= 2 * (K - 1)` and
-  explicitly records the falsified `K=25, deg=30` counterexample.
-- Uses true l_inf row-sum operator norms (`sqrt(S)` per unitary DFT factor, `S` across
-  CtS*StC) matching `Mollu.RefreshModel.rowBound`, true dense secret weight `H` in
-  dense-key stages, and the shifted Hoeffding wrapping bound `K - 0.5 - rho`.
-
-Scope caveat: This supplies a conditional analytical model bridged into Lean
-`Mollu.Precision.select`, NOT an end-to-end Go-refined or IND-CPA^D security certificate.
+The polynomial enclosure covers ideal real arithmetic with the exported binary
+constants. CKKS operation noise and the joint wrap/stage failure law are separate
+premises. The operational certified catalog stays empty.
 """
 
 import argparse
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
 import json
-import math
-from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+from math import factorial
 from pathlib import Path
-import numpy as np
 
-UNITS_PER_SLOT = 10**12
+from experiments.execution_provenance import digest_json, is_digest, sha256, strict_json
 
 
-def compute_cos_evalmod_poly_err(k_bound: int, degree: int, double_angle: int, rho: float) -> dict:
-    """Numerically compute uniform error of a degree-`degree` CosDiscrete-style polynomial
-    plus `double_angle` squarings approximating sin(2*pi*x)/(2*pi) on union_{|k|<=K} [k-rho, k+rho].
-    """
-    scale_r = 2.0 ** double_angle
-    # Fit cos(2*pi*(x - 0.25) / 2^r) on [-K, K] via Chebyshev least-squares over integer-centered
-    # subintervals (mirroring Lattigo's CosDiscrete domain).
-    sample_pts = []
-    for k in range(-k_bound, k_bound + 1):
-        for offset in (-rho, -0.5 * rho, 0.0, 0.5 * rho, rho):
-            sample_pts.append(k + offset)
-    xs = np.array(sample_pts, dtype=np.float64)
-    ys = np.cos(2.0 * np.pi * (xs - 0.25) / scale_r)
-    poly = np.polynomial.Chebyshev.fit(xs, ys, degree, domain=[-k_bound - rho, k_bound + rho])
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST_PATH = ROOT / "benchmarks/batch-021-realized-profile.json"
+AMD64_MANIFEST_PATH = ROOT / "benchmarks/batch-021-realized-profile-linux-amd64.json"
+ARCHIVE_PATH = ROOT / "benchmarks/batch-021-certified-precision.json"
+AUDIT_BASELINE = "32726dc24c1d9084375489f883c11f2131a2688b"
+SCHEMA = "mollu-ckks-precision-profile/v1"
+PROFILE_ID = "batch-021-logn11-ratio8"
+# The reviewed Go-path profile digest is an independent input to admission.
+PROFILE_DIGEST = "9a0a4a665a71e930fef8e00a46efe42dbc50a187dd8ac53d406e6ec4308565d9"
+PINNED_PROFILE_DIGESTS = {
+    MANIFEST_PATH: PROFILE_DIGEST,
+    AMD64_MANIFEST_PATH: "c933043e936ca93d741681c904680eb46929d1d0a9a5259c9ceca93dd0519095",
+}
+PROFILE_SOURCES = frozenset({"certified_precision_test.go", "certified_precision_profile_test.go", "go.mod", "go.sum"})
+UNITS_PER_COORDINATE = 10**12
+FIXED_BITS = 160
+FIXED_UNIT = 1 << FIXED_BITS
+GRID_CELLS = 128
+TAIL_BUDGET = Fraction(1, 1 << 40)
+REAL_DOMAIN = "ideal real wrapped coefficients"
+COMPLEX_DOMAIN = "complex CKKS slots"
 
-    # Evaluate on dense grid across every admissible interval [k - rho, k + rho]
-    per_interval_pts = 2001
-    offsets = np.linspace(-rho, rho, per_interval_pts)
-    grid = np.concatenate([k + offsets for k in range(-k_bound, k_bound + 1)])
-    p_grid = poly(grid)
-    val = p_grid.copy()
-    for _ in range(double_angle):
-        val = 2.0 * val * val - 1.0
-    approx = val / (2.0 * np.pi)
-    target = np.sin(2.0 * np.pi * grid) / (2.0 * np.pi)
-    grid_max_err = float(np.max(np.abs(approx - target)))
 
-    # Exact analytical second-derivative cushion (linear interpolation bound h^2 / 8 * sup |e''|):
-    # Using |T_k(u)| <= 1 on [-1, 1], sum(|c_k|) is an exact global upper bound on poly.deriv(1) and poly.deriv(2).
-    step = (2.0 * rho) / (per_interval_pts - 1) if rho > 0 else 0.0
-    dp1 = poly.deriv(1)
-    dp2 = poly.deriv(2)
-    m1 = float(np.sum(np.abs(dp1.coef)))
-    m2 = float(np.sum(np.abs(dp2.coef)))
-    # By MVT, |poly(x)| <= max_grid(|poly|) + (step / 2) * m1 on every grid subinterval.
-    y_bound = float(np.max(np.abs(p_grid))) + 0.5 * step * m1
-    m_deg = 1 << double_angle
-    t_poly = np.polynomial.Chebyshev([0.0] * m_deg + [1.0])
-    t_pow = t_poly.convert(kind=np.polynomial.Polynomial)
-    t1_pow = t_pow.deriv(1)
-    t2_pow = t_pow.deriv(2)
-    tm1_bound = float(np.sum(np.abs(t1_pow.coef) * (y_bound ** np.arange(len(t1_pow.coef)))))
-    tm2_bound = float(np.sum(np.abs(t2_pow.coef) * (y_bound ** np.arange(len(t2_pow.coef)))))
-    # Second derivative of e(x) = T_m(poly(x))/(2*pi) - sin(2*pi*x)/(2*pi):
-    d2_bound = (tm1_bound * m2 + tm2_bound * (m1 ** 2)) / (2.0 * np.pi) + 2.0 * np.pi
-    cushion = 0.125 * (step ** 2) * d2_bound
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def rational(value):
+    """Read canonical, exact RatString values from the backend."""
+    require(isinstance(value, str), "expected an exact rational string")
+    number = Fraction(value)
+    require(str(number) == value, "noncanonical rational")
+    return number
+
+
+def ceil(value):
+    return -(-value.numerator // value.denominator)
+
+
+def round_positive(value):
+    return (value + Fraction(1, 2)) // 1
+
+
+def profile_digest(document, expected_digest):
+    require(document["schema"] == SCHEMA, "unsupported precision manifest schema")
+    require(document["source_revision"] == AUDIT_BASELINE, "unexpected profile audit baseline")
+    digest = digest_json(document["body"])
+    require(document["body_sha256"] == digest, "precision manifest content hash mismatch")
+    require(digest == expected_digest, "stale or unreviewed precision manifest")
+    return digest
+
+
+def check_profile_sources(document):
+    sources = document["source_files_sha256"]
+    require(set(sources) == PROFILE_SOURCES, "incomplete precision manifest source inventory")
+    for name, digest in sources.items():
+        source = ROOT / "experiments/ckks" / name
+        require(is_digest(digest) and sha256(source.read_bytes()) == digest,
+                f"stale precision profile source {name}")
+
+
+def check_profile(body):
+    """Cross-check the level-zero CosDiscrete convention of this experiment."""
+    require(body["backend"] == "lattigo/v6.2.0" and body["profile_id"] == PROFILE_ID,
+            "incompatible precision backend profile")
+    log_n, log_slots = body["log_n"], body["log_slots"]
+    require(type(log_n) is int and type(log_slots) is int and 0 <= log_slots < log_n <= 16,
+            "incompatible ring and slots")
+    require(body["input_level"] == 0, "unsupported input level")
+    for prefix in ("residual", "bootstrap"):
+        moduli = body[f"{prefix}_q"] + body[f"{prefix}_p"]
+        require(body[f"{prefix}_q"] and body[f"{prefix}_p"] and
+                all(type(p) is int and p > 2 and p % (2 << log_n) == 1 for p in moduli)
+                and len(set(moduli)) == len(moduli), f"incompatible {prefix} RNS basis")
+    residual = body["residual_q"]
+    require(body["bootstrap_q"][:len(residual)] == residual, "incorrect residual Q prefix")
+
+    evm = body["evalmod"]
+    require(type(evm["log_message_ratio"]) is int and evm["log_message_ratio"] == 8,
+            "unexpected LogMessageRatio")
+    require(evm["basis"] == "chebyshev" and evm["inverse_degree"] == 0,
+            "unsupported EvalMod circuit")
+    ratio = 1 << evm["log_message_ratio"]
+    k_bound = evm["k"]
+    double_angle = evm["double_angle"]
+    require(type(k_bound) is int and 1 <= k_bound <= 32 and
+            type(double_angle) is int and 0 <= double_angle <= 6, "unsupported scalar shape")
+    require(list(map(rational, evm["interval"])) ==
+            [-Fraction(k_bound, 1 << double_angle), Fraction(k_bound, 1 << double_angle)],
+            "incorrect Chebyshev interval")
+    offset = rational(evm["chebyshev_offset"])
+    require(offset == -Fraction(1, 4 * k_bound), "incorrect EvalMod argument offset")
+    coefficients = tuple(map(rational, evm["coefficients_real"]))
+    imag = tuple(map(rational, evm["coefficients_imag"]))
+    require(2 * (k_bound - 1) <= len(coefficients) - 1 == evm["executed_degree"] <= evm["declared_degree"] <= 64
+            and len(imag) == len(coefficients) and not any(imag) and not any(coefficients[1::2]),
+            "unsupported executed coefficient structure")
+
+    q0 = residual[0]
+    input_scale = rational(body["input_scale"])
+    scaled = rational(body["scale_down_scale"])
+    raise_scale = rational(body["mod_raise_scale"])
+    mod1_scale = rational(evm["input_scale_for_mod1"])
+    output_scale = rational(body["output_scale"])
+    require(min(input_scale, scaled, raise_scale, mod1_scale, output_scale) > 0,
+            "nonpositive realized scale")
+    require(rational(body["input_q0_over_scale"]) == q0 / input_scale,
+            "incorrect pre-ScaleDown modulus-to-scale ratio")
+    require(scaled == input_scale * round_positive(Fraction(q0, ratio) / input_scale),
+            "ScaleDown scale differs from the explicit message ratio")
+    scalar = body["mod_raise_scalar"]
+    require(type(scalar) is int and scalar > 0 and
+            scalar == max(1, round_positive(mod1_scale / (ratio * scaled))),
+            "incorrect ModRaise scale multiplier")
+    require(raise_scale == max(scaled, mod1_scale / ratio), "incorrect ModRaise scale")
+    require(0 <= body["output_level"] < len(residual), "invalid residual output level")
+
+    # A pinned binary64 constant is read as the exact rational it represents.
+    # These checks establish relationships between the constants, not accuracy
+    # of the arithmetic which implements the CKKS stages.
+    q_diff, q_div = rational(evm["q_diff"]), rational(evm["q_div"])
+    q_rounded = int(float(q0))
+    log2_floor = q_rounded.bit_length() - 1
+    nearest_q = 1 << (log2_floor + (q_rounded**2 >= 1 << (2 * log2_floor + 1)))
+    require(q_diff == Fraction(q_rounded, nearest_q)
+            and q_div == min(1, mod1_scale / nearest_q), "incorrect QDiff or qDiv")
+    cts_multiplier = rational(body["cts_multiplier"])
+    stc_multiplier = rational(body["stc_multiplier"])
+    require(cts_multiplier == Fraction(float(q_div) / (k_bound * float(q_diff))),
+            "incorrect CtS normalization multiplier")
+    require(stc_multiplier == output_scale * ratio / mod1_scale, "incorrect StC restoration multiplier")
+    stages = body["stages"]
+    dft = body["dft"]
+    cts_level = dft["cts"]["level_q"] - len(dft["cts"]["factorization_levels"])
+    eval_level = cts_level - evm["executed_degree"].bit_length() - double_angle
+    stc_level = dft["stc"]["level_q"] - len(dft["stc"]["factorization_levels"])
+    require(dft["cts"]["level_q"] == len(body["bootstrap_q"]) - 1 and dft["stc"]["level_q"] == eval_level
+            and stc_level == body["output_level"] and body["repacked_decode_log_slots"] == log_slots + 1
+            and rational(dft["cts"]["scaling"]) == cts_multiplier
+            and rational(dft["stc"]["scaling"]) == stc_multiplier, "incorrect DFT or EvalMod stage parameters")
+    for stage, level, scale in (
+        ("scale_down", 0, scaled), ("mod_raise", len(body["bootstrap_q"]) - 1, raise_scale),
+        ("coeffs_to_slots", cts_level, rational(body["cts_scale"])), ("eval_mod", eval_level, output_scale),
+        ("slots_to_coeffs", stc_level, output_scale), ("bootstrap", body["output_level"], output_scale),
+    ):
+        require(stages[stage] == {"level": level, "log_slots": log_slots, "scale": str(scale)},
+                f"incorrect observed {stage} stage contract")
+
+    contract = body["input_contract"]
+    require(contract["coordinate_system"] == COMPLEX_DOMAIN, "unexpected input coordinate system")
+    slot_max = rational(contract["max_complex_slot_magnitude"])
+    coefficient_max = rational(contract["ideal_coefficient_magnitude_bound"])
+    require(slot_max > 0 and coefficient_max >= slot_max, "unsupported ideal input domain")
+    message_factor = rational(body["coefficient_message_factor"])
+    wrap_factor = rational(body["coefficient_wrap_factor"])
+    lift = scalar * k_bound * cts_multiplier / mod1_scale
+    require(message_factor == scaled * lift and wrap_factor == q0 * lift,
+            "incorrect normalized coefficient factors")
+    rho = coefficient_max * abs(message_factor) + k_bound * abs(wrap_factor - 1)
+    require(0 < rho < Fraction(1, 2), "input is outside the declared analytic wrap domain")
+
+    constants = tuple(map(rational, evm["double_angle_constants"]))
+    require(len(constants) == double_angle, "incorrect double-angle constant count")
+    last = rational(evm["sqrt_2pi"])
+    require(last > 0, "nonpositive double-angle root")
+    for constant in constants:
+        require(constant == Fraction(float(last) * float(last)), "changed double-angle recurrence")
+        last = constant
+    return rho, coefficients, constants, k_bound, offset, q_diff
+
+
+def load_manifest(path=MANIFEST_PATH, expected_digest=None):
+    pinned = PINNED_PROFILE_DIGESTS.get(path.resolve())
+    if expected_digest is None:
+        expected_digest = pinned or PROFILE_DIGEST
+    require(is_digest(expected_digest), "invalid expected precision profile digest")
+    require(pinned is None or expected_digest == pinned,
+            "the reviewed precision manifest requires its pinned digest")
+    raw = path.read_bytes()
+    document = strict_json(raw)
+    digest = profile_digest(document, expected_digest)
+    check_profile_sources(document)
+    check_profile(document["body"])
+    return document, {"body_sha256": digest, "file_sha256": sha256(raw),
+                      "source_revision": document["source_revision"], "schema": document["schema"],
+                      "source_files_sha256": document["source_files_sha256"]}
+
+
+# Fixed-point intervals. Pair entries are integer multiples of 2^-FIXED_BITS,
+# and every inexact result rounds its endpoints in the outward directions.
+def interval(value):
+    scaled = Fraction(value) * FIXED_UNIT
+    return scaled // 1, ceil(scaled)
+
+
+def add(left, right):
+    return left[0] + right[0], left[1] + right[1]
+
+
+def neg(arg):
+    return -arg[1], -arg[0]
+
+
+def sub(left, right):
+    return add(left, neg(right))
+
+
+def mul(left, right):
+    ends = [a * b for a in left for b in right]
+    return min(ends) // FIXED_UNIT, -(-max(ends) // FIXED_UNIT)
+
+
+def div_int(arg, denominator):
+    return arg[0] // denominator, -(-arg[1] // denominator)
+
+
+def magnitude(arg):
+    return Fraction(max(abs(arg[0]), abs(arg[1])), FIXED_UNIT)
+
+
+def min_magnitude(arg):
+    return Fraction(max(0, arg[0], -arg[1]), FIXED_UNIT)
+
+
+def round_up(value):
+    return Fraction(interval(value)[1], FIXED_UNIT)
+
+
+@lru_cache(maxsize=1)
+def pi_enclosure():
+    def atan_inverse(q):
+        partial = sum((Fraction((-1)**j, (2*j+1) * q**(2*j+1)) for j in range(40)), Fraction(0))
+        next_term = Fraction(1, 81 * q**81)
+        return partial, partial + next_term
+
+    lo5, hi5 = atan_inverse(5)
+    lo239, hi239 = atan_inverse(239)
+    # Machin's formula and alternating-series remainder.
+    return 16 * lo5 - 4 * hi239, 16 * hi5 - 4 * lo239
+
+
+def chebyshev(coefficients, x):
+    previous, current = interval(1), x
+    total = coefficients[0]
+    doubled = add(x, x)
+    for coefficient in coefficients[1:]:
+        total = add(total, mul(coefficient, current))
+        previous, current = current, sub(mul(doubled, current), previous)
+    return total
+
+
+def chebyshev_derivative(coefficients):
+    derivative = [Fraction(0)] * (len(coefficients) - 1)
+    # T_n'(x)=n U_(n-1)(x); U_j is twice the sum of matching positive
+    # Chebyshev indices plus one copy of T_0 for even j.
+    for index, value in enumerate(coefficients[1:], 1):
+        for term in range(index - 1, -1, -2):
+            derivative[term] += index * value * (2 if term else 1)
+    return derivative
+
+
+def derivative_bounds(coefficients, arg_max, k_bound):
+    farthest = max(Fraction(1), arg_max)
+    previous, current = Fraction(1), farthest
+    sup_t = [previous]
+    for _ in coefficients[1:]:
+        sup_t.append(current)
+        previous, current = current, 2 * farthest * current - previous
+
+    def bound(derived, order):
+        weighted = sum((c * t for c, t in zip(map(abs, derived), sup_t)), Fraction(0))
+        return round_up(weighted / k_bound**order)
+
+    first = chebyshev_derivative(coefficients)
+    return bound(first, 1), bound(chebyshev_derivative(first), 2)
+
+
+def sine_target(m, tau, inv_tau, remainder):
+    """Outward interval for sin(2 pi m)/(2 pi) from 18 Taylor terms."""
+    angle = mul(tau, interval(m))
+    even = mul(angle, angle)
+    term = total = angle
+    for k in range(1, 18):
+        term = neg(div_int(mul(term, even), (2*k) * (2*k+1)))
+        total = add(total, term)
+    return mul(add(total, (-remainder, remainder)), inv_tau)
+
+
+def enclose_backend_polynomial(body):
+    """Bound the ideal scalar recurrence on the union of wrapped intervals."""
+    rho, coefficients, constants, k_bound, offset, q_diff = check_profile(body)
+    step = 2 * rho / GRID_CELLS
+    pi_lo, pi_hi = pi_enclosure()
+    tau = interval(2 * pi_lo)[0], interval(2 * pi_hi)[1]
+    inv_tau = interval(1 / (2 * pi_hi))[0], interval(1 / (2 * pi_lo))[1]
+    # Include the zero even-degree term before applying Taylor's theorem.
+    remainder = interval((2 * pi_hi * rho)**37 / factorial(37))[1]
+    inverse_q_diff = interval(1 / q_diff)
+    fixed_coefficients = tuple(map(interval, coefficients))
+    fixed_constants = tuple(map(interval, constants))
+
+    grid_max = Fraction(0)
+    witness_lower = Fraction(0)
+    witness_wrap = None
+    witness_m = None
+    grid_levels = [Fraction(0)] * (len(constants) + 1)
+    offsets = tuple(-rho + i * step for i in range(GRID_CELLS + 1))
+    targets = tuple(sine_target(m, tau, inv_tau, remainder) for m in offsets)
+    for wrap in range(-k_bound, k_bound + 1):
+        for m, target in zip(offsets, targets, strict=True):
+            arg = interval((wrap + m) / k_bound + offset)
+            y = chebyshev(fixed_coefficients, arg)
+            grid_levels[0] = max(grid_levels[0], magnitude(y))
+            for index, constant in enumerate(fixed_constants, 1):
+                square = mul(y, y)
+                y = sub(add(square, square), constant)
+                grid_levels[index] = max(grid_levels[index], magnitude(y))
+            residual = sub(mul(y, inverse_q_diff), target)
+            grid_max = max(grid_max, magnitude(residual))
+            lower = min_magnitude(residual)
+            if lower > witness_lower:
+                witness_lower, witness_wrap, witness_m = lower, wrap, m
+
+    # The outside-[-1,1] part of the Chebyshev input uses T_j(arg_max)
+    # growth bounds. Between nodes, max-grid + (step/2)*sup|y'| bounds y.
+    arg_max = (k_bound + rho) / k_bound + abs(offset)
+    d1, d2 = derivative_bounds(coefficients, arg_max, k_bound)
+    composition_derivatives = []
+    for index, grid_level in enumerate(grid_levels):
+        amp = round_up(grid_level + step * d1 / 2)
+        composition_derivatives.append({"amplitude_upper": str(amp), "d1_upper": str(d1), "d2_upper": str(d2)})
+        if index < len(constants):
+            d1, d2 = round_up(4 * amp * d1), round_up(4 * (amp * d2 + d1**2))
+    residual_d2 = round_up(d2 / q_diff + 2 * pi_hi)
+    cushion = round_up(step**2 * residual_d2 / 8)
+    polynomial_error = grid_max + cushion
+    truncation = round_up(2 * pi_hi**2 * rho**3 / 3)
     return {
-        "k_bound": k_bound,
-        "degree": degree,
-        "double_angle": double_angle,
-        "lattigo_cosdiscrete_feasible": degree >= 2 * (k_bound - 1),
-        "grid_max_err": grid_max_err,
-        "d2_analytical_bound": d2_bound,
-        "grid_cushion": cushion,
-        "upper_bound_norm_units": grid_max_err + cushion,
+        "coordinates": REAL_DOMAIN,
+        "scope": "ideal real scalar; exact exported coefficients and constants; conditioned on the wrap domain",
+        "wrap_indices_inclusive": [-k_bound, k_bound],
+        "rho_rational": str(rho),
+        "cells_per_wrap_interval": GRID_CELLS,
+        "fixed_point_bits": FIXED_BITS,
+        "grid_residual_upper_rational": str(grid_max),
+        "grid_residual_witness": {"wrap": witness_wrap, "fractional_coordinate": str(witness_m),
+                                  "lower_rational": str(witness_lower)},
+        "composition_derivatives": composition_derivatives,
+        "residual_d2_upper_rational": str(residual_d2),
+        "interpolation_cushion_upper_rational": str(cushion),
+        "polynomial_vs_sine_upper_rational": str(polynomial_error),
+        "polynomial_vs_sine_upper_units": ceil(polynomial_error * UNITS_PER_COORDINATE),
+        "sine_truncation_upper_rational": str(truncation),
+        "ideal_vs_fractional_coordinate_upper_units": ceil((polynomial_error + truncation) * UNITS_PER_COORDINATE),
     }
 
 
-def hoeffding_wrap_failure_prob(n_coeffs: int, k_bound: int, h_weight: int, rho: float) -> float:
-    """Shifted Hoeffding union bound on max_i |round(c_0 + <s, a_i>)| > K.
+@dataclass(frozen=True)
+class Mode:
+    name: str
+    ring: str
+    log_n: int
+    log_slots: int
+    coordinate_system: str
+    max_input_magnitude: Fraction
+    output_level: int
+    output_scale: Fraction
+    error_units: int | None
+    failure_probability_upper: Fraction | None
+    failure_scope: str
+    evidence_class: str
+    mode_cost: int
 
-    Accounts for the worst-case +/- (0.5 + rho) shift from c_0 rounding and message amplitude.
-    """
-    eff_k = max(0.0, float(k_bound) - 0.5 - rho)
-    return min(1.0, 2.0 * n_coeffs * math.exp(-2.0 * (eff_k ** 2) / h_weight))
+
+@dataclass(frozen=True)
+class Request:
+    name: str
+    ring: str
+    log_n: int
+    log_slots: int
+    coordinate_system: str
+    max_input_magnitude: Fraction
+    minimum_output_level: int
+    output_scale: Fraction
+    error_budget_units: int
+    failure_budget: Fraction
+    failure_scope: str
+    evidence_class: str
 
 
-def certified_mode_analysis(
-    name: str,
-    log_n: int,
-    log_slots: int,
-    log_msg_scale: int,
-    log_q0: int,
-    log_cts_scale: int,
-    log_eval_scale: int,
-    log_stc_scale: int,
-    k_bound: int,
-    mod1_degree: int,
-    double_angle: int,
-    dense_h: int,
-    ephemeral_h: int,
-    max_msg_amp: float,
-    restored_depth: int,
-    modeled_cost_ns: int,
-    sigma: float = 3.19,
-    noise_tail_delta: float = 2.0 ** -45,
-) -> dict:
-    """Derive a conservative conditional-tail real error bound E_cert."""
-    if mod1_degree < 2 * (k_bound - 1):
-        raise ValueError(f"Infeasible Lattigo CosDiscrete parameters: deg {mod1_degree} < 2*(K-1)={2*(k_bound-1)}")
-    n = 1 << log_n
-    slots = 1 << log_slots
-    q0_over_delta = float(1 << (log_q0 - log_msg_scale))
-    rho_ratio = max_msg_amp / q0_over_delta
+def rejection_reasons(request, mode):
+    reasons = []
+    if (mode.ring, mode.log_n, mode.log_slots) != (request.ring, request.log_n, request.log_slots):
+        reasons.append("geometry")
+    if (mode.coordinate_system != request.coordinate_system
+            or not 0 <= request.max_input_magnitude <= mode.max_input_magnitude):
+        reasons.append("input_domain")
+    if mode.output_level < request.minimum_output_level or mode.output_scale != request.output_scale:
+        reasons.append("output_contract")
+    if mode.error_units is None or not 0 <= mode.error_units <= request.error_budget_units:
+        reasons.append("error_bound")
+    if (mode.failure_scope != request.failure_scope or mode.failure_probability_upper is None
+            or not 0 <= mode.failure_probability_upper <= request.failure_budget <= 1):
+        reasons.append("failure_budget")
+    if mode.evidence_class != request.evidence_class:
+        reasons.append("evidence_class")
+    if type(mode.mode_cost) is not int or mode.mode_cost < 0:
+        reasons.append("cost_model")
+    return reasons
 
-    # True l_inf row-sum operator norms for unitary S x S DFT / IDFT (matches Mollu.RefreshModel.rowBound)
-    cts_row_gain_linf = math.sqrt(float(slots))
-    stc_row_gain_linf = math.sqrt(float(slots))
 
-    # 1. Shifted Hoeffding union bound on ModRaise wrapping integer |k| <= K
-    delta_wrap = hoeffding_wrap_failure_prob(n, k_bound, ephemeral_h, rho_ratio)
-
-    # 2. Lean-proved sine truncation bound: (2 * pi^2 / 3) * rho^3
-    sin_trunc_norm = (2.0 * (math.pi ** 2) / 3.0) * (rho_ratio ** 3)
-    sin_trunc_msg = sin_trunc_norm * q0_over_delta
-
-    # 3. Numerically computed EvalMod polynomial error + Lipschitz grid cushion
-    poly_info = compute_cos_evalmod_poly_err(k_bound, mod1_degree, double_angle, rho_ratio)
-    poly_err_msg = poly_info["upper_bound_norm_units"] * q0_over_delta
-
-    # 4. Per-stage canonical-norm operator noise using TRUE dense secret weight `dense_h`
-    tau = math.sqrt(2.0 * math.log(2.0 * n / noise_tail_delta))
-
-    def dense_stage_unit(log_stage_scale: int, d_num: int = 8) -> float:
-        delta_s = float(1 << log_stage_scale)
-        # Rescaling under dense secret H + hybrid key switching over d_num gadget digits
-        rescale_u = (1.0 + math.sqrt(dense_h)) * math.sqrt(n) * tau / (2.0 * delta_s)
-        ks_u = math.sqrt(d_num) * sigma * math.sqrt(n) * tau / delta_s
-        return rescale_u + ks_u
-
-    # CtS (4 levels at 56b), EvalMod (12 levels at 60b with derivative amplification 2^r), StC (3 levels at 39b)
-    eps_cts = 4.0 * dense_stage_unit(log_cts_scale) * q0_over_delta
-    eval_deriv_amp = float(1 << double_angle)
-    eps_eval_noise = 12.0 * eval_deriv_amp * dense_stage_unit(log_eval_scale) * q0_over_delta
-    eps_stc = 3.0 * dense_stage_unit(log_stc_scale)
-
-    # Compose with true l_inf row gains matching `Mollu.CertifiedPrecision.refresh_total_error_le`
-    e_evalmod_total = sin_trunc_msg + poly_err_msg + eps_eval_noise
-    e_cert = stc_row_gain_linf * (e_evalmod_total + cts_row_gain_linf * eps_cts) + eps_stc
-
-    error_units = int((Decimal(str(e_cert)) * UNITS_PER_SLOT).to_integral_value(rounding=ROUND_CEILING))
-    assert e_cert * UNITS_PER_SLOT <= error_units
-
+def gated_case(request, modes):
+    admitted = []
+    rejected = {}
+    for mode in modes:
+        reasons = rejection_reasons(request, mode)
+        if reasons:
+            rejected[mode.name] = reasons
+        else:
+            admitted.append({"name": mode.name, "errorUnits": mode.error_units,
+                             "level": mode.output_level, "medianNs": mode.mode_cost})
     return {
-        "name": name,
-        "parameters": {
-            "log_n": log_n,
-            "log_slots": log_slots,
-            "log_msg_scale": log_msg_scale,
-            "log_q0": log_q0,
-            "log_cts_scale": log_cts_scale,
-            "log_eval_scale": log_eval_scale,
-            "log_stc_scale": log_stc_scale,
-            "K": k_bound,
-            "mod1_degree": mod1_degree,
-            "double_angle": double_angle,
-            "dense_H": dense_h,
-            "ephemeral_H": ephemeral_h,
-            "max_msg_amp": max_msg_amp,
-            "rho": rho_ratio,
-            "slots": slots,
-            "cts_row_gain_linf": cts_row_gain_linf,
-            "stc_row_gain_linf": stc_row_gain_linf,
-        },
-        "poly_approx_audit": poly_info,
-        "tail_assumptions": {
-            "delta_wrap_hoeffding_shifted": delta_wrap,
-            "delta_noise_subgaussian_per_level": noise_tail_delta,
-            "total_failure_prob_union_bound": min(1.0, delta_wrap + 19.0 * noise_tail_delta),
-            "meets_2e_neg40_tail_gate": (delta_wrap + 19.0 * noise_tail_delta) <= (2.0 ** -40),
-            "tail_multiplier_tau": tau,
-        },
-        "stage_bounds_msg_units": {
-            "sin_truncation_lean_bound": sin_trunc_msg,
-            "evalmod_poly_approx_computed": poly_err_msg,
-            "cts_operator_noise_dense": eps_cts,
-            "evalmod_operator_noise_dense": eps_eval_noise,
-            "stc_operator_noise_dense": eps_stc,
-            "total_certified_error_linf": e_cert,
-        },
-        "catalog_mode": {
-            "name": name,
-            "errorUnits": error_units,
-            "level": restored_depth,
-            "medianNs": modeled_cost_ns,
-        },
-    }
-
-
-def build_certified_catalog():
-    # Mode 1: Reduced-ring Go test profile (LogN=11, LogSlots=6, dense H=64, K=16, deg=30)
-    small_mode = certified_mode_analysis(
-        name="conditional-logN11-K16-deg30",
-        log_n=11,
-        log_slots=6,
-        log_msg_scale=40,
-        log_q0=55,
-        log_cts_scale=56,
-        log_eval_scale=60,
-        log_stc_scale=39,
-        k_bound=16,
-        mod1_degree=30,
-        double_angle=3,
-        dense_h=64,
-        ephemeral_h=32,
-        max_msg_amp=1.0,
-        restored_depth=3,
-        modeled_cost_ns=140_000_000,
-    )
-
-    # Mode 2: Full-ring N=32768 profile with Lattigo-valid K=26, deg=54 (meets delta <= 2^-40!)
-    # Check: 2*32768*exp(-2*(25.5)^2/32) = 65536*exp(-40.64) = 1.48e-13 < 2^-42!
-    full_mode = certified_mode_analysis(
-        name="conditional-logN15-K26-deg54",
-        log_n=15,
-        log_slots=7,
-        log_msg_scale=40,
-        log_q0=55,
-        log_cts_scale=56,
-        log_eval_scale=60,
-        log_stc_scale=39,
-        k_bound=26,
-        mod1_degree=54,
-        double_angle=3,
-        dense_h=16384,
-        ephemeral_h=32,
-        max_msg_amp=1.0,
-        restored_depth=3,
-        modeled_cost_ns=2_100_000_000,
-    )
-
-    # Explicitly record the falsified K=25, deg=30 counterexample caught by independent review!
-    rejected_k25_deg30 = compute_cos_evalmod_poly_err(25, 30, 3, 2.0 ** -15)
-    assert not rejected_k25_deg30["lattigo_cosdiscrete_feasible"]
-    assert rejected_k25_deg30["grid_max_err"] * (1 << 15) > 0.05
-
-    budget_2e4 = int((Decimal("2e-4") * UNITS_PER_SLOT).to_integral_value(rounding=ROUND_FLOOR))
-    budget_tight = int((Decimal("1e-7") * UNITS_PER_SLOT).to_integral_value(rounding=ROUND_FLOOR))
-
-    cases = [
-        {
-            "name": "conditional-refresh/budget-2e-4/min-2",
-            "errorBudget": budget_2e4,
-            "minLevel": 2,
-            "modes": [small_mode["catalog_mode"], full_mode["catalog_mode"]],
-        },
-        {
-            "name": "conditional-refresh/full-ring-only/budget-2e-4/min-2",
-            "errorBudget": budget_2e4,
-            "minLevel": 2,
-            "modes": [full_mode["catalog_mode"]],
-        },
-        {
-            "name": "conditional-refresh/budget-1e-7/min-2-infeasible",
-            "errorBudget": budget_tight,
-            "minLevel": 2,
-            "modes": [small_mode["catalog_mode"], full_mode["catalog_mode"]],
-        },
-    ]
-
-    m_half = 0.5
-    sin_half_err = abs(math.sin(2.0 * math.pi * m_half) / (2.0 * math.pi) - m_half)
-    assert abs(sin_half_err - 0.5) < 1e-15
-
-    return {
-        "batch": "021",
-        "scope": "Conditional analytic-model precision bridge (not Go-refined end-to-end or IND-CPA^D certified)",
-        "units_per_slot": UNITS_PER_SLOT,
-        "conditional_modes": [small_mode, full_mode],
-        "rejected_infeasible_counterexample_k25_deg30": {
-            "lattigo_cosdiscrete_feasible": rejected_k25_deg30["lattigo_cosdiscrete_feasible"],
-            "msg_unit_lower_bound_err": rejected_k25_deg30["grid_max_err"] * (1 << 15),
-        },
-        "lean_replay_cases": cases,
-        "domain_violation_half_err": sin_half_err,
-    }
+        "name": request.name,
+        "errorBudget": request.error_budget_units,
+        "minLevel": request.minimum_output_level,
+        "modes": admitted,
+    }, rejected
 
 
 def expected_selection(cases):
-    out = []
+    result = []
     for case in cases:
         feasible = [
-            m for m in case["modes"]
-            if m["level"] >= case["minLevel"] and m["errorUnits"] <= case["errorBudget"]
+            mode for mode in case["modes"]
+            if mode["level"] >= case["minLevel"] and mode["errorUnits"] <= case["errorBudget"]
         ]
-        cheapest = min(feasible, key=lambda m: m["medianNs"], default=None)
-        out.append({"case": case["name"], "selected": cheapest["name"] if cheapest else None})
-    return out
+        chosen = min(feasible, key=lambda mode: mode["medianNs"], default=None)
+        result.append({"case": case["name"], "selected": chosen["name"] if chosen else None})
+    return result
+
+
+def build_certified_catalog(manifest_path=MANIFEST_PATH, expected_digest=None):
+    document, identity = load_manifest(manifest_path, expected_digest)
+    body = document["body"]
+    exact_audit = enclose_backend_polynomial(body)
+    archived_bytes = ARCHIVE_PATH.read_bytes()
+    archived = strict_json(archived_bytes)
+    old_mode = archived["conditional_modes"][0]
+    old_tail = Fraction(str(old_mode["tail_assumptions"]["total_failure_prob_union_bound"]))
+    old_params = old_mode["parameters"]
+    old_catalog = old_mode["catalog_mode"]
+    # These archived numbers are declarations in a surrogate model. A
+    # permissive replay of them does not admit a backend precision mode.
+    archived_scope = "archived single modeled refresh; wrap plus 19 assumed per-level events"
+    legacy = Mode(old_mode["name"], "standard", old_params["log_n"], old_params["log_slots"],
+                  "archived model slot units", Fraction(str(old_params["max_msg_amp"])),
+                  old_catalog["level"], Fraction(1 << old_params["log_msg_scale"]),
+                  old_catalog["errorUnits"], old_tail, archived_scope,
+                  "archived_diagnostic", old_catalog["medianNs"])
+    realized = Mode(body["profile_id"], "standard", body["log_n"], body["log_slots"], COMPLEX_DOMAIN,
+                    rational(body["input_contract"]["max_complex_slot_magnitude"]), body["output_level"],
+                    rational(body["output_scale"]), None, None, "unestablished",
+                    "conditional_scalar_enclosure", 0)
+    strict = Request("realized/strict-per-refresh", "standard", body["log_n"], body["log_slots"],
+                     COMPLEX_DOMAIN, Fraction(1), 2, rational(body["output_scale"]),
+                     200_000_000, TAIL_BUDGET, "whole single backend refresh", "certified")
+    archived_strict = Request("archive/diagnostic-tail-rejection", legacy.ring, legacy.log_n, legacy.log_slots,
+                              legacy.coordinate_system, legacy.max_input_magnitude, 2, legacy.output_scale,
+                              200_000_000, TAIL_BUDGET, archived_scope, "archived_diagnostic")
+    archived_relaxed = Request("archive/relaxed-diagnostic-only", legacy.ring, legacy.log_n, legacy.log_slots,
+                               legacy.coordinate_system, legacy.max_input_magnitude, 2, legacy.output_scale,
+                               200_000_000, Fraction(1, 100), archived_scope, "archived_diagnostic")
+    requests = [(strict, [realized, legacy]), (archived_strict, [legacy]), (archived_relaxed, [legacy])]
+    cases = []
+    rejections = {}
+    for request, modes in requests:
+        case, rejected = gated_case(request, modes)
+        cases.append(case)
+        rejections[request.name] = rejected
+    return {
+        "schema": "mollu-evalmod-audit/v1",
+        "profile_identity": identity,
+        "numerics": {"arithmetic": "Python standard-library exact rationals and outward dyadic intervals",
+                     "external_numerical_library": None},
+        "units_per_coordinate": UNITS_PER_COORDINATE,
+        "realized_log_message_ratio": body["evalmod"]["log_message_ratio"],
+        "scalar_polynomial_enclosure": exact_audit,
+        "archived_diagnostic": {
+            "sha256": sha256(archived_bytes),
+            "original_model_rho": str(Fraction(str(old_params["rho"]))),
+            "original_tail_value_rational": str(old_tail),
+            "failure_scope": archived_scope,
+            "fails_2e_neg40": old_tail > TAIL_BUDGET,
+            "assumptions": "conditional wrap summands plus 19 unverified per-level event bounds",
+            "status": "unsupported as a bound for the realized pipeline",
+        },
+        "unresolved": ["coefficient/noise support of the realized wrap domain",
+                       "joint wrap and CKKS stage failure probability",
+                       "uniform complex CKKS output error including operator/rounding errors"],
+        "certified_backend_modes": [],
+        "admission_rejections": rejections,
+        "lean_replay_cases": cases,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lean-input", action="store_true", help="emit cases for experiments/PrecisionReplay.lean")
-    parser.add_argument("--lean", type=Path, help="verify PrecisionReplay.lean output against expected selections")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST_PATH)
+    parser.add_argument("--expect-profile-digest",
+                        help="independent SHA-256 for a fresh Go export at a separate path")
+    parser.add_argument("--lean-input", action="store_true", help="emit gated cases for experiments/PrecisionReplay.lean")
+    parser.add_argument("--lean", type=Path, help="verify PrecisionReplay.lean output against admitted modes")
     args = parser.parse_args()
-    data = build_certified_catalog()
+    data = build_certified_catalog(args.manifest, args.expect_profile_digest)
     if args.lean_input:
         print(json.dumps(data["lean_replay_cases"], indent=2))
         return
     if args.lean is not None:
-        got = json.loads(args.lean.read_text(encoding="utf-8"))
-        want = expected_selection(data["lean_replay_cases"])
-        if got != want:
-            raise SystemExit(f"Certified precision Lean replay mismatch: {got} != {want}")
-        data["lean_verified_selections"] = got
-    print(json.dumps(data, indent=2, sort_keys=True))
+        actual = json.loads(args.lean.read_text(encoding="utf-8"))
+        expected = expected_selection(data["lean_replay_cases"])
+        if actual != expected:
+            raise SystemExit(f"Precision Lean replay mismatch: {actual} != {expected}")
+        data["lean_verified_selections"] = actual
+    print(json.dumps(data, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__ == "__main__":

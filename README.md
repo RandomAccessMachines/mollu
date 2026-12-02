@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Lean 4.29.1" src="https://img.shields.io/badge/Lean-4.29.1-3b82f6?style=flat-square&logo=lean&logoColor=white" />
   <img alt="Go 1.25.2" src="https://img.shields.io/badge/CKKS_CPU-Go_1.25.2-00ADD8?style=flat-square&logo=go&logoColor=white" />
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/Finite_Models-Python_3.10+-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Finite_Models-Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white" />
   <img alt="Verification" src="https://img.shields.io/badge/Proofs-Kernel_Checked-10b981?style=flat-square" />
 </p>
 
@@ -55,11 +55,12 @@ FHE literature is packed with clever ideas that look great on a whiteboard until
 
 Every batch links its frozen claims, proofs, measurements, and independent reviews.
 
-### Recent Batches (014–022)
+### Recent Batches (014–023)
 
 | Batch | Summary | Evidence |
 | --- | --- | --- |
-| **Batches 019–022** | Pivoted back to fundamental FHE tracks and foundational pillars: **Batch 019** proves conjugate-invariant real-subring closure, odd-Galois stability, and two-real packing in Lean, and shows paired CI matches a packed Standard CKKS counter-baseline on sparse slots while single-ct CI gives zero speedup (+9.25% keys). **Batch 020** proves projective `(n, d)` RMSNorm cancellation, sign-flip and residual-merge obstructions, and public-parameter perturbation bounds; Chebyshev BSGS saves **3 levels** for `d_max/d_min ≤ 4` but fails at `16`. **Batch 021** proves global sine truncation, periodic EvalMod composition with `RefreshModel`, and `Mollu.Precision.select` soundness, producing a conditional-tail model (`3.38×` slack at `LogN=11`, `3.40e-5` at `LogN=15, K=26, deg=54`, `δ ≤ 2⁻⁴⁰`) while keeping Go-refined `NUM-03` open. **Batch 022** proves key-graph cycle obstructions isolating KDM boundaries and audits 10 realized profiles under calibrated primal/dual/MITM-hybrid screening. | [Decisions](research/decisions/batches-019-022.md) · [Independent review](research/reviews/batches-019-022-independent.md) |
+| **Batch 023** | Bound the scalar EvalMod analysis to the realized Lattigo ratio and coefficients. The strict refresh catalog remains empty. Corrected exposure and calibration inputs and ran pinned ordinary-LWE checks. In the encrypted residual RMSNorm fixture, folding common scaling into the initializer used 17 levels, versus 18 with physical scaling and 21 with tuned explicit normalization. | [Corrections and experiment](research/decisions/batch-023.md) |
+| **Batches 019–022** | Lean proves CI subring and packing identities, projective RMSNorm cancellation and perturbation bounds, conditional real error propagation, and key-graph order obstructions. CI timing uses stock converted refresh and is exploratory. The Chebyshev comparison is a finite grid with modeled depth. | [Corrected decisions](research/decisions/batches-019-022.md) |
 | **Batch 018** | Untimed full-ring audit observed `native-24129` at `Q5/P0` in both StC cycles and verified every retained residue and serialized checkpoint byte. Compact key occupies **21 MiB** (down from 153 MiB). Lean proves the least sufficient cap from maximum compatible demand, agreeing with the independent oracle on all 128 schedules. Balanced timing protocol is ready (launch blocked by shared CPU contention). | [Decisions](research/decisions/batch-018.md) · [Independent review](research/reviews/batch-018-independent.md) |
 | **Batch 017** | Consumer-specific native key caps preserve every matched ciphertext output across two real refresh-and-projection cycles at `N = 32768`. Native and mixed each load **800 MiB fewer** key coefficients and show ~800 MiB lower peak RSS. Mixed saves 120 MiB against capped native (below the 10% target); timing window excluded for sampled interference. Lean proves active-prefix accumulator and lowering equality for the same realized rows. | [Results](research/decisions/batch-017.md) · [Independent review](research/reviews/batch-017-independent.md) |
 | **Batch 016** | Launch-bound CPU observer rejects the stale-window regression. The eligible frozen run measured 3.73% lower median paired latency for all-grouped Trace with asymmetric return (below the 5% target). With one realized return shared by all arms, mixed Trace passes the sampled full-ring contract and loads 120 MiB fewer key coefficients than native (timing windows diagnostic). The 128-schedule oracle identifies the minimum resident union; Lean checks conditional phase recurrence, selection, and CRT centering handoff. | [Results](research/decisions/batch-016.md) · [Verification](research/reviews/batch-016-verification.md) |
@@ -121,9 +122,12 @@ The CKKS experiment uses an unestimated reduced-size profile with matched parame
 
 ## Run Locally
 
-Requires **Elan**, **Git**, **Python 3.10+**, and **Go 1.25.2**. Lake loads the pinned Lean 4 and Mathlib revisions automatically; the encrypted CPU experiments live in a separate pinned Go module.
+Requires **Elan**, **Git**, **Python 3.12** and **Go 1.25.2**. CI uses Python 3.12.10 and the pinned requirements below. Lake loads the pinned Lean 4 and Mathlib revisions automatically. The encrypted CPU experiments use a separate pinned Go module.
 
 ```sh
+python3 -m venv .check/python
+source .check/python/bin/activate
+python -m pip install -r requirements.txt
 tools/cache.sh
 tools/verify.sh
 ```

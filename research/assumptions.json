@@ -183,29 +183,29 @@
       "nonvacuity": "ZMod 97 at degree 8 in Lean and ZMod 65537 at degree 16 in Python, verifying subring closure, all 16 odd substitutions, exact two-real recovery, and an anti-symmetric imaginary obstruction."
     },
     "EXP-05": {
-      "scope": "Reduced-size symmetric-timer CI-CKKS vs Standard CKKS real refresh comparison",
-      "statement": "Matched real affine -> square -> refresh -> affine cut on 64 real slots per vector with symmetric online timers (encode/encrypt/decrypt/decode excluded from all arms), including an optimized Standard 128-slot packed counter-baseline. Toy LogN=11/10 profile is unequal-security and correctness-only.",
-      "status": "Tested in Lattigo v6.2.0. Equal-security deployment requires matching lattice dimension N rather than half ring degree."
+      "scope": "Reduced-size CI-CKKS converted refresh and Standard CKKS real refresh",
+      "statement": "Matched real affine -> square -> refresh -> affine cut over 64 real slots per vector, including a packed Standard 128-slot arm. Both timers charge public affine operand encoding and exclude input encoding, encryption, decryption, and output decoding.",
+      "status": "Lattigo v6.2.0 fixed-order one-shot correctness and exploratory timing. CI uses stock CI-to-Standard-to-CI refresh. Native CI refresh and matched security remain open."
     },
     "ALG-20": {
       "scope": "Exact projective RMSNorm cancellation, negative-d obstruction, and syntactic residual merge depth",
-      "statement": "Real vector n of dimension h, positive stabilization epsilon > 0, and scalar denominator d != 0. Cancellation requires d > 0; d < 0 reverses output sign identically. Residual-merge degree/depth bounds track distinct-denominator cross-multiplications in a syntactic AST without common-factor cancellation.",
+      "statement": "Real vector n of dimension h, positive stabilization epsilon > 0, and scalar denominator d != 0. Cancellation requires d > 0; d < 0 reverses output sign identically. Residual-merge degree/depth bounds track distinct-denominator cross-multiplications in a syntactic AST without common-factor cancellation. Positive common scaling leaves the exact value invariant. The finite Newton recurrence commutes with scaling the initializer as specified in Batch 023.",
       "nonvacuity": "Executable Lean witnesses at h=2, d=2/-2, balanced and linear trees of depth 3, plus Python and Lattigo CKKS verification at h=8."
     },
     "NUM-06": {
-      "scope": "Public-parameter projective RMSNorm worst-case perturbation bound and Chebyshev BSGS comparison",
+      "scope": "Conditional public-parameter projective RMSNorm perturbation bound",
       "statement": "Requires public bounds 0 < dMin <= d <= dMax, |n_j| <= B, |dn_j| <= eta_n, |dd| <= eta_d < dMin, and exact Real.sqrt evaluation (polynomial/Newton approximation error is analyzed separately in Python/Go). Exhibits 1 / (dMin - eta_d)^3 sensitivity near zero.",
-      "nonvacuity": "Instantiated in Lean ReferenceProjectiveRMSNorm and verified against adversarial perturbations and Chebyshev BSGS across d_max/d_min in {2, 4, 16}."
+      "nonvacuity": "Lean witnesses and sampled adversarial perturbations. The separate finite-grid Chebyshev comparisons model costs. Batch 023 uses exact rational Newton residual analysis and sampled CKKS checks."
     },
     "NUM-07": {
-      "scope": "Conditional-tail analytic EvalMod/RefreshModel error bridge into Mollu.Precision",
-      "statement": "EvalMod inputs satisfy |m_j| <= rho with integer wrap k_j under the declared shifted-Hoeffding and sub-Gaussian tail event. Polynomial error uses numerical CosDiscrete evaluation plus an exact analytical MVT + h^2/8 second-derivative cushion; linear stages use true l_inf row sums (sqrt(S)) and dense secret weight H.",
-      "status": "Lean bridge (`refresh_total_error_le`, `certified_select_sound`) proved and replayed via PrecisionReplay.lean. End-to-end Go refinement and IND-CPA^D smudging remain open."
+      "scope": "Conditional real analytic EvalMod/RefreshModel error bridge into Mollu.Precision",
+      "statement": "The Lean result requires bounded wrap coordinates, scalar approximation error, and per-stage operator residuals. Exact exported coefficients and outward dyadic arithmetic enclose the ideal scalar polynomial, with an analytical h^2/8 derivative cushion.",
+      "status": "Conditional analytic bridge proved. Go exports the realized ratio-256 profile and checks intermediate samples. The whole-refresh complex bound, tail law, Go refinement, and IND-CPA^D smudging remain open. The certified catalog is empty."
     },
     "SEC-08": {
-      "scope": "Directed key-switching graph topological peeling boundary and calibrated primal/dual/MITM-hybrid screening",
-      "statement": "Cycle obstructions rule out strict topological peeling orders (IsTopoOrder) for self-loops and 2-cycles (dense<->sparse, s_CI<->s_Std). Postprocessing monotonicity requires an adversary class closed under precomposition. Concrete bit-security estimates use BDGL16 primal uSVP, dual BKZ, and weight-splitting MITM-hybrid calibrated against Bossuat et al. Table 5.2.",
-      "status": "Screening guardrail verified. External Sage MATZOV dual-hybrid and Hou-Jiang ring-aware decoding remain required for borderline/sparse profiles, and circular/KDM assumptions remain open."
+      "scope": "Directed key-graph order obstructions and ordinary-LWE screening",
+      "statement": "Cycle lemmas obstruct strict topological peeling. The telescoping inequality assumes each hybrid step bound. Postprocessing requires closure under precomposition. Local screening uses exact exposed bases and the corrected Bossuat modulus ceilings.",
+      "status": "Pinned MATZOV primal cross-checks model the realized dense targets under nominal row assumptions. Sparse ring-aware estimates and full dual coverage remain open, along with joint circular/KDM security."
     }
   }
 }

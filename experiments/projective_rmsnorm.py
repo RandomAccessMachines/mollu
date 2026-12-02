@@ -1,7 +1,11 @@
-"""Exact numerical reference, Chebyshev counter-baseline, and obstructions for Batch 020."""
+"""Sampled plaintext comparisons for the Batch 020 RMSNorm models."""
 
+import argparse
 import json
 import math
+from pathlib import Path
+import platform
+
 import numpy as np
 
 
@@ -17,15 +21,15 @@ def proj_rms_norm(n, d, eps):
     return [v / denom for v in n]
 
 
-def certified_perturbation_bound(B, d_min, d_max, eps, eta_n, eta_d):
-    """Public-only worst-case bound matching updated Lean `projRmsNorm_perturbation_le`."""
+def perturbation_bound_estimate(B, d_min, d_max, eps, eta_n, eta_d):
+    """Floating-point evaluation of the public perturbation bound proved in Lean."""
     s_min = eps * (d_min - eta_d) ** 2
     delta_s = (2 * B * eta_n + eta_n ** 2) + eps * (2 * d_max * eta_d + eta_d ** 2)
     return eta_n / math.sqrt(s_min) + B * delta_s / (2 * s_min * math.sqrt(s_min))
 
 
-def chebyshev_min_degree(fn, a, b, tol=1e-4, max_deg=127):
-    """Find minimum Chebyshev interpolation degree achieving uniform error <= tol on [a, b]."""
+def chebyshev_grid_fit(fn, a, b, tol=1e-4, max_deg=127):
+    """Return the first tested degree passing the selected 4097-point grid."""
     grid = np.linspace(a, b, 4097)
     target = fn(grid)
     for deg in [3, 7, 13, 15, 23, 31, 47, 63, 95, 127]:
@@ -40,7 +44,7 @@ def chebyshev_min_degree(fn, a, b, tol=1e-4, max_deg=127):
         if err <= tol:
             mult_depth = int(math.ceil(math.log2(deg + 1)))
             return {"degree": deg, "mult_depth": mult_depth, "max_err": err}
-    return {"degree": None, "mult_depth": None, "max_err": float("inf")}
+    return {"degree": None, "mult_depth": None, "max_err": None}
 
 
 def run_reference():
@@ -73,17 +77,17 @@ def run_reference():
     dd = -eta_d
     y_pert = proj_rms_norm([a + b for a, b in zip(n, dn)], d_pos + dd, eps)
     emp_pert_err = max(abs(a - b) for a, b in zip(y_pert, y_proj))
-    cert_bound = certified_perturbation_bound(B, d_min, d_max, eps, eta_n, eta_d)
-    assert emp_pert_err <= cert_bound
+    bound = perturbation_bound_estimate(B, d_min, d_max, eps, eta_n, eta_d)
+    assert emp_pert_err <= bound
 
     # 4. Worst-case Chebyshev BSGS counter-baseline across d_max / d_min ratios (|x_i| <= 1.0)
     # Explicit path: inv(d) on [d_min, d_max] + 1 mul + meanSq(2) + invSqrt on [eps, 1+eps] + 1 mul
     # Projective path: meanSq(2) + invSqrt on [eps*d_min^2, (1+eps)*d_max^2] + 1 mul
     cheb_comparison = []
     for dmin_c, dmax_c in [(0.75, 1.5), (0.5, 2.0), (0.25, 4.0)]:
-        inv_d = chebyshev_min_degree(lambda u: 1.0 / u, dmin_c, dmax_c, tol=1e-4)
-        inv_sqrt_base = chebyshev_min_degree(lambda s: 1.0 / np.sqrt(s), eps, 1.0 + eps, tol=1e-4)
-        inv_sqrt_proj = chebyshev_min_degree(
+        inv_d = chebyshev_grid_fit(lambda u: 1.0 / u, dmin_c, dmax_c, tol=1e-4)
+        inv_sqrt_base = chebyshev_grid_fit(lambda s: 1.0 / np.sqrt(s), eps, 1.0 + eps, tol=1e-4)
+        inv_sqrt_proj = chebyshev_grid_fit(
             lambda s: 1.0 / np.sqrt(s), eps * (dmin_c ** 2), (1.0 + eps) * (dmax_c ** 2), tol=1e-4
         )
         base_total = (
@@ -132,15 +136,62 @@ def run_reference():
         "negative_sign_flip_err": sign_wrong_err,
         "negative_opposite_verified": sign_sum_err < 1e-15,
         "perturbation_empirical_err": emp_pert_err,
-        "perturbation_certified_bound_public": cert_bound,
-        "perturbation_slack_ratio": cert_bound / emp_pert_err,
+        "perturbation_public_bound_estimate": bound,
+        "perturbation_slack_ratio": bound / emp_pert_err,
         "chebyshev_worst_case_comparison": cheb_comparison,
         "residual_merge_growth": merges,
     }
 
 
+def receipt():
+    return {
+        "scope": "finite plaintext grid and modeled depth",
+        "numeric_environment": {"python": platform.python_version(), "numpy": np.__version__},
+        "results": run_reference(),
+    }
+
+
+def check_regression(reference, current):
+    if reference["scope"] != current["scope"]:
+        raise ValueError("RMSNorm evidence scope changed")
+    # These tolerances check sampled numerical regressions, while degree
+    # choices, levels and the entire merge recurrence remain exact.
+    absolute_tolerance = {
+        "max_err": 1e-10,
+        "exact_cancellation_max_err": 1e-14,
+        "negative_sign_flip_err": 1e-11,
+        "perturbation_empirical_err": 1e-11,
+        "perturbation_public_bound_estimate": 1e-11,
+        "perturbation_slack_ratio": 1e-8,
+    }
+
+    def compare(expected, observed, path):
+        if isinstance(expected, dict) and isinstance(observed, dict) and expected.keys() == observed.keys():
+            for key in expected:
+                compare(expected[key], observed[key], (*path, key))
+        elif isinstance(expected, list) and isinstance(observed, list) and len(expected) == len(observed):
+            for i, (a, b) in enumerate(zip(expected, observed, strict=True)):
+                compare(a, b, (*path, i))
+        elif isinstance(expected, float) and path[-1] in absolute_tolerance:
+            if not isinstance(observed, float) or not math.isclose(
+                    expected, observed, rel_tol=0, abs_tol=absolute_tolerance[path[-1]]):
+                raise ValueError(f"numerical regression at {path}: {expected!r} vs {observed!r}")
+            if not math.isfinite(expected) or not math.isfinite(observed):
+                raise ValueError(f"nonfinite numerical comparison at {path}")
+        elif type(expected) is not type(observed) or expected != observed:
+            raise ValueError(f"exact field changed at {path}")
+
+    compare(reference["results"], current["results"], ("results",))
+
+
 def main():
-    print(json.dumps(run_reference(), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", type=Path, help="replay against a saved numerical receipt")
+    args = parser.parse_args()
+    data = receipt()
+    if args.check:
+        check_regression(json.loads(args.check.read_text()), data)
+    print(json.dumps(data, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__ == "__main__":

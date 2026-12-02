@@ -1,0 +1,142 @@
+{
+  "schema": "mollu-ckks-precision-stages/v1",
+  "profile_sha256": "9a0a4a665a71e930fef8e00a46efe42dbc50a187dd8ac53d406e6ec4308565d9",
+  "go_version": "go1.25.2",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "stages": {
+    "bootstrap": {
+      "level": 3,
+      "log_slots": 6,
+      "scale": "1099511627776"
+    },
+    "coeffs_to_slots": {
+      "level": 14,
+      "log_slots": 6,
+      "scale": "4503599627370496"
+    },
+    "eval_mod": {
+      "level": 6,
+      "log_slots": 6,
+      "scale": "1099511627776"
+    },
+    "mod_raise": {
+      "level": 18,
+      "log_slots": 6,
+      "scale": "4503599627370496"
+    },
+    "scale_down": {
+      "level": 0,
+      "log_slots": 6,
+      "scale": "140737488355328"
+    },
+    "slots_to_coeffs": {
+      "level": 3,
+      "log_slots": 6,
+      "scale": "1099511627776"
+    }
+  },
+  "samples": [
+    {
+      "fixture": "constant",
+      "max_input_complex_magnitude": 0.5590169943749475,
+      "admissible": true,
+      "input_error_complex_linf_message_units": 8.087452154365326e-11,
+      "scale_down_phase_matches_integer_multiplication_mod_q0": true,
+      "mod_raise_phase_mod_period_residual_linf": 3.981190377365867e-16,
+      "coeffs_to_slots_normalized_argument_residual_linf": 1.9212105858624782e-14,
+      "evalmod_normalized_polynomial_eval_residual_linf": 1.75293820409262e-14,
+      "slots_to_coeffs_complex_linf_message_units": 2.450453928899655e-10,
+      "output_complex_linf_message_units": 0.000012647549341044692,
+      "max_abs_integer_part_of_raw_argument": 6,
+      "max_complex_distance_to_nearest_real_integer": 0.001953125000020428,
+      "first_raw_argument_real": 0.000976562500004885,
+      "first_raw_argument_imaginary": -1.4245149169998273e-15,
+      "first_raw_argument_distance_to_half_integer": 0.4990234374999951,
+      "first_output_real_message_units": 0.24999843129668772,
+      "first_output_imaginary_message_units": -0.49998745024703,
+      "staged_vs_stock_bootstrap_complex_linf": 0
+    },
+    {
+      "fixture": "unit_complex_domain_extreme",
+      "max_input_complex_magnitude": 1,
+      "admissible": true,
+      "input_error_complex_linf_message_units": 7.008885301808609e-11,
+      "scale_down_phase_matches_integer_multiplication_mod_q0": true,
+      "mod_raise_phase_mod_period_residual_linf": 3.963843142606103e-16,
+      "coeffs_to_slots_normalized_argument_residual_linf": 1.6329490013361094e-14,
+      "evalmod_normalized_polynomial_eval_residual_linf": 1.6659661548305007e-14,
+      "slots_to_coeffs_complex_linf_message_units": 3.61804107157018e-10,
+      "output_complex_linf_message_units": 0.00007937055589149449,
+      "max_abs_integer_part_of_raw_argument": 5,
+      "max_complex_distance_to_nearest_real_integer": 0.0036089044238710732,
+      "first_raw_argument_real": -1.000000000000008,
+      "first_raw_argument_imaginary": -4.696082751278204e-16,
+      "first_raw_argument_distance_to_half_integer": 0.499999999999992,
+      "first_output_real_message_units": 0.9999247027432818,
+      "first_output_imaginary_message_units": -0.00002509894800669512,
+      "staged_vs_stock_bootstrap_complex_linf": 0
+    },
+    {
+      "fixture": "waveform",
+      "max_input_complex_magnitude": 1,
+      "admissible": true,
+      "input_error_complex_linf_message_units": 7.451881836472255e-11,
+      "scale_down_phase_matches_integer_multiplication_mod_q0": true,
+      "mod_raise_phase_mod_period_residual_linf": 4.475586568019145e-16,
+      "coeffs_to_slots_normalized_argument_residual_linf": 1.7884107947639604e-14,
+      "evalmod_normalized_polynomial_eval_residual_linf": 2.0754214599348873e-14,
+      "slots_to_coeffs_complex_linf_message_units": 2.58660576135509e-10,
+      "output_complex_linf_message_units": 0.000001729562512494321,
+      "max_abs_integer_part_of_raw_argument": 4,
+      "max_complex_distance_to_nearest_real_integer": 0.000598053969651402,
+      "first_raw_argument_real": -0.00004170268274295008,
+      "first_raw_argument_imaginary": -1.801969825078533e-16,
+      "first_raw_argument_distance_to_half_integer": 0.49995829731725705,
+      "first_output_real_message_units": 0.9999988670248068,
+      "first_output_imaginary_message_units": 5.961711473522703e-11,
+      "staged_vs_stock_bootstrap_complex_linf": 0
+    },
+    {
+      "fixture": "aligned_half_wrap",
+      "max_input_complex_magnitude": 128.0000000000291,
+      "admissible": false,
+      "input_error_complex_linf_message_units": 5.7156873781152326e-11,
+      "scale_down_phase_matches_integer_multiplication_mod_q0": true,
+      "mod_raise_phase_mod_period_residual_linf": 4.0419056990250415e-16,
+      "coeffs_to_slots_normalized_argument_residual_linf": 1.5282436136356635e-14,
+      "evalmod_normalized_polynomial_eval_residual_linf": 2.2930696320910192e-14,
+      "slots_to_coeffs_complex_linf_message_units": 4.6402690580063724e-11,
+      "output_complex_linf_message_units": 128.00000000013793,
+      "max_abs_integer_part_of_raw_argument": 5,
+      "max_complex_distance_to_nearest_real_integer": 0.499999999999988,
+      "first_raw_argument_real": -2.500000000000012,
+      "first_raw_argument_imaginary": -6.96403932083568e-15,
+      "first_raw_argument_distance_to_half_integer": 1.199040866595169e-14,
+      "first_output_real_message_units": 4.216359484301383e-12,
+      "first_output_imaginary_message_units": -2.6488429499771176e-11,
+      "staged_vs_stock_bootstrap_complex_linf": 0
+    },
+    {
+      "fixture": "legacy_input_scale_midpoint",
+      "max_input_complex_magnitude": 16384.000000003725,
+      "admissible": false,
+      "input_error_complex_linf_message_units": 32768.000000007494,
+      "scale_down_phase_matches_integer_multiplication_mod_q0": true,
+      "mod_raise_phase_mod_period_residual_linf": 4.527628272298437e-16,
+      "coeffs_to_slots_normalized_argument_residual_linf": 1.7597731925199597e-14,
+      "evalmod_normalized_polynomial_eval_residual_linf": 2.898061590045119e-14,
+      "slots_to_coeffs_complex_linf_message_units": 5.883900164640732e-11,
+      "output_complex_linf_message_units": 16384.000000003798,
+      "max_abs_integer_part_of_raw_argument": 5,
+      "max_complex_distance_to_nearest_real_integer": 5.5293047000319164e-14,
+      "first_raw_argument_real": 2.000000000000017,
+      "first_raw_argument_imaginary": 2.1812293574566334e-15,
+      "first_raw_argument_distance_to_half_integer": 0.4999999999999831,
+      "first_output_real_message_units": -2.86708964191312e-11,
+      "first_output_imaginary_message_units": -6.888573816712799e-12,
+      "staged_vs_stock_bootstrap_complex_linf": 0
+    }
+  ],
+  "classification": "empirical correspondence, one realized key draw; no uniform or failure-probability certificate"
+}

@@ -16,7 +16,9 @@ import (
 //
 //	affine -> square activation -> refresh -> affine
 //
-// under symmetric online timers (Encode/Encrypt/Decrypt/Decode excluded from all arms):
+// in fixed-order, one-shot exploratory timings. All arms charge public
+// weight and bias encoding. Input encoding, encryption, and output
+// decryption and decoding are outside the timers.
 //  1. Arm 1 (Standard separate): ring.Standard (LogN=11), 2 separate 64-slot cts (2 bootstraps);
 //  2. Arm 1b (Standard packed counter-baseline): ring.Standard (LogN=11), packs both 64-slot
 //     real vectors into one 128-slot ciphertext (1 bootstrap, no DomainSwitcher keys);
@@ -100,7 +102,33 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 	stdEncryptor := rlwe.NewEncryptor(stdParams, stdSk)
 	stdDecryptor := rlwe.NewDecryptor(stdParams, stdSk)
 
-	// Arm 1: Standard CKKS separate (online timer excludes encode/encrypt/decrypt/decode)
+	check := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	affine := func(params ckks.Parameters, eval *ckks.Evaluator, enc *ckks.Encoder, ct *rlwe.Ciphertext, weights, bias []float64) *rlwe.Ciphertext {
+		w := ckks.NewPlaintext(params, ct.Level())
+		w.LogDimensions = ct.LogDimensions
+		check(enc.Encode(weights, w))
+		next, err := eval.MulRelinNew(ct, w)
+		next = must(t, next, err)
+		check(eval.Rescale(next, next))
+		b := ckks.NewPlaintext(params, next.Level())
+		b.LogDimensions = next.LogDimensions
+		check(enc.Encode(bias, b))
+		check(eval.Add(next, b, next))
+		return next
+	}
+	square := func(eval *ckks.Evaluator, ct *rlwe.Ciphertext) *rlwe.Ciphertext {
+		sq, err := eval.MulRelinNew(ct, ct)
+		sq = must(t, sq, err)
+		check(eval.Rescale(sq, sq))
+		return sq
+	}
+
+	// Arm 1: Standard CKKS separate
 	runStandardCut := func(vals []float64) ([]float64, int, time.Duration) {
 		pt := ckks.NewPlaintext(stdParams, stdParams.MaxLevel())
 		pt.LogDimensions = ring.Dimensions{Rows: 0, Cols: logSlots}
@@ -114,39 +142,10 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 		ctBytes := ct.BinarySize()
 
 		start := time.Now()
-		ptW1 := ckks.NewPlaintext(stdParams, ct.Level())
-		ptW1.LogDimensions = ct.LogDimensions
-		_ = stdEnc.Encode(w1, ptW1)
-		ct, err = stdEval.MulRelinNew(ct, ptW1)
-		if err != nil {
-			t.Fatalf("std mul w1: %v", err)
-		}
-		_ = stdEval.Rescale(ct, ct)
-		ptB1 := ckks.NewPlaintext(stdParams, ct.Level())
-		ptB1.LogDimensions = ct.LogDimensions
-		_ = stdEnc.Encode(b1, ptB1)
-		_ = stdEval.Add(ct, ptB1, ct)
-		ct, err = stdEval.MulRelinNew(ct, ct)
-		if err != nil {
-			t.Fatalf("std square: %v", err)
-		}
-		_ = stdEval.Rescale(ct, ct)
+		ct = square(stdEval, affine(stdParams, stdEval, stdEnc, ct, w1, b1))
 		ct, err = stdBtpEval.Bootstrap(ct)
-		if err != nil {
-			t.Fatalf("std bootstrap: %v", err)
-		}
-		ptW2 := ckks.NewPlaintext(stdParams, ct.Level())
-		ptW2.LogDimensions = ct.LogDimensions
-		_ = stdEnc.Encode(w2, ptW2)
-		ct, err = stdEval.MulRelinNew(ct, ptW2)
-		if err != nil {
-			t.Fatalf("std mul w2: %v", err)
-		}
-		_ = stdEval.Rescale(ct, ct)
-		ptB2 := ckks.NewPlaintext(stdParams, ct.Level())
-		ptB2.LogDimensions = ct.LogDimensions
-		_ = stdEnc.Encode(b2, ptB2)
-		_ = stdEval.Add(ct, ptB2, ct)
+		ct = must(t, ct, err)
+		ct = affine(stdParams, stdEval, stdEnc, ct, w2, b2)
 		elapsed := time.Since(start)
 
 		dec := make([]float64, numSlots)
@@ -186,39 +185,19 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 
 	ptAB := ckks.NewPlaintext(stdParams, stdParams.MaxLevel())
 	ptAB.LogDimensions = ring.Dimensions{Rows: 0, Cols: logSlots + 1}
-	_ = stdEnc.Encode(inAB, ptAB)
+	check(stdEnc.Encode(inAB, ptAB))
 	ctAB, err := stdEncryptor.EncryptNew(ptAB)
 	if err != nil {
 		t.Fatalf("std packed encrypt: %v", err)
 	}
 	startStdPacked := time.Now()
-	ptW1AB := ckks.NewPlaintext(stdParams, ctAB.Level())
-	ptW1AB.LogDimensions = ctAB.LogDimensions
-	_ = stdEnc.Encode(w1AB, ptW1AB)
-	ctAB, _ = stdEval.MulRelinNew(ctAB, ptW1AB)
-	_ = stdEval.Rescale(ctAB, ctAB)
-	ptB1AB := ckks.NewPlaintext(stdParams, ctAB.Level())
-	ptB1AB.LogDimensions = ctAB.LogDimensions
-	_ = stdEnc.Encode(b1AB, ptB1AB)
-	_ = stdEval.Add(ctAB, ptB1AB, ctAB)
-	ctAB, _ = stdEval.MulRelinNew(ctAB, ctAB)
-	_ = stdEval.Rescale(ctAB, ctAB)
+	ctAB = square(stdEval, affine(stdParams, stdEval, stdEnc, ctAB, w1AB, b1AB))
 	ctAB, err = stdPackedBtpEval.Bootstrap(ctAB)
-	if err != nil {
-		t.Fatalf("std packed bootstrap: %v", err)
-	}
-	ptW2AB := ckks.NewPlaintext(stdParams, ctAB.Level())
-	ptW2AB.LogDimensions = ctAB.LogDimensions
-	_ = stdEnc.Encode(w2AB, ptW2AB)
-	ctAB, _ = stdEval.MulRelinNew(ctAB, ptW2AB)
-	_ = stdEval.Rescale(ctAB, ctAB)
-	ptB2AB := ckks.NewPlaintext(stdParams, ctAB.Level())
-	ptB2AB.LogDimensions = ctAB.LogDimensions
-	_ = stdEnc.Encode(b2AB, ptB2AB)
-	_ = stdEval.Add(ctAB, ptB2AB, ctAB)
+	ctAB = must(t, ctAB, err)
+	ctAB = affine(stdParams, stdEval, stdEnc, ctAB, w2AB, b2AB)
 	stdPackedDur := time.Since(startStdPacked)
 	decAB := make([]float64, 2*numSlots)
-	_ = stdEnc.Decode(stdDecryptor.DecryptNew(ctAB), decAB)
+	check(stdEnc.Decode(stdDecryptor.DecryptNew(ctAB), decAB))
 	gotStdPackedA := decAB[:numSlots]
 	gotStdPackedB := decAB[numSlots:]
 
@@ -258,7 +237,7 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 	ciEncrypt := func(vals []float64) (*rlwe.Ciphertext, int) {
 		pt := ckks.NewPlaintext(ciParams, ciParams.MaxLevel())
 		pt.LogDimensions = ring.Dimensions{Rows: 0, Cols: logSlots}
-		_ = ciEnc.Encode(vals, pt)
+		check(ciEnc.Encode(vals, pt))
 		ct, err := ciEncryptor.EncryptNew(pt)
 		if err != nil {
 			t.Fatalf("ci encrypt: %v", err)
@@ -266,34 +245,14 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 		return ct, ct.BinarySize()
 	}
 	ciPreOnline := func(ct *rlwe.Ciphertext) *rlwe.Ciphertext {
-		ptW1 := ckks.NewPlaintext(ciParams, ct.Level())
-		ptW1.LogDimensions = ct.LogDimensions
-		_ = ciEnc.Encode(w1, ptW1)
-		ct, _ = ciEval.MulRelinNew(ct, ptW1)
-		_ = ciEval.Rescale(ct, ct)
-		ptB1 := ckks.NewPlaintext(ciParams, ct.Level())
-		ptB1.LogDimensions = ct.LogDimensions
-		_ = ciEnc.Encode(b1, ptB1)
-		_ = ciEval.Add(ct, ptB1, ct)
-		ct, _ = ciEval.MulRelinNew(ct, ct)
-		_ = ciEval.Rescale(ct, ct)
-		return ct
+		return square(ciEval, affine(ciParams, ciEval, ciEnc, ct, w1, b1))
 	}
 	ciPostOnline := func(ct *rlwe.Ciphertext) *rlwe.Ciphertext {
-		ptW2 := ckks.NewPlaintext(ciParams, ct.Level())
-		ptW2.LogDimensions = ct.LogDimensions
-		_ = ciEnc.Encode(w2, ptW2)
-		ct, _ = ciEval.MulRelinNew(ct, ptW2)
-		_ = ciEval.Rescale(ct, ct)
-		ptB2 := ckks.NewPlaintext(ciParams, ct.Level())
-		ptB2.LogDimensions = ct.LogDimensions
-		_ = ciEnc.Encode(b2, ptB2)
-		_ = ciEval.Add(ct, ptB2, ct)
-		return ct
+		return affine(ciParams, ciEval, ciEnc, ct, w2, b2)
 	}
 	ciDecode := func(ct *rlwe.Ciphertext) []float64 {
 		dec := make([]float64, numSlots)
-		_ = ciEnc.Decode(ciDecryptor.DecryptNew(ct), dec)
+		check(ciEnc.Decode(ciDecryptor.DecryptNew(ct), dec))
 		return dec
 	}
 
@@ -326,13 +285,8 @@ func TestConjugateInvariantRealRefresh(t *testing.T) {
 	gotCIPairB := ciDecode(ctPairOutB)
 
 	maxAbsErr := func(got, want []float64) float64 {
-		m := 0.0
-		for i := range got {
-			if d := math.Abs(got[i] - want[i]); d > m {
-				m = d
-			}
-		}
-		return m
+		d, err := realSlotMaxError(got, want)
+		return must(t, d, err)
 	}
 
 	errStdA := maxAbsErr(gotStdA, wantA)

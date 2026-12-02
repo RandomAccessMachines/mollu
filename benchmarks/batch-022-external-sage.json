@@ -1,0 +1,391 @@
+{
+  "attacks": [
+    "primal_usvp",
+    "primal_bdd",
+    "dual",
+    "dual_hybrid"
+  ],
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "sage": "10.8",
+    "scipy": "1.16.3",
+    "thread_limits": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "error_model": "Nominal discrete Gaussian, sigma=3.2, declared support [-19,19]. A moment-based surrogate for the Lattigo sampler.",
+  "estimator": "https://github.com/malb/lattice-estimator",
+  "outside_model": "Ring-aware hybrid, joint related-key/KDM exposure and aggregate convolution.",
+  "primal_shape": "GSA",
+  "profiles": {
+    "B011-018-native-one56-dense": {
+      "attacks": {
+        "dual": {
+          "estimator_log": "",
+          "exception": "NotImplementedError",
+          "message": "Unknown how to exploit sparsity of D(\u03c3=0.71, \u03bc=0.00, n=32768)",
+          "status": "unsupported"
+        },
+        "dual_hybrid": {
+          "status": "timeout"
+        },
+        "primal_bdd": {
+          "estimator_log": "",
+          "log2_rop": 132.7548031566128,
+          "raw": {
+            "beta": "342",
+            "d": "63459",
+            "eta": "369",
+            "red": "9.15553543909350e39",
+            "rop": "9.18708677841942e39",
+            "svp": "3.15513393259183e37",
+            "tag": "bdd"
+          },
+          "status": "complete"
+        },
+        "primal_usvp": {
+          "estimator_log": "",
+          "log2_rop": 132.7609741894172,
+          "raw": {
+            "beta": "342",
+            "d": "63948",
+            "delta": "1.00443405613295",
+            "red": "9.22646810112935e39",
+            "rop": "9.22646810112935e39",
+            "tag": "usvp"
+          },
+          "status": "complete"
+        }
+      },
+      "input": {
+        "aggregate_rows": [
+          {
+            "error_draws_per_row": 17,
+            "key_id": "return-full-q-p0",
+            "rows": 1
+          }
+        ],
+        "arm": "native",
+        "basis": {
+          "p": [
+            72057594038321153
+          ],
+          "q": [
+            1099512938497,
+            2147352577,
+            2146959361,
+            2148728833,
+            34359410689,
+            34359214081,
+            34357444609,
+            36028797019488257,
+            36028797020209153,
+            36028797017456641,
+            36028797020602369,
+            36028797020864513,
+            36028797023420417,
+            36028797014704129,
+            36028797014573057,
+            4503599627763713,
+            4503599628353537
+          ],
+          "qp_decimal": "1833227311820272689557946399688470818299355002665521005419244677402131755126303606399570790293534659062866649650762275218551140447367185055986975733374429649579721987249314785664594491330633689524168410661766565487958195393802018136101777288143720022017"
+        },
+        "basis_name": "full-q-p0",
+        "dimension": 32768,
+        "ordinary_error_rows": 442,
+        "row_error": {
+          "Bound": 19.2,
+          "Sigma": 3.2,
+          "Type": "DiscreteGaussian"
+        },
+        "secret": {
+          "hamming_weight": 16384,
+          "law": "uniform fixed weight with independent signs"
+        },
+        "source": {
+          "compiled_source_revision": "94d72b35d15287a43c151d643ab220252ca21797",
+          "path": "benchmarks/batch-016-frozen-confirmation/campaign.json",
+          "sha256": "c7caf1301fa89b0bd2e5c34b92ea1c85ba1c94213ebc0cc02e5e18926fc843f5"
+        },
+        "target_family": "dense"
+      },
+      "nominal_independent_scalar_samples": 14483456
+    },
+    "B011-018-sparse-bridge-Q0P0": {
+      "attacks": {
+        "dual": {
+          "estimator_log": "",
+          "exception": "NotImplementedError",
+          "message": "Unknown how to exploit sparsity of D(\u03c3=0.03, \u03bc=0.00, n=32768)",
+          "status": "unsupported"
+        },
+        "dual_hybrid": {
+          "estimator_log": "",
+          "log2_rop": null,
+          "raw": {
+            "N": "+infinity",
+            "beta": "1753",
+            "beta_": "1707",
+            "guess": "+infinity",
+            "m": "32768",
+            "p": "2",
+            "red": "+Infinity",
+            "rop": "+Infinity",
+            "t": "0",
+            "zeta": "0"
+          },
+          "status": "no_finite_cost"
+        },
+        "primal_bdd": {
+          "estimator_log": "",
+          "log2_rop": null,
+          "raw": {
+            "rop": "+Infinity",
+            "tag": "bdd"
+          },
+          "status": "no_finite_cost"
+        },
+        "primal_usvp": {
+          "estimator_log": "",
+          "log2_rop": null,
+          "raw": {
+            "rop": "+Infinity",
+            "tag": "usvp"
+          },
+          "status": "no_finite_cost"
+        }
+      },
+      "input": {
+        "aggregate_rows": [],
+        "arm": "grouped",
+        "basis": {
+          "p": [
+            72057594038321153
+          ],
+          "q": [
+            1099512938497
+          ],
+          "qp_decimal": "79228256962098399759623127041"
+        },
+        "basis_name": "q0-p0",
+        "dimension": 32768,
+        "ordinary_error_rows": 1,
+        "row_error": {
+          "Bound": 19.2,
+          "Sigma": 3.2,
+          "Type": "DiscreteGaussian"
+        },
+        "secret": {
+          "hamming_weight": 32,
+          "law": "uniform fixed weight with independent signs"
+        },
+        "source": {
+          "compiled_source_revision": "94d72b35d15287a43c151d643ab220252ca21797",
+          "path": "benchmarks/batch-016-frozen-confirmation/campaign.json",
+          "sha256": "c7caf1301fa89b0bd2e5c34b92ea1c85ba1c94213ebc0cc02e5e18926fc843f5"
+        },
+        "target_family": "sparse"
+      },
+      "nominal_independent_scalar_samples": 32768
+    },
+    "B016-018-asymmetric-grouped-mixed-dense": {
+      "attacks": {
+        "dual": {
+          "estimator_log": "",
+          "exception": "NotImplementedError",
+          "message": "Unknown how to exploit sparsity of D(\u03c3=0.71, \u03bc=0.00, n=32768)",
+          "status": "unsupported"
+        },
+        "dual_hybrid": {
+          "status": "timeout"
+        },
+        "primal_bdd": {
+          "estimator_log": "",
+          "log2_rop": 129.47611062289843,
+          "raw": {
+            "beta": "330",
+            "d": "65072",
+            "eta": "363",
+            "red": "9.36704794057009e38",
+            "rop": "9.46657803879307e38",
+            "svp": "9.95300982229796e36",
+            "tag": "bdd"
+          },
+          "status": "complete"
+        },
+        "primal_usvp": {
+          "estimator_log": "",
+          "log2_rop": 129.6910208176116,
+          "raw": {
+            "beta": "331",
+            "d": "63001",
+            "delta": "1.00453331842628",
+            "red": "1.09872102292047e39",
+            "rop": "1.09872102292047e39",
+            "tag": "usvp"
+          },
+          "status": "complete"
+        }
+      },
+      "input": {
+        "aggregate_rows": [
+          {
+            "error_draws_per_row": 14,
+            "key_id": "return-full-q-p0p1",
+            "rows": 1
+          }
+        ],
+        "arm": "grouped",
+        "basis": {
+          "p": [
+            72057594038321153,
+            786433
+          ],
+          "q": [
+            1099512938497,
+            2147352577,
+            2146959361,
+            2148728833,
+            34359410689,
+            34359214081,
+            34357444609,
+            36028797019488257,
+            36028797020209153,
+            36028797017456641,
+            36028797020602369,
+            36028797020864513,
+            36028797023420417,
+            36028797014704129,
+            36028797014573057,
+            4503599627763713,
+            4503599628353537
+          ],
+          "qp_decimal": "1441710454516752512067124460946203171047616652811253680854872849383390682579244324091633655322915342530787407884797928386950829035444317445135005286924852832607929501598440374834564039600624244353560335701965065396391427478133902528828929018046730168074895361"
+        },
+        "basis_name": "full-q-p0p1",
+        "dimension": 32768,
+        "ordinary_error_rows": 98,
+        "row_error": {
+          "Bound": 19.2,
+          "Sigma": 3.2,
+          "Type": "DiscreteGaussian"
+        },
+        "secret": {
+          "hamming_weight": 16384,
+          "law": "uniform fixed weight with independent signs"
+        },
+        "source": {
+          "compiled_source_revision": "94d72b35d15287a43c151d643ab220252ca21797",
+          "path": "benchmarks/batch-016-frozen-confirmation/campaign.json",
+          "sha256": "c7caf1301fa89b0bd2e5c34b92ea1c85ba1c94213ebc0cc02e5e18926fc843f5"
+        },
+        "target_family": "dense"
+      },
+      "nominal_independent_scalar_samples": 3211264
+    },
+    "B016-018-asymmetric-mixed-one-p-return-dense": {
+      "attacks": {
+        "dual": {
+          "estimator_log": "",
+          "exception": "NotImplementedError",
+          "message": "Unknown how to exploit sparsity of D(\u03c3=0.71, \u03bc=0.00, n=32768)",
+          "status": "unsupported"
+        },
+        "dual_hybrid": {
+          "status": "timeout"
+        },
+        "primal_bdd": {
+          "estimator_log": "",
+          "log2_rop": 129.47611062289843,
+          "raw": {
+            "beta": "330",
+            "d": "65072",
+            "eta": "363",
+            "red": "9.36704794057009e38",
+            "rop": "9.46657803879307e38",
+            "svp": "9.95300982229796e36",
+            "tag": "bdd"
+          },
+          "status": "complete"
+        },
+        "primal_usvp": {
+          "estimator_log": "",
+          "log2_rop": 129.6910208176116,
+          "raw": {
+            "beta": "331",
+            "d": "63001",
+            "delta": "1.00453331842628",
+            "red": "1.09872102292047e39",
+            "rop": "1.09872102292047e39",
+            "tag": "usvp"
+          },
+          "status": "complete"
+        }
+      },
+      "input": {
+        "aggregate_rows": [],
+        "arm": "one-p-return-mixed-trace",
+        "basis": {
+          "p": [
+            72057594038321153,
+            786433
+          ],
+          "q": [
+            1099512938497,
+            2147352577,
+            2146959361,
+            2148728833,
+            34359410689,
+            34359214081,
+            34357444609,
+            36028797019488257,
+            36028797020209153,
+            36028797017456641,
+            36028797020602369,
+            36028797020864513,
+            36028797023420417,
+            36028797014704129,
+            36028797014573057,
+            4503599627763713,
+            4503599628353537
+          ],
+          "qp_decimal": "1441710454516752512067124460946203171047616652811253680854872849383390682579244324091633655322915342530787407884797928386950829035444317445135005286924852832607929501598440374834564039600624244353560335701965065396391427478133902528828929018046730168074895361"
+        },
+        "basis_name": "full-q-p0p1",
+        "dimension": 32768,
+        "ordinary_error_rows": 84,
+        "row_error": {
+          "Bound": 19.2,
+          "Sigma": 3.2,
+          "Type": "DiscreteGaussian"
+        },
+        "secret": {
+          "hamming_weight": 16384,
+          "law": "uniform fixed weight with independent signs"
+        },
+        "source": {
+          "compiled_source_revision": "45b0be77fb1dc6160709369547cb9c79296d18ba",
+          "path": "benchmarks/batch-016-mixed-one-p-retry-interference/campaign.json",
+          "sha256": "94b2fcdb6a0999e442b1c8b8642237cf85545369b90686bf9ac4773f00f7fb7f"
+        },
+        "target_family": "dense"
+      },
+      "nominal_independent_scalar_samples": 2752512
+    }
+  },
+  "red_cost_model": "RC.MATZOV",
+  "revision": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "sample_model": "Each ordinary-error row supplies N scalar samples at the largest single basis for the unknown target secret. They are treated as independent only in this screening model. No aggregate returns, other bases, or ring-dependent samples are modeled jointly.",
+  "schema": "mollu-external-ordinary-lwe-check/v1",
+  "stop_budget": {
+    "seconds_per_attack": 15,
+    "seconds_per_profile": 60
+  },
+  "target_law": "SparseBinomial(eta=1, hw=H, n=N), uniform H-element support and independent signs"
+}

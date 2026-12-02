@@ -1,0 +1,211 @@
+{
+  "error_sampler": {
+    "Type": "DiscreteGaussian",
+    "Sigma": 3.2,
+    "Bound": 19.2
+  },
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "goos": "darwin",
+  "oracle_sha256": "3bf7f64b155713b4dae05ed42f94eb6cb050007b751526b5bc1b9447b2491413",
+  "p": [
+    2305843009213616129,
+    2305843009213554689
+  ],
+  "q": [
+    36028797018972161,
+    1099511590913,
+    1099511549953,
+    1099511525377,
+    1099511492609,
+    1099511480321,
+    1099511795713,
+    1099511799809,
+    1099511836673,
+    1099511390209,
+    1099511369729,
+    1099511922689,
+    1099512004609,
+    1099511259137,
+    1099512041473,
+    1099512082433,
+    1099512094721,
+    1099511111681,
+    1099512266753,
+    1099512291329,
+    1099512299521,
+    1099510976513,
+    1099512328193,
+    1099510960129,
+    1099512365057,
+    1099512373249,
+    1099510890497,
+    1099512422401,
+    1099510886401,
+    1099512434689,
+    1099510824961,
+    1099512524801
+  ],
+  "results": [
+    {
+      "fixture": "residual",
+      "schedule": "explicit",
+      "levels_before_matching": 21,
+      "common_output_level": 10,
+      "output_log2_scale": 39.999997409502676,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 24,
+        "scalar_multiply": 14,
+        "add": 18,
+        "rotate": 3,
+        "rescale": 34
+      },
+      "max_plaintext_approximation_error": 1.071365218763276e-12,
+      "max_ckks_to_approximation_error": 9.131872899577538e-8,
+      "max_total_complex_error": 9.131980035805077e-8
+    },
+    {
+      "fixture": "residual",
+      "schedule": "normalized",
+      "levels_before_matching": 18,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999673232329,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 13,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 27
+      },
+      "max_plaintext_approximation_error": 1.1102230246251565e-16,
+      "max_ckks_to_approximation_error": 0.000005058292617200853,
+      "max_total_complex_error": 0.000005058292617200853
+    },
+    {
+      "fixture": "residual",
+      "schedule": "folded",
+      "levels_before_matching": 17,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999484588868,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 11,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 25
+      },
+      "max_plaintext_approximation_error": 1.1102230246251565e-16,
+      "max_ckks_to_approximation_error": 0.000006740289709667438,
+      "max_total_complex_error": 0.000006740289709667438
+    },
+    {
+      "fixture": "low",
+      "schedule": "explicit",
+      "levels_before_matching": 21,
+      "common_output_level": 10,
+      "output_log2_scale": 39.999997409502676,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 24,
+        "scalar_multiply": 14,
+        "add": 18,
+        "rotate": 3,
+        "rescale": 34
+      },
+      "max_plaintext_approximation_error": 2.0726716454255723e-9,
+      "max_ckks_to_approximation_error": 5.629073706012054e-8,
+      "max_total_complex_error": 5.421806809076068e-8
+    },
+    {
+      "fixture": "low",
+      "schedule": "normalized",
+      "levels_before_matching": 18,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999673232329,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 13,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 27
+      },
+      "max_plaintext_approximation_error": 2.9392513485604344e-8,
+      "max_ckks_to_approximation_error": 1.8758396175648466e-7,
+      "max_total_complex_error": 2.169764407700233e-7
+    },
+    {
+      "fixture": "low",
+      "schedule": "folded",
+      "levels_before_matching": 17,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999484588868,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 11,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 25
+      },
+      "max_plaintext_approximation_error": 2.9392513485604344e-8,
+      "max_ckks_to_approximation_error": 2.490264513219087e-7,
+      "max_total_complex_error": 2.7841892074912666e-7
+    },
+    {
+      "fixture": "upper",
+      "schedule": "explicit",
+      "levels_before_matching": 21,
+      "common_output_level": 10,
+      "output_log2_scale": 39.999997409502676,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 24,
+        "scalar_multiply": 14,
+        "add": 18,
+        "rotate": 3,
+        "rescale": 34
+      },
+      "max_plaintext_approximation_error": 1.308717578751839e-10,
+      "max_ckks_to_approximation_error": 4.786505151690486e-8,
+      "max_total_complex_error": 4.79959170112422e-8
+    },
+    {
+      "fixture": "upper",
+      "schedule": "normalized",
+      "levels_before_matching": 18,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999673232329,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 13,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 27
+      },
+      "max_plaintext_approximation_error": 1.3938106224742342e-9,
+      "max_ckks_to_approximation_error": 0.0000048845337118524095,
+      "max_total_complex_error": 0.00000488592752247263
+    },
+    {
+      "fixture": "upper",
+      "schedule": "folded",
+      "levels_before_matching": 17,
+      "common_output_level": 10,
+      "output_log2_scale": 39.99999484588868,
+      "actual_work": {
+        "ciphertext_multiply_and_relinearize": 18,
+        "scalar_multiply": 11,
+        "add": 10,
+        "rotate": 3,
+        "rescale": 25
+      },
+      "max_plaintext_approximation_error": 1.3938106224742342e-9,
+      "max_ckks_to_approximation_error": 0.000006508722635056105,
+      "max_total_complex_error": 0.0000065101164456461625
+    }
+  ],
+  "ring_degree": 2048,
+  "scope": "sampled complex correctness and counted work on a reduced-size CPU context",
+  "secret": {
+    "Type": "Ternary",
+    "H": 64
+  },
+  "slots": 1024
+}

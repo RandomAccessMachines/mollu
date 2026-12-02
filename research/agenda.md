@@ -32,14 +32,21 @@ Compact transport preserves the BGV latency advantage including
 all pack and unpack stages. Tight bits leave only a 128,000-byte
 difference, and compact words tie. [Batch 049](decisions/batch-049.md)
 
-The direct transfer to the pretrained Stories260K gated
-feed-forward block missed the frozen calibration gate in all
-750 cells. The five selected exact integer outputs also exceeded
-the classifier's centered plaintext interval. Fit a higher-degree
-shared SiLU control against both output gates on the same full
-block. Use fresh held-out contexts before comparing CKKS depth,
-integer capacity and the cost of any rounding.
-[Batch 050](decisions/batch-050.md)
+The direct integer transfer to the pretrained Stories260K
+feed-forward block failed on fidelity and output capacity.
+A separate degree-six integrated trial fails on fresh
+worst-row error. An interval-controlled degree-ten
+complex-step program then passes and gives real encrypted
+output with 8.68% lower paired diagnostic latency and a
+9.44 MB smaller evaluation bank than factored real CKKS
+at the same shortest supported basis. Degree eight now
+passes the model-only diagnostic on the released positions.
+Next compare fresh degree-eight circuits at their shortest
+qualifying profiles, preserving the strongest real packing
+and both client boundaries.
+[Batch 050](decisions/batch-050.md) ·
+[Batch 051](decisions/batch-051.md) ·
+[Batch 053](decisions/batch-053.md)
 [Continuation](continuation.md)
 
 ## Discovery tracks

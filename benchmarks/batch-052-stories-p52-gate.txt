@@ -1,0 +1,30 @@
+=== RUN   TestStoriesFFNCKKS
+    stories_ffn_ckks_test.go:711: fixture SHA256 c1fac57d27c43ede503e21ecbf73d169aab9308cdf182b63e18d9137c6b38b42, N 16384, batch 32, SiLU degree 10
+=== RUN   TestStoriesFFNCKKS/standard
+    stories_ffn_ckks_test.go:716: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[4503599627763713], 25 Galois keys, 311454062 serialized bank bytes
+    stories_ffn_ckks_test.go:727: calibration 256 rows: aggregate 0.00199176166, worst row 0.0119502984, backend max 5.84178987e-06
+    stories_ffn_ckks_test.go:727: held_out 256 rows: aggregate 0.00210959901, worst row 0.0197247367, backend max 5.01091429e-06
+=== RUN   TestStoriesFFNCKKS/packed-split
+    stories_ffn_ckks_test.go:716: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[4503599627763713], 26 Galois keys, 326135398 serialized bank bytes
+    stories_ffn_ckks_test.go:727: calibration 256 rows: aggregate 0.00199175793, worst row 0.0119505074, backend max 7.46920111e-06
+    stories_ffn_ckks_test.go:727: held_out 256 rows: aggregate 0.0021096012, worst row 0.0197274987, backend max 7.77547867e-06
+=== RUN   TestStoriesFFNCKKS/packed-factored
+    stories_ffn_ckks_test.go:716: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[4503599627763713], 26 Galois keys, 326135398 serialized bank bytes
+    stories_ffn_ckks_test.go:727: calibration 256 rows: aggregate 0.00199177082, worst row 0.0119517468, backend max 1.09487888e-05
+    stories_ffn_ckks_test.go:727: held_out 256 rows: aggregate 0.002109648, worst row 0.0197256741, backend max 1.08579839e-05
+=== RUN   TestStoriesFFNCKKS/complex-step
+    stories_ffn_ckks_test.go:716: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[4503599627763713], 25 Galois keys, 311454062 serialized bank bytes
+    stories_ffn_ckks_test.go:727: calibration 256 rows: aggregate 0.00269407146, worst row 0.0156988966, backend max 0.000178975767
+    stories_ffn_ckks_test.go:727: held_out 256 rows: aggregate 0.00288831955, worst row 0.0236995123, backend max 0.000198854325
+=== RUN   TestStoriesFFNCKKS/complex-step-real
+    stories_ffn_ckks_test.go:716: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[4503599627763713], 26 Galois keys, 313027158 serialized bank bytes
+    stories_ffn_ckks_test.go:727: calibration 256 rows: aggregate 0.00269406067, worst row 0.0156303985, backend max 0.00019079845
+    stories_ffn_ckks_test.go:727: held_out 256 rows: aggregate 0.0028865806, worst row 0.0237104818, backend max 0.000142025896
+--- PASS: TestStoriesFFNCKKS (30.59s)
+    --- PASS: TestStoriesFFNCKKS/standard (7.74s)
+    --- PASS: TestStoriesFFNCKKS/packed-split (5.73s)
+    --- PASS: TestStoriesFFNCKKS/packed-factored (5.91s)
+    --- PASS: TestStoriesFFNCKKS/complex-step (5.51s)
+    --- PASS: TestStoriesFFNCKKS/complex-step-real (5.59s)
+PASS
+ok  	mollu/experiments/quantized	31.013s

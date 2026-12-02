@@ -109,6 +109,9 @@ Mollu.CertifiedPrecision.refresh_total_error_le.{u_1} {I : Type u_1} [Fintype I]
       (Mollu.RefreshModel.errorBounds stages).sum i
 Mollu.CertifiedPrecision.sin_scaled_sub_self_le {m ρ : ℝ} (hm : |m| ≤ ρ) :
   |Real.sin (2 * Real.pi * m) / (2 * Real.pi) - m| ≤ 2 * Real.pi ^ 2 / 3 * ρ ^ 3
+Mollu.ComplexStep.monomial_im_eq_odd_sum (n : ℕ) (x h : ℝ) :
+  ((↑x + Complex.I * ↑h) ^ n).im =
+    ∑ j ∈ Finset.range (n + 1), if j % 2 = 1 then (-1) ^ (j / 2) * ↑(n.choose j) * x ^ (n - j) * h ^ j else 0
 Mollu.ConjugateInvariant.galois_commutes_tau.{u_1} {A : Type u_1} [AddCommGroup A] (n : ℕ) [NeZero n] (g : ℕ)
   (hodd : Odd g) (f : Fin n → A) :
   Mollu.ConjugateInvariant.tau (Mollu.ConjugateInvariant.galois n g f) =

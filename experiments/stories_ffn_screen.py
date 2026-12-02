@@ -35,7 +35,7 @@ def read_tensor(root, record, filename, size):
     return tensor.astype(np.float64)
 
 
-def read_capture(path):
+def read_capture(path, prompts_path=capture.PROMPTS, prompts_hash=capture.PROMPTS_HASH):
     raw = path.read_bytes()
     manifest = json.loads(raw)
     model = manifest["model"]
@@ -45,7 +45,7 @@ def read_capture(path):
         or manifest["teacher_forced"] is not True
         or tuple(manifest["checkpoint_header"]) != capture.CONFIG
         or manifest["positions_per_prompt"] != capture.POSITIONS
-        or manifest["prompt_file_sha256"] != capture.PROMPTS_HASH
+        or manifest["prompt_file_sha256"] != prompts_hash
         or manifest["source"]["revision"] != capture.SOURCE_REV
         or manifest["source"]["sha256"] != capture.SOURCE_HASH
         or model["revision"] != capture.MODEL_REV
@@ -55,7 +55,8 @@ def read_capture(path):
         or manifest["trace"]["shape"] != [len(capture.SPLITS), capture.POSITIONS, capture.TRACE_WIDTH]
     ):
         raise ValueError("incompatible capture manifest")
-    for observed, expected in zip(manifest["prompts"], capture.load_prompts(), strict=True):
+    for observed, expected in zip(
+            manifest["prompts"], capture.load_prompts(prompts_path, prompts_hash), strict=True):
         if any(observed[key] != expected[key] for key in ("id", "split")):
             raise ValueError("incompatible prompt split")
     rows = len(capture.SPLITS) * capture.POSITIONS
@@ -300,9 +301,16 @@ def check_replay(result, expected):
     skip = {"environment", "capture", "capture_manifest_sha256"}
     check_value({key: value for key, value in result.items() if key not in skip},
                 {key: value for key, value in expected.items() if key not in skip}, "screen")
-    check_value({key: value for key, value in result["capture"].items() if key != "environment"},
-                {key: value for key, value in expected["capture"].items() if key != "environment"},
-                "capture")
+    manifests = []
+    for receipt in (result, expected):
+        manifest = dict(receipt["capture"])
+        manifest.pop("environment")
+        # An extractor CLI change is compatible if the instrumented program,
+        # checkpoint, prompts and every captured byte are the same.
+        manifest["source"] = {name: value for name, value in manifest["source"].items()
+                              if name != "extractor_sha256"}
+        manifests.append(manifest)
+    check_value(*manifests, "capture")
 
 
 def check_value(result, expected, path):

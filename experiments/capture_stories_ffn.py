@@ -119,8 +119,8 @@ def pinned(raw, expected, name):
     return raw
 
 
-def load_prompts():
-    data = json.loads(pinned(PROMPTS.read_bytes(), PROMPTS_HASH, "prompt fixture"))
+def load_prompts(path=PROMPTS, expected_hash=PROMPTS_HASH):
+    data = json.loads(pinned(path.read_bytes(), expected_hash, "prompt fixture"))
     prompts = data["prompts"]
     if (data["source_revision"] != SOURCE_REV or data["positions_per_prompt"] != POSITIONS
             or tuple(p["split"] for p in prompts) != SPLITS):
@@ -205,8 +205,8 @@ def verify_trace(trace, weights, weight_fields):
             "binary64_swiglu_max_absolute_error": max_product_error}
 
 
-def capture(args):
-    prompts = load_prompts()
+def capture(args, prompts_path=PROMPTS, prompts_hash=PROMPTS_HASH):
+    prompts = load_prompts(prompts_path, prompts_hash)
     weights, weight_fields = layer_weights(pinned((args.assets / CHECKPOINT).read_bytes(),
                                                   CHECKPOINT_HASH, "checkpoint"))
     pinned((args.assets / TOKENIZER).read_bytes(), TOKENIZER_HASH, "tokenizer")
@@ -253,7 +253,7 @@ def capture(args):
                   "tokenizer_sha256": TOKENIZER_HASH},
         "environment": {"platform": platform.platform(), "python": platform.python_version(),
                         "compiler": compiler, "flags": C_FLAGS, "threads": 1},
-        "prompt_file_sha256": PROMPTS_HASH, "prompts": prompt_records, "layer": 0,
+        "prompt_file_sha256": prompts_hash, "prompts": prompt_records, "layer": 0,
         "positions_per_prompt": POSITIONS, "teacher_forced": True, "fields": FIELDS,
         "trace": {"file": trace_name, "dtype": "<f4", "shape": [len(prompts), POSITIONS, TRACE_WIDTH],
                   "sha256": sha256(trace).hexdigest()},
@@ -274,7 +274,12 @@ def main():
     parser.add_argument("--source", type=Path, help="use a local copy of the pinned run.c")
     parser.add_argument("--cc", default="cc", help="C compiler command")
     parser.add_argument("--out", type=Path, default=ROOT / ".check/b050")
-    print(capture(parser.parse_args()))
+    parser.add_argument("--prompt-file", type=Path)
+    parser.add_argument("--prompt-sha256")
+    args = parser.parse_args()
+    if (args.prompt_file is None) != (args.prompt_sha256 is None):
+        parser.error("--prompt-file and --prompt-sha256 must appear together")
+    print(capture(args, args.prompt_file or PROMPTS, args.prompt_sha256 or PROMPTS_HASH))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+{
+  "schema": "mollu/batch-053/gate-only-diagnostic/v1",
+  "profile_sha256": "65910f8c1172791aff9ed7606fdb79b1c6dac4a6dec8dcffbf790fe3e8abbc66",
+  "fresh_trace_sha256": "7371ee5305563cd0439fa6aaeec6d574f1069ebbf2d270781c8faee73ff8719a",
+  "rows": 256,
+  "complex_step": 0.015625,
+  "tested": [
+    {
+      "degree": 6,
+      "mesh_error": 0.03158625198479936,
+      "separated": {
+        "aggregate": 0.023290389901435556,
+        "worst_row": 0.2104191970740159,
+        "worst_row_index": 5,
+        "passes": false
+      },
+      "holomorphic": {
+        "aggregate": 0.02400890887968636,
+        "worst_row": 0.21966332072170772,
+        "worst_row_index": 5,
+        "passes": false
+      }
+    },
+    {
+      "degree": 8,
+      "mesh_error": 0.00944533549494464,
+      "separated": {
+        "aggregate": 0.007047386573424245,
+        "worst_row": 0.06424329892327883,
+        "worst_row_index": 3,
+        "passes": true
+      },
+      "holomorphic": {
+        "aggregate": 0.007706764977062693,
+        "worst_row": 0.07124210687809628,
+        "worst_row_index": 3,
+        "passes": true
+      }
+    }
+  ]
+}

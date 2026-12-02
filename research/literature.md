@@ -224,3 +224,31 @@ integer release range, belong to the specified fit and grid.
 [SPA §§3–5](https://arxiv.org/html/2610.32065v1#S3) ·
 [Pinned Stories260K](https://huggingface.co/karpathy/tinyllamas/tree/cbffbc90324256436c13dc6b4592c82c1e716354/stories260K) ·
 [Batch 050 decision](decisions/batch-050.md)
+
+## Batches 051–053 gated FFN contractions
+
+Martins, Sturdza and Alonso derive complex-step
+differentiation from the imaginary terms in Taylor's
+expansion. nGraph-HE2 packs compatible real work into both
+components for linear CKKS computation. SPA retains the
+exact odd SiLU term and fits its even part. Mollu composes
+one fused linear projection, a holomorphic antiderivative
+and late imaginary extraction to contract the gated product.
+The closest real controls here also share the projection,
+and can balance real factors to match the polynomial depth.
+The measured difference includes the placement and cap of
+conjugation. Literature-level novelty remains provisional.
+[Complex-step derivative](https://doi.org/10.1145/838250.838251) ·
+[nGraph-HE2 §3.1.2](https://arxiv.org/pdf/1908.04172) ·
+[SPA §§3–5](https://arxiv.org/html/2610.32065v1#S3) ·
+[Batch 053](decisions/batch-053.md)
+
+Watt describes integer-valued polynomial bases and fixed
+divisors. The Batch 051 exact alternative uses the sum of
+two consecutive generalized binomial bases to encode the
+even polynomial. This preserves its modular monomial support
+while the selected integer example fits a smaller centered
+interval. The qualification at a smaller CRT lane count
+depends on the target prime budget and a passing fit.
+[Watt §2.1](https://cs.uwaterloo.ca/~smwatt/pub/reprints/2008-casa-symdecomp.pdf) ·
+[Batch 051](decisions/batch-051.md)

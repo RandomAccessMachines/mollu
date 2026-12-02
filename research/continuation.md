@@ -1,4 +1,36 @@
-# Resume Mollu after Batch 050
+# Resume Mollu after Batch 053
+
+The first pretrained Stories260K FFN passes under encryption
+at degree ten. In the tuned-prefix comparison, the real
+complex-step arm uses the same seven-prime basis as balanced
+real factoring and takes 228.14 ms versus 249.63 ms per
+32-query request. Its paired gain is 8.68%, bank 9.44 MB
+smaller, and wire bytes equal. The shared-host trials are
+diagnostic. Charging two requests and full setup gives a
+smaller 4.31% paired gain. The exact odd-power identity and
+captured dyadic polynomial differences are verified
+independently of encrypted precision.
+[Batch 052](decisions/batch-052.md) ·
+[Batch 053](decisions/batch-053.md)
+
+The next discriminating test uses degree eight and the
+original full-block output gates. Both paths pass those
+gates on the released cohort at degree eight, with 6.42%
+and 7.12% worst-row error. Degree six fails. Freeze
+new held-out contexts, evaluate both real and stepped
+controls with the shortest qualifying prefixes, and
+measure whether the material and latency advantage survives.
+This checks a stronger approximation policy before
+expanding to successive encrypted blocks.
+[Lower-degree diagnostic](../benchmarks/batch-053-stories-ffn-gate-only.json)
+
+The earlier calibration-selected degree-six fit fails on
+the fresh output worst row. Its integer-valued basis
+reduces exact centered capacity from 103 to 96 bits and
+crosses a lane boundary at a 50-bit prime cap. Both selected
+integer encodings fail held-out model fidelity. Keep the
+capacity result as a conditional representation finding.
+[Batch 051](decisions/batch-051.md)
 
 The narrow exact-integer layout failed to transfer to layer zero
 of the pretrained Stories260K feed-forward block. All 750
@@ -7,10 +39,7 @@ evaluated numerators from the five selected cells need 48–92
 bits of centered interval capacity, against the classifier's
 `T = 147457`. The held-out contexts also miss the output contract.
 Keep the strong classifier result and reject the unchanged FFN
-cut. The next test is a passing higher-degree shared SiLU
-control under both output gates on fresh held-out contexts.
-Price the actual CKKS depth, required exact capacity and the
-cost of any rounding before selecting an encrypted comparator.
+cut.
 [Batch 050 decision and replay](decisions/batch-050.md)
 
 At width 512 and degree 4,096, the actual tight-packing round

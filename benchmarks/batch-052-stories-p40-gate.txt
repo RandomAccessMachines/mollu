@@ -1,0 +1,26 @@
+=== RUN   TestStoriesFFNCKKS
+    stories_ffn_ckks_test.go:710: fixture SHA256 c1fac57d27c43ede503e21ecbf73d169aab9308cdf182b63e18d9137c6b38b42, N 16384, batch 32, SiLU degree 10
+=== RUN   TestStoriesFFNCKKS/standard
+    stories_ffn_ckks_test.go:715: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[1099511922689], 25 Galois keys, 311454062 serialized bank bytes
+    stories_ffn_ckks_test.go:719: standard FFN failed backend correspondence at rows [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31], max residual 0.000937074769
+=== RUN   TestStoriesFFNCKKS/packed-split
+    stories_ffn_ckks_test.go:715: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[1099511922689], 26 Galois keys, 326135398 serialized bank bytes
+    stories_ffn_ckks_test.go:719: packed-split FFN failed backend correspondence at rows [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31], max residual 0.00276330375
+=== RUN   TestStoriesFFNCKKS/packed-factored
+    stories_ffn_ckks_test.go:715: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[1099511922689], 26 Galois keys, 326135398 serialized bank bytes
+    stories_ffn_ckks_test.go:719: packed-factored FFN failed backend correspondence at rows [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31], max residual 0.00326128453
+=== RUN   TestStoriesFFNCKKS/complex-step
+    stories_ffn_ckks_test.go:715: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[1099511922689], 25 Galois keys, 311454062 serialized bank bytes
+    stories_ffn_ckks_test.go:719: complex-step FFN failed backend correspondence at rows [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31], max residual 0.0599148758
+=== RUN   TestStoriesFFNCKKS/complex-step-real
+    stories_ffn_ckks_test.go:715: Q=[140737488486401 17179967489 17179672577 17180262401 17180295169 17180393473 17179410433 17180557313] P=[1099511922689], 26 Galois keys, 313027158 serialized bank bytes
+    stories_ffn_ckks_test.go:719: complex-step-real FFN failed backend correspondence at rows [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31], max residual 0.0373009143
+--- FAIL: TestStoriesFFNCKKS (6.87s)
+    --- FAIL: TestStoriesFFNCKKS/standard (1.57s)
+    --- FAIL: TestStoriesFFNCKKS/packed-split (1.32s)
+    --- FAIL: TestStoriesFFNCKKS/packed-factored (1.32s)
+    --- FAIL: TestStoriesFFNCKKS/complex-step (1.28s)
+    --- FAIL: TestStoriesFFNCKKS/complex-step-real (1.27s)
+FAIL
+FAIL	mollu/experiments/quantized	7.126s
+FAIL

@@ -151,6 +151,7 @@ python3 -m experiments.two_stage_column_compare benchmarks/batch-048-half-ring-c
   | diff - benchmarks/batch-048-half-ring-comparison.json
 python3 -m experiments.two_stage_half_ring_wire | diff - benchmarks/batch-048-half-ring-transport-check.json
 python3 -m experiments.two_stage_transport_compare | diff - benchmarks/batch-049-column-transport-comparison.json
+python3 -m experiments.stories_ffn_compare | diff - benchmarks/batches-052-053-stories-ffn-comparison.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

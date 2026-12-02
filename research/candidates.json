@@ -2145,7 +2145,92 @@
         "scope": "Faster tight-packed execution and smaller frames for one sampled two-stage classifier at the same ring degree."
       },
       "decision": "Keep the measured tight-wire improvement within the sampled classifier contract. Close direct transfer to the pretrained feed-forward block.",
-      "next": "Establish a higher-degree shared SiLU control meeting both full-block output gates. Bound the CKKS depth and compare exact release and rounding costs."
+      "next": "Keep the classifier comparison separate from the pretrained complex-step and exact-basis tracks FHE-035 and FHE-036."
+    },
+    {
+      "id": "FHE-035",
+      "title": "Complex-step contraction of a gated feed-forward block",
+      "origin": "Batch 051 replaces the separate encrypted up product with imaginary extraction after an integrated polynomial. Batches 052 and 053 test a qualifying real-output schedule.",
+      "prior_art": [
+        "Martins, Sturdza and Alonso, Complex-Step Derivative Approximation",
+        "nGraph-HE2 §3.1.2",
+        "SPA §§3–5"
+      ],
+      "novelty": "Provisional. Complex-step differentiation, complex CKKS packing and the even/odd SiLU split are established. This combines them to contract the encrypted gated public projections and moves real extraction after the down map.",
+      "hypothesis": "A single holomorphic circuit can pass the same full-block numerical gate and reduce complete CPU time and key material versus a strong packed real polynomial evaluation.",
+      "construction": "For shared real activation polynomial P, antiderivative F and normalized gate t, project t+iεU, evaluate F and down-project. Recover the real derivative approximation by imaginary extraction, or apply a late capped conjugation for the encrypted real output.",
+      "specification": "research/batches/051-complex-step-ffn.md",
+      "manuscript": "research/decisions/batch-053.md",
+      "formal": ["Mollu/ComplexStep.lean"],
+      "theorems": ["Mollu.ComplexStep.monomial_im_eq_odd_sum"],
+      "assumptions": ["ALG-29", "SEC-08"],
+      "expected_correctness": "Odd monomial identity proved. Rational polynomial-path differences verified for the captured model. The encrypted correspondence and original-model error depend on the measured precision and samples.",
+      "complexity": "One fused complex projection, degree-eleven holomorphic evaluation and one down projection for the degree-ten trial. The real-output plan moves conjugation to Q cap 1, with the same seven Q prefixes as the factored real control.",
+      "memory": "The seven-prime real-output bank is 9,437,952 bytes smaller than the strongest measured factored comparator, with equal deployed wire bytes and less allocator churn. Per-arm peak residency remains open.",
+      "weaknesses": [
+        "Division by ε amplifies ciphertext error. The P40 first trial fails backend precision.",
+        "The current diagnostic evidence concerns one pretrained FFN layer with matched degree-ten approximation and a shared host.",
+        "The degree-eight interpolant passes the same held-out model gate in the additional plaintext diagnostic. Independent degree tuning, real packing, multi-layer continuation and joint key security still need comparison."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-051-stories-ffn-transfer.json",
+        "benchmarks/batch-052-stories-p40-gate.txt",
+        "benchmarks/batch-053-stories-ffn-gate-only.json"
+      ],
+      "implementation": [
+        "experiments/stories_ffn_integrated.py",
+        "experiments/stories_ffn_interval.py",
+        "experiments/quantized/stories_ffn_ckks_test.go",
+        "experiments/quantized/stories_ffn_factored_test.go",
+        "experiments/stories_ffn_compare.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-052-stories-ffn-transfer.json",
+        "benchmarks/batch-052-stories-p52-gate.txt",
+        "benchmarks/batch-052-stories-ffn-cpu-m1max.json",
+        "benchmarks/batch-053-stories-ffn-prefix-m1max.json",
+        "benchmarks/batches-052-053-stories-ffn-comparison.json"
+      ],
+      "review": "research/reviews/batch-053-independent.md",
+      "status": {
+        "exact_arithmetic": "Formally proved monomial identity and independent exact finite model comparison",
+        "sampled_model_fidelity": "Grade six fails fresh row gate. Grade ten passes fresh cohorts and all counted CKKS trials.",
+        "deployment": "Scoped diagnostic complete and key-bank improvement survives a prefix-tuned, same-Q/P balanced real control",
+        "security_and_generalization": "Open beyond ordinary same-ring screening"
+      },
+      "outcome": {"class": "B", "scope": "Scoped encrypted real-output scheduling gain at one fixed pretrained degree-ten gated block."},
+      "decision": "Retain the measured same-basis and tuned-prefix comparisons separately. Close the failed degree-six fit.",
+      "next": "Freeze and test the cheaper degree-eight fit against independently tuned real controls on fresh model contexts."
+    },
+    {
+      "id": "FHE-036",
+      "title": "Integer-valued basis for exact fixed-point gated evaluation",
+      "origin": "Batch 051 attempts to lower the exact numerator capacity after direct monomial integer release outgrows a small modulus.",
+      "prior_art": ["Watt, Functional Decomposition of Symbolic Polynomials §2.1", "CryptoNets integer polynomial inference"],
+      "novelty": "Known integer-valued binomial basis and fixed divisors, tested as a public capacity strategy for this FFN. Construction novelty is unestablished.",
+      "hypothesis": "The central-factorial coefficient lattice can reduce output capacity enough to remove a CRT lane without adding a ciphertext multiplication.",
+      "construction": "Encode the shared even gate in normalized central-factorial terms on integer gate inputs, preserve g/2 exactly, remove public fixed factors and compile the same support modulo each batching prime.",
+      "specification": "research/batches/051-complex-step-ffn.md",
+      "manuscript": "research/decisions/batch-051.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-30"],
+      "expected_correctness": "Exact integer and CRT output checks on both captures. Both selected degree-six encodings fail held-out fidelity.",
+      "complexity": "Same compiled monomial support within a lane. Cost repeats by lane and may change with modulus and noise.",
+      "memory": "Centered width falls from 103 to 96 bits at the selected frozen profiles. A 50-bit prime cap allows three versus two lanes, while 55 and 60-bit caps tie at two.",
+      "weaknesses": [
+        "The lowest-width selected profiles are ineligible for the original FFN contract.",
+        "The current seven-prime CKKS first modulus is too small to admit the useful two-lane BGV geometry without a different basis.",
+        "Uniform precision, noise and deployment costs have no encrypted evidence at this profile."
+      ],
+      "counterexamples": ["benchmarks/batch-051-stories-ffn-exact-basis.json"],
+      "implementation": ["experiments/stories_ffn_exact_basis.py"],
+      "benchmarks": ["benchmarks/batch-051-stories-ffn-exact-basis.json"],
+      "review": "research/reviews/batch-051-independent.md",
+      "status": {"exact_geometry": "Tested and independently reviewed", "full_model": "Rejected for frozen grade six", "deployment": "Open"},
+      "outcome": {"class": "F", "scope": "Rejected frozen full-block fit with a retained conditional capacity reduction."},
+      "decision": "Preserve the exact representation result. Avoid an encrypted benchmark on a fit that failed the output gate.",
+      "next": "Reconsider only if an independent passing higher-degree profile changes the exact lane count at a realistic parameter budget."
     }
   ],
   "batches": [
@@ -2198,6 +2283,9 @@
     "047",
     "048",
     "049",
-    "050"
+    "050",
+    "051",
+    "052",
+    "053"
   ]
 }

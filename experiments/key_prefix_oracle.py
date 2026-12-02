@@ -1,6 +1,7 @@
 """Replay fixed-P, consumer-limited native key storage from Batch 016 receipts."""
 
 import argparse
+from fractions import Fraction
 from hashlib import sha256
 from itertools import product
 import json
@@ -8,7 +9,7 @@ from math import prod
 from pathlib import Path
 from statistics import median
 
-from experiments.execution_provenance import inspect_execution
+from experiments.execution_provenance import inspect_execution, strict_json
 from experiments.replay_batch015_review import (
     LOG_SLOTS, MEMORY_FIELDS, N, SETUP_FIELDS, STAGES, audit_accuracy, audit_manifest, audit_worker,
     comparison_summary, expected_bases, require, valid_hash,
@@ -23,6 +24,9 @@ MIXED = "one-p-return-mixed-trace"
 ARMS = (NATIVE, GROUPED, MIXED)
 DEPLOYMENT_PAIRS = ((NATIVE, f"{NATIVE}-capped"), (MIXED, f"{MIXED}-capped"))
 DEPLOYMENT_ARMS = tuple(arm for pair in DEPLOYMENT_PAIRS for arm in pair)
+BALANCED_MODE = "cap-one-p-balanced"
+BALANCED_ORDERS = ("ABDC", "BCAD", "CDBA", "DACB")
+BALANCED_CONTRASTS = ("B/A", "D/C", "C/A", "D/B")
 CAP_KINDS = {"native-galois", "relinearization"}
 FORMATS = {
     "native-galois": "lattigo-uncompressed-galois",
@@ -276,11 +280,12 @@ def audit_identical_outputs(full, capped, inputs, bank):
                 "inconsistent cap timing boundaries")
 
 
-def replay_deployment(path, observer):
+def replay_deployment(path, observer, *, balanced=False):
     raw = path.read_bytes()
-    report = json.loads(raw)
+    report = strict_json(raw) if balanced else json.loads(raw)
     bases = report["exact_bases"]
-    require(report["mode"] == "cap-one-p" and report["log_n"] == 15 and report["log_slots"] == LOG_SLOTS
+    mode = BALANCED_MODE if balanced else "cap-one-p"
+    require(report["mode"] == mode and report["log_n"] == 15 and report["log_slots"] == LOG_SLOTS
             and report["grouped_trace_layout"] == "indexed", "unexpected cap workload")
     require(report["gomaxprocs"] == 2 and report["gomemlimit"] == "6800MiB", "unexpected cap worker environment")
     require(report["dense_ternary_weight"] == N // 2 and report["sparse_ternary_weight"] == 32
@@ -291,27 +296,37 @@ def replay_deployment(path, observer):
     require(bases == deployment_bases() and all(type(p) is int for b in bases.values() for p in b["q"] + b["p"]),
             "cap campaign changed the ordered bases")
     blocks = report["key_blocks"]
-    require(len(blocks) == report["required_independent_draws"] == 2 and report["required_timed_inputs_per_draw"] == 2,
-            "wrong cap campaign sample count")
-    comparison_arms = DEPLOYMENT_PAIRS + ((DEPLOYMENT_PAIRS[0][1], DEPLOYMENT_PAIRS[1][1]),)
+    if balanced:
+        require(observer is not None, "balanced timing requires the bound attempt and observer")
+        arms = dict(zip("ABCD", DEPLOYMENT_ARMS, strict=True))
+        orders = [tuple(arms[letter] for letter in order) for order in BALANCED_ORDERS]
+        labels = {(arms[name[2]], arms[name[0]]): name for name in BALANCED_CONTRASTS}
+        first_fixture = 2100
+    else:
+        orders = [DEPLOYMENT_ARMS, DEPLOYMENT_ARMS[::-1]]
+        endpoints = DEPLOYMENT_PAIRS + ((DEPLOYMENT_PAIRS[0][1], DEPLOYMENT_PAIRS[1][1]),)
+        labels = {(a, b): f"{a} / {b}" for a, b in endpoints}
+        first_fixture = 2000
+    require(len(blocks) == report["required_independent_draws"] == len(orders)
+            and report["required_timed_inputs_per_draw"] == 2, "wrong cap campaign sample count")
     workers = {arm: [] for arm in DEPLOYMENT_ARMS}
     comparison_points = {
         (a, b): {"per_key": {}, "pairs": [], "by_order": {a: [], b: []},
                  "stage_pairs": {stage: [] for stage in STAGES}}
-        for a, b in comparison_arms
+        for a, b in labels
     }
     seen_outputs = {full: set() for full, _ in DEPLOYMENT_PAIRS}
     seen_bridges, seen_inputs, seen_pids = set(), set(), set()
-    for draw, block in enumerate(blocks):
+    cap_savings = {}
+    for draw, (block, order) in enumerate(zip(blocks, orders, strict=True)):
         inputs = block["inputs_warmup_then_timed"]
         require(block["independent_key_draw"] == draw
-                and [i["public_fixture"] for i in inputs] == [2000 + 10 * draw + i for i in range(3)],
+                and [i["public_fixture"] for i in inputs] == [first_fixture + 10 * draw + i for i in range(3)],
                 "wrong cap campaign fixtures")
         for item in inputs:
             digest = item["ciphertext_sha256"]
             require(valid_hash(digest) and digest not in seen_inputs, "repeated cap campaign input")
             seen_inputs.add(digest)
-        order = DEPLOYMENT_ARMS if draw == 0 else DEPLOYMENT_ARMS[::-1]
         manifests = {m["arm"]: m for m in block["manifests_in_execution_order"]}
         used = {w["arm"]: w for w in block["workers_in_execution_order"]}
         require(tuple(m["arm"] for m in block["manifests_in_execution_order"]) == order
@@ -322,6 +337,15 @@ def replay_deployment(path, observer):
             old, _ = audit_worker(used[full], manifests[full], inputs, seen_outputs[full], N, LOG_SLOTS)
             new = audit_projected_bank(manifests[full], manifests[capped], bases)
             audit_identical_outputs(used[full], used[capped], inputs, new)
+            if balanced:
+                savings = {}
+                for key in new.values():
+                    parent = key.get("projection_parent_id")
+                    if parent is not None:
+                        kind = key["kind"]
+                        delta = old[parent]["loaded_coefficient_bytes"] - key["loaded_coefficient_bytes"]
+                        savings[kind] = savings.get(kind, 0) + delta
+                require(cap_savings.setdefault(full, savings) == savings, "cap footprint changed across draws")
             for name, key in (old | new).items():
                 identity = material_identity(key, bases)
                 require(identity_by_id.setdefault(name, identity) == identity, f"inconsistent shared material {name}")
@@ -333,7 +357,7 @@ def replay_deployment(path, observer):
             require(type(pid) is int and pid > 0 and pid not in seen_pids, "non-isolated cap worker PID")
             seen_pids.add(pid)
             workers[arm].append(worker)
-        for a, b in comparison_arms:
+        for a, b in labels:
             samples = list(zip(used[a]["samples"], used[b]["samples"], strict=True))
             pairs = [(x["two_cycle_online_ns"], y["two_cycle_online_ns"]) for x, y in samples]
             points = comparison_points[a, b]
@@ -360,36 +384,54 @@ def replay_deployment(path, observer):
         })
     heap, rss, payload = ("post_gc_heap_after_key_load_bytes", "peak_process_rss_through_online_bytes",
                           "loaded_key_coefficient_bytes")
+    observed = (inspect_execution(observer, path) if observer else
+                {"eligibility": {"timing_eligibility": "unbound"}})
+    eligible = observed["eligibility"]["timing_eligibility"] == "eligible"
     comparisons = {}
     for (a, b), points in comparison_points.items():
         before, after = metrics[a], metrics[b]
-        comparisons[f"{a} / {b}"] = {
+        pair = comparisons[labels[a, b]] = {
             **comparison_summary(a, b, points),
             "candidate_minus_reference_bytes": {k: after[k] - before[k] for k in (payload, heap, rss)},
             "memory_target": (10 * after[payload] <= 9 * before[payload]
                               and after[heap] < before[heap] and after[rss] < before[rss]),
         }
-    observed = (inspect_execution(observer, path) if observer else
-                {"eligibility": {"timing_eligibility": "unbound"}})
-    return {
+        if balanced:
+            pair["median_candidate_minus_reference_stage_ns"] = pair.pop("median_candidate_minus_native_stage_ns")
+        if balanced and labels[a, b] == "D/B":
+            meets_target = median([Fraction(new, old) for old, new in points["pairs"]]) <= Fraction(95, 100)
+            improves_each_draw = all(median([Fraction(new, old) for old, new in block]) < 1
+                                     for block in points["per_key"].values())
+            target = "pass" if meets_target and improves_each_draw else "missed"
+            pair["latency_target"] = target if eligible else "unresolved_ineligible"
+    output = {
         "campaign_sha256": sha256(raw).hexdigest(), "execution": observed,
         "compiled_source_revision": report["compiled_source_revision"],
         "independent_draws": len(blocks), "paired_timed_inputs_per_draw": 2,
-        "identical_sampled_cycles_per_full_capped_pair": 8,
-        "timing_scope": "eligible" if observed["eligibility"]["timing_eligibility"] == "eligible" else "diagnostic",
+        "identical_sampled_cycles_per_full_capped_pair": 4 * len(blocks),
+        "timing_scope": "eligible" if eligible else "diagnostic",
         "worker_metrics": metrics, "comparisons": comparisons,
     }
+    if balanced:
+        output["arm_labels"] = arms
+        output["position_orders"] = list(BALANCED_ORDERS)
+        output["projection_coefficient_savings_by_full_arm_and_kind"] = cap_savings
+    return output
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--campaign", type=Path, default=SOURCE)
-    parser.add_argument("--deployment", type=Path, help="audit a full-ring Batch 017 campaign")
+    parser.add_argument("--deployment", type=Path, help="audit a full-ring capping campaign")
     parser.add_argument("--window", type=Path, help="optional bound CPU window for the deployment")
+    parser.add_argument("--balanced", action="store_true", help="use the balanced Batch 018 deployment design")
     args = parser.parse_args()
     if args.window and not args.deployment:
         parser.error("--window requires a deployment campaign")
-    report = replay_deployment(args.deployment, args.window) if args.deployment else result(args.campaign)
+    if args.balanced and not (args.deployment and args.window):
+        parser.error("--balanced requires --deployment and --window")
+    report = (replay_deployment(args.deployment, args.window, balanced=args.balanced)
+              if args.deployment else result(args.campaign))
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
 
 

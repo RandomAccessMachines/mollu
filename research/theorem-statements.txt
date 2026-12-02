@@ -73,6 +73,30 @@ Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [C
       restore (Mollu.BranchProjection.project u p) (label p) =
         Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
   Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
+Mollu.ConsumerDemand.required_le_iff.{u_1} {Key : Type u_1} [DecidableEq Key] (uses : Finset (Key × ℕ))
+  (cap : Key → ℕ) :
+  (∀ (key : Key), Mollu.ConsumerDemand.required uses key ≤ cap key) ↔ Mollu.ConsumerDemand.Satisfies uses cap
+Mollu.ConsumerDemand.required_min_storage.{u_1} {Key : Type u_1} [DecidableEq Key] (inventory : Finset Key)
+  (uses : Finset (Key × ℕ)) (available cap : Key → ℕ) (bytes : Key → ℕ → ℕ)
+  (fits : Mollu.ConsumerDemand.Satisfies uses available) (covers : Mollu.ConsumerDemand.Satisfies uses cap)
+  (monotone : ∀ key ∈ inventory, Monotone (bytes key)) :
+  Mollu.ConsumerDemand.Satisfies uses (Mollu.ConsumerDemand.required uses) ∧
+    (∀ (key : Key),
+        Mollu.ConsumerDemand.required uses key ≤ cap key ∧ Mollu.ConsumerDemand.required uses key ≤ available key) ∧
+      Mollu.ConsumerDemand.storage inventory bytes (Mollu.ConsumerDemand.required uses) ≤
+        Mollu.ConsumerDemand.storage inventory bytes cap
+Mollu.ConsumerDemand.select_min_demand.{u_1} {Key : Type u_1} [DecidableEq Key] (inventory : Finset Key)
+  (available : Key → ℕ) (fixed : Finset (Key × ℕ)) (trace : Fin 7 → Bool → Key × ℕ) (bytes : Key → ℕ → ℕ) :
+  match Mollu.ConsumerDemand.select inventory available fixed trace bytes with
+  | none =>
+    ∀ (schedule : Mollu.TraceSchedule.Schedule), ¬Mollu.ConsumerDemand.Eligible inventory available fixed trace schedule
+  | some schedule =>
+    schedule ∈ Mollu.TraceSchedule.catalog ∧
+      Mollu.ConsumerDemand.Eligible inventory available fixed trace schedule ∧
+        ∀ (other : Mollu.TraceSchedule.Schedule),
+          Mollu.ConsumerDemand.Eligible inventory available fixed trace other →
+            Mollu.ConsumerDemand.scheduleCost inventory fixed trace bytes schedule ≤
+              Mollu.ConsumerDemand.scheduleCost inventory fixed trace bytes other
 Mollu.CorrectionBasis.multiply_phase.{u_1} {R : Type u_1} [CommRing R] (s : R) (a b : Mollu.Affine R) :
   Mollu.CorrectionBasis.phase s (Mollu.CorrectionBasis.multiply a b) = Mollu.Affine.phase s a * Mollu.Affine.phase s b
 Mollu.CorrectionBasis.recompose_phase.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] {O : Type u_2} {J : Type u_3}

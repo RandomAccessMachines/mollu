@@ -24,3 +24,4 @@ import Mollu.TracePlanningBound
 import Mollu.SparseReturnLowering
 import Mollu.TraceSchedule
 import Mollu.NativeKeyPrefix
+import Mollu.ConsumerDemand

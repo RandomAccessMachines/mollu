@@ -1,0 +1,81 @@
+{
+  "batch": "018",
+  "coordination_prompt_result": "timed out waiting for agent status; no confirmed reservation",
+  "coordination_snapshots": [
+    {
+      "campaign_process": null,
+      "competing_processes": [
+        {
+          "cpu_percent": 97.6,
+          "pid": 3233,
+          "ppid": 3229,
+          "program": "horizon"
+        },
+        {
+          "cpu_percent": 158.9,
+          "pid": 36582,
+          "ppid": 77219,
+          "program": "Google Chrome Helper (Aperitif Renderer)"
+        }
+      ],
+      "end": {
+        "monotonic_ns": 446262295865666,
+        "wall_ns": 1796212408082321000
+      },
+      "exit_observed": false,
+      "index": 0,
+      "parser_success": true,
+      "phase": "waiting_for_prune",
+      "processes_seen": 1035,
+      "start": {
+        "monotonic_ns": 446262240095479,
+        "wall_ns": 1796212408026550000
+      }
+    },
+    {
+      "campaign_process": null,
+      "competing_processes": [
+        {
+          "cpu_percent": 102.9,
+          "pid": 3233,
+          "ppid": 3229,
+          "program": "horizon"
+        },
+        {
+          "cpu_percent": 105.3,
+          "pid": 36582,
+          "ppid": 77219,
+          "program": "Google Chrome Helper (Aperitif Renderer)"
+        }
+      ],
+      "end": {
+        "monotonic_ns": 446461108833291,
+        "wall_ns": 1796212606896443000
+      },
+      "exit_observed": false,
+      "index": 1,
+      "parser_success": true,
+      "phase": "reservation_wait_closed",
+      "processes_seen": 1047,
+      "start": {
+        "monotonic_ns": 446461053678249,
+        "wall_ns": 1796212606841287000
+      }
+    }
+  ],
+  "deadline_wall_ns": 1796212556066349715,
+  "diag_ready_wall_ns": 1796212136066349715,
+  "disposition": "blocked by shared CPU availability",
+  "eligible_campaign": null,
+  "mode": "cap-one-p-balanced",
+  "observed_host": "leektui-MacBookPro.local",
+  "prepared_source_revision": "fccf50de871caf65fa8cdaf5afefa53d1cd1f121",
+  "prune_agent_status_at_close": "working",
+  "prune_herdr_session": "default",
+  "prune_pane_id": "wP:p3",
+  "prune_state_change_seq": 1321,
+  "reservation_wait_limit_seconds": 420,
+  "staged_mode_only": true,
+  "started_full_ring_campaign_attempts": 0,
+  "wait_closed_wall_ns": 1796212606841287000
+}

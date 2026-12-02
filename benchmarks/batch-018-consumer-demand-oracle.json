@@ -1,0 +1,7666 @@
+{
+  "any_schedule_meets_10_percent_target": false,
+  "compatibility_scope": "Within one realized draw, ordered Q/P and pinned expanded representation",
+  "compiled_source_revision": "45b0be77fb1dc6160709369547cb9c79296d18ba",
+  "endpoint_bytes": {
+    "native": {
+      "coefficient_bytes": 3342860288,
+      "serialized_bytes": 3342981504
+    },
+    "one-p-return-grouped-trace": {
+      "coefficient_bytes": 3321888768,
+      "serialized_bytes": 3322007296
+    },
+    "one-p-return-mixed-trace": {
+      "coefficient_bytes": 3217031168,
+      "serialized_bytes": 3217146144
+    }
+  },
+  "exact_bases": {
+    "full-q-p0": {
+      "p": [
+        72057594038321153
+      ],
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "qp_decimal": "1833227311820272689557946399688470818299355002665521005419244677402131755126303606399570790293534659062866649650762275218551140447367185055986975733374429649579721987249314785664594491330633689524168410661766565487958195393802018136101777288143720022017"
+    },
+    "full-q-p0p1": {
+      "p": [
+        72057594038321153,
+        786433
+      ],
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "qp_decimal": "1441710454516752512067124460946203171047616652811253680854872849383390682579244324091633655322915342530787407884797928386950829035444317445135005286924852832607929501598440374834564039600624244353560335701965065396391427478133902528828929018046730168074895361"
+    },
+    "q0-p0": {
+      "p": [
+        72057594038321153
+      ],
+      "q": [
+        1099512938497
+      ],
+      "qp_decimal": "79228256962098399759623127041"
+    }
+  },
+  "families": [
+    {
+      "basis": "q0-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-evk",
+      "galois": null,
+      "id": "bridge",
+      "kind": "low-switch",
+      "parent_material_sha256": "7bbe007db272d94d145592b6d61fb589ddd02ba79cb032bd25b66a61d2639436",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "source": "dense",
+      "target": "sparse"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 15873,
+      "id": "grouped-15873",
+      "kind": "exact-galois",
+      "parent_material_sha256": "432da4865d565883c07bacb05cb49b4e85bb8eaede88da6cff15820c9fd5c5a7",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_15873^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 31745,
+      "id": "grouped-31745",
+      "kind": "exact-galois",
+      "parent_material_sha256": "22ff8eef754c60559e83fa09762c5a7a33b59f9cb4baec07fdd71f98dee37306",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_31745^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 32769,
+      "id": "grouped-32769",
+      "kind": "exact-galois",
+      "parent_material_sha256": "6a265d2cc69248ee0d7d517580fb9dddb78abc33c341f2bbc5e49c649fcfaaee",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_32769^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 49153,
+      "id": "grouped-49153",
+      "kind": "exact-galois",
+      "parent_material_sha256": "601ae2516a16b54d51b04e940fc77d5fe01a8c752a2a084efcfd615cc878c1fa",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_49153^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 57345,
+      "id": "grouped-57345",
+      "kind": "exact-galois",
+      "parent_material_sha256": "38d9fb04ace5b3682e68f9babe9279f6721d1e85f876a5afcd3d809997a1a4ac",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_57345^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 61441,
+      "id": "grouped-61441",
+      "kind": "exact-galois",
+      "parent_material_sha256": "ddabdd54562f3e48cbb7e9c1e0a3dcd57d7368b51ea15d71b334b6df4f14b845",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_61441^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0p1",
+      "degree": 32768,
+      "format": "indexed-qp-ntt-montgomery-rows",
+      "galois": 63489,
+      "id": "grouped-63489",
+      "kind": "exact-galois",
+      "parent_material_sha256": "6ba68a66bc25514e3119d36949dc527b607946b39cf337f0de659c9044500f7f",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_63489^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 125,
+      "id": "native-125",
+      "kind": "native-galois",
+      "parent_material_sha256": "b28dca5412c4ad7a179e832838979c9346668515412954e99dbb9bb95befa9e6",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_125^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 12589,
+      "id": "native-12589",
+      "kind": "native-galois",
+      "parent_material_sha256": "e97fb9dc5eecac48dcaab886d9984593da717bccb38534fad7cbe34ece7e8cb7",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_12589^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 15625,
+      "id": "native-15625",
+      "kind": "native-galois",
+      "parent_material_sha256": "44fb55567a1bb10ce6be2fd9215c0b41d4e2677e2391ed67c01fb0561f6b81bb",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_15625^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 15873,
+      "id": "native-15873",
+      "kind": "native-galois",
+      "parent_material_sha256": "da45c27fcfc82474e2e6333abeea665ac6dfecb0eecae37473ff5d11010a7916",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_15873^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 24129,
+      "id": "native-24129",
+      "kind": "native-galois",
+      "parent_material_sha256": "a7f01413c92705744d83659d800aa7df78815de0ea82ba691a07df64231c9410",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_24129^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 25,
+      "id": "native-25",
+      "kind": "native-galois",
+      "parent_material_sha256": "4976e65c655c636d74701143e818a88553fa4e5e598ca801e49ea84d735aebe7",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_25^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 2593,
+      "id": "native-2593",
+      "kind": "native-galois",
+      "parent_material_sha256": "77b881256e8187430dd67aeee92396755a3837e1ab4efe1b6ba3631fc4b6511e",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_2593^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 28609,
+      "id": "native-28609",
+      "kind": "native-galois",
+      "parent_material_sha256": "17ffba5a0b5c15f8f84bdd43d7f347b392b0e5633e56b534fb037d1a0ac0821e",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_28609^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 3105,
+      "id": "native-3105",
+      "kind": "native-galois",
+      "parent_material_sha256": "20ff95336fe4f537993700da6afef256c0760dad83e8f1c8c17ca1a6d1ec3b14",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_3105^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 3125,
+      "id": "native-3125",
+      "kind": "native-galois",
+      "parent_material_sha256": "495140c7e163cd3941ea398a77f19c63cb3a97f4b28d533f134d4ed64e223f34",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_3125^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 31745,
+      "id": "native-31745",
+      "kind": "native-galois",
+      "parent_material_sha256": "1df078732c91e46c9bcd11f4a6344651b325043f8ed7b10a8d5b43dd95ff5d37",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_31745^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 32769,
+      "id": "native-32769",
+      "kind": "native-galois",
+      "parent_material_sha256": "fb5e1017e0fdb2a8874f30330f32e2859367ff8ec51d29233c8a71fa08425c49",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_32769^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 36481,
+      "id": "native-36481",
+      "kind": "native-galois",
+      "parent_material_sha256": "c71d0af71ae70dd5b69350b9985805220fc4bbd725e03d888bbf66410d70292b",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_36481^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 40081,
+      "id": "native-40081",
+      "kind": "native-galois",
+      "parent_material_sha256": "411f398c9027391850f8025086101781c6cb4073ce8f0e609e020dd8eb556dbe",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_40081^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 49153,
+      "id": "native-49153",
+      "kind": "native-galois",
+      "parent_material_sha256": "3d8b8cd8577d6aed35d68827c611c2f5a426c336a430ae76805adddf2199fb9c",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_49153^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 5,
+      "id": "native-5",
+      "kind": "native-galois",
+      "parent_material_sha256": "aa15a56ce3b8339dc69a63eda4aeae6efbefff3e85febf89a7ad1709766e8cab",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_5^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 57345,
+      "id": "native-57345",
+      "kind": "native-galois",
+      "parent_material_sha256": "dcc01d8eac5908f5fec01e848cf0b6847d3af4a68164517e952bf70d0a1fbf00",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_57345^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 60833,
+      "id": "native-60833",
+      "kind": "native-galois",
+      "parent_material_sha256": "8d8a6b0127c34cec45718469e44140eed856609487898530ff98eb5bd37457e9",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_60833^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 61313,
+      "id": "native-61313",
+      "kind": "native-galois",
+      "parent_material_sha256": "02dff9ad9633a19e4ca6507f9c25aa89414e48f4c4e7d5132600faba5063a698",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_61313^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 61441,
+      "id": "native-61441",
+      "kind": "native-galois",
+      "parent_material_sha256": "edf2c48cb38be3da428f1ba2d39bd3f7afe61331ce7853b52035f457eb36c1fd",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_61441^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 625,
+      "id": "native-625",
+      "kind": "native-galois",
+      "parent_material_sha256": "b9bcdbda01498e8dbedc1177f71bec269231fe0569e693d2318a030feb409724",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_625^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 62945,
+      "id": "native-62945",
+      "kind": "native-galois",
+      "parent_material_sha256": "0c699ad0df6e7d7404163ebd8a2198cbe04e8b3b810d0be00e76ac2e32bb3656",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_62945^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 63489,
+      "id": "native-63489",
+      "kind": "native-galois",
+      "parent_material_sha256": "724a408556521c8c2663ec577988b5b4c34cb471ddccb9e43591e20df266f36e",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_63489^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 65535,
+      "id": "native-65535",
+      "kind": "native-galois",
+      "parent_material_sha256": "3a0996d510a0968b169234107b0c2aebeae1d3953b31048927efdfd39cd93923",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_65535^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-galois",
+      "galois": 7937,
+      "id": "native-7937",
+      "kind": "native-galois",
+      "parent_material_sha256": "6653e3a64818c8c32e36315adc600b447339564e5f802ce9ac62107ed4f11c89",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense",
+      "target": "sigma_7937^-1(dense)"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "lattigo-uncompressed-evk",
+      "galois": null,
+      "id": "relin",
+      "kind": "relinearization",
+      "parent_material_sha256": "51250223eac731227f07c2f045c8ff65540d11f9eaffc6bd6abd34bf60cfc230",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "dense^2",
+      "target": "dense"
+    },
+    {
+      "basis": "full-q-p0",
+      "degree": 32768,
+      "format": "summed-qp-ntt-montgomery-row",
+      "galois": null,
+      "id": "return-full-q-p0",
+      "kind": "aggregate-return",
+      "parent_material_sha256": "fd1de2f7976f426f562dd3e8f8bc42b409aaa62e06a716f99344c71ec9c786a7",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ]
+      ],
+      "source": "sparse",
+      "target": "dense"
+    }
+  ],
+  "first_step": {
+    "family": "native-15873",
+    "native_level": 16,
+    "native_prefix_upgrade_bytes": 34603008,
+    "net_saving_from_native_bytes": 104857600,
+    "separate_grouped_bytes": 139460608,
+    "suffix_only_level": 14
+  },
+  "lean_input_sha256": "cf250ea6905b5aca0be9722e90fbe38686040bd15d516691c5a750afaa2dada5",
+  "minima": [
+    {
+      "coefficient_bytes": 3217031168,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111111",
+      "serialized_bytes": 3217146144
+    }
+  ],
+  "schedules": [
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000000",
+      "serialized_bytes": 3342981504
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000001",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000010",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000011",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000100",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000101",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000110",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0000111",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001000",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001001",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001010",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001011",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001100",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001101",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001110",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0001111",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010000",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010001",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010010",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010011",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010100",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010101",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010110",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0010111",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011000",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011001",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011010",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011011",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011100",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011101",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        0,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011110",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        0,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0011111",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100000",
+      "serialized_bytes": 3322008944
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100001",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100010",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100011",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100100",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100101",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100110",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0100111",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101000",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101001",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101010",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101011",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101100",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101101",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101110",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0101111",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3300917248,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110000",
+      "serialized_bytes": 3301036384
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110001",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110010",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110011",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110100",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110101",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110110",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0110111",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3279945728,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111000",
+      "serialized_bytes": 3280063824
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111001",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111010",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111011",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3258974208,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111100",
+      "serialized_bytes": 3259091264
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111101",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3238002688,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        0,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111110",
+      "serialized_bytes": 3238118704
+    },
+    {
+      "coefficient_bytes": 3217031168,
+      "maximum_counts": [
+        1,
+        0,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        17,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "0111111",
+      "serialized_bytes": 3217146144
+    },
+    {
+      "coefficient_bytes": 3447717888,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000000",
+      "serialized_bytes": 3447842656
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000001",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000010",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000011",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000100",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000101",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000110",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1000111",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001000",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001001",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001010",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001011",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001100",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001101",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001110",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1001111",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010000",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010001",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010010",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010011",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010100",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010101",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010110",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1010111",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011000",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011001",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011010",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011011",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011100",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011101",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        0,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011110",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        0,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        17,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1011111",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3426746368,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100000",
+      "serialized_bytes": 3426870096
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100001",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100010",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        0,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100011",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100100",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100101",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100110",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        17,
+        0,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1100111",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101000",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101001",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101010",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        0,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101011",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101100",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101101",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101110",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        0,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        17,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1101111",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3405774848,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110000",
+      "serialized_bytes": 3405897536
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110001",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110010",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        0,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110011",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110100",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110101",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110110",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        17,
+        0,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        17,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1110111",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3384803328,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111000",
+      "serialized_bytes": 3384924976
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111001",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111010",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        0,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        17,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111011",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3363831808,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111100",
+      "serialized_bytes": 3363952416
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        0,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        17,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111101",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3342860288,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        0,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        17,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111110",
+      "serialized_bytes": 3342979856
+    },
+    {
+      "coefficient_bytes": 3321888768,
+      "maximum_counts": [
+        1,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        7,
+        7,
+        15,
+        6,
+        16,
+        7,
+        17,
+        16,
+        7,
+        0,
+        0,
+        17,
+        16,
+        0,
+        16,
+        0,
+        17,
+        17,
+        0,
+        16,
+        17,
+        0,
+        15,
+        17,
+        15,
+        17
+      ],
+      "schedule": "1111111",
+      "serialized_bytes": 3322007296
+    }
+  ],
+  "source_draws": 4,
+  "source_sha256": "94b2fcdb6a0999e442b1c8b8642237cf85545369b90686bf9ac4773f00f7fb7f"
+}

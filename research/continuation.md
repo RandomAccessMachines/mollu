@@ -1,4 +1,15 @@
-# Resume Mollu after Batch 017
+# Resume Mollu after Batch 018
+
+The full-ring audit confirmed the native-24129 restriction
+and actual caller maxima across both cycles. All paired
+checkpoint fingerprints and the directly checked StC factor
+and final bytes agree. Lean proves least sufficient compatible
+demand and finite minimum selection. The 128 schedules still
+leave capped mixed below the 10% payload target. The shared CPU
+reservation could not start, and the balanced latency comparison
+remains open.
+[Batch 018 decisions](decisions/batch-018.md) ·
+[Independent review](reviews/batch-018-independent.md)
 
 Consumer caps preserve every paired output in the full-ring
 two-cycle fixture and reduce both native and mixed loaded payload
@@ -17,23 +28,48 @@ windows and the three-start budget is spent. The 128-schedule oracle
 rules out a 10% payload improvement at these full prefixes.
 [Decisions](decisions/batch-016.md) · [Independent review](reviews/batch-016-independent.md)
 
-## Next bounded mechanism
+## Next decisive experiment
 
-Test stage-aware key retention in both capped deployments. Start
-with the exact ordered use trace and the 2304 MiB coefficient-key
-budget. The largest public stage union is 2007 MiB for both arms.
-Loading each complete stage bank separately gives a static reload
-baseline of 5.34 GB per native cycle and 5.21 GB per mixed cycle,
-including serialization framing. Derive the Pareto trade between
-peak resident key bytes and total fetch bytes over both actual
-cycles. Compare a public lookahead policy with a reasonable
-byte-bounded demand loader at the same budget and the eager capped
-reference. Advance only if the planned policy saves charged bytes
-or reduces measured RSS while preserving exact paired outputs.
-Track transient load/evict buffers and allocator reuse separately
-from the storage cap. Preserve the current Q/P, capped material,
-same-input key pairing and projection gate.
-[Inventory](../benchmarks/batch-017-key-prefix-oracle.json)
+Run the frozen four-arm comparison in a confirmed cooperative
+window. Zero started attempts were used in Batch 018. The
+primary open question is whether D/B reaches 5% paired median
+latency improvement and improves in every draw. Preserve
+the two-cycle checks and all four contrasts. The existing
+probe and proofs already cover the fixed-level key restriction.
+[Balanced protocol](batches/018-balanced-key-prefix.md)
+
+~~~sh
+git worktree add --detach .check/reproduce-b018-src fccf50de871caf65fa8cdaf5afefa53d1cd1f121
+python3 - <<'PY'
+from pathlib import Path
+from experiments.observe_cpu_window import prepare
+check = Path(".check").resolve()
+prepare(check / "reproduce-b018-prepared", check / "reproduce-b018-src")
+PY
+python3 experiments/observe_cpu_window.py run \
+  --prepared .check/reproduce-b018-prepared/prepared.json \
+  --reservation /path/to/current-confirmed-reservation.json \
+  --attempt .check/reproduce-b018-attempts --mode cap-one-p-balanced
+~~~
+
+For completed attempts, use `python3 -m experiments.key_prefix_oracle
+--balanced --deployment PATH/campaign.json --window PATH/observer.json`.
+The command keeps timing eligibility distinct from physical footprint.
+
+## Reproduce the Batch 018 correctness evidence
+
+~~~sh
+python3 -m experiments.replay_consumer_access
+python3 -m experiments.consumer_demand_oracle --lean-input > .check/b018-planner-input.json
+lake env lean --run experiments/ReferenceConsumerDemand.lean .check/b018-planner-input.json > .check/b018-planner-replay.json
+python3 -m experiments.consumer_demand_oracle --lean-output .check/b018-planner-replay.json \
+  --access benchmarks/batch-018-native-consumer-access.json \
+  | diff - benchmarks/batch-018-consumer-demand-oracle.json
+~~~
+
+The Python access replay verifies the archived receipt. The full
+untimed evaluator can be rerun separately with the diagnostic
+launcher in the [access construction](constructions/native-consumer-access.md).
 
 ## Reproduce Batch 017
 
@@ -43,7 +79,7 @@ python3 -m experiments.key_prefix_oracle \
   | diff - benchmarks/batch-017-key-prefix-oracle.json
 python3 -m experiments.key_prefix_oracle --deployment "$bundle/campaign.json" \
   --window "$bundle/observer.json" | diff - "$bundle/review.json"
-(cd experiments/ckks && +  GOMAXPROCS=2 go test -count=1 -v -run '^Test(NativeConsumerKeyPrefix|MinimalPipelineSmall)$')
+(cd experiments/ckks && GOMAXPROCS=2 go test -count=1 -v -run '^Test(NativeConsumerKeyPrefix|MinimalPipelineSmall)$')
 ~~~
 
 The historical receipt preserves the numerical passes and timing

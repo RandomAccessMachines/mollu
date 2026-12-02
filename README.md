@@ -74,6 +74,18 @@ accumulator and lowering equality for the same realized rows.
 [Results](research/decisions/batch-017.md) ·
 [Independent review](research/reviews/batch-017-independent.md)
 
+## Batch 018
+
+An untimed full-ring audit observed `native-24129` at Q5/P0 in
+both StC cycles and checked every retained residue and the
+serialized checkpoint bytes. The compact key occupies 21 MiB,
+down from 153 MiB. Lean proves the least sufficient cap from
+maximum compatible demand, and its selector agrees with the
+independent oracle on all 128 schedules. The balanced timing
+protocol is ready. Shared CPU contention blocked launch.
+[Decisions](research/decisions/batch-018.md) ·
+[Independent review](research/reviews/batch-018-independent.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

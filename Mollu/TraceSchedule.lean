@@ -126,11 +126,11 @@ def unionCost {Key : Type*} [DecidableEq Key] (bytes : Key → ℕ) (resident : 
   ∑ entry ∈ unionKeys resident key schedule, bytes entry
 
 /-- The list representation preserves the choices needed by the executable scan. -/
-private def scheduleList : (n : ℕ) → List (Fin n → Bool)
+def scheduleList : (n : ℕ) → List (Fin n → Bool)
   | 0 => [Fin.elim0]
   | n + 1 => (scheduleList n).flatMap fun tail => [Fin.cases false tail, Fin.cases true tail]
 
-private theorem mem_scheduleList {n : ℕ} (s : Fin n → Bool) : s ∈ scheduleList n := by
+theorem mem_scheduleList {n : ℕ} (s : Fin n → Bool) : s ∈ scheduleList n := by
   induction n with
   | zero =>
     have eq : s = Fin.elim0 := funext fun i => Fin.elim0 i

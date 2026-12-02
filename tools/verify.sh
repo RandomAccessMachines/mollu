@@ -89,5 +89,11 @@ python3 -m experiments.key_prefix_oracle | diff - benchmarks/batch-017-key-prefi
 bundle=benchmarks/batch-017-capped-key-prefix
 python3 -m experiments.key_prefix_oracle --deployment "$bundle/campaign.json" --window "$bundle/observer.json" \
   | diff - "$bundle/review.json"
+python3 -m experiments.consumer_demand_oracle --lean-input > .check/b018-planner-input.json
+lake env lean --run experiments/ReferenceConsumerDemand.lean .check/b018-planner-input.json > .check/b018-planner-replay.json
+python3 -m experiments.consumer_demand_oracle --lean-output .check/b018-planner-replay.json \
+  --access benchmarks/batch-018-native-consumer-access.json \
+  | diff - benchmarks/batch-018-consumer-demand-oracle.json
+python3 -m experiments.replay_consumer_access > .check/b018-consumer-access-replayed.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

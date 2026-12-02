@@ -1,23 +1,23 @@
 # Next bounded research batches
 
-Batch 017 preserves both actual ciphertext cycles and saves
-800 MiB of loaded key payload with consumer-derived prefixes in
-each deployment. Mixed saves 120 MiB against similarly capped
-native. Both 128-schedule catalogs leave mixed below the 10%
-memory target against their respective baselines. Browser CPU
-interference excludes the Batch 017 timing sample.
-[Decisions](decisions/batch-017.md) · [Continuation](continuation.md)
+Batch 018 confirms the actual consumer maxima and exact two-cycle
+checkpoint equality on the same realized rings and key material.
+The verified demand-aware planner agrees with all 128 oracle
+schedules. Mixed saves 120 MiB against similarly capped native,
+below the 10% target. Shared CPU contention prevented a balanced
+timing campaign.
+[Decisions](decisions/batch-018.md) · [Continuation](continuation.md)
 
 ## Highest-value discriminating experiment
 
-Find whether public stage lookahead reduces key reloads at a
-2304 MiB resident coefficient budget. Use the capped native and
-mixed inventories, the full two-cycle use sequence, and a
-byte-bounded demand-loading comparator. Measure actual fetched
-payload, allocations and peak RSS while comparing exact paired
-outputs with eager capped evaluation. Charge loads and transient
-buffer copies to the appropriate timer and memory region.
-[Measured controls](decisions/batch-017.md) · [Next protocol scope](continuation.md)
+Resolve the paired latency of capped mixed against capped native
+with the prepared four-arm balanced protocol in a confirmed CPU
+reservation. Preserve all contrasts and stop at the first eligible
+result. The answer decides whether to carry mixed Trace into
+later memory-traffic work as a latency candidate or a storage
+trade-off.
+[Balanced protocol](batches/018-balanced-key-prefix.md) ·
+[Reproduction](continuation.md)
 
 ## Discovery tracks
 

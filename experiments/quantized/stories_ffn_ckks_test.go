@@ -216,7 +216,7 @@ func (s storiesShape) project(f *storiesFFNFixture, arm string) []lintrans.Diago
 			case storiesDirect:
 				s.set(gate, offset, j, complex(a/f.GateScale, 0))
 				s.set(up, offset, j, complex(b, 0))
-			case storiesPackedSplit, storiesFactored:
+			case storiesPackedSplit, storiesFactored, storiesBlockedEight:
 				s.set(gate, offset, j, complex(a/f.GateScale, b))
 			default:
 				s.set(gate, offset, j, complex(a/f.GateScale, f.ComplexStep*b))
@@ -245,10 +245,14 @@ func (s storiesShape) down(f *storiesFFNFixture, leading float64) lintrans.Diago
 
 func storiesPolynomial(f *storiesFFNFixture, arm string) bignum.Polynomial {
 	c := f.Chebyshev
-	if arm == storiesStep || arm == storiesStepReal {
+	if storiesComplexStepArm(arm) {
 		c = f.Antiderivative
 	}
 	return bignum.NewPolynomial(bignum.Chebyshev, c, [2]float64{-1, 1})
+}
+
+func storiesComplexStepArm(arm string) bool {
+	return arm == storiesStep || arm == storiesStepReal || arm == storiesStepRealBlockedEight
 }
 
 func storiesRequiredLevels(poly bignum.Polynomial, step bool) int {
@@ -275,26 +279,28 @@ func storiesParameterChain(t *testing.T, f *storiesFFNFixture, logN, scaleLog, a
 }
 
 type storiesFFNPlan struct {
-	arm                string
-	step               bool
-	params             ckks.Parameters
-	shape              storiesShape
-	poly               bignum.Polynomial
-	hLevel             int
-	gatedLevel         int
-	realFactors        [][2]float64
-	projections        []lintrans.LinearTransformation
-	down               lintrans.LinearTransformation
-	collapse           []int
-	keyLevels          map[uint64]int
-	preparationNS      int64
-	preparedCoeffBytes uint64
+	arm                        string
+	step                       bool
+	params                     ckks.Parameters
+	shape                      storiesShape
+	poly                       bignum.Polynomial
+	hLevel                     int
+	gatedLevel                 int
+	realFactors                [][2]float64
+	blockedEight               storiesBlockedEightCoefficients
+	blockedEightTrailingSquare float64
+	projections                []lintrans.LinearTransformation
+	down                       lintrans.LinearTransformation
+	collapse                   []int
+	keyLevels                  map[uint64]int
+	preparationNS              int64
+	preparedCoeffBytes         uint64
 }
 
 func newStoriesFFNPlan(t *testing.T, f *storiesFFNFixture, base ckks.Parameters, batch int, arm string, commonBasis bool) *storiesFFNPlan {
 	t.Helper()
 	begin := time.Now()
-	step := arm == storiesStep || arm == storiesStepReal
+	step := storiesComplexStepArm(arm)
 	poly := storiesPolynomial(f, arm)
 	required := storiesRequiredLevels(poly, step)
 	if arm == storiesFactored {
@@ -303,6 +309,8 @@ func newStoriesFFNPlan(t *testing.T, f *storiesFFNFixture, base ckks.Parameters,
 		}
 		hLevel, _ := storiesFactoredGeometry(base, base.MaxLevel()-1, base.DefaultScale(), len(f.RealFactors))
 		required = base.MaxLevel() - hLevel + 1
+	} else if arm == storiesBlockedEight || arm == storiesStepRealBlockedEight {
+		required = storiesBlockedEightLevels
 	}
 	maxLevel := required
 	if commonBasis {
@@ -319,7 +327,7 @@ func newStoriesFFNPlan(t *testing.T, f *storiesFFNFixture, base ckks.Parameters,
 	enc := ckks.NewEncoder(p)
 	q := p.Q()
 	projectionScale := rlwe.NewScale(q[maxLevel])
-	if arm == storiesPackedSplit || arm == storiesFactored {
+	if arm == storiesPackedSplit || arm == storiesFactored || arm == storiesBlockedEight {
 		// Conjugation gives double each coordinate. Doubling the metadata
 		// scale returns both real branches to the default scale.
 		projectionScale = projectionScale.Div(rlwe.NewScale(2))
@@ -337,6 +345,14 @@ func newStoriesFFNPlan(t *testing.T, f *storiesFFNFixture, base ckks.Parameters,
 			t.Fatal("factored gate levels do not agree with the plan")
 		}
 		leading = f.RealLeading
+	} else if arm == storiesBlockedEight || arm == storiesStepRealBlockedEight {
+		coefficients := storiesBlockedEightPower(t, f.Chebyshev)
+		plan.blockedEight = coefficients
+		if step {
+			plan.blockedEight = coefficients.antiderivativeOddFactor()
+			plan.blockedEightTrailingSquare = coefficients.linear / 2
+		}
+		hScale = storiesBlockedEightGeometry(p, maxLevel-1, hScale, plan.blockedEight)
 	} else if !step {
 		hScale = hScale.Mul(hScale).Div(rlwe.NewScale(q[plan.hLevel+1]))
 	}
@@ -347,9 +363,9 @@ func newStoriesFFNPlan(t *testing.T, f *storiesFFNFixture, base ckks.Parameters,
 		plan.requireKey(p.GaloisElementForRotation(shift), 0)
 	}
 	switch arm {
-	case storiesPackedSplit, storiesFactored:
+	case storiesPackedSplit, storiesFactored, storiesBlockedEight:
 		plan.requireKey(p.GaloisElementForComplexConjugation(), maxLevel-1)
-	case storiesStepReal:
+	case storiesStepReal, storiesStepRealBlockedEight:
 		plan.requireKey(p.GaloisElementForComplexConjugation(), plan.hLevel)
 	}
 	plan.preparationNS = time.Since(begin).Nanoseconds()
@@ -454,7 +470,7 @@ func (e *storiesFFNEvaluator) project(t *testing.T, ct *rlwe.Ciphertext) (gate, 
 	switch p.arm {
 	case storiesDirect:
 		up = branches[1]
-	case storiesPackedSplit, storiesFactored:
+	case storiesPackedSplit, storiesFactored, storiesBlockedEight:
 		conjugate, err := e.eval.ConjugateNew(gate)
 		checkSignedCKKSError(t, err)
 		up, err = e.eval.SubNew(gate, conjugate)
@@ -473,6 +489,10 @@ func (e *storiesFFNEvaluator) activate(t *testing.T, gate, up *rlwe.Ciphertext) 
 	var h *rlwe.Ciphertext
 	if p.arm == storiesFactored {
 		h = e.activateFactored(t, gate, up, p.realFactors)
+	} else if p.arm == storiesBlockedEight {
+		h = e.activateBlockedEight(t, gate, up)
+	} else if p.arm == storiesStepRealBlockedEight {
+		h = e.activateBlockedEight(t, gate, gate)
 	} else {
 		var err error
 		h, err = e.poly.Evaluate(gate, p.poly, p.params.DefaultScale())
@@ -497,7 +517,7 @@ func (e *storiesFFNEvaluator) finish(t *testing.T, h *rlwe.Ciphertext, step floa
 	out, err := e.linear.EvaluateNew(h, e.plan.down)
 	checkSignedCKKSError(t, err)
 	var realSpan time.Duration
-	if e.plan.arm == storiesStepReal {
+	if e.plan.arm == storiesStepReal || e.plan.arm == storiesStepRealBlockedEight {
 		start := time.Now()
 		// This projection commutes with the remaining additions and
 		// rotations. Apply conjugation at the larger product scale to
@@ -700,7 +720,7 @@ func TestStoriesFFNCKKS(t *testing.T) {
 		storiesEnvInt(t, "MOLLU_STORIES_FFN_AUX_LOG", 52))
 	arms := storiesFixtureArms(&f)
 	if arm := os.Getenv("MOLLU_STORIES_FFN_ARM"); arm != "" {
-		if !slices.Contains(arms, arm) {
+		if !slices.Contains(arms, arm) && arm != storiesBlockedEight && arm != storiesStepRealBlockedEight {
 			t.Fatal("unknown Stories FFN arm")
 		}
 		arms = []string{arm}
@@ -756,9 +776,23 @@ var storiesTimingOrder = [][]string{
 	{storiesDirect, storiesStepReal, storiesPackedSplit, storiesStep, storiesFactored},
 }
 
-func storiesTimingRows(t *testing.T, f *storiesFFNFixture, arms []string, batch int) []int {
+var storiesDegreeEightTimingOrder = [][]string{
+	{storiesDirect, storiesPackedSplit, storiesBlockedEight, storiesFactored, storiesStepReal, storiesStep},
+	{storiesStep, storiesStepReal, storiesFactored, storiesBlockedEight, storiesPackedSplit, storiesDirect},
+	{storiesFactored, storiesStep, storiesPackedSplit, storiesStepReal, storiesDirect, storiesBlockedEight},
+	{storiesBlockedEight, storiesDirect, storiesStepReal, storiesPackedSplit, storiesStep, storiesFactored},
+}
+
+var storiesMatchedBlockedTimingOrder = [][]string{
+	{storiesBlockedEight, storiesStepReal, storiesStepRealBlockedEight},
+	{storiesStepRealBlockedEight, storiesStepReal, storiesBlockedEight},
+	{storiesStepReal, storiesBlockedEight, storiesStepRealBlockedEight},
+	{storiesStepRealBlockedEight, storiesBlockedEight, storiesStepReal},
+}
+
+func storiesTimingRows(t *testing.T, f *storiesFFNFixture, arms []string, batch int, order [][]string) []int {
 	t.Helper()
-	needed := batch * 2 * len(storiesTimingOrder)
+	needed := batch * 2 * len(order)
 	var held []int
 	for i, split := range f.Splits {
 		if split == "held_out" {
@@ -783,8 +817,8 @@ func storiesTimingRows(t *testing.T, f *storiesFFNFixture, arms []string, batch 
 		}
 		seen[i] = true
 	}
-	for _, order := range storiesTimingOrder {
-		sorted := slices.Clone(order)
+	for _, blockOrder := range order {
+		sorted := slices.Clone(blockOrder)
 		slices.Sort(sorted)
 		if !slices.Equal(sorted, arms) {
 			t.Fatal("timing order must use each arm once")
@@ -799,7 +833,7 @@ func (p *storiesFFNPlan) manifest() map[string]any {
 	for i, tt := range p.projections {
 		diagonals[i], bsgs[i] = len(tt.Vec), tt.N1
 	}
-	return map[string]any{
+	record := map[string]any{
 		"q": p.params.Q(), "p": p.params.P(), "xs": p.params.Xs(), "xe": p.params.Xe(),
 		"degree": p.poly.Degree(), "input_level": p.params.MaxLevel(), "gate_natural_level": p.gatedLevel,
 		"gate_level_after_drop": p.hLevel, "output_level": 0,
@@ -809,9 +843,28 @@ func (p *storiesFFNPlan) manifest() map[string]any {
 		"down_diagonals": len(p.down.Vec), "down_bsgs_baby_size": p.down.N1, "collapse_rotations": p.collapse,
 		"real_quadratics": len(p.realFactors),
 	}
+	if p.arm == storiesBlockedEight || p.arm == storiesStepRealBlockedEight {
+		record["blocked_eight_activation"] = map[string]int{
+			"multiplications": 4, "rescale_calls": 5, "critical_depth": 4,
+		}
+	}
+	return record
 }
 
 func TestStoriesFFNCKKSComparison(t *testing.T) {
+	runStoriesFFNCKKSComparison(t, storiesTimingOrder, false)
+}
+
+func TestStoriesFFNCKKSDegreeEightComparison(t *testing.T) {
+	runStoriesFFNCKKSComparison(t, storiesDegreeEightTimingOrder, true)
+}
+
+func TestStoriesFFNCKKSMatchedBlockedComparison(t *testing.T) {
+	runStoriesFFNCKKSComparison(t, storiesMatchedBlockedTimingOrder, true)
+}
+
+func runStoriesFFNCKKSComparison(t *testing.T, order [][]string, degreeEight bool) {
+	t.Helper()
 	path, dest := os.Getenv("MOLLU_STORIES_FFN_FIXTURE"), os.Getenv("MOLLU_STORIES_FFN_RECEIPT")
 	if dest == "" {
 		t.Skip("set MOLLU_STORIES_FFN_RECEIPT to an unused timing receipt path")
@@ -825,10 +878,15 @@ func TestStoriesFFNCKKSComparison(t *testing.T) {
 		t.Fatal("timing comparison requires the actual Stories260K FFN geometry")
 	}
 	const batch, logN, scaleLog, auxLog = 32, 14, 34, 52
-	keyBlocks := len(storiesTimingOrder)
-	arms := slices.Clone(storiesFixtureArms(&f))
+	arms := slices.Clone(order[0])
+	if degreeEight {
+		if len(f.Chebyshev) != 9 || len(f.RealFactors) != 4 || os.Getenv("MOLLU_STORIES_FFN_PREFIX") != "1" {
+			t.Fatal("degree-eight comparison requires a degree-eight fixture, four real factors and shortest prefixes")
+		}
+	}
+	keyBlocks := len(order)
 	slices.Sort(arms)
-	held := storiesTimingRows(t, &f, arms, batch)
+	held := storiesTimingRows(t, &f, arms, batch, order)
 	base := storiesParameterChain(t, &f, logN, scaleLog, auxLog)
 	wantQ := []uint64{140737488486401, 17179967489, 17179672577, 17180262401, 17180295169, 17180393473, 17179410433, 17180557313}
 	if !slices.Equal(base.Q(), wantQ) || !slices.Equal(base.P(), []uint64{4503599627763713}) {
@@ -863,7 +921,7 @@ func TestStoriesFFNCKKSComparison(t *testing.T) {
 			"goos": runtime.GOOS, "goarch": runtime.GOARCH, "gomaxprocs": runtime.GOMAXPROCS(0),
 			"gogc_environment": os.Getenv("GOGC"), "gomemlimit_environment": os.Getenv("GOMEMLIMIT"),
 			"comparison_policy":                 map[bool]string{true: "common-ordered-basis", false: "arm-specific-prefix"}[commonBasis],
-			"per_block_shared_secret_keygen_ns": secretNS, "arm_order": storiesTimingOrder,
+			"per_block_shared_secret_keygen_ns": secretNS, "arm_order": order,
 			"warmup_rows": f.WarmupIndices, "steps": 2, "key_blocks": keyBlocks,
 			"process_peak_rss_bytes": peak, "started_at": started.UTC(), "finished_at": time.Now().UTC(),
 			"gate_scale": f.GateScale, "complex_step": f.ComplexStep, "output_log2_scale": scaleLog,
@@ -880,11 +938,11 @@ func TestStoriesFFNCKKSComparison(t *testing.T) {
 		plan := newStoriesFFNPlan(t, &f, base, batch, arm, commonBasis)
 		plans[arm], manifests[arm] = plan, plan.manifest()
 	}
-	for keyBlock, order := range storiesTimingOrder {
+	for keyBlock, blockOrder := range order {
 		t0 := time.Now()
 		sk := rlwe.NewKeyGenerator(base).GenSecretKeyNew()
 		secretNS = append(secretNS, time.Since(t0).Nanoseconds())
-		for position, arm := range order {
+		for position, arm := range blockOrder {
 			e := newStoriesFFNEvaluator(t, plans[arm], sk)
 			block := &storiesTimingBlock{KeyBlock: keyBlock, Position: position, Arm: arm,
 				KeygenNS: e.keyNS, ContextNS: e.contextNS, KeyBankBytes: e.keyBytes}

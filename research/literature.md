@@ -252,3 +252,31 @@ interval. The qualification at a smaller CRT lane count
 depends on the target prime budget and a passing fit.
 [Watt §2.1](https://cs.uwaterloo.ca/~smwatt/pub/reprints/2008-casa-symdecomp.pdf) ·
 [Batch 051](decisions/batch-051.md)
+
+## Batches 054–056 matched blocked and exact field alternatives
+
+The degree-eight control uses sparse blocked polynomial
+evaluation in the Paterson–Stockmeyer family. Public scalar
+terms are added to an unrescaled product already in its DAG.
+An exact-leading scale choice keeps the down-map encoding
+viable. The stepped arm uses the same scheduling principle
+on its odd integral and adds the remaining even term to the
+last raw product. The compared implementation moves the
+real projection cap and holds the blocked operation counts.
+[Paterson–Stockmeyer](https://doi.org/10.1137/0202007) ·
+[Matched blocked comparison](decisions/batch-056.md)
+
+Pollard gives the discrete transform over finite fields.
+Bornemann treats first and higher coefficient recovery by
+circle sampling for analytic functions. Smart–Vercauteren
+and HElib provide relevant SIMD and prime-power substrates.
+The packed field evaluator composes those ideas for a
+fused gated block. The first-coefficient alias and the
+physical occupancy limit restrict the tested family.
+The prime-square alternative uses exact square-zero
+arithmetic and a conditional plaintext-normalization handoff.
+[Finite-field transform](https://luca-giuzzi.unibs.it/corsi/Support/papers-cryptography/2004932.pdf) ·
+[Bornemann](https://arxiv.org/abs/0910.1841) ·
+[Smart–Vercauteren](https://eprint.iacr.org/2011/133) ·
+[HElib](https://eprint.iacr.org/2020/1481) ·
+[Exact field and range results](decisions/batch-055.md)

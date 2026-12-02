@@ -1,4 +1,36 @@
-# Resume Mollu after Batch 053
+# Resume Mollu after Batch 056
+
+Fresh degree-eight model fidelity passes. The original
+library integral loses to the new blocked real CKKS control.
+After matching the blocked four-product, five-rescale
+schedules, the real complex-step arm is 3.53% faster paired
+with 9.44 MB less key storage and equal wire. This shared-host
+result misses the 5% criterion. These are the stronger CKKS
+controls for future measurements on this block.
+[Batch 054](decisions/batch-054.md) ·
+[Batch 056](decisions/batch-056.md)
+
+The next discriminating experiment is a wider two-residue
+BGV precision probe. Use the already passing degree-eight
+central-factorial model, the actual 58-bit batching primes,
+and a declared total Q/P budget under ordinary same-ring
+screening. Identify whether the blocked computation and
+down map can preserve a single transmitted exit limb per
+residue. Check exact residues before timing. At degree 8192
+the optimistic two-exit-limb geometry already uses nearly
+the whole CKKS endpoint byte count before headers, so a
+noise-driven extra limb changes the research decision.
+[Exact capacity and width](decisions/batch-055.md)
+
+The literal simultaneous 16-direction field tangent
+passes a six-Q encrypted toy and exceeds packed width at
+the real model. The shorter toy fails at the down map.
+Retain the exact later alternatives separately. The
+paired square-zero identity and phase handoff are checked.
+The HElib composite backend and its all-slot divisibility
+condition need an independent encrypted test before using
+them for a full-width candidate.
+[Field and square-zero checks](decisions/batch-055.md)
 
 The first pretrained Stories260K FFN passes under encryption
 at degree ten. In the tuned-prefix comparison, the real
@@ -13,15 +45,9 @@ independently of encrypted precision.
 [Batch 052](decisions/batch-052.md) ·
 [Batch 053](decisions/batch-053.md)
 
-The next discriminating test uses degree eight and the
-original full-block output gates. Both paths pass those
-gates on the released cohort at degree eight, with 6.42%
-and 7.12% worst-row error. Degree six fails. Freeze
-new held-out contexts, evaluate both real and stepped
-controls with the shortest qualifying prefixes, and
-measure whether the material and latency advantage survives.
-This checks a stronger approximation policy before
-expanding to successive encrypted blocks.
+The preceding gate-only diagnostic identified the degree-eight
+fit that B054 checked on newly captured contexts. Degree six
+missed the observed worst-row gate.
 [Lower-degree diagnostic](../benchmarks/batch-053-stories-ffn-gate-only.json)
 
 The earlier calibration-selected degree-six fit fails on

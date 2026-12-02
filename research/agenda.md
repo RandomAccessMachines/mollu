@@ -40,13 +40,26 @@ complex-step program then passes and gives real encrypted
 output with 8.68% lower paired diagnostic latency and a
 9.44 MB smaller evaluation bank than factored real CKKS
 at the same shortest supported basis. Degree eight now
-passes the model-only diagnostic on the released positions.
-Next compare fresh degree-eight circuits at their shortest
-qualifying profiles, preserving the strongest real packing
-and both client boundaries.
+passes on fresh contexts. A stronger blocked real CKKS
+control beats the library integral, and a matched blocked
+complex-step schedule recovers a 3.53% diagnostic gain
+with 9.44 MB less key storage. That gain misses the 5%
+criterion. Use both blocked controls for exact-scheme
+comparisons going forward.
 [Batch 050](decisions/batch-050.md) ·
 [Batch 051](decisions/batch-051.md) ·
-[Batch 053](decisions/batch-053.md)
+[Batch 053](decisions/batch-053.md) ·
+[Batch 056](decisions/batch-056.md)
+
+Passing exact fixed-point FFN models still need three
+residues at the present earliest ciphertext limb. The
+simultaneously packed field tangent closes on occupancy
+at width 32, despite an exact BGV toy. A capacity-only
+58-bit central-basis threshold opens a concrete different
+basis. Test actual encrypted one-exit-limb precision at
+that basis before comparing throughput. Two exit limbs
+per residue already exhaust the optimistic wire budget.
+[Batch 055](decisions/batch-055.md)
 [Continuation](continuation.md)
 
 ## Discovery tracks

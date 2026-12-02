@@ -1,0 +1,433 @@
+{
+  "schema": "mollu/batch-054/blocked-scale-development/v1",
+  "cohort": "archived Batch 052 fixture only",
+  "used": "exact-leading-oracle",
+  "pilots": {
+    "scale-oracle": {
+      "local_script_sha256": "956778ea914854d291539c85edd221da426b08b5c596e4bad2f6d7fe45e44437",
+      "receipt": {
+        "fixture_sha256": "c1fac57d27c43ede503e21ecbf73d169aab9308cdf182b63e18d9137c6b38b42",
+        "coefficients": [
+          -1.1102230246251565e-15,
+          2.5,
+          5.974204476045303,
+          0.0,
+          -8.64512026665762,
+          0.0,
+          8.232249379020889,
+          0.0,
+          -3.103475307587385
+        ],
+        "profiles": [
+          {
+            "k": 12,
+            "down_scale_bits": 22.000148591231138,
+            "max_coefficient_error": 0.00010450460355571067,
+            "max_after_coefficients": 0.00028143693684300197,
+            "max_additional_down_rounding": 0.0003957362309854884,
+            "max_approx_error": 0.00041270538623816577
+          },
+          {
+            "k": 14,
+            "down_scale_bits": 20.000148591231138,
+            "max_coefficient_error": 2.7641616746620912e-05,
+            "max_after_coefficients": 4.363770123916311e-05,
+            "max_additional_down_rounding": 0.0016950789662957266,
+            "max_approx_error": 0.0016871524826685969
+          },
+          {
+            "k": 16,
+            "down_scale_bits": 18.000148591231138,
+            "max_coefficient_error": 5.579059932259156e-06,
+            "max_after_coefficients": 3.884848763568982e-06,
+            "max_additional_down_rounding": 0.0073923636307091645,
+            "max_approx_error": 0.007393186325695078
+          },
+          {
+            "k": 18,
+            "down_scale_bits": 16.000148591231138,
+            "max_coefficient_error": 1.7642753551427859e-06,
+            "max_after_coefficients": 3.1664116552365673e-06,
+            "max_additional_down_rounding": 0.02734658691848335,
+            "max_approx_error": 0.027346632804170934
+          }
+        ],
+        "selected": 12
+      }
+    },
+    "integer-bridge": {
+      "local_script_sha256": "7b2443a53ec9aa172043c05fc453317fb549dae9f578b9e2f2754bc8504b04a0",
+      "receipt": {
+        "fixture_sha256": "c1fac57d27c43ede503e21ecbf73d169aab9308cdf182b63e18d9137c6b38b42",
+        "profiles": [
+          {
+            "bridge_m": 3080,
+            "scalars": [
+              0,
+              7699,
+              18399,
+              -26626,
+              25356,
+              -9560
+            ],
+            "down_scale_bits": 22.411433955648874,
+            "max_after_coefficients": 5.765808923448989e-05,
+            "max_approx_error": 0.0004359408531109388
+          },
+          {
+            "bridge_m": 3276,
+            "scalars": [
+              0,
+              8189,
+              19570,
+              -28321,
+              26970,
+              -10168
+            ],
+            "down_scale_bits": 22.32242894959013,
+            "max_after_coefficients": 4.0273864886837176e-05,
+            "max_approx_error": 0.00035842499308103015
+          },
+          {
+            "bridge_m": 3348,
+            "scalars": [
+              0,
+              8369,
+              20000,
+              -28943,
+              27562,
+              -10391
+            ],
+            "down_scale_bits": 22.291064778680795,
+            "max_after_coefficients": 3.476996857067796e-05,
+            "max_approx_error": 0.00036262727167901687
+          },
+          {
+            "bridge_m": 3652,
+            "scalars": [
+              0,
+              9129,
+              21816,
+              -31571,
+              30065,
+              -11335
+            ],
+            "down_scale_bits": 22.165677541246914,
+            "max_after_coefficients": 5.527589695243825e-06,
+            "max_approx_error": 0.0004163692284626097
+          },
+          {
+            "bridge_m": 3460,
+            "scalars": [
+              0,
+              8649,
+              20669,
+              -29911,
+              28484,
+              -10739
+            ],
+            "down_scale_bits": 22.24359226870705,
+            "max_after_coefficients": 2.4288875087993424e-05,
+            "max_approx_error": 0.0004082505863669539
+          },
+          {
+            "bridge_m": 3392,
+            "scalars": [
+              0,
+              8479,
+              20263,
+              -29324,
+              27925,
+              -10528
+            ],
+            "down_scale_bits": 22.272228136667938,
+            "max_after_coefficients": 3.1756351748053406e-05,
+            "max_approx_error": 0.0003780154962271798
+          },
+          {
+            "bridge_m": 3196,
+            "scalars": [
+              0,
+              7989,
+              19092,
+              -27629,
+              26311,
+              -9920
+            ],
+            "down_scale_bits": 22.35809689830316,
+            "max_after_coefficients": 5.085528936200621e-05,
+            "max_approx_error": 0.00031586580680698084
+          },
+          {
+            "bridge_m": 3084,
+            "scalars": [
+              0,
+              7709,
+              18423,
+              -26661,
+              25389,
+              -9572
+            ],
+            "down_scale_bits": 22.4095615413161,
+            "max_after_coefficients": 6.319839551668455e-05,
+            "max_approx_error": 0.0004251178317187243
+          },
+          {
+            "bridge_m": 3656,
+            "scalars": [
+              0,
+              9139,
+              21840,
+              -31606,
+              30098,
+              -11347
+            ],
+            "down_scale_bits": 22.164098236173068,
+            "max_after_coefficients": 7.993311852251257e-06,
+            "max_approx_error": 0.0004353030139194747
+          },
+          {
+            "bridge_m": 3418,
+            "scalars": [
+              0,
+              8544,
+              20418,
+              -29548,
+              28139,
+              -10609
+            ],
+            "down_scale_bits": 22.261211909554998,
+            "max_after_coefficients": 3.3612769048485534e-05,
+            "max_approx_error": 0.0003190433646065305
+          },
+          {
+            "bridge_m": 2968,
+            "scalars": [
+              0,
+              7419,
+              17730,
+              -25658,
+              24434,
+              -9212
+            ],
+            "down_scale_bits": 22.464873214610332,
+            "max_after_coefficients": 7.723725710729698e-05,
+            "max_approx_error": 0.0003364740491739737
+          },
+          {
+            "bridge_m": 3464,
+            "scalars": [
+              0,
+              8659,
+              20693,
+              -29946,
+              28517,
+              -10751
+            ],
+            "down_scale_bits": 22.241925376504412,
+            "max_after_coefficients": 2.9342474324141756e-05,
+            "max_approx_error": 0.00039769756839744264
+          },
+          {
+            "bridge_m": 2972,
+            "scalars": [
+              0,
+              7429,
+              17754,
+              -25693,
+              24467,
+              -9224
+            ],
+            "down_scale_bits": 22.462930190692543,
+            "max_after_coefficients": 7.756470031843245e-05,
+            "max_approx_error": 0.00034560652948634196
+          },
+          {
+            "bridge_m": 3200,
+            "scalars": [
+              0,
+              7999,
+              19116,
+              -27664,
+              26344,
+              -9932
+            ],
+            "down_scale_bits": 22.35629240145641,
+            "max_after_coefficients": 5.629260251721694e-05,
+            "max_approx_error": 0.00032295023676920387
+          },
+          {
+            "bridge_m": 572,
+            "scalars": [
+              0,
+              1430,
+              3417,
+              -4945,
+              4709,
+              -1775
+            ],
+            "down_scale_bits": 24.840277254452747,
+            "max_after_coefficients": 0.000311100878603339,
+            "max_approx_error": 0.00030673367275113606
+          },
+          {
+            "bridge_m": 3202,
+            "scalars": [
+              0,
+              8004,
+              19128,
+              -27681,
+              26360,
+              -9938
+            ],
+            "down_scale_bits": 22.35539099871488,
+            "max_after_coefficients": 5.72188530547915e-05,
+            "max_approx_error": 0.0003545957311131831
+          },
+          {
+            "bridge_m": 3318,
+            "scalars": [
+              0,
+              8294,
+              19821,
+              -28684,
+              27315,
+              -10298
+            ],
+            "down_scale_bits": 22.304050420275274,
+            "max_after_coefficients": 4.6401578724811195e-05,
+            "max_approx_error": 0.0004099496487099952
+          },
+          {
+            "bridge_m": 3088,
+            "scalars": [
+              0,
+              7719,
+              18447,
+              -26696,
+              25422,
+              -9584
+            ],
+            "down_scale_bits": 22.40769155396306,
+            "max_after_coefficients": 6.881692844190382e-05,
+            "max_approx_error": 0.0003665934471994703
+          },
+          {
+            "bridge_m": 3506,
+            "scalars": [
+              0,
+              8764,
+              20944,
+              -30309,
+              28863,
+              -10882
+            ],
+            "down_scale_bits": 22.224538310471598,
+            "max_after_coefficients": 2.953606042801153e-05,
+            "max_approx_error": 0.00043127693902800246
+          },
+          {
+            "bridge_m": 3004,
+            "scalars": [
+              0,
+              7509,
+              17945,
+              -25969,
+              24730,
+              -9324
+            ],
+            "down_scale_bits": 22.447479493716866,
+            "max_after_coefficients": 7.821314504974281e-05,
+            "max_approx_error": 0.0003607091291162323
+          },
+          {
+            "bridge_m": 3534,
+            "scalars": [
+              0,
+              8834,
+              21111,
+              -30551,
+              29094,
+              -10969
+            ],
+            "down_scale_bits": 22.213062266679522,
+            "max_after_coefficients": 2.7159492575347605e-05,
+            "max_approx_error": 0.0004229595336511238
+          },
+          {
+            "bridge_m": 3312,
+            "scalars": [
+              0,
+              8279,
+              19785,
+              -28632,
+              27266,
+              -10280
+            ],
+            "down_scale_bits": 22.306661633731814,
+            "max_after_coefficients": 4.911654939064002e-05,
+            "max_approx_error": 0.0003598081228284311
+          },
+          {
+            "bridge_m": 3510,
+            "scalars": [
+              0,
+              8774,
+              20968,
+              -30344,
+              28896,
+              -10894
+            ],
+            "down_scale_bits": 22.222893276039215,
+            "max_after_coefficients": 3.0149603369897874e-05,
+            "max_approx_error": 0.0003463213649910202
+          },
+          {
+            "bridge_m": 2776,
+            "scalars": [
+              0,
+              6939,
+              16583,
+              -23998,
+              22853,
+              -8616
+            ],
+            "down_scale_bits": 22.561356738652876,
+            "max_after_coefficients": 0.00010161749222457424,
+            "max_approx_error": 0.00032258308953458936
+          }
+        ],
+        "selected": {
+          "bridge_m": 572,
+          "scalars": [
+            0,
+            1430,
+            3417,
+            -4945,
+            4709,
+            -1775
+          ],
+          "down_scale_bits": 24.840277254452747,
+          "max_after_coefficients": 0.000311100878603339,
+          "max_approx_error": 0.00030673367275113606
+        },
+        "threshold": 0.0002,
+        "passed": false
+      }
+    },
+    "exact-leading-oracle": {
+      "local_script_sha256": "c0123df52618e51d80ec7621eeeef4928d3d82847c190a26d20228b7c17d9d4f",
+      "receipt": {
+        "fixture_sha256": "c1fac57d27c43ede503e21ecbf73d169aab9308cdf182b63e18d9137c6b38b42",
+        "policy": "scale raw fourth by absolute a8",
+        "leading_coefficient": -3.103475307587385,
+        "down_scale_bits": 35.63415708454693,
+        "max_coefficient_error": 8.712146188055195e-11,
+        "max_after_coefficients": 1.232763335856646e-10,
+        "max_additional_down_rounding": 3.492631039936356e-08,
+        "max_approx_error": 3.492520639358787e-08,
+        "threshold": 0.0002
+      }
+    }
+  }
+}

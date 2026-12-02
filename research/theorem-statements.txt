@@ -501,6 +501,15 @@ Mollu.SparseReturnLowering.lower_integer_phase {n : ℕ} (P Q : ℤ) (u₀ u₁ 
     Q ∣
       (u₀ k - ρ₀ k) / P + Mollu.SparseReturnLowering.productCoeff (fun (j : Fin n) => (u₁ j - ρ₁ j) / P) s k -
         (v k + (e k - ρ₀ k - Mollu.SparseReturnLowering.productCoeff ρ₁ s k) / P)
+Mollu.TangentProjection.derivative_hidden_from_nonzero_samples.{u_1} {K : Type u_1} [Field K] (s : Finset K)
+  (hzero : 0 ∉ s) :
+  ∃ (f : Polynomial K),
+    f.natDegree ≤ s.card + 1 ∧ (∀ x ∈ s, Polynomial.eval x f = 0) ∧ Polynomial.eval 0 (Polynomial.derivative f) ≠ 0
+Mollu.TangentProjection.paired_eval_sq_zero.{u_1} {R : Type u_1} [CommRing R] (f : Polynomial R) (x h : R)
+  (hsq : h ^ 2 = 0) :
+  Polynomial.eval (x + h) f - Polynomial.eval (x - h) f = 2 * h * Polynomial.eval x (Polynomial.derivative f)
+Mollu.TangentProjection.prime_square_phase_handoff.{u_1} {A : Type u_1} [CommRing A] (p phase message error : A)
+  (unit : IsUnit p) (normalized : p ^ 2 * phase = p * message + p ^ 2 * error) : p * phase = message + p * error
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k

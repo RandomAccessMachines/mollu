@@ -227,7 +227,8 @@ def calibrate(path):
 
 
 def evaluate(previous, fresh, profile_path, go_fixture, *,
-             prompts=PROMPTS, prompts_hash=PROMPTS_HASH, additional_development=None):
+             prompts=PROMPTS, prompts_hash=PROMPTS_HASH, additional_development=None,
+             prior_captures=(), batch=None):
     profile = json.loads(profile_path.read_text())
     content = {key: value for key, value in profile.items() if key != "profile_sha256"}
     if (profile_digest(content) != profile["profile_sha256"]
@@ -250,15 +251,21 @@ def evaluate(previous, fresh, profile_path, go_fixture, *,
     baseline = polynomial_output(t, u, weights["w2"], coefficients)
     candidate = step_output(t, u, weights["w2"], primitive, epsilon)
     prior_features = {row.tobytes() for row in old["x"]}
-    batch = "051"
     if additional_development is not None:
-        batch = "052"
         extra_manifest, extra_hash, extra, _ = screen.read_capture(
             additional_development, PROMPTS, PROMPTS_HASH)
         if (extra_hash != profile["additional_manifest_sha256"]
                 or extra_manifest["weights"]["sha256"] != profile["weights_sha256"]):
             raise ValueError("additional development cohort differs from fit")
         prior_features.update(row.tobytes() for row in extra["x"])
+    for path, fixture, fixture_hash, expected_manifest_hash in prior_captures:
+        earlier_manifest, earlier_hash, earlier, _ = screen.read_capture(path, fixture, fixture_hash)
+        if (earlier_hash != expected_manifest_hash
+                or earlier_manifest["weights"]["sha256"] != profile["weights_sha256"]):
+            raise ValueError("prior capture differs from the frozen profile")
+        prior_features.update(row.tobytes() for row in earlier["x"])
+    if batch is None:
+        batch = "052" if additional_development is not None else "051"
     fresh_features = {row.tobytes() for row in tensors["x"][NCAL:]}
     clean = [i for i in range(NCAL, y.shape[0]) if tensors["x"][i].tobytes() not in prior_features]
     samples = {"calibration": slice(None, NCAL), "held_out": slice(NCAL, None),
@@ -273,7 +280,8 @@ def evaluate(previous, fresh, profile_path, go_fixture, *,
     } for label, rows in samples.items()}
     admitted = all(record[arm]["passes"] for record in observed.values()
                    for arm in ("separated", "holomorphic"))
-    if batch == "052":
+    factored = "real_factors" in profile
+    if factored:
         admitted = admitted and all(record["within_exact_box"] for record in observed.values())
     exact = exact_step_difference(tensors["x"][NCAL:], weights, coefficients, primitive, epsilon)
     observed_abs = float(np.max(np.abs(candidate[NCAL:] - baseline[NCAL:])))
@@ -291,7 +299,7 @@ def evaluate(previous, fresh, profile_path, go_fixture, *,
             "complex_step": epsilon, "inputs": tensors["x"].tolist(), "expected": y.tolist(),
             "warmup_indices": warmup, "splits": ["calibration"] * NCAL + ["held_out"] * NCAL,
         }
-        if batch == "052":
+        if factored:
             fixture.update({"real_factors": profile["real_factors"], "real_leading": profile["real_leading"]})
         if go_fixture is not None:
             go_fixture.write_text(json.dumps(fixture, separators=(",", ":"), allow_nan=False) + "\n")

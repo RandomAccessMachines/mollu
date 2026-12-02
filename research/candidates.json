@@ -2170,37 +2170,44 @@
       "weaknesses": [
         "Division by ε amplifies ciphertext error. The P40 first trial fails backend precision.",
         "The current diagnostic evidence concerns one pretrained FFN layer with matched degree-ten approximation and a shared host.",
-        "The degree-eight interpolant passes the same held-out model gate in the additional plaintext diagnostic. Independent degree tuning, real packing, multi-layer continuation and joint key security still need comparison."
+        "Fresh degree-eight evaluation with the faster blocked real control closes the library integration's latency claim. Matching the blocked arithmetic restores a 3.53% diagnostic gain below the frozen practical target.",
+        "Real-only packing, repeated encrypted layers and joint key security still need comparison."
       ],
       "counterexamples": [
         "benchmarks/batch-051-stories-ffn-transfer.json",
         "benchmarks/batch-052-stories-p40-gate.txt",
-        "benchmarks/batch-053-stories-ffn-gate-only.json"
+        "benchmarks/batch-053-stories-ffn-gate-only.json",
+        "benchmarks/batch-054-stories-ffn-degree-eight-comparison.json"
       ],
       "implementation": [
         "experiments/stories_ffn_integrated.py",
         "experiments/stories_ffn_interval.py",
         "experiments/quantized/stories_ffn_ckks_test.go",
         "experiments/quantized/stories_ffn_factored_test.go",
-        "experiments/stories_ffn_compare.py"
+        "experiments/stories_ffn_compare.py",
+        "experiments/quantized/stories_ffn_blocked_eight_test.go",
+        "experiments/stories_ffn_degree_eight.py",
+        "experiments/stories_ffn_matched_blocked_compare.py"
       ],
       "benchmarks": [
         "benchmarks/batch-052-stories-ffn-transfer.json",
         "benchmarks/batch-052-stories-p52-gate.txt",
         "benchmarks/batch-052-stories-ffn-cpu-m1max.json",
         "benchmarks/batch-053-stories-ffn-prefix-m1max.json",
-        "benchmarks/batches-052-053-stories-ffn-comparison.json"
+        "benchmarks/batches-052-053-stories-ffn-comparison.json",
+        "benchmarks/batch-054-stories-ffn-degree-eight-m1max.json",
+        "benchmarks/batch-056-stories-ffn-matched-blocked-comparison.json"
       ],
-      "review": "research/reviews/batch-053-independent.md",
+      "review": "research/reviews/batch-056-independent.md",
       "status": {
         "exact_arithmetic": "Formally proved monomial identity and independent exact finite model comparison",
         "sampled_model_fidelity": "Grade six fails fresh row gate. Grade ten passes fresh cohorts and all counted CKKS trials.",
-        "deployment": "Scoped diagnostic complete and key-bank improvement survives a prefix-tuned, same-Q/P balanced real control",
+        "deployment": "The degree-ten comparison with balanced real factors survives. The degree-eight real blocked control beats the initial integral. Matched blocking restores a 3.53% diagnostic gain with smaller key storage and tied wire, below target.",
         "security_and_generalization": "Open beyond ordinary same-ring screening"
       },
       "outcome": {"class": "B", "scope": "Scoped encrypted real-output scheduling gain at one fixed pretrained degree-ten gated block."},
-      "decision": "Retain the measured same-basis and tuned-prefix comparisons separately. Close the failed degree-six fit.",
-      "next": "Freeze and test the cheaper degree-eight fit against independently tuned real controls on fresh model contexts."
+      "decision": "Retain the older degree-ten scope and the stronger degree-eight comparisons. Use the blocked real and complex controls for future exact-scheme measurements.",
+      "next": "Use the same-degree matched controls to price a distinct exact BGV profile. A future real-CI control can move the packed branch split toward the output."
     },
     {
       "id": "FHE-036",
@@ -2215,22 +2222,68 @@
       "formal": [],
       "theorems": [],
       "assumptions": ["ALG-30"],
-      "expected_correctness": "Exact integer and CRT output checks on both captures. Both selected degree-six encodings fail held-out fidelity.",
+      "expected_correctness": "Exact integer and CRT output checks on captured cohorts. Both selected degree-six encodings fail held-out fidelity. Both degree-eight encodings now pass, with sampled no-wrap across the declared three residues.",
       "complexity": "Same compiled monomial support within a lane. Cost repeats by lane and may change with modulus and noise.",
-      "memory": "Centered width falls from 103 to 96 bits at the selected frozen profiles. A 50-bit prime cap allows three versus two lanes, while 55 and 60-bit caps tie at two.",
+      "memory": "Degree-eight centered width falls from 125 to 115 bits. Both need three lanes under the measured first-limb cap, over the matched rescaled wire budget. A 58-bit plaintext capacity threshold permits two central-basis lanes.",
       "weaknesses": [
-        "The lowest-width selected profiles are ineligible for the original FFN contract.",
-        "The current seven-prime CKKS first modulus is too small to admit the useful two-lane BGV geometry without a different basis.",
-        "Uniform precision, noise and deployment costs have no encrypted evidence at this profile."
+        "The older degree-six profiles are rejected by fresh fidelity, and the passing degree-eight profiles give up approximation margin versus CKKS.",
+        "The current first ciphertext prime does not admit the possible two-lane BGV geometry.",
+        "Noise correctness and deployed costs at the wider two-lane basis remain unknown."
       ],
-      "counterexamples": ["benchmarks/batch-051-stories-ffn-exact-basis.json"],
-      "implementation": ["experiments/stories_ffn_exact_basis.py"],
-      "benchmarks": ["benchmarks/batch-051-stories-ffn-exact-basis.json"],
-      "review": "research/reviews/batch-051-independent.md",
-      "status": {"exact_geometry": "Tested and independently reviewed", "full_model": "Rejected for frozen grade six", "deployment": "Open"},
-      "outcome": {"class": "F", "scope": "Rejected frozen full-block fit with a retained conditional capacity reduction."},
-      "decision": "Preserve the exact representation result. Avoid an encrypted benchmark on a fit that failed the output gate.",
-      "next": "Reconsider only if an independent passing higher-degree profile changes the exact lane count at a realistic parameter budget."
+      "counterexamples": [
+        "benchmarks/batch-051-stories-ffn-exact-basis.json",
+        "benchmarks/batch-055-stories-ffn-exact-width.json"
+      ],
+      "implementation": [
+        "experiments/stories_ffn_exact_basis.py", "experiments/stories_ffn_exact_width.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-051-stories-ffn-exact-basis.json",
+        "benchmarks/batch-055-stories-ffn-exact-width.json"
+      ],
+      "review": "research/reviews/batch-055-independent.md",
+      "status": {"exact_geometry": "Tested. The historical degree-six encoding is independently reviewed.", "full_model": "Sampled degree-eight pass", "deployment": "Current rescaled and fixed-first-prime layout loses the wire budget"},
+      "outcome": {"class": "F", "scope": "Rescaled fixed-basis layout ruled out for the observed degree-eight endpoint budget. The exact-width reduction is retained."},
+      "decision": "Use only the passing fixed-point programs for future backend evaluations. Close the currently scoped three-lane rescaled geometry.",
+      "next": "Test whether a wider two-lane basis can actually deliver one exit limb for each residue at a plausible total Q/P budget."
+    },
+    {
+      "id": "FHE-037",
+      "title": "Exact field and square-zero tangent projection for gated computation",
+      "origin": "Batch 055 trades imaginary truncation error for exact algebra over a batching field or prime-power plaintext ring.",
+      "prior_art": ["Pollard, finite-field Fourier transforms", "Bornemann, derivative recovery on a Cauchy contour", "Smart–Vercauteren, homomorphic SIMD", "Halevi–Shoup, prime-power HElib slots"],
+      "novelty": "The ingredient identities are established. Layout-level novelty is unestablished for the composed encrypted gated block.",
+      "hypothesis": "Projecting the first direction coefficient after a fused public transform removes the separate gate–up contraction with a lower effective resource cost.",
+      "construction": "Use F'(G)=P(G), then extract the direction coefficient of F(G+zU) by a linear character projection. For a prime-square plaintext ring use opposite, square-zero shifts and lower the phase normalization under the all-slot divisibility condition.",
+      "specification": "research/batches/055-tangent-arithmetic.md",
+      "manuscript": "research/decisions/batch-055.md",
+      "formal": ["Mollu/TangentProjection.lean"],
+      "theorems": [
+        "Mollu.TangentProjection.paired_eval_sq_zero",
+        "Mollu.TangentProjection.derivative_hidden_from_nonzero_samples",
+        "Mollu.TangentProjection.prime_square_phase_handoff"
+      ],
+      "assumptions": ["ALG-31"],
+      "expected_correctness": "Exact harmonic projection when alias degrees are absent. The matched six-Q BGV toy passes in both arms. The prime-square handoff is conditional on the complete phase and the codec.",
+      "complexity": "The toy replaces two input maps with one and adds four character-reduction rotations. Both use four products and four rescale calls.",
+      "memory": "At width 32 the radix-two m=16 literal field template uses 24 nonlinear ciphertexts across three observed plaintext lanes. Same toy endpoints, with a 394,144-byte larger field evaluation bank.",
+      "weaknesses": [
+        "The short-Q toy fails at the last affine stage in both arms.",
+        "Eight field directions alias a nonzero term even on the checked quantized model.",
+        "Prime-square batching needs an independently checked composite backend and sacrifices plaintext bits.",
+        "The toy carries no deployment-security evidence."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-055-field-jet-short-q-failure.txt",
+        "benchmarks/batch-055-stories-ffn-exact-width.json"
+      ],
+      "implementation": ["experiments/quantized/stories_ffn_field_jet_test.go"],
+      "benchmarks": ["benchmarks/batch-055-field-jet-bgv.json"],
+      "review": "research/reviews/batch-055-independent.md",
+      "status": {"mathematics": "Exact statements and explicit alias verified", "bgv_toy": "Six-Q exact pass", "deployment": "Simultaneous field template misses width and key goals"},
+      "outcome": {"class": "F", "scope": "Literal field-jet layout rejected at saturated width, with bounded exact correctness evidence."},
+      "decision": "Do not benchmark the over-capacity simultaneous field layout on the full block. Keep the prime-square and streamed alternatives separate.",
+      "next": "Only revisit if spare slots or a tested prime-power handoff changes the actual number of encrypted words."
     }
   ],
   "batches": [
@@ -2286,6 +2339,9 @@
     "050",
     "051",
     "052",
-    "053"
+    "053",
+    "054",
+    "055",
+    "056"
   ]
 }

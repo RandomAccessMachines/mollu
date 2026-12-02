@@ -1,0 +1,165 @@
+--- a/experiments/quantized/stories_ffn_ckks_test.go
++++ b/experiments/quantized/stories_ffn_ckks_test.go
+@@ -248 +248 @@
+-	if storiesComplexStepArm(arm) {
++	if arm == storiesStep || arm == storiesStepReal {
+@@ -252,4 +251,0 @@
+-}
+-
+-func storiesComplexStepArm(arm string) bool {
+-	return arm == storiesStep || arm == storiesStepReal || arm == storiesStepRealBlockedEight
+@@ -282,16 +278,15 @@
+-	arm                        string
+-	step                       bool
+-	params                     ckks.Parameters
+-	shape                      storiesShape
+-	poly                       bignum.Polynomial
+-	hLevel                     int
+-	gatedLevel                 int
+-	realFactors                [][2]float64
+-	blockedEight               storiesBlockedEightCoefficients
+-	blockedEightTrailingSquare float64
+-	projections                []lintrans.LinearTransformation
+-	down                       lintrans.LinearTransformation
+-	collapse                   []int
+-	keyLevels                  map[uint64]int
+-	preparationNS              int64
+-	preparedCoeffBytes         uint64
++	arm                string
++	step               bool
++	params             ckks.Parameters
++	shape              storiesShape
++	poly               bignum.Polynomial
++	hLevel             int
++	gatedLevel         int
++	realFactors        [][2]float64
++	blockedEight       storiesBlockedEightCoefficients
++	projections        []lintrans.LinearTransformation
++	down               lintrans.LinearTransformation
++	collapse           []int
++	keyLevels          map[uint64]int
++	preparationNS      int64
++	preparedCoeffBytes uint64
+@@ -303 +298 @@
+-	step := storiesComplexStepArm(arm)
++	step := arm == storiesStep || arm == storiesStepReal
+@@ -312 +307 @@
+-	} else if arm == storiesBlockedEight || arm == storiesStepRealBlockedEight {
++	} else if arm == storiesBlockedEight {
+@@ -348,7 +343,2 @@
+-	} else if arm == storiesBlockedEight || arm == storiesStepRealBlockedEight {
+-		coefficients := storiesBlockedEightPower(t, f.Chebyshev)
+-		plan.blockedEight = coefficients
+-		if step {
+-			plan.blockedEight = coefficients.antiderivativeOddFactor()
+-			plan.blockedEightTrailingSquare = coefficients.linear / 2
+-		}
++	} else if arm == storiesBlockedEight {
++		plan.blockedEight = storiesBlockedEightPower(t, f.Chebyshev)
+@@ -368 +358 @@
+-	case storiesStepReal, storiesStepRealBlockedEight:
++	case storiesStepReal:
+@@ -494,2 +483,0 @@
+-	} else if p.arm == storiesStepRealBlockedEight {
+-		h = e.activateBlockedEight(t, gate, gate)
+@@ -520 +508 @@
+-	if e.plan.arm == storiesStepReal || e.plan.arm == storiesStepRealBlockedEight {
++	if e.plan.arm == storiesStepReal {
+@@ -723 +711 @@
+-		if !slices.Contains(arms, arm) && arm != storiesBlockedEight && arm != storiesStepRealBlockedEight {
++		if !slices.Contains(arms, arm) && arm != storiesBlockedEight {
+@@ -786,7 +773,0 @@
+-var storiesMatchedBlockedTimingOrder = [][]string{
+-	{storiesBlockedEight, storiesStepReal, storiesStepRealBlockedEight},
+-	{storiesStepRealBlockedEight, storiesStepReal, storiesBlockedEight},
+-	{storiesStepReal, storiesBlockedEight, storiesStepRealBlockedEight},
+-	{storiesStepRealBlockedEight, storiesBlockedEight, storiesStepReal},
+-}
+-
+@@ -846 +827 @@
+-	if p.arm == storiesBlockedEight || p.arm == storiesStepRealBlockedEight {
++	if p.arm == storiesBlockedEight {
+@@ -855 +836 @@
+-	runStoriesFFNCKKSComparison(t, storiesTimingOrder, false)
++	runStoriesFFNCKKSComparison(t, false)
+@@ -859,8 +840,4 @@
+-	runStoriesFFNCKKSComparison(t, storiesDegreeEightTimingOrder, true)
+-}
+-
+-func TestStoriesFFNCKKSMatchedBlockedComparison(t *testing.T) {
+-	runStoriesFFNCKKSComparison(t, storiesMatchedBlockedTimingOrder, true)
+-}
+-
+-func runStoriesFFNCKKSComparison(t *testing.T, order [][]string, degreeEight bool) {
++	runStoriesFFNCKKSComparison(t, true)
++}
++
++func runStoriesFFNCKKSComparison(t *testing.T, blockedEight bool) {
+@@ -881,2 +858,3 @@
+-	arms := slices.Clone(order[0])
+-	if degreeEight {
++	order := storiesTimingOrder
++	arms := slices.Clone(storiesFixtureArms(&f))
++	if blockedEight {
+@@ -885,0 +864,2 @@
++		arms = append(arms, storiesBlockedEight)
++		order = storiesDegreeEightTimingOrder
+--- a/experiments/quantized/stories_ffn_blocked_eight_test.go
++++ b/experiments/quantized/stories_ffn_blocked_eight_test.go
+@@ -14,3 +14,2 @@
+-	storiesBlockedEight         = "packed-blocked-eight"
+-	storiesStepRealBlockedEight = "complex-step-real-blocked-eight"
+-	storiesBlockedEightLevels   = 6
++	storiesBlockedEight       = "packed-blocked-eight"
++	storiesBlockedEightLevels = 6
+@@ -35,10 +33,0 @@
+-	}
+-}
+-
+-func (c storiesBlockedEightCoefficients) antiderivativeOddFactor() storiesBlockedEightCoefficients {
+-	return storiesBlockedEightCoefficients{
+-		constant: c.constant,
+-		square:   c.square / 3,
+-		fourth:   c.fourth / 5,
+-		sixth:    c.sixth / 7,
+-		eighth:   c.eighth / 9,
+@@ -68,3 +56,0 @@
+-	if word == 0 {
+-		return
+-	}
+@@ -76 +62 @@
+-// activateBlockedEight evaluates v*(a0+a1*t+a2*S+a4*R+R*(a6*S+a8*R)),
++// activateBlockedEight evaluates U*(a0+a1*t+a2*S+a4*R+R*(a6*S+a8*R)),
+@@ -80 +66 @@
+-func (e *storiesFFNEvaluator) activateBlockedEight(t *testing.T, gate, multiplier *rlwe.Ciphertext) *rlwe.Ciphertext {
++func (e *storiesFFNEvaluator) activateBlockedEight(t *testing.T, gate, up *rlwe.Ciphertext) *rlwe.Ciphertext {
+@@ -83 +69 @@
+-	if gate.Level() < 4 || gate.Level() != multiplier.Level() || !gate.Scale.Equal(multiplier.Scale) ||
++	if gate.Level() < 4 || gate.Level() != up.Level() || !gate.Scale.Equal(up.Scale) ||
+@@ -115 +101 @@
+-	out, err := e.eval.MulRelinNew(poly, multiplier)
++	out, err := e.eval.MulRelinNew(poly, up)
+@@ -117,6 +102,0 @@
+-	if e.plan.blockedEightTrailingSquare != 0 {
+-		// Integral's even term (a1/2)S shares the last rescale with
+-		// z times the odd factor. Its real constant cancels at projection.
+-		scratch.Resize(1, out.Level())
+-		e.addStoriesAlignedTerm(t, out, square, scratch, e.plan.blockedEightTrailingSquare)
+-	}
+@@ -156,10 +136,3 @@
+-	sk := rlwe.NewKeyGenerator(base).GenSecretKeyNew()
+-	for _, arm := range []string{storiesBlockedEight, storiesStepRealBlockedEight} {
+-		t.Run(arm, func(t *testing.T) {
+-			plan := newStoriesFFNPlan(t, &f, base, 4, arm, false)
+-			if plan.params.MaxLevel() != 6 || plan.gatedLevel != 1 {
+-				t.Fatal("blocked activation uses extra modulus levels")
+-			}
+-			result := newStoriesFFNEvaluator(t, plan, sk).run(t, &f, []int{0, 1, 2})
+-			t.Logf("maximum backend residual %.9g", result.MaxBackendError)
+-		})
++	plan := newStoriesFFNPlan(t, &f, base, 4, storiesBlockedEight, false)
++	if plan.params.MaxLevel() != 6 || plan.gatedLevel != 1 {
++		t.Fatal("blocked degree-eight gate uses extra modulus levels")
+@@ -166,0 +140,2 @@
++	result := newStoriesFFNEvaluator(t, plan, nil).run(t, &f, []int{0, 1, 2})
++	t.Logf("maximum backend residual %.9g", result.MaxBackendError)

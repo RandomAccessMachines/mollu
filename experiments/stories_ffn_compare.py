@@ -127,7 +127,8 @@ def pair(candidate, reference, blocks, summaries, setups, common_keygen):
     }
 
 
-def audit(raw, source_hash, transfer):
+def audit(raw, source_hash, transfer, *, arms=ARMS, order=ORDER, controls=(A, B, C),
+          candidates=(D, E), ablations=()):
     require(raw["schema"] == "mollu/stories-ffn-ckks-comparison/v1" and raw["completed"] is True,
             "incomplete or incompatible timing receipt")
     common = raw["comparison_policy"] == "common-ordered-basis"
@@ -141,16 +142,17 @@ def audit(raw, source_hash, transfer):
             and raw["key_blocks"] == 4 and raw["steps"] == 2
             and raw["gate_scale"] == 5 and raw["complex_step"] == 1 / 64,
             "configuration is outside the frozen profile")
-    require(tuple(map(tuple, raw["arm_order"])) == ORDER and len(raw["blocks"]) == 20,
+    require(tuple(map(tuple, raw["arm_order"])) == order
+            and len(raw["blocks"]) == len(order) * len(arms),
             "missing or misordered key blocks")
     require(len(raw["warmup_rows"]) == len(set(raw["warmup_rows"])) == 32
             and all(0 <= row < 256 for row in raw["warmup_rows"]), "invalid warmup rows")
     setups = raw["profile_setup"]
-    blocks = {arm: [] for arm in ARMS}
+    blocks = {arm: [] for arm in arms}
     block_records = iter(raw["blocks"])
     sample_energies = {}
-    for block_id, order in enumerate(ORDER):
-        for position, arm in enumerate(order):
+    for block_id, block_order in enumerate(order):
+        for position, arm in enumerate(block_order):
             block = next(block_records)
             require((block["key_block"], block["position"], block["arm"]) == (block_id, position, arm),
                     "declared arm order differs from measured order")
@@ -166,10 +168,10 @@ def audit(raw, source_hash, transfer):
             require(setups[arm]["q"] == expected_q and setups[arm]["p"] == P,
                     "incompatible ordered modulus basis")
             blocks[arm].append(block)
-    summaries = {arm: summarize_arm(blocks[arm], setups[arm]) for arm in ARMS}
-    control = min((A, B, C), key=lambda arm: summaries[arm]["median_complete_ms"])
+    summaries = {arm: summarize_arm(blocks[arm], setups[arm]) for arm in arms}
+    control = min(controls, key=lambda arm: summaries[arm]["median_complete_ms"])
     contrasts = []
-    for candidate, reference in itertools.product((D, E), (A, B, C)):
+    for candidate, reference in itertools.chain(itertools.product(candidates, controls), ablations):
         contrasts.append(pair(candidate, reference, blocks, summaries, setups,
                               raw["per_block_shared_secret_keygen_ns"]))
     return {

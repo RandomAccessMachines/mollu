@@ -1,0 +1,103 @@
+=== RUN   TestBatch035HybridTensoring
+    parity_hybrid_tensoring_test.go:36: N=8192 T=65537 Q=[35184372121601 260207558657 271660761089 261996937217] P=[1125899906826241]
+=== RUN   TestBatch035HybridTensoring/one_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 32767 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded 7624, expected 9180
+=== RUN   TestBatch035HybridTensoring/two_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=2 scale_in=1 product_scale=2 scale_out=4
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 65534 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded 1344, expected 9180
+--- FAIL: TestBatch035HybridTensoring (0.11s)
+    --- FAIL: TestBatch035HybridTensoring/one_invariant (0.05s)
+    --- FAIL: TestBatch035HybridTensoring/two_invariant (0.04s)
+=== RUN   TestBatch035HybridTensoring
+    parity_hybrid_tensoring_test.go:36: N=8192 T=65537 Q=[35184372121601 260207558657 271660761089 261996937217] P=[1125899906826241]
+=== RUN   TestBatch035HybridTensoring/one_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 32767 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded 27007, expected 9180
+=== RUN   TestBatch035HybridTensoring/two_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=2 scale_in=1 product_scale=2 scale_out=4
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 65534 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded 10719, expected 9180
+--- FAIL: TestBatch035HybridTensoring (0.09s)
+    --- FAIL: TestBatch035HybridTensoring/one_invariant (0.04s)
+    --- FAIL: TestBatch035HybridTensoring/two_invariant (0.04s)
+=== RUN   TestBatch035HybridTensoring
+    parity_hybrid_tensoring_test.go:36: N=8192 T=65537 Q=[35184372121601 260207558657 271660761089 261996937217] P=[1125899906826241]
+=== RUN   TestBatch035HybridTensoring/one_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 32767 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded -7996, expected 9180
+=== RUN   TestBatch035HybridTensoring/two_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=2 scale_in=1 product_scale=2 scale_out=4
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 65534 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded -26755, expected 9180
+--- FAIL: TestBatch035HybridTensoring (0.09s)
+    --- FAIL: TestBatch035HybridTensoring/one_invariant (0.04s)
+    --- FAIL: TestBatch035HybridTensoring/two_invariant (0.04s)
+=== RUN   TestBatch035HybridTensoring
+    parity_hybrid_tensoring_test.go:36: N=8192 T=65537 Q=[35184372121601 260207558657 271660761089 261996937217] P=[1125899906826241]
+=== RUN   TestBatch035HybridTensoring/one_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 32767 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded -4141, expected 9180
+=== RUN   TestBatch035HybridTensoring/two_invariant
+    parity_hybrid_tensoring_test.go:45: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=1 scale_in=1 product_scale=1 scale_out=2
+    parity_hybrid_tensoring_test.go:45: actual selector norm=257 align_sum=2 scale_in=1 product_scale=2 scale_out=4
+    parity_hybrid_tensoring_test.go:45: wire_key_bytes=7866134 key_Q_caps={columns:[3 2 1] row_exchange:0 relin:3} planned_output_level=0
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 0 at level 2, scale 1 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 1] plainProducts:3 rowMasks:1 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 1 at level 1, scale 1 work={columnRotations:[0 0 1 1] rowExchanges:[0 0 0 0] products:[0 0 1 1] rescales:[0 0 1 1] plainProducts:5 rowMasks:2 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: checking reduction stage 2 at level 0, scale 65534 work={columnRotations:[0 1 1 1] rowExchanges:[0 0 0 0] products:[0 1 1 1] rescales:[0 1 1 1] plainProducts:8 rowMasks:3 scaleAligned:0}
+    parity_hybrid_tensoring_test.go:45: BGV lane 0 at level 0 decoded 9619, expected 9180
+--- FAIL: TestBatch035HybridTensoring (0.09s)
+    --- FAIL: TestBatch035HybridTensoring/one_invariant (0.04s)
+    --- FAIL: TestBatch035HybridTensoring/two_invariant (0.04s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/ckks	0.916s

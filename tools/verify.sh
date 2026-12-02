@@ -113,6 +113,9 @@ done
 python3 -m experiments.evalmod_degree | diff - benchmarks/batch-024-evalmod-degree-comparison.json
 python3 -m experiments.bgv_attention | diff - benchmarks/batch-025-integer-envelope.json
 python3 -m experiments.parity_projection | diff - benchmarks/batch-026-parity-exact.json
+python3 -m experiments.parity_cpu_compare | diff - benchmarks/batch-033-parity-comparison.json
+python3 -m experiments.parity_prime_plan | diff - benchmarks/batch-034-parity-prime-plan.json
+python3 -m experiments.parity_prime_plan --hybrid | diff - benchmarks/batch-035-parity-prime-plan.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

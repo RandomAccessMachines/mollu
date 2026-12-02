@@ -1,0 +1,67 @@
+{
+  "classification": "cooperatively reserved single-host pilot, sampled process activity; not a bounded-provenance receipt",
+  "end": "2026-12-02T15:17:42.761404+00:00",
+  "executable_sha256": "f729a89598e0556a6e47311f39037a408272f998136206717bd51668b29f496b",
+  "expires": "2026-12-02T15:20:30+00:00",
+  "go_gc": 100,
+  "go_maxprocs": 1,
+  "process_sample_interval_seconds": 0.5,
+  "receipt_sha256": "774b36c0aceef06c53e0e2e10b032412a7936d717af1c8ceeca3959810449116",
+  "reservation_sha256": "89e99696ea4694f88f10d803c836984ee90fbc363ef32f8af70df757935fb718",
+  "snapshots": [
+    {
+      "competing_ge_15_percent": [],
+      "mono_offset_ns": 32889750
+    },
+    {
+      "competing_ge_15_percent": [
+        [
+          6745,
+          18.6,
+          "XprotectService"
+        ]
+      ],
+      "mono_offset_ns": 616236709
+    },
+    {
+      "competing_ge_15_percent": [],
+      "mono_offset_ns": 1159887375
+    },
+    {
+      "competing_ge_15_percent": [],
+      "mono_offset_ns": 1704159542
+    },
+    {
+      "competing_ge_15_percent": [
+        [
+          22273,
+          26.5,
+          "Telegram"
+        ]
+      ],
+      "mono_offset_ns": 2247758125
+    },
+    {
+      "competing_ge_15_percent": [
+        [
+          844,
+          23.8,
+          "sysmond"
+        ]
+      ],
+      "mono_offset_ns": 2793115334
+    }
+  ],
+  "sources": {
+    "centered_row_lift_test.go": "35763c34d265e555e555b977f32b733322410ecbc8c81ce8482d31231a971189",
+    "parity_cpu_compare_test.go": "5fa2f2c5e6b6cfbb81d3fd9d279658cd2a6cf36dae74889be2dc7510ede9c39d",
+    "parity_projection_ckks_test.go": "da7dc8fb1ef13f863bc4dce6ac7cc6a8d7f2cea678b98ec70c68247dac663287",
+    "parity_projection_fixture_test.go": "867a9d2a5039f0657a1dc5be02918fdfd1ba2e2652d6946f68a7091f3bfdc032",
+    "parity_timing_bgv_test.go": "d90824ec16303637ccf2dd234e5d8135ec526492b7b318488ca195afa81a1be0",
+    "unscaled_selector_test.go": "b900e054ebd702f305a1197b9ccbba9d36ead49dc657ee9c8e280de4ac639968"
+  },
+  "start": "2026-12-02T15:17:39.457465+00:00",
+  "status": 0,
+  "within_reservation": true,
+  "worker_pid": 21814
+}

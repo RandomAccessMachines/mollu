@@ -1,0 +1,39 @@
+=== RUN   TestBatch028FixedBFVScale
+    parity_fixed_scale_test.go:22: fixed modular input scale 92300 at Q level 3
+    parity_fixed_scale_test.go:23: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_fixed_scale_test.go:23: stage 0 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 1 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 2 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    parity_fixed_scale_test.go:23: checking reduction stage 0 at level 3, scale 92300 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 1 at level 3, scale 92300 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 2 at level 3, scale 92300 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    parity_fixed_scale_test.go:23: BGV lane 0 at level 3 decoded 21473, expected 4590
+--- FAIL: TestBatch028FixedBFVScale (0.08s)
+=== RUN   TestBatch028FixedBFVScale
+    parity_fixed_scale_test.go:22: fixed modular input scale 92300 at Q level 3
+    parity_fixed_scale_test.go:23: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_fixed_scale_test.go:23: stage 0 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 1 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 2 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    parity_fixed_scale_test.go:23: checking reduction stage 0 at level 3, scale 92300 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 1 at level 3, scale 92300 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 2 at level 3, scale 92300 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    parity_fixed_scale_test.go:23: BGV lane 0 at level 3 decoded 37356, expected 4590
+--- FAIL: TestBatch028FixedBFVScale (0.08s)
+=== RUN   TestBatch028FixedBFVScale
+    parity_fixed_scale_test.go:22: fixed modular input scale 92300 at Q level 3
+    parity_fixed_scale_test.go:23: row-mask coefficients value=[57345 28011] parity=[57345 86678]
+    parity_fixed_scale_test.go:23: stage 0 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 1 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: stage 2 public mask units=(1,1) centered_l1=(0,85355) canonical_l1=(0,144023)
+    parity_fixed_scale_test.go:23: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    parity_fixed_scale_test.go:23: checking reduction stage 0 at level 3, scale 92300 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 1 at level 3, scale 92300 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    parity_fixed_scale_test.go:23: checking reduction stage 2 at level 3, scale 92300 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    parity_fixed_scale_test.go:23: BGV lane 0 at level 3 decoded 55725, expected 4590
+--- FAIL: TestBatch028FixedBFVScale (0.08s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/ckks	0.606s

@@ -23,8 +23,11 @@ type bgvProjectionStage struct {
 	level      int
 	scale      rlwe.Scale
 	rescale    bool
+	invariant  bool
 	valueMask  *rlwe.Plaintext
 	parityMask *rlwe.Plaintext
+	alignSum   uint64
+	doubleMask bool
 }
 
 func bgvProjectionMaskNorms(coefficients []uint64, unit, modulus uint64) (centered, canonical uint64) {
@@ -93,6 +96,21 @@ func TestBatch026BGVParityProjection(t *testing.T) {
 
 func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleInvariant, compactMasks bool, rescaleAfter [3]bool) {
 	t.Helper()
+	runBGVParityProjectionAtScale(t, params, packed, scaleInvariant, compactMasks, rescaleAfter, bgvProjectionOptions{inputScale: params.DefaultScale()})
+}
+
+type bgvProjectionOptions struct {
+	inputScale       rlwe.Scale
+	centeredSelector bool
+	doubleSelector   bool
+	shortRelease     bool
+	traceRelease     bool
+	invariantStages  *[3]bool
+}
+
+func runBGVParityProjectionAtScale(t *testing.T, params bgv.Parameters, packed, scaleInvariant, compactMasks bool, rescaleAfter [3]bool, options bgvProjectionOptions) {
+	t.Helper()
+	inputScale := options.inputScale
 	rowSize := params.MaxSlots() / 2
 	top := params.MaxLevel()
 	values, signs, want := projectionFixture()
@@ -149,7 +167,7 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 	}
 	gen := rlwe.NewKeyGenerator(params)
 	sk := gen.GenSecretKeyNew()
-	level, scale := top, one
+	level, scale := top, inputScale
 	var rotationKeys []*rlwe.GaloisKey
 	var stages [3]bgvProjectionStage
 	var columnKeyCaps [3]int
@@ -160,8 +178,12 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		columnKeyCaps[stage] = key.LevelQ()
 		record := &stages[stage]
 		record.level, record.scale, record.rescale = level, scale, rescaleAfter[stage]
+		record.invariant = scaleInvariant
+		if options.invariantStages != nil {
+			record.invariant = options.invariantStages[stage]
+		}
 		productScale := scale.Mul(scale)
-		if scaleInvariant {
+		if record.invariant {
 			productScale = bgv.MulScaleInvariant(params, scale, scale, level)
 		}
 		nextScale := productScale
@@ -173,7 +195,30 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 				useValueMask = true
 				nextScale = scale.Mul(valueUnit)
 			}
-			record.parityMask = encode(secondRow, level, parityUnit)
+			if options.centeredSelector {
+				if compactMasks {
+					t.Fatal("centered selector does not use compact scale units")
+				}
+				maskWords := append([]int64(nil), secondRow...)
+				if options.doubleSelector {
+					for i := range maskWords {
+						maskWords[i] *= 2
+					}
+					useValueMask = false
+					record.doubleMask = true
+					record.alignSum = productScale.Div(scale).Uint64()
+					nextScale = productScale.Mul(params.NewScale(2))
+				}
+				var observed rowLiftMaskReceipt
+				_, record.parityMask, observed = rowLiftMakeMaskAtLevel(t, params, enc, maskWords, parityUnit, level, stage, 1)
+				if options.doubleSelector && observed.CenteredL1 != 257 {
+					t.Fatalf("unexpected short selector norm %d", observed.CenteredL1)
+				}
+				t.Logf("actual selector norm=%d align_sum=%d scale_in=%d product_scale=%d scale_out=%d",
+					observed.CenteredL1, record.alignSum, scale.Uint64(), productScale.Uint64(), nextScale.Uint64())
+			} else {
+				record.parityMask = encode(secondRow, level, parityUnit)
+			}
 			var centeredValue, canonicalValue uint64
 			if useValueMask {
 				// The scale on the mask aligns the value branch within its
@@ -182,8 +227,10 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 				centeredValue, canonicalValue = bgvProjectionMaskNorms(valueCoefficients, valueUnit.Uint64(), uint64(modulus))
 			}
 			centeredParity, canonicalParity := bgvProjectionMaskNorms(parityCoefficients, parityUnit.Uint64(), uint64(modulus))
-			t.Logf("stage %d public mask units=(%d,%d) centered_l1=(%d,%d) canonical_l1=(%d,%d)",
-				stage, valueUnit.Uint64(), parityUnit.Uint64(), centeredValue, centeredParity, canonicalValue, canonicalParity)
+			if !options.centeredSelector {
+				t.Logf("stage %d public mask units=(%d,%d) centered_l1=(%d,%d) canonical_l1=(%d,%d)",
+					stage, valueUnit.Uint64(), parityUnit.Uint64(), centeredValue, centeredParity, canonicalValue, canonicalParity)
+			}
 		}
 		scale = nextScale
 		if rescaleAfter[stage] {
@@ -207,11 +254,22 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 	t.Logf("wire_key_bytes=%d key_Q_caps={columns:%v row_exchange:%d relin:%d} planned_output_level=%d",
 		wireBytes, columnKeyCaps, rowKeyCap, relin.LevelQ(), finalLevel)
 	eval := bgv.NewEvaluator(params, keys, scaleInvariant)
+	invariantEvaluator := eval
+	if options.invariantStages != nil {
+		if scaleInvariant {
+			t.Fatal("mixed tensoring uses ordinary BGV as the primary evaluator")
+		}
+		invariantEvaluator = bgv.NewEvaluator(params, keys, true)
+	}
+	rescaler := eval
+	if scaleInvariant && (rescaleAfter[0] || rescaleAfter[1] || rescaleAfter[2]) {
+		rescaler = bgv.NewEvaluator(params, keys)
+	}
 	encryptor := rlwe.NewEncryptor(params, sk)
 	decryptor := rlwe.NewDecryptor(params, sk)
 	seal := func(words []int64, level int) *rlwe.Ciphertext {
 		t.Helper()
-		ct, err := encryptor.EncryptNew(encode(words, level, one))
+		ct, err := encryptor.EncryptNew(encode(words, level, inputScale))
 		return must(t, ct, err)
 	}
 	check := func(ct *rlwe.Ciphertext, words []int64, level int, scale rlwe.Scale) {
@@ -259,14 +317,14 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		weights := append(valueWeights, tagWeights...)
 		bias := append(make([]int64, rowSize), tagBias...)
 		tagged = seal(x, top)
-		check(tagged, x, top, one)
+		check(tagged, x, top, inputScale)
 		tagged, err = eval.MulNew(tagged, encode(weights, top, one))
 		tagged = must(t, tagged, err)
 		work.plainProducts++
-		if err = eval.Add(tagged, encode(bias, top, one), tagged); err != nil {
+		if err = eval.Add(tagged, encode(bias, top, inputScale), tagged); err != nil {
 			t.Fatal(err)
 		}
-		check(tagged, append(append([]int64(nil), wantValues...), wantTags...), top, one)
+		check(tagged, append(append([]int64(nil), wantValues...), wantTags...), top, inputScale)
 	} else {
 		inputLevels = []int{finalLevel, top}
 		v := seal(values, finalLevel)
@@ -293,12 +351,28 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		r, err := eval.RotateColumnsNew(tagged, shift)
 		r = must(t, r, err)
 		work.columnRotations[tagged.Level()]++
-		product, err := eval.MulRelinNew(tagged, r)
+		tensor := eval
+		if stage.invariant {
+			tensor = invariantEvaluator
+		}
+		product, err := tensor.MulRelinNew(tagged, r)
 		product = must(t, product, err)
 		work.products[product.Level()]++
 		if packed {
 			sum, err := eval.AddNew(tagged, r)
 			sum = must(t, sum, err)
+			doTrace := options.traceRelease && i == len(stages)-1
+			if stage.doubleMask && (stage.alignSum != 1 || doTrace) {
+				factor := stage.alignSum
+				if doTrace {
+					factor *= 2
+				}
+				if err = eval.Mul(sum, factor, sum); err != nil {
+					t.Fatal(err)
+				}
+				sum.Scale = sum.Scale.Mul(params.NewScale(stage.alignSum))
+				work.plainProducts++
+			}
 			if stage.valueMask == nil {
 				if !sum.Scale.Equal(product.Scale) {
 					t.Fatalf("unplanned BGV modular-scale mismatch at stage %d", i)
@@ -322,8 +396,17 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 			if !sum.Scale.Equal(product.Scale) {
 				t.Fatalf("BGV row selection left unequal scales at stage %d", i)
 			}
+			if stage.doubleMask {
+				if err = eval.Mul(sum, 2, sum); err != nil {
+					t.Fatal(err)
+				}
+				work.plainProducts++
+			}
 			if err = eval.Add(product, sum, product); err != nil {
 				t.Fatal(err)
+			}
+			if stage.doubleMask {
+				product.Scale = product.Scale.Mul(params.NewScale(2))
 			}
 		} else {
 			valueRotation, err := eval.RotateColumnsNew(summed, shift)
@@ -335,7 +418,7 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		}
 		if stage.rescale {
 			work.rescales[product.Level()]++
-			if err = eval.Rescale(product, product); err != nil {
+			if err = rescaler.Rescale(product, product); err != nil {
 				t.Fatal(err)
 			}
 		}
@@ -344,6 +427,9 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		for j := range nextValues {
 			k := (j + shift) % rowSize
 			nextValues[j] = wantValues[j] + wantValues[k]
+			if options.traceRelease && i == len(stages)-1 {
+				nextValues[j] *= 2
+			}
 			nextTags[j] = wantTags[j] * wantTags[k]
 		}
 		wantValues, wantTags = nextValues, nextTags
@@ -360,11 +446,31 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		}
 	}
 
+	if options.traceRelease {
+		exchanged, err := eval.RotateRowsNew(tagged)
+		exchanged = must(t, exchanged, err)
+		work.rowExchanges[tagged.Level()]++
+		check(exchanged, append(append([]int64(nil), wantTags...), wantValues...), finalLevel, finalScale)
+		out, err := eval.AddNew(tagged, exchanged)
+		out = must(t, out, err)
+		if err = eval.Add(out, -1, out); err != nil {
+			t.Fatal(err)
+		}
+		out.Scale = finalScale.Mul(params.NewScale(4))
+		check(out, append(append([]int64(nil), want...), want...), finalLevel, out.Scale)
+		t.Logf("trace output_level=%d output_scale=%d work=%+v", out.Level(), out.Scale.Uint64(), work)
+		return
+	}
+
 	if packed {
 		rotated, err := eval.RotateRowsNew(tagged)
 		summed = tagged
 		tagged = must(t, rotated, err)
 		work.rowExchanges[summed.Level()]++
+		if options.shortRelease {
+			t.Log("checking terminal row exchange")
+			check(tagged, append(append([]int64(nil), wantTags...), wantValues...), finalLevel, finalScale)
+		}
 	}
 	if summed.Level() != finalLevel || tagged.Level() != finalLevel ||
 		!summed.Scale.Equal(finalScale) || !tagged.Scale.Equal(finalScale) {
@@ -381,10 +487,41 @@ func runBGVParityProjection(t *testing.T, params bgv.Parameters, packed, scaleIn
 		if compactMasks {
 			unit, _ = bgvProjectionMaskScales(params, valueCoefficients, nil, finalScale, finalScale)
 		}
-		if err = eval.Mul(summed, encode(firstRow, finalLevel, unit), summed); err != nil {
+		var mask *rlwe.Plaintext
+		if options.shortRelease {
+			combined := make([]int64, 2*rowSize)
+			for i := range wantValues {
+				combined[i] = 2*wantValues[i] + wantTags[i]
+				combined[rowSize+i] = 2*wantTags[i] + wantValues[i]
+			}
+			t.Log("checking terminal sum before applying the mask")
+			check(summed, combined, finalLevel, finalScale)
+			doubled := append([]int64(nil), firstRow...)
+			for i := range doubled {
+				doubled[i] *= 2
+			}
+			var observed rowLiftMaskReceipt
+			_, mask, observed = rowLiftMakeMask(t, params, enc, doubled, one, 3, 0)
+			if observed.CenteredL1 != 257 {
+				t.Fatal("unexpected terminal mask norm")
+			}
+		} else {
+			mask = encode(firstRow, finalLevel, unit)
+		}
+		if err = eval.Mul(summed, mask, summed); err != nil {
 			t.Fatal(err)
 		}
 		finalScale = finalScale.Mul(unit)
+		if options.shortRelease {
+			finalScale = finalScale.Mul(params.NewScale(2))
+			summed.Scale = finalScale
+			selected := make([]int64, rowSize)
+			for i := range selected {
+				selected[i] = 2*wantValues[i] + wantTags[i]
+			}
+			t.Log("checking terminal short-mask product")
+			check(summed, selected, finalLevel, finalScale)
+		}
 		work.rowMasks++
 		work.plainProducts++
 	}

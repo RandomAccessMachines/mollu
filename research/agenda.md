@@ -1,18 +1,20 @@
 # Next bounded research batches
 
-Batch 026 proves the signed parity quotient identities and runs
-separate BGV/BFV and CKKS controls for the same tagged projection.
-The packed BGV multiplication and row-mask paths fail on the frozen
-profile. [Decisions](decisions/batch-026.md)
+Batch 033's three-drop packed projection used 12.16% fewer
+serialized key and I/O bytes. Its sampled paired CPU time was
+about 30% higher than one-rescale CKKS in a window with competing
+host activity. Both attempts to replace invariant tensoring lost
+exactness at the tested primes. [CPU pilot](decisions/batches-033-034.md) ·
+[Mixed tensoring](decisions/batch-035.md)
 
 ## Highest-value discriminating experiment
 
-Substitute the actual centered Q lift for public packed row masks.
-Hold decoded masks, chosen scale units, encryption, and primes
-fixed, and instrument the first unequal encrypted stage. The
-canonical library lift defeats the previous centered-mask proxy.
-If exactness survives, compare both costs in a reserved paired
-window. [Continuation](continuation.md)
+Test refreshed quantized activation across two affine layers.
+Use public input bounds to determine when a single negacyclic
+lookup suffices. Charge sample extraction, batching or repacking,
+key material, and any conversion into the next layer. Compare
+against CKKS and an available batched functional bootstrap before
+choosing a representation for a bigger model. [Continuation](continuation.md)
 
 ## Discovery tracks
 

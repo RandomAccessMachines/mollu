@@ -1,6 +1,7 @@
 package refresh
 
 import (
+	"io"
 	"math"
 	"testing"
 
@@ -9,6 +10,15 @@ import (
 )
 
 func TestBatch026CKKSParityProjection(t *testing.T) {
+	arm := prepareCKKSParityTiming(t)
+	out := arm.run()
+	arm.check(out)
+	t.Logf("key_bytes=%d input_bytes=%d output_level=%d output_bytes=%d",
+		arm.keyBytes, arm.inputBytes, out.Level(), out.BinarySize())
+}
+
+func prepareCKKSParityTiming(t *testing.T) parityTimingArm {
+	t.Helper()
 	p := projectionCKKSParameters(t)
 	top := p.MaxLevel()
 	valueLevel := top - 1
@@ -25,6 +35,10 @@ func TestBatch026CKKSParityProjection(t *testing.T) {
 		rotationKeys = append(rotationKeys, k)
 	}
 	keys := rlwe.NewMemEvaluationKeySet(gen.GenRelinearizationKeyNew(sk), rotationKeys...)
+	written, err := keys.WriteTo(io.Discard)
+	if must(t, written, err) != int64(keys.BinarySize()) {
+		t.Fatal("CKKS key write disagrees with declared length")
+	}
 	eval := ckks.NewEvaluator(p, keys)
 	encoder := ckks.NewEncoder(p)
 	encryptor := rlwe.NewEncryptor(p, sk)
@@ -68,55 +82,64 @@ func TestBatch026CKKSParityProjection(t *testing.T) {
 	selectOdd := encode(selector, top, tagScale.Div(inputScale))
 	evenBias := encode(bias, top, tagScale)
 
-	values, err := eval.MulNew(vIn, weight)
-	values = must(t, values, err)
-	if err = eval.InnerSum(values, projectionCount, projectionWidth, values); err != nil {
-		t.Fatal(err)
-	}
-	signs, err := eval.MulNew(sIn, selectOdd)
-	signs = must(t, signs, err)
-	if err = eval.Add(signs, evenBias, signs); err != nil {
-		t.Fatal(err)
-	}
-	for i, shift := range shifts {
-		rotated, err := eval.RotateNew(signs, shift)
-		rotated = must(t, rotated, err)
-		signs, err = eval.MulRelinNew(signs, rotated)
+	run := func() *rlwe.Ciphertext {
+		values, err := eval.MulNew(vIn, weight)
+		values = must(t, values, err)
+		if err = eval.InnerSum(values, projectionCount, projectionWidth, values); err != nil {
+			t.Fatal(err)
+		}
+		signs, err := eval.MulNew(sIn, selectOdd)
 		signs = must(t, signs, err)
-		if i == 0 {
-			if err = eval.Rescale(signs, signs); err != nil {
-				t.Fatal(err)
+		if err = eval.Add(signs, evenBias, signs); err != nil {
+			t.Fatal(err)
+		}
+		for i, shift := range shifts {
+			rotated, err := eval.RotateNew(signs, shift)
+			rotated = must(t, rotated, err)
+			signs, err = eval.MulRelinNew(signs, rotated)
+			signs = must(t, signs, err)
+			if i == 0 {
+				if err = eval.Rescale(signs, signs); err != nil {
+					t.Fatal(err)
+				}
 			}
 		}
+		if signs.Level() != valueLevel || values.Level() != valueLevel ||
+			math.Abs(signs.Scale.Float64()/values.Scale.Float64()-1) > 1e-12 {
+			t.Fatalf("unexpected branch alignment (level, scale): (%d,%g) (%d,%g)",
+				signs.Level(), signs.Scale.Float64(), values.Level(), values.Scale.Float64())
+		}
+		if err = eval.Mul(values, 2, values); err != nil {
+			t.Fatal(err)
+		}
+		if err = eval.Add(values, signs, values); err != nil {
+			t.Fatal(err)
+		}
+		if err = eval.Add(values, -1, values); err != nil {
+			t.Fatal(err)
+		}
+		values.Scale = values.Scale.Mul(rlwe.NewScale(4))
+		return values
 	}
-	if signs.Level() != valueLevel || values.Level() != valueLevel ||
-		math.Abs(signs.Scale.Float64()/values.Scale.Float64()-1) > 1e-12 {
-		t.Fatalf("unexpected branch alignment (level, scale): (%d,%g) (%d,%g)",
-			signs.Level(), signs.Scale.Float64(), values.Level(), values.Scale.Float64())
+	check := func(values *rlwe.Ciphertext) {
+		got := make([]complex128, len(want))
+		if err := encoder.Decode(rlwe.NewDecryptor(p, sk).DecryptNew(values), got); err != nil {
+			t.Fatal(err)
+		}
+		expected := make([]complex128, len(want))
+		for i, value := range want {
+			expected[i] = complex(float64(value), 0)
+		}
+		errorReport, err := prefixSlotErrors(got, expected, 0.25)
+		errorReport = must(t, errorReport, err)
+		if errorReport.Max >= 0.25 || values.Level() != valueLevel {
+			t.Fatal("CKKS projection misses the release contract")
+		}
+		if math.Abs(math.Log2(values.Scale.Float64())-106) > 1e-4 {
+			t.Fatal("CKKS projection misses the frozen terminal scale")
+		}
 	}
-	if err = eval.Mul(values, 2, values); err != nil {
-		t.Fatal(err)
+	return parityTimingArm{
+		name: "ckks_one_rescale", run: run, check: check, keyBytes: keys.BinarySize(), inputBytes: vIn.BinarySize() + sIn.BinarySize(),
 	}
-	if err = eval.Add(values, signs, values); err != nil {
-		t.Fatal(err)
-	}
-	if err = eval.Add(values, -1, values); err != nil {
-		t.Fatal(err)
-	}
-	values.Scale = values.Scale.Mul(rlwe.NewScale(4))
-	got := make([]complex128, len(want))
-	if err = encoder.Decode(rlwe.NewDecryptor(p, sk).DecryptNew(values), got); err != nil {
-		t.Fatal(err)
-	}
-	expected := make([]complex128, len(want))
-	for i, value := range want {
-		expected[i] = complex(float64(value), 0)
-	}
-	errorReport, err := prefixSlotErrors(got, expected, 0.25)
-	errorReport = must(t, errorReport, err)
-	if errorReport.Max >= 0.25 || values.Level() != valueLevel {
-		t.Fatal("CKKS projection misses the release contract")
-	}
-	t.Logf("key_bytes=%d input_levels=%d/%d output_level=%d output_log2_scale=%.8f max_complex_error=%.8g",
-		keys.BinarySize(), vIn.Level(), sIn.Level(), values.Level(), math.Log2(values.Scale.Float64()), errorReport.Max)
 }

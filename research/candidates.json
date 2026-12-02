@@ -1,5 +1,5 @@
 {
-  "batch": "026",
+  "batch": "035",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1684,8 +1684,8 @@
         "ALG-22"
       ],
       "expected_correctness": "Exact signed field reconstruction under centered range, with sampled BGV and CKKS backend checks as separate evidence.",
-      "complexity": "Six column rotations and three products in the accepted separate controls. Packed reduces column rotations and adds an exchange and masks. The tested packed variants failed before the exchange.",
-      "memory": "Separate BGV/BFV uses 10,487,950 wire key bytes versus CKKS 8,390,446 bytes at the frozen Q/P. The latter admits the value at a lower level. Latency remains open.",
+      "complexity": "The measured packed path uses three column rotations, one row exchange, three invariant products and three genuine prefix drops. It releases a duplicate field word. Standard and mixed tensoring replacements lost exactness at their realized primes.",
+      "memory": "The paired packed path uses 8,522,178 serialized key and I/O bytes, versus 9,702,232 for the CKKS control. This does not measure resident memory.",
       "weaknesses": [
         "Auxiliary parity must arrive encrypted.",
         "A one-bit tag does not support cheap successive floors.",
@@ -1694,31 +1694,56 @@
       ],
       "counterexamples": [
         "benchmarks/batch-026-parity-exact.json",
-        "benchmarks/batch-026-bgv-diagnostics-macos-arm64.txt"
+        "benchmarks/batch-026-bgv-diagnostics-macos-arm64.txt",
+        "benchmarks/batch-034-congruent-drops-macos-arm64.txt",
+        "benchmarks/batch-035-hybrid-tensoring-macos-arm64.txt"
       ],
       "implementation": [
         "experiments/parity_projection.py",
         "experiments/ckks/parity_projection_bgv_test.go",
         "experiments/ckks/parity_projection_ckks_test.go",
-        "experiments/ckks/parity_projection_fixture_test.go"
+        "experiments/ckks/parity_projection_fixture_test.go",
+        "experiments/ckks/centered_row_lift_test.go",
+        "experiments/ckks/parity_fixed_scale_test.go",
+        "experiments/ckks/unscaled_selector_test.go",
+        "experiments/ckks/parity_cpu_compare_test.go",
+        "experiments/ckks/parity_timing_bgv_test.go",
+        "experiments/ckks/parity_congruent_primes_test.go",
+        "experiments/ckks/parity_hybrid_tensoring_test.go",
+        "experiments/parity_cpu_compare.py",
+        "experiments/parity_prime_plan.py"
       ],
       "benchmarks": [
         "benchmarks/batch-026-parity-macos-arm64.jsonl",
-        "benchmarks/batch-026-parity-exact.json"
+        "benchmarks/batch-026-parity-exact.json",
+        "benchmarks/batch-027-centered-row-lift-macos-arm64.json",
+        "benchmarks/batch-028-fixed-scale-macos-arm64.txt",
+        "benchmarks/batch-029-selector-macos-arm64.txt",
+        "benchmarks/batch-030-selector-macos-arm64.txt",
+        "benchmarks/batch-031-selector-macos-arm64.txt",
+        "benchmarks/batch-032-selector-macos-arm64.txt",
+        "benchmarks/batch-033-parity-cpu-macos-arm64.json",
+        "benchmarks/batch-033-parity-comparison.json",
+        "benchmarks/batch-034-parity-prime-plan.json",
+        "benchmarks/batch-035-parity-prime-plan.json"
       ],
       "review": "research/decisions/batch-026.md",
       "status": {
         "exact_integer_phase": "proved",
         "separate_encrypted_sample": "passed",
         "packed_frozen_profile": "failed",
-        "latency_uniform_noise_joint_security": "open"
+        "uniform_noise_joint_security": "open",
+        "packed_lower_modulus_trace_sample": "Exact with two or three actual prefix drops in four draws each at T=65537",
+        "wire_keys_three_drop": "7,866,134 bytes versus 8,390,446 for CKKS, with one rather than two input ciphertexts",
+        "paired_cpu_pilot": "1.3001 median latency ratio (BGV/CKKS) in a window with sampled competing activity. Exact outputs and 12.16% lower combined wire size.",
+        "standard_or_mixed_tensoring_at_congruent_primes": "The standard schedule failed stage two in all four draws. Both mixed schedules passed stage two and failed stage three in all four draws each."
       },
       "outcome": {
         "class": "D",
-        "scope": "Exact requantization identities, executable control, and restricted packed failure with actual mask representative discrepancy."
+        "scope": "Exact requantization identities, a sampled packed storage improvement and restricted negative results for its diagnostic CPU timing and alternative tensoring schedules."
       },
-      "decision": "Keep the separate controls. Reject the tested packed canonical-mask paths.",
-      "next": "Use an actual centered Q mask lift and replay the same packed stages without changing plaintext modulus or the RNS chain."
+      "decision": "Preserve the exact packed pathway as a storage option. Close the tested standard and selective tensoring schedules, and do not expand the slower invariant-only terminal pilot to a model.",
+      "next": "Screen a refreshed activation against a strong two-layer CKKS comparator that can use the same public activation domain and packing."
     }
   ],
   "batches": [
@@ -1747,6 +1772,15 @@
     "023",
     "024",
     "025",
-    "026"
+    "026",
+    "027",
+    "028",
+    "029",
+    "030",
+    "031",
+    "032",
+    "033",
+    "034",
+    "035"
   ]
 }

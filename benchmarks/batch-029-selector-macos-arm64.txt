@@ -1,0 +1,96 @@
+=== RUN   TestBatch029UnscaledSelector
+=== RUN   TestBatch029UnscaledSelector/normalized
+    unscaled_selector_test.go:19: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 1 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 2 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:19: checking reduction stage 0 at level 3, scale 49245 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 1 at level 3, scale 49245 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 2 at level 3, scale 49245 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:19: BGV lane 0 at level 3 decoded -13121, expected 4590
+=== RUN   TestBatch029UnscaledSelector/unnormalized
+    unscaled_selector_test.go:22: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=1 scale_in=49245 product_scale=49245 scale_out=32953
+    unscaled_selector_test.go:22: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=2 scale_in=32953 product_scale=369 scale_out=738
+    unscaled_selector_test.go:22: stage 1 public mask units=(2,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=8 scale_in=738 product_scale=5904 scale_out=11808
+    unscaled_selector_test.go:22: stage 2 public mask units=(8,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:22: checking reduction stage 0 at level 3, scale 32953 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:3 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 1 at level 3, scale 738 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:6 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 2 at level 3, scale 11808 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:9 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:22: completed input_levels=[3] output_level=3 output_scale=47232 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 1] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:10 rowMasks:4 scaleAligned:0}
+    unscaled_selector_test.go:22: BGV lane 0 at level 3 decoded -21069, expected 2295
+--- FAIL: TestBatch029UnscaledSelector (0.18s)
+    --- FAIL: TestBatch029UnscaledSelector/normalized (0.09s)
+    --- FAIL: TestBatch029UnscaledSelector/unnormalized (0.08s)
+=== RUN   TestBatch029UnscaledSelector
+=== RUN   TestBatch029UnscaledSelector/normalized
+    unscaled_selector_test.go:19: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 1 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 2 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:19: checking reduction stage 0 at level 3, scale 49245 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 1 at level 3, scale 49245 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 2 at level 3, scale 49245 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:19: BGV lane 0 at level 3 decoded -7621, expected 4590
+=== RUN   TestBatch029UnscaledSelector/unnormalized
+    unscaled_selector_test.go:22: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=1 scale_in=49245 product_scale=49245 scale_out=32953
+    unscaled_selector_test.go:22: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=2 scale_in=32953 product_scale=369 scale_out=738
+    unscaled_selector_test.go:22: stage 1 public mask units=(2,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=8 scale_in=738 product_scale=5904 scale_out=11808
+    unscaled_selector_test.go:22: stage 2 public mask units=(8,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:22: checking reduction stage 0 at level 3, scale 32953 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:3 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 1 at level 3, scale 738 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:6 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 2 at level 3, scale 11808 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:9 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:22: completed input_levels=[3] output_level=3 output_scale=47232 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 1] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:10 rowMasks:4 scaleAligned:0}
+    unscaled_selector_test.go:22: BGV lane 0 at level 3 decoded -24649, expected 2295
+--- FAIL: TestBatch029UnscaledSelector (0.15s)
+    --- FAIL: TestBatch029UnscaledSelector/normalized (0.07s)
+    --- FAIL: TestBatch029UnscaledSelector/unnormalized (0.07s)
+=== RUN   TestBatch029UnscaledSelector
+=== RUN   TestBatch029UnscaledSelector/normalized
+    unscaled_selector_test.go:19: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 1 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: actual selector norm=32896 align_sum=0 scale_in=49245 product_scale=49245 scale_out=49245
+    unscaled_selector_test.go:19: stage 2 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:19: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:19: checking reduction stage 0 at level 3, scale 49245 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:2 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 1 at level 3, scale 49245 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:3 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:19: checking reduction stage 2 at level 3, scale 49245 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:4 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:19: BGV lane 0 at level 3 decoded 14511, expected 4590
+=== RUN   TestBatch029UnscaledSelector/unnormalized
+    unscaled_selector_test.go:22: row-mask coefficients value=[32769 128] parity=[32769 65409]
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=1 scale_in=49245 product_scale=49245 scale_out=32953
+    unscaled_selector_test.go:22: stage 0 public mask units=(1,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=2 scale_in=32953 product_scale=369 scale_out=738
+    unscaled_selector_test.go:22: stage 1 public mask units=(2,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: actual selector norm=257 align_sum=8 scale_in=738 product_scale=5904 scale_out=11808
+    unscaled_selector_test.go:22: stage 2 public mask units=(8,1) centered_l1=(0,32896) canonical_l1=(0,98178)
+    unscaled_selector_test.go:22: wire_key_bytes=13109942 key_Q_caps={columns:[3 3 3] row_exchange:3 relin:3} planned_output_level=3
+    unscaled_selector_test.go:22: checking reduction stage 0 at level 3, scale 32953 work={columnRotations:[0 0 0 1] rowExchanges:[0 0 0 0] products:[0 0 0 1] rescales:[0 0 0 0] plainProducts:3 rowMasks:1 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 1 at level 3, scale 738 work={columnRotations:[0 0 0 2] rowExchanges:[0 0 0 0] products:[0 0 0 2] rescales:[0 0 0 0] plainProducts:6 rowMasks:2 scaleAligned:0}
+    unscaled_selector_test.go:22: checking reduction stage 2 at level 3, scale 11808 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 0] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:9 rowMasks:3 scaleAligned:0}
+    unscaled_selector_test.go:22: completed input_levels=[3] output_level=3 output_scale=47232 work={columnRotations:[0 0 0 3] rowExchanges:[0 0 0 1] products:[0 0 0 3] rescales:[0 0 0 0] plainProducts:10 rowMasks:4 scaleAligned:0}
+    unscaled_selector_test.go:22: BGV lane 0 at level 3 decoded 21301, expected 2295
+--- FAIL: TestBatch029UnscaledSelector (0.15s)
+    --- FAIL: TestBatch029UnscaledSelector/normalized (0.07s)
+    --- FAIL: TestBatch029UnscaledSelector/unnormalized (0.07s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/ckks	1.047s

@@ -1,18 +1,28 @@
-# Resume Mollu after Batch 026
+# Resume Mollu after Batch 035
 
-The signed parity projection works in separate ciphertexts. CKKS
-uses fewer serialized key bytes on the frozen profile. The packed
-BGV arms lose exactness during reduction. Low-norm centered
-coefficients helped the proxy, while the backend still lifted
-canonical representatives. [Decisions and reproduction](decisions/batch-026.md)
+The first packed exact parity execution at the frozen ciphertext
+primes uses T=65537, one short selector per sum/product
+reduction, and a trace of the final doubled value and parity.
+The three-drop path passed four independent draws. Its key bank
+and coefficient payload are smaller than the one-rescale CKKS
+control. [Batches 027–032](decisions/batches-027-032.md)
 
-Hold T and Q/P fixed. Encode the same public masks with centered
-Q representatives and verify each stage against the same exact
-oracle and canonical-lift comparator. A remaining failure should
-close this particular representative change before revisiting
-the plaintext modulus. Check the two-round fourth-root oracle
-separately before testing repeated quantized layers.
-[Batch 025](decisions/batch-025.md) · [Batch 024](decisions/batch-024.md)
+The paired full-operator pilot measured 12.16% fewer combined
+serialized bytes and 30.01% higher paired median latency for the
+packed path. All four key-block medians favored CKKS. Sampled host
+activity makes that timing diagnostic. Standard and mixed tensoring
+attempts did not preserve exactness. [CPU comparison](decisions/batches-033-034.md) ·
+[Mixed tensoring](decisions/batch-035.md)
+
+Start the next bounded comparison at two affine layers separated
+by a bounded signed quantized activation. Require continuous
+encrypted state across the boundary. Use the same public range
+information in every arm. Start with an exact lookup-domain and
+packing oracle, then count and measure a pinned programmable
+bootstrap and the cost of supplying its result to the second
+layer. Include fast packed CKKS and applicable batched functional
+bootstrapping in the comparison. [Full-domain functional bootstrapping](https://eprint.iacr.org/2021/1135) ·
+[Modular and bit-level arithmetic bridge](https://arxiv.org/abs/2204.12201)
 
 ## Deferred Batch 018 resource experiment
 

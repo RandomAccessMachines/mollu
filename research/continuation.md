@@ -1,4 +1,17 @@
-# Resume Mollu after Batch 049
+# Resume Mollu after Batch 050
+
+The narrow exact-integer layout failed to transfer to layer zero
+of the pretrained Stories260K feed-forward block. All 750
+fixed-grid cells missed the calibration gate. Independently
+evaluated numerators from the five selected cells need 48–92
+bits of centered interval capacity, against the classifier's
+`T = 147457`. The held-out contexts also miss the output contract.
+Keep the strong classifier result and reject the unchanged FFN
+cut. The next test is a passing higher-degree shared SiLU
+control under both output gates on fresh held-out contexts.
+Price the actual CKKS depth, required exact capacity and the
+cost of any rounding before selecting an encrypted comparator.
+[Batch 050 decision and replay](decisions/batch-050.md)
 
 At width 512 and degree 4,096, the actual tight-packing round
 trip ties request bytes and saves 128,000 response bytes with
@@ -6,8 +19,6 @@ exact BGV. Its paired ratios against standard and real CKKS
 are 0.626 and 0.634, including all transport stages. Compact
 words tie on bytes and show the same direction on timing.
 The result is diagnostic on the one trained two-stage classifier.
-The next comparison starts from the real pretrained gated
-feed-forward model and its exact numerator range.
 [Batch 049 decision](decisions/batch-049.md)
 
 At degree 4,096 and width 512, BGV's two-prime path returns

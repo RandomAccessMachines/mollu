@@ -2106,7 +2106,8 @@
       "counterexamples": [
         "benchmarks/batch-047-columns-fresh-m1max.json",
         "benchmarks/batch-047-columns-uniform-window-m1max.json",
-        "benchmarks/batch-047-forest-basis.json"
+        "benchmarks/batch-047-forest-basis.json",
+        "benchmarks/batch-050-stories-ffn-screen.json"
       ],
       "implementation": [
         "experiments/quantized/two_stage_columns_test.go",
@@ -2114,7 +2115,8 @@
         "experiments/two_stage_columns_fixture.py",
         "experiments/two_stage_column_compare.py",
         "experiments/two_stage_column_bounds.py",
-        "experiments/quantized/two_stage_transport_test.go"
+        "experiments/quantized/two_stage_transport_test.go",
+        "experiments/stories_ffn_screen.py"
       ],
       "benchmarks": [
         "benchmarks/batch-047-columns-fixture.json",
@@ -2135,14 +2137,15 @@
         "uniform_precision": "108-bit profile open",
         "novelty": "Provisional",
         "half_degree": "Both same-degree CKKS controls pass and BGV improves diagnostic CPU time and native wire. Exact projection shows a compact CKKS transport could tie wire.",
-        "compact_transport": "Both compact-word formats tie on bytes; tight bits save 128,000 B for exact BGV and retain over 36% lower paired median time at the same degree."
+        "compact_transport": "Both compact-word formats tie on bytes; tight bits save 128,000 B for exact BGV and retain over 36% lower paired median time at the same degree.",
+        "pretrained_transfer": "Rejected for the unchanged direct layout. None of 750 prespecified quantization cells met the calibration contract, and every selected diagnostic output span exceeded the original plaintext modulus."
       },
       "outcome": {
         "class": "B",
         "scope": "Faster tight-packed execution and smaller frames for one sampled two-stage classifier at the same ring degree."
       },
-      "decision": "Keep the measured tight-wire improvement within the sampled classifier contract.",
-      "next": "Test the real pretrained Stories260K feed-forward block with the complete gated input and output projections."
+      "decision": "Keep the measured tight-wire improvement within the sampled classifier contract. Close direct transfer to the pretrained feed-forward block.",
+      "next": "Establish a higher-degree shared SiLU control meeting both full-block output gates. Bound the CKKS depth and compare exact release and rounding costs."
     }
   ],
   "batches": [
@@ -2194,6 +2197,7 @@
     "046",
     "047",
     "048",
-    "049"
+    "049",
+    "050"
   ]
 }

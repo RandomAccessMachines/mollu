@@ -211,3 +211,16 @@ The contribution is a same-workload deployment measurement and
 an exact bit-boundary correspondence check.
 [Pinned SEAL example](https://github.com/microsoft/SEAL/blob/61cc4c779e4fac2ef13f8d3daab716298d345e2e/native/examples/7_serialization.cpp) ·
 [Batch 049 decision](decisions/batch-049.md)
+
+## Batch 050 pretrained gated feed-forward screening
+
+SPA approximates SiLU by retaining its exact odd term and
+evaluating the even part by a polynomial. Batch 050 borrows
+that split and tests both shared and channel-specific coefficients.
+Its output contract applies after the real checkpoint's down
+projection, with every preceding gated FFN operation included.
+The measured calibration and held-out fidelity, and the exact
+integer release range, belong to the specified fit and grid.
+[SPA §§3–5](https://arxiv.org/html/2610.32065v1#S3) ·
+[Pinned Stories260K](https://huggingface.co/karpathy/tinyllamas/tree/cbffbc90324256436c13dc6b4592c82c1e716354/stories260K) ·
+[Batch 050 decision](decisions/batch-050.md)

@@ -32,11 +32,14 @@ Compact transport preserves the BGV latency advantage including
 all pack and unpack stages. Tight bits leave only a 128,000-byte
 difference, and compact words tie. [Batch 049](decisions/batch-049.md)
 
-Transfer the pipeline to the pretrained Stories260K gated
-feed-forward block. Gate the candidate by float-model fidelity
-and the exact modulus required for the full integer numerator.
-Evaluate the complete gate, up and down projections before
-investing in an encrypted trial.
+The direct transfer to the pretrained Stories260K gated
+feed-forward block missed the frozen calibration gate in all
+750 cells. The five selected exact integer outputs also exceeded
+the classifier's centered plaintext interval. Fit a higher-degree
+shared SiLU control against both output gates on the same full
+block. Use fresh held-out contexts before comparing CKKS depth,
+integer capacity and the cost of any rounding.
+[Batch 050](decisions/batch-050.md)
 [Continuation](continuation.md)
 
 ## Discovery tracks

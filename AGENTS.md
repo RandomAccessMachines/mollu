@@ -4,6 +4,11 @@
 
 Mollu is a CPU-first fundamental cryptography track. The sibling `prune-fhe` project is an implementation baseline. Keep experiments local to Mollu and use sibling sources and fixtures read-only unless the user asks for a change there.
 
+## Integration and publication
+
+- The repository owner granted standing authorization on 2026-12-03 to commit and push completed Mollu batches to `RandomAccessMachines/mollu`, including while the repository is public. Push verified work through the repository's existing branch workflow and check hosted verification for the pushed revision.
+- External compute, spending, publication outside this repository, external messages, and destructive cleanup require explicit user approval.
+
 ## Research workflow
 
 - Keep batches small enough to falsify a concrete claim and run its available tests. Start with primary sources and record the nearest equivalent construction. Mark novelty provisional.
@@ -24,6 +29,6 @@ Mollu is a CPU-first fundamental cryptography track. The sibling `prune-fhe` pro
 - Use identical workload, modulus, packing, output precision and key exposure for normalized comparisons, or state the differences explicitly. Record which operations are inside the timer.
 - Record fixture parameters, repetition counts, and raw measurements. Label modeled work and memory, actual allocations, external results, and future hardware measurements by their units and provenance.
 - Keep public choices independent of secret data. Treat secret-dependent execution, output release, and evaluation-key distributions as separate analysis targets.
-- Work on CPU using local resources. External compute, spending, publication, external messages, and destructive cleanup require explicit user approval.
+- Work on CPU using local resources.
 
 Project workflows live under `.agents/skills/`.

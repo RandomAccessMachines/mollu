@@ -20,6 +20,7 @@ PROTOCOLS = {
     "confirmation": "mollu-batch015-confirmation/v1",
     "mixed-one-p": "mollu-batch016-mixed-one-p/v1",
     "mixed-two-p": "mollu-batch016-mixed-two-p/v1",
+    "cap-one-p": "mollu-batch017-cap-one-p/v1",
 }
 
 
@@ -75,7 +76,7 @@ def configuration(mode):
         "layout": "indexed",
         "log_n": 15,
         "log_slots": 7,
-        "draws": 4,
+        "draws": 2 if mode == "cap-one-p" else 4,
         "timed_inputs": 2,
         "gomaxprocs": 2,
         "gomemlimit": "6800MiB",
@@ -260,9 +261,10 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     blocks = report["key_blocks"]
     require(isinstance(blocks, list) and len(blocks) == config["draws"], "missing campaign block")
     count, previous_end = 0, started
+    workers_per_block = {"confirmation": 2, "mixed-one-p": 3, "mixed-two-p": 3, "cap-one-p": 4}[config["mode"]]
     for block in blocks:
         workers = block["workers_in_execution_order"]
-        require(isinstance(workers, list) and len(workers) == (2 if config["mode"] == "confirmation" else 3),
+        require(isinstance(workers, list) and len(workers) == workers_per_block,
                 "missing campaign worker")
         for worker in workers:
             require(positive_int(worker["pid"]) and worker["pid"] != launch["pid"], "invalid worker PID")

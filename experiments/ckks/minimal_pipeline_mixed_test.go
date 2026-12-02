@@ -13,11 +13,11 @@ import (
 )
 
 func isMixedTrace(arm string) bool {
-	return arm == pipelineMixedOne || arm == pipelineMixedTwo
+	return arm == pipelineMixedOne || arm == pipelineMixedTwo || arm == pipelineMixedOneCap
 }
 
 func usesNativeTrace(arm string, step int) bool {
-	return arm == pipelineNative || (isMixedTrace(arm) && step == 0)
+	return isNativePipeline(arm) || (isMixedTrace(arm) && step == 0)
 }
 
 func bindPipelineEvaluator(t testing.TB, p pipelineProfile, m pipelineManifest, keys pipelineLoadedKeys) minimalPipeline {
@@ -25,7 +25,14 @@ func bindPipelineEvaluator(t testing.TB, p pipelineProfile, m pipelineManifest, 
 	suffix, err := p.plan.bind(keys.native)
 	r := p.returnParams(m.Arm)
 	eval := minimalPipeline{must(t, suffix, err), keys.low, newSparseReturnKernel(r, p.scale()), keys.aggregate, nil, p.logSlots}
-	if m.Arm == pipelineNative {
+	for step, g := range p.gals {
+		if usesNativeTrace(m.Arm, step) {
+			if err := p.plan.validateNativeGalois(keys.native, g, p.one.BootstrappingParameters.MaxLevel()); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if isNativePipeline(m.Arm) {
 		return eval
 	}
 	layout := p.layout(t, m.Layout)
@@ -35,9 +42,6 @@ func bindPipelineEvaluator(t testing.TB, p pipelineProfile, m pipelineManifest, 
 			t.Fatal("incompatible Q handoff or mixed Trace chain")
 		}
 		g := p.gals[0]
-		if err = p.plan.validateNativeGalois(keys.native, g); err != nil {
-			t.Fatal(err)
-		}
 		nativeQ, groupedQ := p.one.BootstrappingParameters.RingQ(), p.two.RingQ()
 		for i, limb := range nativeQ.SubRings {
 			if limb.PrimitiveRoot != groupedQ.SubRings[i].PrimitiveRoot {

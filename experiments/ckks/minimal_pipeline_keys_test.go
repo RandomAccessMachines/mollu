@@ -57,6 +57,9 @@ type pipelineKey struct {
 	CoefficientBytes int64         `json:"loaded_coefficient_bytes"`
 	SerializedBytes  int64         `json:"serialized_bytes"`
 	SHA256           string        `json:"material_sha256"`
+	ParentID         string        `json:"projection_parent_id,omitempty"`
+	ParentSHA256     string        `json:"projection_parent_sha256,omitempty"`
+	ProjectionNS     int64         `json:"parent_load_and_projection_ns,omitempty"`
 	GenerationNS     int64         `json:"generation_ns"`
 	AggregationNS    int64         `json:"aggregation_ns"`
 	SerializeNS      int64         `json:"serialization_and_hash_ns"`
@@ -76,12 +79,17 @@ type pipelineManifest struct {
 	Keys     []pipelineKey `json:"keys"`
 }
 
-func (p pipelineProfile) bases() map[string]pipelineBasis {
+func (p pipelineProfile) bases(caps bool) map[string]pipelineBasis {
 	one := p.one.BootstrappingParameters
 	bases := map[string]pipelineBasis{
 		pipelineQ0P0:    {Q: one.Q()[:1], P: one.P()},
 		pipelineQAllP0:  {Q: one.Q(), P: one.P()},
 		pipelineQAllP01: {Q: one.Q(), P: asymmetricBases[3].p},
+	}
+	if caps {
+		for q := 0; q < one.MaxLevel(); q++ {
+			bases[prefixBasisID(q)] = pipelineBasis{Q: one.Q()[:q+1], P: one.P()}
+		}
 	}
 	for name, basis := range bases {
 		product := big.NewInt(1)
@@ -96,16 +104,21 @@ func (p pipelineProfile) bases() map[string]pipelineBasis {
 
 func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) pipelineManifest {
 	t.Helper()
-	if arm != pipelineNative && arm != pipelineGrouped && arm != pipelineCrossed && !isMixedTrace(arm) {
+	if !isNativePipeline(arm) && arm != pipelineGrouped && arm != pipelineCrossed && !isMixedTrace(arm) {
 		t.Fatalf("invalid deployment arm %q", arm)
 	}
-	if arm == pipelineNative {
+	if isNativePipeline(arm) {
 		layout = ""
 	}
 	one, r := p.one.BootstrappingParameters, p.returnParams(arm)
 	m := pipelineManifest{Arm: arm, Layout: layout, LogN: one.LogN(), LogSlots: p.logSlots}
+	caps := cappedPipeline(arm)
+	bases := p.bases(caps)
 	appendKey := func(e pipelineKey) {
-		basis := p.bases()[e.Basis]
+		if caps {
+			e = cappedPipelineKey(one, e)
+		}
+		basis := bases[e.Basis]
 		e.CoefficientBytes = int64(e.Rows * 2 * one.N() * 8 * (len(basis.Q) + len(basis.P)))
 		m.Keys = append(m.Keys, e)
 	}
@@ -147,7 +160,7 @@ func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) p
 			Consumes: ops, Format: "lattigo-uncompressed-galois",
 		})
 	}
-	if arm != pipelineNative {
+	if !isNativePipeline(arm) {
 		groups := pipelineGroupMembers(p.layout(t, layout))
 		for step, g := range p.gals {
 			if usesNativeTrace(arm, step) {
@@ -183,10 +196,13 @@ func (m pipelineManifest) validate(t testing.TB, p pipelineProfile) {
 		rawHash, err := hex.DecodeString(key.SHA256)
 		if err != nil || len(rawHash) != sha256.Size || key.SerializedBytes <= key.CoefficientBytes ||
 			(key.Kind != pipelineBridgeKind && key.GenerationNS <= 0) || key.SerializeNS <= 0 ||
-			(key.Kind == pipelineReturnKind && key.AggregationNS <= 0) {
+			(key.Kind == pipelineReturnKind && key.AggregationNS <= 0) ||
+			(key.ParentID != "" && (!pipelineSHA(key.ParentSHA256) || key.ProjectionNS <= 0)) ||
+			(key.ParentID == "" && (key.ParentSHA256 != "" || key.ProjectionNS != 0)) {
 			t.Fatalf("%s key %s has incomplete material provenance", m.Arm, key.ID)
 		}
 		key.SHA256, key.SerializedBytes, key.GenerationNS, key.AggregationNS, key.SerializeNS = "", 0, 0, 0, 0
+		key.ParentSHA256, key.ProjectionNS = "", 0
 		if !reflect.DeepEqual(key, expected.Keys[i]) {
 			t.Fatalf("%s incorrect key dependency at %d: %+v", m.Arm, i, key)
 		}
@@ -247,21 +263,21 @@ func issuePipelineKeys(t testing.TB, dir string, p pipelineProfile, f asymmetric
 	denseTwo := asymmetricExtend(p.two, f.main)
 	sparseTwo := asymmetricExtend(p.two, f.sparse)
 	kgen := rlwe.NewKeyGenerator(one)
-	type receipt struct {
-		bytes, gen, agg, ser int64
-		sha                  string
-	}
-	issued := make(map[string]receipt)
-	issuedPlan := make(map[string]pipelineKey)
+	issued := make(map[string]pipelineKey)
+	structures := make(map[string]pipelineKey)
 	for i := range plans {
 		for j := range plans[i].Keys {
 			e := &plans[i].Keys[j]
+			if e.ParentID != "" {
+				continue
+			}
 			r, exists := issued[e.ID]
-			if exists && !compatiblePipelineKey(*e, issuedPlan[e.ID]) {
+			if exists && !compatiblePipelineKey(*e, structures[e.ID]) {
 				t.Fatalf("incompatible key plans share file identity %s", e.ID)
 			}
 			if !exists {
-				issuedPlan[e.ID] = *e
+				structures[e.ID] = *e
+				r = *e
 				var write func(io.Writer)
 				start := time.Now()
 				switch e.Kind {
@@ -279,7 +295,7 @@ func issuePipelineKeys(t testing.TB, dir string, p pipelineProfile, f asymmetric
 						params, sparse, dense = p.two, sparseTwo, denseTwo
 					}
 					sum, generation, aggregation := prepareAggregateReturn(t, params, sparse, dense)
-					r.gen, r.agg = generation, aggregation
+					r.GenerationNS, r.AggregationNS = generation, aggregation
 					write = func(w io.Writer) { pipelineWriteRow(t, w, sum) }
 				case pipelineGroupedKind:
 					layout := p.layout(t, plans[i].Layout)
@@ -292,15 +308,41 @@ func issuePipelineKeys(t testing.TB, dir string, p pipelineProfile, f asymmetric
 				default:
 					t.Fatal("unrecognized key kind")
 				}
-				if r.gen == 0 && e.Kind != pipelineBridgeKind {
-					r.gen = time.Since(start).Nanoseconds()
+				if r.GenerationNS == 0 && e.Kind != pipelineBridgeKind {
+					r.GenerationNS = time.Since(start).Nanoseconds()
 				}
 				start = time.Now()
-				r.bytes, r.sha = pipelineWriteFile(t, filepath.Join(dir, e.ID+".bin"), write)
-				r.ser = time.Since(start).Nanoseconds()
+				r.SerializedBytes, r.SHA256 = pipelineWriteFile(t, filepath.Join(dir, e.ID+".bin"), write)
+				r.SerializeNS = time.Since(start).Nanoseconds()
 				issued[e.ID] = r
 			}
-			e.SerializedBytes, e.SHA256, e.GenerationNS, e.AggregationNS, e.SerializeNS = r.bytes, r.sha, r.gen, r.agg, r.ser
+			consumers := e.Consumes
+			*e = r
+			e.Consumes = consumers
+		}
+	}
+	for i := range plans {
+		for j := range plans[i].Keys {
+			e := &plans[i].Keys[j]
+			if e.ParentID == "" {
+				continue
+			}
+			if previous, exists := issued[e.ID]; exists {
+				if !compatiblePipelineKey(*e, structures[e.ID]) {
+					t.Fatalf("incompatible prefix key plans share file identity %s", e.ID)
+				}
+				consumers := e.Consumes
+				*e = previous
+				e.Consumes = consumers
+				continue
+			}
+			structures[e.ID] = *e
+			parent, exists := issued[e.ParentID]
+			if !exists {
+				t.Fatalf("missing full parent %s", e.ParentID)
+			}
+			issuePipelineKeyPrefix(t, dir, one, e, parent)
+			issued[e.ID] = *e
 		}
 	}
 }
@@ -334,7 +376,7 @@ func pipelineReadRow(t testing.TB, r io.Reader, p ckks.Parameters) sparseReturnR
 
 func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.EvaluationKey, levelQ, rows int) {
 	t.Helper()
-	if key.BaseTwoDecomposition != 0 || len(key.Value) != rows {
+	if key == nil || key.Seed != nil || key.BaseTwoDecomposition != 0 || len(key.Value) != rows {
 		t.Fatal("incorrect native gadget base or row count")
 	}
 	for _, row := range key.Value {
@@ -342,7 +384,7 @@ func validateNativeMaterial(t testing.TB, p ckks.Parameters, key *rlwe.Evaluatio
 			t.Fatal("incorrect native uncompressed sample width")
 		}
 		for _, part := range row[0] {
-			if part.Q.N() != p.N() || part.P.N() != p.N() || part.LevelQ() != levelQ || part.LevelP() != 0 {
+			if !matchesSuffixPoly(part.Q, p.N(), levelQ) || !matchesSuffixPoly(part.P, p.N(), 0) {
 				t.Fatal("incorrect native evaluation-key residue dimensions")
 			}
 		}
@@ -353,6 +395,7 @@ func loadPipelineKeys(t testing.TB, dir string, p pipelineProfile, m pipelineMan
 	t.Helper()
 	m.validate(t, p)
 	one := p.one.BootstrappingParameters
+	bases := p.bases(cappedPipeline(m.Arm))
 	var result pipelineLoadedKeys
 	var relin *rlwe.RelinearizationKey
 	var native []*rlwe.GaloisKey
@@ -369,14 +412,14 @@ func loadPipelineKeys(t testing.TB, dir string, p pipelineProfile, m pipelineMan
 			case pipelineRelinKind:
 				relin = new(rlwe.RelinearizationKey)
 				pipelineReadObject(t, r, relin)
-				validateNativeMaterial(t, one, &relin.EvaluationKey, one.MaxLevel(), key.Rows)
+				validateNativeMaterial(t, one, &relin.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
 			case pipelineNativeKind:
 				g := new(rlwe.GaloisKey)
 				pipelineReadObject(t, r, g)
 				if g.GaloisElement != key.Galois || g.NthRoot != one.RingQ().NthRoot() {
 					t.Fatal("incorrect native Galois key identity")
 				}
-				validateNativeMaterial(t, one, &g.EvaluationKey, one.MaxLevel(), key.Rows)
+				validateNativeMaterial(t, one, &g.EvaluationKey, len(bases[key.Basis].Q)-1, key.Rows)
 				native = append(native, g)
 			case pipelineGroupedKind:
 				rows := make(map[groupedIndices]prefixKeyRow, key.Rows)

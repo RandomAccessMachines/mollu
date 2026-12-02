@@ -158,7 +158,7 @@ func TestMinimalPipelineWorker(t *testing.T) {
 	defer func() { pipelineWriteJSON(t, filepath.Join(dir, "metrics.json"), w) }()
 	start := time.Now()
 	manifest := job.Manifest
-	p := newPipelineProfile(t, manifest.LogN, manifest.LogSlots, manifest.Arm != pipelineNative)
+	p := newPipelineProfile(t, manifest.LogN, manifest.LogSlots, !isNativePipeline(manifest.Arm))
 	w.PublicSetupNS = time.Since(start).Nanoseconds()
 	w.PlanHeap = pipelineHeap()
 
@@ -364,6 +364,13 @@ func runPipelineBlock(t *testing.T, dir string, p pipelineProfile, mode, layout 
 }
 
 func pipelineOrder(mode string, draw int) []string {
+	if mode == pipelineCapMode {
+		order := []string{pipelineNative, pipelineNativeCap, pipelineMixedOne, pipelineMixedOneCap}
+		if draw%2 == 1 {
+			slices.Reverse(order)
+		}
+		return order
+	}
 	if mode == "mixed-one-p" || mode == "mixed-two-p" {
 		arms := [3]string{pipelineNative, pipelineCrossed, pipelineMixedOne}
 		if mode == "mixed-two-p" {
@@ -384,7 +391,8 @@ func pipelineOrder(mode string, draw int) []string {
 }
 
 func pipelineFixtureID(mode string, draw, input int) int {
-	start := map[string]int{"small": 1000, "pilot": 1500, "confirmation": 1600, "crossed": 1700, "mixed-one-p": 1800, "mixed-two-p": 1900}[mode]
+	start := map[string]int{"small": 1000, "pilot": 1500, "confirmation": 1600, "crossed": 1700,
+		"mixed-one-p": 1800, "mixed-two-p": 1900, pipelineCapMode: 2000}[mode]
 	return start + 10*draw + input
 }
 
@@ -398,7 +406,7 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 	}
 	report := pipelineReport{
 		Mode: mode, Layout: layout, Revision: revision,
-		LogN: logN, LogSlots: logSlots, Bases: p.bases(), DenseWeight: 1 << (logN - 1), SparseWeight: 32,
+		LogN: logN, LogSlots: logSlots, Bases: p.bases(mode == pipelineCapMode), DenseWeight: 1 << (logN - 1), SparseWeight: 32,
 		ErrorSampler: rlwe.DefaultXe,
 		Randomness:   "fresh private entropy for secrets, row masks, Gaussian errors and encryption per independent key draw",
 		Fixtures:     "public deterministic waveform, ID = mode_offset + 10*draw + index, index zero reserved for warmup",
@@ -409,6 +417,9 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 	}
 	if mode == "mixed-one-p" || mode == "mixed-two-p" {
 		report.Schedule = "ABC, CBA, BCA, ACB by key draw, then one warmup and fixed timed input order"
+	}
+	if mode == pipelineCapMode {
+		report.Schedule = "ABCD then DCBA by key draw, then one warmup and fixed timed input order"
 	}
 	if reportPath != "" {
 		defer func() {
@@ -437,6 +448,9 @@ func TestMinimalPipelineSmall(t *testing.T) {
 	t.Run("shared_one_prime_return", func(t *testing.T) {
 		runMinimalPipelineCampaign(t, 8, 5, "crossed", pipelineIndexed, 1, 1, "")
 	})
+	t.Run("same_realized_key_prefix", func(t *testing.T) {
+		runMinimalPipelineCampaign(t, 8, 5, pipelineCapMode, pipelineIndexed, 1, 1, "")
+	})
 }
 
 func TestMinimalPipelineCampaign(t *testing.T) {
@@ -451,7 +465,7 @@ func TestMinimalPipelineCampaign(t *testing.T) {
 	case "pilot":
 	case "confirmation", "mixed-one-p", "mixed-two-p":
 		draws = 4
-	case "crossed":
+	case "crossed", pipelineCapMode:
 		draws = 2
 	default:
 		t.Fatal("select an explicit pilot, confirmation, crossed, or mixed campaign")

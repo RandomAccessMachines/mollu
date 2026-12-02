@@ -94,7 +94,7 @@ func acceptPipelineReport(r pipelineReport) error {
 				len(m.Keys) == 0 || len(m.Keys) != len(w.LoadedIDs) ||
 				w.PublicSetupNS <= 0 || w.KeyLoadNS <= 0 || w.BindNS <= 0 || w.InputLoadNS <= 0 || w.RSS <= 0 ||
 				w.LoadedHeap <= w.PlanHeap || w.ReturnScratch <= 0 || w.ReturnOutput <= 0 ||
-				(w.Arm != pipelineNative) != (w.GroupedScratch > 0) {
+				!isNativePipeline(w.Arm) != (w.GroupedScratch > 0) {
 				return fmt.Errorf("incomplete or inconsistent %s worker in block %d", w.Arm, i)
 			}
 			seenPIDs[w.PID] = true
@@ -109,6 +109,11 @@ func acceptPipelineReport(r pipelineReport) error {
 		}
 		if r.Mode == "mixed-one-p" || r.Mode == "mixed-two-p" {
 			if err := acceptMixedBlock(block, r); err != nil {
+				return fmt.Errorf("draw %d: %w", i, err)
+			}
+		}
+		if r.Mode == pipelineCapMode {
+			if err := acceptCappedPipelineBlock(block); err != nil {
 				return fmt.Errorf("draw %d: %w", i, err)
 			}
 		}
@@ -177,7 +182,7 @@ func acceptMixedBlock(b pipelineBlock, r pipelineReport) error {
 }
 
 func acceptPipelineInventory(m pipelineManifest, w pipelineWorker, layout string, bases map[string]pipelineBasis, issued map[string]pipelineKey) error {
-	grouped := m.Arm != pipelineNative
+	grouped := !isNativePipeline(m.Arm)
 	if (grouped && m.Layout != layout) || (!grouped && m.Layout != "") {
 		return fmt.Errorf("worker used unselected Trace layout")
 	}

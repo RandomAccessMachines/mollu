@@ -222,7 +222,8 @@ def check_budget(series, attempt, protocol):
                 "eligible execution already closed this confirmation series")
         require(receipt["statuses"]["numerical_and_metadata_correctness"] != "fail",
                 "numerical failure closed this confirmation series")
-    require(starts < 3, "three started attempts exhausted this confirmation series")
+    limit = 1 if protocol == PROTOCOLS["cap-one-p"] else 3
+    require(starts < limit, f"{limit} started attempts exhausted this confirmation series")
 
 
 def run_attempt(series, prepared_path, reservation_path, mode):

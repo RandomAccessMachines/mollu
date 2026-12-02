@@ -185,7 +185,7 @@ func TestMinimalPipelineLayout(t *testing.T) {
 	report := layoutPilotReport{
 		Revision: strings.TrimSpace(string(must(t, head, err))), Go: runtime.Version(), Threads: runtime.GOMAXPROCS(0),
 		MemLimit: os.Getenv("GOMEMLIMIT"), OS: runtime.GOOS, Arch: runtime.GOARCH, LogN: 15, LogSlots: 7,
-		Groups: make(map[string][]layoutPilotGroup), Bases: p.bases(), LimbPerSwitch: 304,
+		Groups: make(map[string][]layoutPilotGroup), Bases: p.bases(false), LimbPerSwitch: 304,
 	}
 	defer func() { pipelineWriteJSON(t, path, report) }()
 	for _, name := range []string{pipelineContiguous, pipelineIndexed} {

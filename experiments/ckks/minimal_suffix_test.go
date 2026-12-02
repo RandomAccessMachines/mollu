@@ -160,17 +160,22 @@ func matchesSuffixPoly(poly ring.Poly, degree, level int) bool {
 
 // Serialized native keys contain shape and decomposition data. Matching Q/P
 // prime values, secret identities and on-disk key bytes is the manifest's job.
-func (plan *minimalSuffixPlan) validateNativeKey(key *rlwe.EvaluationKey) error {
+func (plan *minimalSuffixPlan) validateNativeKey(key *rlwe.EvaluationKey, minimumQ int) error {
 	p := plan.params
-	if key == nil || key.BaseTwoDecomposition != 0 || key.Seed != nil || len(key.Value) != p.QCount() {
-		return fmt.Errorf("expected an expanded full-prefix one-prime native key")
+	levelQ := -1
+	if key != nil {
+		levelQ = len(key.Value) - 1
+	}
+	if key == nil || key.BaseTwoDecomposition != 0 || key.Seed != nil ||
+		levelQ < minimumQ || levelQ > p.MaxLevel() {
+		return fmt.Errorf("expected an expanded one-prime native key reaching Q level %d", minimumQ)
 	}
 	for i, row := range key.Value {
 		if len(row) != 1 || len(row[0]) != 2 {
 			return fmt.Errorf("invalid native row %d decomposition", i)
 		}
 		for _, component := range row[0] {
-			if !matchesSuffixPoly(component.Q, p.N(), p.MaxLevel()) || !matchesSuffixPoly(component.P, p.N(), 0) {
+			if !matchesSuffixPoly(component.Q, p.N(), levelQ) || !matchesSuffixPoly(component.P, p.N(), 0) {
 				return fmt.Errorf("invalid native row %d dimensions", i)
 			}
 		}
@@ -178,12 +183,12 @@ func (plan *minimalSuffixPlan) validateNativeKey(key *rlwe.EvaluationKey) error 
 	return nil
 }
 
-func (plan *minimalSuffixPlan) validateNativeGalois(keys *rlwe.MemEvaluationKeySet, g uint64) error {
+func (plan *minimalSuffixPlan) validateNativeGalois(keys *rlwe.MemEvaluationKeySet, g uint64, minimumQ int) error {
 	key := keys.GaloisKeys[g]
 	if key == nil || key.GaloisElement != g || key.NthRoot != plan.params.RingQ().NthRoot() {
 		return fmt.Errorf("missing or incompatible Galois key %d", g)
 	}
-	if err := plan.validateNativeKey(&key.EvaluationKey); err != nil {
+	if err := plan.validateNativeKey(&key.EvaluationKey, minimumQ); err != nil {
 		return fmt.Errorf("Galois key %d: %w", g, err)
 	}
 	return nil
@@ -203,11 +208,15 @@ func (plan *minimalSuffixPlan) bind(keys *rlwe.MemEvaluationKeySet) (*minimalSuf
 	if keys == nil || keys.RelinearizationKey == nil {
 		return nil, fmt.Errorf("missing EvalMod relinearization key")
 	}
-	if err := plan.validateNativeKey(&keys.RelinearizationKey.EvaluationKey); err != nil {
+	if err := plan.validateNativeKey(&keys.RelinearizationKey.EvaluationKey, plan.mod1.LevelQ); err != nil {
 		return nil, fmt.Errorf("EvalMod relinearization key: %w", err)
 	}
-	for g := range plan.galoisDependencies() {
-		if err := plan.validateNativeGalois(keys, g); err != nil {
+	maxima := make(map[uint64]int)
+	for _, use := range plan.galoisUses() {
+		maxima[use.GaloisElement] = max(maxima[use.GaloisElement], use.LevelQ)
+	}
+	for g, level := range maxima {
+		if err := plan.validateNativeGalois(keys, g, level); err != nil {
 			return nil, err
 		}
 	}

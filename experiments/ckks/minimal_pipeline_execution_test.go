@@ -61,6 +61,9 @@ func pipelineExecutionProtocol(mode string) string {
 	if mode == "confirmation" {
 		return "mollu-batch015-confirmation/v1"
 	}
+	if mode == pipelineCapMode {
+		return "mollu-batch017-cap-one-p/v1"
+	}
 	return "mollu-batch016-" + mode + "/v1"
 }
 

@@ -1,7 +1,7 @@
 """Independent audit of the frozen two-cycle CKKS comparison."""
 
 import argparse
-from datetime import datetime
+from fractions import Fraction
 from itertools import combinations
 import json
 import math
@@ -17,6 +17,21 @@ SLOTS = 1 << LOG_SLOTS
 LIMB_BYTES = N * 8
 TOLERANCE = 2e-4
 SCALE = 1 << 31
+NATIVE = "native"
+GROUPED = "grouped"
+ONE_P_GROUPED = "one-p-return-grouped-trace"
+ONE_P_MIXED = "one-p-return-mixed-trace"
+TWO_P_MIXED = "two-p-return-mixed-trace"
+MIXED_ARMS = (ONE_P_MIXED, TWO_P_MIXED)
+TWO_P_RETURN_ARMS = (GROUPED, TWO_P_MIXED)
+MIXED_ORDERS = ((0, 1, 2), (2, 1, 0), (1, 2, 0), (0, 2, 1))
+MODES = {
+    "pilot": (1500, 1, (NATIVE, GROUPED)),
+    "confirmation": (1600, 4, (NATIVE, GROUPED)),
+    "crossed": (1700, 2, (NATIVE, ONE_P_GROUPED)),
+    "mixed-one-p": (1800, 4, (NATIVE, ONE_P_GROUPED, ONE_P_MIXED)),
+    "mixed-two-p": (1900, 4, (NATIVE, GROUPED, TWO_P_MIXED)),
+}
 Q = (
     1099512938497, 2147352577, 2146959361, 2148728833, 34359410689,
     34359214081, 34357444609, 36028797019488257, 36028797020209153,
@@ -203,7 +218,13 @@ def expected_bases():
 def expected_manifest(arm, layout):
     bases = expected_bases()
     native_basis, asymmetric_basis = "full-q-p0", "full-q-p0p1"
-    return_basis = asymmetric_basis if arm == "grouped" else native_basis
+    require(arm in (NATIVE, GROUPED, ONE_P_GROUPED, *MIXED_ARMS), "unknown pipeline arm")
+    if arm == NATIVE:
+        require(layout == "", "unexpected grouped layout in native arm")
+    else:
+        require(layout in layout_partitions(), "unknown grouped layout")
+    two_p_return = arm in TWO_P_RETURN_ARMS
+    return_basis = asymmetric_basis if two_p_return else native_basis
     singletons = [[i] for i in range(len(Q))]
     groups = layout_partitions()
     keys = {}
@@ -217,33 +238,46 @@ def expected_manifest(arm, layout):
     }
 
     def record(id_, kind, basis, source, target, rows, payload, consumers):
+        coefficient_bytes = rows * 2 * LIMB_BYTES * (len(bases[basis]["q"]) + len(bases[basis]["p"]))
+        limb_count = len(bases[basis]["q"]) + len(bases[basis]["p"])
+        # Each row has two QP polynomials, each containing two length-prefixed
+        # limb matrices. Native gadget rows add their base-two/vector lengths.
+        row_header = 32 + 16 * limb_count
+        gadget_header = (16 + 16 * rows) if kind in (
+            "low-switch", "relinearization", "native-galois"
+        ) else 0
+        serialized_bytes = coefficient_bytes + rows * row_header + gadget_header
+        serialized_bytes += 16 if kind == "native-galois" else 0
         keys[id_] = {
+            "id": id_,
             "kind": kind, "basis": basis, "source": source, "target": target, "format": formats[kind],
             "resident_rows": rows, "row_payload_q_indices": payload,
             "consumers": consumers,
-            "loaded_coefficient_bytes": rows * 2 * LIMB_BYTES * (len(bases[basis]["q"]) + len(bases[basis]["p"])),
+            "loaded_coefficient_bytes": coefficient_bytes,
+            "serialized_bytes": serialized_bytes,
         }
 
     record("bridge", "low-switch", "q0-p0", "dense", "sparse", 1, [[0]],
            [use("dense_to_sparse", "low bridge", 0)])
-    return_groups = groups["contiguous"] if arm == "grouped" else singletons
+    return_groups = groups["contiguous"] if two_p_return else singletons
     record(f"return-{return_basis}", "aggregate-return", return_basis, "sparse", "dense",
-           1, return_groups, [use("aggregate_return", "shared digit", 16, int(arm == "grouped"))])
+           1, return_groups, [use("aggregate_return", "shared digit", 16, int(two_p_return))])
     record("relin", "relinearization", native_basis, "dense^2", "dense",
            len(Q), singletons, [use("eval_mod", "consumed-stage interval", 6, q_max=14)])
 
     native_uses = suffix_key_uses()
     trace_ids = trace_galois_sequence()
-    if arm == "native":
-        for step, g in enumerate(trace_ids):
-            native_uses.setdefault(g, []).append(use("trace", f"step_{step}", 16))
+    native_trace_count = len(trace_ids) if arm == NATIVE else int(arm in MIXED_ARMS)
+    for step, g in enumerate(trace_ids[:native_trace_count]):
+        native_uses.setdefault(g, []).append(use("trace", f"step_{step}", 16))
     for g, consumers in native_uses.items():
         id_ = f"native-{g}"
         record(id_, "native-galois", native_basis, "dense", f"sigma_{g}^-1(dense)",
                len(Q), singletons, consumers)
         keys[id_]["galois"] = g
-    if arm != "native":
-        for step, g in enumerate(trace_ids):
+    if arm != NATIVE:
+        for step in range(native_trace_count, len(trace_ids)):
+            g = trace_ids[step]
             id_ = f"grouped-{g}"
             record(id_, "exact-galois", asymmetric_basis, "dense", f"sigma_{g}^-1(dense)",
                    len(groups[layout]), groups[layout], [use("trace", f"step_{step}", 16, 1)])
@@ -333,7 +367,7 @@ def audit_worker(worker, manifest, inputs, seen_outputs):
         require(worker[metric] == sum(key[entry] for key in bank.values()), f"{arm}: bad {metric} accounting")
     require(worker["completed_two_cycle_warmups"] == 1 and worker["warmup_input"] == inputs[0],
             "warmup mismatch")
-    iq, ip = len(Q), len(ASYMMETRIC_P) if arm == "grouped" else len(ONE_P)
+    iq, ip = len(Q), len(ASYMMETRIC_P) if arm in TWO_P_RETURN_ARMS else len(ONE_P)
     require(worker["return_scratch_coefficient_bytes"] == LIMB_BYTES * (1 + 2 * iq + 3 * (iq + ip)),
             "unexpected explicit return scratch size")
     require(worker["return_output_buffer_bytes"] == LIMB_BYTES * 2 * iq, "wrong return output size")
@@ -465,60 +499,83 @@ def audit_layout(report):
 
 def audit_campaign(report):
     mode = report["mode"]
-    offsets = {"pilot": 1500, "confirmation": 1600, "crossed": 1700}
-    draws = {"pilot": 1, "confirmation": 4, "crossed": 2}[mode]
-    a, b = "native", "one-p-return-grouped-trace" if mode == "crossed" else "grouped"
-    require(report["accepted"] and draws == report["required_independent_draws"] == len(report["key_blocks"]),
+    require(mode in MODES, "unknown campaign mode")
+    offset, draws, arms = MODES[mode]
+    require(report["accepted"] is True and draws == report["required_independent_draws"] == len(report["key_blocks"]),
             "comparison failed or lacks independent blocks")
+    require(report["grouped_trace_layout"] == "indexed", "campaign layout differs from frozen indexed layout")
     require(report["required_timed_inputs_per_draw"] == 2, "wrong within-block count")
     require(report["log_n"] == 15 and report["log_slots"] == LOG_SLOTS, "wrong workload geometry")
     require(report["gomaxprocs"] == 2 and report["gomemlimit"] == "6800MiB", "wrong worker environment")
     require(report["row_error_sampler"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}, "wrong row error law")
-    require(report["exact_bases"] == expected_bases(), "wrong exact Q/P data")
+    bases = report["exact_bases"]
+    require(bases == expected_bases()
+            and all(type(p) is int for basis in bases.values() for limb in ("q", "p") for p in basis[limb]),
+            "wrong exact Q/P data")
     require(report["dense_ternary_weight"] == N // 2 and report["sparse_ternary_weight"] == 32,
             "wrong key law")
-    seen_inputs, seen_outputs, seen_bridge = set(), set(), set()
-    per_key, pairs, per_order = {}, [], {a: [], b: []}
-    stage_pairs = {stage: [] for stage in STAGES}
-    observations = {a: [], b: []}
+    seen_inputs, seen_outputs, seen_bridge, seen_worker_pids = set(), set(), set(), set()
+    positions = {arm: [0] * len(arms) for arm in arms}
+    observations = {arm: [] for arm in arms}
+    comparisons = {
+        pair: {"per_key": {}, "pairs": [], "by_order": {arm: [] for arm in pair},
+               "stage_pairs": {stage: [] for stage in STAGES}}
+        for pair in combinations(arms, 2)
+    }
     for draw, block in enumerate(report["key_blocks"]):
         require(block["independent_key_draw"] == draw, "wrong block identity")
         inputs = block["inputs_warmup_then_timed"]
         require([item["public_fixture"] for item in inputs]
-                == [offsets[mode] + 10 * draw + index for index in range(3)], "wrong fixture sequence")
+                == [offset + 10 * draw + index for index in range(3)], "wrong fixture sequence")
         for item in inputs:
             digest = item["ciphertext_sha256"]
             require(valid_hash(digest) and digest not in seen_inputs, "invalid or repeated input")
             seen_inputs.add(digest)
-        expected_order = [a, b] if draw % 2 == 0 else [b, a]
+        if len(arms) == 3:
+            expected_order = [arms[i] for i in MIXED_ORDERS[draw]]
+        else:
+            expected_order = list(arms if draw % 2 == 0 else reversed(arms))
         for field in ("manifests_in_execution_order", "workers_in_execution_order"):
             require([entry["arm"] for entry in block[field]] == expected_order, f"wrong order for {field}")
         workers, keys, stages = {}, {}, {}
-        for manifest, worker in zip(block["manifests_in_execution_order"], block["workers_in_execution_order"], strict=True):
+        for position, (manifest, worker) in enumerate(
+            zip(block["manifests_in_execution_order"], block["workers_in_execution_order"], strict=True)
+        ):
             arm = worker["arm"]
-            require(manifest.get("grouped_trace_layout", "") == ("" if arm == a else report["grouped_trace_layout"]),
+            require(manifest.get("grouped_trace_layout", "") == ("" if arm == NATIVE else report["grouped_trace_layout"]),
                     "grouped layout mismatch")
             keys[arm], stages[arm] = audit_worker(worker, manifest, inputs, seen_outputs)
             workers[arm] = worker
             observations[arm].append(worker)
-        native_material = {key_identity(key): key for key in keys[a].values()}
-        candidate_material = {key_identity(key): key for key in keys[b].values()}
-        shared = native_material.keys() & candidate_material.keys()
-        require(len(shared) == 21 + (mode == "crossed"), "unexpected shared material count")
-        for identity in shared:
-            require(native_material[identity]["material_sha256"] == candidate_material[identity]["material_sha256"],
-                    f"different realized material for compatible shared key {identity}")
-        bridge = keys[a]["bridge"]["material_sha256"]
-        require(bridge not in seen_bridge and workers[a]["pid"] != workers[b]["pid"], "repeated draw or worker")
+            positions[arm][position] += 1
+            pid = worker["pid"]
+            require(type(pid) is int and pid > 0 and pid not in seen_worker_pids, "invalid or repeated worker PID")
+            seen_worker_pids.add(pid)
+        for arm_a, arm_b in comparisons:
+            material_a = {key_identity(key): key for key in keys[arm_a].values()}
+            material_b = {key_identity(key): key for key in keys[arm_b].values()}
+            shared = material_a.keys() & material_b.keys()
+            expected_shared = (28 if arm_a != NATIVE else
+                               21 + (arm_b not in TWO_P_RETURN_ARMS))
+            require(len(shared) == expected_shared, "unexpected shared material count")
+            for identity in shared:
+                # Each manifest validates basis, payload, source, target and
+                # format. Consumer edges may differ for the same loaded key.
+                require(material_a[identity]["material_sha256"] == material_b[identity]["material_sha256"],
+                        f"different realized material for compatible shared key {identity}")
+            pair = comparisons[arm_a, arm_b]
+            timed = [(left["two_cycle_online_ns"], right["two_cycle_online_ns"]) for left, right in
+                     zip(workers[arm_a]["samples"], workers[arm_b]["samples"], strict=True)]
+            pair["per_key"][draw] = timed
+            first = min((arm_a, arm_b), key=expected_order.index)
+            pair["by_order"][first].extend(timed)
+            pair["pairs"].extend(timed)
+            for left, right in zip(stages[arm_a], stages[arm_b], strict=True):
+                for stage in STAGES:
+                    pair["stage_pairs"][stage].append((left[stage], right[stage]))
+        bridge = keys[NATIVE]["bridge"]["material_sha256"]
+        require(bridge not in seen_bridge, "repeated key draw")
         seen_bridge.add(bridge)
-        timed = [(left["two_cycle_online_ns"], right["two_cycle_online_ns"]) for left, right in
-                 zip(workers[a]["samples"], workers[b]["samples"], strict=True)]
-        per_key[draw] = paired_summary(timed)
-        per_order[expected_order[0]].extend(timed)
-        pairs.extend(timed)
-        for left, right in zip(stages[a], stages[b], strict=True):
-            for stage in STAGES:
-                stage_pairs[stage].append((left[stage], right[stage]))
 
     metrics = {}
     for arm, workers in observations.items():
@@ -543,48 +600,86 @@ def audit_campaign(report):
             max(sample["cycles"][i]["accuracy"]["max_imaginary_error"] for sample in samples) for i in range(2)
         ]
         metrics[arm] = result
-    return {
+    evidence = {
         "compiled_source_revision": report["compiled_source_revision"],
         "mode": mode,
         "grouped_trace_layout": report["grouped_trace_layout"],
         "independent_draws": draws,
-        "pair_summary": paired_summary(pairs),
-        "by_key_draw": per_key,
-        "by_first_arm": {name: paired_summary(items) for name, items in per_order.items() if items},
+    }
+    if len(arms) == 2:
+        evidence.update(comparison_summary(*arms, comparisons[arms]))
+    else:
+        evidence["comparison_by_reference_then_candidate"] = {
+            f"{a} / {b}": comparison_summary(a, b, pairs)
+            for (a, b), pairs in comparisons.items()
+        }
+        evidence["process_position_counts"] = positions
+    evidence["worker_metrics"] = metrics
+    return evidence
+
+
+def comparison_summary(a, b, data):
+    points = data["stage_pairs"]
+    return {
+        "pair_summary": paired_summary(data["pairs"]),
+        "by_key_draw": {draw: paired_summary(items) for draw, items in data["per_key"].items()},
+        "by_first_arm": {name: paired_summary(items) for name, items in data["by_order"].items() if items},
         "timed_stage_median_ns_by_arm": {
-            stage: {a: median([item[0] for item in points]), b: median([item[1] for item in points])}
-            for stage, points in stage_pairs.items()
+            stage: {a: median([item[0] for item in measurements]), b: median([item[1] for item in measurements])}
+            for stage, measurements in points.items()
         },
         "median_candidate_minus_native_stage_ns": {
-            stage: median([right - left for left, right in points]) for stage, points in stage_pairs.items()
+            stage: median([right - left for left, right in measurements])
+            for stage, measurements in points.items()
         },
-        "worker_metrics": metrics,
     }
 
 
-def audit_window(window, report):
-    require(window["exit"] == 0 and window["checks"] > 0
-            and window["competing_build_or_test_observations"] == [], "CPU window did not qualify")
-    start = datetime.fromisoformat(window["start"])
-    end = datetime.fromisoformat(window["end"])
-    duration = (end - start).total_seconds()
-    serial_online_seconds = sum(
-        sample["two_cycle_online_ns"] * 1e-9
-        for block in report["key_blocks"]
-        for worker in block["workers_in_execution_order"]
-        for sample in worker["samples"]
-    )
-    require(start.tzinfo is not None and end.tzinfo is not None
-            and duration >= serial_online_seconds and window["sample_interval_seconds"] == 2,
-            "CPU window is inconsistent with the serial experiment")
-    return {
-        "start": window["start"],
-        "end": window["end"],
-        "wall_seconds_through_command_exit": duration,
-        "sampled_process_checks": window["checks"],
-        "sample_interval_seconds": window["sample_interval_seconds"],
-        "competing_build_or_test_observations": 0,
+def audit_window(window_path, report_path):
+    """Require the wrapper's receipt for the actual launched execution."""
+    if __package__:
+        from .execution_provenance import audit_execution
+    else:
+        from execution_provenance import audit_execution
+    return audit_execution(window_path, report_path)
+
+
+def decisions(report, metrics, *, bound):
+    status = {
+        "execution_completeness": "pass",
+        "numerical_and_metadata_correctness": "pass",
+        "provenance_validation": "pass" if bound else "unavailable",
+        "reservation": "pass" if bound else "unavailable",
+        "observed_interference": "none_observed" if bound else "unknown",
+        "timing_eligibility": "eligible" if bound else "ineligible",
     }
+    _, _, arms = MODES[report["mode"]]
+    comparisons = {}
+    for candidate in arms[1:]:
+        latency = memory = "not_evaluated"
+        if bound:
+            ratios = []
+            block_improvements = []
+            for block in report["key_blocks"]:
+                workers = {w["arm"]: w for w in block["workers_in_execution_order"]}
+                paired = [
+                    Fraction(b["two_cycle_online_ns"], a["two_cycle_online_ns"])
+                    for a, b in zip(workers[NATIVE]["samples"], workers[candidate]["samples"], strict=True)
+                ]
+                ratios.extend(paired)
+                block_improvements.append(median(paired) < 1)
+            latency = "pass" if median(ratios) <= Fraction(95, 100) and all(block_improvements) else "missed"
+            base, new = (metrics["worker_metrics"][arm] for arm in (NATIVE, candidate))
+            payload = "loaded_key_coefficient_bytes"
+            heap, rss = "post_gc_heap_after_key_load_bytes", "peak_process_rss_through_online_bytes"
+            memory = "pass" if (new[payload] * 10 <= base[payload] * 9
+                                and new[heap] < base[heap] and new[rss] < base[rss]) else "missed"
+        comparisons[candidate] = {"latency_target": latency, "memory_target": memory}
+    if len(arms) == 2:
+        status.update(comparisons[arms[1]])
+    else:
+        status["targets_vs_native"] = comparisons
+    return status
 
 
 def main():
@@ -609,7 +704,10 @@ def main():
         report = json.loads(args.campaign.read_text())
         evidence["campaign"] = audit_campaign(report)
         if args.window:
-            evidence["measurement_window"] = audit_window(json.loads(args.window.read_text()), report)
+            require(report["mode"] in ("confirmation", "mixed-one-p", "mixed-two-p"),
+                    "this campaign mode has no eligible timing protocol")
+            evidence["measurement_window"] = audit_window(args.window, args.campaign)
+        evidence["decisions"] = decisions(report, evidence["campaign"], bound=bool(args.window))
     if args.layout and args.campaign:
         require(evidence["layout_pilot"]["selected_layout"] == evidence["campaign"]["grouped_trace_layout"],
                 "campaign layout differs from pilot selection")

@@ -1,0 +1,132 @@
+# Independent review of Batch 016
+
+## Baseline and reproduced provenance defect
+
+At `8a9990c65c358e5c390dba471888031e84dbf271`, I ran the archived
+`batch-015-pipeline-build-overlap-m1-max.json` with `--window` pointing
+to a synthetic UTC window from 00:00 to 00:10 on January 1, 2020. The
+window had a two-second declared cadence, one check, exit zero and an
+empty conflict list. The original replay exited successfully and
+emitted an accepted measurement window of 600 seconds. The supplied
+process check had no execution relationship to those samples. Its
+obsolete timestamp and one-check cadence were both accepted.
+
+The repaired replay keeps the historical diagnostic summary
+byte-identical. It sends full report paths and the observer path to
+the versioned execution validator before applying performance
+thresholds. An unbound report can yield descriptive statistics with
+ineligible timing and unevaluated targets. The regression reproduces
+the stale record against the actual archived campaign and requires
+a failure from the provenance validator. [Independent replay](../../experiments/replay_batch015_review.py) · [Regression](../../experiments/test_batch016_review.py) · [Historical diagnostics](../../benchmarks/batch-015-pipeline-diagnostic-review.json)
+
+## Key closure and schedule model
+
+I derived the suffix rotation dependencies independently from the
+three pinned DFT and projection consumers. There are 19 native
+Galois dependencies in the suffix and seven unique Galois identifiers
+in Trace. Their intersection is exactly 15873. This Galois key
+serves the standard repacking rotate and one StC consumer at their
+original levels. It has a full Q prefix and the single P0 limb in
+storage, so it can also serve the first native Trace rotation at
+level 16 from that same identity. Each other native Trace step
+requires adding a distinct full-prefix key to that union. An exact
+grouped key shares the Galois identifier and secret orientation
+but differs in its two-P full basis, gadget rows and format.
+
+Write $b$ for the grouped choice at the shared step and $k$ for the
+number of grouped choices among the other six. The exact coefficient
+payload with the common P0 return is $(3988-20k+133b)$ MiB.
+The asymmetric return adds 0.5 MiB. With 359 native and 304 exact
+grouped limb transforms per step, the modeled Trace work is
+$2513-55(k+b)$ transforms. The two-axis coefficient/work frontier
+is the mixed schedule with only the first step native and the
+all-grouped schedule. The all-native schedule has a separate
+minimum for explicit grouped-switch scratch. The formula models
+coefficient arrays and limb transforms separately from runtime,
+post-load allocator heap and process RSS.
+
+| Schedule and return basis | Coefficient MiB | Serialized bytes |
+| --- | ---: | ---: |
+| Native Trace, P0 | 3988 | 4181870832 |
+| All-grouped Trace, P0P1 | 4001.5 | 4196025088 |
+| All-grouped Trace, P0 | 4001 | 4195500784 |
+| Mixed Trace, P0P1 | 3868.5 | 4056559776 |
+| Mixed Trace, P0 | 3868 | 4056035472 |
+
+The first two rows match every archived full-ring receipt in the
+second diagnostic run. The remaining rows are full-ring predictions
+in the pinned formats. Two QP polynomials contribute 32 plus
+16 times the total limb count in row headers. A native gadget
+adds 16 global bytes and 16 bytes per row. A native Galois key
+adds another 16 bytes for its Galois element and ring descriptor.
+These counts give the predicted 133 MiB reduction from grouped to
+mixed Trace at fixed return basis. The best P0 schedule saves 120
+MiB from native, about 3.01%. Every assignment with the frozen
+Q prefixes exceeds the 3,589.2 MiB payload threshold for a 10%
+reduction. [Key group cap and suffix inputs](../../experiments/replay_batch015_review.py) · [Archived full-ring receipts](../../benchmarks/batch-015-pipeline-build-overlap-m1-max.json)
+
+The three-arm replay checks the exact required key identities, row
+formats and serialized sizes before checking each common material
+digest. The mixed manifest adds the first Trace consumer to the
+same native-15873 entry, and excludes its distinct grouped key.
+In the one-P design there are 22 shared identities between the
+native arm and each candidate. These comprise 19 suffix Galois
+keys, the low bridge, the relin key and the exact same realized
+return. All 28 mixed keys must match compatible material in the
+all-grouped arm. The two-P fallback instead checks common return
+bytes for the two candidates independently of the native arm.
+
+The preregistered [ABC, CBA, BCA, ACB] order balances the earlier arm
+for every pair twice each. Positions are A=(2,0,2) and B=C=(1,2,1).
+The native arm runs first or third. These are four key draws with two
+within-key observations per draw. The replay applies 5% to the
+median of individual paired ratios and requires improvement in each
+key draw. The 10% target uses key payload and also requires both
+post-load heap and peak RSS to decline.
+
+## Statement review
+
+I reviewed the frozen statements in `9b6125b` and separately
+approved the additive CRT handoff theorem in `d05cc59`.
+The seven Galois elements and the inverse-128 scaling agree with
+the pinned Lattigo Trace loop and the exact grouped loop. Each
+rotation adds to the same unrotated input. A local error is an
+explicit assumption on the chosen ciphertext execution. The
+theorem treats switch noise as part of the realized local contract.
+Its operator adds the signed permutation to the original phase.
+A perturbation injected after the first step is acted on by all
+six remaining additions. The elementary worst-case coefficient
+norm factor is 64, attained by a constant-polynomial perturbation
+with no modular wrap. Phase equality can be tested separately from
+that bound and from projected complex accuracy.
+[Statement freeze](../batches/016-trace-theorems.md) · [Pinned native operations](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/inner_sum.go) · [Local phase diagnostic](../../experiments/ckks/controlled_trace_test.go)
+
+The selected exact grouped switch uses `prefixDivisionKeepQ`,
+which dispatches to `centeredPair.lift`. The aggregate exact return
+also uses that lift. Strict centering for odd positive P matches
+its two-word midpoint branch. The added CRT handoff uses consistent
+canonical residues, a modular inverse and coprimality to identify
+these limbs with one integer accumulator coefficient. Together
+with exact divisibility, that supplies the remainder hypotheses
+of the earlier lowering theorem. Canonical INTT limbs, the limb
+arithmetic and Montgomery constants remain representation premises
+and targets for differential checks. Native centering keeps its
+separate boundary convention.
+
+## Claim boundary
+
+The schedule depends only on public fixed key-consumer structure.
+The comparison changes the released evaluation-key transcript. The
+mixed arm drops one grouped related-key item, and the shared-return
+experiment keeps the realized low/sparse/dense relationship and
+return material identical within a key block. Sampled ciphertext
+accuracy, exact key receipts and structural enumeration cover the
+measured execution and its modeled inventory. Uniform precision
+and security of the joint exposures remain unresolved.
+
+The study applies known unequal grouping and fixed full-prefix
+switching to a workload-specific key-sharing choice. It retains
+credit to KLSS for unequal-group CRT gadget structure and to Seo-Min
+for shared-prefix grouping and auxiliary basis selection. The
+contribution concerns key allocation in this declared workload.
+[Prior-art record](../literature.md)

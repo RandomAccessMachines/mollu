@@ -1,4 +1,22 @@
-# Resume Mollu after Batch 047
+# Resume Mollu after Batch 048
+
+At degree 4,096 and width 512, BGV's two-prime path returns
+exact sampled scores. Against the tuned three-prime standard
+and real CKKS controls it records paired diagnostic ratios of
+0.600 and 0.607 and 29.45% less native serialized material.
+Both comparators pass every gate. An exact word oracle
+shows that the two small CKKS input residues fit one word,
+which would eliminate the native byte difference. The selected
+exact profile still lacks a sufficient uniform precision
+bound and concrete security estimate.
+[Batch 048 decision](decisions/batch-048.md)
+
+The next experiment implements a shared canonical compact
+transport and charges the actual pack and unpack costs in
+both directions. Keep the physical ring, sparse arithmetic
+and all numerical gates fixed. Use isolated paired runs
+where available. After the best transport comparison, test
+transfer to a pretrained gated feed-forward block.
 
 With 512 queries, the key-free sparse BGV column pipeline uses
 20,079,052 request-plus-response bytes and takes 56.26 ms complete
@@ -15,14 +33,11 @@ sampled exactness. The 144-bit profile has a sufficient coefficient
 envelope.
 [Batch 047 decision](decisions/batch-047.md)
 
-Test degree 4,096 for the same 512-query contract, with exact
-Q below the ordinary dense-ternary screening ceiling. Measure both
-schemes. An early drop of a small prime gives CKKS a stronger
-fallback than a fixed initial scale. Treat exact prime and
-sampler evidence separately from concrete security and from
-the effects of changing ring degree. Transfer to a pretrained
-gated feed-forward block after establishing a physical size
-and complete-cost advantage against the strongest control.
+Batch 048 executes the half-degree intervention below the
+ordinary dense-ternary modulus screening ceiling. Standard
+and real CKKS both need the three-prime early-and-terminal
+drop in the qualifying tested configurations. The early
+two-prime attempts fail on the declared precision contract.
 
 Base-secret projection clears the encrypted next-square boundary.
 Direct contraction gives identical coefficients and avoids the

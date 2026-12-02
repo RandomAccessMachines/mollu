@@ -185,3 +185,18 @@ RLWE exposure argument.
 [Lattigo sparse transform](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/utils.go) ·
 [Trace analysis](https://cic.iacr.org/p/3/2/16/pdf) ·
 [Batch 047 decision](decisions/batch-047.md)
+
+## Batch 048 physical degree and transport
+
+The Bossuat et al. modulus ceilings supply the ordinary
+ternary screening comparison. Batch 048 retains the exact
+ordered Q geometry and the same sample-law description for
+the realized standard-ring arms. Its CPU claims use the
+native per-limb representation. Grafting already gives
+single-word composite NTT when small factors fit together.
+The compact transport witness uses bit concatenation
+without changing the evaluator's modular basis. A combined
+arithmetic word must be compared as a separate algorithm.
+[Bossuat et al. Table 5.2](https://cic.iacr.org/p/1/4/26/pdf) ·
+[Grafting Appendix A.2.1](https://opencryptology.org/2024/1014/versions/20260428T172000Z.pdf#page=16) ·
+[Batch 048 decision](decisions/batch-048.md)

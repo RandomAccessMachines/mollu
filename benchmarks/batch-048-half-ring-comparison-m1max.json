@@ -1,0 +1,1225 @@
+{
+  "cohort": "half-ring-comparison",
+  "complete_scope": "public quantization through rounded returned logits; excludes setup, hidden check and network",
+  "entropy": "fresh independent symmetric key and masks per block and arm",
+  "fixture_sha256": "b466a96d0d6c71b25a56dfe56b90324d768c94065c32c26b4320609d78a50da1",
+  "go_version": "go1.25.2",
+  "goarch": "arm64",
+  "gogc_environment": "100",
+  "gomaxprocs": 1,
+  "goos": "darwin",
+  "model_sha256": "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab",
+  "observations": [
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 0,
+      "input_scale": 1,
+      "key_block": 0,
+      "observation_loop_alloc_bytes": 30735920,
+      "observation_loop_process_cpu_ns": 51819000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12766792,
+          "first_stage_ns": 5191958,
+          "second_stage_ns": 7438500,
+          "decrypt_decode_release_ns": 397375,
+          "complete_ns": 25794625,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12339917,
+          "first_stage_ns": 5049875,
+          "second_stage_ns": 7205208,
+          "decrypt_decode_release_ns": 375500,
+          "complete_ns": 24970500,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 0,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "bgv-n4096-106-drop",
+      "q": [
+        9007199254429697,
+        9007199254364161
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 11796792,
+      "slots": 512,
+      "t": 147457,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 12968000,
+        "first_stage_ns": 5115291,
+        "second_stage_ns": 7522042,
+        "decrypt_decode_release_ns": 409792,
+        "complete_ns": 26015125,
+        "request_serialized_bytes": 8409984,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 0,
+      "observation_loop_alloc_bytes": 51588312,
+      "observation_loop_process_cpu_ns": 92744000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00006963218881879183,
+          "maximum_output_raw_error": 0.01043331360445089,
+          "layout_encode_encrypt_ns": 20511250,
+          "first_stage_ns": 13247709,
+          "second_stage_ns": 7243625,
+          "decrypt_decode_release_ns": 721958,
+          "complete_ns": 41724542,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.000057452031315546454,
+          "maximum_output_raw_error": 0.0132271094619558,
+          "layout_encode_encrypt_ns": 20182459,
+          "first_stage_ns": 13323208,
+          "second_stage_ns": 7244458,
+          "decrypt_decode_release_ns": 752167,
+          "complete_ns": 41502292,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 1,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1986500,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00005626106794259303,
+        "maximum_output_raw_error": 0.04686884765689579,
+        "layout_encode_encrypt_ns": 20618167,
+        "first_stage_ns": 13263958,
+        "second_stage_ns": 7176334,
+        "decrypt_decode_release_ns": 713708,
+        "complete_ns": 41772167,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 24,
+      "input_scale": 50331648,
+      "key_block": 0,
+      "observation_loop_alloc_bytes": 65999872,
+      "observation_loop_process_cpu_ns": 123901000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00008331443902142991,
+          "maximum_output_raw_error": 0.019327111053954817,
+          "layout_encode_encrypt_ns": 26289917,
+          "first_stage_ns": 14389750,
+          "second_stage_ns": 14800833,
+          "decrypt_decode_release_ns": 1323417,
+          "complete_ns": 56803917,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00007087943920753335,
+          "maximum_output_raw_error": 0.014309071758890896,
+          "layout_encode_encrypt_ns": 26305584,
+          "first_stage_ns": 14251041,
+          "second_stage_ns": 15047334,
+          "decrypt_decode_release_ns": 1315625,
+          "complete_ns": 56919584,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        }
+      ],
+      "order_position": 2,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-120-s25p58-drop-sparse",
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1683792,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00014841689792272303,
+        "maximum_output_raw_error": 0.1628082077121116,
+        "layout_encode_encrypt_ns": 27311875,
+        "first_stage_ns": 14411666,
+        "second_stage_ns": 14825917,
+        "decrypt_decode_release_ns": 1319542,
+        "complete_ns": 57869000,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 0,
+      "observation_loop_alloc_bytes": 46183024,
+      "observation_loop_process_cpu_ns": 88365000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00018609272378533603,
+          "maximum_output_raw_error": 0.03196929618934519,
+          "layout_encode_encrypt_ns": 18857791,
+          "first_stage_ns": 14418625,
+          "second_stage_ns": 7590125,
+          "decrypt_decode_release_ns": 756750,
+          "complete_ns": 41623291,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00015127079085797135,
+          "maximum_output_raw_error": 0.04114285803802886,
+          "layout_encode_encrypt_ns": 19372542,
+          "first_stage_ns": 13526167,
+          "second_stage_ns": 7886208,
+          "decrypt_decode_release_ns": 732542,
+          "complete_ns": 41517459,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 3,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "ci-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2009375,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00021902163915399342,
+        "maximum_output_raw_error": 0.12596663662407082,
+        "layout_encode_encrypt_ns": 19566875,
+        "first_stage_ns": 13693459,
+        "second_stage_ns": 7688916,
+        "decrypt_decode_release_ns": 793709,
+        "complete_ns": 41742959,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 1,
+      "observation_loop_alloc_bytes": 51391352,
+      "observation_loop_process_cpu_ns": 94028000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00005364486326876,
+          "maximum_output_raw_error": 0.012161429128127439,
+          "layout_encode_encrypt_ns": 21577125,
+          "first_stage_ns": 13296917,
+          "second_stage_ns": 7273125,
+          "decrypt_decode_release_ns": 717833,
+          "complete_ns": 42865000,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00005489451324359601,
+          "maximum_output_raw_error": 0.010023512108920109,
+          "layout_encode_encrypt_ns": 20998583,
+          "first_stage_ns": 13545500,
+          "second_stage_ns": 7315667,
+          "decrypt_decode_release_ns": 732875,
+          "complete_ns": 42592625,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 0,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2110875,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.000059261527190714376,
+        "maximum_output_raw_error": 0.05102341623196974,
+        "layout_encode_encrypt_ns": 20953084,
+        "first_stage_ns": 13266833,
+        "second_stage_ns": 7446458,
+        "decrypt_decode_release_ns": 723667,
+        "complete_ns": 42390042,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 1,
+      "observation_loop_alloc_bytes": 46413544,
+      "observation_loop_process_cpu_ns": 88650000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00016052141006461795,
+          "maximum_output_raw_error": 0.04270055923734617,
+          "layout_encode_encrypt_ns": 19385750,
+          "first_stage_ns": 13633833,
+          "second_stage_ns": 7623375,
+          "decrypt_decode_release_ns": 730917,
+          "complete_ns": 41373875,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.0001744020244718314,
+          "maximum_output_raw_error": 0.028138516630860977,
+          "layout_encode_encrypt_ns": 19634166,
+          "first_stage_ns": 13597125,
+          "second_stage_ns": 7571959,
+          "decrypt_decode_release_ns": 743458,
+          "complete_ns": 41546708,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 1,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "ci-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2100750,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00014898646875849408,
+        "maximum_output_raw_error": 0.10827127246011514,
+        "layout_encode_encrypt_ns": 19801000,
+        "first_stage_ns": 13706209,
+        "second_stage_ns": 7523250,
+        "decrypt_decode_release_ns": 730916,
+        "complete_ns": 41761375,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 0,
+      "input_scale": 1,
+      "key_block": 1,
+      "observation_loop_alloc_bytes": 30735920,
+      "observation_loop_process_cpu_ns": 51089000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12477209,
+          "first_stage_ns": 5001208,
+          "second_stage_ns": 7455917,
+          "decrypt_decode_release_ns": 368416,
+          "complete_ns": 25302750,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12041125,
+          "first_stage_ns": 4981041,
+          "second_stage_ns": 7215834,
+          "decrypt_decode_release_ns": 423083,
+          "complete_ns": 24661083,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 2,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "bgv-n4096-106-drop",
+      "q": [
+        9007199254429697,
+        9007199254364161
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 12237584,
+      "slots": 512,
+      "t": 147457,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 13429625,
+        "first_stage_ns": 5051417,
+        "second_stage_ns": 7369208,
+        "decrypt_decode_release_ns": 455000,
+        "complete_ns": 26305250,
+        "request_serialized_bytes": 8409984,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 24,
+      "input_scale": 50331648,
+      "key_block": 1,
+      "observation_loop_alloc_bytes": 65343760,
+      "observation_loop_process_cpu_ns": 125663000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00007503663307396148,
+          "maximum_output_raw_error": 0.02306061730655292,
+          "layout_encode_encrypt_ns": 26638792,
+          "first_stage_ns": 14364125,
+          "second_stage_ns": 15396792,
+          "decrypt_decode_release_ns": 1291125,
+          "complete_ns": 57690834,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00007707548929322172,
+          "maximum_output_raw_error": 0.01658755365898993,
+          "layout_encode_encrypt_ns": 26166167,
+          "first_stage_ns": 15038041,
+          "second_stage_ns": 15237667,
+          "decrypt_decode_release_ns": 1297125,
+          "complete_ns": 57739000,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        }
+      ],
+      "order_position": 3,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-120-s25p58-drop-sparse",
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1697292,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.0001400148912127475,
+        "maximum_output_raw_error": 0.17743593717024828,
+        "layout_encode_encrypt_ns": 26357375,
+        "first_stage_ns": 14272833,
+        "second_stage_ns": 14877375,
+        "decrypt_decode_release_ns": 1316542,
+        "complete_ns": 56824125,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 2,
+      "observation_loop_alloc_bytes": 46250096,
+      "observation_loop_process_cpu_ns": 89983000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00013807274326183006,
+          "maximum_output_raw_error": 0.03545955362460518,
+          "layout_encode_encrypt_ns": 19827000,
+          "first_stage_ns": 13514375,
+          "second_stage_ns": 7727167,
+          "decrypt_decode_release_ns": 758750,
+          "complete_ns": 41827292,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00014689355721930752,
+          "maximum_output_raw_error": 0.02763158309244318,
+          "layout_encode_encrypt_ns": 19645167,
+          "first_stage_ns": 13914458,
+          "second_stage_ns": 7590083,
+          "decrypt_decode_release_ns": 762834,
+          "complete_ns": 41912542,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 0,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "ci-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2014875,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00014516740256453886,
+        "maximum_output_raw_error": 0.19047267932910472,
+        "layout_encode_encrypt_ns": 19184542,
+        "first_stage_ns": 13960041,
+        "second_stage_ns": 7512875,
+        "decrypt_decode_release_ns": 728334,
+        "complete_ns": 41385792,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 24,
+      "input_scale": 50331648,
+      "key_block": 2,
+      "observation_loop_alloc_bytes": 65343776,
+      "observation_loop_process_cpu_ns": 125131000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00008084229693890877,
+          "maximum_output_raw_error": 0.01696298269458326,
+          "layout_encode_encrypt_ns": 26611208,
+          "first_stage_ns": 14371875,
+          "second_stage_ns": 15239625,
+          "decrypt_decode_release_ns": 1443000,
+          "complete_ns": 57665708,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00009128808101216883,
+          "maximum_output_raw_error": 0.01789896919203698,
+          "layout_encode_encrypt_ns": 25941042,
+          "first_stage_ns": 14202375,
+          "second_stage_ns": 14913958,
+          "decrypt_decode_release_ns": 1393833,
+          "complete_ns": 56451208,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        }
+      ],
+      "order_position": 1,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-120-s25p58-drop-sparse",
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2316792,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00012782593262021562,
+        "maximum_output_raw_error": 0.12898965630427162,
+        "layout_encode_encrypt_ns": 27182916,
+        "first_stage_ns": 14318292,
+        "second_stage_ns": 15268708,
+        "decrypt_decode_release_ns": 1357709,
+        "complete_ns": 58127625,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 2,
+      "observation_loop_alloc_bytes": 51259696,
+      "observation_loop_process_cpu_ns": 93792000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00007526075191773127,
+          "maximum_output_raw_error": 0.012306000904413545,
+          "layout_encode_encrypt_ns": 19954666,
+          "first_stage_ns": 13265542,
+          "second_stage_ns": 7297958,
+          "decrypt_decode_release_ns": 719084,
+          "complete_ns": 41237250,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00005451012756963004,
+          "maximum_output_raw_error": 0.010652749740108845,
+          "layout_encode_encrypt_ns": 20477750,
+          "first_stage_ns": 14023208,
+          "second_stage_ns": 7285250,
+          "decrypt_decode_release_ns": 699875,
+          "complete_ns": 42486083,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 2,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1975833,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00006715121286198415,
+        "maximum_output_raw_error": 0.055399038831545365,
+        "layout_encode_encrypt_ns": 19947834,
+        "first_stage_ns": 13276041,
+        "second_stage_ns": 7254125,
+        "decrypt_decode_release_ns": 797500,
+        "complete_ns": 41275500,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 0,
+      "input_scale": 1,
+      "key_block": 2,
+      "observation_loop_alloc_bytes": 30822104,
+      "observation_loop_process_cpu_ns": 51801000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12362917,
+          "first_stage_ns": 5065083,
+          "second_stage_ns": 7590000,
+          "decrypt_decode_release_ns": 371792,
+          "complete_ns": 25389792,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12683000,
+          "first_stage_ns": 4978500,
+          "second_stage_ns": 7382625,
+          "decrypt_decode_release_ns": 367750,
+          "complete_ns": 25411875,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 3,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "bgv-n4096-106-drop",
+      "q": [
+        9007199254429697,
+        9007199254364161
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 10217500,
+      "slots": 512,
+      "t": 147457,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 12583416,
+        "first_stage_ns": 5093917,
+        "second_stage_ns": 7277833,
+        "decrypt_decode_release_ns": 378125,
+        "complete_ns": 25333291,
+        "request_serialized_bytes": 8409984,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 8192,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 24,
+      "input_scale": 50331648,
+      "key_block": 3,
+      "observation_loop_alloc_bytes": 65343760,
+      "observation_loop_process_cpu_ns": 124703000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00007188302064910283,
+          "maximum_output_raw_error": 0.017039320808351265,
+          "layout_encode_encrypt_ns": 26798167,
+          "first_stage_ns": 14394833,
+          "second_stage_ns": 15101958,
+          "decrypt_decode_release_ns": 1353542,
+          "complete_ns": 57648500,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00006998484284084314,
+          "maximum_output_raw_error": 0.020153122907739223,
+          "layout_encode_encrypt_ns": 26080667,
+          "first_stage_ns": 14410041,
+          "second_stage_ns": 14891167,
+          "decrypt_decode_release_ns": 1343625,
+          "complete_ns": 56725500,
+          "request_serialized_bytes": 16798592,
+          "response_serialized_bytes": 3280460
+        }
+      ],
+      "order_position": 0,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-120-s25p58-drop-sparse",
+      "q": [
+        1152921504606748673,
+        1152921504606683137
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1651625,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00012169149090863735,
+        "maximum_output_raw_error": 0.12171168482196311,
+        "layout_encode_encrypt_ns": 26614916,
+        "first_stage_ns": 14470459,
+        "second_stage_ns": 15173000,
+        "decrypt_decode_release_ns": 1308500,
+        "complete_ns": 57566875,
+        "request_serialized_bytes": 16798592,
+        "response_serialized_bytes": 3280460
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 0,
+      "input_ciphertexts": 64,
+      "input_log_scale": 0,
+      "input_scale": 1,
+      "key_block": 3,
+      "observation_loop_alloc_bytes": 30822104,
+      "observation_loop_process_cpu_ns": 51074000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12395667,
+          "first_stage_ns": 4977625,
+          "second_stage_ns": 7360833,
+          "decrypt_decode_release_ns": 372083,
+          "complete_ns": 25106208,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0,
+          "maximum_output_raw_error": 0,
+          "layout_encode_encrypt_ns": 12144167,
+          "first_stage_ns": 5107958,
+          "second_stage_ns": 7273500,
+          "decrypt_decode_release_ns": 472292,
+          "complete_ns": 24997917,
+          "request_serialized_bytes": 8409984,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 1,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "bgv-n4096-106-drop",
+      "q": [
+        9007199254429697,
+        9007199254364161
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 11801459,
+      "slots": 512,
+      "t": 147457,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0,
+        "maximum_output_raw_error": 0,
+        "layout_encode_encrypt_ns": 12898708,
+        "first_stage_ns": 5378125,
+        "second_stage_ns": 7910667,
+        "decrypt_decode_release_ns": 389458,
+        "complete_ns": 26576958,
+        "request_serialized_bytes": 8409984,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 3,
+      "observation_loop_alloc_bytes": 46479080,
+      "observation_loop_process_cpu_ns": 89478000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00014291677221578425,
+          "maximum_output_raw_error": 0.03198214176154579,
+          "layout_encode_encrypt_ns": 19488250,
+          "first_stage_ns": 13509792,
+          "second_stage_ns": 7558667,
+          "decrypt_decode_release_ns": 738500,
+          "complete_ns": 41295209,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00015860925609898383,
+          "maximum_output_raw_error": 0.027853428828166216,
+          "layout_encode_encrypt_ns": 19648583,
+          "first_stage_ns": 13461917,
+          "second_stage_ns": 7627875,
+          "decrypt_decode_release_ns": 789041,
+          "complete_ns": 41527416,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 2,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "ci-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "ConjugateInvariant",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 1998041,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00017075004782185488,
+        "maximum_output_raw_error": 0.13349066719820257,
+        "layout_encode_encrypt_ns": 19390791,
+        "first_stage_ns": 13660334,
+        "second_stage_ns": 7535916,
+        "decrypt_decode_release_ns": 750209,
+        "complete_ns": 41337250,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    },
+    {
+      "accuracy_gate": true,
+      "degree": 4096,
+      "error_sampler": {
+        "Type": "DiscreteGaussian",
+        "Sigma": 3.2,
+        "Bound": 19.2
+      },
+      "evaluation_bank_bytes": 0,
+      "hidden_drop": 1,
+      "input_ciphertexts": 64,
+      "input_log_scale": 22,
+      "input_scale": 348127232,
+      "key_block": 3,
+      "observation_loop_alloc_bytes": 51325200,
+      "observation_loop_process_cpu_ns": 92465000,
+      "observations": [
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00005532219571417617,
+          "maximum_output_raw_error": 0.01291491951943336,
+          "layout_encode_encrypt_ns": 19966416,
+          "first_stage_ns": 13332792,
+          "second_stage_ns": 7391333,
+          "decrypt_decode_release_ns": 708750,
+          "complete_ns": 41399291,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        },
+        {
+          "passed": true,
+          "maximum_hidden_raw_error": 0.00006493499906967623,
+          "maximum_output_raw_error": 0.01171127173615039,
+          "layout_encode_encrypt_ns": 20452125,
+          "first_stage_ns": 13236541,
+          "second_stage_ns": 7363875,
+          "decrypt_decode_release_ns": 732625,
+          "complete_ns": 41785166,
+          "request_serialized_bytes": 12605312,
+          "response_serialized_bytes": 1642060
+        }
+      ],
+      "order_position": 3,
+      "output_ciphertexts": 10,
+      "output_degree": 4,
+      "output_drop": 1,
+      "output_level": 0,
+      "p": [],
+      "profile": "std-n4096-two-drops",
+      "q": [
+        288230376150876161,
+        8273921,
+        33538049
+      ],
+      "queries": 512,
+      "ring_type": "Standard",
+      "secret_sampler": {
+        "Type": "Ternary",
+        "P": 0.6666666666666666
+      },
+      "setup_ns": 2264708,
+      "slots": 512,
+      "t": null,
+      "warmup": {
+        "passed": true,
+        "maximum_hidden_raw_error": 0.00006460944248528506,
+        "maximum_output_raw_error": 0.05339423707087006,
+        "layout_encode_encrypt_ns": 20608750,
+        "first_stage_ns": 13506500,
+        "second_stage_ns": 7503625,
+        "decrypt_decode_release_ns": 743208,
+        "complete_ns": 42362083,
+        "request_serialized_bytes": 12605312,
+        "response_serialized_bytes": 1642060
+      }
+    }
+  ],
+  "online_scope": "both server layers",
+  "schema": "mollu/batch-047/columns/v1",
+  "timing_eligibility": "diagnostic"
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median, quantiles
 
 from experiments.centered_digits import ROOT
+from experiments.rns_joint import is_prime
 
 FRESH_ARMS = (
     "bgv-108-drop-sparse",
@@ -17,12 +18,14 @@ FRESH_ARMS = (
 )
 PREFIX_ARMS = ("bgv-108-drop-sparse", "std-124-prefix-early-sparse", "ci-128-s38-early-sparse")
 EQUAL_ARMS = ("bgv-108-drop-sparse", "std-120-s25p58-drop-sparse", "ci-120-s25p58-drop-sparse")
+HALF_ARMS = ("bgv-n4096-106-drop", "std-n4096-two-drops", "ci-n4096-two-drops", "std-120-s25p58-drop-sparse")
 THREE_ORDERS = ((0, 1, 2), (2, 1, 0), (1, 2, 0), (0, 2, 1))
+FOUR_ORDERS = ((0, 1, 3, 2), (1, 2, 0, 3), (2, 3, 1, 0), (3, 0, 2, 1))
 PROTOCOLS = {
-    "confirmation": (FRESH_ARMS, ((0, 1, 3, 2), (1, 2, 0, 3), (2, 3, 1, 0), (3, 0, 2, 1)),
-                     ((0, 1), (0, 2), (3, 1), (3, 2))),
+    "confirmation": (FRESH_ARMS, FOUR_ORDERS, ((0, 1), (0, 2), (3, 1), (3, 2))),
     "prefix-followup": (PREFIX_ARMS, THREE_ORDERS, ((0, 1), (0, 2))),
     "equal-footprint-followup": (EQUAL_ARMS, THREE_ORDERS, ((0, 1), (0, 2))),
+    "half-ring-comparison": (HALF_ARMS, FOUR_ORDERS, ((0, 1), (0, 2), (0, 3))),
 }
 PROFILE_FIELDS = ("q", "p", "t", "ring_type", "input_scale", "secret_sampler", "error_sampler",
                   "hidden_drop", "output_drop", "output_level", "output_degree", "evaluation_bank_bytes")
@@ -51,16 +54,17 @@ def validate(data):
     for row, (key, pos, name) in zip(data["observations"], positions, strict=True):
         if (row["key_block"], row["order_position"], row["profile"]) != (key, pos, name):
             raise ValueError("observed order differs from the frozen order")
+        degree = 4096 if name in HALF_ARMS[:3] else 8192
         if (row["degree"], row["queries"], row["slots"], row["input_ciphertexts"], row["output_ciphertexts"],
             row["output_degree"], row["evaluation_bank_bytes"]) != (
-                8192, 512, 512, 64, 10, 4, 0
+                degree, 512, 512, 64, 10, 4, 0
         ):
             raise ValueError("incorrect scalar-column geometry")
         want_ring = "ConjugateInvariant" if name.startswith("ci-") else "Standard"
         want_t = 147457 if name.startswith("bgv-") else None
         if row["ring_type"] != want_ring or row["t"] != want_t:
             raise ValueError("incorrect secret ring or plaintext modulus")
-        input_level = 2 if name in PREFIX_ARMS[1:] else 1
+        input_level = 2 if name in PREFIX_ARMS[1:] or name in HALF_ARMS[1:3] else 1
         if row["p"] or len(row["q"]) != input_level + 1 or row["output_level"] != (
             input_level - row["hidden_drop"] - row["output_drop"]
         ):
@@ -99,12 +103,23 @@ def validate(data):
             a[field] != b[field] for field in ("p", "ring_type", "secret_sampler", "error_sampler")
         ):
             raise ValueError("standard CKKS is not an exact same-law prefix extension")
-    else:
+    elif data["cohort"] == "equal-footprint-followup":
         a, b, c = (blocks[name][0] for name in EQUAL_ARMS)
         if b["q"] != c["q"] or min(q.bit_length() for q in b["q"]) != 60 or len(
             {a["output_level"], b["output_level"], c["output_level"]}
         ) != 1 or any(row["input_scale"] != 3 * (1 << 24) for row in (b, c)):
             raise ValueError("equal-footprint comparison changed the declared width or scale")
+    else:
+        a, b, c, d = (blocks[name][0] for name in HALF_ARMS)
+        if (a["q"] != [9007199254429697, 9007199254364161]
+                or b["q"] != [288230376150876161, 8273921, 33538049]
+                or c["q"] != b["q"] or any(row["output_level"] != 0 for row in (a, b, c, d))):
+            raise ValueError("half-ring comparison changed its declared basis")
+        for row in (a, b, c):
+            if (prod(row["q"]) >= 1 << 106
+                    or any(q % (4 * row["degree"]) != 1 or not is_prime(q) for q in row["q"])
+                    or row["secret_sampler"] != d["secret_sampler"] or row["error_sampler"] != d["error_sampler"]):
+                raise ValueError("half-ring prime or sampler check failed")
     return blocks
 
 

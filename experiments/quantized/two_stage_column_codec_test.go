@@ -86,7 +86,7 @@ func (p *columnRootProjection) average(in, out ring.Poly) {
 func newColumnBGVCodec(t *testing.T, profile columnProfile, logN, width int) columnCodec {
 	t.Helper()
 	p, err := bgv.NewParametersFromLiteral(bgv.ParametersLiteral{
-		LogN: logN, LogNthRoot: logN + 2, LogQ: profile.logQ, PlaintextModulus: columnT,
+		LogN: logN, LogNthRoot: logN + 2, LogQ: profile.logQ, Q: profile.q, PlaintextModulus: columnT,
 	})
 	checkSignedCKKSError(t, err)
 	if p.N() != p.RingT().N() {

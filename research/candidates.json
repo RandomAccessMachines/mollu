@@ -2117,7 +2117,9 @@
         "benchmarks/batch-047-columns-comparison.json",
         "benchmarks/batch-047-columns-prefix-followup-m1max.json",
         "benchmarks/batch-047-columns-prefix-comparison.json",
-        "benchmarks/batch-047-columns-equal-footprint-comparison.json"
+        "benchmarks/batch-047-columns-equal-footprint-comparison.json",
+        "benchmarks/batch-048-half-ring-comparison.json",
+        "benchmarks/batch-048-half-ring-transport-check.json"
       ],
       "review": "research/reviews/batch-047-independent.md",
       "status": {
@@ -2125,14 +2127,15 @@
         "two_prime_approximate": "Fresh extrema fail and fixed-scale uniform window refuted",
         "direct_comparison": "The exact-prefix win survives in scope. Wider-prime CKKS ties on bytes and the complete latency target is missed.",
         "uniform_precision": "108-bit profile open",
-        "novelty": "Provisional"
+        "novelty": "Provisional",
+        "half_degree": "Both same-degree CKKS controls pass and BGV improves diagnostic CPU time and native wire. Exact projection shows a compact CKKS transport could tie wire."
       },
       "outcome": {
         "class": "B",
         "scope": "Sparse key-free execution with a narrower arithmetic modulus and an exact-prefix comparison. The strongest equal-footprint controls defeat a general deployment win."
       },
-      "decision": "Keep sparse BGV exactness and the conditional contrast. Pursue actual footprint reduction by halving the ring degree in both schemes.",
-      "next": "Test degree 4096 at the same payload and use an early-drop CKKS control under its modulus screen."
+      "decision": "Keep the reduced-ring CPU and native-wire advantage under the sampled model contract. Challenge the result with shared compact transport.",
+      "next": "Implement and time compact residue transport for the strongest same-degree CKKS and BGV paths before claiming a transport advantage."
     }
   ],
   "batches": [
@@ -2182,6 +2185,7 @@
     "044",
     "045",
     "046",
-    "047"
+    "047",
+    "048"
   ]
 }

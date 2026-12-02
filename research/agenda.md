@@ -23,13 +23,17 @@ passing three-prime CKKS controls at 512 queries. A stronger
 two-prime CKKS choice ties on bytes and reduces BGV's
 complete latency gain below 5%. [Batch 047](decisions/batch-047.md)
 
-Test half-degree execution at the same 512-query payload. Keep
-the two-prime sparse layout and all release gates. Use the
-ordinary dense-ternary modulus ceiling as a screen, and
-search for strong early-drop CKKS controls at the smaller
-degree. Charge actual serialized arrays and both sparse
-client codecs. Compare the realized ordinary security
-profiles before ranking a smaller-ring result.
+At degree 4,096, exact BGV beats the tuned three-prime standard
+and real CKKS controls on complete diagnostic time and native
+wire. The two small CKKS residues fit a single transport word
+and could tie BGV's bytes. [Batch 048](decisions/batch-048.md)
+
+Implement shared compact transport at the same degree and
+512-query contract. Measure packing, serialization, upload
+volume and unpacking with the full inference path. Optimize
+both schemes under the same canonical format. Treat a switch
+to CRT-combined arithmetic as a separate intervention after
+the transport comparison.
 [Continuation](continuation.md)
 
 ## Discovery tracks

@@ -96,7 +96,7 @@ func (p pipelineProfile) bases() map[string]pipelineBasis {
 
 func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) pipelineManifest {
 	t.Helper()
-	if arm != pipelineNative && arm != pipelineGrouped && arm != pipelineCrossed {
+	if arm != pipelineNative && arm != pipelineGrouped && arm != pipelineCrossed && !isMixedTrace(arm) {
 		t.Fatalf("invalid deployment arm %q", arm)
 	}
 	if arm == pipelineNative {
@@ -131,10 +131,14 @@ func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) p
 	for _, u := range p.plan.galoisUses() {
 		uses[u.GaloisElement] = append(uses[u.GaloisElement], atPipelineLevel(u.Consumer, u.Detail, u.LevelQ, 0))
 	}
-	if arm == pipelineNative {
-		for step, g := range p.gals {
-			uses[g] = append(uses[g], atPipelineLevel("trace", fmt.Sprintf("step_%d", step), one.MaxLevel(), 0))
+	for step, g := range p.gals {
+		if !usesNativeTrace(arm, step) {
+			continue
 		}
+		if isMixedTrace(arm) && (len(uses[g]) == 0 || (one.LogN() == 15 && g != 15873)) {
+			t.Fatal("mixed first step must reuse the full-prefix suffix material")
+		}
+		uses[g] = append(uses[g], atPipelineLevel("trace", fmt.Sprintf("step_%d", step), one.MaxLevel(), 0))
 	}
 	for g, ops := range uses {
 		appendKey(pipelineKey{
@@ -146,6 +150,9 @@ func makePipelineManifest(t testing.TB, p pipelineProfile, arm, layout string) p
 	if arm != pipelineNative {
 		groups := pipelineGroupMembers(p.layout(t, layout))
 		for step, g := range p.gals {
+			if usesNativeTrace(arm, step) {
+				continue
+			}
 			appendKey(pipelineKey{
 				ID: fmt.Sprintf("grouped-%d", g), Kind: pipelineGroupedKind, Basis: pipelineQAllP01, Source: "dense",
 				Target: fmt.Sprintf("sigma_%d^-1(dense)", g), Galois: g, Groups: groups, Rows: len(groups),

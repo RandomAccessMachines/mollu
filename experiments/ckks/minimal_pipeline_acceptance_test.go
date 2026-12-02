@@ -107,11 +107,71 @@ func acceptPipelineReport(r pipelineReport) error {
 				}
 			}
 		}
+		if r.Mode == "mixed-one-p" || r.Mode == "mixed-two-p" {
+			if err := acceptMixedBlock(block, r); err != nil {
+				return fmt.Errorf("draw %d: %w", i, err)
+			}
+		}
 		token := shared["bridge"].SHA256
 		if token == "" || seenBridge[token] {
 			return fmt.Errorf("missing shared bridge or reused independent key draw")
 		}
 		seenBridge[token] = true
+	}
+	return nil
+}
+
+func acceptMixedBlock(b pipelineBlock, r pipelineReport) error {
+	var sharedReturn *pipelineKey
+	var mixed *pipelineWorker
+	var mixedKeys []pipelineKey
+	for i, m := range b.Manifests {
+		if isMixedTrace(m.Arm) {
+			mixed, mixedKeys = &b.Workers[i], m.Keys
+		}
+		if r.Mode == "mixed-two-p" && m.Arm == pipelineNative {
+			continue
+		}
+		for _, key := range m.Keys {
+			if key.Kind != pipelineReturnKind {
+				continue
+			}
+			if sharedReturn != nil && !compatiblePipelineKey(*sharedReturn, key) {
+				return fmt.Errorf("comparison arms do not load the same realized return")
+			}
+			clone := key
+			sharedReturn = &clone
+		}
+	}
+	if mixed == nil || sharedReturn == nil {
+		return fmt.Errorf("missing mixed or common-return deployment")
+	}
+	if b.Draw != 0 {
+		return nil
+	}
+	if len(b.MixedPhase) != 2 {
+		return fmt.Errorf("missing two-cycle mixed phase receipt")
+	}
+	for i, cycle := range b.MixedPhase {
+		actual := mixed.Samples[0].Cycles[i]
+		if cycle.Cycle != i+1 || cycle.Input != actual.Source || cycle.Projection != actual.Output ||
+			!pipelineSHA(cycle.Trace) || len(cycle.Steps) != r.LogN-r.LogSlots-1 {
+			return fmt.Errorf("mixed phase receipt does not match the paired ciphertext chain")
+		}
+		for j, step := range cycle.Steps {
+			kind := pipelineGroupedKind
+			if j == 0 {
+				kind = pipelineNativeKind
+			}
+			if !slices.ContainsFunc(mixedKeys, func(key pipelineKey) bool {
+				return key.ID == step.KeyID && key.Galois == step.Galois && key.Kind == kind &&
+					slices.ContainsFunc(key.Consumes, func(use pipelineUse) bool {
+						return use.Stage == "trace" && use.Detail == fmt.Sprintf("step_%d", j)
+					})
+			}) {
+				return fmt.Errorf("mixed phase step %d lacks the declared material", j)
+			}
+		}
 	}
 	return nil
 }

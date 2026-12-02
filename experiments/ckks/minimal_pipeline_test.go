@@ -18,6 +18,8 @@ const (
 	pipelineNative     = "native"
 	pipelineGrouped    = "grouped"
 	pipelineCrossed    = "one-p-return-grouped-trace"
+	pipelineMixedOne   = "one-p-return-mixed-trace"
+	pipelineMixedTwo   = "two-p-return-mixed-trace"
 	pipelineContiguous = "contiguous"
 	pipelineIndexed    = "indexed"
 )
@@ -61,7 +63,7 @@ func (p pipelineProfile) layout(t testing.TB, which string) []groupedIndices {
 }
 
 func (p pipelineProfile) returnParams(arm string) ckks.Parameters {
-	if arm == pipelineGrouped {
+	if arm == pipelineGrouped || arm == pipelineMixedTwo {
 		return p.two
 	}
 	return p.one.BootstrappingParameters
@@ -76,6 +78,8 @@ type pipelineTrace struct {
 	normalized  *rlwe.Ciphertext
 	inverse     *big.Int
 	limbScratch int64
+	nativeFirst *rlwe.Evaluator
+	firstGalois uint64
 }
 
 func preparePipelineTrace(t testing.TB, p pipelineProfile, banks []prefixKeyBank, layout []groupedIndices) *pipelineTrace {
@@ -89,12 +93,24 @@ func preparePipelineTrace(t testing.TB, p pipelineProfile, banks []prefixKeyBank
 	// The exact switch owns two Q polys and three QP polys. Its digit
 	// views alias them. Three separate ciphertexts own another six Q polys.
 	limbs := 2*q + 3*qp + 6*q
-	return &pipelineTrace{path, out, traceScale(p.two.RingQ(), 1<<p.logSlots), int64(limbs * p.two.N() * 8)}
+	return &pipelineTrace{path: path, normalized: out, inverse: traceScale(p.two.RingQ(), 1<<p.logSlots),
+		limbScratch: int64(limbs * p.two.N() * 8)}
 }
 
 func (trace *pipelineTrace) run(t testing.TB, in *rlwe.Ciphertext) *rlwe.Ciphertext {
 	t.Helper()
-	trace.path.run(t, in, trace.normalized, trace.inverse)
+	if trace.nativeFirst == nil {
+		trace.path.run(t, in, trace.normalized, trace.inverse)
+		return trace.normalized
+	}
+	trace.normalizeMixed(in)
+	q := trace.path.params.RingQ()
+	for step := range len(trace.path.gals) + 1 {
+		rot := trace.mixedRotation(t, step)
+		for j := range trace.normalized.Value {
+			q.Add(trace.normalized.Value[j], rot.Value[j], trace.normalized.Value[j])
+		}
+	}
 	return trace.normalized
 }
 

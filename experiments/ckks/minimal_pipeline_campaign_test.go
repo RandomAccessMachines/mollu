@@ -82,12 +82,13 @@ type pipelineWorker struct {
 }
 
 type pipelineBlock struct {
-	Draw      int                `json:"independent_key_draw"`
-	FixtureNS int64              `json:"secrets_and_low_key_generation_ns"`
-	IssuerNS  int64              `json:"issuer_key_material_preparation_ns"`
-	Manifests []pipelineManifest `json:"manifests_in_execution_order"`
-	Workers   []pipelineWorker   `json:"workers_in_execution_order"`
-	Inputs    []pipelineInput    `json:"inputs_warmup_then_timed"`
+	Draw       int                `json:"independent_key_draw"`
+	FixtureNS  int64              `json:"secrets_and_low_key_generation_ns"`
+	IssuerNS   int64              `json:"issuer_key_material_preparation_ns"`
+	Manifests  []pipelineManifest `json:"manifests_in_execution_order"`
+	Workers    []pipelineWorker   `json:"workers_in_execution_order"`
+	Inputs     []pipelineInput    `json:"inputs_warmup_then_timed"`
+	MixedPhase []mixedCyclePhase  `json:"mixed_phase_outside_timing,omitempty"`
 }
 
 type pipelineReport struct {
@@ -172,13 +173,11 @@ func TestMinimalPipelineWorker(t *testing.T) {
 	}
 
 	start = time.Now()
-	suffix, err := p.plan.bind(keys.native)
-	r := p.returnParams(manifest.Arm)
-	evaluator := minimalPipeline{must(t, suffix, err), keys.low, newSparseReturnKernel(r, p.scale()), keys.aggregate, nil, p.logSlots}
+	evaluator := bindPipelineEvaluator(t, p, manifest, keys)
+	r := evaluator.kernel.params
 	w.ReturnScratch = evaluator.kernel.scratchBytes
 	w.ReturnOutput = int64(r.N() * r.QCount() * 16)
-	if manifest.Arm != pipelineNative {
-		evaluator.trace = preparePipelineTrace(t, p, keys.trace, p.layout(t, manifest.Layout))
+	if evaluator.trace != nil {
 		w.GroupedScratch = evaluator.trace.limbScratch
 	}
 	w.BindNS = time.Since(start).Nanoseconds()
@@ -350,10 +349,29 @@ func runPipelineBlock(t *testing.T, dir string, p pipelineProfile, mode, layout 
 		}
 	}
 
+	if draw == 0 && (mode == "mixed-one-p" || mode == "mixed-two-p") {
+		for k, worker := range b.Workers {
+			if isMixedTrace(worker.Arm) && worker.Failure == "" && len(worker.Samples) > 0 {
+				first := worker.Samples[0]
+				if len(first.Cycles) == 2 && first.Cycles[0].Failure == "" && first.Cycles[1].Failure == "" {
+					b.MixedPhase = inspectMixedPipeline(t, p, dir, b.Manifests[k], fixture, first)
+				}
+			}
+		}
+	}
+
 	return b
 }
 
 func pipelineOrder(mode string, draw int) []string {
+	if mode == "mixed-one-p" || mode == "mixed-two-p" {
+		arms := [3]string{pipelineNative, pipelineCrossed, pipelineMixedOne}
+		if mode == "mixed-two-p" {
+			arms[1], arms[2] = pipelineGrouped, pipelineMixedTwo
+		}
+		order := [4][3]int{{0, 1, 2}, {2, 1, 0}, {1, 2, 0}, {0, 2, 1}}[draw]
+		return []string{arms[order[0]], arms[order[1]], arms[order[2]]}
+	}
 	candidate := pipelineGrouped
 	if mode == "crossed" {
 		candidate = pipelineCrossed
@@ -366,7 +384,7 @@ func pipelineOrder(mode string, draw int) []string {
 }
 
 func pipelineFixtureID(mode string, draw, input int) int {
-	start := map[string]int{"small": 1000, "pilot": 1500, "confirmation": 1600, "crossed": 1700}[mode]
+	start := map[string]int{"small": 1000, "pilot": 1500, "confirmation": 1600, "crossed": 1700, "mixed-one-p": 1800, "mixed-two-p": 1900}[mode]
 	return start + 10*draw + input
 }
 
@@ -388,6 +406,9 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 		GoVersion:    runtime.Version(), GoOS: runtime.GOOS, GoArch: runtime.GOARCH, Threads: runtime.GOMAXPROCS(0),
 		MemLimit: os.Getenv("GOMEMLIMIT"), ExpectedDraws: blocks, ExpectedPairs: inputs,
 		Execution: execution,
+	}
+	if mode == "mixed-one-p" || mode == "mixed-two-p" {
+		report.Schedule = "ABC, CBA, BCA, ACB by key draw, then one warmup and fixed timed input order"
 	}
 	if reportPath != "" {
 		defer func() {
@@ -428,12 +449,12 @@ func TestMinimalPipelineCampaign(t *testing.T) {
 	draws := 1
 	switch mode {
 	case "pilot":
-	case "confirmation":
+	case "confirmation", "mixed-one-p", "mixed-two-p":
 		draws = 4
 	case "crossed":
 		draws = 2
 	default:
-		t.Fatal("select an explicit pilot, confirmation, or crossed campaign")
+		t.Fatal("select an explicit pilot, confirmation, crossed, or mixed campaign")
 	}
 	runMinimalPipelineCampaign(t, 15, 7, mode, layout, draws, 2, path)
 }

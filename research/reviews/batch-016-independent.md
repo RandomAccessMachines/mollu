@@ -182,3 +182,38 @@ python3 experiments/replay_batch015_review.py \
   --small-mixed benchmarks/batch-016-mixed-seven-step-small-m1-max.json \
   | diff - benchmarks/batch-016-independent-receipts.json
 ~~~
+
+## Eligible frozen confirmation
+
+I audited run `c4460f2c-923a-4628-b921-ee1a5d95130d` against the
+actual expected manifest, process log, bytes of the campaign and
+observer's recorded child launch. The clean source is `94d72b35`,
+which precedes the mixed kernel. Its executable digest starts
+`fda0a88e`. The runner PID and parent PID match the observer's
+Popen receipt. The 16 worker samples bind to the same execution
+and lie inside its recorded interval. The process monitor observed
+137 snapshots, a maximum 2.119 s interval between check starts and
+277.002 s from launch to exit. The cooperative receipt covered the
+execution, and the monitor recorded zero competitors. The process
+check supplies sampled evidence within the reservation.
+[Launch manifest](../../benchmarks/batch-016-frozen-confirmation/expected.json) · [Observer](../../benchmarks/batch-016-frozen-confirmation/observer.json) · [Process log](../../benchmarks/batch-016-frozen-confirmation/process.log) · [Campaign](../../benchmarks/batch-016-frozen-confirmation/campaign.json)
+
+I recomputed the ratios from integer nanoseconds. The median paired
+ratio is 0.9626914741, a 3.731% saving, and the median paired
+difference is −311.864 ms. Per-key paired medians are 0.963262,
+0.962691, 0.962085 and 0.960620. The grouped arm is faster in all
+eight paired observations. The observed speedup misses the frozen
+5% target and closes the confirmation. Trace contributes a median
+paired stage change of −369.665 ms, while coefficient-to-slot
+adds +31.647 ms and the different aggregate return adds +7.260 ms.
+Stage medians describe stage deltas. The whole-workload result is
+calculated from the two-cycle sample totals.
+
+The one-P native and two-P grouped coefficient receipts are 3,988
+and 4,001.5 MiB. Their post-load heaps are about 4,200.29 and
+4,223.30 MiB, with peak RSS about 5,270.27 and 5,333.73 MiB.
+These distinguish actual key arrays from heap and process memory.
+The grouped path misses the memory target. All chained outputs
+pass the common metadata and precision contract, with maximum
+complex error (1.042\times10^{-6}). The historical diagnostic
+windows remain separate from this result. [Eligible replay and dispersion](../../benchmarks/batch-016-frozen-confirmation/review.json)

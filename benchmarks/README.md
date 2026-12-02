@@ -73,3 +73,9 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Controlled Trace confirmation](batch-014-trace-confirmation-m1-max.json) uses three fresh same-input A/B/C/D/E blocks. [Independent replay](batch-014-trace-review-summary.json) covers residual norms, exact digit products, timing order and the scratch accounting. [Boundary probes](batch-014-trace-native-boundaries.json) establish crafted native/exact differences.
 - [One-row return against lazy accumulation](batch-014-sparse-return-lazy-baseline.json) records 16 paired return inputs in isolated processes. [Paired statistics](batch-014-sparse-return-lazy-summary.json) separate loaded keys, allocations, RSS and phase error.
 - [Stage planner](batch-014-trace-planning.json), [uniform and staged projection sample](batch-014-trace-plans-m1-max.json), [shared-score replays](batch-014-shared-score-m1-max.json) and [exact key transcript](batch-014-trace-transcript.json) record the bounded supporting experiments. [Reproduction commands](../research/decisions/batch-014.md)
+
+## Batch 015
+
+- [Layout pilot](batch-015-layout-pilot-m1-max.json) forks the same pre-Trace ciphertext on each draw. The indexed layout advances by the frozen tie rule. [Pipeline pilot](batch-015-pipeline-pilot-m1-max.json) sets the confirmation budget.
+- [First full campaign](batch-015-pipeline-overlap-m1-max.json) and [second full campaign](batch-015-pipeline-build-overlap-m1-max.json) passed the chained ciphertext gates. Both have overlapping CPU activity. Their timings are diagnostic. [Overlap record](batch-015-overlap-evidence.txt) · [Second window](batch-015-build-overlap-window.json) · [Aborted attempt](batch-015-aborted-window.json)
+- [Independent replay](batch-015-pipeline-diagnostic-review.json) verifies manifest closure, exact products, order, the two output gates and timing summaries. [Decision and commands](../research/decisions/batch-015.md)

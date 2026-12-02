@@ -386,7 +386,12 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 }
 
 func TestMinimalPipelineSmall(t *testing.T) {
-	runMinimalPipelineCampaign(t, 8, 5, "small", pipelineIndexed, 1, 1, "")
+	t.Run("asymmetric_return", func(t *testing.T) {
+		runMinimalPipelineCampaign(t, 8, 5, "small", pipelineIndexed, 1, 1, "")
+	})
+	t.Run("shared_one_prime_return", func(t *testing.T) {
+		runMinimalPipelineCampaign(t, 8, 5, "crossed", pipelineIndexed, 1, 1, "")
+	})
 }
 
 func TestMinimalPipelineCampaign(t *testing.T) {

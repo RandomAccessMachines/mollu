@@ -66,5 +66,10 @@ python3 experiments/sparse_return_analysis.py benchmarks/batch-014-sparse-return
   | diff - benchmarks/batch-014-sparse-return-lazy-summary.json
 python3 -m experiments.trace_transcript | diff - benchmarks/batch-014-trace-transcript.json
 lake env lean experiments/ReferenceSparseReturnLowering.lean
+python3 experiments/replay_batch015_review.py --geometry \
+  --layout benchmarks/batch-015-layout-pilot-m1-max.json \
+  --diagnostic benchmarks/batch-015-pipeline-overlap-m1-max.json \
+  --diagnostic benchmarks/batch-015-pipeline-build-overlap-m1-max.json \
+  | diff - benchmarks/batch-015-pipeline-diagnostic-review.json
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)

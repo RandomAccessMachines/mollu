@@ -39,6 +39,17 @@ The balanced two-35 switch replay gave a median indexed-to-contiguous latency ra
 
 Controlled Trace on the same pre-Trace ciphertext reproduces identical native and exact nine-row failures, with smaller-digit exact paths passing on every full-ring draw. Fixed 14-row Trace reduced median paired latency by 14.45% against exact singleton at the same basis. One resident return row reduced isolated online latency by 28.08% against optimized lazy accumulation and preserved every matched output. The stage-dependent model yields conditional coefficient tradeoffs, while the best uniform sample already meets the complex projection contract at lower work. [Results and commands](research/decisions/batch-014.md) · [Independent review](research/reviews/batch-014-independent.md)
 
+## Batch 015
+
+Both minimal refresh workers carry their actual encrypted output into
+a second refresh and projection, loading one aggregate return row
+each. The suffix still requires one native Trace key, which makes the
+grouped full-prefix bank 13.5 MiB larger. Two complete encrypted
+campaigns pass the output contract. CPU overlap leaves their
+performance evidence diagnostic. Lean checks exact integer lowering
+under the stated accumulator and remainder assumptions.
+[Results and commands](research/decisions/batch-015.md) · [Independent review](research/reviews/batch-015-independent.md)
+
 ## Run locally
 
 Use Elan, Git, Python 3.10 or newer and Go 1.25.2. The pinned Lean version and Mathlib revisions are loaded by Lake. The mathematical library and exact runner use Lean and Mathlib. The encrypted comparison is a separate pinned Go module.

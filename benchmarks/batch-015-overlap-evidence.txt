@@ -1,0 +1,26 @@
+Batch 015 initial confirmation attempt at 5e477b65fdaf2046b27feca81e8e19a42e4f8131
+The runner emitted the accepted arithmetic and completeness record
+batch-015-pipeline-overlap-m1-max.json at 08:56:19 KST, 2026-12-02.
+CKKS wall time was 279.99 s.
+
+The independent reviewer and root observed another CPU test at 08:56:27 KST.
+Foreign parent PID 73430 began at 08:54:47 KST.
+Foreign child PID 73532 began at 08:54:48 KST, used about 99.5% CPU
+and had 10,553,632 KiB resident at the recorded ps audit point.
+The unrelated Prune FHE run was:
+go test -v ./models/calibration -run ^TestExternalCheckpointSessionFeedback$ -count=1 -timeout=15m
+It finished normally after 192.02 s. Root allowed it to complete.
+The overlapping CKKS observations are diagnostic only. The run does not
+meet the frozen exclusive CPU window. Repeat the same protocol with fresh
+key draws and monitor for competing build and test processes.
+
+The next complete confirmation at the same source recorded an unrelated
+Go build at 09:02:32 KST. Its arithmetic gates passed and its reserved
+timing window failed. The observer and its raw results are preserved.
+
+Root terminated its own third confirmation run after independent audit
+identified the separate Prune Sage estimator (PID 80372, started 09:02:49,
+about one CPU) during the window. The monitor had also seen a foreign
+calibration.test process. No other process was interrupted. This aborted
+run supplies no complete benchmark artifact. The observer was extended
+to detect CPU-intensive Sage and Python processes before retrying.

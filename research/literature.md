@@ -61,3 +61,27 @@ FPTQuant gives the directly overlapping pre-RoPE query/key and value/output tran
   in prepared RNS workers and traces native versus exact wide digits on
   the same ciphertext. KLSS and shared-prefix/auxiliary-selection
   remain grouping prior art. [Sparse encapsulation](https://eprint.iacr.org/2022/024) · [Poulpy](https://www.poulpy.dev/docs/bootstrapping/#sparse-secret-encapsulation) · [Fused CoeffsToSlots](https://eprint.iacr.org/2025/1403) · [Grouping literature](literature/rns-joint-planning.md) · [Controlled Trace](constructions/controlled-trace.md)
+
+## Batch 015 deployment comparison
+
+- Sparse-secret encapsulation supplies the two bridge directions.
+  Poulpy already issues a width-restricted one-row return. Mollu's
+  compact row here is the deterministic sum of realized fixed-prefix
+  rows in its RNS representation. Its folded error law differs from
+  individually issued fresh one-row keys.
+  [Bossuat et al.](https://eprint.iacr.org/2022/024) ·
+  [Poulpy](https://www.poulpy.dev/docs/bootstrapping/#sparse-secret-encapsulation)
+- KLSS §4.1 already permits arbitrary unequal digits and changes the
+  decomposition arithmetic. Its stock timing and parameter choices
+  are outside this comparison. The Batch 015 scope is measured exact
+  grouped Trace with a complete same-contract native pipeline and
+  honest accounting for a required native key shared by the suffix.
+  [KLSS](https://eprint.iacr.org/2023/413) ·
+  [Minimal deployment](constructions/minimal-refresh-pipeline.md)
+- Level-aware switching makes key coverage depend on actual consumers
+  and is a direct baseline for future prefix capping. The minimal
+  manifests maintain full native levels in both arms. They identify
+  the retained native Trace/suffix overlap and its precise active
+  levels for a separate consumer-based intervention.
+  [Hwang, Seo and Song](https://eprint.iacr.org/2023/1328) ·
+  [Dependency manifest](../experiments/ckks/minimal_pipeline_keys_test.go)

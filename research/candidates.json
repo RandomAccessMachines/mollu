@@ -789,7 +789,8 @@
         "research/rejected/batches-007-009.md",
         "research/constructions/cross-basis-normalization.md",
         "research/literature/bridge-and-decomposition.md",
-        "research/constructions/controlled-trace.md"
+        "research/constructions/controlled-trace.md",
+        "research/constructions/minimal-refresh-pipeline.md"
       ],
       "implementation": [
         "experiments/rns_partitions.py",
@@ -809,7 +810,10 @@
         "experiments/ckks/controlled_trace_test.go",
         "experiments/ckks/trace_boundary_review_test.go",
         "experiments/trace_planning.py",
-        "experiments/ckks/trace_plan_sample_test.go"
+        "experiments/ckks/trace_plan_sample_test.go",
+        "experiments/ckks/minimal_pipeline_campaign_test.go",
+        "experiments/ckks/minimal_suffix_test.go",
+        "experiments/replay_batch015_review.py"
       ],
       "benchmarks": [
         "benchmarks/batch-005-rns-partitions.json",
@@ -836,9 +840,11 @@
         "benchmarks/batch-014-trace-native-boundaries.json",
         "benchmarks/batch-014-trace-planning.json",
         "benchmarks/batch-014-trace-plans-m1-max.json",
-        "benchmarks/batch-014-trace-transcript.json"
+        "benchmarks/batch-014-trace-transcript.json",
+        "benchmarks/batch-015-layout-pilot-m1-max.json",
+        "benchmarks/batch-015-pipeline-diagnostic-review.json"
       ],
-      "review": "research/reviews/batch-014-independent.md",
+      "review": "research/reviews/batch-015-independent.md",
       "status": {
         "fixed_order_endpoint_bound": "formally proved",
         "crt_phase_model": "tested",
@@ -871,10 +877,13 @@
         "same_basis_grouped_trace_timing": "confirmed over three fresh key draws",
         "strict_centering_and_lowered_phase": "formally proved",
         "stage_dependent_application_advantage": "superseded by strongest sampled uniform",
-        "uniform_complex_certificate": "unresolved"
+        "uniform_complex_certificate": "unresolved",
+        "minimal_two_cycle_manifests_and_precision": "tested",
+        "full_prefix_loaded_key_reduction": "refuted for the frozen dependency closure and product cap",
+        "exclusive_two_cycle_latency_confirmation": "blocked by concurrent host workloads"
       },
-      "decision": "Fixed grouped Trace survives the sampled gate and timing against exact singleton. Use the strongest uniform layout for the next test. Stage-dependent choices remain a conditional public coefficient model.",
-      "next": "Build minimal full-pipeline workers with one resident return row in both arms, one-P versus grouped Trace with one-P suffix. Freeze full accuracy, runtime and memory gates.",
+      "decision": "Keep fixed grouped Trace as an experimental path. Both prepared two-cycle pipelines pass sampled gates. The grouped full-prefix bank is larger, and the observed timings remain diagnostic pending isolation.",
+      "next": "Complete the frozen exclusive four-draw comparison. Then test reusing the retained native Galois key for the first Trace step to eliminate its grouped counterpart.",
       "outcome": {
         "class": "D with formal cost analysis",
         "scope": "Verified Pareto primitives and CPU gains against matched exact kernels, using known RNS representations."
@@ -1088,13 +1097,16 @@
       "specification": "research/batches/014-one-row-return-spec.md",
       "manuscript": "research/constructions/sparse-return-deployment.md",
       "formal": [
-        "Mollu/TraceExact.lean"
+        "Mollu/TraceExact.lean",
+        "Mollu/SparseReturnLowering.lean"
       ],
       "theorems": [
-        "Mollu.TraceExact.lower_phase"
+        "Mollu.TraceExact.lower_phase",
+        "Mollu.SparseReturnLowering.lower_integer_phase"
       ],
       "assumptions": [
         "ALG-14",
+        "ALG-15",
         "SEC-07"
       ],
       "expected_correctness": "Fixed-prefix pre-lowering and lowered output equality under identical rows for the aggregate. Fresh row uses the explicit centered rounding residual.",
@@ -1112,24 +1124,30 @@
       "implementation": [
         "experiments/ckks/sparse_return_test.go",
         "experiments/ckks/sparse_return_campaign_test.go",
-        "experiments/sparse_return_analysis.py"
+        "experiments/sparse_return_analysis.py",
+        "experiments/ReferenceSparseReturnLowering.lean",
+        "experiments/ckks/minimal_pipeline_test.go",
+        "experiments/ckks/minimal_pipeline_keys_test.go"
       ],
       "benchmarks": [
         "benchmarks/batch-014-sparse-return-deployment.json",
         "benchmarks/batch-014-sparse-return-lazy-baseline.json",
         "benchmarks/batch-014-sparse-return-lazy-summary.json",
-        "benchmarks/batch-014-trace-transcript.json"
+        "benchmarks/batch-014-trace-transcript.json",
+        "benchmarks/batch-015-pipeline-diagnostic-review.json"
       ],
-      "review": "research/reviews/batch-014-independent.md",
+      "review": "research/reviews/batch-015-independent.md",
       "status": {
         "exact_aggregate": "validated",
         "matched_lazy_return_timing": "confirmed",
         "isolated_deployment_residency": "measured",
         "fresh_precision_gain": "inconclusive",
-        "joint_security": "unresolved"
+        "joint_security": "unresolved",
+        "integer_phase_lowering": "formally proved",
+        "prepared_full_pipeline_correspondence": "tested"
       },
       "decision": "Keep aggregate-only deployment. Keep fresh issuance opt-in for cheaper issuance, with no inferred output precision improvement.",
-      "next": "Measure the aggregate in both minimal full pipelines and account for all other key residency."
+      "next": "Keep the single-row return in both pipeline comparators and isolate the crossed one-P return. Preserve aggregate-only issuance and analyze its joint error law independently."
     }
   ],
   "batches": [
@@ -1146,6 +1164,7 @@
     "011",
     "012",
     "013",
-    "014"
+    "014",
+    "015"
   ]
 }

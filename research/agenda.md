@@ -1,21 +1,23 @@
 # Next bounded research batches
 
-Batch 014 isolates the asymmetric Trace failure, confirms fixed grouped
-Trace in the two-cycle hybrid and measures a one-row prepared return
-against optimized lazy accumulation.
-[Decisions and commands](decisions/batch-014.md) · [Continuation](continuation.md)
+Batch 015 runs and verifies the two-cycle compact-return deployment
+at 128 complex slots. Independent inspection confirms the layout
+choice and key dependency accounting. Retain the time observations
+as diagnostic while the exclusive CPU gate remains open.
+[Decision record](decisions/batch-015.md) · [Continuation](continuation.md)
 
 ## Highest-value discriminating experiment
 
-Use separately loaded minimal full pipelines. Match both arms on a
-single resident aggregate return row, 128 slots, level 2 at scale 2³¹,
-and a two-cycle complex projection. Compare exact fixed group Trace
-with the strongest uniform layout against optimized one-P Trace and
-suffix. Remove unused return and duplicated or inactive Trace material
-from the suffix constructor without changing the checked arithmetic.
-Record the full transcript and benchmark separate scopes for issuance,
-loaded residency, online evaluation and application errors.
-[Return baseline](constructions/sparse-return-deployment.md) · [Trace controls](constructions/controlled-trace.md)
+Repeat the frozen four-block confirmation in an exclusive monitored
+window. Preserve the two-cycle projection, one resident return row,
+indexed layout, paired inputs and independent draws. This will
+decide whether the diagnostic time reduction meets the frozen 5%
+threshold. The full-prefix storage result already has an exact
+explanation. Once the original comparison qualifies, use the shared
+native +128 Galois key for the first Trace step and exact grouped
+switching for the six remaining steps to test a real key-set
+advantage. Gate any consumer-specific prefix trimming separately.
+[Protocol](batches/015-full-pipeline.md) · [Storage restriction](constructions/minimal-refresh-pipeline.md#full-prefix-key-storage-restriction)
 
 ## Discovery tracks
 

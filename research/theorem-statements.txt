@@ -287,6 +287,13 @@ Mollu.SharedScore.contrast_decision (s t observedS observedT : ℂ) (es et : ℝ
       (Mollu.SharedScore.contrast observedS observedT < -(es + et) → Mollu.SharedScore.contrast s t < 0)
 Mollu.SharedScore.square_error_envelope (x dx k r : ℂ) (X e K R : ℝ) (hx : ‖x‖ ≤ X) (hdx : ‖dx‖ ≤ e) (hk : ‖k‖ ≤ K)
   (hr : ‖r‖ ≤ R) : ‖(x + dx) ^ 2 + k + r - x ^ 2‖ ≤ 2 * X * e + e ^ 2 + K + R
+Mollu.SparseReturnLowering.lower_integer_phase {n : ℕ} (P Q : ℤ) (u₀ u₁ ρ₀ ρ₁ s v e : Fin n → ℤ) (Pnonzero : P ≠ 0)
+  (phase : ∀ (k : Fin n), P * Q ∣ u₀ k + Mollu.SparseReturnLowering.productCoeff u₁ s k - (P * v k + e k))
+  (remainder₀ : ∀ (k : Fin n), P ∣ u₀ k - ρ₀ k) (remainder₁ : ∀ (k : Fin n), P ∣ u₁ k - ρ₁ k) (k : Fin n) :
+  P ∣ e k - ρ₀ k - Mollu.SparseReturnLowering.productCoeff ρ₁ s k ∧
+    Q ∣
+      (u₀ k - ρ₀ k) / P + Mollu.SparseReturnLowering.productCoeff (fun (j : Fin n) => (u₁ j - ρ₁ j) / P) s k -
+        (v k + (e k - ρ₀ k - Mollu.SparseReturnLowering.productCoeff ρ₁ s k) / P)
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k

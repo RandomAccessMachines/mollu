@@ -37,45 +37,48 @@ type pipelineJob struct {
 }
 
 type pipelineCycleRecord struct {
-	Source   string            `json:"pre_drop_input_sha256"`
-	Output   string            `json:"projected_output_sha256"`
-	Stages   []pipelineStage   `json:"stages"`
-	Accuracy *pipelineAccuracy `json:"accuracy,omitempty"`
-	Failure  string            `json:"failure,omitempty"`
+	Source           string            `json:"pre_drop_input_sha256"`
+	Output           string            `json:"projected_output_sha256"`
+	Stages           []pipelineStage   `json:"stages"`
+	Accuracy         *pipelineAccuracy `json:"accuracy,omitempty"`
+	Failure          string            `json:"failure,omitempty"`
+	NumericalFailure bool              `json:"numerical_failure,omitempty"`
 }
 
 type pipelineSample struct {
-	Input    pipelineInput         `json:"input"`
-	OnlineNS int64                 `json:"two_cycle_online_ns"`
-	Alloc    uint64                `json:"heap_allocated_bytes"`
-	Mallocs  uint64                `json:"allocation_count"`
-	GCs      uint32                `json:"gc_cycles"`
-	GCPause  uint64                `json:"gc_pause_ns"`
-	Cycles   []pipelineCycleRecord `json:"cycles"`
+	Input     pipelineInput            `json:"input"`
+	OnlineNS  int64                    `json:"two_cycle_online_ns"`
+	Alloc     uint64                   `json:"heap_allocated_bytes"`
+	Mallocs   uint64                   `json:"allocation_count"`
+	GCs       uint32                   `json:"gc_cycles"`
+	GCPause   uint64                   `json:"gc_pause_ns"`
+	Cycles    []pipelineCycleRecord    `json:"cycles"`
+	Execution *pipelineSampleExecution `json:"execution,omitempty"`
 }
 
 type pipelineWorker struct {
-	PID              int              `json:"pid"`
-	Arm              string           `json:"arm"`
-	LoadedIDs        []string         `json:"loaded_key_ids"`
-	LoadedCoeff      int64            `json:"loaded_key_coefficient_bytes"`
-	LoadedSerialized int64            `json:"loaded_key_serialized_bytes"`
-	PublicSetupNS    int64            `json:"public_plan_preparation_ns"`
-	KeyLoadNS        int64            `json:"key_loading_and_validation_ns"`
-	BindNS           int64            `json:"bind_and_explicit_scratch_preparation_ns"`
-	InputLoadNS      int64            `json:"input_loading_and_validation_ns"`
-	PlanHeap         uint64           `json:"post_gc_heap_before_key_load_bytes"`
-	LoadedHeap       uint64           `json:"post_gc_heap_after_key_load_bytes"`
-	PreparedHeap     uint64           `json:"post_gc_heap_after_binding_and_input_load_bytes"`
-	WarmHeap         uint64           `json:"post_gc_heap_after_warmup_bytes"`
-	ReturnScratch    int64            `json:"return_scratch_coefficient_bytes"`
-	GroupedScratch   int64            `json:"grouped_trace_scratch_coefficient_bytes"`
-	ReturnOutput     int64            `json:"return_output_buffer_bytes"`
-	Warmups          int              `json:"completed_two_cycle_warmups"`
-	WarmupInput      pipelineInput    `json:"warmup_input"`
-	RSS              int64            `json:"peak_process_rss_through_online_bytes"`
-	Samples          []pipelineSample `json:"samples"`
-	Failure          string           `json:"worker_failure,omitempty"`
+	PID                    int              `json:"pid"`
+	Arm                    string           `json:"arm"`
+	LoadedIDs              []string         `json:"loaded_key_ids"`
+	LoadedCoeff            int64            `json:"loaded_key_coefficient_bytes"`
+	LoadedSerialized       int64            `json:"loaded_key_serialized_bytes"`
+	PublicSetupNS          int64            `json:"public_plan_preparation_ns"`
+	KeyLoadNS              int64            `json:"key_loading_and_validation_ns"`
+	BindNS                 int64            `json:"bind_and_explicit_scratch_preparation_ns"`
+	InputLoadNS            int64            `json:"input_loading_and_validation_ns"`
+	PlanHeap               uint64           `json:"post_gc_heap_before_key_load_bytes"`
+	LoadedHeap             uint64           `json:"post_gc_heap_after_key_load_bytes"`
+	PreparedHeap           uint64           `json:"post_gc_heap_after_binding_and_input_load_bytes"`
+	WarmHeap               uint64           `json:"post_gc_heap_after_warmup_bytes"`
+	ReturnScratch          int64            `json:"return_scratch_coefficient_bytes"`
+	GroupedScratch         int64            `json:"grouped_trace_scratch_coefficient_bytes"`
+	ReturnOutput           int64            `json:"return_output_buffer_bytes"`
+	Warmups                int              `json:"completed_two_cycle_warmups"`
+	WarmupInput            pipelineInput    `json:"warmup_input"`
+	RSS                    int64            `json:"peak_process_rss_through_online_bytes"`
+	Samples                []pipelineSample `json:"samples"`
+	Failure                string           `json:"worker_failure,omitempty"`
+	WarmupNumericalFailure string           `json:"warmup_numerical_failure,omitempty"`
 }
 
 type pipelineBlock struct {
@@ -88,27 +91,31 @@ type pipelineBlock struct {
 }
 
 type pipelineReport struct {
-	Mode          string                   `json:"mode"`
-	Revision      string                   `json:"compiled_source_revision"`
-	Layout        string                   `json:"grouped_trace_layout"`
-	LogN          int                      `json:"log_n"`
-	LogSlots      int                      `json:"log_slots"`
-	Bases         map[string]pipelineBasis `json:"exact_bases"`
-	DenseWeight   int                      `json:"dense_ternary_weight"`
-	SparseWeight  int                      `json:"sparse_ternary_weight"`
-	ErrorSampler  ring.DiscreteGaussian    `json:"row_error_sampler"`
-	Randomness    string                   `json:"randomness"`
-	Fixtures      string                   `json:"public_fixture_rule"`
-	Schedule      string                   `json:"process_schedule"`
-	GoVersion     string                   `json:"go_version"`
-	GoOS          string                   `json:"goos"`
-	GoArch        string                   `json:"goarch"`
-	Threads       int                      `json:"gomaxprocs"`
-	MemLimit      string                   `json:"gomemlimit"`
-	ExpectedDraws int                      `json:"required_independent_draws"`
-	ExpectedPairs int                      `json:"required_timed_inputs_per_draw"`
-	Blocks        []pipelineBlock          `json:"key_blocks"`
-	Complete      bool                     `json:"accepted"`
+	Mode              string                   `json:"mode"`
+	Revision          string                   `json:"compiled_source_revision"`
+	Layout            string                   `json:"grouped_trace_layout"`
+	LogN              int                      `json:"log_n"`
+	LogSlots          int                      `json:"log_slots"`
+	Bases             map[string]pipelineBasis `json:"exact_bases"`
+	DenseWeight       int                      `json:"dense_ternary_weight"`
+	SparseWeight      int                      `json:"sparse_ternary_weight"`
+	ErrorSampler      ring.DiscreteGaussian    `json:"row_error_sampler"`
+	Randomness        string                   `json:"randomness"`
+	Fixtures          string                   `json:"public_fixture_rule"`
+	Schedule          string                   `json:"process_schedule"`
+	GoVersion         string                   `json:"go_version"`
+	GoOS              string                   `json:"goos"`
+	GoArch            string                   `json:"goarch"`
+	Threads           int                      `json:"gomaxprocs"`
+	MemLimit          string                   `json:"gomemlimit"`
+	ExpectedDraws     int                      `json:"required_independent_draws"`
+	ExpectedPairs     int                      `json:"required_timed_inputs_per_draw"`
+	Blocks            []pipelineBlock          `json:"key_blocks"`
+	Complete          bool                     `json:"accepted"`
+	Execution         *pipelineExecution       `json:"execution,omitempty"`
+	ExecutionComplete bool                     `json:"execution_complete"`
+	NumericalStatus   string                   `json:"numerical_status"`
+	AcceptanceFailure string                   `json:"acceptance_failure,omitempty"`
 }
 
 func pipelineCipherPath(dir string, index int, cycle int) string {
@@ -191,6 +198,7 @@ func TestMinimalPipelineWorker(t *testing.T) {
 	second := evaluator.cycle(t, first.Projected)
 	for _, out := range []*rlwe.Ciphertext{first.Projected, second.Projected} {
 		if err := pipelineProjectedMetadata(out, p.one.BootstrappingParameters, p.logSlots); err != nil {
+			w.WarmupNumericalFailure = err.Error()
 			t.Fatal(err)
 		}
 	}
@@ -200,6 +208,7 @@ func TestMinimalPipelineWorker(t *testing.T) {
 	// Keep hashes, serialization and diagnostics outside online timing
 	// and after the peak-RSS checkpoint. Each sample retains two outputs.
 	results := make([][2]pipelineCycle, len(inputs)-1)
+	executionID := os.Getenv(pipelineExecutionUUIDEnv)
 	for i := 1; i < len(inputs); i++ {
 		sample := pipelineSample{Input: job.Inputs[i]}
 		var before, after runtime.MemStats
@@ -207,8 +216,12 @@ func TestMinimalPipelineWorker(t *testing.T) {
 		start = time.Now()
 		a := evaluator.cycle(t, inputs[i])
 		b := evaluator.cycle(t, a.Projected)
-		sample.OnlineNS = time.Since(start).Nanoseconds()
+		end := time.Now()
+		sample.OnlineNS = end.Sub(start).Nanoseconds()
 		runtime.ReadMemStats(&after)
+		if executionID != "" {
+			sample.Execution = &pipelineSampleExecution{executionID, start.UnixNano(), end.UnixNano()}
+		}
 		sample.Alloc = after.TotalAlloc - before.TotalAlloc
 		sample.Mallocs = after.Mallocs - before.Mallocs
 		sample.GCs = after.NumGC - before.NumGC
@@ -303,6 +316,8 @@ func runPipelineBlock(t *testing.T, dir string, p pipelineProfile, mode, layout 
 		}
 		if failure != nil {
 			w.Failure = fmt.Sprintf("%v: %.3000s", failure, stdout)
+		} else if err := assertPipelineWorkerProcess(w, command.Process); err != nil {
+			w.Failure = err.Error()
 		}
 
 		b.Workers = append(b.Workers, w)
@@ -328,6 +343,7 @@ func runPipelineBlock(t *testing.T, dir string, p pipelineProfile, mode, layout 
 				a, err := pipelineAccuracyOf(t, p.one.BootstrappingParameters, fixture.main, ct, clear, p.logSlots)
 				cycle.Accuracy = &a
 				if err != nil {
+					cycle.NumericalFailure = true
 					cycle.Failure = err.Error()
 				}
 			}
@@ -356,9 +372,9 @@ func pipelineFixtureID(mode string, draw, input int) int {
 
 func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout string, blocks, inputs int, reportPath string) {
 	t.Helper()
+	execution, revision := bindPipelineExecution(t, pipelineConfigurationFor(mode, layout, logN, logSlots, blocks, inputs))
 	p := newPipelineProfile(t, logN, logSlots, true)
-	revision := ""
-	if reportPath != "" {
+	if reportPath != "" && execution == nil {
 		output, err := exec.Command("git", "rev-parse", "HEAD").Output()
 		revision = strings.TrimSpace(string(must(t, output, err)))
 	}
@@ -371,15 +387,23 @@ func runMinimalPipelineCampaign(t *testing.T, logN, logSlots int, mode, layout s
 		Schedule:     "alternate process order by draw, then one warmup and fixed timed input order in each process",
 		GoVersion:    runtime.Version(), GoOS: runtime.GOOS, GoArch: runtime.GOARCH, Threads: runtime.GOMAXPROCS(0),
 		MemLimit: os.Getenv("GOMEMLIMIT"), ExpectedDraws: blocks, ExpectedPairs: inputs,
+		Execution: execution,
 	}
 	if reportPath != "" {
-		defer func() { pipelineWriteJSON(t, reportPath, report) }()
+		defer func() {
+			report.classifyExecution()
+			if execution != nil {
+				execution.End = time.Now().UnixNano()
+			}
+			pipelineWriteJSON(t, reportPath, report)
+		}()
 	}
 	dir := t.TempDir()
 	for draw := range blocks {
 		report.Blocks = append(report.Blocks, runPipelineBlock(t, dir, p, mode, layout, draw, inputs))
 	}
 	if err := acceptPipelineReport(report); err != nil {
+		report.AcceptanceFailure = err.Error()
 		t.Fatal(err)
 	}
 	report.Complete = true

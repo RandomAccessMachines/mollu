@@ -1,20 +1,20 @@
 # Next bounded research batches
 
-Batch 033's three-drop packed projection used 12.16% fewer
-serialized key and I/O bytes. Its sampled paired CPU time was
-about 30% higher than one-rescale CKKS in a window with competing
-host activity. Both attempts to replace invariant tensoring lost
-exactness at the tested primes. [CPU pilot](decisions/batches-033-034.md) ·
-[Mixed tensoring](decisions/batch-035.md)
+Batch 036 folds a 19-point signed activation into one 16-entry
+negacyclic table and reduces the wider TFHE key bank by 18.24%.
+Packed CKKS keeps a smaller bank and uses less wire I/O per
+vector at widths 8 and 16. The exact graph needs degree 17 if
+its activation is one shared polynomial under the 0.25 gate.
+[Activation study](decisions/batch-036.md)
 
 ## Highest-value discriminating experiment
 
-Test refreshed quantized activation across two affine layers.
-Use public input bounds to determine when a single negacyclic
-lookup suffices. Charge sample extraction, batching or repacking,
-key material, and any conversion into the next layer. Compare
-against CKKS and an available batched functional bootstrap before
-choosing a representation for a bigger model. [Continuation](continuation.md)
+Test whether a batched functional bootstrap can supply the same
+signed activation to a dependent affine layer at useful CPU
+occupancy. Start from the pinned BatchBoot artifact. Count
+packing, native key storage, and conversions to the next layer.
+Use batched discrete CKKS where the equal workload needs a
+refresh. [Continuation](continuation.md)
 
 ## Discovery tracks
 

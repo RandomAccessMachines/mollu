@@ -1,0 +1,119 @@
+go version go1.25.2 darwin/arm64
+Darwin arm64
+(cd experiments/quantized && GOMAXPROCS=2 go test -mod=readonly -count=8 -v -run "^TestBatch036SignedCKKS$")
+56330d19c956652a90c125c2f9abd1f6ef8aec9f6a4f604a5111ac4df1a391e2  experiments/quantized/circuit_ckks_test.go
+c35c7f5113fd7c12b0609e9e08f4812066a26858230bb888e97a74244724c264  experiments/quantized/fixture_test.go
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0426494188
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0854460486
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.129173358
+--- PASS: TestBatch036SignedCKKS (1.14s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.88s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0298702386
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.067361563
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0812736815
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.14s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.10s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0288837145
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0329858431
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0730482305
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.020966876
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0387496086
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0944623045
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0172182534
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0809521639
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0783072053
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.87s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0181816077
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0386674079
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0671119914
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0139028232
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0593658358
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.116571618
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+=== RUN   TestBatch036SignedCKKS
+=== RUN   TestBatch036SignedCKKS/1_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=1 cases=16 slots=8 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[5 25 125 625] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0202338273
+=== RUN   TestBatch036SignedCKKS/8_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=8 cases=16 slots=64 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[13793 12225 11681 12161] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.0721790393
+=== RUN   TestBatch036SignedCKKS/16_queries
+    circuit_ckks_test.go:206: backend=CKKS N=8192 Q=[68719230977 2147565569 2147352577 2147205121 2147074049 2146959361] P=[17179967489] Xs={0.6666666666666666 0} Xe={3.2 19.2}
+    circuit_ckks_test.go:208: queries=16 cases=16 slots=128 key_bytes=27530102 input_bytes_per_batch=786830 output_bytes_per_batch=131390 galois_elements=[12225 12161 16193 7937] rotation_key_Q_cap=5 input_level=5 output_level=0 input_log2_scale=31 output_log2_scale=31.000000000000 activated_poly_degree=17 affine_rotations=4/3 max_complex_error=0.128125883
+--- PASS: TestBatch036SignedCKKS (1.11s)
+    --- PASS: TestBatch036SignedCKKS/1_queries (0.86s)
+    --- PASS: TestBatch036SignedCKKS/8_queries (0.15s)
+    --- PASS: TestBatch036SignedCKKS/16_queries (0.09s)
+PASS
+ok  	mollu/experiments/quantized	9.264s

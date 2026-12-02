@@ -1,4 +1,12 @@
-# Resume Mollu after Batch 035
+# Resume Mollu after Batch 036
+
+Lean proves the sharp adjacent-alias threshold for signed ternary
+activation. The folded TFHE mode reduced its padded comparator's
+key bytes by 18.24%. Scalar bootstrapping repeats for every
+feature. Packed leveled CKKS passed the same final rounding gate
+and uses a smaller key bank and less aggregate I/O at batch
+widths 8 and 16. The finite clear graph exact certificate rules
+out a common degree-at-most-16 activation. [Batch 036](decisions/batch-036.md)
 
 The first packed exact parity execution at the frozen ciphertext
 primes uses T=65537, one short selector per sum/product
@@ -14,15 +22,14 @@ activity makes that timing diagnostic. Standard and mixed tensoring
 attempts did not preserve exactness. [CPU comparison](decisions/batches-033-034.md) ·
 [Mixed tensoring](decisions/batch-035.md)
 
-Start the next bounded comparison at two affine layers separated
-by a bounded signed quantized activation. Require continuous
-encrypted state across the boundary. Use the same public range
-information in every arm. Start with an exact lookup-domain and
-packing oracle, then count and measure a pinned programmable
-bootstrap and the cost of supplying its result to the second
-layer. Include fast packed CKKS and applicable batched functional
-bootstrapping in the comparison. [Full-domain functional bootstrapping](https://eprint.iacr.org/2021/1135) ·
-[Modular and bit-level arithmetic bridge](https://arxiv.org/abs/2204.12201)
+Advance one batched functional-bootstrap path. Begin at the
+published BatchBoot stock correctness path, then price the
+smallest common signed-activation workload before adapting it.
+A shallow CKKS control needs no refresh. If comparing a repeated
+activation with replenished budget, include a batched discrete
+CKKS comparator and the actual coefficient/slot conversions.
+Keep the same signed integer and final error contracts. [BatchBoot artifact](https://doi.org/10.5281/zenodo.17936945) ·
+[Batched CKKS functional bootstrap](https://eprint.iacr.org/2024/1623)
 
 ## Deferred Batch 018 resource experiment
 

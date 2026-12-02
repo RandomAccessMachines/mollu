@@ -116,7 +116,9 @@ python3 -m experiments.parity_projection | diff - benchmarks/batch-026-parity-ex
 python3 -m experiments.parity_cpu_compare | diff - benchmarks/batch-033-parity-comparison.json
 python3 -m experiments.parity_prime_plan | diff - benchmarks/batch-034-parity-prime-plan.json
 python3 -m experiments.parity_prime_plan --hybrid | diff - benchmarks/batch-035-parity-prime-plan.json
+python3 -m experiments.signed_activation | diff - benchmarks/batch-036-signed-activation-exact.json
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v
 (cd experiments/ckks && GOMAXPROCS=2 go test -count=1 ./...)
+(cd experiments/quantized && GOMAXPROCS=2 go test -count=1 ./...)

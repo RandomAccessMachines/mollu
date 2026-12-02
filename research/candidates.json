@@ -1,5 +1,5 @@
 {
-  "batch": "035",
+  "batch": "036",
   "candidates": [
     {
       "id": "FHE-001",
@@ -1744,6 +1744,60 @@
       },
       "decision": "Preserve the exact packed pathway as a storage option. Close the tested standard and selective tensoring schedules, and do not expand the slower invariant-only terminal pilot to a model.",
       "next": "Screen a refreshed activation against a strong two-layer CKKS comparator that can use the same public activation domain and packing."
+    },
+    {
+      "id": "FHE-024",
+      "title": "Signed ternary activation on a smaller negacyclic lookup table",
+      "origin": "Batch 036 examines encrypted continuation past a bounded integer activation.",
+      "prior_art": [
+        "Standard negacyclic TFHE programmable bootstrapping",
+        "Full-domain functional bootstrapping, ePrint 2021/1135",
+        "Recursive LUT decomposition, ePrint 2025/1255",
+        "General functional bootstrapping using CKKS, ePrint 2024/1623",
+        "BatchBoot, USENIX Security 2026"
+      ],
+      "novelty": "Established anti-periodicity. Exact fitting threshold and finite polynomial witnesses for the declared application. No new scheme claim.",
+      "hypothesis": "The saturation tails of a signed ternary activation may overlap negacyclic aliases and enable a narrower exact backend profile.",
+      "construction": "Keep the signed preactivation on the torus and assign opposite signed values to aliased saturated tails. After bootstrapping, use the same torus representation for the second affine map.",
+      "specification": "research/batches/036-signed-activation-fold.md",
+      "manuscript": "research/decisions/batch-036.md",
+      "formal": ["Mollu/SignedActivation.lean"],
+      "theorems": ["Mollu.SignedActivation.ternaryThreshold_compatible_iff"],
+      "assumptions": ["ALG-23"],
+      "expected_correctness": "The integer table fits exactly when stride is at least r+t. A backend requires a valid signed phase and a noise margin; current results sample correctness.",
+      "complexity": "Eight independent scalar bootstraps per vector. The packed CKKS control evaluates one common degree-17 polynomial and seven rotations per packed batch.",
+      "memory": "Wire keys 77,936,105 B folded TFHE versus 95,325,385 B padded TFHE and 27,530,102 B packed CKKS. Live memory not measured.",
+      "weaknesses": [
+        "The function must match opposite saturation across overlapping representatives.",
+        "The scalar backend repeats its work and ciphertexts for each vector.",
+        "Profile-specific security, uniform noise, and an eligible CKKS timing comparison remain open."
+      ],
+      "counterexamples": ["benchmarks/batch-036-signed-activation-exact.json"],
+      "implementation": [
+        "experiments/signed_activation.py",
+        "experiments/quantized/fixture_test.go",
+        "experiments/quantized/circuit_tfhe_test.go",
+        "experiments/quantized/circuit_ckks_test.go"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-036-signed-activation-exact.json",
+        "benchmarks/batch-036-tfhe-macos-arm64.txt",
+        "benchmarks/batch-036-ckks-macos-arm64.txt"
+      ],
+      "review": "research/decisions/batch-036.md",
+      "status": {
+        "adjacent_alias_threshold": "Lean proof",
+        "shared_polynomial_degree_16_final_error": "At least 20592/38039 over the fixed clear graph, exact rational certificate",
+        "encrypted_correctness": "Sampled sign, phase and output checks pass; CKKS passes nearest-integer recovery",
+        "runtime": "Torus-only fixed-order diagnostic, no matched CKKS online measurement",
+        "joint_security_and_uniform_precision": "Open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Frozen two-layer activation specialization and an exact lower bound for one shared polynomial. Established storage trade-off within TFHE and across packing widths."
+      },
+      "decision": "Keep the narrower signed table for applicable TFHE workloads. Stop widening the scalar test. The packed baseline uses less wire storage and no measured timing win survives.",
+      "next": "Exercise a batched functional bootstrapping backend that keeps a dependent activation state encrypted and packed."
     }
   ],
   "batches": [
@@ -1781,6 +1835,7 @@
     "032",
     "033",
     "034",
-    "035"
+    "035",
+    "036"
   ]
 }

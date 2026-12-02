@@ -1,0 +1,137 @@
+go version go1.25.2 darwin/arm64
+Darwin arm64
+(cd experiments/quantized && GOMAXPROCS=1 go test -count=2 -v -run "^TestBatch036TorusActivation$")
+d028b05aff1e7e9e59b250a457fbeb74db474d4aee9e382215c61f73a4544820  experiments/quantized/circuit_tfhe_test.go
+c35c7f5113fd7c12b0609e9e08f4812066a26858230bb888e97a74244724c264  experiments/quantized/fixture_test.go
+=== RUN   TestBatch036TorusActivation
+=== RUN   TestBatch036TorusActivation/folded_4bit
+    circuit_tfhe_test.go:74: torus_bits=64 stride=16 delta=576460752303423488 lwe_n=820 glwe_k=1 glwe_N=2048 lut_size=2048 block_size=4 lwe_sigma=2.5167616095979554e-06 glwe_sigma=2.220446049250313e-16 blind_rotate=4194304^1 key_switch=32^3 bootstrap_order=OrderKeySwitchBlindRotate key_bytes=77936105
+=== RUN   TestBatch036TorusActivation/folded_4bit/folded
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=97169041 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=94649875 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=95755750 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=95050208 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=94856083 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=94695875 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=95549958 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=96186083 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=96081250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=97977875 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=94994250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=94860625 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=94926958 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=94757708 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=94844500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=96044041 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+=== RUN   TestBatch036TorusActivation/interval_5bit
+    circuit_tfhe_test.go:74: torus_bits=64 stride=32 delta=288230376151711744 lwe_n=1071 glwe_k=1 glwe_N=2048 lut_size=2048 block_size=7 lwe_sigma=7.08822676541043e-08 glwe_sigma=2.220446049250313e-16 blind_rotate=4194304^1 key_switch=64^3 bootstrap_order=OrderKeySwitchBlindRotate key_bytes=95325385
+=== RUN   TestBatch036TorusActivation/interval_5bit/shifted
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=97892708 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=96430167 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=97118292 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=99017459 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=96345042 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=96290334 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=98029500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=99210542 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=98032792 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=98544375 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=97395041 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=97339416 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=96370167 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=96242375 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=96322208 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=96328500 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+=== RUN   TestBatch036TorusActivation/interval_5bit/centered
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=96417500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=96349208 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=98148875 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=97896542 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=97044458 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=96391459 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=97470708 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=96519458 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=97154459 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=97429125 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=96490417 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=96291959 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=96357917 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=96382792 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=96916750 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=96508834 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+--- PASS: TestBatch036TorusActivation (5.29s)
+    --- PASS: TestBatch036TorusActivation/folded_4bit (1.83s)
+        --- PASS: TestBatch036TorusActivation/folded_4bit/folded (1.53s)
+    --- PASS: TestBatch036TorusActivation/interval_5bit (3.46s)
+        --- PASS: TestBatch036TorusActivation/interval_5bit/shifted (1.56s)
+        --- PASS: TestBatch036TorusActivation/interval_5bit/centered (1.55s)
+=== RUN   TestBatch036TorusActivation
+=== RUN   TestBatch036TorusActivation/folded_4bit
+    circuit_tfhe_test.go:74: torus_bits=64 stride=16 delta=576460752303423488 lwe_n=820 glwe_k=1 glwe_N=2048 lut_size=2048 block_size=4 lwe_sigma=2.5167616095979554e-06 glwe_sigma=2.220446049250313e-16 blind_rotate=4194304^1 key_switch=32^3 bootstrap_order=OrderKeySwitchBlindRotate key_bytes=77936105
+=== RUN   TestBatch036TorusActivation/folded_4bit/folded
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=96183000 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=98962750 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=99003667 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=96517875 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=97759583 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=96782958 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=96352000 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=98420208 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=96379458 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=96189708 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=97785166 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=96247416 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=97542917 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=96132792 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=96167375 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=96153958 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+=== RUN   TestBatch036TorusActivation/interval_5bit
+    circuit_tfhe_test.go:74: torus_bits=64 stride=32 delta=288230376151711744 lwe_n=1071 glwe_k=1 glwe_N=2048 lut_size=2048 block_size=7 lwe_sigma=7.08822676541043e-08 glwe_sigma=2.220446049250313e-16 blind_rotate=4194304^1 key_switch=64^3 bootstrap_order=OrderKeySwitchBlindRotate key_bytes=95325385
+=== RUN   TestBatch036TorusActivation/interval_5bit/shifted
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=96682916 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=96769500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=97167042 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=96756042 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=99963750 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=97885208 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=96735834 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=96719917 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=96747625 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=96845417 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=96726375 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=96771375 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=96707084 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=96671500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=97190250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=97477250 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+=== RUN   TestBatch036TorusActivation/interval_5bit/centered
+    circuit_tfhe_test.go:143: fixture=0 diagnostic_online_ns=96828209 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=1 diagnostic_online_ns=96894166 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=2 diagnostic_online_ns=96794834 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=3 diagnostic_online_ns=96809833 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=4 diagnostic_online_ns=96845500 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=5 diagnostic_online_ns=97203417 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=6 diagnostic_online_ns=96676334 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=7 diagnostic_online_ns=96679542 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=8 diagnostic_online_ns=96879291 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=9 diagnostic_online_ns=96859250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=10 diagnostic_online_ns=97018250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=11 diagnostic_online_ns=96823291 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=12 diagnostic_online_ns=96806250 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=13 diagnostic_online_ns=96920792 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=14 diagnostic_online_ns=97244708 bootstraps=8
+    circuit_tfhe_test.go:143: fixture=15 diagnostic_online_ns=97084375 bootstraps=8
+    circuit_tfhe_test.go:145: checked_vectors=16 checked_outputs=128 input_wire_bytes_per_vector=131200 output_wire_bytes_per_vector=131200
+--- PASS: TestBatch036TorusActivation (5.28s)
+    --- PASS: TestBatch036TorusActivation/folded_4bit (1.83s)
+        --- PASS: TestBatch036TorusActivation/folded_4bit/folded (1.55s)
+    --- PASS: TestBatch036TorusActivation/interval_5bit (3.45s)
+        --- PASS: TestBatch036TorusActivation/interval_5bit/shifted (1.56s)
+        --- PASS: TestBatch036TorusActivation/interval_5bit/centered (1.55s)
+PASS
+ok  	mollu/experiments/quantized	10.805s

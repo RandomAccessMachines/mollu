@@ -1,38 +1,49 @@
-# Resume Mollu after Batch 059
+# Resume Mollu after Batch 064
 
-The wider two-field exact BGV FFN does not reach release.
+The next experiment is the cost of exact RNS extension at the
+validated three-limb boundary. Compare a fused Montgomery
+loop with the guarded reciprocal carry against the pinned
+float implementation and an exact fixed-work control. Match
+the reduction and output contract across implementations.
+Record ordinary and midpoint-heavy cohorts, the cost of
+fallback, and the exact output for every input. The current
+prototype has two checked scalar lemmas and independent integer
+checks, including seven measured stock mismatches among 16
+public midpoint vectors. It has no runtime result.
+[Batch 064](decisions/batch-064.md) · [Independent review and two-limb follow-up](reviews/batch-064-independent.md) · [Verification](reviews/batches-060-064-verification.md)
+
+For the ambiguous case, the independent review derived a short
+signed interval for `sum_i y_i(Q/q_i)−(k+1)Q`. Its length is
+less than a two-limb product for the tested primes. Check that
+two original limbs suffice to recover its sign without a
+big-integer reduction. Compare that recovery with exact CRT
+before timing. Reopen application integration only if a
+measured admitted boundary can benefit from the change.
+
+The wider two-field exact BGV FFN never reaches release.
 Both tested backends pass projections and fail their first
 encrypted square before relinearization or rescaling. A
 fresh-gate control shifts failure to the fourth power. The
 ordinary full-domain fresh single-limb decoder also has a
 proved opposite-error collision at the 58-bit fields.
 Three 39-bit fields preserve exact clear CRT and pass fresh
-single-limb decoding. Their first encrypted square fails
-at the tested allocation. Keep these three profiles closed.
-[Batch 057](decisions/batch-057.md) · [Batch 058](decisions/batch-058.md) · [Batch 059](decisions/batch-059.md)
+single-limb decoding. In the rebalanced basis, the projected
+first squares pass while the raw fourth-power outputs fail
+before relinearization. The same-key fresh-gate control passes
+both. Changing the last rounding order cannot repair those
+archived tensor phases. Two separately fitted lower-degree
+gates fail held-out fidelity despite a 71-bit capacity witness.
+Keep these exact FFN profiles closed.
+[Batch 057](decisions/batch-057.md) · [Batch 060](decisions/batch-060.md) · [Batch 062](batches/062-output-aware-int-quartic.md) · [Batch 063](decisions/batch-063.md)
 
-The next discriminating experiment is one joint input and
-exit width allocation. Use the same three field primes and
-ring degree 8192 with exactly one terminal limb. Test one
-NTT prime strictly below `2^52` as q0, two primes strictly
-below `2^49` for the retained tensor, and one P prime near
-`2^60`. This gives at most 150 input bits plus 52 output
-bits per coefficient per lane and a 1,241,088-byte ideal
-floor. An exact prime search gives the ordered Q values
-`4503599627124737, 562949952847873, 562949952798721` and
-P `1152921504606830593`. The larger retained input adds
-roughly eleven physical modulus bits relative to Batch 059.
-For a dense ternary secret with coefficient ℓ₁ norm at most 8192, two
-ordinary modulus drops have a sufficient centered-phase
-margin if `||center_Q(T·phase)||∞/Q < 0.22420` before the
-drops. This estimate uses the worst of the three T values
-and both rounding operations. It is conditional on a
-correct full-basis output that has yet to be observed.
-Run the same first two raw square diagnostics with actual
-projections before the full workload. If either fails, close
-this direct three-lane scale-invariant path under the tested
-endpoint shape. A different circuit or representation must
-then reduce the loss before the failing tensor boundary.
+CI real packing passes the full degree-eight FFN accuracy gate
+with lower sampled model error. It loses all eight paired
+diagnostic timings against blocked complex E′. The complete
+paired CI/E′ median is 1.0671. Wire bytes tie and the recorded
+CI serialized evaluation bank is larger. Both banks include
+the same unused identity key. Keep E′ as the cost comparator
+and CI as the precision comparator for this block.
+[CI timing and scopes](batches/061-real-ci-timing.md) · [Independent review](reviews/batch-061-independent.md)
 
 Fresh degree-eight model fidelity passes. The original
 library integral loses to the new blocked real CKKS control.

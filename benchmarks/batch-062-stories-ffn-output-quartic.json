@@ -1,0 +1,143 @@
+{
+  "capture_sha256": "029eafb9435496427447848555424de9f32230e96c6ecc95407c99e75f75949c",
+  "weights_sha256": "c266b296ab25327db55c088bc9ce93411e606786c74499e2170cee2e6e70c9aa",
+  "reserve": [
+    0.04,
+    0.12
+  ],
+  "heldout_gate": [
+    0.05,
+    0.15
+  ],
+  "largest_36_bit_primes": [
+    "68719230977",
+    "68718428161"
+  ],
+  "two_field_capacity": "4722277537172140343297",
+  "uncoupled_calibration_passes": 20,
+  "uncoupled_joint_passes": 0,
+  "compensated_profiles": 80,
+  "compensated_in_cap": 80,
+  "compensated_joint_passes": 28,
+  "schema": "mollu/batch-062/output-aware-integer-quartic/v1",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.3.5"
+  },
+  "checkpoint_sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+  "tokenizer_sha256": "e6e45b754b603ab1fb1a31e59c1ebbee92a789504c3ddf6debb6bd3c106222d6",
+  "heldout_capture_sha256": "b571212125b6efa1e6bab622730da5588bba66f090be401b5bd5ffe6950b2c7d",
+  "heldout_trace_sha256": "f393f80f4588b33398637d77c68d483b1aaa43f7e1b0e763dde0b82444a2405e",
+  "heldout_positions": 256,
+  "original_freeze_sha256": {
+    "uncoupled_calibration": "1f3a1ad1e3b864675356da0916b02fc96633927bb74b36004d7c9c3b050e759f",
+    "joint_two_arm_lock": "31a3daa3934a7fcc5c49ac02363c6ff1c2fda1ae47c10ee4995ed5d8e026bba6",
+    "first_heldout_replay": "dcf875bd8a384da551cba2108edc28e6a163e5089e252b4c16bdb506e8c0bf58"
+  },
+  "arms": {
+    "uncoupled": {
+      "scales": [
+        32,
+        64,
+        256
+      ],
+      "ridge": 0.001,
+      "step": 1,
+      "exponent": 50,
+      "changed_quartic_codes": 0,
+      "calibration": {
+        "aggregate": 0.03090051243498516,
+        "worst_row": 0.07312721301073266,
+        "worst_row_index": 195,
+        "passes": true
+      },
+      "calibration_width": "12533137204936666622381",
+      "calibration_width_witness": {
+        "row": 240,
+        "coordinate": 51,
+        "center": "-5243584865155025013898",
+        "centered_integer": "6266568602468333311190"
+      },
+      "integer_program_sha256": "897627359c2db1a6d6732482c43edc65edd7f5697f91947a60cd87a963fa0596",
+      "heldout": {
+        "aggregate": 0.037113568438470156,
+        "worst_row": 0.48924169334995227,
+        "worst_row_index": 81,
+        "passes": false
+      },
+      "controls": {
+        "true_silu_with_same_quantized_maps": {
+          "aggregate": 0.027177039226066336,
+          "worst_row": 0.12619163559225224,
+          "worst_row_index": 69,
+          "passes": true
+        },
+        "unrounded_fit_with_same_quantized_maps": {
+          "aggregate": 0.03644575958427573,
+          "worst_row": 0.487413621327209,
+          "worst_row_index": 81,
+          "passes": false
+        }
+      },
+      "heldout_width": "12533137204936666622379",
+      "heldout_width_witness": {
+        "row": 67,
+        "coordinate": 51,
+        "center": "-5243584865155025013898",
+        "centered_integer": "-6266568602468333311189"
+      },
+      "combined_width": "12533137204936666622381",
+      "combined_bits": 74,
+      "within_two_36_bit_fields": false
+    },
+    "compensated": {
+      "scales": [
+        32,
+        64,
+        128
+      ],
+      "ridge": 0.01,
+      "step": 3,
+      "exponent": 49,
+      "changed_quartic_codes": 115,
+      "calibration": {
+        "aggregate": 0.03842684339838875,
+        "worst_row": 0.10082258096419879,
+        "worst_row_index": 91,
+        "passes": true
+      },
+      "calibration_width": "1589948327870018682975",
+      "calibration_width_witness": {
+        "row": 3,
+        "coordinate": 51,
+        "center": "-670450392241161647498",
+        "centered_integer": "-794974163935009341487"
+      },
+      "integer_program_sha256": "efffa3711591309795fd9bf074ab86f827c0ca06bbfd95b229a1f4731f0e62e4",
+      "heldout": {
+        "aggregate": 0.04700154713797089,
+        "worst_row": 0.5689035052728063,
+        "worst_row_index": 209,
+        "passes": false
+      },
+      "controls": {
+        "true_silu_with_same_quantized_maps": {
+          "aggregate": 0.035499599284709325,
+          "worst_row": 0.13331539304944107,
+          "worst_row_index": 69,
+          "passes": true
+        }
+      },
+      "heldout_width": "1589948327870018682975",
+      "heldout_width_witness": {
+        "row": 67,
+        "coordinate": 51,
+        "center": "-670450392241161647498",
+        "centered_integer": "-794974163935009341487"
+      },
+      "combined_width": "1589948327870018682975",
+      "combined_bits": 71,
+      "within_two_36_bit_fields": true
+    }
+  }
+}

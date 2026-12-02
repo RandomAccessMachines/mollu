@@ -281,6 +281,21 @@
       "scope": "Centered single-limb BGV phase decoding and fresh support collision",
       "statement": "Let t and q be coprime. The coefficient after multiplying the physical phase by t is m + t*e modulo q. The native rule centers that representative before reduction modulo t. The collision uses q < 2*t*e < q+t, the full plaintext coefficient domain and both signed errors in the sampler support. Applying the phase collision to ciphertexts fixes the secret, mask and other coefficients.",
       "status": "Lean proves the exact wrap criterion, the zero-message failure and the opposite-error phase collision. Go tests the pinned decoder against the centered rule. The support argument leaves evaluated terminal noise, joint key security and backend refinement open."
+    },
+    "ALG-33": {
+      "scope": "Two exact centered BGV terminal drops",
+      "statement": "The physical phase has the declared scaled message congruence. Both signed quotient relations and remainder bounds hold with the same secret and plaintext modulus. The combined centered margin is strictly within the retained interval.",
+      "status": "Lean proves that the two intermediate quotients center exactly and the product-scaled output is congruent to the original phase modulo t. The measured rebalanced FFN fails before release."
+    },
+    "ALG-34": {
+      "scope": "Centered coefficient correction at a fixed BGV tensor input",
+      "statement": "The odd physical modulus is coprime to the plaintext modulus, the decoded message and original residual have the declared representative bounds, and the phase alteration is bounded independently of wrapping. The measured instantiation uses the same tensor input and exact integer rounding conventions.",
+      "status": "Lean excludes all corrections within the specified budget when the strict distance inequality holds. Exact archived replay verifies the margins. Pinned floating-point CRT midpoint deviations are accounted for separately."
+    },
+    "ALG-35": {
+      "scope": "Directed fixed-point CRT carry with an exact fallback",
+      "statement": "The denominators and word radix are positive, the limb is smaller than the radix, and the integer reciprocal and product truncations obey the stated division inequalities. The estimated carry is used only when the total open upper error bound cannot cross the next integer.",
+      "status": "Lean proves the scalar enclosure and guarded floor decision. Go tests the centered extension on public midpoint and deterministic random vectors. Machine-word refinement, workload timing and execution-metadata analysis remain open."
     }
   }
 }

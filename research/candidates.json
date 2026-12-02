@@ -2171,7 +2171,7 @@
         "Division by ε amplifies ciphertext error. The P40 first trial fails backend precision.",
         "The current diagnostic evidence concerns one pretrained FFN layer with matched degree-ten approximation and a shared host.",
         "Fresh degree-eight evaluation with the faster blocked real control closes the library integration's latency claim. Matching the blocked arithmetic restores a 3.53% diagnostic gain below the frozen practical target.",
-        "Real-only packing, repeated encrypted layers and joint key security still need comparison."
+        "The real CI layout passes both accuracy gates and improves held-out fidelity. It loses all eight diagnostic time pairs and uses a larger deployed key bank. Repeated encrypted layers and joint key security remain open."
       ],
       "counterexamples": [
         "benchmarks/batch-051-stories-ffn-transfer.json",
@@ -2187,7 +2187,10 @@
         "experiments/stories_ffn_compare.py",
         "experiments/quantized/stories_ffn_blocked_eight_test.go",
         "experiments/stories_ffn_degree_eight.py",
-        "experiments/stories_ffn_matched_blocked_compare.py"
+        "experiments/stories_ffn_matched_blocked_compare.py",
+        "experiments/quantized/stories_ffn_real_ci_test.go",
+        "experiments/quantized/stories_ffn_real_ci_timing_test.go",
+        "experiments/stories_ffn_ci_replay.py"
       ],
       "benchmarks": [
         "benchmarks/batch-052-stories-ffn-transfer.json",
@@ -2196,7 +2199,10 @@
         "benchmarks/batch-053-stories-ffn-prefix-m1max.json",
         "benchmarks/batches-052-053-stories-ffn-comparison.json",
         "benchmarks/batch-054-stories-ffn-degree-eight-m1max.json",
-        "benchmarks/batch-056-stories-ffn-matched-blocked-comparison.json"
+        "benchmarks/batch-056-stories-ffn-matched-blocked-comparison.json",
+        "benchmarks/batch-061-stories-ffn-ci-qualification-m1max.json",
+        "benchmarks/batch-061-stories-ffn-ci-timing-m1max.json",
+        "benchmarks/batch-061-stories-ffn-ci-comparison.json"
       ],
       "review": "research/reviews/batch-056-independent.md",
       "status": {
@@ -2207,7 +2213,7 @@
       },
       "outcome": {"class": "B", "scope": "Scoped encrypted real-output scheduling gain at one fixed pretrained degree-ten gated block."},
       "decision": "Retain the older degree-ten scope and the stronger degree-eight comparisons. Use the blocked real and complex controls for future exact-scheme measurements.",
-      "next": "Use the same-degree matched controls to price a distinct exact BGV profile. A future real-CI control can move the packed branch split toward the output."
+      "next": "Use the matched blocked complex control as the current CPU cost comparator. Retain the real CI layout for controlling real-gate approximation error."
     },
     {
       "id": "FHE-036",
@@ -2219,13 +2225,15 @@
       "construction": "Encode the shared even gate in normalized central-factorial terms on integer gate inputs, preserve g/2 exactly, remove public fixed factors and compile the same support modulo each batching prime.",
       "specification": "research/batches/057-wide-bgv-ffn.md",
       "manuscript": "research/decisions/batch-057.md",
-      "formal": ["Mollu/BGVDecode.lean"],
+      "formal": ["Mollu/BGVDecode.lean", "Mollu/BGVTerminalDrop.lean", "Mollu/BGVPhaseCorrection.lean"],
       "theorems": [
         "Mollu.BGVDecode.centered_decode_exact_iff",
         "Mollu.BGVDecode.zero_message_wrap_failure",
-        "Mollu.BGVDecode.phase_support_collision"
+        "Mollu.BGVDecode.phase_support_collision",
+        "Mollu.BGVTerminalDrop.two_drop_centered_budget",
+        "Mollu.BGVPhaseCorrection.distant_coefficient_cannot_be_repaired"
       ],
-      "assumptions": ["ALG-30", "ALG-32"],
+      "assumptions": ["ALG-30", "ALG-32", "ALG-33", "ALG-34"],
       "expected_correctness": "Exact integer and CRT output checks on captured cohorts. Both selected degree-six encodings fail held-out fidelity. Both degree-eight encodings now pass, with sampled no-wrap across the declared three residues.",
       "complexity": "Same compiled monomial support within a lane. Cost repeats by lane and may change with modulus and noise.",
       "memory": "Degree-eight centered width falls from 125 to 115 bits. Both need three lanes under the measured first-limb cap, over the matched rescaled wire budget. A 58-bit plaintext capacity threshold permits two central-basis lanes.",
@@ -2233,29 +2241,36 @@
         "The older degree-six profiles are rejected by fresh fidelity, and the passing degree-eight profiles give up approximation margin versus CKKS.",
         "The current first ciphertext prime does not admit the possible two-lane BGV geometry.",
         "All measured two-field profiles fail at the first square. Degree-two diagnostics place the failure before relinearization and rescaling. A fresh gate re-encryption only moves the first failure to the raw fourth-power tensor.",
-        "One wire-plausible profile splits the same exact range over three smaller fields. Its fresh level-zero encryptions pass, while all three full pipelines fail at the first square."
+        "Rebalancing the three smaller fields makes the first projected square exact. Every fourth power from the actual incoming projection fails before relinearization. Fresh gate controls pass both powers.",
+        "The two selected output-aware quartics fail the held-out worst-row gate, including the compensated fit that lowers exact centered capacity to 71 bits."
       ],
       "counterexamples": [
         "benchmarks/batch-051-stories-ffn-exact-basis.json",
         "benchmarks/batch-055-stories-ffn-exact-width.json",
         "benchmarks/batch-057-stories-ffn-wide-bgv-m1max.json",
         "benchmarks/batch-058-wide-bgv-square-ablation-m1max.json",
-        "benchmarks/batch-059-stories-ffn-smaller-bgv-m1max.json"
+        "benchmarks/batch-059-stories-ffn-smaller-bgv-m1max.json",
+        "benchmarks/batch-060-rebalanced-squares-m1max.json",
+        "benchmarks/batch-062-stories-ffn-output-quartic.json",
+        "benchmarks/batch-063-rebalanced-quantizer-check.json"
       ],
       "implementation": ["experiments/stories_ffn_exact_basis.py", "experiments/stories_ffn_exact_width.py",
         "experiments/stories_ffn_wide_bgv.py", "experiments/quantized/stories_ffn_wide_bgv_test.go",
-        "experiments/quantized/stories_ffn_wide_bgv_square_test.go", "experiments/quantized/stories_ffn_smaller_bgv_test.go"],
+        "experiments/quantized/stories_ffn_wide_bgv_square_test.go", "experiments/quantized/stories_ffn_smaller_bgv_test.go",
+        "experiments/quantized/stories_ffn_rebalanced_bgv_test.go", "experiments/stories_ffn_output_quartic.py",
+        "experiments/rebalanced_bgv_replay.py"],
       "benchmarks": [
         "benchmarks/batch-051-stories-ffn-exact-basis.json",
         "benchmarks/batch-055-stories-ffn-exact-width.json",
         "benchmarks/batch-057-stories-ffn-wide-bgv-fixture.json",
-        "benchmarks/batches-057-059-bgv-replay.json"
+        "benchmarks/batches-057-059-bgv-replay.json",
+        "benchmarks/batch-062-stories-ffn-output-quartic-lock.json"
       ],
       "review": "research/reviews/batch-057-independent.md",
       "status": {"exact_geometry": "Verified capacity for the exact centered program. Degree-eight sampled original-model fidelity passes.", "fresh_single_limb": "Uniform full-domain support refuted at the tested wide plaintext primes. Exact native decode criterion proved.", "encrypted_pipeline": "Sampled early tensor failure in all three declared profiles", "deployment": "No qualifying exact release or timing"},
-      "outcome": {"class": "F", "scope": "Closes the two declared wide-field pipelines and the smaller-field tight-wire pilot. The exact-width reduction and conditional codec statements survive."},
+      "outcome": {"class": "F", "scope": "Closes the tested exact BGV profiles and output-aware quartics. Retains conditional codec statements and the strict phase correction obstruction on the measured fourth-power inputs."},
       "decision": "Keep the passing clear integer program as an oracle. Reject these realized profiles before performance measurement and preserve the earlier exact classifier result.",
-      "next": "Allocate input and exit modulus width jointly before selecting another field profile. Require both raw square boundaries and exact application release."
+      "next": "A different circuit or phase representation must change the incoming error before the failing nonlinear boundary. Keep modulus reallocations and the local rounded-product repair closed at this endpoint."
     },
     {
       "id": "FHE-037",
@@ -2294,6 +2309,32 @@
       "outcome": {"class": "F", "scope": "Literal field-jet layout rejected at saturated width, with bounded exact correctness evidence."},
       "decision": "Do not benchmark the over-capacity simultaneous field layout on the full block. Keep the prime-square and streamed alternatives separate.",
       "next": "Only revisit if spare slots or a tested prime-power handoff changes the actual number of encrypted words."
+    },
+    {
+      "id": "FHE-038",
+      "title": "Guarded fixed-point carry for exact three-limb RNS extension",
+      "origin": "Batch 064 reproduces a stock binary64 carry error at the shifted midpoint of the three-limb BGV coefficient basis.",
+      "prior_art": ["Shenoy–Kumaresan redundant-RNS conversion", "Kawamura fixed-point CRT carry", "Halevi–Polyakov–Shoup fast RNS conversion", "Qu–Xu ePrint 2024/417 near-power-of-two integer conversion", "Lattigo v6.2.0 ModUpQtoP"],
+      "novelty": "Provisional implementation candidate. Directed reciprocal carries and exact basis conversion are established. A distinct performance or deployment advantage remains unmeasured.",
+      "hypothesis": "A fixed-point enclosure can return the exact carry on typical residues without full CRT reconstruction and handle ambiguous boundary inputs without an additional modulus.",
+      "construction": "Truncate each normalized limb product using a precomputed reciprocal at radix squared. Sum the lower bounds, accept only when their open error interval cannot cross an integer, and compute the remaining ambiguous carries exactly.",
+      "specification": "research/batches/064-reciprocal-crt-carry.md",
+      "manuscript": "research/decisions/batch-064.md",
+      "formal": ["Mollu/ReciprocalCRT.lean"],
+      "theorems": ["Mollu.ReciprocalCRT.lower_word_bounds", "Mollu.ReciprocalCRT.carry_of_guarded_interval"],
+      "assumptions": ["ALG-35"],
+      "expected_correctness": "The scalar truncation interval and carry decision are proved. Go matches an independent mixed-radix exact reference on all 8,208 observed centered extenders.",
+      "complexity": "Three reciprocal word products plus a guard in the first tested basis. The exact fallback and target reductions need separate measurement against pinned and exact baselines.",
+      "memory": "No added residue limb. The prototype allocates arbitrary-precision temporaries in the exact fallback.",
+      "weaknesses": ["The scalar proofs assume the truncation inequalities and leave the finite-word implementation unchecked by Lean.", "The public midpoint inputs deliberately favor fallback. Their frequency does not estimate live workload tail rates.", "The fallback can affect execution metadata. Constant-time behavior and any security consequences remain open."],
+      "counterexamples": ["benchmarks/batch-064-reciprocal-crt-m1max.json"],
+      "implementation": ["experiments/quantized/reciprocal_crt_test.go"],
+      "benchmarks": ["benchmarks/batch-064-reciprocal-crt-m1max.json"],
+      "review": "research/reviews/batch-064-independent.md",
+      "status": {"arithmetic": "Conditional Lean bounds and exact finite experiments", "implementation": "Standalone tested scalar prototype", "runtime": "Unmeasured", "model_transfer": "Uninvestigated"},
+      "outcome": {"class": "D", "scope": "Exact prototype and reproducible midpoint witness in one public coefficient basis."},
+      "decision": "Keep the integer carry as a candidate for matched kernel timing. Retain the exact reference and the pinned float baseline.",
+      "next": "Compare fused target-modular reduction with the same carry variants on normal and fallback-heavy inputs before attempting an inference integration."
     }
   ],
   "batches": [
@@ -2355,6 +2396,11 @@
     "056",
     "057",
     "058",
-    "059"
+    "059",
+    "060",
+    "061",
+    "062",
+    "063",
+    "064"
   ]
 }

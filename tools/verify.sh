@@ -155,6 +155,9 @@ python3 -m experiments.stories_ffn_compare | diff - benchmarks/batches-052-053-s
 python3 -m experiments.stories_ffn_degree_eight_compare | diff - benchmarks/batch-054-stories-ffn-degree-eight-comparison.json
 python3 -m experiments.stories_ffn_matched_blocked_compare | diff - benchmarks/batch-056-stories-ffn-matched-blocked-comparison.json
 python3 -m experiments.stories_ffn_bgv_replay | diff - benchmarks/batches-057-059-bgv-replay.json
+python3 -m experiments.rebalanced_bgv_replay | diff - benchmarks/batch-063-rebalanced-quantizer-check.json
+python3 -m experiments.stories_ffn_ci_replay --check-current-sources | diff - benchmarks/batch-061-stories-ffn-ci-comparison.json
+python3 -m experiments.stories_ffn_output_quartic self-test
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check
 python3 -m unittest discover -s experiments -v

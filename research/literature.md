@@ -305,3 +305,34 @@ after a passing exact pipeline. It cannot address the raw
 tensor failure measured here. Compiler or backend changes
 must first supply a correct retained phase.
 [Spiral §3.4 and Theorem 3.4](https://eprint.iacr.org/2022/368.pdf) · [Batch 058](decisions/batch-058.md)
+
+## Batches 060–064 rebalanced headroom, real packing and exact carry
+
+The rebalanced three-field BGV profile keeps a fixed one-limb
+exit and moves width into the active tensor. Both measured
+and exact checks place the remaining obstruction at the
+actual fourth-power input. Positive terminal margin remains
+a sufficient statement conditional on the exact phase.
+Output-aware fitting then trades held-out approximation for
+integer capacity. Ordinary BGV modulus switching, centered
+rounding and fitting in integer-valued bases precede this work.
+[Batch 060](decisions/batch-060.md) · [Batch 062](batches/062-output-aware-int-quartic.md) · [Batch 063](decisions/batch-063.md)
+
+Kim and Song's approximate real-ring scheme supports fuller
+real packing. The measured CI comparator uses its two physical
+halves for the gate and up projections and aligns them late.
+The blocked polynomial schedule shares the Paterson–Stockmeyer
+baseline. The tested CI packing improves sampled approximation
+and loses whole-request CPU time to the blocked complex arm.
+[Kim and Song](https://eprint.iacr.org/2018/952) · [Paterson–Stockmeyer](https://doi.org/10.1137/0202007) · [Batch 061](batches/061-real-ci-timing.md)
+
+Shenoy and Kumaresan use redundancy to resolve CRT ambiguity.
+Halevi, Polyakov and Shoup recover the carry in their RNS BFV
+conversion. Qu and Xu replace floating point with exact integer
+operations by exploiting primes near powers of two. The B064
+prototype guards directed reciprocal products and uses an exact
+fallback without an extra modulus. Its distinct contribution so
+far is a reproduced pinned-backend midpoint discrepancy and
+the checked arithmetic boundary for this implementation. Exact
+integer base conversion is established prior art.
+[Shenoy–Kumaresan](https://digitalcommons.uri.edu/ele_facpubs/710/) · [Halevi–Polyakov–Shoup](https://eprint.iacr.org/2018/117) · [Qu–Xu](https://eprint.iacr.org/2024/417) · [Batch 064](decisions/batch-064.md)

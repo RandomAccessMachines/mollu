@@ -15,6 +15,14 @@ Mollu.BGVDecode.phase_support_collision (q t e : ℤ) (lower : q < 2 * (t * e)) 
   ∃ (m : ℤ), 0 < m ∧ m < t ∧ t * e ≡ m + t * -e [ZMOD q]
 Mollu.BGVDecode.zero_message_wrap_failure (q t e : ℤ) (fits : t < q) (he : 0 < e ∧ e < t) (wraps : q < 2 * (t * e))
   (coprime : IsCoprime t q) : ¬Mollu.MaskReuse.centered q (t * e) ≡ 0 [ZMOD t]
+Mollu.BGVPhaseCorrection.distant_coefficient_cannot_be_repaired (q t m d δ B : ℤ) (hq : 0 < q) (odd : q % 2 = 1)
+  (ht : 0 < t) (coprime : IsCoprime t q) (message : 0 ≤ m ∧ m < t) (centered : 2 * |d| < q) (correction : |δ| ≤ B)
+  (gap : q + 2 * t * (B + 1) < 2 * t * |d|) : ¬Mollu.MaskReuse.centered q (m + t * (d + δ)) ≡ m [ZMOD t]
+Mollu.BGVTerminalDrop.two_drop_centered_budget (q₀ q₁ q₂ t H R r ρ₁ ρ₂ u₁ u₀ : ℤ) (_hq₀ : 0 < q₀) (hq₁ : 1 < q₁)
+  (hq₂ : 1 < q₂) (ht : 0 < t) (hH : 0 ≤ H) (hr : |r| ≤ R) (hρ₁ : 2 * |ρ₁| ≤ (1 + H) * (q₁ - 1))
+  (hρ₂ : 2 * |ρ₂| ≤ (1 + H) * (q₂ - 1)) (step₂ : q₂ * u₁ = r - t * ρ₂) (step₁ : q₁ * u₀ = u₁ - t * ρ₁)
+  (budget : 2 * R + t * (1 + H) * (q₁ * q₂ - 1) < q₀ * q₁ * q₂) :
+  2 * |u₁| < q₀ * q₁ ∧ 2 * |u₀| < q₀ ∧ q₁ * q₂ * u₀ ≡ r [ZMOD t]
 Mollu.BranchProjection.flip_does_not_factor.{u_1} {S : Type u_1} [CommRing S] (u : S) (nonzero : 2 * u ≠ 0) :
   ¬∃ (f : S → S),
       ∀ (p : S × S),
@@ -459,6 +467,12 @@ Mollu.RNSPlanning.step_covers.{u_1} {I : Type u_1} [Fintype I] (incoming : List 
         incoming))
     (List.flatMap (fun (entry : Mollu.RNSPlanning.Incoming I) => Mollu.RNSPlanning.extend entry.exactChoices entry.edge)
       incoming)
+Mollu.ReciprocalCRT.carry_of_guarded_interval (scale D size k r A Z : ℤ) (scale_pos : 0 < scale)
+  (denominator_pos : 0 < D) (_size_nonnegative : 0 ≤ size) (residue_nonnegative : 0 ≤ r) (guard : r + size ≤ scale)
+  (split : A = scale * k + r) (lower : D * A ≤ scale * Z) (upper : scale * Z < D * (A + size)) : Z / D = k
+Mollu.ReciprocalCRT.lower_word_bounds (scale q y R a : ℤ) (scale_pos : 0 < scale) (q_pos : 0 < q)
+  (word : 0 ≤ y ∧ y < scale) (recip_lo : q * R ≤ scale ^ 2) (recip_hi : scale ^ 2 < q * (R + 1))
+  (round_lo : scale * a ≤ y * R) (round_hi : y * R < scale * (a + 1)) : q * a ≤ scale * y ∧ scale * y < q * (a + 2)
 Mollu.RefreshModel.mulVec_error_bound.{u_1, u_2} {I : Type u_1} [Fintype I] {R : Type u_2} [NormedField R]
   (a : Matrix I I R) (error : I → R) (bound : I → ℝ) (bounded : ∀ (j : I), ‖error j‖ ≤ bound j) (i : I) :
   ‖a.mulVec error i‖ ≤ Mollu.RefreshModel.rowBound a bound i

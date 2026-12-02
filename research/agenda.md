@@ -11,6 +11,14 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
+Benchmark the guarded integer carry in a target-modular loop
+against the pinned conversion and an exact fixed-work control.
+Use matched word reductions and include midpoint-heavy inputs
+so fallback cannot disappear from the decision. E′ remains
+the strongest measured Stories260K FFN comparator. Test an actual
+inference path only if the kernel wins a meaningful boundary.
+[Batch 064](decisions/batch-064.md) · [Batch 061](batches/061-real-ci-timing.md)
+
 Direct contraction supersedes the materialized base-secret
 extension at the fresh base-row boundary. The trained two-stage
 classifier then shows a scoped latency and evaluation-bank advantage
@@ -57,11 +65,14 @@ raw square. A fresh gate reset passes the first square
 and fails the raw fourth power. Three smaller fields
 restore fresh single-limb decoding. Their first encrypted
 square still fails with the tested wire-plausible modulus
-allocation. The next test reallocates the exit modulus
-budget to the tensor prefix while preserving the exact
-program and strict wire floor. Require both raw squares
-to pass before any full-pipeline performance work.
-[Batch 057](decisions/batch-057.md) · [Batch 058](decisions/batch-058.md) · [Batch 059](decisions/batch-059.md) · [Continuation](continuation.md)
+allocation. Moving about eleven physical bits to the working
+prefix makes the first square exact, but all three projected
+fourth-power vectors fail before relinearization. The local
+rounding-order correction cannot close the measured gap
+at those fixed tensor inputs. The two selected output-aware
+quartics also miss held-out fidelity. Keep these profiles
+closed until a different representation supplies a new gate.
+[Batch 057](decisions/batch-057.md) · [Batch 059](decisions/batch-059.md) · [Batch 060](decisions/batch-060.md) · [Batch 062](batches/062-output-aware-int-quartic.md) · [Batch 063](decisions/batch-063.md) · [Continuation](continuation.md)
 
 ## Discovery tracks
 

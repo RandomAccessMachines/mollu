@@ -1,0 +1,4554 @@
+{
+  "mode": "mixed-one-p",
+  "compiled_source_revision": "9d01874d1a01f6ff518726138e9e11ba5019e52b",
+  "grouped_trace_layout": "indexed",
+  "log_n": 11,
+  "log_slots": 3,
+  "exact_bases": {
+    "full-q-p0": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153
+      ],
+      "qp_decimal": "1833227311820272689557946399688470818299355002665521005419244677402131755126303606399570790293534659062866649650762275218551140447367185055986975733374429649579721987249314785664594491330633689524168410661766565487958195393802018136101777288143720022017"
+    },
+    "full-q-p0p1": {
+      "q": [
+        1099512938497,
+        2147352577,
+        2146959361,
+        2148728833,
+        34359410689,
+        34359214081,
+        34357444609,
+        36028797019488257,
+        36028797020209153,
+        36028797017456641,
+        36028797020602369,
+        36028797020864513,
+        36028797023420417,
+        36028797014704129,
+        36028797014573057,
+        4503599627763713,
+        4503599628353537
+      ],
+      "p": [
+        72057594038321153,
+        786433
+      ],
+      "qp_decimal": "1441710454516752512067124460946203171047616652811253680854872849383390682579244324091633655322915342530787407884797928386950829035444317445135005286924852832607929501598440374834564039600624244353560335701965065396391427478133902528828929018046730168074895361"
+    },
+    "q0-p0": {
+      "q": [
+        1099512938497
+      ],
+      "p": [
+        72057594038321153
+      ],
+      "qp_decimal": "79228256962098399759623127041"
+    }
+  },
+  "dense_ternary_weight": 1024,
+  "sparse_ternary_weight": 32,
+  "row_error_sampler": {
+    "Type": "DiscreteGaussian",
+    "Sigma": 3.2,
+    "Bound": 19.2
+  },
+  "randomness": "fresh private entropy for secrets, row masks, Gaussian errors and encryption per independent key draw",
+  "public_fixture_rule": "public deterministic waveform, ID = mode_offset + 10*draw + index, index zero reserved for warmup",
+  "process_schedule": "ABC, CBA, BCA, ACB by key draw, then one warmup and fixed timed input order",
+  "go_version": "go1.25.2",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "gomaxprocs": 2,
+  "gomemlimit": "6800MiB",
+  "required_independent_draws": 1,
+  "required_timed_inputs_per_draw": 1,
+  "key_blocks": [
+    {
+      "independent_key_draw": 0,
+      "secrets_and_low_key_generation_ns": 2034750,
+      "issuer_key_material_preparation_ns": 580744791,
+      "manifests_in_execution_order": [
+        {
+          "arm": "native",
+          "log_n": 11,
+          "log_slots": 3,
+          "keys": [
+            {
+              "id": "bridge",
+              "kind": "low-switch",
+              "basis": "q0-p0",
+              "source": "dense",
+              "target": "sparse",
+              "row_payload_q_indices": [
+                [
+                  0
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "dense_to_sparse",
+                  "detail": "low bridge",
+                  "level_q_min": 0,
+                  "level_q_max": 0,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 65536,
+              "serialized_bytes": 65632,
+              "material_sha256": "c63b71c1d73802570127ba629052e8c7f083e29ea4c456792f06e81290f24df3",
+              "generation_ns": 0,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 587750
+            },
+            {
+              "id": "native-125",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_125^-1(dense)",
+              "galois": 125,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "2d1542ad0104c8043158a14a8a14863805fcffa9f7e3f1ce64ee4070c18c6b83",
+              "generation_ns": 17201458,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10055375
+            },
+            {
+              "id": "native-1505",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_1505^-1(dense)",
+              "galois": 1505,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "repack",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                },
+                {
+                  "stage": "trace",
+                  "detail": "step_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "8bdc81e0155e72acec2dd7b54aa5e20a5a658c94d5e5cc64d7dbf66250f1a700",
+              "generation_ns": 17251583,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9922209
+            },
+            {
+              "id": "native-2049",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_2049^-1(dense)",
+              "galois": 2049,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_6",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "94018b3699bab46a137d358784ca200340fb181eb89c351dcb204b1dd953798a",
+              "generation_ns": 16425333,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10031334
+            },
+            {
+              "id": "native-25",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_25^-1(dense)",
+              "galois": 25,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "c584217ec3f0e7dd9b37f36bd5c140e93e3eedbd0702423bae869434528ebde9",
+              "generation_ns": 16722833,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9895916
+            },
+            {
+              "id": "native-301",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_301^-1(dense)",
+              "galois": 301,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "204d472a0a7a99af386952a3064e266d5f9652c680d1f692dde547c113d0b367",
+              "generation_ns": 16497375,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10024333
+            },
+            {
+              "id": "native-3073",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_3073^-1(dense)",
+              "galois": 3073,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_5",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "a0e36843e1ba6e4f11134b9c945a599121729c93a3ef6e15e1d3650d9fb36c29",
+              "generation_ns": 16815208,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9913625
+            },
+            {
+              "id": "native-3585",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_3585^-1(dense)",
+              "galois": 3585,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_4",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "437c13e8f0c7dfe12ddc4cf55c33ba68c7830dcc241a5377438522964e502e91",
+              "generation_ns": 16502750,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9954708
+            },
+            {
+              "id": "native-3841",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_3841^-1(dense)",
+              "galois": 3841,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_3",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "25c563467d8485a6d50b55738b1541b40a081a7ff84cf57b232d51d56dddd099",
+              "generation_ns": 16428709,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9946541
+            },
+            {
+              "id": "native-3969",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_3969^-1(dense)",
+              "galois": 3969,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_2",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "3285b5cf6795a14d24bc208aba9ebfc4adb4e71ec46bf5a4ec95ebaa6a2eef54",
+              "generation_ns": 16384375,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9920459
+            },
+            {
+              "id": "native-4033",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_4033^-1(dense)",
+              "galois": 4033,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_1",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "9221d559702083004ce132a02e9c90a443c444d4aee36932fa9266ff8555cd50",
+              "generation_ns": 16459084,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9782417
+            },
+            {
+              "id": "native-4095",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_4095^-1(dense)",
+              "galois": 4095,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "conjugate",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "b4d5593f853d0de48919a8d8b07997332cb05037b5398f6f41f31c52d1c07e0e",
+              "generation_ns": 16569750,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 12786375
+            },
+            {
+              "id": "native-5",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_5^-1(dense)",
+              "galois": 5,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "ac1a68b2e75bfa78852cad53d043c1b7bc58c61b1bc226f0b55216cb3201bd12",
+              "generation_ns": 16447250,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9738833
+            },
+            {
+              "id": "native-625",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_625^-1(dense)",
+              "galois": 625,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_2",
+                  "level_q_min": 4,
+                  "level_q_max": 4,
+                  "level_p": 0
+                },
+                {
+                  "stage": "application",
+                  "detail": "projection",
+                  "level_q_min": 3,
+                  "level_q_max": 3,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "643694d23af3344fc772cc15257bc6ed5c265ea8210d06b411f12c26cb97c3f8",
+              "generation_ns": 16678167,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9711667
+            },
+            {
+              "id": "relin",
+              "kind": "relinearization",
+              "basis": "full-q-p0",
+              "source": "dense^2",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "eval_mod",
+                  "detail": "consumed-stage interval",
+                  "level_q_min": 6,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032736,
+              "material_sha256": "f60a7f2bb779be4ac13238007e81cb345d8b2f66e8988219f428f1af82f5b8b5",
+              "generation_ns": 16215000,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9985959
+            },
+            {
+              "id": "return-full-q-p0",
+              "kind": "aggregate-return",
+              "basis": "full-q-p0",
+              "source": "sparse",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "aggregate_return",
+                  "detail": "shared digit",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "summed-qp-ntt-montgomery-row",
+              "loaded_coefficient_bytes": 589824,
+              "serialized_bytes": 590144,
+              "material_sha256": "066c3c7d069cecac9f6ecb00d0059969654a0eb668d4aab011edd56980c32683",
+              "generation_ns": 16226459,
+              "aggregation_ns": 473041,
+              "serialization_and_hash_ns": 752541
+            }
+          ]
+        },
+        {
+          "arm": "one-p-return-grouped-trace",
+          "grouped_trace_layout": "indexed",
+          "log_n": 11,
+          "log_slots": 3,
+          "keys": [
+            {
+              "id": "bridge",
+              "kind": "low-switch",
+              "basis": "q0-p0",
+              "source": "dense",
+              "target": "sparse",
+              "row_payload_q_indices": [
+                [
+                  0
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "dense_to_sparse",
+                  "detail": "low bridge",
+                  "level_q_min": 0,
+                  "level_q_max": 0,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 65536,
+              "serialized_bytes": 65632,
+              "material_sha256": "c63b71c1d73802570127ba629052e8c7f083e29ea4c456792f06e81290f24df3",
+              "generation_ns": 0,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 587750
+            },
+            {
+              "id": "grouped-1505",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_1505^-1(dense)",
+              "galois": 1505,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "5708a5d5c0ecbd7bd646a5d0561df4f65e31263dd6b8680ee091df00ce02a3e6",
+              "generation_ns": 17732792,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8772750
+            },
+            {
+              "id": "grouped-2049",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_2049^-1(dense)",
+              "galois": 2049,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_6",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "d3383183d9a268d71fbe42da055b5ac0c89c36793754450d559b77a1c4d5c055",
+              "generation_ns": 17945708,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8711208
+            },
+            {
+              "id": "grouped-3073",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3073^-1(dense)",
+              "galois": 3073,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_5",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "0b406848f360e32b35ba89fbf74fc8d345dfa19d3fb62df73cd03b8acdbe723a",
+              "generation_ns": 18021000,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8554625
+            },
+            {
+              "id": "grouped-3585",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3585^-1(dense)",
+              "galois": 3585,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_4",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "300630af82a77021aae2f0d0cac903d86a89a68e98939909b943da3272fd9fe0",
+              "generation_ns": 18209792,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8501625
+            },
+            {
+              "id": "grouped-3841",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3841^-1(dense)",
+              "galois": 3841,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_3",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "2ebfa09e710bfa0a406a917a414fc7772ee58181f4b8fca01c190f036a746e4c",
+              "generation_ns": 17918667,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8508375
+            },
+            {
+              "id": "grouped-3969",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3969^-1(dense)",
+              "galois": 3969,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_2",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "5643e524eae0b9c18b4ccd3f9727c2ada2d9c3f11e74705c519e348440bb5488",
+              "generation_ns": 17859333,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8684083
+            },
+            {
+              "id": "grouped-4033",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_4033^-1(dense)",
+              "galois": 4033,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_1",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "8fc681e40bbe28afebee7e908556deb2a2374951ec3dbf6467842baf53e4aca0",
+              "generation_ns": 18083291,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8614167
+            },
+            {
+              "id": "native-125",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_125^-1(dense)",
+              "galois": 125,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "2d1542ad0104c8043158a14a8a14863805fcffa9f7e3f1ce64ee4070c18c6b83",
+              "generation_ns": 17201458,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10055375
+            },
+            {
+              "id": "native-1505",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_1505^-1(dense)",
+              "galois": 1505,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "repack",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "8bdc81e0155e72acec2dd7b54aa5e20a5a658c94d5e5cc64d7dbf66250f1a700",
+              "generation_ns": 17251583,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9922209
+            },
+            {
+              "id": "native-25",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_25^-1(dense)",
+              "galois": 25,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "c584217ec3f0e7dd9b37f36bd5c140e93e3eedbd0702423bae869434528ebde9",
+              "generation_ns": 16722833,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9895916
+            },
+            {
+              "id": "native-301",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_301^-1(dense)",
+              "galois": 301,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "204d472a0a7a99af386952a3064e266d5f9652c680d1f692dde547c113d0b367",
+              "generation_ns": 16497375,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10024333
+            },
+            {
+              "id": "native-4095",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_4095^-1(dense)",
+              "galois": 4095,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "conjugate",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "b4d5593f853d0de48919a8d8b07997332cb05037b5398f6f41f31c52d1c07e0e",
+              "generation_ns": 16569750,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 12786375
+            },
+            {
+              "id": "native-5",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_5^-1(dense)",
+              "galois": 5,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "ac1a68b2e75bfa78852cad53d043c1b7bc58c61b1bc226f0b55216cb3201bd12",
+              "generation_ns": 16447250,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9738833
+            },
+            {
+              "id": "native-625",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_625^-1(dense)",
+              "galois": 625,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_2",
+                  "level_q_min": 4,
+                  "level_q_max": 4,
+                  "level_p": 0
+                },
+                {
+                  "stage": "application",
+                  "detail": "projection",
+                  "level_q_min": 3,
+                  "level_q_max": 3,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "643694d23af3344fc772cc15257bc6ed5c265ea8210d06b411f12c26cb97c3f8",
+              "generation_ns": 16678167,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9711667
+            },
+            {
+              "id": "relin",
+              "kind": "relinearization",
+              "basis": "full-q-p0",
+              "source": "dense^2",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "eval_mod",
+                  "detail": "consumed-stage interval",
+                  "level_q_min": 6,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032736,
+              "material_sha256": "f60a7f2bb779be4ac13238007e81cb345d8b2f66e8988219f428f1af82f5b8b5",
+              "generation_ns": 16215000,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9985959
+            },
+            {
+              "id": "return-full-q-p0",
+              "kind": "aggregate-return",
+              "basis": "full-q-p0",
+              "source": "sparse",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "aggregate_return",
+                  "detail": "shared digit",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "summed-qp-ntt-montgomery-row",
+              "loaded_coefficient_bytes": 589824,
+              "serialized_bytes": 590144,
+              "material_sha256": "066c3c7d069cecac9f6ecb00d0059969654a0eb668d4aab011edd56980c32683",
+              "generation_ns": 16226459,
+              "aggregation_ns": 473041,
+              "serialization_and_hash_ns": 752541
+            }
+          ]
+        },
+        {
+          "arm": "one-p-return-mixed-trace",
+          "grouped_trace_layout": "indexed",
+          "log_n": 11,
+          "log_slots": 3,
+          "keys": [
+            {
+              "id": "bridge",
+              "kind": "low-switch",
+              "basis": "q0-p0",
+              "source": "dense",
+              "target": "sparse",
+              "row_payload_q_indices": [
+                [
+                  0
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "dense_to_sparse",
+                  "detail": "low bridge",
+                  "level_q_min": 0,
+                  "level_q_max": 0,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 65536,
+              "serialized_bytes": 65632,
+              "material_sha256": "c63b71c1d73802570127ba629052e8c7f083e29ea4c456792f06e81290f24df3",
+              "generation_ns": 0,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 587750
+            },
+            {
+              "id": "grouped-2049",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_2049^-1(dense)",
+              "galois": 2049,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_6",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "d3383183d9a268d71fbe42da055b5ac0c89c36793754450d559b77a1c4d5c055",
+              "generation_ns": 17945708,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8711208
+            },
+            {
+              "id": "grouped-3073",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3073^-1(dense)",
+              "galois": 3073,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_5",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "0b406848f360e32b35ba89fbf74fc8d345dfa19d3fb62df73cd03b8acdbe723a",
+              "generation_ns": 18021000,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8554625
+            },
+            {
+              "id": "grouped-3585",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3585^-1(dense)",
+              "galois": 3585,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_4",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "300630af82a77021aae2f0d0cac903d86a89a68e98939909b943da3272fd9fe0",
+              "generation_ns": 18209792,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8501625
+            },
+            {
+              "id": "grouped-3841",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3841^-1(dense)",
+              "galois": 3841,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_3",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "2ebfa09e710bfa0a406a917a414fc7772ee58181f4b8fca01c190f036a746e4c",
+              "generation_ns": 17918667,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8508375
+            },
+            {
+              "id": "grouped-3969",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_3969^-1(dense)",
+              "galois": 3969,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_2",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "5643e524eae0b9c18b4ccd3f9727c2ada2d9c3f11e74705c519e348440bb5488",
+              "generation_ns": 17859333,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8684083
+            },
+            {
+              "id": "grouped-4033",
+              "kind": "exact-galois",
+              "basis": "full-q-p0p1",
+              "source": "dense",
+              "target": "sigma_4033^-1(dense)",
+              "galois": 4033,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 14,
+              "consumers": [
+                {
+                  "stage": "trace",
+                  "detail": "step_1",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 1
+                }
+              ],
+              "format": "indexed-qp-ntt-montgomery-rows",
+              "loaded_coefficient_bytes": 8716288,
+              "serialized_bytes": 8720992,
+              "material_sha256": "8fc681e40bbe28afebee7e908556deb2a2374951ec3dbf6467842baf53e4aca0",
+              "generation_ns": 18083291,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 8614167
+            },
+            {
+              "id": "native-125",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_125^-1(dense)",
+              "galois": 125,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "2d1542ad0104c8043158a14a8a14863805fcffa9f7e3f1ce64ee4070c18c6b83",
+              "generation_ns": 17201458,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10055375
+            },
+            {
+              "id": "native-1505",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_1505^-1(dense)",
+              "galois": 1505,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "repack",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                },
+                {
+                  "stage": "trace",
+                  "detail": "step_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "8bdc81e0155e72acec2dd7b54aa5e20a5a658c94d5e5cc64d7dbf66250f1a700",
+              "generation_ns": 17251583,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9922209
+            },
+            {
+              "id": "native-25",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_25^-1(dense)",
+              "galois": 25,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "c584217ec3f0e7dd9b37f36bd5c140e93e3eedbd0702423bae869434528ebde9",
+              "generation_ns": 16722833,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9895916
+            },
+            {
+              "id": "native-301",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_301^-1(dense)",
+              "galois": 301,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "204d472a0a7a99af386952a3064e266d5f9652c680d1f692dde547c113d0b367",
+              "generation_ns": 16497375,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 10024333
+            },
+            {
+              "id": "native-4095",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_4095^-1(dense)",
+              "galois": 4095,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "conjugate",
+                  "level_q_min": 14,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "b4d5593f853d0de48919a8d8b07997332cb05037b5398f6f41f31c52d1c07e0e",
+              "generation_ns": 16569750,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 12786375
+            },
+            {
+              "id": "native-5",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_5^-1(dense)",
+              "galois": 5,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_0",
+                  "level_q_min": 6,
+                  "level_q_max": 6,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "ac1a68b2e75bfa78852cad53d043c1b7bc58c61b1bc226f0b55216cb3201bd12",
+              "generation_ns": 16447250,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9738833
+            },
+            {
+              "id": "native-625",
+              "kind": "native-galois",
+              "basis": "full-q-p0",
+              "source": "dense",
+              "target": "sigma_625^-1(dense)",
+              "galois": 625,
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_0",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                },
+                {
+                  "stage": "coeffs_to_slots",
+                  "detail": "factor_1",
+                  "level_q_min": 15,
+                  "level_q_max": 15,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_1",
+                  "level_q_min": 5,
+                  "level_q_max": 5,
+                  "level_p": 0
+                },
+                {
+                  "stage": "slots_to_coeffs",
+                  "detail": "factor_2",
+                  "level_q_min": 4,
+                  "level_q_max": 4,
+                  "level_p": 0
+                },
+                {
+                  "stage": "application",
+                  "detail": "projection",
+                  "level_q_min": 3,
+                  "level_q_max": 3,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-galois",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032752,
+              "material_sha256": "643694d23af3344fc772cc15257bc6ed5c265ea8210d06b411f12c26cb97c3f8",
+              "generation_ns": 16678167,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9711667
+            },
+            {
+              "id": "relin",
+              "kind": "relinearization",
+              "basis": "full-q-p0",
+              "source": "dense^2",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 17,
+              "consumers": [
+                {
+                  "stage": "eval_mod",
+                  "detail": "consumed-stage interval",
+                  "level_q_min": 6,
+                  "level_q_max": 14,
+                  "level_p": 0
+                }
+              ],
+              "format": "lattigo-uncompressed-evk",
+              "loaded_coefficient_bytes": 10027008,
+              "serialized_bytes": 10032736,
+              "material_sha256": "f60a7f2bb779be4ac13238007e81cb345d8b2f66e8988219f428f1af82f5b8b5",
+              "generation_ns": 16215000,
+              "aggregation_ns": 0,
+              "serialization_and_hash_ns": 9985959
+            },
+            {
+              "id": "return-full-q-p0",
+              "kind": "aggregate-return",
+              "basis": "full-q-p0",
+              "source": "sparse",
+              "target": "dense",
+              "row_payload_q_indices": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  9
+                ],
+                [
+                  10
+                ],
+                [
+                  11
+                ],
+                [
+                  12
+                ],
+                [
+                  13
+                ],
+                [
+                  14
+                ],
+                [
+                  15
+                ],
+                [
+                  16
+                ]
+              ],
+              "resident_rows": 1,
+              "consumers": [
+                {
+                  "stage": "aggregate_return",
+                  "detail": "shared digit",
+                  "level_q_min": 16,
+                  "level_q_max": 16,
+                  "level_p": 0
+                }
+              ],
+              "format": "summed-qp-ntt-montgomery-row",
+              "loaded_coefficient_bytes": 589824,
+              "serialized_bytes": 590144,
+              "material_sha256": "066c3c7d069cecac9f6ecb00d0059969654a0eb668d4aab011edd56980c32683",
+              "generation_ns": 16226459,
+              "aggregation_ns": 473041,
+              "serialization_and_hash_ns": 752541
+            }
+          ]
+        }
+      ],
+      "workers_in_execution_order": [
+        {
+          "pid": 16043,
+          "arm": "native",
+          "loaded_key_ids": [
+            "bridge",
+            "native-125",
+            "native-1505",
+            "native-2049",
+            "native-25",
+            "native-301",
+            "native-3073",
+            "native-3585",
+            "native-3841",
+            "native-3969",
+            "native-4033",
+            "native-4095",
+            "native-5",
+            "native-625",
+            "relin",
+            "return-full-q-p0"
+          ],
+          "loaded_key_coefficient_bytes": 141033472,
+          "loaded_key_serialized_bytes": 141114288,
+          "public_plan_preparation_ns": 28403708,
+          "key_loading_and_validation_ns": 95686958,
+          "bind_and_explicit_scratch_preparation_ns": 331084,
+          "input_loading_and_validation_ns": 236042,
+          "post_gc_heap_before_key_load_bytes": 4831176,
+          "post_gc_heap_after_key_load_bytes": 146017784,
+          "post_gc_heap_after_binding_and_input_load_bytes": 148429536,
+          "post_gc_heap_after_warmup_bytes": 160281944,
+          "return_scratch_coefficient_bytes": 1458176,
+          "grouped_trace_scratch_coefficient_bytes": 0,
+          "return_output_buffer_bytes": 557056,
+          "completed_two_cycle_warmups": 1,
+          "warmup_input": {
+            "public_fixture": 1800,
+            "ciphertext_sha256": "764598a351e894049ff2fd25f9fcefb8e95d5af2fa4169a8c976a33290a67cf2"
+          },
+          "peak_process_rss_through_online_bytes": 202309632,
+          "samples": [
+            {
+              "input": {
+                "public_fixture": 1801,
+                "ciphertext_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b"
+              },
+              "two_cycle_online_ns": 352362125,
+              "heap_allocated_bytes": 22370536,
+              "allocation_count": 24383,
+              "gc_cycles": 0,
+              "gc_pause_ns": 0,
+              "cycles": [
+                {
+                  "pre_drop_input_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b",
+                  "projected_output_sha256": "df8650045d818c47b524c1c94b9d09c451fb94071f9147aa04d0669cde3a2649",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 4959
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 14708
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 145166
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1493958
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 62031500
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 48015292
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 55578167
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7548583
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1281000
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 3.9019658434861423e-7,
+                    "rms": 1.9400461090399036e-7,
+                    "max_relative": 0.0000028779756507613143,
+                    "relative_slots": 2,
+                    "max_imaginary_error": 3.3240641270082527e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                },
+                {
+                  "pre_drop_input_sha256": "df8650045d818c47b524c1c94b9d09c451fb94071f9147aa04d0669cde3a2649",
+                  "projected_output_sha256": "9d5e706bf3da18565333ad9bfee86855f1705bf6b85a771824f58e5d4614c44a",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 6208
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 9875
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 137875
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1489417
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 62482792
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 47560375
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 55656500
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7610750
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1279209
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 1.506324663355447e-7,
+                    "rms": 7.802475578913548e-8,
+                    "max_relative": 0,
+                    "relative_slots": 0,
+                    "max_imaginary_error": 1.2092132304838965e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pid": 16044,
+          "arm": "one-p-return-grouped-trace",
+          "loaded_key_ids": [
+            "bridge",
+            "grouped-1505",
+            "grouped-2049",
+            "grouped-3073",
+            "grouped-3585",
+            "grouped-3841",
+            "grouped-3969",
+            "grouped-4033",
+            "native-125",
+            "native-1505",
+            "native-25",
+            "native-301",
+            "native-4095",
+            "native-5",
+            "native-625",
+            "relin",
+            "return-full-q-p0"
+          ],
+          "loaded_key_coefficient_bytes": 141885440,
+          "loaded_key_serialized_bytes": 141964720,
+          "public_plan_preparation_ns": 51702000,
+          "key_loading_and_validation_ns": 95985458,
+          "bind_and_explicit_scratch_preparation_ns": 547542,
+          "input_loading_and_validation_ns": 244333,
+          "post_gc_heap_before_key_load_bytes": 5460976,
+          "post_gc_heap_after_key_load_bytes": 147501648,
+          "post_gc_heap_after_binding_and_input_load_bytes": 153146184,
+          "post_gc_heap_after_warmup_bytes": 164238536,
+          "return_scratch_coefficient_bytes": 1458176,
+          "grouped_trace_scratch_coefficient_bytes": 3162112,
+          "return_output_buffer_bytes": 557056,
+          "completed_two_cycle_warmups": 1,
+          "warmup_input": {
+            "public_fixture": 1800,
+            "ciphertext_sha256": "764598a351e894049ff2fd25f9fcefb8e95d5af2fa4169a8c976a33290a67cf2"
+          },
+          "peak_process_rss_through_online_bytes": 206487552,
+          "samples": [
+            {
+              "input": {
+                "public_fixture": 1801,
+                "ciphertext_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b"
+              },
+              "two_cycle_online_ns": 323523667,
+              "heap_allocated_bytes": 22032664,
+              "allocation_count": 20804,
+              "gc_cycles": 0,
+              "gc_pause_ns": 0,
+              "cycles": [
+                {
+                  "pre_drop_input_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b",
+                  "projected_output_sha256": "74e101430f84a242d8900940d095508844e73dad84fff0b85d62a0fd16cf7de8",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 10125
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 17083
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 145750
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1493959
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 52364750
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 46481542
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 51958500
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7554667
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1273083
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 3.898142546270539e-7,
+                    "rms": 2.0046461545215002e-7,
+                    "max_relative": 0.0000028751556987849277,
+                    "relative_slots": 2,
+                    "max_imaginary_error": 3.4412962771068756e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                },
+                {
+                  "pre_drop_input_sha256": "74e101430f84a242d8900940d095508844e73dad84fff0b85d62a0fd16cf7de8",
+                  "projected_output_sha256": "ad55592c40cb40f99b096a0cb29ba60a794f779898b03cffafadce1d9ac17b6e",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 6709
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 10208
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 137917
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1488667
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 52288458
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 45983166
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 53296084
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7720958
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1281416
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 1.3035919353860935e-7,
+                    "rms": 7.072925745222688e-8,
+                    "max_relative": 0,
+                    "relative_slots": 0,
+                    "max_imaginary_error": 1.1603561061307444e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pid": 16051,
+          "arm": "one-p-return-mixed-trace",
+          "loaded_key_ids": [
+            "bridge",
+            "grouped-2049",
+            "grouped-3073",
+            "grouped-3585",
+            "grouped-3841",
+            "grouped-3969",
+            "grouped-4033",
+            "native-125",
+            "native-1505",
+            "native-25",
+            "native-301",
+            "native-4095",
+            "native-5",
+            "native-625",
+            "relin",
+            "return-full-q-p0"
+          ],
+          "loaded_key_coefficient_bytes": 133169152,
+          "loaded_key_serialized_bytes": 133243728,
+          "public_plan_preparation_ns": 52017583,
+          "key_loading_and_validation_ns": 90633917,
+          "bind_and_explicit_scratch_preparation_ns": 510625,
+          "input_loading_and_validation_ns": 230000,
+          "post_gc_heap_before_key_load_bytes": 5460416,
+          "post_gc_heap_after_key_load_bytes": 138769560,
+          "post_gc_heap_after_binding_and_input_load_bytes": 144398256,
+          "post_gc_heap_after_warmup_bytes": 155721112,
+          "return_scratch_coefficient_bytes": 1458176,
+          "grouped_trace_scratch_coefficient_bytes": 3162112,
+          "return_output_buffer_bytes": 557056,
+          "completed_two_cycle_warmups": 1,
+          "warmup_input": {
+            "public_fixture": 1800,
+            "ciphertext_sha256": "764598a351e894049ff2fd25f9fcefb8e95d5af2fa4169a8c976a33290a67cf2"
+          },
+          "peak_process_rss_through_online_bytes": 197836800,
+          "samples": [
+            {
+              "input": {
+                "public_fixture": 1801,
+                "ciphertext_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b"
+              },
+              "two_cycle_online_ns": 340452167,
+              "heap_allocated_bytes": 22175216,
+              "allocation_count": 21352,
+              "gc_cycles": 0,
+              "gc_pause_ns": 0,
+              "cycles": [
+                {
+                  "pre_drop_input_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b",
+                  "projected_output_sha256": "46802b5e717d9ce38125520455bfb8b3a42223b8765aea5a5ec8f39580a892e5",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 20125
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 17167
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 150709
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1500792
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 54699250
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 50150458
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 56344333
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7616375
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1272500
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 3.8510391573926785e-7,
+                    "rms": 1.951183423419237e-7,
+                    "max_relative": 0.0000028404136196134436,
+                    "relative_slots": 2,
+                    "max_imaginary_error": 3.330800659728794e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                },
+                {
+                  "pre_drop_input_sha256": "46802b5e717d9ce38125520455bfb8b3a42223b8765aea5a5ec8f39580a892e5",
+                  "projected_output_sha256": "88e19c1281923b9ebebcb07c7db4a5833bbda282d46395d43d85ae5603e51eb4",
+                  "stages": [
+                    {
+                      "name": "copy_and_drop",
+                      "ns": 6666
+                    },
+                    {
+                      "name": "scale_down",
+                      "ns": 10583
+                    },
+                    {
+                      "name": "dense_to_sparse",
+                      "ns": 137667
+                    },
+                    {
+                      "name": "aggregate_return",
+                      "ns": 1494834
+                    },
+                    {
+                      "name": "trace",
+                      "ns": 53923666
+                    },
+                    {
+                      "name": "coeffs_to_slots",
+                      "ns": 48318709
+                    },
+                    {
+                      "name": "eval_mod",
+                      "ns": 55887500
+                    },
+                    {
+                      "name": "slots_to_coeffs",
+                      "ns": 7614417
+                    },
+                    {
+                      "name": "application",
+                      "ns": 1274500
+                    }
+                  ],
+                  "accuracy": {
+                    "max_absolute": 1.1859982781198358e-7,
+                    "rms": 6.712314628187595e-8,
+                    "max_relative": 0,
+                    "relative_slots": 0,
+                    "max_imaginary_error": 1.1090754411732795e-7,
+                    "level": 2,
+                    "degree": 1,
+                    "log_slots": 3,
+                    "log_rows": 0,
+                    "scale": 2147483648,
+                    "ntt": true,
+                    "montgomery": false,
+                    "batched": true,
+                    "bit_reversed": false
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "inputs_warmup_then_timed": [
+        {
+          "public_fixture": 1800,
+          "ciphertext_sha256": "764598a351e894049ff2fd25f9fcefb8e95d5af2fa4169a8c976a33290a67cf2"
+        },
+        {
+          "public_fixture": 1801,
+          "ciphertext_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b"
+        }
+      ],
+      "mixed_phase_outside_timing": [
+        {
+          "cycle": 1,
+          "input_sha256": "fb2cc6699823abeff0e6e1ccfe254c24b2f90c0d5fe13aa33792263c0161da0b",
+          "projection_sha256": "46802b5e717d9ce38125520455bfb8b3a42223b8765aea5a5ec8f39580a892e5",
+          "input_phase_residual_linf_q0": "12",
+          "bridge_phase_residual_linf_q0": "6",
+          "return_phase_residual_linf_q": "316",
+          "normalized_return_residual_linf_q": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944",
+          "final_trace_ciphertext_sha256": "72d4b56887a9d65ecf22d66013195aec03a0841bec9098a50a7a8bf63aecedb4",
+          "steps": [
+            {
+              "galois": 1505,
+              "key_id": "native-1505",
+              "kernel": "pinned one-P gadget product and lowering",
+              "local_residual_linf": "293",
+              "trace_only_residual_linf": "293",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 4033,
+              "key_id": "grouped-4033",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "34",
+              "trace_only_residual_linf": "287",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194938",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3969,
+              "key_id": "grouped-3969",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "38",
+              "trace_only_residual_linf": "578",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194928",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3841,
+              "key_id": "grouped-3841",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "33",
+              "trace_only_residual_linf": "1160",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194901",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3585,
+              "key_id": "grouped-3585",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "38",
+              "trace_only_residual_linf": "2325",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194888",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194943"
+            },
+            {
+              "galois": 3073,
+              "key_id": "grouped-3073",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "37",
+              "trace_only_residual_linf": "4654",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194913",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 2049,
+              "key_id": "grouped-2049",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "32",
+              "trace_only_residual_linf": "9323",
+              "residual_with_return_linf": "9323",
+              "propagated_return_residual_linf": "144"
+            }
+          ]
+        },
+        {
+          "cycle": 2,
+          "input_sha256": "46802b5e717d9ce38125520455bfb8b3a42223b8765aea5a5ec8f39580a892e5",
+          "projection_sha256": "88e19c1281923b9ebebcb07c7db4a5833bbda282d46395d43d85ae5603e51eb4",
+          "input_phase_residual_linf_q0": "223",
+          "bridge_phase_residual_linf_q0": "6",
+          "return_phase_residual_linf_q": "287",
+          "normalized_return_residual_linf_q": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944",
+          "final_trace_ciphertext_sha256": "c2e5e64ed5e86f689bfdd7988566e87078a300221a6c0002275a6fc5f6a9f9b4",
+          "steps": [
+            {
+              "galois": 1505,
+              "key_id": "native-1505",
+              "kernel": "pinned one-P gadget product and lowering",
+              "local_residual_linf": "226",
+              "trace_only_residual_linf": "226",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194942",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 4033,
+              "key_id": "grouped-4033",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "35",
+              "trace_only_residual_linf": "295",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3969,
+              "key_id": "grouped-3969",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "33",
+              "trace_only_residual_linf": "560",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194942",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3841,
+              "key_id": "grouped-3841",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "33",
+              "trace_only_residual_linf": "1110",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194936",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3585,
+              "key_id": "grouped-3585",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "39",
+              "trace_only_residual_linf": "2218",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194930",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 3073,
+              "key_id": "grouped-3073",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "37",
+              "trace_only_residual_linf": "4427",
+              "residual_with_return_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194929",
+              "propagated_return_residual_linf": "12720569818396509915679648264407197789911564637091512905388556238114146435603652908208580551446268915204641476742618484720371674498125310327245031751467831337138515260112317479774558255973708924107326448794571707164905474600823754194944"
+            },
+            {
+              "galois": 2049,
+              "key_id": "grouped-2049",
+              "kernel": "exact signed CRT and two-P centered lowering",
+              "local_residual_linf": "32",
+              "trace_only_residual_linf": "8846",
+              "residual_with_return_linf": "8846",
+              "propagated_return_residual_linf": "160"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "accepted": true,
+  "execution_complete": true,
+  "numerical_status": "pass"
+}

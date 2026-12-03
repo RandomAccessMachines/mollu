@@ -2584,13 +2584,13 @@
       "memory": "The diagnostic uses two fresh one-P draws under the same bank geometry.",
       "weaknesses": ["Selected diagnostic inputs and fresh keys differ from the archived offending draw.", "A counterfactual term removal keeps subsequent errors fixed and is not a backend ablation."],
       "counterexamples": ["benchmarks/batch-085-layer-attribution-replay.json"],
-      "implementation": ["experiments/quantized/stories_layer_attribution_test.go", "experiments/stories_layer_attribution_replay.py"],
-      "benchmarks": ["benchmarks/batch-085-layer-attribution.json", "benchmarks/batch-085-layer-attribution-process.json"],
+      "implementation": ["experiments/quantized/stories_layer_attribution_test.go", "experiments/stories_layer_attribution_replay.py", "experiments/quantized/stories_activation_ladder_test.go", "experiments/stories_activation_ladder_replay.py"],
+      "benchmarks": ["benchmarks/batch-085-layer-attribution.json", "benchmarks/batch-085-layer-attribution-process.json", "benchmarks/batch-087-activation-ladder-qualification.json", "benchmarks/batch-087-activation-ladder-replay.json"],
       "review": "research/reviews/batch-085-independent.md",
-      "status": {"attribution": "Sampled and independently checked", "imaginary_projection": "Unsupported by this observation", "target": "Antiderivative backend"},
+      "status": {"attribution": "Sampled and independently checked", "imaginary_projection": "Unsupported by this observation", "scale_ladder": "Batch 087 passes 16 of 16 with paired median antiderivative RMS near 0.249 in both draws. The 10-bit larger QP exposure leaves security and timing open."},
       "outcome": {"class": "D", "scope": "Localizes the main sampled output error to the blocked antiderivative evaluator."},
-      "decision": "Prioritize the antiderivative scale ladder rather than adding a handoff conjugation.",
-      "next": "Test a higher internal gate and antiderivative scale at unchanged fitted function, final scale and depth, with exact QP exposure reported."
+      "decision": "Use the qualified boosted ladder as the numerical control at the same fitted function, final scale and depth.",
+      "next": "Test the two-level shorter commuted ordering with larger join primes and unchanged boosted activation; attribute the first affine and product errors."
     },
     {
       "id": "FHE-049",
@@ -2703,6 +2703,7 @@
     "083",
     "084",
     "085",
-    "086"
+    "086",
+    "087"
   ]
 }

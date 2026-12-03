@@ -24,6 +24,8 @@ ADJUSTED_LAYER_SOURCES = ("stories_first_layer_adjusted_test.go", "stories_first
 BASIS_LAYER_SOURCES = ("stories_first_layer_basis_test.go", "stories_quotient_down_test.go", *ADJUSTED_LAYER_SOURCES)
 COMMUTED_LAYER_SOURCES = ("stories_commuted_layer_campaign_test.go", "stories_commuted_rms_test.go", *BASIS_LAYER_SOURCES)
 ATTRIBUTION_LAYER_SOURCES = ("stories_layer_attribution_test.go", *BASIS_LAYER_SOURCES)
+LADDER_LAYER_SOURCES = ("stories_activation_ladder_test.go", "stories_commuted_layer_campaign_test.go",
+                        "stories_layer_attribution_test.go", "stories_commuted_rms_test.go", *BASIS_LAYER_SOURCES)
 PARTS = ("projections_ns", "activation_ns", "down_ns", "real_output_ns",
          "response_codec_ns", "decrypt_ns", "decode_ns")
 

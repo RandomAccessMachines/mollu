@@ -11,7 +11,7 @@ import uuid
 
 from experiments.stories_ffn_inherited_replay import (
     ADJUSTED_LAYER_SOURCES, ATTRIBUTION_LAYER_SOURCES, BASIS_LAYER_SOURCES, COMMUTED_LAYER_SOURCES,
-    LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest,
+    LADDER_LAYER_SOURCES, LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest,
 )
 from experiments.stories_ffn_single_query_replay import ROOT, digest, require
 
@@ -39,7 +39,8 @@ def main():
                 "081": ("FIRST_LAYER", "TestBatch081FirstLayer", ADJUSTED_LAYER_SOURCES),
                 "082": ("FIRST_LAYER", "TestBatch082FirstLayerBasis", BASIS_LAYER_SOURCES),
                 "083": ("FIRST_LAYER", "TestBatch083CommutedLayer", COMMUTED_LAYER_SOURCES),
-                "085": ("FIRST_LAYER", "TestBatch085LayerAttribution", ATTRIBUTION_LAYER_SOURCES)}
+                "085": ("FIRST_LAYER", "TestBatch085LayerAttribution", ATTRIBUTION_LAYER_SOURCES),
+                "087": ("FIRST_LAYER", "TestBatch087ActivationLadder", LADDER_LAYER_SOURCES)}
     p.add_argument("batch", choices=profiles)
     p.add_argument("mode", choices=("qualification", "timing"))
     p.add_argument("--fixture", type=Path)
@@ -48,7 +49,7 @@ def main():
     a = p.parse_args()
     batch, mode = a.batch, a.mode
     require((batch == "083") == (a.basis is not None), "Batch 083 requires an explicit special basis")
-    require(batch not in {"083", "085"} or mode == "qualification", "this profile covers the untimed screen")
+    require(batch not in {"083", "085", "087"} or mode == "qualification", "this profile covers the untimed screen")
     folder = ROOT / ".check" / f"b{batch}"
     binary = folder / "quantized.test"
     execution = str(uuid.uuid4())

@@ -1,0 +1,96 @@
+{
+  "schema": "mollu/batch-087/activation-ladder-replay/v1",
+  "qualification_sha256": "ade214699d079cc6e5fa35a47be44858ac53bbda94b8f4045421d19d3e4c2087",
+  "qualification_passed": true,
+  "ciphertexts": 32,
+  "draw_results": [
+    {
+      "draw": 0,
+      "order": [
+        "control",
+        "boosted"
+      ],
+      "paired_rms_ratios": [
+        0.25205014181656843,
+        0.24774480470775478,
+        0.2496302199494961,
+        0.24475685829625557,
+        0.2366165718707423,
+        0.2585320521939569,
+        0.23957882473410816,
+        0.25085170225878134
+      ],
+      "median_paired_rms_ratio": 0.24868751232862546
+    },
+    {
+      "draw": 1,
+      "order": [
+        "boosted",
+        "control"
+      ],
+      "paired_rms_ratios": [
+        0.24136175174188,
+        0.24708313271648166,
+        0.2467146791093865,
+        0.2507728941000151,
+        0.25014964043335325,
+        0.25182634911883683,
+        0.2454176170135189,
+        0.25281615555111925
+      ],
+      "median_paired_rms_ratio": 0.24861638657491747
+    }
+  ],
+  "arms": {
+    "control": {
+      "gate_log_scale": 34.0,
+      "hidden_log_scale": 35.035639037,
+      "down_plaintext_log_scale": 32.964344452,
+      "exposed_qp_log2": 749.412821498,
+      "samples": 16,
+      "sampled_passes": 16,
+      "aggregate_original_relative": 0.005740836611597361,
+      "worst_original_relative": 0.03940483184636753,
+      "stage_maxima": {
+        "attention_energy_coordinate": 2.0441272031552262e-05,
+        "attention_normalized": 1.7469811883098438e-05,
+        "attention_residual": 3.128376436743377e-06,
+        "ffn_energy_coordinate": 1.9297192213399828e-05,
+        "ffn_normalized": 1.4133876962910398e-05,
+        "gate": 3.7506331927768027e-06,
+        "ffn": 0.0004908575059925311,
+        "ffn_residual": 0.000490391291670549
+      },
+      "weighted_antiderivative_rms_max": 5.729445284815691e-05
+    },
+    "boosted": {
+      "gate_log_scale": 36.0,
+      "hidden_log_scale": 37.035619772,
+      "down_plaintext_log_scale": 32.964358214,
+      "exposed_qp_log2": 759.412854519,
+      "samples": 16,
+      "sampled_passes": 16,
+      "aggregate_original_relative": 0.005740186341120424,
+      "worst_original_relative": 0.039405681627835115,
+      "stage_maxima": {
+        "attention_energy_coordinate": 1.785621882008664e-05,
+        "attention_normalized": 1.8451525726014663e-05,
+        "attention_residual": 3.841145260347823e-06,
+        "ffn_energy_coordinate": 1.9279302027936233e-05,
+        "ffn_normalized": 1.4607775825187945e-05,
+        "gate": 3.096594361897185e-06,
+        "ffn": 0.00023966346589005493,
+        "ffn_residual": 0.00023985140082148575
+      },
+      "weighted_antiderivative_rms_max": 1.4042774802335231e-05
+    }
+  },
+  "sample_gate_violations": [],
+  "timing_eligible": false,
+  "added_qp_log2": 10.000033021,
+  "key_coefficient_bytes_per_arm": 2301624320,
+  "key_serialized_bytes_per_arm": 2301707262,
+  "prepared_coefficient_bytes_per_arm": 436207616,
+  "request_bytes": 10486382,
+  "response_bytes": 524606
+}

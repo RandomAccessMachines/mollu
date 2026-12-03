@@ -64,6 +64,7 @@ counterfactual changes zero acceptance decisions. Adding conjugation
 to the handoff has no supported adoption case in this sample. Repair
 precision inside the blocked antiderivative before revisiting the
 suffix key bank or adding real projection.
+[Qualified precision intervention in Batch 087](087-antiderivative-scale-ladder.md)
 
 ## Reproduction
 

@@ -57,12 +57,12 @@ Every batch links its frozen claims, proofs, measurements, and independent revie
 
 ### Current CPU results
 
-The complete first encrypted Stories260K layer now exposes its late
-precision boundary. Two special primes cut serialized keys 45.65%,
-and a separate exact scheduling change removes two Q levels. Both
-profiles miss the frozen physical accuracy contract. The observed
-antiderivative error identifies the next precision intervention.
-[Batches 082–086](research/decisions/batches-082-086.md) · [Continuation](research/continuation.md)
+The boosted first-layer CKKS profile passed sixteen encrypted
+Stories260K requests. Its antiderivative RMS error fell about
+75% in both key draws, with unchanged serialized sizes and a larger
+exposed modulus. Separate tests rejected the first two-prime and
+short-depth precision profiles and two narrow continuation routes.
+[Batch 087](research/batches/087-antiderivative-scale-ladder.md) · [Batches 082–086](research/decisions/batches-082-086.md) · [Continuation](research/continuation.md)
 
 ### Batches 014–023
 

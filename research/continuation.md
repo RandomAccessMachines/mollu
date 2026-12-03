@@ -1,37 +1,37 @@
-# Resume Mollu after Batch 086
+# Resume Mollu after Batch 087
 
-The complete position-zero layer with the 64-diagonal ordinary
-quotient missed the physical accuracy gate on one of sixteen
-requests in both native basis arms. The two-P bank stores 45.65%
-fewer key bytes with additional QP exposure. The two-level shorter
-commuted schedule stores 11.89% fewer key bytes and moves 9.52%
-fewer native wire bytes, but its frozen scale split has zero of
-sixteen full-layer passes. Neither experiment advances to timing.
-[Batches 082–086 decisions](decisions/batches-082-086.md)
+The boosted one-P antiderivative ladder now qualifies the complete
+position-zero first layer. Both arms passed all sixteen requests.
+The boosted profile cuts median weighted antiderivative RMS to
+about 0.249 of the control in each draw. Final physical peak error
+falls from `4.904e-4` to `2.399e-4`. Key and wire geometry stay
+constant and exposed QP grows by 10.000033 bits. This provides the
+next numerical control for whole-layer timing and capping.
+[Qualified ladder](batches/087-antiderivative-scale-ladder.md)
 
-**Start at the FFN antiderivative.** The whole-slot telescope
-finds its backend error largest on eight diagnostic requests.
-A hypothetical real handoff changes no accuracy decision.
-Compare a dyadically boosted gate and matched activation rescale
-primes with the frozen sequential control. Decode the gate and
-hidden antiderivative independently, use the same fitted polynomial
-and final scale, and report the exact QP exposure. Keep the
-64-diagonal quotient and all 16,384 physical slots. A sustained
-precision margin on fresh draws, including the previously offending
-inputs, gates timing. The short schedule has a separate earlier
-affine/product precision boundary.
-[Error attribution](batches/085-full-layer-error-attribution.md)
+**Next, qualify the repaired commuted layer against that control.**
+The first commuted profile used two fewer Q levels but evaluated its
+public affine branches at scale `2^28` and failed all sixteen
+requests. In the shorter 18-prime chain retain the square primes at
+Q17 and Q11 and the qualified B087 Q1 through Q5. Replace Q12 by
+`1099876728833` and Q6 by `274927845377`. These are distinct
+NTT-compatible primes at degree 32768 near 64 and 16 times their
+earlier values. Use Q13 and Q7 as the two affine plaintext scales
+so both branches rescale to S = `2^34`. Target the inverse roots at
+Q12 and 4·Q6 so the joined residual and FFN gate reach S and 4S,
+respectively. Rebuild the W2 scale from the resulting hidden
+scale. Decode the separate affine and product outputs before
+residual addition and keep all full physical accuracy gates fixed.
 
-A public scale-geometry check supplies a concrete candidate.
-Raise the level-five gate scale from `2^34` to `2^36` and use
-Q1 through Q5 equal to `68718428161, 68720459777, 68720066561,
-68722032641, 68725309441`. Each is a distinct NTT prime for
-N=32768 and the nearest supported prime to four times its
-control value. The level-one hidden scale rises from about
-`2^35.03564` to `2^37.03562` while the W2 plaintext scale
-stays near `2^32.96436`. The full one-P QP product grows by
-about 10 bits. This exact-profile geometry precedes encrypted
-qualification and concrete security analysis.
+The structural predictions are 701.413723 bits of one-P QP,
+2,028,019,902 serialized key bytes and 9,962,380 native wire bytes.
+This would save about 58 modulus bits, 11.89% key bytes and 9.52%
+wire against the qualified longer control. The earlier B083
+deployment realized that byte geometry at different primes and
+failed precision. The redesigned profile still needs encrypted
+qualification and timing. Joint security and uniform decoded
+precision require separate evidence.
+[Earlier commuted failure](batches/083-commuting-rms-affine.md) · [Batches 082–086 decisions](decisions/batches-082-086.md)
 
 Two alternatives to the CKKS layer are closed in their tested form.
 Keyless projection of the selected coefficient table row forces

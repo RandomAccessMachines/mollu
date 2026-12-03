@@ -11,17 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Both current whole-layer basis plans miss the final `5e-4` physical
-output gate once in sixteen requests. Moving the affine maps off
-the critical path saves two Q primes and misses that gate in all
-sixteen requests with the frozen split. The sequential attribution
-points to the blocked antiderivative, which dominates RMS and the
-worst slot on all eight new inputs. Test a higher internal gate
-and antiderivative scale with a matched rescale-prime ladder.
-Keep the fitted function, final scale, levels, output geometry and
-precision gates. Report the exact additional QP exposure and
-qualify before timing.
-[Decisions](decisions/batches-082-086.md) · [Continuation](continuation.md)
+The boosted sequential one-P layer qualifies all sixteen encrypted
+requests. Antiderivative RMS falls by about 75% in each draw at
+unchanged key and wire widths with 10 extra exposed modulus bits.
+Spend some of the shorter schedule's recovered Q budget on
+both affine/product joins. Test the repaired 18-prime commuted
+schedule against this qualified 20-prime control. Keep both
+affine branches at nominal scale, retain the stronger antiderivative
+ladder, and check intermediate and full physical output gates
+before reserving a CPU timing window.
+[Batch 087](batches/087-antiderivative-scale-ladder.md) · [Exact next profile](continuation.md)
 
 Odd-stride CKKS reduces paired diagnostic server time by 22.03%
 and serialized evaluation keys by 40.04% on the pretrained

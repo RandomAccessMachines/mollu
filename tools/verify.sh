@@ -181,6 +181,8 @@ python3 -c 'from experiments.stories_grade_orbit import check_small; check_small
 python3 -m experiments.stories_layer_attribution_replay --check-current-sources \
   | diff - benchmarks/batch-085-layer-attribution-replay.json
 python3 -c 'from experiments.stories_two_token_rank import packing_check; packing_check()'
+python3 -m experiments.stories_activation_ladder_replay --check-current-sources \
+  | diff - benchmarks/batch-087-activation-ladder-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

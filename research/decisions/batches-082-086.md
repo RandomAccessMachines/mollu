@@ -29,3 +29,4 @@ charge their exact QP exposure, and retain the projection and down
 geometry. Hold the final `5e-4` physical gate and both model gates.
 Qualification on fresh draws precedes timing. A later adoption attempt
 for the short schedule requires separate affine/product attribution.
+[Qualified follow-up](../batches/087-antiderivative-scale-ladder.md)

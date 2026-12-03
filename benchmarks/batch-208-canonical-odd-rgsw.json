@@ -1,0 +1,1043 @@
+{
+  "actual_B204_first_nominal": {
+    "canonical_results": [
+      {
+        "decoded_product": 653090,
+        "expected_product": 653090,
+        "gain_error": 0,
+        "gain_phase": 46649531701,
+        "product_carry": 0,
+        "product_phase": 6468852072,
+        "value_error": 0,
+        "value_phase": 10968728406
+      },
+      {
+        "decoded_product": 653090,
+        "expected_product": 653090,
+        "gain_error": 0,
+        "gain_phase": 1391554230914041187803,
+        "product_carry": 0,
+        "product_phase": 127387301293759199882,
+        "value_error": 0,
+        "value_phase": 59704033577801252268
+      },
+      {
+        "decoded_product": 71432060,
+        "expected_product": 71432060,
+        "gain_error": 0,
+        "gain_phase": 30657198376,
+        "product_carry": 0,
+        "product_phase": 79086115541,
+        "value_error": 0,
+        "value_phase": 69980581057
+      },
+      {
+        "decoded_product": 71432060,
+        "expected_product": 71432060,
+        "gain_error": 0,
+        "gain_phase": 932705837616540553487,
+        "product_carry": 0,
+        "product_phase": 1509882132061590691646,
+        "value_error": 0,
+        "value_phase": 495803945537903461983
+      },
+      {
+        "decoded_product": 3274615,
+        "expected_product": 3274615,
+        "gain_error": 0,
+        "gain_phase": 56058285914,
+        "product_carry": 0,
+        "product_phase": 58522360446,
+        "value_error": 0,
+        "value_phase": 14051262031
+      },
+      {
+        "decoded_product": 3274615,
+        "expected_product": 3274615,
+        "gain_error": 0,
+        "gain_phase": 585230028410627200197,
+        "product_carry": 0,
+        "product_phase": 417306968883748629796,
+        "value_error": 0,
+        "value_phase": 1172057508738590598687
+      },
+      {
+        "decoded_product": 653175,
+        "expected_product": 653175,
+        "gain_error": 0,
+        "gain_phase": 73482728009,
+        "product_carry": 0,
+        "product_phase": 51564812100,
+        "value_error": 0,
+        "value_phase": 40095611398
+      },
+      {
+        "decoded_product": 653175,
+        "expected_product": 653175,
+        "gain_error": 0,
+        "gain_phase": 901387221036980167433,
+        "product_carry": 0,
+        "product_phase": 606323065012328638920,
+        "value_error": 0,
+        "value_phase": 105721137582194696743
+      }
+    ],
+    "fixture": {
+      "F13_difference": 1090,
+      "coarse_address": 5767,
+      "feature": 0,
+      "field_results": [
+        {
+          "bfv_style_with_complementary_value_scale_mod_t": 587647,
+          "expected_product_mod_t": 653090,
+          "physically_normalized_gain_mod_t": 0,
+          "standard_bgv_carry": 272,
+          "standard_bgv_product_mod_t": 128892,
+          "t": 786433,
+          "target_q": 1510624227485070852097
+        },
+        {
+          "bfv_style_with_complementary_value_scale_mod_t": 0,
+          "expected_product_mod_t": 71432060,
+          "physically_normalized_gain_mod_t": 0,
+          "standard_bgv_carry": 272,
+          "standard_bgv_product_mod_t": 128892,
+          "t": 2047082497,
+          "target_q": 1510624227485070852097
+        },
+        {
+          "bfv_style_with_complementary_value_scale_mod_t": 3405688,
+          "expected_product_mod_t": 3274615,
+          "physically_normalized_gain_mod_t": 0,
+          "standard_bgv_carry": 272,
+          "standard_bgv_product_mod_t": 128892,
+          "t": 13631489,
+          "target_q": 1510624227485070852097
+        },
+        {
+          "bfv_style_with_complementary_value_scale_mod_t": 14153617,
+          "expected_product_mod_t": 653175,
+          "physically_normalized_gain_mod_t": 0,
+          "standard_bgv_carry": 272,
+          "standard_bgv_product_mod_t": 128892,
+          "t": 14155777,
+          "target_q": 1510624227485070852097
+        }
+      ],
+      "head": 0,
+      "integer_product": 71432060,
+      "j": 65534,
+      "phase_address_mod_S": 128892,
+      "tokens": [
+        259,
+        421
+      ]
+    }
+  },
+  "canonical_nonzero_wrap_aliases": [
+    {
+      "decoded_product": 3274615,
+      "expected_product": 3274615,
+      "gain_error": 80698265,
+      "gain_phase": 56138984179,
+      "product_carry": 13631489,
+      "product_phase": 58522360815,
+      "value_error": 0,
+      "value_phase": 14051262031
+    },
+    {
+      "decoded_product": 653175,
+      "expected_product": 653175,
+      "gain_error": 80698265,
+      "gain_phase": 73563426274,
+      "product_carry": 14155777,
+      "product_phase": 51564812469,
+      "value_error": 0,
+      "value_phase": 40095611398
+    }
+  ],
+  "cost": {
+    "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+    "B168_complete_serialized_key_bytes": 64493158,
+    "Q1_width2_singleton_fixed_prime_bit_codec": {
+      "combined_with_known_ingress_bytes": 66459376,
+      "excess_over_B168_bytes": 1966218,
+      "modeled_bank_bytes_before_seeds_or_headers": 62525440,
+      "prime_bits": [
+        37,
+        34
+      ]
+    },
+    "RGSW_projections": {
+      "Q0_width2_base18_exact": {
+        "active_residue_limbs": 1,
+        "expanded_coefficient_bytes": 211353600,
+        "gadget_digits": 3,
+        "headroom_after_only_bank_and_known_ingress_bytes": -23982218,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 211353600,
+        "ordinary_mask_seeded_bytes": 84541440
+      },
+      "Q0_width2_one_digit_plus_auxiliary_limb": {
+        "active_residue_limbs": 2,
+        "expanded_coefficient_bytes": 140902400,
+        "gadget_digits": 1,
+        "headroom_after_only_bank_and_known_ingress_bytes": 4198262,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 140902400,
+        "ordinary_mask_seeded_bytes": 56360960
+      },
+      "Q0_width2_singleton": {
+        "active_residue_limbs": 1,
+        "expanded_coefficient_bytes": 70451200,
+        "gadget_digits": 1,
+        "headroom_after_only_bank_and_known_ingress_bytes": 32378742,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 70451200,
+        "ordinary_mask_seeded_bytes": 28180480
+      },
+      "Q1_width1_singleton": {
+        "active_residue_limbs": 2,
+        "expanded_coefficient_bytes": 180092928,
+        "gadget_digits": 2,
+        "headroom_after_only_bank_and_known_ingress_bytes": 15535990,
+        "input_coordinates": 687,
+        "lanes": 1,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 360185856,
+        "ordinary_mask_seeded_bytes": 45023232
+      },
+      "Q1_width2_base18_exact": {
+        "active_residue_limbs": 2,
+        "expanded_coefficient_bytes": 563609600,
+        "gadget_digits": 4,
+        "headroom_after_only_bank_and_known_ingress_bytes": -164884618,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 563609600,
+        "ordinary_mask_seeded_bytes": 225443840
+      },
+      "Q1_width2_full_width_one_digit": {
+        "active_residue_limbs": 2,
+        "expanded_coefficient_bytes": 140902400,
+        "gadget_digits": 1,
+        "headroom_after_only_bank_and_known_ingress_bytes": 4198262,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 140902400,
+        "ordinary_mask_seeded_bytes": 56360960
+      },
+      "Q1_width2_one_digit_plus_auxiliary_limb": {
+        "active_residue_limbs": 3,
+        "expanded_coefficient_bytes": 211353600,
+        "gadget_digits": 1,
+        "headroom_after_only_bank_and_known_ingress_bytes": -23982218,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 211353600,
+        "ordinary_mask_seeded_bytes": 84541440
+      },
+      "Q1_width2_singleton": {
+        "active_residue_limbs": 2,
+        "expanded_coefficient_bytes": 281804800,
+        "gadget_digits": 2,
+        "headroom_after_only_bank_and_known_ingress_bytes": -52162698,
+        "input_coordinates": 688,
+        "lanes": 2,
+        "modeled_ntt_polynomial_products_one_table_per_lane": 281804800,
+        "ordinary_mask_seeded_bytes": 112721920
+      }
+    },
+    "ct_products_or_assembly_and_residual_price": null,
+    "known_B178_ingress_bytes": 3933936
+  },
+  "crt_gadget": {
+    "absolute_signed_digit_bounds": [
+      43980554240,
+      8586887168
+    ],
+    "exact_probes": [
+      -1510624227485070852094,
+      -755312113742535426050,
+      -17,
+      0,
+      1,
+      755312113742535426046,
+      1510624227485070852096,
+      1510624227485070852114
+    ],
+    "idempotents": [
+      25976836493009633522,
+      1484647390992061218576
+    ],
+    "primes": [
+      87961108481,
+      17173774337
+    ],
+    "q": 1510624227485070852097
+  },
+  "factored_terminal_q0": {
+    "checked_actual_features": 2112,
+    "field_product": 10737647617,
+    "fields": [
+      65537,
+      163841
+    ],
+    "no_wrap_gain_error_radius_after_eight_head_fold_ideal_value_and_mean": 10,
+    "noiseless_direct_F46_unreduced_scalar_merge_failures": 2103
+  },
+  "full_width_digit_counterexamples": [
+    {
+      "D": 1090,
+      "addresses": [
+        0,
+        5767
+      ],
+      "body_coeff_error": 1,
+      "centered_full_width_digit": 21568503492,
+      "conditional_uniform_scalar_digit_success_upper": "1342160/87961108481",
+      "head": 0,
+      "high_codes": [
+        0,
+        65534
+      ],
+      "product_carry": 17516300,
+      "q": 87961108481,
+      "t": 65537,
+      "weighted_mod_t_expected": 62267,
+      "weighted_mod_t_with_row_error": 58997
+    },
+    {
+      "D": 1090,
+      "addresses": [
+        0,
+        5767
+      ],
+      "body_coeff_error": 1,
+      "centered_full_width_digit": 585230028410627200197,
+      "conditional_uniform_scalar_digit_success_upper": "110818724754506/1510624227485070852097",
+      "head": 0,
+      "high_codes": [
+        0,
+        65534
+      ],
+      "product_carry": 5756254030,
+      "q": 1510624227485070852097,
+      "t": 13631489,
+      "weighted_mod_t_expected": 3274615,
+      "weighted_mod_t_with_row_error": 6549230
+    }
+  ],
+  "max_F13_D": 7824,
+  "noiseless_alias_split": [
+    {
+      "canonical_noiseless_products": [
+        196708,
+        196613
+      ],
+      "q": 87961108481,
+      "t": 786433
+    },
+    {
+      "canonical_noiseless_products": [
+        1968635905,
+        2043346945
+      ],
+      "q": 87961108481,
+      "t": 2047082497
+    },
+    {
+      "canonical_noiseless_products": [
+        3342342,
+        9895937
+      ],
+      "q": 87961108481,
+      "t": 13631489
+    },
+    {
+      "canonical_noiseless_products": [
+        6488070,
+        10420225
+      ],
+      "q": 87961108481,
+      "t": 14155777
+    },
+    {
+      "canonical_noiseless_products": [
+        196708,
+        196613
+      ],
+      "q": 1510624227485070852097,
+      "t": 786433
+    },
+    {
+      "canonical_noiseless_products": [
+        1968635905,
+        2043346945
+      ],
+      "q": 1510624227485070852097,
+      "t": 2047082497
+    },
+    {
+      "canonical_noiseless_products": [
+        3342342,
+        9895937
+      ],
+      "q": 1510624227485070852097,
+      "t": 13631489
+    },
+    {
+      "canonical_noiseless_products": [
+        6488070,
+        10420225
+      ],
+      "q": 1510624227485070852097,
+      "t": 14155777
+    }
+  ],
+  "q0": 87961108481,
+  "q0_alternative_fields": {
+    "B204_required_combined_centered_magnitude": 67040409050959,
+    "all_aligned_primes_under_relaxed_cap": [
+      786433
+    ],
+    "q0_guaranteed_no_wrap_plaintext_cap": 5555700,
+    "q0_relaxed_plaintext_cap_granting_zero_jD": 5621236,
+    "three_field_crt_product": 5981481768583169,
+    "three_fully_split_primes_under_strict_cap": [
+      65537,
+      163841,
+      557057
+    ],
+    "two_any_field_product_upper_at_unit_error": 31598294167696
+  },
+  "q1": 1510624227485070852097,
+  "schema": "mollu/batch-208/canonical-odd-rgsw/v1",
+  "source_sha256": {
+    "benchmarks/batch-132-terminal-packed-attention-fixture.json": "6d3cffbfef6cea3190abcba244dcad0209bbedea63f1421478da85e3c3dd2f22",
+    "benchmarks/batch-154-projection-fixture.json": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "benchmarks/batch-168-shared-weighted-comparison-raw.json": "d096f5998b8c80bf53d0a593d4197dd123256a6c664905fd4e74be8d318e10a2",
+    "benchmarks/batch-178-module-sign-raw.json": "3df1a054936cb8cfe3aca11b623ce8c99d36074a7619062adb99335d2b59470e",
+    "benchmarks/batch-197-shared-mask-cohort.json": "462e0c1ae0bf1e25abe082c70363be47cb599ded044479903a9bea788460e029",
+    "benchmarks/batch-201-weighted-return.json": "f2f0f57172311a37918d617f97acb7e67c00f51037c63fe44ed8947a134bf836",
+    "benchmarks/batch-204-aligned-odd-carrier.json": "b26548ee5c8f86102d2fe3e329d99b64925171e172521ca273a15f3699c07bc8",
+    "experiments/aligned_odd_carrier_screen.py": "be1604c4ef23424b1da47ce81783eb1706adbe142c07a364e6b68eab30aa8f8b",
+    "experiments/canonical_odd_rgsw_screen.py": "8cb2729bec5e826a5dcca3c1455bc22216f5d496e985255f2b9cd9952831ed46",
+    "experiments/quantized/go.mod": "190255b2004ddf7d94cceb032708ed017f1fa94342bbd76efd4feabf5f654cb9",
+    "experiments/taylor_weighted_return_screen.py": "8e817a06e37fc37186bcebffea46717b2348b0f842a8d0d709c8498479848496",
+    "research/batches/208-canonical-odd-rgsw-spec.md": "9ef23726989948345a4d12c1be32089ecdc78cd8528f8b7858e21e0393553714"
+  },
+  "terminal_crt_controls": [
+    {
+      "features": 64,
+      "fields": [
+        13631489,
+        14155777
+      ],
+      "maximum_nominal_F46_magnitude": 65944583279933,
+      "rows": 33
+    },
+    {
+      "features": 64,
+      "fields": [
+        65537,
+        163841,
+        557057
+      ],
+      "maximum_nominal_F46_magnitude": 65944583279933,
+      "rows": 33
+    }
+  ],
+  "unit_error_robustness": [
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 493553,
+          "expected_product": 493553,
+          "gain_error": -1,
+          "gain_phase": 40544298188,
+          "product_carry": 0,
+          "product_phase": 57129268055,
+          "value_error": 0,
+          "value_phase": 83792973791
+        },
+        {
+          "decoded_product": 493553,
+          "expected_product": 493553,
+          "gain_error": 1,
+          "gain_phase": 40544298190,
+          "product_carry": 0,
+          "product_phase": 57129252407,
+          "value_error": 0,
+          "value_phase": 83792973791
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33792,
+          "error": -1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 87961108481,
+      "t": 786433,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 7,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": null
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 493553,
+          "expected_product": 493553,
+          "gain_error": -1,
+          "gain_phase": 1436974782293639939849,
+          "product_carry": 0,
+          "product_phase": 685428505943462779395,
+          "value_error": 0,
+          "value_phase": 1062667256936898384506
+        },
+        {
+          "decoded_product": 493553,
+          "expected_product": 493553,
+          "gain_error": 1,
+          "gain_phase": 1436974782293639939851,
+          "product_carry": 0,
+          "product_phase": 685428505943462763747,
+          "value_error": 0,
+          "value_phase": 1062667256936898384506
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33792,
+          "error": -1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 1510624227485070852097,
+      "t": 786433,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 122754064044,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": 1209215401
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 1637328743,
+          "expected_product": 326863248,
+          "gain_error": -1,
+          "gain_phase": 13059015906,
+          "product_carry": 182,
+          "product_phase": 37067606378,
+          "value_error": 0,
+          "value_phase": 75318851667
+        },
+        {
+          "decoded_product": 1063480250,
+          "expected_product": 326863248,
+          "gain_error": 1,
+          "gain_phase": 13059015908,
+          "product_carry": -182,
+          "product_phase": 37067590730,
+          "value_error": 0,
+          "value_phase": 75318851667
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 7906,
+          "error": -1,
+          "failed": 25886,
+          "first_failure": {
+            "D": 1090,
+            "address": 5767,
+            "carry": -25,
+            "channel": "high",
+            "feature": 0,
+            "head": 0,
+            "ideal_mod_t": 71432060,
+            "j": 65534,
+            "output_mod_t": 532542307,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 7906,
+          "error": 1,
+          "failed": 25886,
+          "first_failure": {
+            "D": 1090,
+            "address": 5767,
+            "carry": 25,
+            "channel": "high",
+            "feature": 0,
+            "head": 0,
+            "ideal_mod_t": 71432060,
+            "j": 65534,
+            "output_mod_t": 1657404310,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 87961108481,
+      "t": 2047082497,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 0,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": null
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 326863248,
+          "expected_product": 326863248,
+          "gain_error": -1,
+          "gain_phase": 874937488148053486571,
+          "product_carry": 0,
+          "product_phase": 638091691970622772100,
+          "value_error": 0,
+          "value_phase": 1022893235024850963741
+        },
+        {
+          "decoded_product": 326863248,
+          "expected_product": 326863248,
+          "gain_error": 1,
+          "gain_phase": 874937488148053486573,
+          "product_carry": 0,
+          "product_phase": 638091691970622756452,
+          "value_error": 0,
+          "value_phase": 1022893235024850963741
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33792,
+          "error": -1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 1510624227485070852097,
+      "t": 2047082497,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 47158747,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": 180
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 2597548,
+          "expected_product": 13339001,
+          "gain_error": -1,
+          "gain_phase": 54340082697,
+          "product_carry": 1,
+          "product_phase": 47191375826,
+          "value_error": 0,
+          "value_phase": 61666603991
+        },
+        {
+          "decoded_product": 10448965,
+          "expected_product": 13339001,
+          "gain_error": 1,
+          "gain_phase": 54340082699,
+          "product_carry": -1,
+          "product_phase": 47191360178,
+          "value_error": 0,
+          "value_phase": 61666603991
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33757,
+          "error": -1,
+          "failed": 35,
+          "first_failure": {
+            "D": -7824,
+            "address": -772,
+            "carry": 1,
+            "channel": "high",
+            "feature": 20,
+            "head": 1,
+            "ideal_mod_t": 13339001,
+            "j": -41777,
+            "output_mod_t": 2597548,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33757,
+          "error": 1,
+          "failed": 35,
+          "first_failure": {
+            "D": -7824,
+            "address": -772,
+            "carry": -1,
+            "channel": "high",
+            "feature": 20,
+            "head": 1,
+            "ideal_mod_t": 13339001,
+            "j": -41777,
+            "output_mod_t": 10448965,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 87961108481,
+      "t": 13631489,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 0,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": null
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 13339001,
+          "expected_product": 13339001,
+          "gain_error": -1,
+          "gain_phase": 1140890739769908687890,
+          "product_carry": 0,
+          "product_phase": 1460036477003161841910,
+          "value_error": 0,
+          "value_phase": 115783071167333192365
+        },
+        {
+          "decoded_product": 13339001,
+          "expected_product": 13339001,
+          "gain_error": 1,
+          "gain_phase": 1140890739769908687892,
+          "product_carry": 0,
+          "product_phase": 1460036477003161826262,
+          "value_error": 0,
+          "value_phase": 115783071167333192365
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33792,
+          "error": -1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 1510624227485070852097,
+      "t": 13631489,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 7081973718,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": 4062474
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 4170174,
+          "expected_product": 1280377,
+          "gain_error": -1,
+          "gain_phase": 57509451170,
+          "product_carry": 1,
+          "product_phase": 55085034716,
+          "value_error": 0,
+          "value_phase": 65814232831
+        },
+        {
+          "decoded_product": 12546357,
+          "expected_product": 1280377,
+          "gain_error": 1,
+          "gain_phase": 57509451172,
+          "product_carry": -1,
+          "product_phase": 55085019068,
+          "value_error": 0,
+          "value_phase": 65814232831
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33750,
+          "error": -1,
+          "failed": 42,
+          "first_failure": {
+            "D": -7824,
+            "address": -772,
+            "carry": 1,
+            "channel": "high",
+            "feature": 20,
+            "head": 1,
+            "ideal_mod_t": 1280377,
+            "j": -41777,
+            "output_mod_t": 4170174,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33750,
+          "error": 1,
+          "failed": 42,
+          "first_failure": {
+            "D": -7824,
+            "address": -772,
+            "carry": -1,
+            "channel": "high",
+            "feature": 20,
+            "head": 1,
+            "ideal_mod_t": 1280377,
+            "j": -41777,
+            "output_mod_t": 12546357,
+            "tokens": [
+              259,
+              421
+            ]
+          },
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 87961108481,
+      "t": 14155777,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 0,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": null
+    },
+    {
+      "extreme_nominal_D": {
+        "D": -7824,
+        "address": -772,
+        "channel": "high",
+        "feature": 20,
+        "head": 1,
+        "j": -41777,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "extreme_unit_witnesses": [
+        {
+          "decoded_product": 1280377,
+          "expected_product": 1280377,
+          "gain_error": -1,
+          "gain_phase": 1315537310347093178292,
+          "product_carry": 0,
+          "product_phase": 629569927615759232350,
+          "value_error": 0,
+          "value_phase": 1231279091949972877334
+        },
+        {
+          "decoded_product": 1280377,
+          "expected_product": 1280377,
+          "gain_error": 1,
+          "gain_phase": 1315537310347093178294,
+          "product_carry": 0,
+          "product_phase": 629569927615759216702,
+          "value_error": 0,
+          "value_phase": 1231279091949972877334
+        }
+      ],
+      "nominal_packet_counts": [
+        {
+          "correct": 33792,
+          "error": -1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 0,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        },
+        {
+          "correct": 33792,
+          "error": 1,
+          "failed": 0,
+          "first_failure": null,
+          "wrapped_but_correct": 0
+        }
+      ],
+      "q": 1510624227485070852097,
+      "t": 14155777,
+      "uniform_gain_error_no_wrap_radius_ideal_value": 6819678414,
+      "uniform_gain_error_no_wrap_radius_with_unit_value_error": 3767203
+    }
+  ]
+}

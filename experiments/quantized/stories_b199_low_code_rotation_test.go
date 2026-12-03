@@ -36,7 +36,10 @@ func TestBatch199LowCodeRotation(t *testing.T) {
 	var samples []lowCodeRotationObservation
 	for draw := range 2 {
 		issuer := tfhe.NewEncryptor(p)
-		clear(issuer.SecretKey.LWEKey.Value)
+		// The stock short LWE key aliases the coefficient GLWE key.
+		// Install an owned selector to keep the sampled GLWE key and its
+		// precomputed Fourier representation coherent.
+		issuer.SecretKey.LWEKey = tfhe.NewLWESecretKeyCustom[uint64](p.LWEDimension())
 		for _, i := range selector {
 			issuer.SecretKey.LWEKey.Value[i] = 1
 		}
@@ -101,6 +104,7 @@ func TestBatch199LowCodeRotation(t *testing.T) {
 		"lwe_dimension": p.LWEDimension(), "glwe_rank": 3, "poly_degree": p.PolyRank(),
 		"lut_size": lutSize, "last_gadget_grid_log2": p.BlindRotateParams().LogLastBaseQ(),
 		"base_log2": 18, "digits": 1, "block_size": 3, "selected_coordinates": selector,
+		"source_selector_storage": "independent",
 		"fresh_destination_draws": 2, "go": runtime.Version(), "goos": runtime.GOOS, "goarch": runtime.GOARCH,
 		"gomaxprocs": runtime.GOMAXPROCS(0), "binary_sha256": complexPanelFileHash(t, binary),
 		"driver_sha256": complexPanelFileHash(t, "stories_b199_low_code_rotation_test.go"),

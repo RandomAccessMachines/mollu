@@ -38,3 +38,17 @@ bases, transformations before LUT encoding, and
 normalization after a high-code return open.
 [Pinned extended blind rotation](https://github.com/sp301415/tfhe-go/blob/1aaad14d98de/tfhe/bootstrap.go) ·
 [B197 scalar scale and storage screen](197-shared-mask-cohort.md)
+
+## Fixture amendment
+
+Independent review found that the original short
+LWE slice aliases the destination GLWE coefficients.
+Assigning the chosen bits there after encryptor
+construction modified the coefficient key while
+leaving the Fourier cache unchanged. The archived
+first attempt is invalid for encrypted correctness.
+Use a separately allocated synthetic LWE selector
+and leave both representations of the fresh GLWE
+key intact. The amplitudes, samples and gates stay
+fixed. [Invalid first attempt](../../benchmarks/batch-199-invalid-key-alias.json) ·
+[Pinned key allocation](https://github.com/sp301415/tfhe-go/blob/1aaad14d98de/tfhe/encryptor_key.go)

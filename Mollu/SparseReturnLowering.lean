@@ -1,3 +1,4 @@
+import Mollu.TraceSchedule
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Ring
@@ -59,6 +60,56 @@ theorem lower_integer_phase {n : ℕ} (P Q : ℤ)
   refine ⟨⟨_, error_eq⟩, ⟨multiple, ?_⟩⟩
   change l₀ k + productCoeff l₁ s k - (v k + numerator / P) = Q * multiple
   rw [error_eq, Int.mul_ediv_cancel_left _ Pnonzero]
+  ring
+
+/-- One coefficient of a degree-two phase in the same negacyclic ring. -/
+def quadraticPhaseCoeff {n : ℕ} (u₀ u₁ u₂ s : Fin n → ℤ) (k : Fin n) : ℤ :=
+  u₀ k + productCoeff u₁ s k + productCoeff u₂ (productCoeff s s) k
+
+/-- Rounded division uses the canonical representative of each auxiliary residue. -/
+def lowerCentered {n : ℕ} (P : ℤ) (u : Fin n → ℤ) (k : Fin n) : ℤ :=
+  (u k - TraceSchedule.centeredRemainder P (u k)) / P
+
+/-- Lowering a realized quadratic phase retains all three remainder components. -/
+theorem lower_degree_two_centered {n : ℕ} (P Q : ℤ)
+    (u₀ u₁ u₂ s v e : Fin n → ℤ) (hP : 0 < P) (odd : P % 2 = 1) (k : Fin n)
+    (phase : P * Q ∣ quadraticPhaseCoeff u₀ u₁ u₂ s k - (P * v k + e k)) :
+    let residual := e k - quadraticPhaseCoeff
+      (TraceSchedule.centeredRemainder P ∘ u₀)
+      (TraceSchedule.centeredRemainder P ∘ u₁)
+      (TraceSchedule.centeredRemainder P ∘ u₂) s k
+    (P ∣ residual) ∧
+      (Q ∣ quadraticPhaseCoeff (lowerCentered P u₀) (lowerCentered P u₁)
+        (lowerCentered P u₂) s k - (v k + residual / P)) := by
+  let ρ (u : Fin n → ℤ) := TraceSchedule.centeredRemainder P ∘ u
+  let retained := quadraticPhaseCoeff (lowerCentered P u₀) (lowerCentered P u₁)
+    (lowerCentered P u₂) s k
+  let residual := e k - quadraticPhaseCoeff (ρ u₀) (ρ u₁) (ρ u₂) s k
+  change (P ∣ residual) ∧ (Q ∣ retained - (v k + residual / P))
+  have decompose (u : Fin n → ℤ) (i : Fin n) :
+      u i = ρ u i + P * lowerCentered P u i := by
+    obtain ⟨_, _, _, division⟩ := TraceSchedule.centered_remainder_correct P (u i) hP odd
+    change u i = TraceSchedule.centeredRemainder P (u i) + P * lowerCentered P u i
+    rw [lowerCentered, division]
+    ring
+  have expanded : quadraticPhaseCoeff u₀ u₁ u₂ s k =
+      quadraticPhaseCoeff (ρ u₀) (ρ u₁) (ρ u₂) s k + P * retained := by
+    unfold retained quadraticPhaseCoeff
+    rw [decompose u₀ k,
+      productCoeff_decompose _ _ _ _ _ (decompose u₁) k,
+      productCoeff_decompose _ _ _ _ _ (decompose u₂) k]
+    ring
+  obtain ⟨m, multiple⟩ := phase
+  have residue_eq : residual = P * (retained - v k - Q * m) := by
+    calc
+      residual = -(quadraticPhaseCoeff u₀ u₁ u₂ s k - (P * v k + e k)) +
+          P * (retained - v k) := by
+        rw [expanded]
+        dsimp [residual]
+        ring
+      _ = _ := by rw [multiple]; ring
+  refine ⟨⟨_, residue_eq⟩, ⟨m, ?_⟩⟩
+  rw [residue_eq, Int.mul_ediv_cancel_left _ hP.ne']
   ring
 
 end Mollu.SparseReturnLowering

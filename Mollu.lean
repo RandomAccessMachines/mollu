@@ -70,3 +70,5 @@ import Mollu.RotationPairCover
 import Mollu.AddressCharacter
 import Mollu.SharedStochasticMask
 import Mollu.ScaleCapacity
+import Mollu.CoefficientHeadFold
+import Mollu.ShiftedSquare

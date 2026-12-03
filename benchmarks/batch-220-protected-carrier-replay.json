@@ -1,0 +1,70 @@
+{
+  "schema": "mollu/batch-220/protected-carrier-replay/v1",
+  "source_revision": "b0a3d4eb2df7b0402ffbb3668e92733db85e5a46",
+  "key_draws_qualified_for_exact_diagnosis": 1,
+  "residues_checked": 16,
+  "residues_correct": 0,
+  "no_wrap_mismatches": 16,
+  "decoder_q_wraps": 0,
+  "max_abs_decoder_argument": 1973727,
+  "max_abs_preinverse_chart_error_bound": 31969205613894292,
+  "first_no_wrap_mismatch": {
+    "head": 0,
+    "channel": 0,
+    "field": 193,
+    "expected": 58,
+    "actual": 18,
+    "error_mod_t": 153,
+    "decoder_argument": -163067,
+    "raw_readout_error": 204184178993566
+  },
+  "lanes": [
+    {
+      "head": 0,
+      "address": 5764,
+      "lane_guard": [
+        5704,
+        5830
+      ],
+      "carrier_peak": 562897588018,
+      "native_external_products": 21984,
+      "diagnostic_rotation_cpu_ns": 1474820000,
+      "expected_crt": [
+        71432060,
+        22029990
+      ],
+      "native_crt": [
+        -5458196891,
+        -6368106210
+      ]
+    },
+    {
+      "head": 1,
+      "address": -773,
+      "lane_guard": [
+        -834,
+        -709
+      ],
+      "carrier_peak": 568852969850,
+      "native_external_products": 21984,
+      "diagnostic_rotation_cpu_ns": 1462232000,
+      "expected_crt": [
+        -26887045,
+        -18434167
+      ],
+      "native_crt": [
+        -2460323064,
+        -4912194235
+      ]
+    }
+  ],
+  "tape_bank_serialized_bytes": 33888336,
+  "total_serialized_evaluation_keys": 37838752,
+  "all_nonzero_mask_serial_model": {
+    "addresses": 256,
+    "external_products": 5627904,
+    "limb_transforms": 67534848
+  },
+  "application_gate": false,
+  "timing_eligible": false
+}

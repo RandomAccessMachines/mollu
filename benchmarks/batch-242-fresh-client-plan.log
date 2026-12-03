@@ -1,0 +1,11 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b242-fresh-client", "pid": 37343, "ram_mib": 2048, "reservation_id": "b50a2b31-c5d7-4b7b-bbc2-d0c6403f1080", "scratch_mib": 96, "started_wall_ns": 1796334872495593000, "vram_mib": 0}
+=== RUN   TestBatch242ClientCodecBinding
+--- PASS: TestBatch242ClientCodecBinding (0.04s)
+PASS
+=== RUN   TestBatch242FreshClientPlan
+    two_stage_b242_fresh_client_test.go:443: std-n4096-two-drops client 0, hidden true, score true, exact release true, request 6946848, reply 296992
+    two_stage_b242_fresh_client_test.go:443: std-n4096-two-drops client 1, hidden true, score true, exact release true, request 6946848, reply 296992
+    two_stage_b242_fresh_client_test.go:443: bgv-100-early-packed client 0, hidden true, score true, exact release true, request 6553632, reply 256032
+    two_stage_b242_fresh_client_test.go:443: bgv-100-early-packed client 1, hidden true, score true, exact release true, request 6553632, reply 256032
+--- PASS: TestBatch242FreshClientPlan (0.39s)
+PASS

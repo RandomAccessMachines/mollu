@@ -31,12 +31,19 @@ with both states exported. B250 preserves that control after the
 modular wire screen and clean early-drop failures. B254 qualifies
 the published four-key fold with two extra switches and an actual
 524,512 B reduction in selected serialized key objects.
+B258 locates the moved BGV square's failure in low feature folding.
+B259 recovers all energies in a transparent high-fold schedule.
+High feature keys erase the native first-packet advantage, and
+an exact nonzero-mask witness demonstrates the remaining lowering
+risk at the same high phase. Screen a projected energy path before
+any new BGV timing.
 [B246](batches/246-native-stories-parity.md) ·
 [B247](batches/247-direct-prepared-ckks.md) ·
 [B249](batches/249-ckks-rms-energy.md) ·
 [B250](batches/250-split-rms-energy.md) ·
 [B252](batches/252-feature-fold-frontier.md) ·
-[B254](batches/254-native-four-key-fold.md)
+[B254](batches/254-native-four-key-fold.md) ·
+[B258](batches/258-late-bgv-square.md) · [B259](batches/259-high-fold-drop.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -51,7 +58,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Screen the B250 early-low integer RMS energy with a public post-drop unit scale at the original priced bases. Keep the original canonical-representative counterexamples and require a new exact pass before implementation. The protected selector track still requires a two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
+| Discovery | Price direct coefficient projection of the prepared energy phase with full mask cosets, target security and the paid next encrypted state. B257 through B259 close the fixed early-low and low-fold schedules and the native high-fold promotion. The separate protected selector track still requires a distinct-mask, two-lane preflight. |
 | Optimization | Keep early BGV for the qualified reusable-plan classifier and packed CKKS for the lowest first-transaction latency at the measured endpoint. Keep the B254 smaller-bank option with deployment timing and residency open. |
 | Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |

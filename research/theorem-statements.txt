@@ -67,6 +67,7 @@ Mollu.BGVDecode.zero_message_wrap_failure (q t e : ℤ) (fits : t < q) (he : 0 <
 Mollu.BGVPhaseCorrection.distant_coefficient_cannot_be_repaired (q t m d δ B : ℤ) (hq : 0 < q) (odd : q % 2 = 1)
   (ht : 0 < t) (coprime : IsCoprime t q) (message : 0 ≤ m ∧ m < t) (centered : 2 * |d| < q) (correction : |δ| ≤ B)
   (gap : q + 2 * t * (B + 1) < 2 * t * |d|) : ¬Mollu.MaskReuse.centered q (m + t * (d + δ)) ≡ m [ZMOD t]
+Mollu.BGVSquareScale.no_unit_square_scale_split_field (s : ZMod 14155777) : s ^ 2 ≠ 549755486209
 Mollu.BGVTerminalDrop.two_drop_centered_budget (q₀ q₁ q₂ t H R r ρ₁ ρ₂ u₁ u₀ : ℤ) (_hq₀ : 0 < q₀) (hq₁ : 1 < q₁)
   (hq₂ : 1 < q₂) (ht : 0 < t) (hH : 0 ≤ H) (hr : |r| ≤ R) (hρ₁ : 2 * |ρ₁| ≤ (1 + H) * (q₁ - 1))
   (hρ₂ : 2 * |ρ₂| ≤ (1 + H) * (q₂ - 1)) (step₂ : q₂ * u₁ = r - t * ρ₂) (step₁ : q₁ * u₀ = u₁ - t * ρ₁)

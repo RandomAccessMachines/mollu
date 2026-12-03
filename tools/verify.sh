@@ -444,6 +444,10 @@ python3 -m experiments.replay_b256_outer_rlwe_cold \
   benchmarks/batch-256-outer-rlwe-cold/5ebb80ca-8bd1-4274-bd83-7384b925a6f8 --verify-summary --require-eligible
 python3 -m experiments.replay_b254_native_four_key_fold --verify
 python3 -m experiments.replay_b255_sparse_outer_rlwe --verify
+python3 -m experiments.stories_b257_unit_drop_scale --verify
+python3 -m experiments.review_b257_unit_drop_scale
+python3 -m experiments.stories_b258_late_bgv_square --verify
+python3 -m experiments.stories_b259_high_fold_drop --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

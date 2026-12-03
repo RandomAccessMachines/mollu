@@ -882,6 +882,21 @@
       "statement": "Keep the original BGV literal's exact ordered Q, empty P, dense secret and error distributions, fixed prime T, modular scale, NTT flag and sparse message dimensions. The outer path only uses generic RLWE operations. Keep the existing small BGV encoder and require exact coefficient embedding and sampler-independent metadata compatibility.",
       "status": "Both native contexts and all active Q prefixes were checked at the original output contract. The omitted full-degree T and multiplication rings have no consumer in the tested sparse path. Actual cold runtime remains open."
     },
+    "ALG-116": {
+      "scope": "Canonical early-low phase with public scale alignment",
+      "statement": "Fix the B250 prepared F10/F12 integer targets and three priced field and Q profiles. Make the gain and existing offset use the dropped-prime residue scale and the difference use scale one. The ordinary square-and-fold test grants a centered clean low residual at its resulting unit scale.",
+      "status": "Native scale rules are checked by source inspection. The independent deterministic runs reject the canonical representative. Actual quotient, fresh phase noise and untested lifts remain open."
+    },
+    "ALG-117": {
+      "scope": "Delayed BGV square with fixed-basis feature folding and square-scale obstruction",
+      "statement": "Use the declared ordinary tensor and centered degree-two rescale, with transparent components, a canonical clean high residual and fixed priced fields. The scalar obstruction is the exact nonsquare claim at t=14155777 and d=549755486209. Connecting it to the backend uses the modular scale relation s² divided by d.",
+      "status": "Lean checks primality and the modular impossibility for that field. Independent exact experiments locate low folding failures. No actual noise or native bound follows."
+    },
+    "ALG-118": {
+      "scope": "Prepared high feature folding followed by one aggregate BGV drop",
+      "statement": "Use the B259 high clean centered residual, zero masks, original fields and full high feature orbit. The word and tight prices retain the high residual frame and grant compatible high relinearization and split shared keys. The reviewer counterexample compares two degree-one representations of the same high phase with different exact signed component remainders.",
+      "status": "Exact integer replay verifies the transparent output and separately exhibits a nonzero-mask failure. Priced keys and transport are forecasts. Uniform accuracy, native continuation and joint security remain open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

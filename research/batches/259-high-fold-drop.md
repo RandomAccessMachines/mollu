@@ -32,6 +32,8 @@ Promoting the six keys from Q0 to Q1 increases the seeded word-object bank by 3,
 
 Stock Lattigo automorphisms accept degree-one inputs and outputs. The byte model grants another use of the already resident high relinearization key before a native high fold. Relinearization, switched phases and nonzero mask remainders still need validation. A native fold of an unrelinearized degree-two ciphertext would need a separate switching construction. Retain the split four-key result as a short-use tight-codec forecast. A native follow-up would first test actual nonzero remainders and headroom with the same retained primes, using compatible high relinearization and the priced four-key schedule. The word-object and recurrent losses close the runtime branch at this stage. [Pinned RLWE automorphism](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_automorphism.go)
 
+Independent review constructs nonzero component masks for the same high phase whose centered remainders corrupt the low readout. The positive transparent comparison establishes placement feasibility for its granted representation. A deployable method needs to account for the complete remainder phase and the cost of keeping or converting the encrypted output. [Independent review](../reviews/batch-259-independent.md)
+
 ## Reproduction
 
 ```sh

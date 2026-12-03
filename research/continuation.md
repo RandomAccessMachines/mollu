@@ -1,17 +1,35 @@
-# Resume Mollu after Batch 256
+# Resume Mollu after Batch 259
 
-**Next experiment.** Test whether a public encoding-scale choice
-can make the canonical low BGV residual usable for the prepared
-encrypted RMS energy. Set the post-drop modular scale to one
-through the input scale, keep the three priced B250 bases and the
-same residual and energy words, and independently replay the
-clean phase against the exact integer outputs. The first tensor and
-actual post-drop noise are separate obligations even if a clean
-phase passes. Preserve the original inverse-prime-scale witnesses
-and use B249 as the encrypted two-state control. This decides whether
-the scale alone merits any native implementation.
-[Exact B250 negative](batches/250-split-rms-energy.md) ·
-[B249 control](batches/249-ckks-rms-energy.md)
+**Next experiment.** Screen a direct coefficient projection for
+the energy of the degree-two phase. The feature orbit in B259
+retains degrees divisible by 256 in the original ring. The exact
+small-ring prototype must include every complementary mask and
+secret strand and its signed carry. Price either a useful
+encrypted module consumer or a paid conversion to the required
+state, with actual key identity and target secret dimension. Keep
+the Q1 residual and energy gate fixed. Compare against compact
+B254 CKKS, including whether the same projection transfers to it.
+The direct projection earns native work only if both the phase
+path and a credible cheaper deployment survive.
+[B259 high fold](batches/259-high-fold-drop.md) ·
+[B254 CKKS control](batches/254-native-four-key-fold.md)
+
+**Located BGV energy blocker.** B257 rules out unit scale on
+the tested canonical early-low residuals. B258 recovers every
+square through the late degree-two drop, then loses all 32
+energies on low folding. In Lean, the dropped prime for
+`t=14155777` is a nonsquare, ruling out unit scale after an
+ordinary square and drop in that field. B259 moves all folds and
+the center before the drop and recovers every energy in the
+transparent model. The native-format forecasts remain larger on
+the first packet. The split four-key tight forecast saves 632,970 B
+on first use and adds 267,894 B per reuse. Its transport and
+realized phase are unfinished. An independent same-high-phase
+nonzero-mask witness corrupts the late drop. Keep compact CKKS as
+the measured control and leave the BGV runtime branch closed.
+[B257](batches/257-unit-drop-scale.md) ·
+[B258](batches/258-late-bgv-square.md) ·
+[B259 review](reviews/batch-259-independent.md)
 
 **Closed sparse outer descriptor comparison.** B256 measures an
 eligible C/B ratio of 0.967535 with wins in 10 of 12 blocks. The

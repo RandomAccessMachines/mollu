@@ -18,6 +18,8 @@ At `t=14,155,777`, the first fold doubles the integer constant argument `6,855,4
 
 At fixed `d`, avoiding all wraps in these final integer energy arguments requires `q0 ≥ 12,339,043,765,122,817` for the single field and `q0 ≥ 902,912,513` for the split pair, or at least 54 and 30 bits against the priced 50 and 24 bits. These are exact no-wrap thresholds for the exhibited arguments. Alternate representations, moving feature folds, and numerical acceptance with some wraps have separate obligations. No new prime selection was made.
 
+With ordinary square followed by rescale, an input scale `s` gives output scale `s²/d` in the plaintext field. In the split field `t=14,155,777` the dropped prime has no square root. Lean verifies primality and the nonsquare witness using Euler's criterion, so no such public input scale yields unit output scale in that field. The tested `d^-1` configuration and ciphertext error are separate. [Frozen statement](258-square-scale-lean-spec.md) · [Lean proof](../../Mollu/BGVSquareScale.lean) · [Independent review](../reviews/batch-258-independent.md)
+
 ## Wire and evidence boundary
 
 | Both-state output | Native-format first and recurrent B | Tight forecast first and recurrent B |

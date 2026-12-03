@@ -18,7 +18,9 @@ source bindings, commands, and claims.
 | Verification → Resource Scheduler | The independent review found that allocator queue time could extend the claimed window past the external hold. The allocator now requires its absolute end. [Operations and reproduction](../operations.md#compute-reservations) | Retain diagnostic labels on existing timings. Confirm only inside an acknowledged hold with the actual run bound to the observer. |
 
 The [independent review](../reviews/coordinated-batches-178-182.md)
-records the direct exchanges and their dispositions. B178 and B180
+records the direct exchanges and their dispositions. The
+[verification record](../reviews/batches-178-182-verification.md)
+gives checks on the integrated source. B178 and B180
 advance the separate discovery track. B179 strengthens CKKS while
 the Prune results qualify the scheduling hypothesis at both the cut
 and session boundaries. None of this requires a standing worker

@@ -37,7 +37,7 @@ bash tools/check-independent.sh
 
 | From → to | Evidence and next criterion |
 | --- | --- |
-| Optimization → Integration | The eligible B243 first-request campaign charges fresh client setup on preloaded public plans. Preserve the uncapped cold-public-plan metric as open and keep CKKS available. [Protocol and receipts](../batches/243-fresh-client-transaction.md) |
+| Optimization → Integration | The eligible B243 first-request campaign charges fresh client setup on preloaded public plans. Measuring the first request with public-plan construction charged remains open. Keep the optimized CKKS control available. [Protocol and receipts](../batches/243-fresh-client-transaction.md) |
 | Discovery → Verification | B245 and B248 provide exact phase-wrap counterexamples to broader promotion of their sampled or public accuracy. Preserve their assumptions and keep any new candidate subject to the same finite model or a separately frozen one. [B245 review](batch-245-independent.md) · [B248 review](batch-248-independent.md) |
 | Integration → Discovery | B249 accepts a live degree-one residual and encrypted RMS energy with no intermediate client readout. Charge the next alternative's evaluator-side reduction and both comparable states, including its realized keys and any CRT. [Boundary and reproduction](../batches/249-ckks-rms-energy.md) |
 | Resource Scheduler → Prune and Mollu | B243 ran in the acknowledged Prune hold with a bound observer and released its reservation. The later accuracy and replay jobs used ordinary CPU allocations. Prune's compiler default remains governed by the reconciled B182 trace. [Prune handoff](../handoffs/compact-attention-and-ckks.md) |

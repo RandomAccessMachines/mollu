@@ -5,10 +5,13 @@ complete two-stage classifier with a fresh client and preloaded
 public plans. The eligible paired median is 13.93% lower, with
 5.99% fewer frame bytes and exact integer scores. Adding one-time
 public preparation descriptively reverses the first-request result.
-Three lower-wire CKKS profiles missed the frozen gate. Keep the
-established CKKS and two BGV deployments as the reference set.
+Three lower-wire CKKS profiles missed the frozen gate. B251 removes
+duplicate BGV public-ring and per-client encoder work with exact
+matched-request outputs. Test the first complete request from a
+fresh public plan through native release next.
 [Batch 243](batches/243-fresh-client-transaction.md) ·
-[Batch 244](batches/244-std-lean-chain.md)
+[Batch 244](batches/244-std-lean-chain.md) ·
+[Batch 251](batches/251-cold-reply-plan.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
@@ -16,11 +19,14 @@ evaluation keys. The exact-fragment BGV parity path halved its
 own reply and takes 8,400,648 B on first use, including keys.
 B249 executes an evaluator-side head sum and real projection
 through the first RMS statistic. It uses 7,080,902 B on first use
-with both states exported. The next experiment exact-screens
-a modular continuation at that same paid endpoint.
+with both states exported. B250 preserves that control after the
+modular wire screen and clean early-drop failures. B252 prices a
+published four-key fold with two extra switches as a separate option.
 [B246](batches/246-native-stories-parity.md) ·
 [B247](batches/247-direct-prepared-ckks.md) ·
-[B249](batches/249-ckks-rms-energy.md)
+[B249](batches/249-ckks-rms-energy.md) ·
+[B250](batches/250-split-rms-energy.md) ·
+[B252](batches/252-feature-fold-frontier.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -36,7 +42,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | B234 qualifies both protected donor orders through one encrypted weighted head at the same bank. B235 rejects the direct full-degree protected sparse port at the B168 cap. Fund a new protected selector only after an exact two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
-| Optimization | Keep the measured B243 earlier-drop deployment on reusable plans and the B241 faster late BGV option at higher wire. Use B249 as the paid CKKS energy endpoint. Retain B210's scalar P8 and the composed B171 controls. |
+| Optimization | Keep B243 on reusable plans and the B241 faster late BGV option at higher wire. Test B251 with full public setup. Use B249 as the paid CKKS energy endpoint, with B252's published four-key composition as a narrower bank option subject to native accuracy. |
 | Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |
 

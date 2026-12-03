@@ -16,6 +16,21 @@ paid byte totals are workload-specific. [Geelen, §§3.2.1 and 4](https://eprint
 [Smart–Vercauteren SIMD](https://eprint.iacr.org/2011/133) ·
 [Decisions](decisions/batches-244-248.md)
 
+B250 distinguishes the first fresh BGV tensor from the dependent
+square after rotations and a drop. Marcolla, Murru and Urani give
+separate variance analyses for squares and rotated ciphertext
+products. Their experimental modulus selection leaves the special
+key-switch modulus outside its comparison. Kim, Polyakov and
+Zucca price a different scale-invariant exact tensor with its
+own auxiliary arithmetic. B252 finds the known Hu et al. storage
+schedule attains the exact key-switch frontier on the 64-feature
+fold. The contribution is the bounded dependency proof and charged
+subset accounting on B249's actual key geometry.
+[Dependent BGV phases, §§4 and 6.2](https://arxiv.org/html/2611.30499v1) ·
+[BGV and BFV arithmetic](https://eprint.iacr.org/2021/204) ·
+[Hu et al., §4.5 Algorithm 3](https://opencryptology.org/2023/1407/versions/20260428T172000Z.pdf#page=19) ·
+[Decisions](decisions/batches-250-252.md)
+
 B184's exact torus argument concerns independently translated
 linear state over a two-primary ring. The odd split-field
 control verifies a separate finite guarded chart. B186 tests

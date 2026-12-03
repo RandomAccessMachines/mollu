@@ -1,15 +1,33 @@
-# Resume Mollu after Batch 249
+# Resume Mollu after Batch 252
 
-**Next experiment.** Exact-screen a fully split BGV continuation
-for B249's encrypted real residual and pre-inverse RMS energy.
-Freeze the same roster and both numerical gates. Check centered
-residual and energy capacity across one field and a two-field
-alternative with only final CRT. Price all introduced key material,
-rescaling, operand and reply bytes before committing to native
-issuance. B249 uses 7,080,902 B on first use and 2,360,950 B with
-keys installed, in both cases exporting the residual and energy.
-Reason separately about keeping both states on the evaluator.
-[Paid encrypted endpoint](batches/249-ckks-rms-energy.md)
+**Next experiment.** Run the revised BGV client's own encrypted
+issue-to-release lifecycle, then compare the original early BGV,
+revised early BGV and packed standard CKKS from fresh public plans.
+Use the original 512-query fixture and frozen gates. Charge public
+plan construction and the first complete request in prospectively
+balanced order under the bound observer and reserved CPU window.
+B251 eliminates two degree-512 public ring constructions and a
+private encoder at unchanged wire and matched-request output. Its
+native check used original-issued requests. A full revised lifecycle
+and actual cold runtime are still required.
+[Correctness preflight](batches/251-cold-reply-plan.md) ·
+[Eligible preloaded-plan control](batches/243-fresh-client-transaction.md)
+
+**Fixed BGV energy decision.** B250's one-field shape ties B249
+under native object accounting. Two fields increase recurrent
+bytes even with shared keys. At all three tested early-low
+parameters, the clean centered representative wraps 63 energy
+coefficients and corrupts all 32 query energies. The prospective
+tight first-use savings require a separate late-square noise
+argument and a priced small auxiliary prime. [Exact check](batches/250-split-rms-energy.md)
+
+**Closed schedule model.** For one through six feature keys, the
+minimum ideal switch counts at the B249 feature fold are
+63, 14, 9, 8, 7 and 6. The existing composed binary algorithm
+attains every point with six adds. The four-key row removes
+524,512 serialized key bytes from the forecast bank and adds
+two switches. A scoped native differential must still check
+the new repeated-key phase and encrypted outputs. [B252](batches/252-feature-fold-frontier.md)
 
 **Qualified encrypted continuation control.** B249's server
 reduces the four complex head pairs and evaluates the actual

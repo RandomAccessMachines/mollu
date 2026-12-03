@@ -1,6 +1,8 @@
 """Check the five secret witnesses for projected squaring in a relative ring."""
 
 from itertools import product
+import json
+from pathlib import Path
 
 
 def ambient_square(secret, modulus, rank, lower_generator):
@@ -32,9 +34,13 @@ def witness(modulus, rank, lower_degree):
     asserted_image = one_square_value * lower_generator % modulus
     if asserted_image == half_square_value:
         raise ValueError("the five projections did not give a contradiction")
-    print(f"t={modulus}, rank={rank}, Z={lower_generator}: linearity requires {asserted_image}, target {half_square_value}")
+    print(f"prime={modulus}, rank={rank}, Z={lower_generator}: linearity requires {asserted_image}, target {half_square_value}")
 
 
 if __name__ == "__main__":
     witness(17, 4, 2)
-    witness(14_155_777, 256, 64)
+    root = Path(__file__).resolve().parents[1]
+    price = json.loads((root / "benchmarks/batch-250-split-rms-energy.json").read_text())
+    profile = next(row for row in price["canonical_early_drop_witnesses"] if row["field"] == 14_155_777)
+    for modulus in (profile["q0"], profile["dropped_prime"]):
+        witness(modulus, 256, 64)

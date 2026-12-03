@@ -252,6 +252,21 @@ def stock_templates(path):
             "reused_selector_templates": template_count, "branch_list_references_shared_templates": True}
 
 
+def trace_indices(n):
+    return [1 + n // (1 << j) for j in range(n.bit_length() - 1)]
+
+
+def trace_polynomial(words, modulus):
+    n = len(words)
+    for g in trace_indices(n):
+        acted = [0] * n
+        for i, x in enumerate(words):
+            wrap, index = divmod(i*g, n)
+            acted[index] = -x if wrap % 2 else x
+        words = [(x + y) % modulus for x, y in zip(words, acted, strict=True)]
+    return [x * pow(n, -1, modulus) % modulus for x in words]
+
+
 def return_model(codes):
     # An even-limb projection commutes with multiplying by an even secret.
     # Verify the compatibility on both actual prime limbs at a small degree.
@@ -263,6 +278,9 @@ def return_model(codes):
                     assert idx % 2
                 else:
                     assert idx == 2 * ((j//2 + k) % 8) and ((j + 2*k) >= 16) == ((j//2 + k) >= 8)
+            unit = [int(j == k) for k in range(16)]
+            expected = [int(j == 0), *([0] * 7)]
+            assert trace_polynomial(unit, modulus)[::2] == trace_polynomial(unit[::2], modulus) == expected
         assert modulus % (2*N) == 1
     for t in FIELDS:
         primitive = next(pow(k, (t-1)//32, t) for k in range(2, t) if pow(k, (t-1)//2, t) == t-1)
@@ -277,8 +295,10 @@ def return_model(codes):
                     assert coordinates[-1] < 8192
                     assert [sum(v * pow(r, ell, t) for ell, v in enumerate(coefficients)) % t
                             for r in roots] == [v % t for v in vals]
-    galois = [1 + N // (1 << j) for j in range(14)]
+    galois = trace_indices(N)
     full_keys = len(galois) * 2 * 2 * 3 * N * 8
+    small_galois = trace_indices(N // 2)
+    small_keys = len(small_galois) * 2 * 2 * 3 * (N // 2) * 8
     native_tail = read(B221)["key_bytes"]["actual_common_key"]
     maps = 3 * 2 * 256
     return {"field_primes": FIELDS, "ring_degree": [N, 8192], "Q": Q, "P": P, "switch_auxiliary_R": R,
@@ -286,7 +306,14 @@ def return_model(codes):
             "seeded_trace_body_bytes": full_keys // 2, "B221_shared_low_relin_serialized_bytes": native_tail,
             "trace_actions": maps * len(galois), "even_limb_extractions": maps,
             "public_lagrange_polynomial_multiplies": maps, "interpolated_field_samples_verified": maps,
-            "conditional_return_tensor_tail": {"QP_tensors": 12, "low_relinearizations": 12, "encrypted_skip_adds": 6}}
+            "review_project_first": {"galois_elements": small_galois, "trace_actions": maps * len(small_galois),
+                                     "expanded_trace_key_coefficient_bytes": small_keys,
+                                     "seeded_trace_body_bytes": small_keys // 2,
+                                     "small_ring_trace_order_basis_checks": 32},
+            "conditional_return_tensor_tail": {
+                "QP_tensors": 12, "QP_encrypted_mean_adds": 6, "degree_two_centered_P_lowers": 12,
+                "low_relinearizations": 12, "encrypted_skip_adds": 6,
+            }}
 
 
 def budget(stock, ret):
@@ -320,6 +347,7 @@ def budget(stock, ret):
     assert storage[f"{N}_witness_excluding_tail"]["rank_one_torus_seeded_body"] > incumbent["serialized_bank_bytes"]
     compact = storage["512_fixed_unsigned"]["rank_one_qPR_seeded_body"]
     compact += upstream + ret["seeded_trace_body_bytes"] + ret["B221_shared_low_relin_serialized_bytes"]
+    smaller_return = compact - ret["seeded_trace_body_bytes"] + ret["review_project_first"]["seeded_trace_body_bytes"]
     return {"upstream_serialized_B178": upstream, "B168_measured_comparator": incumbent,
             "support_positions_in_one_outer_component": gap_positions, "witness_radix_four_digits_excluding_tail": digits,
             "witness_tail_digits": tail_digits, "fixed_unsigned_radix_four_digits": digits_fixed,
@@ -327,6 +355,7 @@ def budget(stock, ret):
             "outer_positions_required_by_one_arbitrary_hidden_ten_bit_shift": OUTER,
             "storage": storage, "work": work,
             "seeded_small_strand_QPR_plus_trace_and_measured_keys_stress_bytes": compact,
+            "seeded_small_strand_with_project_first_return_stress_bytes": smaller_return,
             "prior_B229_gain_and_carry_coefficient_visits": model["degree_coefficient_visits"]["independent"]}
 
 

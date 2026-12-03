@@ -11,6 +11,7 @@
     "outer_positions_required_by_one_arbitrary_hidden_ten_bit_shift": 1024,
     "prior_B229_gain_and_carry_coefficient_visits": 3418357760,
     "seeded_small_strand_QPR_plus_trace_and_measured_keys_stress_bytes": 55968464,
+    "seeded_small_strand_with_project_first_return_stress_bytes": 50070224,
     "stock_reused_templates_expanded_words_bytes": 2097152,
     "storage": {
       "16384_fixed_unsigned": {
@@ -294,7 +295,9 @@
     "P": 4503599627763713,
     "Q": 87961108481,
     "conditional_return_tensor_tail": {
+      "QP_encrypted_mean_adds": 6,
       "QP_tensors": 12,
+      "degree_two_centered_P_lowers": 12,
       "encrypted_skip_adds": 6,
       "low_relinearizations": 12
     },
@@ -323,6 +326,27 @@
     ],
     "interpolated_field_samples_verified": 1536,
     "public_lagrange_polynomial_multiplies": 1536,
+    "review_project_first": {
+      "expanded_trace_key_coefficient_bytes": 10223616,
+      "galois_elements": [
+        8193,
+        4097,
+        2049,
+        1025,
+        513,
+        257,
+        129,
+        65,
+        33,
+        17,
+        9,
+        5,
+        3
+      ],
+      "seeded_trace_body_bytes": 5111808,
+      "small_ring_trace_order_basis_checks": 32,
+      "trace_actions": 19968
+    },
     "ring_degree": [
       16384,
       8192
@@ -351,7 +375,7 @@
     "experiments/quantized/stories_b219_small_field_receiver_test.go": "1d59606d28adbb7a6f51d2969bc8168af5cbdc87fc80d37396d6b1fe34ad95a3",
     "experiments/quantized/stories_module_sign_return_test.go": "a57cb18ae2d8f3a7dcb1aced170228d4a632098d98fbfd6aed863b6ca623aeb4",
     "experiments/quantized/stories_packed_gain_ingress_test.go": "a1fcf23688319205eea44e827b64e553fdd1bf186e9ea98a1ec6ada26652d404",
-    "experiments/sparse_batch_ingress.py": "bb08beb8c2ad73f50cf03cc86ac5e4ce318ec73b405c34265a85ea012bf4d9c6",
+    "experiments/sparse_batch_ingress.py": "8b37df2603d7688aa1c8ea4356442c5d8ced51cc2a1b7b47e3b81def48b51b14",
     "experiments/taylor_weighted_return_screen.py": "8e817a06e37fc37186bcebffea46717b2348b0f842a8d0d709c8498479848496",
     "research/batches/235-sparse-batch-ingress-spec.md": "06bf876768129c0443de4c8e425f5fc565c9c43c37781afea39160f456d58214"
   },

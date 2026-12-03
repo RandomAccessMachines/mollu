@@ -1,4 +1,4 @@
-# Resume Mollu after Batch 163
+# Resume Mollu after Batch 164
 
 **Next experiment.** Keep the fused aligned RLWE base limb
 and test one protected coefficient-to-slot conversion followed
@@ -243,14 +243,18 @@ only with a compatible depth-four cache whose issuance cost is
 included.
 [Frozen Lean statement](batches/089-moment-certificate.md) · [Deferred-cache result](batches/091-deferred-cache-normalization.md)
 
-Two alternatives to the CKKS layer are closed in their tested form.
 Keyless projection of the selected coefficient table row forces
-base degree at most 64 in the exact ternary model. Truncated SVD
-through rank 128 misses the two-private-token maximum error gate
-and the direct fixed-point successor has multiple CRT lanes.
-An alternative factorization needs a new finite output-accuracy
-witness and a continuation cost advantage before backend work.
-[Grade projection](batches/084-grade-projected-continuation.md) · [Two-token gate](batches/086-two-private-token-rank.md)
+base degree at most 64 in the exact ternary model. The original
+truncated-SVD roster through rank 128 misses the two-token gate.
+The expanded rank-224 and rank-255 roster passes with the same
+256 padded blocks. Rank 255 needs fewer ideal fraction bits, but
+direct integer continuation still requires three independent CRT
+fields at the witnessed energy. Keep rank 255 as a prepared
+control and reopen deployment only when a paid continuation
+offers a structural cost advantage.
+[Grade projection](batches/084-grade-projected-continuation.md) ·
+[Original rank gate](batches/086-two-private-token-rank.md) ·
+[Higher-rank result](batches/164-rank-plateau.md)
 
 Both composed layouts now pass the actual encrypted first layer on
 eight position-zero inputs. Adjusting only two square primes repairs

@@ -4027,6 +4027,30 @@
       "status": {"ideal_fusion": "Lean-checked", "phase": "Sampled pass", "cpu": "Diagnostic gain against packed control", "security": "Open"},
       "decision": "Keep fusion for a one-pair protected continuation. Use separate pairs when the consumer has no benefit from combined packing.",
       "next": "Run one batched coefficient-to-slot and periodic phase experiment on the aligned base limb; reject on phase or cost before expanding the full attention pipeline."
+    },
+    {
+      "id": "FHE-096",
+      "title": "Higher-rank two-token gate within the same padded blocks",
+      "origin": "Batch 164 reproduces the independent follow-up to B086 and checks the direct continuation at the passing ranks.",
+      "prior_art": ["Balanced truncated SVD", "Batch 086 paired complex and signed CRT layouts", "Performer softmax kernel factorization"],
+      "novelty": "Finite-model verification of additional ranks and direct representation costs on the fixed checkpoint. No new factorization or deployment result.",
+      "hypothesis": "Larger balanced SVD ranks can meet the two-token feature gate without increasing the padded rank period, and the recovered precision budget might reduce the cost of exact continuation.",
+      "construction": "Use the B086 per-head GQA/RoPE gate, retain rank 224 or 255 factors, and project each composed context error. Keep the same ideal nearest-even fixed-point model and rank-fold schedule.",
+      "specification": "research/batches/164-rank-plateau.md",
+      "manuscript": "research/batches/164-rank-plateau.md",
+      "formal": [], "theorems": [], "assumptions": ["NUM-13"],
+      "expected_correctness": "Rank 128 fails and higher ranks pass all 16,777,216 finite features. The ideal fixed-point sums also pass in the declared arithmetic model.",
+      "complexity": "All three ranks use 256 padded blocks and eight rank folds. Rank 255 reduces the modeled nonnegative energy envelope from four fields to three at the realized base prime. Both passing ranks need three fields at the actual energy witness even under a 61-bit field limit.",
+      "memory": "Equal padded slots. No measured key residency or deployed ciphertext traffic.",
+      "weaknesses": ["Both prepared token inputs may come from clients. An internally generated token requires a paid encrypted unary lookup.", "The integer capacity result applies to direct fixed-point continuation, and the scores do not include encrypted errors."],
+      "counterexamples": ["benchmarks/batch-164-rank-plateau.json"],
+      "implementation": ["experiments/stories_rank_plateau.py"],
+      "benchmarks": ["benchmarks/batch-164-rank-plateau.json"],
+      "review": "research/reviews/batch-164-independent.md",
+      "status": {"finite_gate": "Pass at rank 224 and 255", "integer_width": "Exact direct-representation model", "performance": "Unmeasured", "security": "Open"},
+      "outcome": {"class": "E", "scope": "Reproducible prepared high-rank control and a scoped negative direct-field comparison."},
+      "decision": "Retain rank 255 as a prepared control. Do not advance the direct exact deployment without a cheaper continuation.",
+      "next": "Charge any proposed encrypted requantization and unary lookup before comparing a reformulated successor with paired CKKS. Continue the packed nonlinear bridge first."
     }
   ],
   "batches": [
@@ -4192,6 +4216,7 @@
     "160",
     "161",
     "162",
-    "163"
+    "163",
+    "164"
   ]
 }

@@ -1,0 +1,268 @@
+{
+  "schema": "mollu/batch-164/rank-plateau/v1",
+  "checkpoint_sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+  "b082_profile_sha256": "415c513656dea7926c864b3807e4937376e3c2e60da233bde0bb4d9d606c518b",
+  "q0": 140737488486401,
+  "source_sha256": {
+    "stories_rank_plateau.py": "b64f888d0382062dd12f65a400b746143f680e922af68220f6f89506e5d3e8fa",
+    "stories_two_token_rank.py": "f95208d30d752b255b30f639b9f0c839a2a87652b6b1ead4d7c62d6776e6c1c9"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "values_checked_per_rank": 16777216,
+  "largest_clear_residual": {
+    "clear_abs": 1.6873948246624102,
+    "previous": 298,
+    "current": 292,
+    "feature": 18
+  },
+  "ranks": [
+    {
+      "rank": 128,
+      "maximum_abs": 0.004864102922486987,
+      "worst_coordinate": [
+        425,
+        329,
+        20
+      ],
+      "rms": 0.00011710866635747104,
+      "passes_finite_gate": false,
+      "ideal_fixed_point": null,
+      "packing": {
+        "rank_period_including_unary_v": 256,
+        "rank_fold_rotations": [
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096,
+          8192
+        ],
+        "ciphertexts_including_unary_residual": 3,
+        "ciphertext_products_and_relinearizations": 1,
+        "separate_w_o_diagonals": 64,
+        "w_o_eight_by_eight_bsgs_nonzero_rotations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56
+        ],
+        "degree_one_ciphertext_raw_coefficient_bytes_per_q_limb": 524288,
+        "ckks": {
+          "active_complex_slots": 16384,
+          "conjugations": 1
+        },
+        "bgv_per_plaintext_limb": {
+          "active_integer_slots": 32768,
+          "row_swaps": 1
+        }
+      }
+    },
+    {
+      "rank": 224,
+      "maximum_abs": 0.00027848317686428694,
+      "worst_coordinate": [
+        334,
+        417,
+        20
+      ],
+      "rms": 4.857473651995079e-06,
+      "passes_finite_gate": true,
+      "ideal_fixed_point": {
+        "exponents": [
+          20,
+          20,
+          23
+        ],
+        "output_total_exponent": 63,
+        "quantization_abs_upper_bound": [
+          "8298966714143951722241983",
+          "39614081257132168796771975168"
+        ],
+        "quantization_abs_upper_bound_decimal": 0.0002094953726245966,
+        "context_abs_word_upper_bound": 33709553377372,
+        "residual_abs_word_upper_bound": 1372809299377752175290,
+        "combined_finite_value": 0.00048797854948888356,
+        "witness": {
+          "pair": [
+            298,
+            292
+          ],
+          "feature": 18,
+          "feature_word": "15563464717251272807",
+          "max_context_word": "926517432048",
+          "max_residual_word": "15563464717251272807",
+          "energy_word": "883163836363909013040919075464934082517"
+        },
+        "minimum_fields_at_witness": {
+          "residual": {
+            "matched_q0": 2,
+            "61_bit_limb_ceiling": 2
+          },
+          "nonnegative_energy": {
+            "matched_q0": 3,
+            "61_bit_limb_ceiling": 3
+          }
+        },
+        "nonnegative_energy_upper": "120614743837314227139448111958804920741382400",
+        "fields_for_nonnegative_energy_upper": {
+          "matched_q0": 4,
+          "61_bit_limb_ceiling": 3
+        }
+      },
+      "packing": {
+        "rank_period_including_unary_v": 256,
+        "rank_fold_rotations": [
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096,
+          8192
+        ],
+        "ciphertexts_including_unary_residual": 3,
+        "ciphertext_products_and_relinearizations": 1,
+        "separate_w_o_diagonals": 64,
+        "w_o_eight_by_eight_bsgs_nonzero_rotations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56
+        ],
+        "degree_one_ciphertext_raw_coefficient_bytes_per_q_limb": 524288,
+        "ckks": {
+          "active_complex_slots": 16384,
+          "conjugations": 1
+        },
+        "bgv_per_plaintext_limb": {
+          "active_integer_slots": 32768,
+          "row_swaps": 1
+        }
+      }
+    },
+    {
+      "rank": 255,
+      "maximum_abs": 1.9026767091256885e-05,
+      "worst_coordinate": [
+        294,
+        142,
+        20
+      ],
+      "rms": 1.6025460479067822e-07,
+      "passes_finite_gate": true,
+      "ideal_fixed_point": {
+        "exponents": [
+          19,
+          19,
+          22
+        ],
+        "output_total_exponent": 60,
+        "quantization_abs_upper_bound": [
+          "265806205303168687602628691",
+          "633825300114114700748351602688"
+        ],
+        "quantization_abs_upper_bound_decimal": 0.00041936824745763954,
+        "context_abs_word_upper_bound": 8433982542919,
+        "residual_abs_word_upper_bound": 171755935041076205607,
+        "combined_finite_value": 0.0004383950145488964,
+        "witness": {
+          "pair": [
+            298,
+            292
+          ],
+          "feature": 18,
+          "feature_word": "1945435055445681280",
+          "max_context_word": "231632902531",
+          "max_residual_word": "1945435055445681280",
+          "energy_word": "13799459677084134460163693307095720564"
+        },
+        "minimum_fields_at_witness": {
+          "residual": {
+            "matched_q0": 2,
+            "61_bit_limb_ceiling": 2
+          },
+          "nonnegative_energy": {
+            "matched_q0": 3,
+            "61_bit_limb_ceiling": 3
+          }
+        },
+        "nonnegative_energy_upper": "1888006478197400908944147824452386447260736",
+        "fields_for_nonnegative_energy_upper": {
+          "matched_q0": 3,
+          "61_bit_limb_ceiling": 3
+        }
+      },
+      "packing": {
+        "rank_period_including_unary_v": 256,
+        "rank_fold_rotations": [
+          64,
+          128,
+          256,
+          512,
+          1024,
+          2048,
+          4096,
+          8192
+        ],
+        "ciphertexts_including_unary_residual": 3,
+        "ciphertext_products_and_relinearizations": 1,
+        "separate_w_o_diagonals": 64,
+        "w_o_eight_by_eight_bsgs_nonzero_rotations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56
+        ],
+        "degree_one_ciphertext_raw_coefficient_bytes_per_q_limb": 524288,
+        "ckks": {
+          "active_complex_slots": 16384,
+          "conjugations": 1
+        },
+        "bgv_per_plaintext_limb": {
+          "active_integer_slots": 32768,
+          "row_swaps": 1
+        }
+      }
+    }
+  ]
+}

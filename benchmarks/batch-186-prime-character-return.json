@@ -1,0 +1,148 @@
+{
+  "actual_upstream_and_module_ingress_bytes": 3933936,
+  "b168_complete_serialized_key_budget": 64493158,
+  "checked_packing_identity": {
+    "blocks_per_fixture": 13,
+    "checked_packed_slots": 512,
+    "packs_per_fixture": 2,
+    "random_seed": 186
+  },
+  "declared_schedule_cost": {
+    "ordinary": {
+      "block_slots_per_ciphertext": 64,
+      "candidate_selector_ciphertext_coefficient_bytes": 47185920,
+      "ct_by_ct_product_count_before_readout": 27,
+      "effective_mask_coordinates": 687,
+      "factor_packs": 4,
+      "ingress_plus_one_native_relin_bytes": 66848496,
+      "ingress_plus_relin_and_first_rotation_bytes": 129763056,
+      "maximum_cap_each_rotation_key": [
+        14,
+        13,
+        12,
+        11,
+        10,
+        9
+      ],
+      "minimum_depth_for_frozen_polynomial_degree": 5,
+      "modeled_top_q_cap": 14,
+      "native_maximum_relin_coefficient_bytes": 62914560,
+      "native_phase_rotation_key_coefficient_bytes": 270008320,
+      "omitted": [
+        "ciphertext and key file headers",
+        "public mask preparation",
+        "level and layout conversions in the value tail",
+        "all online CPU costs"
+      ],
+      "phase_product_depth": 8,
+      "unused_identity_block_slots": 27,
+      "value_ring_degree": 16384
+    },
+    "reciprocal": {
+      "block_slots_per_ciphertext": 64,
+      "candidate_selector_ciphertext_coefficient_bytes": 44040192,
+      "ct_by_ct_product_count_before_readout": 54,
+      "effective_mask_coordinates": 687,
+      "factor_packs": 4,
+      "ingress_plus_one_native_relin_bytes": 58984176,
+      "ingress_plus_relin_and_first_rotation_bytes": 114034416,
+      "maximum_cap_each_rotation_key": [
+        13,
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "minimum_depth_for_frozen_polynomial_degree": 4,
+      "modeled_top_q_cap": 13,
+      "native_maximum_relin_coefficient_bytes": 55050240,
+      "native_phase_rotation_key_coefficient_bytes": 230686720,
+      "omitted": [
+        "ciphertext and key file headers",
+        "public mask preparation",
+        "level and layout conversions in the value tail",
+        "all online CPU costs"
+      ],
+      "phase_product_depth": 8,
+      "unused_identity_block_slots": 27,
+      "value_ring_degree": 16384
+    }
+  },
+  "native_admission": false,
+  "nominal_and_adjacency": {
+    "adjacent_cells_checked_per_chart": 528,
+    "clear_features_checked": 2112,
+    "nominal_max_feature_error": "2683529145407/9007199254740992",
+    "nominal_scalar_words_checked": 264,
+    "ordinary": {
+      "adjacent_gain_rejections": 528,
+      "coefficient_sha256": "84d5e2907b7dad1b753a3afe17d20fe72e1f125011ffd53997b171ee975f31bd",
+      "first_adjacent_witness": {
+        "decoded_neighbor_code": 25618653945551,
+        "f40_word": 12384518710017,
+        "gain_error_lower_bound_f30": 25618117088415,
+        "head": 0,
+        "neighbor_residue": 354323920,
+        "nominal_gain_code": 536857135,
+        "original_residue": 354323921,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "max_absolute_exponent_each_head": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "reciprocal": {
+      "adjacent_gain_rejections": 528,
+      "coefficient_sha256": "fc92fd76b94dbe31291a407fe115f9d85d06bc392bb67219573d320bae785037",
+      "first_adjacent_witness": {
+        "decoded_neighbor_code": -179331537682579,
+        "f40_word": 12384518710017,
+        "gain_error_lower_bound_f30": 179332074539714,
+        "head": 0,
+        "neighbor_residue": 354323920,
+        "nominal_gain_code": 536857135,
+        "original_residue": 354323921,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "max_absolute_exponent_each_head": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    }
+  },
+  "plaintext_field": 593736279293953,
+  "plaintext_multiplier": 9,
+  "protected_phase_modulus": 2013265921,
+  "root_of_order_q": 135647767797141,
+  "schema": "mollu/batch-186/prime-character-return/v1",
+  "source_sha256": {
+    "benchmarks/batch-132-terminal-packed-attention-fixture.json": "6d3cffbfef6cea3190abcba244dcad0209bbedea63f1421478da85e3c3dd2f22",
+    "benchmarks/batch-154-projection-fixture.json": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "benchmarks/batch-166-projected-full-raw.json": "02e34e56d6e06bbe21e14101bcde1b4dccc27fc4b9fdc6562e8fff58603cda23",
+    "benchmarks/batch-168-shared-weighted-comparison-raw.json": "d096f5998b8c80bf53d0a593d4197dd123256a6c664905fd4e74be8d318e10a2",
+    "benchmarks/batch-178-module-sign-raw.json": "3df1a054936cb8cfe3aca11b623ce8c99d36074a7619062adb99335d2b59470e",
+    "experiments/compact_periodic_gain_screen.py": "b892a9f28f26e015fda828ec927f47e1133ba89d551c87d76d84724782061701",
+    "experiments/prime_character_return.py": "669620ed5b5371e2726d9c10cf5d2614aea1eb8a1a678f5488688e3d65a06a93",
+    "experiments/projected_trace_storage_screen.py": "4b1b5d56ffa79e3fc4cf5e28dd5fa2a0332116078d791a0277abd6ec142704ce"
+  }
+}

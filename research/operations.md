@@ -8,8 +8,9 @@ decisions, raw receipts and independent reviews are the evidence
 store. Link Prune's existing references. Keep the exact Prune
 revision and workload with each adopted baseline, and reconcile
 changed proofs, parameters and references before importing code.
-The current coordination trial is recorded in
-[the first handoffs](handoffs/collaborative-launch.md).
+The [first coordination handoffs](handoffs/collaborative-launch.md)
+and [attention successor handoffs](handoffs/attention-successor.md)
+show how assignments advance through these records.
 
 ## Role instructions
 
@@ -48,6 +49,24 @@ handoff record all of the following.
   artifact paths. Include resource conditions and failed checks.
 - Limitations, requested next action, acceptance or rejection gate,
   and who can independently review it.
+
+Assign a bounded check with one owner and a separate reviewer before
+substantial work. Link the handoff from the active agenda row so
+another role can take over from evidence and source rather than
+terminal history. Once the evidence is ready, send the exact artifact
+and next gate directly to the affected role. A refutation can move an
+assignment straight from evidence to a reviewed rejection and open a
+different question in parallel. Review the landed source and its
+receipts before marking a result integrated. Keep branch ownership in
+the handoff and candidate status in the candidate registry.
+
+Pin a Prune control to a public commit for a public reproduction.
+Handoff records can identify an unpublished dependency as pending.
+Retain private progress and binary paths in the local coordination
+channel. The Prune owner retains its repository, execution defaults,
+and publication decisions. Cross-check the shared execution boundary
+before comparing timings on different slot layouts, levels, rings,
+or application horizons.
 
 For independently developed alternatives, compare the same input
 ownership, output semantics, retained levels, accuracy and exposed
@@ -116,3 +135,12 @@ reason to test a complete operator chain. A model claim needs
 matched input and weights, usable encrypted outputs, actual
 downstream layers, quality and generation metrics, and measured
 resource totals.
+
+For an application handoff, give Integration the checkpoint and
+boundary tensors, ciphertext encoding, slot map, scales and levels,
+key dependencies, and the next encrypted consumer's requirements.
+Choose the incumbent jointly with Optimization. Verification checks
+the shared contract and an independent reference. Integration should
+exercise the existing adapter or document where a paid conversion or
+backend capability is still needed. Keep that observation available
+to Discovery as a falsifier of any claimed pipeline advantage.

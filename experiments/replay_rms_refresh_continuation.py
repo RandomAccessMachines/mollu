@@ -6,6 +6,8 @@ import json
 from math import prod
 from pathlib import Path
 
+from experiments.replay_shared_rms import rms_source_path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks"
@@ -32,7 +34,7 @@ def load(filename):
             and row["unchanged_during_execution"] and row["timing_eligibility"] == "diagnostic"
             and row["input_scale_power"] == row["output_scale_power"] == 34, "fixture and protocol binding")
     for name, sha in row["source_sha256"].items():
-        require(digest(ROOT / "experiments/quantized" / name) == sha, f"changed native source {name}")
+        require(digest(rms_source_path(name)) == sha, f"changed native source {name}")
     return row
 
 

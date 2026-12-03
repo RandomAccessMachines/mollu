@@ -591,6 +591,26 @@
       "scope": "Projected attention through the actual Stories260K residual and MLP RMS target",
       "statement": "Use the held B132/B154 pairs, their fixed projected values, the actual current-token embedding and trained gamma, full physical variance checks, and the P15 fit on [1/32,1/4]. Keep the original projection gate and the separate fitted and original-model RMS gates. Apply the pinned Q6 scale repair before native polynomial evaluation.",
       "status": "B170's initial basis fails at the inverse baby step. The separately tuned basis passes the pilot and three fresh key draws. Finite model range, encrypted checkpoints, and conditional exact identities do not yield uniform precision or concrete security."
+    },
+    "ALG-65": {
+      "scope": "Positive head broadcast and complex paired-feature projection",
+      "statement": "Use positive head and feature periods with source feature-major indexing. The exact broadcast claim assumes zero source guards. Interpret two separately trained columns as complex linear combinations of a value and its conjugate.",
+      "status": "The Lean index and two-plane equations are exact. Native nonzero guard error and all arithmetic precision are separate."
+    },
+    "NUM-35": {
+      "scope": "Sampled Stories260K first-block continuation",
+      "statement": "Pin the B132/B154/B170 32-pair workload and disjoint warmup, the actual model weights, B092 blocked gate and exact active Q geometry. Keep the previously frozen gap, layer and original-model fidelity gates.",
+      "status": "The composed pilot passes. The original shared pilot fails at its gap. The same-key B176 diagnostic attributes the sampled failure to the early rescale and lower-scale folds. B177 passes with late rescale and charged caps. Whole-vocabulary out-of-radius and worst-row witnesses limit the finite scope."
+    },
+    "NUM-36": {
+      "scope": "RMS refresh and public scale normalization screens",
+      "statement": "Bind the B171 Q0 and scale, native modulus transitions, multiplier, exact CtS/StC scaling and realized EvalMod polynomial. Use the specified occupied and guard tolerance and separately price the bank.",
+      "status": "B172 verifies the coordinate and fails native guard and added-error gates. B175 verifies the retag and fails the frozen fit. Neither is a certified mode."
+    },
+    "ALG-66": {
+      "scope": "Guarded prime-power scalar and extension trace",
+      "statement": "Use a rank-64 extension over p=3583 and the complete finite public witness set. Require an ordinary scalar arithmetic polynomial with fixed coefficients, the specified divisibility and plaintext quotient, and a single signed output field and uniform gain scale.",
+      "status": "Independent finite checks verify the trace and actual context-word witnesses. The mathematical degree and congruence arguments only concern these declared scalar interfaces. The encrypted extension and other protected representations are open."
     }
   }
 }

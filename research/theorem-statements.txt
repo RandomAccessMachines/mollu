@@ -499,6 +499,13 @@ Mollu.PackedTransport.field_after_word_split (R M D a v tail : ℕ) (hR : 0 < R)
   (ha : a < R) (hv : v < D) (hWord : D ∣ M / R * M) :
   have x := a + R * (v + D * tail);
   (x % M / R + M / R * (x / M % M)) % D = v
+Mollu.PairLayer.head_zero_offset (heads h i : ℕ) (hh : h < heads) (hi : i < heads) :
+  (h + i) % heads = 0 ↔ i = (heads - h) % heads
+Mollu.PairLayer.positive_fold_feature (heads features h f : ℕ) (hh : h < heads) :
+  (heads * f + h + (heads - h) % heads) % (heads * features) = heads * ((f + if h = 0 then 0 else 1) % features)
+Mollu.PairLayer.two_plane (a b : ℂ) (x y : ℝ) :
+  (a - Complex.I * b) / 2 * (↑x + Complex.I * ↑y) + (a + Complex.I * b) / 2 * star (↑x + Complex.I * ↑y) =
+    a * ↑x + b * ↑y
 Mollu.PairedDigitHorner.paired_horner_even.{u_1} {R : Type u_1} [CommRing R] (y : Rˣ) (a₂ a₃ scale gap weight : R) :
   (Mollu.Parity.mulPair ↑y (weight, 0) (Mollu.Parity.mulPair ↑y (a₂, a₃) (scale, gap * ↑y⁻¹))).1 =
     weight * (scale * a₂ + gap * a₃)

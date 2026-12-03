@@ -338,6 +338,12 @@ python3 -m experiments.replay_attention_successor > .check/batch-170-projected-r
 diff -u benchmarks/batch-170-projected-residual-rms-replay.json .check/batch-170-projected-residual-rms-replay.json
 python3 -m experiments.replay_shared_rms > .check/batch-171-shared-rms-replay.json
 diff -u benchmarks/batch-171-shared-rms-replay.json .check/batch-171-shared-rms-replay.json
+python3 -m experiments.replay_rms_refresh_continuation | diff - benchmarks/batch-172-rms-refresh-replay.json
+python3 -m experiments.stories_guarded_coordinates --verify
+python3 -m experiments.replay_pair_layer | diff - benchmarks/batch-174-paired-first-layer-replay.json
+python3 -m experiments.replay_rms_retag_screen | diff - benchmarks/batch-175-rms-retag-replay.json
+python3 -m experiments.replay_dot_rounding | diff - benchmarks/batch-176-dot-rounding-replay.json
+python3 -m experiments.replay_delayed_pair_layer | diff - benchmarks/batch-177-delayed-first-layer-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

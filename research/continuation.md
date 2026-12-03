@@ -1,34 +1,56 @@
-# Resume Mollu after Batch 171
+# Resume Mollu after Batch 177
 
-**Next discriminating experiment.** B171 combines the faster
-shared-power projection with the same encrypted residual and
-RMSNorm as the composed control. Its 8.81% lower paired median
-diagnostic CPU and 9.68% lower serialized key bytes survive the
-full cut, with higher allocation volume and both outputs at Q0.
-Use the pinned first MLP as the next required consumer. First
-price keeping its levels throughout the upstream projection
-against a refresh at the actual post-RMS boundary. Use the best
-paid plan for both arms, require a viable security profile, and
-check the trained gate, value product and encrypted residual on
-the same ciphertext lineage with the cost of any repacking.
-[Paired projection and RMS](batches/171-shared-rms-pair.md) ·
-[Independent review](reviews/batch-171-independent.md)
+**Next discriminating experiment.** Take the two actual B173
+same-residue inputs, heads zero at token pairs `(448,361)` and
+`(0,380)`. Carry their F40 phases from the retained wide producer
+through the protected ingress. Test the signed output at F10
+threshold 4,608 in one batched or shared-cost return. Freeze
+the input phase-error budget and verify the exact address,
+destination phase, and signed output under fresh keys. Use the
+B173 exact replay first. Reject a serial or oversized key plan
+before an expensive run. For shared masks, apply the already
+known shifted-secret sample extraction and price either the
+destination switch or a well-defined related-secret consumer.
+A sign alone would qualify the
+missing protected interface for these witnesses. The actual
+gain, weighted release and next encrypted consumer would still
+need a separate paid comparison with CKKS.
+[B173 witness and budgets](batches/173-guarded-coordinates.md#small-next-discriminator) ·
+[Existing protected wide entry](batches/165-encrypted-lift-and-slots.md)
 
-**Continuation preflight.** The B171 Q and P primes are all
-1 modulo 65,536, so the exact ordered basis permits the ordinary
-N=32,768 NTT geometry. This establishes algebraic compatibility,
-with security and a new packing contract still required. Adding
-six lower Q limbs and increasing the existing consumers' caps
-at N=32,768 models 1,448,083,456 B composed and 1,363,148,800 B
-shared key coefficients before any new MLP keys. These counts
-come from the current key union and `16*N*(L+1)*(L+2)` per
-singleton row bank at cap L. A direct Q0 refresh cannot use the
-stock message-ratio-256 profile on the B171 output. Its exact
-Q0 is 87,961,108,481 and Q0/scale is about 5.12, below the
-ScaleDown rounding threshold 128. Screen a different base prime
-or explicitly configured message ratio, then check the actual
-raise and nonlinear domain before measuring.
-[Pinned ScaleDown](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/evaluator.go)
+**Paid native incumbent.** The B174 composed CKKS circuit reaches the
+actual trained first block after the projected inputs. The original
+shared circuit fails at the gap. B176 isolates the lower-scale fold
+error with the same ciphertexts and keys and B177's complete repaired
+path passes. Its median paired diagnostic CPU is just 0.48% lower,
+with two losses, and the paid key saving is 22,020,816 B. Keep the
+composed cut as the latency reference and preserve the repaired
+smaller bank. Relative first-block gates apply to this frozen roster.
+The finite review found three out-of-radius pairs and a distinct
+relative-error failure when extending to all vocabulary pairs.
+The later state is at Q0 with undefined head guards. Require a
+new numerical and level contract for any next layer.
+[B177 complete comparison](batches/177-delayed-first-layer.md) ·
+[Independent review](reviews/batches-172-174-independent.md)
+
+**Closed refresh profiles.** B172 finds the correct ratio-eight
+period and output units at the real B171 Q0 and scale. Its chosen
+refresh fails the native guard and added-error gates and costs
+5.55 GB of serialized keys. B175's Q0 retag leaves residues unchanged
+and its smaller exported fit fails the wider carry screen. Reopen
+only with a justified domain, a sufficient error analysis, and a
+price below the paid level-reserve comparator.
+[B172](batches/172-rms-refresh-continuation.md) · [B175](batches/175-rms-retag-outcome.md)
+
+**Parallel engineering.** Use the public Prune graph and adapter
+for the same trained operator contract. Explicit CSE dominates the
+duplicated W1/W3 rotation count. Native hoisting is a separate
+applicable control. The available fan-out question concerns measured
+peak live values and key traffic under the actual resource and
+accuracy contract. There is no matching Prune/Mollu timing result
+through that seam. Assign the read-only reference and any future
+shared worker through Herdr and the existing scheduler.
+[Handoffs and exact boundary](handoffs/attention-successor.md)
 
 **Why the successor is funded.** B168's explicit shared powers make the same
 two-token projection both faster and smaller in four diagnostic
@@ -42,14 +64,14 @@ workload independently of the projection-only result.
 [Measured shared projection](batches/168-shared-weighted.md) ·
 [Paid encrypted successor](batches/170-projected-residual-rms.md)
 
-**Alternative representation.** B169 closes the original F17
+**Earlier scalar screens.** B169 closes the original F17
 scalar-field gain under the modeled key budget and refutes literal
 modular evaluation of the real P47 at the two tested scales. Its
 two-input congruence also closes the no-wrap integer mechanism at
 every degree under the stated single-field output contract. A
 larger gain scale can fit the actual F13 final fold without giving
-a workable polynomial on the reachable input set. Price a protected
-coarse digit before committing to a different wrapped gain scheme.
+a workable polynomial on the reachable input set. B173's different
+prime-power route also fails its precise scalar interfaces.
 [Exact and finite screens](batches/169-raw-bgv-gain.md) ·
 [Proof scope](batches/169-raw-gain-theorems.md)
 

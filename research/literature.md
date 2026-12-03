@@ -833,3 +833,36 @@ Defer that branch while the same-ring character path
 retains working encrypted precision.
 [HElib v2.3.0 native rotations](https://github.com/homenc/HElib/blob/v2.3.0/src/EncryptedArray.cpp#L60-L109) ·
 [Mixed-radix cyclotomics §2.3](https://opencryptology.org/2026/853/versions/20261114T033531Z.pdf#page=8)
+
+## Batches 172–177 · Actual continuation costs
+
+B172 and B175 retain the established sparse encapsulation and
+CosDiscrete basis. Their results are the tested
+input-scale correspondence, key price, and negative results for
+two frozen configurations at one encrypted application boundary.
+B173 uses established Frobenius-trace pairing and a proposed
+prime-power digit deletion. The obstruction applies to its defined
+scalar operation before plaintext division. Alternative encrypted
+coordinates remain open. In a negacyclic phase, the coefficient at
+index j pairs mask coefficient a_i with the antiperiodic secret
+coefficient s_(j−i). Sharing the Mask, Appendix B.3 and Algorithm 13,
+already exploit that identification for sample extraction and
+specify an extra switch when the successor demands the original
+key representation. A Mollu continuation must account for that
+return and the actual joint law of the signed shifts of one sparse
+secret. BatchBoot supplies a distinct batched comparison.
+[Sparse encapsulation](https://eprint.iacr.org/2022/024) ·
+[CosDiscrete](https://eprint.iacr.org/2019/688) ·
+[Galois polynomial evaluation](https://eprint.iacr.org/2023/1304) ·
+[Common-mask sample extraction](https://opencryptology.org/2025/2112/versions/20260428T172000Z.pdf#page=41) ·
+[BatchBoot](https://www.usenix.org/conference/usenixsecurity26/presentation/li-zhihao) ·
+[Exact profile comparisons](decisions/batches-172-177.md)
+
+B174 and B177 use known SIMD diagonal transforms, complex plane
+splitting, and rescale placement. B176 isolates a precision
+effect of that placement with the same realized keys and
+ciphertexts. B177 pays for the higher key caps through a complete
+trained first-block cut. Prune's existing CSE and Lattigo hoisting
+remain the relevant controls for potential joint affine fan-out.
+[SIMD diagonal transforms](https://eprint.iacr.org/2018/1041) ·
+[Continuation and cross-project controls](handoffs/attention-successor.md)

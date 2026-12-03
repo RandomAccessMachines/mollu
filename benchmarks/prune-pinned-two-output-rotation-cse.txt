@@ -1,0 +1,8 @@
+=== RUN   TestPinnedTwoOutputRotationCSE
+    pinned_two_output_rotation_test.go:63: rewrite={BeforeNodes:15 AfterNodes:13 DeadRemoved:0 EquivalentReused:2 IdentityRemoved:0 LevelDropsCollapsed:0} schedule={BaselinePeakLiveBytes:327680 CandidatePeakLiveBytes:327680 BaselineArenaBytes:425984 CandidateArenaBytes:425984 Selected:false} Q=[1125899906856961 1099511592961 1099511590913 1099511678977] P=[1125899906826241]
+    pinned_two_output_rotation_test.go:138: stock nodes=15 rotations=[1 2 16 1 2 16] rotation_keys=[1 2 16] modeled_peak_live_cts=4 modeled_peak_live_bytes=262144 modeled_arena_bytes=360448 runtime_retained_product_bytes=131072 output_levels=[2 2] max_slot_errors=[1.504783857210755e-10 1.4019042140213436e-10]
+    pinned_two_output_rotation_test.go:138: cse nodes=13 rotations=[1 2 16 16] rotation_keys=[1 2 16] modeled_peak_live_cts=5 modeled_peak_live_bytes=327680 modeled_arena_bytes=425984 runtime_retained_product_bytes=131072 output_levels=[2 2] max_slot_errors=[1.504783857210755e-10 1.4019042140213436e-10]
+    pinned_two_output_rotation_test.go:138: cse_scheduled nodes=13 rotations=[1 2 16 16] rotation_keys=[1 2 16] modeled_peak_live_cts=5 modeled_peak_live_bytes=327680 modeled_arena_bytes=425984 runtime_retained_product_bytes=131072 output_levels=[2 2] max_slot_errors=[1.504783857210755e-10 1.4019042140213436e-10]
+--- PASS: TestPinnedTwoOutputRotationCSE (0.01s)
+PASS
+ok  	prunefhe/compiler	0.322s

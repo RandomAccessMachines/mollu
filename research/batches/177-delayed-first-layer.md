@@ -40,8 +40,8 @@ The projection, residual/RMS, and MLP paired stage medians are
 computed separately. The comparison changes both the weighted
 polynomial and the dot-rescale placement relative to composed.
 B176 isolates the precision effect of rescale placement with a
-common ciphertext and key. B177 compares complete routes at their
-respective provisioning and does not isolate a latency effect.
+common ciphertext and key. B177's latency belongs to the complete
+routes at their respective provisioning.
 
 | Metric | Composed | Shared |
 | --- | ---: | ---: |
@@ -57,7 +57,7 @@ entry. Allocation volume rose by a paired median 15.01% (75.51 MB
 median paired increase). The prepared coefficient footprint was
 159,383,552 B for the common MLP. The measured whole-process maximum
 RSS of 4,022,747,136 B spans both arms, keys, preparation and warmup.
-It is not isolated residency for either bank.
+Per-arm residency requires separately loaded workers.
 
 The two paths have distinct QP exposure. The experiment keeps the
 same remaining levels, scale, and sampled numerical output, with

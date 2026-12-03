@@ -58,7 +58,7 @@ limits the scope of both the radius and fidelity tests.
 The gap threshold remains 1e-5. The shared bank uses 84,937,440 fewer
 serialized bytes in this nonqualifying pilot. That count includes all
 provisioned keys, including the diagonal evaluator's declared identity
-entry. It measures neither residency nor a passing deployment. Public
+entry. Residency and qualification need separate evidence. Public
 prepared coefficient arrays account for 159,383,552 B for the common
 MLP. The annotated pilot timings used one key draw in composed-first
 order under an ordinary scheduler lease. No qualified paired timing

@@ -1,0 +1,140 @@
+package compiler_test
+
+import (
+	"bytes"
+	"math"
+	"slices"
+	"testing"
+
+	"prunefhe/backends/execute"
+	"prunefhe/backends/lattigo"
+	"prunefhe/compiler"
+	"prunefhe/ir"
+)
+
+func TestPinnedTwoOutputRotationCSE(t *testing.T) {
+	cfg := encryptedConfig
+	cfg.LogN, cfg.LogSlots = 10, 5
+	client, err := lattigo.NewClient(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ir.Parameters{LogN: cfg.LogN, LogSlots: cfg.LogSlots, QBits: cfg.LogQ, PBits: cfg.LogP, DefaultScaleLog2: float64(cfg.LogDefaultScale)}
+	for _, q := range client.ParameterInfo().Q {
+		p.QLog2 = append(p.QLog2, math.Log2(float64(q)))
+	}
+	g := graph(t, p)
+	x := add(t, g, ir.Input, ir.Attrs{Name: "x"})
+	clear := make([]float64, p.Slots())
+	for i := range clear {
+		clear[i] = float64((i*11)%37-18) / 64
+	}
+	want := make([][]float64, 2)
+	for arm := range want {
+		ds := make([]compiler.Diagonal, 0, 2)
+		for _, offset := range []int{1, 18} {
+			coeff := make([]float64, len(clear))
+			for i := range coeff {
+				coeff[i] = float64((i*3+arm*7+offset*5)%19-9) / 32
+			}
+			ds = append(ds, compiler.Diagonal{Offset: offset, Values: coeff})
+		}
+		want[arm] = linearReference(ds, clear)
+		y, err := compiler.BuildLinear(g, x, ds, compiler.LinearPlan{BabyStep: 16, Rescale: compiler.RescaleFinal})
+		if err != nil {
+			t.Fatal(err)
+		}
+		g.Outputs = append(g.Outputs, y)
+	}
+	if slices.Equal(want[0], want[1]) {
+		t.Fatal("fixture outputs must be distinct")
+	}
+	optimized, rewrite, err := compiler.OptimizeWithStats(g)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rewrite.EquivalentReused != 2 {
+		t.Fatalf("rewrite %+v", rewrite)
+	}
+	scheduled, schedule, err := compiler.ScheduleForMemory(optimized)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("rewrite=%+v schedule=%+v Q=%v P=%v", rewrite, schedule, client.ParameterInfo().Q, client.ParameterInfo().P)
+	server := linearServer(t, client, g)
+	inputs := encryptedLinearInput(t, client, clear)
+	var baseline [2][]byte
+	for index, arm := range []struct {
+		name     string
+		graph    *ir.Graph
+		executed []int
+	}{
+		{"stock", g, []int{1, 2, 16, 1, 2, 16}},
+		{"cse", optimized, []int{1, 2, 16, 16}},
+		{"cse_scheduled", scheduled, []int{1, 2, 16, 16}},
+	} {
+		program, err := execute.Compile(arm.graph)
+		if err != nil {
+			t.Fatal(err)
+		}
+		plan, err := ir.Lifetimes(arm.graph)
+		if err != nil {
+			t.Fatal(err)
+		}
+		peakCount := 0
+		for step := range arm.graph.Nodes {
+			count := 0
+			for _, v := range plan.Values {
+				if v.First <= step && step <= v.Last {
+					count++
+				}
+			}
+			peakCount = max(peakCount, count)
+		}
+		prepared, err := execute.PrepareMultipliers(server, program)
+		if err != nil {
+			t.Fatal(err)
+		}
+		workspace := server.NewPublicWorkspace(1 << 20)
+		var observed []int
+		y, err := program.EncryptedWith(server, inputs, execute.EvaluationOptions{Prepared: prepared, Workspace: workspace, Reuse: true, Observe: func(n ir.Node, _ *lattigo.Ciphertext) error {
+			if n.Op == ir.Rotate {
+				observed = append(observed, n.Attrs.Offset)
+			}
+			return nil
+		}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(y) != 2 {
+			t.Fatalf("%s got %d outputs", arm.name, len(y))
+		}
+		ordered := slices.Clone(observed)
+		slices.Sort(ordered)
+		slices.Sort(arm.executed)
+		if !slices.Equal(ordered, arm.executed) {
+			t.Fatalf("%s executed rotations=%v", arm.name, observed)
+		}
+		keys := arm.graph.RequiredKeys().Rotations
+		if !slices.Equal(keys, []int{1, 2, 16}) {
+			t.Fatalf("%s keys=%v", arm.name, keys)
+		}
+		var errors [2]float64
+		for i, ct := range y {
+			if ct.Level() != inputs["x"].Level()-1 {
+				t.Fatalf("%s output %d level=%d", arm.name, i, ct.Level())
+			}
+			errors[i] = linearError(t, client, ct, want[i])
+			encoded, err := ct.MarshalBinary()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if index == 0 {
+				baseline[i] = encoded
+			} else if !bytes.Equal(encoded, baseline[i]) {
+				t.Fatalf("%s output %d differs from stock ciphertext", arm.name, i)
+			}
+		}
+		t.Logf("%s nodes=%d rotations=%v rotation_keys=%v modeled_peak_live_cts=%d modeled_peak_live_bytes=%d modeled_arena_bytes=%d runtime_retained_product_bytes=%d output_levels=[%d %d] max_slot_errors=%v", arm.name, len(arm.graph.Nodes), observed, keys, peakCount, plan.PeakLiveBytes, plan.ArenaBytes, workspace.RetainedCiphertextBytes(), y[0].Level(), y[1].Level(), errors)
+	}
+}

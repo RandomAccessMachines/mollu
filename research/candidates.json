@@ -4229,6 +4229,248 @@
       "outcome": {"class": "D", "scope": "Diagnostic complete encrypted projection-to-RMS schedule improvement at a fixed two-token model boundary."},
       "decision": "Retain the shared-power projection as the stronger observed native comparison through the real RMS successor.",
       "next": "Price a common secure continuation and carry both actual encrypted results through the pinned first MLP and residual before expanding to more layers."
+    },
+    {
+      "id": "FHE-104",
+      "title": "Corrected-period low-ratio refresh at the encrypted RMS boundary",
+      "origin": "B172 prices refresh instead of retaining the first MLP's levels above the B171 RMS output.",
+      "prior_art": [
+        "Sparse secret encapsulation, ePrint 2022/024",
+        "CosDiscrete, ePrint 2019/688",
+        "Lattigo v6.2.0 bootstrapping"
+      ],
+      "novelty": "A checked normalization and rejected workload profile for a specific existing refresh.",
+      "hypothesis": "Fusing reciprocal CtS and StC scalars leaves enough precision and six usable levels at the declared price.",
+      "construction": "Use message ratio eight and the actual B171 input modulus and scale. Multiply CtS by two and StC by one half, then use the frozen carry and polynomial screen.",
+      "specification": "research/batches/172-refresh-continuation-spec.md",
+      "manuscript": "research/batches/172-rms-refresh-continuation.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "NUM-36"
+      ],
+      "expected_correctness": "Exact arithmetic checks the period and output units. Native precision must pass added-error, model and guard tests after decryption.",
+      "complexity": "The selected implementation reaches Q6 and scale 2^34, but fails two final numerical gates.",
+      "memory": "Measured 5,548,394,901 serialized B. Larger ring footprints are modeled separately.",
+      "weaknesses": [
+        "The isolated run freshly encrypts the public boundary fixture.",
+        "Known ratio feasibility and sampled carry checks do not certify the complete refresh."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-172-rms-refresh-native-failure.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_refresh_continuation_test.go",
+        "experiments/replay_rms_refresh_continuation.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-172-rms-refresh-screen.json",
+        "benchmarks/batch-172-rms-refresh-replay.json"
+      ],
+      "review": "research/reviews/batches-172-174-independent.md",
+      "status": {
+        "normalization": "Checked in exact scale arithmetic",
+        "native_precision": "Refuted for selected profile",
+        "security": "Open"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "A normalized scalar success does not survive the tested native refresh and guard contract."
+      },
+      "decision": "Keep B172 as a failed profile and reserve levels for the first model block.",
+      "next": "Seek a different refresh only if a polynomial plus rounding screen and key budget warrant a new pilot."
+    },
+    {
+      "id": "FHE-105",
+      "title": "Rank-64 guarded prime-power coordinate extraction",
+      "origin": "B173 screens a protected denominator coordinate after the raw BGV scalar gain obstruction.",
+      "prior_art": [
+        "BGV digit extraction",
+        "RNS polyfunctions, ePrint 2022/1363",
+        "Galois polynomial evaluation, ePrint 2023/1304",
+        "Symmetry-graded digit extraction, ePrint 2026/2076"
+      ],
+      "novelty": "The packing uses established trace duality. The finite checkpoint witnesses restrict this protected scalar route.",
+      "hypothesis": "One protected extension product and exact guarded digit deletion yield a field gain and charged projected output competitive with CKKS.",
+      "construction": "Use p=3583 and the scalar Frobenius trace of a rank-64 extension. Strip two guarded base-p digits and drive an F13 value fold from a uniform signed gain code.",
+      "specification": "research/batches/173-guarded-coordinates.md",
+      "manuscript": "research/batches/173-guarded-coordinates.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "ALG-66",
+        "NUM-31"
+      ],
+      "expected_correctness": "The exact dot and ideal value fold pass. A fused pre-division arithmetic polynomial needs degree at least 7166. The exact quotient interface has a congruence obstruction for the gain.",
+      "complexity": "The proffered scalar staged and fused mechanisms both incur infeasible depth or congruence obligations. Other representations remain possible.",
+      "memory": "A generous one-P projected bank still needs 110,624,768 modeled coefficient B before the complete gain. Compare B168's 64,493,158 measured serialized B separately.",
+      "weaknesses": [
+        "The oracle grants ideal gain. No encrypted digit extraction, gain, or joint security is established.",
+        "The pinned stock BGV constructor does not support the proposed plaintext geometry."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-173-guarded-coordinates.json"
+      ],
+      "implementation": [
+        "experiments/stories_guarded_coordinates.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-173-guarded-coordinates.json"
+      ],
+      "review": "research/reviews/batches-172-174-independent.md",
+      "status": {
+        "exact_oracle": "Exhaustive fixture and exact witnesses",
+        "ordinary_scalar_profile": "Refuted",
+        "encrypted": "Unexecuted"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "Restricted degree and congruence results on guarded arithmetic scalar interfaces bound to actual model words."
+      },
+      "decision": "Reject the proposed ordinary prime-power scalar stage and retain the exact wide producer.",
+      "next": "Test a priced protected sign discriminator on the two real witnessed encrypted phases before attempting another full gain."
+    },
+    {
+      "id": "FHE-106",
+      "title": "Paired feature-plane continuation through the first trained model block",
+      "origin": "B174 composes the B171 encrypted projection/RMS with the actual Stories260K first SwiGLU and residual.",
+      "prior_art": [
+        "SIMD diagonal evaluation, ePrint 2018/1041",
+        "B092 complex-step blocked gate",
+        "B170 model normalization"
+      ],
+      "novelty": "A workload-specific layout and executable continuation. The plane separation uses standard complex algebra.",
+      "hypothesis": "A directly consumed complex RMS output preserves the projected, normalized, and fitted layer contracts with six reserved downstream levels.",
+      "construction": "Use two complex affine planes to incorporate the existing paired real features and the positive fold's feature carry. Use the fixed blocked SwiGLU primitive, paired trained W2, and a real encrypted skip.",
+      "specification": "research/batches/174-paired-first-layer-spec.md",
+      "manuscript": "research/batches/174-paired-first-layer.md",
+      "formal": [
+        "Mollu/PairLayer.lean"
+      ],
+      "theorems": [
+        "Mollu.PairLayer.head_zero_offset",
+        "Mollu.PairLayer.positive_fold_feature",
+        "Mollu.PairLayer.two_plane"
+      ],
+      "assumptions": [
+        "ALG-64",
+        "ALG-65",
+        "NUM-31",
+        "NUM-34",
+        "NUM-35"
+      ],
+      "expected_correctness": "Exact slot layout and linear algebra. The original composed arm passes the native pilot. The original shared arm fails its inherited upstream gap gate.",
+      "complexity": "Six suffix levels consumed. One pilot block at N=32768, with no passing comparison for the original shared implementation.",
+      "memory": "Pilot banks serialize to 1,624,303,966 and 1,539,366,526 B. A failed gate precludes adopting the smaller original bank.",
+      "weaknesses": [
+        "The finite frozen packet is a narrower domain than all vocabulary pairs.",
+        "Guard output slots need explicit masking or conversion in a later consumer."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-174-paired-first-layer-pilot-raw.json",
+        "benchmarks/batch-174-independent-finite.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_pair_layer_test.go",
+        "experiments/stories_pair_layer.py",
+        "experiments/replay_pair_layer.py",
+        "experiments/independent_pair_layer.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-174-paired-first-layer-fixture.json",
+        "benchmarks/batch-174-paired-first-layer-replay.json"
+      ],
+      "review": "research/reviews/batches-172-174-independent.md",
+      "status": {
+        "layout": "Lean proved",
+        "composed": "Sampled native pass",
+        "original_shared": "Refuted on frozen pilot",
+        "security": "Open"
+      },
+      "outcome": {
+        "class": "E",
+        "scope": "A qualified reference through an actual trained first block after separately encrypted Q/K/V and skip."
+      },
+      "decision": "Retain the composed boundary. Keep this shared failure separate from the B177 repaired arm.",
+      "next": "Use same-key dot attribution before advancing the shared schedule."
+    },
+    {
+      "id": "FHE-107",
+      "title": "Reversible public scale retag before RMS refresh",
+      "origin": "B175 follows the failed B172 native refresh with a cheaper residue-preserving input retag.",
+      "prior_art": [
+        "CKKS scale metadata",
+        "CosDiscrete, ePrint 2019/688",
+        "Lattigo v6.2.0 bootstrapping"
+      ],
+      "novelty": "A public normalization and explicit failure screen of a specified existing refresh profile.",
+      "hypothesis": "Retagging at Q0 permits ratio 256 with a cheaper inverse-free polynomial and retains final units after a public StC correction.",
+      "construction": "Retag without changing any residue, then use the frozen ratio, two double angles and public factor 1/64 at StC.",
+      "specification": "research/batches/175-retag-rms-screen.md",
+      "manuscript": "research/batches/175-rms-retag-outcome.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "NUM-36"
+      ],
+      "expected_correctness": "Retag equivalence passes under the exact tested scaling. The actual exported polynomial fails its frozen all-carry screen.",
+      "complexity": "Paid profile is modeled. Native refresh does not advance beyond the selection screen.",
+      "memory": "Modeled N=16384 evaluation bank is 3,934,257,152 coefficient B and was never issued.",
+      "weaknesses": [
+        "No native refresh or error attribution for this rejected profile.",
+        "A different justified reachable carry set is a new hypothesis."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-175-rms-retag-screen.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_rms_retag_screen_test.go",
+        "experiments/replay_rms_retag_screen.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-175-rms-retag-replay.json"
+      ],
+      "review": "research/reviews/batches-172-174-independent.md",
+      "status": {
+        "retag": "Exact coefficient comparison and native encoding",
+        "frozen_refresh_profile": "Rejected before issuing keys",
+        "security": "Open"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "A correct retag does not imply a compatible cheaper EvalMod fit."
+      },
+      "decision": "Reject this frozen refresh profile before native issuance.",
+      "next": "Refresh work remains subordinate to a fully priced, independently screened output contract."
+    },
+    {
+      "id": "FHE-108",
+      "title": "Late rescale of the shared-power query/key dot",
+      "origin": "B176 isolates the error mechanism behind the larger-ring B174 failure. B177 tests the repaired producer through the complete first block.",
+      "prior_art": ["CKKS rescale scheduling", "B171 shared-power projection", "B174 paid composed first-block control"],
+      "novelty": "Precision attribution and a scoped application implementation of known rescale scheduling.",
+      "hypothesis": "Folding at the product scale meets the existing dot accuracy contract and preserves a practical complete-cut advantage once the larger evaluation keys are charged.",
+      "construction": "Move the single rescale after the three dot folds and pay the Q19 cap upgrades. Keep the other operations and model gates fixed.",
+      "specification": "research/batches/177-delayed-first-layer-spec.md",
+      "manuscript": "research/batches/177-delayed-first-layer.md",
+      "formal": ["Mollu/PairLayer.lean"],
+      "theorems": ["Mollu.PairLayer.head_zero_offset", "Mollu.PairLayer.positive_fold_feature", "Mollu.PairLayer.two_plane"],
+      "assumptions": ["ALG-65", "NUM-35"],
+      "expected_correctness": "All six same-key delayed dot samples meet the original complex gap gate. The entire repaired first block passes a pilot and all four paired blocks.",
+      "complexity": "The 0.9952046 paired median CPU ratio and two slower blocks miss the 5% practical criterion. Measurements are diagnostic.",
+      "memory": "Actual serialized keys fall by 22,020,816 B. Paired allocation growth is 15.01%. Whole-process RSS spans both arms.",
+      "weaknesses": ["No bound observer or qualification for broader input domains.", "The additional rotation caps remove most of the original failed pilot's storage saving."],
+      "counterexamples": ["benchmarks/batch-176-dot-rounding-raw.json", "benchmarks/batch-177-delayed-first-layer-diagnostic-raw.json"],
+      "implementation": ["experiments/quantized/stories_dot_rounding_test.go", "experiments/quantized/stories_pair_layer_test.go",
+        "experiments/replay_dot_rounding.py", "experiments/replay_delayed_pair_layer.py"],
+      "benchmarks": ["benchmarks/batch-176-dot-rounding-replay.json", "benchmarks/batch-177-delayed-first-layer-pilot-raw.json",
+        "benchmarks/batch-177-delayed-first-layer-replay.json"],
+      "review": "research/reviews/batches-172-174-independent.md",
+      "status": {"dot_precision": "Sampled same-key repair", "complete_block": "Sampled pass", "latency": "Diagnostic target missed",
+                 "storage": "Measured serialized reduction", "security": "Open"},
+      "outcome": {"class": "D", "scope": "Sampled precision repair and modest serialized key saving on the same first-block contract."},
+      "decision": "Retain composed CKKS for latency comparisons and the repaired shared path as a physically smaller serialized control.",
+      "next": "Advance the protected alternate representation independently. Test Prune fan-out only against explicit CSE and hoisting."
     }
   ],
   "batches": [
@@ -4402,6 +4644,12 @@
     "168",
     "169",
     "170",
-    "171"
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177"
   ]
 }

@@ -4,6 +4,7 @@ from fractions import Fraction
 import json
 
 from experiments.replay_rms_refresh_continuation import BENCH, ROOT, Q0, QHAT, SCALE, digest, priced, require
+from experiments.replay_shared_rms import rms_source_path
 
 
 def at_integer(carry, coefficients, base):
@@ -26,7 +27,7 @@ def main():
             and native["protocol_sha256"] == digest(ROOT / "research/batches/175-retag-rms-screen.md")
             and not native["passed"], "frozen scope and outcome")
     for name, sha in native["source_sha256"].items():
-        require(digest(ROOT / "experiments/quantized" / name) == sha, f"changed source {name}")
+        require(digest(rms_source_path(name)) == sha, f"changed source {name}")
 
     tag, evaluation = 1 << native["retag_log_scale"], 1 << native["log_evalmod_scale"]
     ratio = 1 << native["log_message_ratio"]

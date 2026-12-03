@@ -345,5 +345,6 @@ python3 -m experiments.finite
 
 - **Benchmarks & raw samples**: [benchmarks/README.md](benchmarks/README.md)
 - **Research state & next questions**: [Current agenda](research/agenda.md) · [Continuation](research/continuation.md) · [Candidate registry](research/candidates.json)
+- **Collaborative research**: [Role instructions, scheduling, and promotion](research/operations.md) · [Active cross-project handoffs](research/handoffs/attention-successor.md)
 - **Assumptions, baselines & literature**: [Assumptions](research/assumptions.json) · [Baseline map](research/baselines.md) · [Literature](research/literature.md) · [Tooling survey](research/tooling.md)
 - **Batch 001 archive**: [Frozen targets](research/batch-001-spec.md) · [Counterexamples](research/rejected/batch-001.md) · [Independent review](research/reviews/batch-001.md) · [Verification record](research/reviews/batch-001-verification.md)

@@ -13,6 +13,14 @@ ORDERS = [[CONTROL, CANDIDATE], [CANDIDATE, CONTROL]] * 2
 COMMON = {"rotation_" + k for k in ("32", "64", "128", "2048", "4096", "-1")}
 
 
+def rms_source_path(name):
+    path = ROOT / "experiments/quantized" / name
+    snapshot = path.parent / "testdata/b171/stories_attention_successor_test.go.txt"
+    if name == "stories_attention_successor_test.go" and snapshot.is_file():
+        return snapshot
+    return path
+
+
 def load(suffix):
     path = BENCH / f"batch-171-shared-rms-{suffix}-raw.json"
     r = json.loads(path.read_bytes(), parse_constant=lambda c: require(False, c))
@@ -26,12 +34,7 @@ def load(suffix):
             and r["timing_eligibility"] == "diagnostic" and r["order"] == want
             and len(r["runs"]) == 2*len(want) and len(r["common_key_issuance_cpu_ns"]) == len(want), "paired execution binding")
     for name, sha in r["source_sha256"].items():
-        path = ROOT / "experiments/quantized" / name
-        if name == "stories_attention_successor_test.go":
-            historical = path.parent / "testdata/b171/stories_attention_successor_test.go.txt"
-            if historical.is_file():
-                path = historical
-        require(digest(path) == sha, f"changed B171 compiled leaf {name}")
+        require(digest(rms_source_path(name)) == sha, f"changed B171 compiled leaf {name}")
     return r
 
 

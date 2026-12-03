@@ -37,4 +37,5 @@ Project workflows live under `.agents/skills/`.
 
 - Use [the shared agenda](research/agenda.md) to pick work and [the research operations guide](research/operations.md) to assign and hand it off. Keep source revisions, gate failures and usable next actions in the existing registry, specifications and evidence records.
 - Keep Discovery, Optimization, Verification and Integration concurrent where their dependencies permit. Code writers use isolated worktrees. The agent that authored a change does not approve its independent verification.
+- Send each role a bounded decision gate and durable evidence link. Record direct cross-role findings and reconcile them against the incumbent before integrating. Pin imported Prune evidence to its available source revision and preserve the sibling's working tree.
 - Run heavy local jobs and exclusive timing windows through `tools/research_resources.py`. Continue to coordinate with the Prune FHE lead through Herdr and use the bound observer for eligible measurements. A cooperative lease on its own supplies no timing-eligibility claim.

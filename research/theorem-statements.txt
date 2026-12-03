@@ -482,6 +482,12 @@ Mollu.NegacyclicLift.energy_of_modular_square_coeff_one {h : ℕ} [NeZero h] (q 
   ↑q - 1 ≤ ∑ i : Fin h, (even i ^ 2 + odd i ^ 2)
 Mollu.NegacyclicLift.folded_square_coeff_one {h : ℕ} [NeZero h] (even odd : Fin h → ℤ) :
   Mollu.NegacyclicLift.foldedSquareOne even odd = Mollu.BranchProjection.squareCoeffOne even odd
+Mollu.NegacyclicLookup.b178_literal_sign_obstruction (half : ℤ → ZMod 17) :
+  ¬(Mollu.NegacyclicLookup.signedRead 512 half (Mollu.NegacyclicLookup.b178Address 153792282498) = -1 ∧
+      Mollu.NegacyclicLookup.signedRead 512 half (Mollu.NegacyclicLookup.b178Address 199638619910) = -1)
+Mollu.NegacyclicLookup.signed_read_add_half.{u_1} {A : Type u_1} [Neg A] (degree : ℤ) (half : ℤ → A) (k : ℤ)
+  (nonnegative : 0 ≤ k) (inside : k < degree) :
+  Mollu.NegacyclicLookup.signedRead degree half (k + degree) = -Mollu.NegacyclicLookup.signedRead degree half k
 Mollu.NibbleSelection.contract_selection.{u_1, u_2, u_3, u_4} {R : Type u_1} {A : Type u_2} {B : Type u_3}
   {K : Type u_4} [CommSemiring R] [Fintype A] [Fintype B] [Fintype K] (table : A → B → K → R) (high : A → R)
   (low : B → R) (weight : K → R) :

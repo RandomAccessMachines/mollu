@@ -13,15 +13,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Test a paid final QP lowering after the centered B211 value product and head fold. Use the actual unit and two-unit wrap witnesses, then charge earlier lookup error, field maps and an encrypted release below B168's budget. |
-| Optimization | B210 measures smaller scalar P8 banks and memory against the minimal delayed B177 comparator. The eligible median is faster and draw three loses. Retain both paths and require a distinct intervention for another timing gate. |
-| Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
+| Discovery | Bring protected gain output from the actual encrypted F40 gap to the B216 four-query frontier. Keep the B214 prepared receiver for differential checks. Include earlier lookup error, every materialized map, relin and the encrypted release before comparing cost with B168. |
+| Optimization | Retain B210's smaller scalar P8 deployment and the closed timing decision. B215 passes the trained successor bit for bit with three fewer relinearized products. Compare shared square with the same scalar deployment if a separately reserved schedule-only campaign is warranted. |
+| Verification | Keep B214's sampled receiver separate from its error-support counterexamples and B216's idealized finite frontier. Review the protected ingress and required output projection. Use the bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions and handoffs](decisions/batches-210-213.md) ·
+[Current decisions and handoffs](decisions/batches-214-216.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

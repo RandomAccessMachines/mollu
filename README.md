@@ -105,6 +105,25 @@ against narrower F14 and centered-split alternatives.
 [Encrypted projection control](research/batches/154-encrypted-projection-control.md) ·
 [Paired native gap](research/batches/157-two-limb-gap.md)
 
+The isolated scalar P8 first block uses **9.07% fewer serialized
+key bytes** and **242.9 MB lower median peak RSS** than delayed P15.
+Its eligible paired median CPU is **7.54% lower**, with a loss in one
+of four draws that misses the frozen speed target. A separate rewrite
+reduces the scalar inverse from seven to four relinearized products
+and preserves the sampled trained output bit for bit. The rewrite's
+runtime remains unmeasured. [Isolated first block](research/batches/210-isolated-first-block.md) ·
+[Shared square](research/batches/215-common-rms-square.md)
+
+The prepared BGV receiver folds all eight heads by one coefficient
+product. A same-input comparison reduced wrong residues from **654
+of 768 to zero** by lowering after the product. An exact packed
+experiment retains four
+queries per ciphertext under the value-only unit error box. Eight
+already produce a wrong residue at the same Q0. Encrypted gain
+assembly, protected continuation and matched security remain open.
+[Native receiver](research/batches/214-delayed-coefficient-fold.md) ·
+[Packed error frontier](research/batches/216-query-crt-head-fold.md)
+
 Three coefficient dot batches can now share one protected ring
 pair. The fused schedule halves the automorphism count and uses
 **42.97% less paired median diagnostic CPU** for packing, or

@@ -766,6 +766,21 @@
       "scope": "Bounded projective cross-head numerator on the trained projection",
       "statement": "Use the pinned exact F40 and F13 operands and binary64 public targets. Bound the two conditioned Chebyshev families by 1024 per coefficient, and beta by one quarter. Each fixed statistic takes values in [0,1], so D=1+beta*s is positive and at most 1.25.",
       "status": "Three independent witness replays prove bounded projection failure. The size and operation comparisons are modeled. General mixed statistics, unbounded coefficients, and native approximation error remain separate."
+    },
+    "ALG-93": {
+      "scope": "Prepared coefficient-domain head fold with delayed auxiliary lowering",
+      "statement": "Use the reversed value coefficient positions and a gain supported in the head prefix. Assume the degree-two prephase congruence modulo QP and center all three components coefficientwise modulo odd P. The native trial directly issues QP operands under the same realized secret and keeps relin after lowering.",
+      "status": "Lean proves selected coefficient contraction and the fixed-coordinate degree-two congruence. The native test checks the prepared receiver. Prior lookup error, encrypted gain assembly, selective output and security remain separate."
+    },
+    "ALG-94": {
+      "scope": "Fixed-level shared relinearization for constant-shifted squares",
+      "statement": "Freeze the input ciphertext, active modulus, deterministic correction on its unchanged quadratic coordinate, exact scalar codec and squared output tag. Retain the native rescale and subsequent constant at their original inputs.",
+      "status": "Lean proves component equality over a commutative ring for any shared correction. The same-key native comparison checks the realized codec and the original trained successor on three encrypted packets. Runtime is unmeasured."
+    },
+    "ALG-95": {
+      "scope": "Finite query-CRT fold and the value-only unit coefficient box",
+      "statement": "Use the 32 ordered B211 nominal pairs, both centered fields and the degree 512b layout for b in {1,2,4,8,16,32}. Permit independent unit value-phase errors on all coefficients. Grant ideal gain, mean, final lowering and relinearization.",
+      "status": "Exact replay and an independent direct convolution confirm all clean residues and the tested occupancy frontier. The box does not model failure frequencies or replace the encrypted lookup, security and output contracts."
     }
   }
 }

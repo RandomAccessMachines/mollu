@@ -144,6 +144,20 @@ common head denominator. [FIMD](https://eprint.iacr.org/2022/771) ·
 [THOR](https://eprint.iacr.org/2024/1881.pdf#page=9) ·
 [B210–213 decisions](decisions/batches-210-213.md)
 
+B214 uses the reverse feature-block placement in Cheetah's FC
+protocol with two encrypted operands and a BGV degree-two auxiliary
+drop. B216 applies the local convolution mechanism from NeuJeans
+to query CRT factors, with application-specific integer lifts and a
+finite noise frontier. Selective encrypted release remains separate
+from a coefficient test. B215 uses common-subexpression elimination
+on an identical realized quadratic component and preserves the
+pinned native constant codec. These are receiver, implementation
+and error findings within known algebraic mechanisms.
+[Cheetah §3.1](https://www.usenix.org/system/files/sec22-huang-zhicong.pdf) ·
+[NeuJeans §3.2](https://arxiv.org/pdf/2312.04356#page=7) ·
+[Lattigo BGV and CKKS](https://github.com/tuneinsight/lattigo/tree/v6.2.0/schemes) ·
+[B214–216 decisions](decisions/batches-214-216.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

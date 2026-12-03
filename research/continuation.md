@@ -1,15 +1,42 @@
-# Resume Mollu after Batch 213
+# Resume Mollu after Batch 216
 
-**Next discovery gate.** Use B211's canonical centered codes at
-40,961 and 50,177. Test a gain phase `P*t^-1*j+eta_G` against
-native QP value issuance. Carry the weighted contribution and
-scaled mean through the head fold, then lower once at its actual
-degree. Use the unit-error passing box and the two-unit wrapped
-nominal witness. Charge earlier selector lowerings, actual
-polynomial maps, relinearization and the encrypted output release.
-The scalar and Hankel checks supply no native noise guarantee.
-[B211 centered carrier](batches/211-factored-noise-maps.md) ·
+**Next discovery gate.** Produce the two centered field gains from
+the actual encrypted F40 gaps and assemble them into one four-query
+coefficient panel. Reuse the B214 prepared receiver to locate the
+first differing phase. Keep the exact two-unit inherited gain and
+value support witnesses, and charge sample extraction or switching,
+public maps, relinearization and protected selected-output conversion.
+Keep the actual weighted output encrypted into the next consumer.
+Reject the profile if its cap or precision fails before funding a
+full packet comparison against B168. Recheck its physical degree,
+samplers and joint key transcript before drawing security conclusions.
+At field 50,177 with degree 2,048 the pinned backend's plaintext ring
+has degree 512. Use the raw phase codec and explicitly check unsigned
+coefficient extraction beyond position 511.
+[B214 receiver](batches/214-delayed-coefficient-fold.md) ·
+[B216 occupancy gate](batches/216-query-crt-head-fold.md) ·
 [B168 paid comparison](batches/168-shared-weighted.md)
+
+**Prepared receiver and packing.** B214 checks 768 selected native
+field values through one degree-two lowering and relin with separately
+issued QP value. A fresh paired diagnostic has 654 wrong residues
+when lowering before the tensor and zero when lowering afterward.
+A realized-error support witness still forces a carry at Q0 under
+the broader stock-sampler support. B216 admits four queries with perfect gain,
+mean and final stages under the nominal unit value-error box. Eight
+already have a constructive wrong residue. The clean field equation
+continues to hold at larger sizes. Keep the prior noise distinct
+from errors introduced after the product.
+[Formal targets](batches/214-coefficient-theorems.md) ·
+[Independent checks](reviews/batches-214-216-independent.md)
+
+**Exact scalar schedule.** B215's four shifted factors share one
+realized relinearized square. All three original masked packets retain
+the native trained successor bit for bit. Seven relinearized inverse
+products become four at the same seven rescales and existing key
+inventory. Keep its corrected receipt and the stale checkpoint
+counterexample. It has no paired time or residency measurement.
+[B215 native differential](batches/215-common-rms-square.md)
 
 **Measured CKKS deployment.** B210 separately loads the minimal
 delayed P15 and scalar P8 banks. All 24 accuracy packets pass.

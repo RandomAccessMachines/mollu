@@ -198,6 +198,11 @@ Mollu.CharacterContraction.trace_pairing.{u_1} {F : Type u_1} [Field F] (x₀ i 
       (∑ j : Fin 4, Mollu.CharacterContraction.orbit x₀ i h ^ ↑j * a j) *
         (4⁻¹ * ∑ k : Fin 4, b k / Mollu.CharacterContraction.orbit x₀ i h ^ ↑k) =
     ∑ j : Fin 4, a j * b j
+Mollu.CoefficientHeadFold.selected_product_coeff {heads features : ℕ} (positive : 0 < heads) (f : Fin features)
+  (gain : Fin heads → ℤ) (value : Fin (heads * features) → ℤ) :
+  Mollu.SparseReturnLowering.productCoeff (Mollu.CoefficientHeadFold.gainPolynomial gain) value
+      (Mollu.CoefficientHeadFold.outputIndex positive f) =
+    ∑ h : Fin heads, gain h * value (Mollu.CoefficientHeadFold.valueIndex positive f h)
 Mollu.CommutedRMS.norm_rowDifference_le.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [NormedField K]
   (a x rIn : I → K) (rOut : K) :
   ‖Mollu.CommutedRMS.rowDifference a x rIn rOut‖ ≤ ∑ j : I, ‖a j‖ * ‖x j‖ * ‖rOut - rIn j‖
@@ -733,11 +738,28 @@ Mollu.SharedStochasticMask.weighted_rounding_error_zero (step a : ℤ) (hstep : 
   a % step * (Mollu.SharedStochasticMask.roundWord step a 0 - a) +
       (step - a % step) * (Mollu.SharedStochasticMask.roundWord step a (a % step) - a) =
     0
+Mollu.ShiftedSquare.reuse_corrected_square.{u_1} {R : Type u_1} [CommRing R] (c : Mollu.Affine R) (k : R)
+  (correction : R → Mollu.Affine R) :
+  Mollu.ShiftedSquare.correctedSquare { constant := c.constant + k, linear := c.linear } correction =
+    { constant := (Mollu.ShiftedSquare.correctedSquare c correction).constant + 2 * k * c.constant + k ^ 2,
+      linear := (Mollu.ShiftedSquare.correctedSquare c correction).linear + 2 * k * c.linear }
 Mollu.SignedActivation.ternaryThreshold_compatible_iff (t r m : ℤ) (ht : 1 ≤ t) (htr : t ≤ r) (hm : 1 ≤ m) :
   (∀ (x : ℤ),
       -r ≤ x →
         x + m ≤ r → Mollu.SignedActivation.ternaryThreshold t (x + m) = -Mollu.SignedActivation.ternaryThreshold t x) ↔
     r + t ≤ m
+Mollu.SparseReturnLowering.lower_degree_two_centered {n : ℕ} (P Q : ℤ) (u₀ u₁ u₂ s v e : Fin n → ℤ) (hP : 0 < P)
+  (odd : P % 2 = 1) (k : Fin n)
+  (phase : P * Q ∣ Mollu.SparseReturnLowering.quadraticPhaseCoeff u₀ u₁ u₂ s k - (P * v k + e k)) :
+  have residual :=
+    e k -
+      Mollu.SparseReturnLowering.quadraticPhaseCoeff (Mollu.TraceSchedule.centeredRemainder P ∘ u₀)
+        (Mollu.TraceSchedule.centeredRemainder P ∘ u₁) (Mollu.TraceSchedule.centeredRemainder P ∘ u₂) s k;
+  P ∣ residual ∧
+    Q ∣
+      Mollu.SparseReturnLowering.quadraticPhaseCoeff (Mollu.SparseReturnLowering.lowerCentered P u₀)
+          (Mollu.SparseReturnLowering.lowerCentered P u₁) (Mollu.SparseReturnLowering.lowerCentered P u₂) s k -
+        (v k + residual / P)
 Mollu.SparseReturnLowering.lower_integer_phase {n : ℕ} (P Q : ℤ) (u₀ u₁ ρ₀ ρ₁ s v e : Fin n → ℤ) (Pnonzero : P ≠ 0)
   (phase : ∀ (k : Fin n), P * Q ∣ u₀ k + Mollu.SparseReturnLowering.productCoeff u₁ s k - (P * v k + e k))
   (remainder₀ : ∀ (k : Fin n), P ∣ u₀ k - ρ₀ k) (remainder₁ : ∀ (k : Fin n), P ∣ u₁ k - ρ₁ k) (k : Fin n) :

@@ -384,6 +384,11 @@ python3 -m experiments.observe_b210_isolated_first_block audit \
   > .check/batch-210-isolated-timing.json
 python3 -m experiments.factored_noise_maps_screen --verify
 python3 -m experiments.shared_projective_attention --verify
+python3 -m experiments.delayed_coefficient_fold --verify
+python3 -m experiments.replay_b215_common_rms_square | diff - benchmarks/batch-215-common-rms-square-replay.json
+python3 -m experiments.query_crt_head_fold --verify
+python3 experiments/independent_query_crt_witness.py > .check/batch-216-independent.json
+lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

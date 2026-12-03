@@ -15,4 +15,4 @@ remains the complete cost comparison.
 The strength of evidence stops at conditional arithmetic
 and modeled deployment costs. The [continuation](../continuation.md)
 gives the two-pair discriminating experiment and remaining
-return budget.
+return budget. [Local verification](../reviews/batches-196-198-verification.md)

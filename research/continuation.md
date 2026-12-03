@@ -9,7 +9,8 @@ gate at `q' = 2^17·15360 + 1`. All 264 integer-grid address
 sets match the chart, and the exact quotient isolates one
 nonnegative sum of remainders bounded by 3,532,570. Implement
 and price a protected fixed-divisor quotient and the residual
-comparison on this narrower input. Check both real head-two
+14-bit comparison on this narrower input. The threshold is
+`7680 + floor(C/131072)` for the signed quotient C. Check both real head-two
 inputs with nominal addresses 263 and 265 first, then the
 entire packed contract. A uniform extra cell already aliases
 two head-zero cases with disjoint gain bands. Charge the protected operations and

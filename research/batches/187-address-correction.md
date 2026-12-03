@@ -39,6 +39,16 @@ is 7,680. At unwrapped phase `4026539521`, simply rounding
 The witness is off the midpoint and lies within the admitted
 phase-lift range.
 
+Integrality reduces the final comparison to
+`V > 7680 + floor(C/131072)`. Writing `C=131072h+r`
+with `0≤r<131072`, the original inequality is
+`2·131072·(V−7680−h)>2r+1`. Its right side is between
+1 and 262,143, so the inequality holds precisely when
+`V−7680−h≥1`. The signed quotient `h` lies between
+−115 and 115. Both comparer operands fit within 14
+unsigned bits. The endpoint and transition replay checks
+31,178 cases across the 15,360 remainder classes.
+
 Split each public mask term by d. The encrypted analogue
 would compute one linear quotient sum A and one linear
 remainder sum B. The latter is bounded by 3,532,570 before

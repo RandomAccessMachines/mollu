@@ -5,7 +5,8 @@ periodic-state Discovery worked in separate branches while
 Integration screened the late gather and prime-aligned field.
 Verification reconstructed the held-out fixtures independently
 and challenged the exact state, key-format and phase premises.
-[Independent review](../reviews/coordinated-batches-183-187.md)
+[Independent review](../reviews/coordinated-batches-183-187.md) ·
+[Verification](../reviews/batches-183-187-verification.md)
 
 | Sender → recipient | Checked evidence | Disposition and next gate |
 | --- | --- | --- |

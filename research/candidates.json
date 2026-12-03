@@ -4694,6 +4694,58 @@
       "outcome": {"class": "C", "scope": "Exact arithmetic gate and clear correspondence on the full frozen packet."},
       "decision": "Retain the guarded field chart with the actual transported phase contract.",
       "next": "Price and implement the smallest valid protected remainder division and comparison before testing through the paid value release."
+    },
+    {
+      "id": "FHE-117",
+      "title": "Lift-correlated half-up rounding and a refitted guarded gain chart",
+      "origin": "B188 relaxes B187's exact address while retaining the finite weighted output contract.",
+      "prior_art": ["Homomorphic lower-digit removal by Chen and Han", "Guarded torus discretization and functional bootstrapping", "B184 split-field character"],
+      "novelty": "Finite correspondence and a fixed-mask exact scalar obstruction at the pinned phase and value boundary.",
+      "hypothesis": "The finite output contract can absorb error from omitting the final quotient-dependent comparison.",
+      "construction": "Track the exact lifted address images, refit the odd Laurent chart and obtain the half-shifted fixed-divisor quotient from high radix-16 digits where available.",
+      "specification": "research/batches/188-protected-quotient-spec.md",
+      "manuscript": "research/batches/188-protected-quotient.md",
+      "formal": ["Mollu/AddressCharacter.lean"],
+      "theorems": ["Mollu.AddressCharacter.fold_divisor", "Mollu.AddressCharacter.translation_count_le_depth"],
+      "assumptions": ["ALG-73"],
+      "expected_correctness": "All 2,112 clear trained features pass across the admitted lift ranges with the refitted chart.",
+      "complexity": "Six readout layers and no final comparison in the clear interface. A raw scalar exact character requires at least 22 multiplications along a path under the fixed-mask structural envelope.",
+      "memory": "The screened degree-16384 ordinary one-P schedule has a 125,044,464 B modeled partial bank with realized ingress.",
+      "weaknesses": ["The half-shifted remainder carry must still be computed under encryption.", "The scalar bound assumes exact character and does not apply to every direct gain function."],
+      "counterexamples": ["benchmarks/batch-188-protected-quotient.json"],
+      "implementation": ["experiments/protected_quotient_screen.py"],
+      "benchmarks": ["benchmarks/batch-188-protected-quotient.json"],
+      "review": "research/reviews/batches-188-189-independent.md",
+      "status": {"revised_chart": "Exact conditional clear pass", "unmodified_chart": "Refuted on five extra addresses", "ordinary_exact_scalar": "Closed under the priced model", "protected_initializer": "Open", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Guarded finite rounding and restricted scalar multiplication bound."},
+      "decision": "Retain the refitted no-comparator chart. Close the priced scalar initializer and the approximation that drops the small carry.",
+      "next": "Screen a paid radix initializer with the relaxed chart and count all material through the weighted value output."
+    },
+    {
+      "id": "FHE-118",
+      "title": "One high-level gap fold at unchanged K64",
+      "origin": "B189 follows the held-out B183 rejection with a more conservative prefix policy.",
+      "prior_art": ["Lazy rescaling and consumer-specific evaluation-key prefixes", "B177 fully delayed weighted gap"],
+      "novelty": "Workload-specific same-product precision intervention and decoded stage attribution.",
+      "hypothesis": "Moving just the leading fold to Q19 keeps two lower keys without violating the original complex gap tolerance.",
+      "construction": "Share the realized weighted product and high-key parents. Apply the first rotation and add before rescale, then two more at Q18.",
+      "specification": "research/batches/189-mixed-fold-spec.md",
+      "manuscript": "research/batches/189-mixed-fold.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["NUM-40"],
+      "expected_correctness": "The original sampled gap and Q12 projection gates must both hold under unchanged K64 parameters.",
+      "complexity": "No timing collected. Each of the two Q18 child material artifacts saves 20,972,208 serialized bytes.",
+      "memory": "The isolated projection bank saves 41,944,416 B against the fully delayed same-product reference. Deployment memory was not measured.",
+      "weaknesses": ["The two lower folds inject observed residuals of order 5e-6.", "The comparison stops at the Q12 output."],
+      "counterexamples": ["benchmarks/batch-189-mixed-fold-raw.json"],
+      "implementation": ["experiments/quantized/stories_b189_mixed_fold_test.go", "experiments/replay_b189_mixed_fold.py"],
+      "benchmarks": ["benchmarks/batch-189-mixed-fold-raw.json", "benchmarks/batch-189-mixed-fold-replay.json"],
+      "review": "research/reviews/batches-188-189-independent.md",
+      "status": {"gap": "Refuted on both qualification packets", "projection": "Sampled pass", "key_storage": "Serialized measurement", "security": "Open"},
+      "outcome": {"class": "F", "scope": "Fixed one-high-fold, two-low-key profile under the original gap contract."},
+      "decision": "Keep the fully delayed and composed controls. Close this schedule without a successor or timing campaign.",
+      "next": "Revisit a single remaining low-cap fold only if the modeled 20,972,208 B saving is valuable enough for its own declared gate."
     }
   ],
   "batches": [
@@ -4883,6 +4935,8 @@
     "184",
     "185",
     "186",
-    "187"
+    "187",
+    "188",
+    "189"
   ]
 }

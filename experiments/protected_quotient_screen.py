@@ -79,13 +79,17 @@ def make_polynomials(codes, t, z):
     return polys
 
 
+def residue_bounds(q, gap):
+    turns = Fraction(gap.word, 1 << 46)
+    return ceil(q * (turns - PHASE_ERROR)), floor(q * (turns + PHASE_ERROR))
+
+
 def chart_ranges(q, gaps):
     limit = (BLOCKS + 1) * ((q - 1) // 2)
     exact_ranges, relaxed_ranges, new = [], [], []
     checked_residues, primary_plateau = 0, {}
     for gap in gaps:
-        turns = Fraction(gap.word, 1 << 46)
-        first, last = ceil(q * (turns - PHASE_ERROR)), floor(q * (turns + PHASE_ERROR))
+        first, last = residue_bounds(q, gap)
         assert -(q - 1) // 2 <= first <= last <= (q - 1) // 2
         # Extremal lifts are feasible. As r increments, both r+k
         # endpoints advance by at most one. The lifted image is an interval.
@@ -131,7 +135,7 @@ def chart_ranges(q, gaps):
     return exact_ranges, relaxed_ranges, new, primary_plateau, checked_residues
 
 
-def fit_chart(gaps, relaxed_ranges, t, z):
+def chart_bands(gaps, relaxed_ranges):
     bands = [{} for _ in range(8)]
     for gap, row in zip(gaps, relaxed_ranges, strict=True):
         lo, hi = gap.code_interval()
@@ -140,6 +144,10 @@ def fit_chart(gaps, relaxed_ranges, t, z):
             left, right = (-hi, -lo) if antipode else (lo, hi)
             prev_left, prev_right = bands[gap.head].get(cell, (left, right))
             bands[gap.head][cell] = max(prev_left, left), min(prev_right, right)
+    return bands
+
+
+def fit_chart(bands, t, z):
     step = TORUS_SCALE // FIELD_SCALE
     codes = []
     for head in bands:
@@ -185,6 +193,38 @@ def check_release(gaps, values, exact, relaxed, t, old, polys, z):
     return {"old_chart_failures": failed_old, "max_gain_error_enclosure_f60": ceil((1 << 60) * gain_error),
             "max_feature_error_exact": str(feature_error), "max_abs_f43_numerator": int(max_numerator),
             "features_checked": features}
+
+
+def coarsening_control(q, gaps, rows, t, z, exact, old):
+    limit = (BLOCKS + 1) * ((q - 1) // 2)
+    results = []
+    for grid in (2, 4, 8, 16, 32):
+        # Round each public term to this lattice, independently of the secret.
+        # The accumulated error is at most 115 grid units expressed in q residues.
+        envelope = (BLOCKS + 1) * (grid // 2)
+        ranges = []
+        for gap in gaps:
+            first, last = residue_bounds(q, gap)
+            low = first - (limit + first) // q - envelope
+            high = last + (limit - last) // q + envelope
+            low, high = -(-low // grid) * grid, (high // grid) * grid
+            assert low <= high
+            ranges.append(range((low + DIVISOR // 2) // DIVISOR, (high + DIVISOR // 2) // DIVISOR + 1))
+        bands = chart_bands(gaps, ranges)
+        conflicts = [{"head": h, "cell": a, "disjoint_gap_f62": lo - hi}
+                     for h, head in enumerate(bands) for a, (lo, hi) in head.items() if hi < lo]
+        result = {"public_rounding_grid": grid, "sufficient_head_cells": sum(map(len, bands)),
+                  "shifted_dividend_bound": (BLOCKS + 1) * (DIVISOR // grid - 1) + DIVISOR // (2 * grid),
+                  "reduced_divisor": DIVISOR // grid, "conflicts": conflicts}
+        if not conflicts:
+            polys, _ = fit_chart(bands, t, z)
+            evidence = check_release(gaps, rows, exact, ranges, t, old, polys, z)
+            evidence.pop("old_chart_failures")
+            max_exponent = max(abs(2 * j - d) for d, cs in polys for j, c in enumerate(cs) if c)
+            result.update(evidence, max_abs_exponent=max_exponent,
+                          readout_depth=(max_exponent - 1).bit_length())
+        results.append(result)
+    return results
 
 
 def fixed_mask_screen(q, t, z):
@@ -261,7 +301,7 @@ def run():
     old = make_polynomials(free_cells(gaps, PERIOD // 2), t, z)
     old_hash = sha256(json.dumps(old, separators=(",", ":")).encode()).hexdigest()
     assert old_hash == b184["free_cell_split_field_gain"]["per_head_chart_coefficient_sha256"]
-    polys, counts = fit_chart(gaps, relaxed, t, z)
+    polys, counts = fit_chart(chart_bands(gaps, relaxed), t, z)
     exponents = [max(abs(2 * j - d) for j, c in enumerate(coeffs) if c) for d, coeffs in polys]
     release = check_release(gaps, rows, exact, relaxed, t, old, polys, z)
     witness = fixed_mask_screen(q, t, z)
@@ -269,6 +309,7 @@ def run():
             "divisor": check_divisor(), "checked_centered_residues": tested, "lanes": len(gaps),
             "single_lane_plateau": plateau, "fixed_mask_raw_character": witness,
             "dropping_remainder_sum_counterexample": missing_remainder_witness(q, gaps),
+            "exploratory_component_rounding": coarsening_control(q, gaps, rows, t, z, exact, old),
             "no_comparator": {"extra_addresses": new, "head_cells": counts, "max_abs_exponents": exponents,
                               "readout_depth": (max(exponents) - 1).bit_length(),
                               "old_polynomial_sha256": old_hash,

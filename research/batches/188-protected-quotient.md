@@ -62,6 +62,19 @@ still has to be paid. Lean proves the high-word
 quotient identity under the explicit digit-sum bound.
 [Lean](../../Mollu/AddressCharacter.lean)
 
+An exploratory relaxation rounds the public terms to a
+multiple of `u`, adding at most `115u` q-grid units in the
+worst case over all selected terms. It requires the
+rounded residue plus lift to lie on the `u` lattice. At
+`u=16` the reduced divisor is 960 and the maximum
+shifted dividend is 221,050. The resulting 461 cells
+retain the same weighted error bound at depth six with
+maximum exponent 61. At `u=32` the sufficient envelope
+already aliases head-two cell 264 with a separation of
+49,200,413,965,805 F62 codes between the bands. This is
+an envelope failure with public arithmetic, with no
+inference about the actual sampled encrypted failures.
+
 Dropping the small carry gives a distinct failure. The
 same public body 4,049,223 and two mask terms 15,359
 and 1,053 in separate blocks admit equal A=263 when

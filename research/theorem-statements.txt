@@ -7,6 +7,12 @@ Mollu.AdaptiveCarry.carry_from_two_limbs (scale pair omitted size k r Z z : ℤ)
 Mollu.AdaptiveCarry.shift_interval (scale q weight y : ℤ) (q_pos : 0 < q) (weight_pos : 0 < weight)
   (defect_pos : 0 < scale - q * weight) (range : 0 ≤ y ∧ y < q) :
   q * (weight * y) ≤ scale * y ∧ scale * y < q * (weight * y + (scale - q * weight))
+Mollu.AddressCharacter.fold_divisor (a b c : ℤ) (nonnegative : 0 ≤ a + b + c) (bounded : a + b + c < 45) :
+  (256 * a + 16 * b + c) / 15 = (17 * a + b + if 15 ≤ a + b + c then 1 else 0) + if 30 ≤ a + b + c then 1 else 0
+Mollu.AddressCharacter.translation_count_le_depth.{u_1} {F : Type u_1} [Field F] (c : Mollu.RawSelectorDepth.Circuit F)
+  (inputs : Finset F) (shift factor : F) (nonidentity : factor ≠ 1) (nonzero : c.polynomial ≠ 0)
+  (law : ∀ x ∈ inputs, Polynomial.eval (x + shift) c.polynomial = factor * Polynomial.eval x c.polynomial) :
+  inputs.card ≤ 2 ^ c.depth
 Mollu.Affine.matrix_noncentral_counterexample :
   ∃ (s : Matrix (Fin 2) (Fin 2) (ZMod 31)) (r : Matrix (Fin 2) (Fin 2) (ZMod 31)), s * r ≠ r * s
 Mollu.Affine.phase_leftMul.{u_1} {R : Type u_1} [Semiring R] (s p : R) (c : Mollu.Affine R) :

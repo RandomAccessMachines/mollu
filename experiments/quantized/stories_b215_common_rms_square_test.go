@@ -174,7 +174,7 @@ func b215InversePair(t *testing.T, p ckks.Parameters, stock, shared *oddGapTrace
 		if !entry.CorrectionVerified {
 			t.Fatalf("B215 original rescale correction differs at factor %d", i)
 		}
-		b215Compare(t, p, fmt.Sprintf("quad_%d_corrected", i), a, b, &entry.Corrected)
+		b215Compare(t, p, fmt.Sprintf("quad_%d_corrected", i), factors[0][i], factors[1][i], &entry.Corrected)
 	}
 	var upper [2][3]*rlwe.Ciphertext
 	for j, ev := range []*oddGapTrace{stock, shared} {

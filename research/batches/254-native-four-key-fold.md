@@ -34,7 +34,7 @@ Both draws attest the same two Q0 removals and native expanded coefficient reduc
 
 ## Reproduce
 
-Freeze `68ad5a5`, compiled source `bedb1002a74ad8c17ba8872f06fea4352d5358d9`. Raw SHA-256 `56b058f63fd0aceed793d0fe0d56b73f7da840bcd43a00eb6378b83b0ed77aa4`; binary SHA-256 `360adea8a2d7efb54348d52ec9519c25afced65dd7535b61133a45c680507fd4`. Go 1.25.2 with Lattigo 6.2.0 executed on macOS ARM64 under one ordinary CPU lease `80af11cc-40dc-4cbe-8fc5-f0d6cb153b06`. A compile preflight caught an `int64` versus `int` size comparison before any native draw. The correction changes only that comparison. The pinned B249 files remain byte-identical. The local run executed the targeted correctness test and exact artifact replay. [Compile preflight](../../benchmarks/batch-254-native-four-key-fold-preflight.log) · [Native correctness log](../../benchmarks/batch-254-native-four-key-fold.log)
+Freeze `68ad5a5`, compiled source `bedb1002a74ad8c17ba8872f06fea4352d5358d9`. The raw SHA-256 is `56b058f63fd0aceed793d0fe0d56b73f7da840bcd43a00eb6378b83b0ed77aa4`. The binary SHA-256 is `360adea8a2d7efb54348d52ec9519c25afced65dd7535b61133a45c680507fd4`. Go 1.25.2 with Lattigo 6.2.0 executed on macOS ARM64 under one ordinary CPU lease `80af11cc-40dc-4cbe-8fc5-f0d6cb153b06`. A compile preflight caught an `int64` versus `int` size comparison before any native draw. The correction changes only that comparison. The pinned B249 files remain byte-identical. The local run executed the targeted correctness test and exact artifact replay. [Compile preflight](../../benchmarks/batch-254-native-four-key-fold-preflight.log) · [Native correctness log](../../benchmarks/batch-254-native-four-key-fold.log)
 
 ```sh
 python3.12 -B -m experiments.replay_b254_native_four_key_fold --verify

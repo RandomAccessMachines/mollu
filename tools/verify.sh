@@ -357,6 +357,11 @@ python3 -m experiments.address_carry_screen | diff - benchmarks/batch-187-addres
 python3 -m experiments.protected_quotient_screen | diff - benchmarks/batch-188-protected-quotient.json
 python3 -m experiments.replay_b189_mixed_fold | diff - benchmarks/batch-189-mixed-fold-replay.json
 python3 -m experiments.affine_torus_address | diff - benchmarks/batch-190-affine-torus-address.json
+python3 -m experiments.wide_field_bit | diff - benchmarks/batch-191-wide-field-bit-replay.json
+python3 -m experiments.smooth_affine_gain_screen | diff - benchmarks/batch-192-smooth-affine-gain.json
+python3 -m experiments.stories_b193_weighted_depth_five --verify benchmarks/batch-193-weighted-depth-five.json > .check/batch-193-depth-five-verified.json
+python3 -m experiments.projective_pade_attention | diff - benchmarks/batch-194-projective-pade-attention.json
+python3 -m experiments.block_dither_screen | diff - benchmarks/batch-195-block-dither.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -19,7 +19,7 @@ primes and one auxiliary prime. The source is a legal
 synthetic low-ring phase matching B190's exact guard.
 At the 32,768-cell input grid the four B190 sparse
 witnesses give the correct clear signs. RGSW encryptions
-of their binary mask coefficients use the same fresh
+of the associated binary secret coefficients use the same fresh
 wide key throughout one draw. The evaluator starts
 with the public coefficient accumulator
 $F(X)=1+X+⋯+X^{N-1}$. Rotating by negative phase cell a

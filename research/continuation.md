@@ -1,23 +1,40 @@
-# Resume Mollu after Batch 190
+# Resume Mollu after Batch 195
 
-**Next discovery gate.** Test a batch-capable protected
-high-bit extractor on B190's 35-bit affine word. Bind the
-two same-secret head-two inputs with retained addresses
-264 and 265 and require their differing lowest address
-bit in the actual wide odd-field key, with the same
-packed lane order. Reject any path that relies only on
-their identically rounded tuples. Price the full 17-bit
-scalar return and 256-lane execution before funding
-another weighted projection. A binary extraction that
-returns through a dyadic ring still needs a paid
-field bridge. B178's existing return decodes field 17
-and checks a half-cell tolerance for that field, so it
-supplies a different output contract. A direct field scalar can use the existing
-six-layer circuit with no character construction. Check
-precision, setup, issued keys, transfers and downstream
-encrypted output against B168.
-[B190 checked interface and rejected routes](batches/190-affine-address.md) ·
-[B168 complete projection](batches/168-shared-weighted.md)
+**Next discovery gate.** Test one shared-mask coarse
+evaluation and paid wide return on a B195 28-position
+cohort. Use the 32,768-cell guarded quadratic Taylor
+contract and keep its dither-only failure bound
+conditional on the original phase. The unchanged
+B178 three-mask layout cannot carry that bound under
+coefficientwise constant dither. The exact 14-view
+partition restores independence within each output.
+Price the common-mask construction on that cohort
+with its actual signed shifts of the source secret.
+A common physical mask gives different extracted
+secrets when the shifts are moved into the secrets.
+Charge the resulting joint key material, view handling
+and conversion into the B192 wide value key. Compare
+with the serial extended loop's 5,578,752 modeled
+interior external products. The late-residue subtotal
+leaves 1,118,030 B before the coarse return, and the
+modeled Q4 switch alone costs 3,932,160 B. Require
+a complete 256-lane bank and operation model under
+the unchanged feature gate before more native tests.
+[B195 conditional profile and mask geometry](batches/195-block-dither.md) ·
+[B192 late residue](batches/192-smooth-affine-gain.md) ·
+[Common-mask extraction and return](https://opencryptology.org/2025/2112/versions/20260428T172000Z.pdf#page=41) ·
+[B168 projection](batches/168-shared-weighted.md)
+
+**Protected return reference.** B191 packs four sparse
+bits under the wide odd field. Q1 passes both draws.
+Q0 fails first at Trace. The projected 687-entry
+bank is too large, and exact summed-cell collisions
+persist up to all fully split dyadic grids in that
+field. Retain the native sampler and the collision
+witnesses as comparison gates. A future bit extractor
+must retain more than the ordinary rounded sum or
+change how the value is delivered.
+[Wide-field return and collisions](batches/191-wide-field-bit.md)
 
 **Closed alternatives.** B185's smaller base and late gather
 lower the gather price and leave dense CtS over budget under
@@ -46,8 +63,18 @@ fully delayed B177 control passes on the same products,
 and composed CKKS also passes. A future single-low-key
 schedule retains only 20,972,208 B of projected saving
 and remains gated on a distinct reason to test it.
+B193 rejects independent odd head polynomials through
+degree 31 for the finite weighted projection. The
+paired-complex dot leaves the terminal bank unchanged.
+B194 rejects the standard Padé denominator product
+with a common public RMS rescale. If a rational
+candidate reopens, require its denominator to stay
+positive in a narrow declared interval, then check
+the product-variance spread on independent inputs.
 [B183](batches/183-b179-holdout.md) · [B189](batches/189-mixed-fold.md) ·
-[Decisions and handoffs](decisions/batches-188-189.md)
+[B193](batches/193-weighted-depth-five.md) ·
+[B194](batches/194-projective-pade.md) ·
+[Decisions and handoffs](decisions/batches-191-195.md)
 
 **Paid native incumbent.** The B174 composed CKKS circuit reaches the
 actual trained first block after the projected inputs. The original

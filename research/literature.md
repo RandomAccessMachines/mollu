@@ -47,6 +47,25 @@ direct precedents and concrete correspondence conditions.
 [Prime-power framework](https://eprint.iacr.org/2022/1363) ·
 [Torus discretization](https://eprint.iacr.org/2023/402)
 
+B191 uses ordinary RGSW blind rotation for a small
+BGV value-field return and exposes fixed rounded-sum
+collisions. B192's Taylor path prices derivative
+correction at the actual phase and weighted value
+boundary. B195 uses the established subtractive dither
+law with one offset across the alternatives of each
+block and public subtraction before the body round.
+The signed mask constraints restrict sharing of
+that particular randomized arithmetic. B194 uses
+the standard diagonal Padé approximation to exp and
+the B020 projective identity. Its obstruction
+concerns the conditioning of the actual combined
+denominator with the unchanged inverse-root circuit.
+[Wide-field return](batches/191-wide-field-bit.md) ·
+[Derivative correction](https://eprint.iacr.org/2026/1533) ·
+[Block dither](batches/195-block-dither.md) ·
+[Dithered quantizers](https://ieeexplore.ieee.org/document/256489/) ·
+[Projective Padé](batches/194-projective-pade.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

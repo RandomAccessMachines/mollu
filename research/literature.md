@@ -1115,3 +1115,27 @@ different intervention before independent addresses are formed.
 [Composite NTT, §4.3](https://doi.org/10.46586/tches.v2024.i1.563-591) ·
 [BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
 [B229](batches/229-packed-selector.md)
+
+## Batches 230–232 · Exclusive selector blocks and fixed-pitch tables
+
+Lee, Min, Seo and Song fuse a block of exclusive selectors
+by premixing shifted rows before one external product.
+B230 factors the raw contraction into physical qPR strands
+and applies the signed module shifts before one centered
+lowering. The block identity is established prior art.
+The local result supplies the realized-error difference,
+allocation geometry and a guard test for the existing carrier.
+[Block-binary Algorithm 2](https://eprint.iacr.org/2023/958.pdf#page=11) ·
+[B230](batches/230-block-selector-fusion.md)
+
+LUTune folds a lookup using the permissible outputs under
+approximate input rounding. B231 keeps the original rounded
+inputs and exactly preserves two output codes on one finite
+input domain. B232 rejects the same degree schedule on the
+larger vocabulary domain. Descent-PBS changes the accumulator
+by a functional key switch and refines in the smaller ring.
+Its wide first stage, key material and return remain separate
+costs for the exact conflicting head.
+[LUTune, §3.2](https://opencryptology.org/2026/3037) ·
+[Descent-PBS, §§3–4](https://opencryptology.org/2026/2616) ·
+[B232](batches/232-full-head-holdout.md)

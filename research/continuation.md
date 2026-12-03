@@ -1,20 +1,32 @@
-# Resume Mollu after Batch 229
+# Resume Mollu after Batch 232
 
-**Next discovery gate.** Move batching before independent
-address extraction. Starting with the actual B178 projected
-coefficient roster, compare a sparse RLWE-to-MLWE extraction
-with the BatchBoot decryption and support-encoded update rule.
-First derive an exact two-address example under the same
-realized source law or charge any new secret and conversion.
-Require guarded outputs at two independently varied addresses,
-then price all 256, including odd-field return and the encrypted
-skip. Rule out the proposed shape if it only reduces calls by
-growing the ring, needs an unsupported map across Q/P, or
-exceeds the B168 key budget before return. Keep time estimates
-separate from arithmetic. A promising shape must qualify
-against the existing same-bank serial reference before a full
-campaign. [BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
-[B168 paid control](batches/168-shared-weighted.md) · [Handoff](handoffs/guarded-carry.md)
+**Next discovery gate.** At the original logical degree and
+one protected F40 input, compare the B230 fused one-hot donor
+against the original sequential donor with the same realized
+qPR rows and original F13 vector. Use the original centering
+rules in both paths and charge raw scratch and any logical-width
+key premixing. Carry the actual output of each
+arm through its own B228 correction and one Trace. Require
+the original raw guard and all 64 active and 448 padded
+residues before and after relin. Use one draw and preserve
+any first failure. The exact model reduces transforms by
+two thirds but has insufficient worst-case headroom. This
+encrypted precision test decides whether the cheaper schedule
+deserves timed work. [B230 protocol](batches/230-block-selector-fusion-spec.md) ·
+[B228 receiver](batches/228-fused-constant-projection.md) · [Decisions](decisions/batches-230-232.md)
+
+**Closed full-vocabulary period reduction.** B231 keeps both
+gain words at the original input pitch on the 32-query roster
+and disjoint warmup and removes 46.875% of modeled donor
+products. B232 checks every pinned ordered vocabulary pair.
+The old schedule fails on every head. Seven require the original
+degree 16,384, and head two has a sign-incompatible fine word
+even at full degree and nominal addresses. Preserve B231's
+finite result. A broader single-table exact representation
+needs additional information to distinguish the aliases.
+The degree-8,192 witness replay also rejects the old separated
+scalar error budget in every head. [B231](batches/231-retained-pitch-donor.md) ·
+[B232](batches/232-full-head-holdout.md) · [Review](reviews/batch-232-independent.md)
 
 **Closed degree-scaled address packing.** B229 maintains the
 same realized selector and local errors in coefficient-interleaved
@@ -28,6 +40,13 @@ cross-prime projection. Keep the exact same-bank strand identity
 and both counterexamples. A different sparse producer or a
 different basis-conversion algorithm has its own obligation.
 [B229](batches/229-packed-selector.md) · [Review](reviews/batch-229-independent.md)
+
+The B168 key and CPU budgets still require a different
+independent-address producer beyond those component changes.
+Retain sparse extraction before per-head decomposition as
+a possible route, with a charged return, layout and encrypted
+skip. [BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
+[B168 paid control](batches/168-shared-weighted.md)
 
 **Qualified protected receiver.** B227 recovers a nonzero
 carry from the actual encrypted F40 gap. B228 applies one

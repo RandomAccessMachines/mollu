@@ -35,3 +35,10 @@ python3.12 -B tools/research_resources.py run \
   uv run --no-project --offline --python 3.12.10 --with 'numpy==2.3.5' \
   python -B -m experiments.retained_pitch_holdout --checkpoint "$MOLLU_CHECKPOINT" --verify
 ```
+
+The ordinary gate checks all 656 archived rejection witnesses
+without the checkpoint. That command rederives the integer dots,
+guard intervals, sign-adjusted aliases and separated error budget.
+The full replay above also verifies the complete occupied address
+sets and the surviving table assignments. [Portable witness check](../../experiments/replay_b232_holdout_witnesses.py) ·
+[Independent checkpoint review](../reviews/batch-232-independent.md)

@@ -1,17 +1,18 @@
-# Resume Mollu after Batch 254
+# Resume Mollu after Batch 255
 
-**Next experiment.** Check whether the sparse BGV classifier can
-replace its outer full-degree BGV parameter object with the same
-RLWE Q descriptor and omit its unused T and multiplication
-rings. Require identical Q, roots, sampler and scale metadata,
-projector identities, public digests, ciphertexts and complete
-release under the original gate. Keep the separate small-message
-encoder and charge the retained outer Q setup. If this narrow
-candidate passes, measure input-parameter preparation and the
-complete cold-plan endpoint against both B253 controls in a
-fresh balanced window. B253 times the aggregate input stage at
-12.7 ms for revised BGV and does not identify a cost for each
-ring constructor. [Cold endpoint](batches/253-cold-first-transaction.md)
+**Next experiment.** Measure the B255 outer RLWE descriptor
+through a complete first classifier transaction with public-plan
+construction charged. Compare against the B251 reply-reuse BGV
+path with its stock outer parameters and against packed standard
+CKKS. Preserve the B253 output gates, fresh per-transaction plans
+and keys, paired inputs, order and measurement boundaries. B255
+passed the native same-input differential and removes one
+full-degree T ring and two full-degree multiplication subrings
+while retaining the original Q, metadata and small-message
+encoder. The aggregate B253 input-stage time of 12.7 ms assigns
+no elapsed cost to these three subrings.
+[Native preflight](batches/255-sparse-outer-rlwe.md) ·
+[Cold endpoint](batches/253-cold-first-transaction.md)
 
 **Closed cold-plan comparison.** B253's eligible C/B paired
 ratio is 0.958554, with 11 wins out of 12. Both frozen practical

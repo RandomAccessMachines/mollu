@@ -5864,6 +5864,32 @@
       "outcome": {"class": "D", "scope": "A native smaller-bank control with a bounded dependence proof and preserved sampled output."},
       "decision": "Keep the four-key composition as an accuracy-qualified option when the key payload matters. Preserve the six-key incumbent and avoid a runtime ranking.",
       "next": "A deployment decision requires separately loaded banks and a controlled complete timing and residency comparison."
+    },
+    {
+      "id": "FHE-162",
+      "title": "Sparse BGV classifier with a compatible outer RLWE descriptor",
+      "origin": "B255 acts on the slow public input stage isolated by the B253 cold comparison.",
+      "prior_art": ["Lattigo generic RLWE and BGV parameters", "B242 sparse input codec", "B251 narrow reply reuse"],
+      "novelty": "The intervention specializes public setup to the tested circuit's actual parameter consumers. It makes no new cryptographic claim.",
+      "hypothesis": "A checked generic outer Q descriptor can omit unused full-degree plaintext and multiplication rings while preserving the same encrypted transaction.",
+      "construction": "Create the outer RLWE descriptor from the existing BGV literal. Validate the full split T contract, metadata and prefix roots. Keep the small stock BGV message encoder and B251 reply reuse in both arms.",
+      "specification": "research/batches/255-sparse-outer-rlwe-spec.md",
+      "manuscript": "research/batches/255-sparse-outer-rlwe.md",
+      "formal": ["Mollu/BGVDecode.lean"],
+      "theorems": ["Mollu.BGVDecode.centered_decode_exact_iff"],
+      "assumptions": ["ALG-111", "ALG-115"],
+      "expected_correctness": "All 49,152 active-Q coefficients agree with both the signed stride-eight reference and original. Both own-client transactions pass with bit-identical hidden and reply ciphertexts and exact released scores.",
+      "complexity": "The specialized path skips the outer degree-4096 plaintext ring and two degree-4096 multiplication-basis subrings. It retains the generic Q setup, small BGV encoder and sparse projection. No runtime measurement.",
+      "memory": "The serialized frames and public plan digest remain unchanged. The experiment does not measure allocation volume or RSS.",
+      "weaknesses": ["The driver serves the fixed sparse keyless classifier. Unused outer BGV semantics may be required in other workloads. The size of the cold-plan runtime contribution is open."],
+      "counterexamples": [],
+      "implementation": ["experiments/b255_outer_overlay.py", "experiments/quantized/two_stage_b255_sparse_outer_rlwe_test.go", "experiments/replay_b255_sparse_outer_rlwe.py"],
+      "benchmarks": ["benchmarks/batch-255-sparse-outer-rlwe-raw.json", "benchmarks/batch-255-sparse-outer-rlwe-replay.json"],
+      "review": "research/reviews/batch-255-independent.md",
+      "status": {"outer_compatibility": "Exact focused checks", "native": "Same-key matched results plus revised issuance", "timing": "Unmeasured", "security": "No new claim"},
+      "outcome": {"class": "D", "scope": "An exact sampled public-constructor specialization for the sparse BGV classifier."},
+      "decision": "Use this candidate in a fresh cold comparison at the declared contract before adopting any runtime claim.",
+      "next": "Charge the remaining input preparation and first request against the B251-reuse BGV and packed standard CKKS controls."
     }
   ],
   "batches": [
@@ -6120,6 +6146,7 @@
     "251",
     "252",
     "253",
-    "254"
+    "254",
+    "255"
   ]
 }

@@ -9,10 +9,12 @@ Three lower-wire CKKS profiles missed the frozen gate. In B253's
 separate eligible fresh-plan campaign, BGV reply reuse clears the
 numerical gates and misses its 5% latency target. Revised BGV
 takes 8.12% longer than packed CKKS while retaining its wire saving.
-The next test targets the outer input-parameter construction.
+The B255 input descriptor passes exact correspondence and omits
+unused full-degree rings. Its full cold-plan runtime is the next test.
 [Batch 243](batches/243-fresh-client-transaction.md) ·
 [Batch 244](batches/244-std-lean-chain.md) ·
-[Batch 253](batches/253-cold-first-transaction.md)
+[Batch 253](batches/253-cold-first-transaction.md) ·
+[Batch 255](batches/255-sparse-outer-rlwe.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
@@ -45,7 +47,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | B234 qualifies both protected donor orders through one encrypted weighted head at the same bank. B235 rejects the direct full-degree protected sparse port at the B168 cap. Fund a new protected selector only after an exact two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
-| Optimization | Keep B243 on reusable plans and B253's packed CKKS cold-plan control. Screen the sparse public input descriptor. Keep the qualified B254 smaller-bank option, with deployment timing and residency still open. |
+| Optimization | Keep B243 on reusable plans and B253's packed CKKS cold-plan control. Time the exact B255 sparse input descriptor under the cold-plan contract. Keep the qualified B254 smaller-bank option, with deployment timing and residency still open. |
 | Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |
 

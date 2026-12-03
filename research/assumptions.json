@@ -877,6 +877,11 @@
       "statement": "Apply the B249 Q0 feature fold to the same actual pre-fold ciphertext with the same compatible key material. The compact branch uses the four-key subset and actual compositions from the frozen schedule. In Lean, offsets lie in a decidably equal additive commutative monoid and the support is the set of sums from subsets of the recorded gate list.",
       "status": "Native precision and the unchanged stock-control bytes were checked on two fresh draws. Lean proves a cardinality bound for the abstract support. Native phase refinement, resource residency, runtime, uniform precision and security remain separate obligations."
     },
+    "ALG-115": {
+      "scope": "Compatible outer RLWE setup for the sparse BGV classifier",
+      "statement": "Keep the original BGV literal's exact ordered Q, empty P, dense secret and error distributions, fixed prime T, modular scale, NTT flag and sparse message dimensions. The outer path only uses generic RLWE operations. Keep the existing small BGV encoder and require exact coefficient embedding and sampler-independent metadata compatibility.",
+      "status": "Both native contexts and all active Q prefixes were checked at the original output contract. The omitted full-degree T and multiplication rings have no consumer in the tested sparse path. Actual cold runtime remains open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

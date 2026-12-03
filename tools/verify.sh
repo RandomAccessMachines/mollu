@@ -439,6 +439,7 @@ python3 -m experiments.replay_b253_cold_first_transaction \
 python3 -m experiments.replay_b253_cold_first_transaction \
   benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf --verify-summary --require-eligible
 python3 -m experiments.replay_b254_native_four_key_fold --verify
+python3 -m experiments.replay_b255_sparse_outer_rlwe --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

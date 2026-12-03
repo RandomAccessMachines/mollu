@@ -46,6 +46,17 @@ def gain_bounds(x):
     return (-interval[1], -interval[0]) if x < 0 else interval
 
 
+def coarse_cells(gaps, cells, radius):
+    active = set()
+    for g in gaps:
+        real = Fraction(g.word, 1 << 40)
+        lo = ceil((real - radius) * cells / 64)
+        hi = floor((real + radius) * cells / 64)
+        active.update(a % cells for a in range(lo, hi + 1))
+    antipodes = sum((a + cells // 2) % cells in active for a in active) // 2
+    return {"occupied_coarse_cells_in_sufficient_guard": len(active), "occupied_antipodal_pairs": antipodes}
+
+
 def safe_feature_bound(gaps, rows, gain_error):
     assert len(gaps) == 8 * len(rows)
     largest = Fraction(0)
@@ -147,6 +158,25 @@ def price(b168, b178, degree, cells):
             "actual_coarse_CKKS_return_bytes": None, "actual_online_cpu_ns": None}
 
 
+def late_residue_price(quadratic_price):
+    n, q_low, q_gain = 16384, 2, 4
+    residual = quadratic_price["issued_padded_selector_ciphertexts"] * n * (q_low + 1) * 8
+    folding = n * (q_low + 1) * (q_low + 2) * 8
+    head = 3 * n * 2 * 8
+    wide_return = n * (q_gain + 1) * (q_gain + 2) * 8
+    shared = (quadratic_price["B178_ingress_serialized_bytes"] + quadratic_price["one_B178_BRK_serialized_bytes"]
+              + quadratic_price["optimistic_one_poly_cost_first_relin_after_rescale"])
+    subtotal = shared + residual + folding + head
+    reference = quadratic_price["B168_complete_serialized_budget_bytes"]
+    assert subtotal < reference < subtotal + wide_return
+    return {"residue_input_level": q_low, "coarse_gain_and_value_input_level": q_gain,
+            "priced_seeded_selector_coeff_bytes": residual, "priced_one_seeded_Q2_rotate_coeff_bytes": folding,
+            "priced_three_seeded_Q0_head_rotates_coeff_bytes": head,
+            "optimistic_subtotal_before_return_bytes": subtotal, "remaining_headroom_before_return_bytes": reference - subtotal,
+            "one_modeled_seeded_Q4_switch_coeff_bytes": wide_return,
+            "partial_subtotal_with_one_modeled_return_bytes": subtotal + wide_return}
+
+
 def main():
     source, b168, b178, qk, values = [read(x) for x in (B166, B168, B178, QK_FIXTURE, VALUE_FIXTURE)]
     q = b178["q_small"]
@@ -170,7 +200,10 @@ def main():
                      "Taylor_remainder_bound": str(remainder), "combined_gain_error_bound": str(gain_error),
                      "full_weighted_feature_error_bound": str(feature_error), "maximum_bound_feature": feature_witness,
                      "meets_gain_bound": gain_error <= GAIN_GATE, "meets_feature_bound": feature_error <= FEATURE_GATE,
+                     "coarse_LUT_support_check": coarse_cells(gaps, grid, phase_error + delta),
                      "pricing": price(b168, b178, degree, grid)}
+        if candidate["meets_gain_bound"] and candidate["meets_feature_bound"]:
+            assert not candidate["coarse_LUT_support_check"]["occupied_antipodal_pairs"]
         if gain_error > GAIN_GATE:
             candidate["synthetic_failure_in_actual_guard"] = coarse_witness(gaps, q, grid, degree)
         results.append(candidate)
@@ -179,7 +212,8 @@ def main():
     output = {"schema": "mollu/batch-192/smooth-affine-gain-screen/v1",
               "source_sha256": {p: digest(p) for p in SOURCES}, "guarded_gaps": len(gaps),
               "weighted_features": 64 * len(rows), "protected_phase_basis": [q, b178["aux_p"]],
-              "phase_error_bound": phase_bounds, "screen": results}
+              "phase_error_bound": phase_bounds, "screen": results,
+              "separate_late_residue_value_fold_price": late_residue_price(results[1]["pricing"])}
     print(json.dumps(output, indent=2, sort_keys=True))
 
 

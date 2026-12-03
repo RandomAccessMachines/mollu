@@ -27,6 +27,7 @@ type b253Clock struct {
 	start time.Time
 	stops [len(b253Stages)]time.Time
 	count int
+	read  bool
 }
 
 func (m *b253Clock) mark(stage string) {
@@ -34,7 +35,9 @@ func (m *b253Clock) mark(stage string) {
 		if m.count >= len(m.stops) || b253Stages[m.count] != stage {
 			panic("B253 stage out of frozen order: " + stage)
 		}
-		m.stops[m.count] = time.Now()
+		if m.read {
+			m.stops[m.count] = time.Now()
+		}
 		m.count++
 	}
 }
@@ -58,11 +61,10 @@ func b253ReadJointBasis() ([]byte, error) {
 func b253First(t *testing.T, model twoStageModel, profile columnProfile, arm byte, cases []twoStageCase,
 	ordinal, inputNumber int, measure bool, seen map[[sha256.Size]byte]bool) map[string]any {
 	t.Helper()
-	var clock *b253Clock
+	clock := &b253Clock{read: measure}
 	var before, after runtime.MemStats
 	var cpu int64
 	if measure {
-		clock = new(b253Clock)
 		runtime.ReadMemStats(&before)
 		cpu = coefficientDigitsProcessNS(t)
 		clock.start = time.Now()
@@ -109,12 +111,12 @@ func b253First(t *testing.T, model twoStageModel, profile columnProfile, arm byt
 	decoded, _ := c.reply.decode(t, &c.plan, reply)
 	released := b239Released(&c.plan, decoded, len(cases))
 	clock.mark("release")
+	if clock.count != len(clock.stops) {
+		t.Fatal("B253 required plan marks missing from adapter overlay")
+	}
 	if measure {
 		cpu = coefficientDigitsProcessNS(t) - cpu
 		runtime.ReadMemStats(&after)
-		if clock.count != len(clock.stops) {
-			t.Fatal("B253 required plan marks missing from adapter overlay")
-		}
 	}
 	// Out-of-band checks stay below the complete transaction clock boundary.
 	score := b236Scores(&c.plan, cases, decoded, c.reply.pair)
@@ -148,7 +150,8 @@ func b253First(t *testing.T, model twoStageModel, profile columnProfile, arm byt
 	result := map[string]any{"client_ordinal": ordinal, "client_key_distinct": distinct,
 		"input": fmt.Sprintf("confirmation%d", inputNumber), "query_count": len(cases), "public_plan_digest": mat,
 		"profile": profile.name, "q": p.Q(), "p": []uint64{}, "secret": p.Xs(), "error": p.Xe(), "key_bytes": 0,
-		"reply_degree": w.reply.packed.degree, "reply_level": w.reply.packed.level, "reply_scale": w.second.finalScale.Value.Text('g', -1),
+		"stage_boundaries": clock.count,
+		"reply_degree":     w.reply.packed.degree, "reply_level": w.reply.packed.level, "reply_scale": w.second.finalScale.Value.Text('g', -1),
 		"request_bytes": len(request), "reply_bytes": len(packet), "request_sha256": fmt.Sprintf("%x", sha256.Sum256(request)),
 		"reply_sha256": fmt.Sprintf("%x", sha256.Sum256(packet)), "shared_private_encoder": shared,
 		"score_gate": score, "hidden_error": he, "hidden_passed": hiddenOK, "contract_passed": contract,

@@ -30,7 +30,7 @@ def validate_sample(s, arm, n, ordinal, input_index, digests, frames):
     name, q, reply = PROFILES[arm]
     tolerance = 0.25 if arm == "A" else 0
     require((s["client_ordinal"],s["input"],s["query_count"]) == (ordinal,f"confirmation{input_index}",n)
-            and s["profile"] == name and s["q"] == q and s["p"] == [] and s["key_bytes"] == 0
+            and s["stage_boundaries"] == len(MEASURED) and s["profile"] == name and s["q"] == q and s["p"] == [] and s["key_bytes"] == 0
             and s["secret"] == {"Type":"Ternary","P":2/3}
             and s["error"] == {"Type":"DiscreteGaussian","Sigma":3.2,"Bound":19.2}, "invalid B253 input or cryptographic profile")
     require(s["reply_degree"] == 4 and s["reply_level"] == 0 and isinstance(s["reply_scale"],str)

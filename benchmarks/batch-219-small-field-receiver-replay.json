@@ -1,0 +1,93 @@
+{
+  "decision": "receivers_pass_four_successor_only",
+  "profiles": {
+    "four_full": {
+      "capacity_rejected_residual_features_per_draw": 0,
+      "first_capacity_alias": null,
+      "fresh_draws": 2,
+      "max_exact_model_projection_error": 0.00031270313846920583,
+      "max_exact_model_residual_error": 0.00030550788108234944,
+      "modeled_per_draw_operations": {
+        "basis_extender_borrowed_scratch_bytes_per_active_component": 262144,
+        "encrypted_high_mean_additions": 4,
+        "encrypted_skip_additions": 4,
+        "explicit_ciphertext_object_capacity_per_serial_field_high_branch_bytes": 3538944,
+        "high_qp_tensors": 8,
+        "q_or_p_limb_transforms": 104,
+        "separate_component_mod_downs_before_relin": 24,
+        "stock_relinearizations": 8,
+        "tensor_coefficient_positions_per_limb": 131072
+      },
+      "native_centered_component_quotients": 786432,
+      "native_selected_pre_and_post_phase_pairs": 32768,
+      "native_selected_successor_phase_checks": 16384,
+      "native_unsigned_ambient_checks": 655360,
+      "observed_phase_and_decoder_peaks": {
+        "decoder_argument": 18681966,
+        "gain_native_error_peak": 15,
+        "mean_native_error_peak": 15,
+        "post_product_local_error_peak": 52,
+        "relin_error_peak": 7,
+        "skip_native_error_peak": 16,
+        "value_native_error_peak": 15
+      },
+      "per_draw_actual_wire_bytes": {
+        "encrypted_skip_request": 1049848,
+        "factored_reply": 2099696,
+        "prepared_qp_request": 8393952,
+        "serialized_relinearization_key": 524384
+      },
+      "projection_crt_features_per_draw": 2048,
+      "selected_field_residues_per_draw_before_and_after_relin_each": 16384
+    },
+    "three_split": {
+      "capacity_rejected_residual_features_per_draw": 17,
+      "first_capacity_alias": {
+        "aliased_high": -1087344632,
+        "expected_high": 1159180169,
+        "feature": 38,
+        "query": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "fresh_draws": 2,
+      "max_exact_model_projection_error": 0.00031270313846920583,
+      "max_exact_model_residual_error": 2.092424797418886,
+      "modeled_per_draw_operations": {
+        "basis_extender_borrowed_scratch_bytes_per_active_component": 131072,
+        "encrypted_high_mean_additions": 6,
+        "encrypted_skip_additions": 6,
+        "explicit_ciphertext_object_capacity_per_serial_field_high_branch_bytes": 1769472,
+        "high_qp_tensors": 12,
+        "q_or_p_limb_transforms": 156,
+        "separate_component_mod_downs_before_relin": 36,
+        "stock_relinearizations": 12,
+        "tensor_coefficient_positions_per_limb": 98304
+      },
+      "native_centered_component_quotients": 589824,
+      "native_selected_pre_and_post_phase_pairs": 24576,
+      "native_selected_successor_phase_checks": 12288,
+      "native_unsigned_ambient_checks": 491520,
+      "observed_phase_and_decoder_peaks": {
+        "decoder_argument": 101901927,
+        "gain_native_error_peak": 14,
+        "mean_native_error_peak": 14,
+        "post_product_local_error_peak": 57,
+        "relin_error_peak": 7,
+        "skip_native_error_peak": 18,
+        "value_native_error_peak": 13
+      },
+      "per_draw_actual_wire_bytes": {
+        "encrypted_skip_request": 788340,
+        "factored_reply": 1576680,
+        "prepared_qp_request": 6299472,
+        "serialized_relinearization_key": 262240
+      },
+      "projection_crt_features_per_draw": 2048,
+      "selected_field_residues_per_draw_before_and_after_relin_each": 12288
+    }
+  },
+  "public_fixture_sha256": "17729e06b0fc164037f0d033f07269fa5da5287dc998b679e1f3f917b68b8dc0"
+}

@@ -11,7 +11,8 @@ nonnegative sum of remainders bounded by 3,532,570. Implement
 and price a protected fixed-divisor quotient and the residual
 comparison on this narrower input. Check both real head-two
 inputs with nominal addresses 263 and 265 first, then the
-entire packed contract. Charge the protected operations and
+entire packed contract. A uniform extra cell already aliases
+two head-zero cases with disjoint gain bands. Charge the protected operations and
 wide value tail against B168 before issuing a full bank.
 [Actual address interface](batches/187-address-correction.md) ·
 [Guarded chart and priced failures](batches/184-periodic-state.md)

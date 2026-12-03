@@ -139,8 +139,11 @@ key budget. Exact characters at the original input prime
 avoid the second address rounding, while both tested nominal
 fits fail at adjacent phases. The fixed smaller CKKS key
 profile also fails its held-out complex-gap gate.
+Exact address arithmetic preserves the guarded chart on all
+264 input lanes at the transported modulus.
 [Guarded field chart](research/batches/184-periodic-state.md) ·
 [Prime-aligned control](research/batches/186-prime-character.md) ·
+[Address arithmetic](research/batches/187-address-correction.md) ·
 [Held-out encrypted result](research/batches/183-b179-holdout.md)
 
 The shared-power CKKS projection reduces paired diagnostic

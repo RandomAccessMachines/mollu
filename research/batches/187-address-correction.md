@@ -68,6 +68,18 @@ under the independent per-lane envelopes.
 [B184 fixed chart](184-periodic-state.md) ·
 [B178 encrypted phase](178-module-sign-return.md)
 
+An additional one-cell uncertainty in either direction
+already conflicts with the head-zero contract. At this
+period, the actual sets for `(235,119)` and `(17,53)` are
+`{233,234}` and `{235,236}`, with nonoverlapping
+accepted F62 bands separated by 242,341,616,291,780
+integer codes. Adding one cell below both sets collides
+at 234, and adding one above both collides at 235.
+These intervals are obtained from the pinned values with
+`Gap.code_interval` in the B184 replay. Uniform one-cell
+rounding slack would require a different output contract
+or a mechanism that preserves more input information.
+
 The result gives an exact interface for the next encrypted
 work. It neither issues a protected key nor measures
 latency, storage, or noise of the proposed divider.

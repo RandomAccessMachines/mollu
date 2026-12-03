@@ -20,6 +20,16 @@ domain and operator layout. [B184](batches/184-periodic-state.md) ·
 [SWIFT](https://opencryptology.org/2026/1163) ·
 [Zheng](https://opencryptology.org/2026/1023)
 
+B187 reduces the protected address problem to a bounded
+integer quotient and a comparison. The direct precedents for
+the missing protected operations include modular reduction
+and digit extraction in CKKS and discrete integer carry
+arithmetic. Their bootstrapping, error and key costs belong
+in the complete comparison before choosing a divider.
+[Address correction](batches/187-address-correction.md) ·
+[Modular reduction and bit extraction](https://eprint.iacr.org/2024/1638) ·
+[Discrete integer carry](https://eprint.iacr.org/2025/066)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

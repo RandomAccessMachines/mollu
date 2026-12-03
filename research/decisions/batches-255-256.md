@@ -1,0 +1,7 @@
+# Decisions for Batches 255 and 256
+
+| Question | Evidence | Decision |
+| --- | --- | --- |
+| Can the sparse classifier avoid three full-degree auxiliary rings? | B255 checks the original and specialized outer descriptors on the same realized inputs and on independently issued requests. Active-Q coefficients and matched ciphertext frames agree. [Native differential](../batches/255-sparse-outer-rlwe.md) | Keep the compatible exact implementation for these parameter consumers. |
+| Does the specialization change the cold-plan deployment outcome? | In the first eligible B256 campaign the specialized arm wins 10 of 12 blocks against the previous BGV arm. The paired median improves by 3.25%. Against packed CKKS the ratio is 1.052641 with 434,176 fewer frame bytes. Both frozen targets are missed. [Paired comparison](../batches/256-outer-rlwe-cold.md) | Close the experiment at its declared decision. Preserve separate controls for preloaded and freshly built public plans. |
+| Where should discovery go next? | B250's low-cost clean BGV phase had the scale fixed by the dropped prime. That witness is conclusive for the tested representatives. B249 provides a paid native CKKS two-state comparison. [B250 phase evidence](../batches/250-split-rms-energy.md) · [B249 control](../batches/249-ckks-rms-energy.md) | Screen a public unit-scale alternative at the same exact bases. Require a clean-phase pass before addressing realized noise and funding any native work. |

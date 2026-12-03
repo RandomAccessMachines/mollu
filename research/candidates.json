@@ -5889,7 +5889,33 @@
       "status": {"outer_compatibility": "Exact focused checks", "native": "Same-key matched results plus revised issuance", "timing": "Unmeasured", "security": "No new claim"},
       "outcome": {"class": "D", "scope": "An exact sampled public-constructor specialization for the sparse BGV classifier."},
       "decision": "Use this candidate in a fresh cold comparison at the declared contract before adopting any runtime claim.",
-      "next": "Charge the remaining input preparation and first request against the B251-reuse BGV and packed standard CKKS controls."
+      "next": "The charged first request is measured under FHE-163. Preserve the original exact differential."
+    },
+    {
+      "id": "FHE-163",
+      "title": "Sparse outer RLWE in the complete first classifier transaction",
+      "origin": "B256 times the exact B255 construction at B253's charged public-plan boundary.",
+      "prior_art": ["Lattigo generic RLWE and BGV parameters", "B251 reply reuse", "B253 observer-qualified cold-plan comparison"],
+      "novelty": "A complete workload measurement of a specialized public constructor. No cryptographic primitive is changed.",
+      "hypothesis": "The smaller public descriptor saves at least five percent in the paired median, wins every block, and retains lower wire than packed CKKS.",
+      "construction": "Compare packed standard CKKS, B251 with the outer native BGV descriptor, and B251 with B255's outer RLWE descriptor. Build public plans and fresh clients in all 72 sampled first requests.",
+      "specification": "research/batches/256-outer-rlwe-cold-spec.md",
+      "manuscript": "research/batches/256-outer-rlwe-cold.md",
+      "formal": ["Mollu/BGVDecode.lean"],
+      "theorems": ["Mollu.BGVDecode.centered_decode_exact_iff"],
+      "assumptions": ["ALG-111", "ALG-113", "ALG-115"],
+      "expected_correctness": "The two BGV arms give exact original scores and packed CKKS passes its sampled gate on all eligible requests. The constructor count is checked per request.",
+      "complexity": "C/B eligible paired wall ratio is 0.967535 with ten wins in twelve blocks. C/A is 1.052641 with one win. Both miss the frozen practical criteria.",
+      "memory": "BGV and CKKS send 6,809,664 and 7,243,840 B respectively. C and B have the same wire. Cumulative allocated bytes were measured separately from wire. Peak process residency was unmeasured.",
+      "weaknesses": ["The common public model and fixtures were available before the clock on one CPU host. The rows test a fixed two-stage classifier. Joint or matched security remains open."],
+      "counterexamples": ["benchmarks/batch-256-outer-rlwe-cold/5ebb80ca-8bd1-4274-bd83-7384b925a6f8/summary.json"],
+      "implementation": ["experiments/b256_cold_outer_overlay.py", "experiments/replay_b256_outer_rlwe_cold.py", "experiments/test_b256_outer_rlwe_cold.py"],
+      "benchmarks": ["benchmarks/batch-256-outer-rlwe-cold-pilot-raw.json", "benchmarks/batch-256-outer-rlwe-cold/5ebb80ca-8bd1-4274-bd83-7384b925a6f8/campaign.json"],
+      "review": "research/reviews/batch-256-independent.md",
+      "status": {"correctness": "All sampled gates pass", "provenance": "First campaign eligible", "relative_bgv_speed": "Measured improvement below target", "cold_vs_ckks": "Higher latency and smaller wire", "security": "Unmatched"},
+      "outcome": {"class": "D", "scope": "An eligible low-wire implementation trade-off and a closed practical-target miss."},
+      "decision": "Keep the exact descriptor as an option and preserve packed CKKS as the lower-latency first-transaction control. Close this tuning branch without another timing campaign.",
+      "next": "Return to encrypted Transformer continuation. Screen the public scale of a canonical low BGV residual at B250's priced energy endpoint."
     }
   ],
   "batches": [
@@ -6147,6 +6173,7 @@
     "252",
     "253",
     "254",
-    "255"
+    "255",
+    "256"
   ]
 }

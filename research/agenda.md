@@ -9,12 +9,17 @@ Three lower-wire CKKS profiles missed the frozen gate. In B253's
 separate eligible fresh-plan campaign, BGV reply reuse clears the
 numerical gates and misses its 5% latency target. Revised BGV
 takes 8.12% longer than packed CKKS while retaining its wire saving.
-The B255 input descriptor passes exact correspondence and omits
-unused full-degree rings. Its full cold-plan runtime is the next test.
+The B255 input descriptor preserves exact sampled outputs while
+omitting unused full-degree rings. B256 measures a 3.25% median
+reduction against the previous BGV path with wins in 10 of 12
+blocks. It misses the frozen criteria and still takes 5.26% longer
+than packed CKKS while sending 434,176 fewer bytes. Close this
+cold-plan tuning branch and retain B243 for reusable public plans.
 [Batch 243](batches/243-fresh-client-transaction.md) ·
 [Batch 244](batches/244-std-lean-chain.md) ·
 [Batch 253](batches/253-cold-first-transaction.md) ·
-[Batch 255](batches/255-sparse-outer-rlwe.md)
+[Batch 255](batches/255-sparse-outer-rlwe.md) ·
+[Batch 256](batches/256-outer-rlwe-cold.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
@@ -46,8 +51,8 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | B234 qualifies both protected donor orders through one encrypted weighted head at the same bank. B235 rejects the direct full-degree protected sparse port at the B168 cap. Fund a new protected selector only after an exact two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
-| Optimization | Keep B243 on reusable plans and B253's packed CKKS cold-plan control. Time the exact B255 sparse input descriptor under the cold-plan contract. Keep the qualified B254 smaller-bank option, with deployment timing and residency still open. |
+| Discovery | Screen the B250 early-low integer RMS energy with a public post-drop unit scale at the original priced bases. Keep the original canonical-representative counterexamples and require a new exact pass before implementation. The protected selector track still requires a two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
+| Optimization | Keep early BGV for the qualified reusable-plan classifier and packed CKKS for the lowest first-transaction latency at the measured endpoint. Keep the B254 smaller-bank option with deployment timing and residency open. |
 | Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |
 

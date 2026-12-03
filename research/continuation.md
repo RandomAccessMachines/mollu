@@ -1,18 +1,27 @@
-# Resume Mollu after Batch 255
+# Resume Mollu after Batch 256
 
-**Next experiment.** Measure the B255 outer RLWE descriptor
-through a complete first classifier transaction with public-plan
-construction charged. Compare against the B251 reply-reuse BGV
-path with its stock outer parameters and against packed standard
-CKKS. Preserve the B253 output gates, fresh per-transaction plans
-and keys, paired inputs, order and measurement boundaries. B255
-passed the native same-input differential and removes one
-full-degree T ring and two full-degree multiplication subrings
-while retaining the original Q, metadata and small-message
-encoder. The aggregate B253 input-stage time of 12.7 ms assigns
-no elapsed cost to these three subrings.
-[Native preflight](batches/255-sparse-outer-rlwe.md) ·
-[Cold endpoint](batches/253-cold-first-transaction.md)
+**Next experiment.** Test whether a public encoding-scale choice
+can make the canonical low BGV residual usable for the prepared
+encrypted RMS energy. Set the post-drop modular scale to one
+through the input scale, keep the three priced B250 bases and the
+same residual and energy words, and independently replay the
+clean phase against the exact integer outputs. The first tensor and
+actual post-drop noise are separate obligations even if a clean
+phase passes. Preserve the original inverse-prime-scale witnesses
+and use B249 as the encrypted two-state control. This decides whether
+the scale alone merits any native implementation.
+[Exact B250 negative](batches/250-split-rms-energy.md) ·
+[B249 control](batches/249-ckks-rms-energy.md)
+
+**Closed sparse outer descriptor comparison.** B256 measures an
+eligible C/B ratio of 0.967535 with wins in 10 of 12 blocks. The
+specialized BGV arm is 5.26% slower than packed CKKS by paired
+median when public preparation is charged, while sending 434,176
+fewer bytes. Both comparisons miss the frozen targets. Keep the
+exact specialization as an implementation option and preserve the
+first eligible decision. B243's measured preloaded result and the
+joint-security obligations retain their original scope.
+[B256](batches/256-outer-rlwe-cold.md)
 
 **Closed cold-plan comparison.** B253's eligible C/B paired
 ratio is 0.958554, with 11 wins out of 12. Both frozen practical

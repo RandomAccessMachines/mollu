@@ -398,6 +398,8 @@ Mollu.FeaturePanels.panel_fold_eq_ideal.{u_1} {R : Type u_1} [CommSemiring R]
   (f : Fin panels × Fin panelFeatures) (start : Fin heads) :
   Mollu.FeaturePanels.panelFold layout gate difference mean q f start =
     Mollu.FeaturePanels.idealFold gate difference mean q (layout f)
+Mollu.FoldSupport.support_card_le.{u_1} {G : Type u_1} [DecidableEq G] [AddCommMonoid G] {k : ℕ} (shift : Fin k → G)
+  (gates : List (Fin k)) : (Mollu.FoldSupport.support shift gates).card ≤ ∏ j : Fin k, (List.count j gates + 1)
 Mollu.IndexedSeeds.support_bound.{u_1, u_2} {Seed : Type u_1} {Mask : Type u_2} [DecidableEq Mask] (seeds : Finset Seed)
   (expand : Seed → Mask) : (Finset.image expand seeds).card ≤ seeds.card
 Mollu.KeyGraphSecurity.acyclic_hybrid_peeling (k : ℕ) (prob : ℕ → ℝ) (ε : Fin k → ℝ)

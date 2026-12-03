@@ -5811,7 +5811,59 @@
       "status": {"frontier": "Proved in the bounded model and exhaustively checked", "composition": "Covered by published comparator", "key_payload": "Exact subset accounting from native sizes", "native_precision": "Open", "runtime": "Unmeasured"},
       "outcome": {"class": "C", "scope": "Restricted dependence lower bound and priced existing attainers."},
       "decision": "Use the published composition at the four-key frontier point as the scoped smaller-bank option. Preserve the six-key native control.",
-      "next": "Compare same-key ciphertext accuracy through both B249 states before measuring timing or actual deployment residency."
+      "next": "Use the B254 native accuracy differential and checked support statement before considering an actual deployment or runtime comparison."
+    },
+    {
+      "id": "FHE-160",
+      "title": "First classifier transaction with public-plan construction charged",
+      "origin": "B253 tests the B251 client and reply reuse against original early BGV and the packed CKKS control that B243 beat on preloaded plans.",
+      "prior_art": ["Lattigo BGV compatible level-zero decoding", "B243 observed fresh-client benchmark", "B251 public and private constructor reuse"],
+      "novelty": "The measured cold-plan boundary is a deployment qualification for the trained workload. It makes no new encryption claim.",
+      "hypothesis": "The revised BGV client reduces first-transaction wall latency by at least five percent in paired median and wins every block, with unchanged BGV wire.",
+      "construction": "Build a fresh public plan and client for every 512-query transaction. Compare packed standard CKKS, original early BGV and B251 reuse in twelve observer-bound blocks with six balanced orders repeated.",
+      "specification": "research/batches/253-cold-first-transaction-spec.md",
+      "manuscript": "research/batches/253-cold-first-transaction.md",
+      "formal": ["Mollu/BGVDecode.lean"],
+      "theorems": ["Mollu.BGVDecode.centered_decode_exact_iff"],
+      "assumptions": ["ALG-111", "ALG-113"],
+      "expected_correctness": "Both BGV arms are exact through all 48 measured requests. Packed CKKS passes the same sampled gates. Each candidate client issues and decodes using its own reused encoder during the recorded transaction.",
+      "complexity": "Eligible paired wall C/B is 0.958554 with 11 of 12 wins, below the required improvement. C/A is 1.081154. Input parameter construction remains the largest public stage in BGV.",
+      "memory": "Both BGV arms send 6,809,664 B, 434,176 B fewer than packed CKKS. Measured allocation volume remains separate from process residency.",
+      "weaknesses": ["The single local macOS campaign starts with loaded public artifacts. Cold process and filesystem startup are outside the clock.", "The measured scoped advantage in B243 assumes reused public plans. Security equivalence is not established."],
+      "counterexamples": ["benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf/summary.json"],
+      "implementation": ["experiments/b253_classifier_overlay.py", "experiments/quantized/two_stage_b253_cold_first_transaction_test.go", "experiments/replay_b253_cold_first_transaction.py", "experiments/test_b253_cold_first_transaction.py"],
+      "benchmarks": ["benchmarks/batch-253-cold-first-transaction-pilot-raw.json", "benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf/campaign.json", "benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf/summary.json"],
+      "review": "research/reviews/batch-253-independent.md",
+      "status": {"revised_lifecycle": "Native qualified", "provenance": "Eligible first campaign", "relative_bgv_speed": "Modest improvement misses frozen target", "cold_vs_ckks": "Slower and lower wire", "security": "Unmatched"},
+      "outcome": {"class": "D", "scope": "Eligible directional cold-plan result and a practical-target miss for the client and reply optimization."},
+      "decision": "Keep CKKS as the lower-latency cold-plan control. Retain early BGV on the preloaded boundary and preserve B253's one-attempt decision.",
+      "next": "Determine whether the sparse input path can avoid the unused outer BGV multiplication and T rings while preserving every realized parameter and output."
+    },
+    {
+      "id": "FHE-161",
+      "title": "Same-input native B249 energy with the published four-key fold",
+      "origin": "B254 puts the B252 exact key frontier through the native encrypted residual and energy chain and connects the support bound to Lean.",
+      "prior_art": ["Hu–Chen–Dai–Wang storage-efficient binary sum", "B249 CKKS prepared energy", "B252 dependence frontier"],
+      "novelty": "The selected composition is established. This batch contributes the bounded-count proof and native qualification at the real residual and energy endpoint.",
+      "hypothesis": "Four compatible feature keys suffice for the native two-state gate when paying eight low switches instead of six.",
+      "construction": "Share the actual prefix and copy the Q0 pre-fold input. Compare the six native shifts against the four-key binary composition using explicit key accesses, exact stock-control checks and identical output contracts.",
+      "specification": "research/batches/254-native-four-key-fold-spec.md",
+      "manuscript": "research/batches/254-native-four-key-fold.md",
+      "formal": ["Mollu/FoldSupport.lean", "Mollu/FeaturePanels.lean", "experiments/ReferenceFoldSupport.lean"],
+      "theorems": ["Mollu.FoldSupport.support_card_le", "Mollu.FeaturePanels.feature_rotation_mod_head_block"],
+      "assumptions": ["ALG-112", "ALG-114"],
+      "expected_correctness": "The unchanged stock residual and direct outputs match byte for byte. Both compact draws meet the unchanged full-slot complex and energy gates. Their maximum paired energy difference is about 2.45e-10.",
+      "complexity": "Eight low switches with the selected four keys replace six direct low switches. The six additions, prefix and scale schedule stay fixed. No timing result.",
+      "memory": "Selecting the observed compatible compressed key objects saves 524,512 B, and the selected expanded coefficients save 1,048,576 B. The shared correctness process retains the comparator bank, so these are deployment payloads and not measured RSS.",
+      "weaknesses": ["No independent-worker residency or eligible timing is measured. The support theorem is separate from native key switching and numerical error."],
+      "counterexamples": [],
+      "implementation": ["experiments/quantized/stories_b254_native_four_key_fold_test.go", "experiments/replay_b254_native_four_key_fold.py"],
+      "benchmarks": ["benchmarks/batch-254-native-four-key-fold-raw.json", "benchmarks/batch-254-native-four-key-fold-replay.json"],
+      "review": "research/reviews/batch-254-independent.md",
+      "status": {"support_cardinality": "Proved in Lean", "native_precision": "Two same-input key draws pass", "selected_key_bytes": "Observed and computed from actual material", "runtime": "Unmeasured", "process_memory": "Unmeasured", "security": "Open"},
+      "outcome": {"class": "D", "scope": "A native smaller-bank control with a bounded dependence proof and preserved sampled output."},
+      "decision": "Keep the four-key composition as an accuracy-qualified option when the key payload matters. Preserve the six-key incumbent and avoid a runtime ranking.",
+      "next": "A deployment decision requires separately loaded banks and a controlled complete timing and residency comparison."
     }
   ],
   "batches": [
@@ -6066,6 +6118,8 @@
     "249",
     "250",
     "251",
-    "252"
+    "252",
+    "253",
+    "254"
   ]
 }

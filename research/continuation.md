@@ -1,17 +1,27 @@
-# Resume Mollu after Batch 252
+# Resume Mollu after Batch 254
 
-**Next experiment.** Run the revised BGV client's own encrypted
-issue-to-release lifecycle, then compare the original early BGV,
-revised early BGV and packed standard CKKS from fresh public plans.
-Use the original 512-query fixture and frozen gates. Charge public
-plan construction and the first complete request in prospectively
-balanced order under the bound observer and reserved CPU window.
-B251 eliminates two degree-512 public ring constructions and a
-private encoder at unchanged wire and matched-request output. Its
-native check used original-issued requests. A full revised lifecycle
-and actual cold runtime are still required.
-[Correctness preflight](batches/251-cold-reply-plan.md) ·
-[Eligible preloaded-plan control](batches/243-fresh-client-transaction.md)
+**Next experiment.** Check whether the sparse BGV classifier can
+replace its outer full-degree BGV parameter object with the same
+RLWE Q descriptor and omit its unused T and multiplication
+rings. Require identical Q, roots, sampler and scale metadata,
+projector identities, public digests, ciphertexts and complete
+release under the original gate. Keep the separate small-message
+encoder and charge the retained outer Q setup. If this narrow
+candidate passes, measure input-parameter preparation and the
+complete cold-plan endpoint against both B253 controls in a
+fresh balanced window. B253 times the aggregate input stage at
+12.7 ms for revised BGV and does not identify a cost for each
+ring constructor. [Cold endpoint](batches/253-cold-first-transaction.md)
+
+**Closed cold-plan comparison.** B253's eligible C/B paired
+ratio is 0.958554, with 11 wins out of 12. Both frozen practical
+criteria are missed. Revised BGV is 8.12% slower by paired
+median than packed CKKS when public plans are rebuilt, and
+still sends 434,176 fewer bytes. The revised encoder executes
+its own full lifecycle. B243's separate preloaded result
+remains a measured 13.93% advantage. The model and fixture
+were already loaded in both scopes. [B243](batches/243-fresh-client-transaction.md) ·
+[B253](batches/253-cold-first-transaction.md)
 
 **Fixed BGV energy decision.** B250's one-field shape ties B249
 under native object accounting. Two fields increase recurrent
@@ -25,9 +35,13 @@ argument and a priced small auxiliary prime. [Exact check](batches/250-split-rms
 minimum ideal switch counts at the B249 feature fold are
 63, 14, 9, 8, 7 and 6. The existing composed binary algorithm
 attains every point with six adds. The four-key row removes
-524,512 serialized key bytes from the forecast bank and adds
-two switches. A scoped native differential must still check
-the new repeated-key phase and encrypted outputs. [B252](batches/252-feature-fold-frontier.md)
+524,512 serialized bytes from the observed bank objects and adds
+two switches. B254 confirms full-slot accuracy for both draws
+with the same real prefix and actual key subsets. Its shared
+worker gives no peak-memory or timing ranking. Lean proves the
+cardinality of the bounded support enclosure and the exact
+64-feature instance. [B252](batches/252-feature-fold-frontier.md) ·
+[B254](batches/254-native-four-key-fold.md)
 
 **Qualified encrypted continuation control.** B249's server
 reduces the four complex head pairs and evaluates the actual

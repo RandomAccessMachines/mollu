@@ -434,6 +434,12 @@ python3 -m experiments.stories_b250_split_rms_energy --verify
 python3 -m experiments.review_b250_early_low
 python3 -m experiments.replay_b251_cold_reply_plan --verify
 python3 -m experiments.feature_fold_frontier --verify
+python3 -m experiments.replay_b253_cold_first_transaction \
+  --pilot benchmarks/batch-253-cold-first-transaction-pilot-raw.json --verify-summary
+python3 -m experiments.replay_b253_cold_first_transaction \
+  benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf --verify-summary --require-eligible
+python3 -m experiments.replay_b254_native_four_key_fold --verify
+lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

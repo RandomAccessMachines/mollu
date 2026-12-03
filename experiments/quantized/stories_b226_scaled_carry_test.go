@@ -296,14 +296,18 @@ func b226Compose(t *testing.T, d b223Donor, ev *bgv.Evaluator, dec *rlwe.Decrypt
 	t.Helper()
 	p := d.Low
 	start := mvbCPU(t)
-	right := taps[1].CopyNew()
+	left, right := taps[0].CopyNew(), taps[1].CopyNew()
+	// The donor's RLWE constructor supplies real scale one. Type that
+	// same integer encoding modulo t before the BFV division.
+	left.Scale = rlwe.NewScaleModT(uint64(1), p.PlaintextModulus())
+	right.Scale = left.Scale
 	b226PublicOffset(p, right, -16)
 	var raw *rlwe.Ciphertext
 	var err error
 	if scaleInvariant {
-		raw, err = ev.MulScaleInvariantNew(taps[0], right)
+		raw, err = ev.MulScaleInvariantNew(left, right)
 	} else {
-		raw, err = ev.MulNew(taps[0], right)
+		raw, err = ev.MulNew(left, right)
 	}
 	checkSignedCKKSError(t, err)
 	tensor := raw.CopyNew()
@@ -325,10 +329,10 @@ func b226Compose(t *testing.T, d b223Donor, ev *bgv.Evaluator, dec *rlwe.Decrypt
 		tap0[0] = -1
 	}
 	tap1[0] = tap0[0]*(sample.R%32) - 16
-	a, b := b226Lift(p, dec, taps[0], tap0), b226Lift(p, dec, right, tap1)
+	a, b := b226Lift(p, dec, left, tap0), b226Lift(p, dec, right, tap1)
 	args := make([]int64, b214N)
 	if scaleInvariant {
-		args = b226BFVArguments(t, p, taps[0], right, raw, a, b, d.Secret)
+		args = b226BFVArguments(t, p, left, right, raw, a, b, d.Secret)
 	} else {
 		for i := range args {
 			product := b226ProductInteger(a, b, i)
@@ -392,7 +396,7 @@ func b226Weight(t *testing.T, d b223Donor, ev *bgv.Evaluator, dec *rlwe.Decrypto
 	scale := fieldJetResidue(64*delta, field)
 	gain := b225ScaledMap(p, d.Gain, limb, 64*delta, delta)
 	b225SubtractR(p, gain, remainder, 1)
-	gain.Scale = p.NewScale(scale)
+	gain.Scale = rlwe.NewScaleModT(scale, field)
 	out.FusedCPU = mvbCPU(t) - begin
 	early := b225ScaledPhase(p, dec, b225StockQuotient(p, d.Gain))
 	if early[0] != d.Chart[0]-sample.K {
@@ -409,6 +413,7 @@ func b226Weight(t *testing.T, d b223Donor, ev *bgv.Evaluator, dec *rlwe.Decrypto
 	out.Quotient = b226Read(t, p, dec, gain, "restored_gain", d.Chart[:1], args)
 	value := d.Value.CopyNew()
 	value.Resize(1, 0)
+	value.Scale = rlwe.NewScaleModT(uint64(1), field)
 	vWords := make([]int64, b214N)
 	vWords[0] = d.Lane.Difference
 	v := b225FreshArgs(t, p, dec, value, vWords)

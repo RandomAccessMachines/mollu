@@ -18,14 +18,14 @@ import uuid
 
 try:
     from .execution_provenance import (
-        INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        CLASSIFIER_TESTS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
-        INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        CLASSIFIER_TESTS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
@@ -94,7 +94,7 @@ def source_identity(repo):
 def prepare(output, repo=REPO, mode="confirmation"):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    module = "quantized" if mode == "classifier-transaction" else "ckks"
+    module = "quantized" if mode in CLASSIFIER_TESTS else "ckks"
     binary = output / f"{module}.test"
     workdir = repo / "experiments" / module
     receipt = {

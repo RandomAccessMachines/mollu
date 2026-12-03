@@ -23,6 +23,11 @@ PROTOCOLS = {
     "cap-one-p": "mollu-batch017-cap-one-p/v1",
     "cap-one-p-balanced": "mollu-batch018-cap-one-p-balanced/v1",
     "classifier-transaction": "mollu-batch239-classifier-transaction/v1",
+    "classifier-early-bgv": "mollu-batch241-classifier-early-bgv/v1",
+}
+CLASSIFIER_TESTS = {
+    "classifier-transaction": "TestBatch239ClassifierTransaction",
+    "classifier-early-bgv": "TestBatch241ClassifierTransaction",
 }
 
 
@@ -73,7 +78,7 @@ def positive_int(value):
 
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
-    if mode == "classifier-transaction":
+    if mode in CLASSIFIER_TESTS:
         return {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
                 "arm_order": list(("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2),
                 "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100"}
@@ -116,8 +121,8 @@ def runtime_environment(config, attempt_dir, path, tmpdir):
 
 
 def go_test_args(mode):
-    if mode == "classifier-transaction":
-        return ["-test.run=^TestBatch239ClassifierTransaction$", *GO_TEST_ARGS[1:]]
+    if mode in CLASSIFIER_TESTS:
+        return [f"-test.run=^{CLASSIFIER_TESTS[mode]}$", *GO_TEST_ARGS[1:]]
     return GO_TEST_ARGS
 
 
@@ -161,7 +166,7 @@ def validate_manifest(manifest):
             and manifest["configuration_sha256"] == digest_json(config), "configuration or protocol mismatch")
     prepared = manifest["prepared"]
     binary, workdir = validate_prepared(prepared)
-    if mode == "classifier-transaction":
+    if mode in CLASSIFIER_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong classifier build")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
     for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
@@ -279,8 +284,11 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
     require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
             and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
-    if config["mode"] == "classifier-transaction":
-        from .replay_b239_classifier_transaction import validate_report as validate_classifier
+    if config["mode"] in CLASSIFIER_TESTS:
+        if __package__:
+            from .replay_b239_classifier_transaction import validate_report as validate_classifier
+        else:
+            from replay_b239_classifier_transaction import validate_report as validate_classifier
 
         return validate_classifier(report, config, started, ended)
     for field, key in {
@@ -347,7 +355,7 @@ def inspect_execution(observer_path, report_path):
         report = strict_json(report_bytes)
         count = validate_report(report, manifest, observer, manifest_sha, config)
         gap, interference, duration = validate_observations(observer)
-        if config["mode"] == "classifier-transaction":
+        if config["mode"] in CLASSIFIER_TESTS:
             executable_name = Path(manifest["command"][0]).name
             require(all(sample["campaign_process"] is None or sample["campaign_process"]["program"] == executable_name
                         for sample in observer["samples"]), "observed classifier process differs from executable image")

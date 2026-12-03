@@ -6,10 +6,14 @@ import math
 from pathlib import Path
 from statistics import median, quantiles
 
-from .execution_provenance import configuration, inspect_execution, positive_int, require, strict_json
+if __package__:
+    from .execution_provenance import inspect_execution, positive_int, require, strict_json
+else:
+    from execution_provenance import inspect_execution, positive_int, require, strict_json
 
 
 MODE = "classifier-transaction"
+EARLY_BGV = "classifier-early-bgv"
 MODEL = "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab"
 FIXTURE = "b466a96d0d6c71b25a56dfe56b90324d768c94065c32c26b4320609d78a50da1"
 ARMS = {
@@ -18,6 +22,7 @@ ARMS = {
     "C": ("ci-n4096-two-drops", [288230376150876161, 8273921, 33538049], 445472),
 }
 REQUEST_BYTES = 6946848
+EARLY_REQUEST_BYTES = 6553632
 STAGES = ("encode", "request_pack", "request_open", "first", "second", "combine",
           "reply_pack", "reply_open", "release")
 
@@ -26,8 +31,23 @@ def finite_error(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
 
+def profile_contracts(mode):
+    if mode == EARLY_BGV:
+        return ARMS | {"C": ("bgv-100-early-packed", [1125899906826241, 33538049, 33292289], 256032)}
+    require(mode == MODE, "wrong classifier campaign")
+    return ARMS
+
+
+def request_size(mode, arm):
+    return EARLY_REQUEST_BYTES if mode == EARLY_BGV and arm == "C" else REQUEST_BYTES
+
+
 def validate_report(report, config, started, ended):
-    require(report["schema"] == "mollu/batch-239/classifier-transaction/v1"
+    mode = config["mode"]
+    arms = profile_contracts(mode)
+    schema = ("mollu/batch-241/classifier-early-bgv/v1" if mode == EARLY_BGV else
+              "mollu/batch-239/classifier-transaction/v1")
+    require(report["schema"] == schema
             and report["model_sha256"] == MODEL and report["fixture_sha256"] == FIXTURE,
             "classifier model, fixture or report schema mismatch")
     for key in ("mode", "gomaxprocs", "gomemlimit", "gogc"):
@@ -40,7 +60,7 @@ def validate_report(report, config, started, ended):
         require(block["draw"] == index and block["order"] == order
                 and [a["arm"] for a in block["arms"]] == list(order), "classifier arm order mismatch")
         for row in block["arms"]:
-            name, q, reply_bytes = ARMS[row["arm"]]
+            name, q, reply_bytes = arms[row["arm"]]
             require(row["profile"] == name and row["q"] == q and row["p"] == [] and row["key_bytes"] == 0
                     and row["secret"] == {"Type": "Ternary", "P": 2 / 3}
                     and row["error"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}
@@ -48,7 +68,7 @@ def validate_report(report, config, started, ended):
             samples = [row["warmup"], *row["samples"]]
             require([s["input"] for s in samples] == ["extrema", "confirmation0", "confirmation1"],
                     "missing or reordered classifier input")
-            tolerance = 0 if row["arm"] == "A" else 0.25
+            tolerance = 0 if name.startswith("bgv-") else 0.25
             for sample in samples:
                 t0, t1 = sample["started_wall_ns"], sample["ended_wall_ns"]
                 require(positive_int(t0) and positive_int(t1) and last_end <= t0 < t1 <= ended
@@ -60,7 +80,8 @@ def validate_report(report, config, started, ended):
                         and sum(stage_times) == sample["complete_ns"]
                         and positive_int(sample["allocation_bytes"]) and type(sample["gc"]) is int
                         and sample["gc"] >= 0, "invalid timed classifier accounting")
-                require(sample["query_count"] == config["query_count"] and sample["request_bytes"] == REQUEST_BYTES
+                require(sample["query_count"] == config["query_count"]
+                        and sample["request_bytes"] == request_size(mode, row["arm"])
                         and sample["reply_bytes"] == reply_bytes, "classifier wire or query scope mismatch")
                 score = sample["score_gate"]
                 require(finite_error(sample["hidden_error"]) and finite_error(score["max_absolute_error"])
@@ -93,12 +114,13 @@ def distribution(values):
 def summarize(report, provenance):
     profiles, contrasts = {}, {}
     arms_by_block = [{a["arm"]: a for a in b["arms"]} for b in report["blocks"]]
-    for arm, (name, _, reply_bytes) in ARMS.items():
+    mode = report["mode"]
+    for arm, (name, _, reply_bytes) in profile_contracts(mode).items():
         entries = [x[arm] for x in arms_by_block]
         samples = [s for x in entries for s in x["samples"]]
         checked = [s for x in entries for s in [x["warmup"], *x["samples"]]]
         profiles[arm] = {
-            "profile": name, "complete_wire_bytes": REQUEST_BYTES + reply_bytes, "reply_bytes": reply_bytes,
+            "profile": name, "complete_wire_bytes": request_size(mode, arm) + reply_bytes, "reply_bytes": reply_bytes,
             "wall_ns": distribution([s["complete_ns"] for s in samples]),
             "cpu_ns": distribution([s["process_cpu_ns"] for s in samples]),
             "stages_median_ns": {stage: median(s[stage + "_ns"] for s in samples) for stage in STAGES},
@@ -109,7 +131,8 @@ def summarize(report, provenance):
             "max_score": max(s["score_gate"]["max_absolute_error"] for s in checked),
             "max_paired_complex": max(s["score_gate"]["max_paired_complex_error"] for s in checked),
         }
-    for candidate, incumbent in (("A", "B"), ("A", "C"), ("C", "B")):
+    same_scheme = ("C", "A") if mode == EARLY_BGV else ("A", "C")
+    for candidate, incumbent in (("A", "B"), same_scheme, ("C", "B")):
         rows = []
         for b, pair in zip(report["blocks"], arms_by_block, strict=True):
             row = {"draw": b["draw"], "order": b["order"], "first": min((candidate, incumbent), key=b["order"].index)}
@@ -141,7 +164,7 @@ def main():
     args = parser.parse_args()
     path = args.bundle / "campaign.json"
     report = strict_json(path.read_bytes())
-    require(report["mode"] == configuration(MODE)["mode"], "wrong replay campaign")
+    profile_contracts(report["mode"])
     provenance = inspect_execution(args.bundle / "observer.json", path)
     summary = json.dumps(summarize(report, provenance), indent=2, sort_keys=True, allow_nan=False) + "\n"
     if args.verify_summary:

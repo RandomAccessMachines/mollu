@@ -12,8 +12,6 @@ import (
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
 )
 
-const b239Mode = "classifier-transaction"
-
 var b239Orders = [...]string{"ABC", "BCA", "CAB", "ACB", "CBA", "BAC"}
 
 type b239Arm struct {
@@ -139,17 +137,18 @@ func (a b239Arm) transaction(t *testing.T, input []twoStageCase, label string) m
 	}
 }
 
-func TestBatch239ClassifierTransaction(t *testing.T) {
+func runClassifierTransaction(t *testing.T, mode, schema string, newArm func(*testing.T, twoStageModel, byte) b239Arm) {
+	t.Helper()
 	path := os.Getenv("MOLLU_PIPELINE_REPORT")
-	if os.Getenv("MOLLU_PIPELINE_MODE") != b239Mode || path == "" {
-		t.Skip("requires a bound B239 campaign")
+	if os.Getenv("MOLLU_PIPELINE_MODE") != mode || path == "" {
+		t.Skip("requires a bound classifier campaign")
 	}
 	start := time.Now().UnixNano()
 	expected := os.Getenv("MOLLU_EXECUTION_MANIFEST")
 	uid := os.Getenv("MOLLU_EXECUTION_UUID")
 	if expected == "" || uid == "" || runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" ||
 		os.Getenv("GOMEMLIMIT") != "2200MiB" {
-		t.Fatal("B239 manifest and frozen worker environment required")
+		t.Fatal("classifier manifest and frozen worker environment required")
 	}
 	var launch struct {
 		RunUUID        string `json:"run_uuid"`
@@ -159,7 +158,7 @@ func TestBatch239ClassifierTransaction(t *testing.T) {
 	checkSignedCKKSError(t, err)
 	checkSignedCKKSError(t, json.Unmarshal(bindings, &launch))
 	if launch.RunUUID != uid || len(launch.SourceRevision) != 40 {
-		t.Fatal("B239 launch identity mismatch")
+		t.Fatal("classifier launch identity mismatch")
 	}
 	executable, err := os.Executable()
 	checkSignedCKKSError(t, err)
@@ -178,7 +177,7 @@ func TestBatch239ClassifierTransaction(t *testing.T) {
 		for i := range len(order) {
 			arm := order[i]
 			setup := time.Now()
-			plan := newB239Arm(t, m, arm)
+			plan := newArm(t, m, arm)
 			setupNS := time.Since(setup).Nanoseconds()
 			warmup := plan.transaction(t, warm, "extrema")
 			first := plan.transaction(t, confirmation[:b236Queries], "confirmation0")
@@ -198,7 +197,7 @@ func TestBatch239ClassifierTransaction(t *testing.T) {
 		numerical = "fail"
 	}
 	coefficientDigitsReceipt(t, path, map[string]any{
-		"schema": "mollu/batch-239/classifier-transaction/v1", "mode": b239Mode,
+		"schema": schema, "mode": mode,
 		"compiled_source_revision": launch.SourceRevision, "fixture_sha256": fixtureHash,
 		"model_sha256": fmt.Sprintf("%x", modelHash), "go": runtime.Version(), "gomaxprocs": runtime.GOMAXPROCS(0),
 		"gogc": os.Getenv("GOGC"), "gomemlimit": os.Getenv("GOMEMLIMIT"),
@@ -208,6 +207,30 @@ func TestBatch239ClassifierTransaction(t *testing.T) {
 			"started_wall_ns": start, "ended_wall_ns": time.Now().UnixNano()},
 	})
 	if !accepted {
-		t.Error("B239 accuracy gate failed; raw campaign retained")
+		t.Error("classifier accuracy gate failed; raw campaign retained")
 	}
+}
+
+func TestBatch239ClassifierTransaction(t *testing.T) {
+	runClassifierTransaction(t, "classifier-transaction", "mollu/batch-239/classifier-transaction/v1", newB239Arm)
+}
+
+func TestBatch241ClassifierTransaction(t *testing.T) {
+	runClassifierTransaction(t, "classifier-early-bgv", "mollu/batch-241/classifier-early-bgv/v1", func(t *testing.T, m twoStageModel, arm byte) b239Arm {
+		if arm != 'C' {
+			return newB239Arm(t, m, arm)
+		}
+		profile := columnProfile{name: "bgv-100-early-packed", exact: true, sparse: true,
+			q: []uint64{1125899906826241, 33538049, 33292289}, hiddenDrop: 1, lastDrop: 1}
+		plan := newColumnPlan(t, m, profile, 12, b236Queries)
+		transport := newColumnTransport(t, plan, b236Queries, columnWireTight, m.sourceHash)
+		reply := newB236Reply(t, plan, transport.reply, m.sourceHash)
+		return b239Arm{plan: plan, request: transport.request, reply: reply.packed,
+			combine: func(columns []*rlwe.Ciphertext) []*rlwe.Ciphertext { return reply.pack(t, columns) },
+			decode: func(objects []*rlwe.Ciphertext) [][]complex128 {
+				values, _ := reply.decode(t, plan, objects)
+				return values
+			},
+		}
+	})
 }

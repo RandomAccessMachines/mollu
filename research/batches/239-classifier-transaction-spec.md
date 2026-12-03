@@ -7,8 +7,8 @@ layers and all ten rounded scores. Use the existing N=4,096 and
 ordered modulus profiles, with standard CKKS's complex paired reply,
 CI-CKKS's direct four-column reply, and BGV's ten-column exact reply.
 All three use the same tight-frame codec and an empty evaluation-key
-bank. The request uses 64 encrypted columns. It is neither a
-Transformer nor a matched-security comparison.
+bank. The request uses 64 encrypted columns. The result concerns
+this trained classifier, with matched security left open.
 
 Keep the two existing B047 public confirmation batches of 512 distinct
 queries each. Within a block, every arm independently issues a fresh

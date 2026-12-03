@@ -62,12 +62,13 @@ type b223CarryNote struct {
 func b223ReadSample(t *testing.T, donor b223Donor, note *b223CarryNote) b223Sample {
 	t.Helper()
 	r := donor.High.RingQ()
+	field := donor.High.PlaintextModulus()
 	coeff := r.NewPoly()
 	pWords := [2][]int64{make([]int64, b214N), make([]int64, b214N)}
 	for i, component := range donor.Gain.Value {
 		r.INTT(component, coeff)
 		for j, elem := range coeff.Coeffs[1] {
-			pWords[i][j] = centeredPhaseWord(fieldMulMod(elem, b223Field, b214P), b214P)
+			pWords[i][j] = centeredPhaseWord(fieldMulMod(elem, field, b214P), b214P)
 			note.MaxTerm = max(note.MaxTerm, b214Abs(pWords[i][j]))
 		}
 	}
@@ -88,8 +89,9 @@ func b223ReadSample(t *testing.T, donor b223Donor, note *b223CarryNote) b223Samp
 		torus += uint64(secret) * out.Torus[i+1]
 	}
 	phase := b214Phase(donor.High, rlwe.NewDecryptor(donor.High, donor.HighSK), donor.Gain)
-	var chartError big.Int
-	chartError.Mul(&phase[0], big.NewInt(b223Field)).Sub(&chartError, big.NewInt(b214P*donor.Chart[0]))
+	var chartError, chartSignal big.Int
+	chartSignal.Mul(big.NewInt(b214P), big.NewInt(donor.Chart[0]))
+	chartError.Mul(&phase[0], new(big.Int).SetUint64(field)).Sub(&chartError, &chartSignal)
 	b220Center(&chartError, r.ModulusAtLevel[1])
 	if !chartError.IsInt64() {
 		t.Fatal("B223 exact raw chart error outside signed word")
@@ -315,10 +317,16 @@ func b223Carry(t *testing.T, donor b223Donor, note *b223CarryNote) (b223Sample, 
 	checkSignedCKKSError(t, err)
 	note.CPU[3] = mvbCPU(t) - start
 	before, after := b214Phase(lo, dec, degTwo), b214Phase(lo, dec, remainder)
+	field := int64(lo.PlaintextModulus())
+	bound := new(big.Int).Mul(big.NewInt(note.Taps[0].MaxArgument), big.NewInt(note.Taps[1].MaxArgument))
+	bound.Mul(bound, big.NewInt(b214N)).Add(bound, big.NewInt(16*note.Taps[0].MaxArgument+field*(b214Q/2)+16))
+	if !bound.IsInt64() {
+		t.Fatal("B223 dense centered-argument reference exceeds signed-word verification envelope")
+	}
 	args := make([]int64, b214N)
 	for i := range args {
 		change := centeredPhaseWord(fieldJetResidue(after[i].Int64()-before[i].Int64(), b214Q), b214Q)
-		args[i] = b214Coefficient(tapArguments[0], tapArguments[1], i) - 16*tapArguments[0][i] + b223Field*change
+		args[i] = b214Coefficient(tapArguments[0], tapArguments[1], i) - 16*tapArguments[0][i] + field*change
 	}
 	args[0] += 16
 	goal := make([]int64, b214N)

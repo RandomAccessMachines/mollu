@@ -150,7 +150,7 @@ func b223Correct(t *testing.T, d b223Donor, s b223Sample, remainder *rlwe.Cipher
 	original *rlwe.Ciphertext, valueWords []int64, note *b223WeightedNote,
 ) {
 	t.Helper()
-	note.Stage = "asterisk_low_recode"
+	note.Stage = "dense_low_recode"
 	lo, rq := d.Low, d.Low.RingQ()
 	lr := rlwe.NewDecryptor(lo, d.LowSK)
 	ev := bgv.NewEvaluator(lo, rlwe.NewMemEvaluationKeySet(d.WeightRelin))

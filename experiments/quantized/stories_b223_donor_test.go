@@ -53,6 +53,11 @@ type b223DonorNote struct {
 // the protected test to run the unrelated second head and seven readouts.
 func b223RunDonor(t *testing.T, fixturePath, qkPath string, note *b223DonorNote) b223Donor {
 	t.Helper()
+	return b223RunDonorAtField(t, fixturePath, qkPath, b223Field, note)
+}
+
+func b223RunDonorAtField(t *testing.T, fixturePath, qkPath string, field uint64, note *b223DonorNote) b223Donor {
+	t.Helper()
 	var fixture b220Fixture
 	var qk projectionIngressFixture
 	note.FixtureSHA = oddGapLoad(t, fixturePath, &fixture)
@@ -184,9 +189,9 @@ func b223RunDonor(t *testing.T, fixturePath, qkPath string, note *b223DonorNote)
 	if err, ok := new(big.Int).SetString(note.CarrierErr, 10); !ok || err.Cmp(big.NewInt(b214P/2)) >= 0 {
 		t.Fatal("B223 inherited physical monomial did not survive")
 	}
-	out.High, err = bgv.NewParameters(high, b223Field)
+	out.High, err = bgv.NewParameters(high, field)
 	checkSignedCKKSError(t, err)
-	out.Low, err = bgv.NewParameters(low, b223Field)
+	out.Low, err = bgv.NewParameters(low, field)
 	checkSignedCKKSError(t, err)
 	start = mvbCPU(t)
 	out.Gain = b220Readout(out.High, state, out.Lane.Chart, 0)
@@ -196,12 +201,12 @@ func b223RunDonor(t *testing.T, fixturePath, qkPath string, note *b223DonorNote)
 	for _, c := range out.Lane.Chart {
 		i, sign := b220Index(c.Address - address)
 		if i%b220Rank == 0 {
-			out.Chart[i/b220Rank] = sign * centeredPhaseWord(fieldJetResidue(c.Codes[0], b223Field), b223Field)
+			out.Chart[i/b220Rank] = sign * centeredPhaseWord(fieldJetResidue(c.Codes[0], field), field)
 		}
 	}
 	words := make([]int64, b214N)
 	words[0] = out.Lane.Difference
-	inverse := new(big.Int).ModInverse(big.NewInt(b223Field), out.High.RingQ().ModulusAtLevel[1])
+	inverse := new(big.Int).ModInverse(new(big.Int).SetUint64(field), out.High.RingQ().ModulusAtLevel[1])
 	out.Value = b214Issue(t, out.High, rlwe.NewEncryptor(out.High, out.HighSK), words, inverse)
 	note.Gain = terminalAttentionWireRecord(t, "actual_chart_qp", out.Gain)
 	note.Value = terminalAttentionWireRecord(t, "canonical_value_qp", out.Value)

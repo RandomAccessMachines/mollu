@@ -38,9 +38,14 @@ func b240VerifyProfiles(t *testing.T, arms []b240Arm) {
 	t.Helper()
 	for _, arm := range arms {
 		p := newColumnCodec(t, arm.Profile, 12, b236Queries).p
-		if !slices.Equal(p.Q(), arm.Q) || p.PCount() != 0 || p.N() != b237N || p.NthRoot() != 16384 ||
+		if !slices.Equal(p.Q(), arm.Q) || p.PCount() != 0 || p.N() != b237N || p.NthRoot() != 2*b237N ||
 			p.MaxLevel() != arm.Profile.hiddenDrop+arm.Profile.lastDrop {
 			t.Fatalf("frozen prime or drop geometry changed for %s: %v", arm.Profile.name, p.Q())
+		}
+		for _, q := range p.Q() {
+			if q%(4*b237N) != 1 {
+				t.Fatal("Q prime does not satisfy the requested generation-root order")
+			}
 		}
 	}
 }

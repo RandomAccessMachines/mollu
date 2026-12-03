@@ -1,0 +1,8 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b251-cold-reply", "pid": 60892, "ram_mib": 2200, "reservation_id": "28c99579-8a88-4538-a483-0d2bf20802d7", "scratch_mib": 96, "started_wall_ns": 1796337883440935000, "vram_mib": 0}
+# mollu/experiments/quantized [mollu/experiments/quantized.test]
+./two_stage_b251_cold_reply_plan_test.go:211:18: cannot use old.request.header (variable of type [32]byte) as []byte value in argument to bytes.Equal
+./two_stage_b251_cold_reply_plan_test.go:211:38: cannot use candidate.request.header (variable of type [32]byte) as []byte value in argument to bytes.Equal
+./two_stage_b251_cold_reply_plan_test.go:211:80: cannot use old.reply.original.header (variable of type [32]byte) as []byte value in argument to bytes.Equal
+./two_stage_b251_cold_reply_plan_test.go:211:107: cannot use candidate.reply.original.header (variable of type [32]byte) as []byte value in argument to bytes.Equal
+./two_stage_b251_cold_reply_plan_test.go:212:16: cannot use old.reply.packed.header (variable of type [32]byte) as []byte value in argument to bytes.Equal
+./two_stage_b251_cold_reply_plan_test.go:212:41: cannot use candidate.reply.packed.header (variable of type [32]byte) as []byte value in argument to bytes.Equal

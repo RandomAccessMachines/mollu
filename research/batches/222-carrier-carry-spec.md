@@ -31,3 +31,14 @@ input synthesis granted. Separate alternate bit planes, functional
 bootstrapping and narrower per-public-mask specializations. Finish
 with the smallest credible next mechanism. Do not expand the failed
 serial CMux into a full workload.
+
+## Frozen Lean statement
+
+`Mollu.CarrierCarry.rounded_carry_interior` uses explicit integer
+hypotheses `0 < p`, `0 < m`, `z = p*k + eta`,
+`6*|eta| ≤ p`, `2*|p*v − m*z| ≤ width*p` and
+`3*width < 2*m`. Its conclusion is `2*|v−m*k| < m`.
+The caller establishes the aggregate rounding premise by triangle
+inequality over the public terms. The conclusion places v strictly
+in the unique nearest-integer cell for k. The statement does not
+give a primitive for evaluating the carry in an encrypted circuit.

@@ -1,0 +1,136 @@
+{
+  "schema": "mollu/batch-210/launch/v1",
+  "protocol": "mollu-batch210-isolated-first-block/v1",
+  "run_uuid": "8be33bfd-f5e5-41ea-b78d-cba337cc8bc6",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "config": {
+    "protocol": "mollu-batch210-isolated-first-block/v1",
+    "mode": "campaign",
+    "order": [
+      [
+        "delayed_p15",
+        "scalar_p8"
+      ],
+      [
+        "scalar_p8",
+        "delayed_p15"
+      ],
+      [
+        "delayed_p15",
+        "scalar_p8"
+      ],
+      [
+        "scalar_p8",
+        "delayed_p15"
+      ]
+    ],
+    "packets": [
+      "warmup",
+      "holdout_b",
+      "fresh"
+    ],
+    "gomaxprocs": "2",
+    "gogc": "100",
+    "gomemlimit": "4000MiB",
+    "window_ns": 300000000000
+  },
+  "prepared": {
+    "schema": "mollu/batch-210/prepared/v1",
+    "exe": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-prepared/quantized.test",
+    "workdir": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/experiments/quantized",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-mod=readonly",
+      "-c",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-prepared/quantized.test",
+      "."
+    ],
+    "executable_sha256": "9641c86e231cae26d865e42d801daa50d5a0042159a71fbd75f640017de6e734",
+    "source": {
+      "source_revision": "510006227e2c71cd70575fa1cf04208677a7b0b4",
+      "source_dirty": false,
+      "source_tree_sha256": "eb1663940e34c2a9a90e88e2e1219adccfbe753de9356c7975fc03a1f434019e"
+    },
+    "config_sha256": "dbcec8a73d089c45f18d6c842b5e7d2fa72d2221bb3314091f28bacbccd03dbc",
+    "spec_sha256": "838146893f34b8ac7b0105a6a466c953e6b2f00e67b12984fa0d2f3634dee57d",
+    "inputs": {
+      "MOLLU_B203_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-203-consumer-rms-fixture.json",
+        "sha256": "06a0c584fce911b54dd3e1970d247ba437414e9b854933c5d1252ac46d14ce33"
+      },
+      "MOLLU_B154_B089": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-089-two-token-lut.json",
+        "sha256": "ee141d28af6e5ed90ccf189c2a3fdeb7988f32cfaa1b3eb0babe30bda4068ece"
+      },
+      "MOLLU_B170_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-170-residual-rms-fixture.json",
+        "sha256": "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
+      },
+      "MOLLU_B174_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-174-paired-first-layer-fixture.json",
+        "sha256": "c51dd11653e50e1d40f4f0ff40ce25e292dbe7edab4d639e33edbb4f8d04e137"
+      },
+      "MOLLU_B174_CHECKPOINT": {
+        "path": "/Users/leekt/workspace/prune/prune-fhe/build/session-v2/assets/stories260K.bin",
+        "sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696"
+      }
+    },
+    "data": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-four-private",
+    "issued_sha256": "aafb7d8fd5b79d28f253743e206987b4b5a864b1b24cf5d0da6040850da220c4"
+  },
+  "prepared_sha256": "f73baec2fb77d9f3b9ce332f675416cd67898a3d6d275c46ca8d40adc1b99eab",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "b123c950-0d98-44be-9802-9f0e181fd4c9",
+    "host": "leektui-MacBookPro.local",
+    "coordinator": "b210-campaign",
+    "evidence": "Herdr wP:p3 Prune acknowledged b84f99d1-efba-4f01-ab97-7d819023bf97 through 1796321490928581000; Mollu discovery and review stopped heavy work",
+    "start_wall_ns": 1796321146562091000,
+    "end_wall_ns": 1796321446562091000,
+    "coordination_end_wall_ns": 1796321490928581000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ]
+  },
+  "reservation_sha256": "0cafffe6c75588cada54dbb985fcf4f4ddf7b9c91e47bea6b1d99a7df7ac4dc1",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-prepared/quantized.test",
+    "-test.run=^TestBatch210IsolatedFirstBlock$",
+    "-test.v",
+    "-test.count=1",
+    "-test.timeout=5m"
+  ],
+  "environment": {
+    "MOLLU_B203_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-203-consumer-rms-fixture.json",
+    "MOLLU_B154_B089": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-089-two-token-lut.json",
+    "MOLLU_B170_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-170-residual-rms-fixture.json",
+    "MOLLU_B174_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/benchmarks/batch-174-paired-first-layer-fixture.json",
+    "MOLLU_B174_CHECKPOINT": "/Users/leekt/workspace/prune/prune-fhe/build/session-v2/assets/stories260K.bin",
+    "MOLLU_B210_MODE": "campaign",
+    "MOLLU_B210_ROOT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-four-private",
+    "MOLLU_B210_DRAWS": "4",
+    "MOLLU_B210_REPORT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-attempts/8be33bfd-f5e5-41ea-b78d-cba337cc8bc6/campaign.json",
+    "MOLLU_EXECUTION_UUID": "8be33bfd-f5e5-41ea-b78d-cba337cc8bc6",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b210-isolated-first-block/.check/b210-attempts/8be33bfd-f5e5-41ea-b78d-cba337cc8bc6/expected.json",
+    "PATH": "/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0kuD0S6:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin:/Users/leekt/.docker/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T",
+    "LC_ALL": "C",
+    "GOMAXPROCS": "2",
+    "GOGC": "100",
+    "GOMEMLIMIT": "4000MiB"
+  }
+}

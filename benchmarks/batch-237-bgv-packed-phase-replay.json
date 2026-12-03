@@ -1,0 +1,138 @@
+{
+  "schema": "mollu/batch-237/bgv-packed-phase-replay/v1",
+  "decision": "packing_wrap_only_width_two_passes_sampled",
+  "raw_sha256": "0b433f783ffa062a498ecb78118ecc4f869f386d9dfcc70bf3a32285e77b930f",
+  "source_revision": "4460318ffe29e03d52139f949416541029f60c11",
+  "binary_sha256": "891d5ed4dcac92b14c40228d15c1cc46c823886fb59497f1ed50eb56462cf9d9",
+  "cohorts": [
+    {
+      "name": "extrema",
+      "checked_original_off_coset_words_per_stage": 35840,
+      "predrop_nonzero_off_coset": 0,
+      "postdrop_nonzero_off_coset": 0,
+      "ordinary_drop_wraps": 0,
+      "modes": [
+        {
+          "width": 2,
+          "objects": 5,
+          "wire_bytes": 678432,
+          "selected_wraps": 0,
+          "wrong_scores": 0,
+          "passed": true,
+          "first_witness": null
+        },
+        {
+          "width": 4,
+          "objects": 3,
+          "wire_bytes": 407072,
+          "selected_wraps": 3,
+          "wrong_scores": 1536,
+          "passed": false,
+          "first_witness": {
+            "class": 2,
+            "coefficient": 241,
+            "sum": 4971304163167258,
+            "centered": -4035895091262439,
+            "wrap": 1,
+            "before_undoing_scale": [
+              102173,
+              52009
+            ],
+            "after_undoing_scale": [
+              108608,
+              29506
+            ]
+          }
+        },
+        {
+          "width": 8,
+          "objects": 2,
+          "wire_bytes": 271392,
+          "selected_wraps": 18,
+          "wrong_scores": 4096,
+          "passed": false,
+          "first_witness": {
+            "class": 0,
+            "coefficient": 144,
+            "sum": -4587723310892294,
+            "centered": 4419475943537403,
+            "wrap": -1,
+            "before_undoing_scale": [
+              44662,
+              94826
+            ],
+            "after_undoing_scale": [
+              15528,
+              94630
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "pilot",
+      "checked_original_off_coset_words_per_stage": 35840,
+      "predrop_nonzero_off_coset": 0,
+      "postdrop_nonzero_off_coset": 0,
+      "ordinary_drop_wraps": 0,
+      "modes": [
+        {
+          "width": 2,
+          "objects": 5,
+          "wire_bytes": 678432,
+          "selected_wraps": 0,
+          "wrong_scores": 0,
+          "passed": true,
+          "first_witness": null
+        },
+        {
+          "width": 4,
+          "objects": 3,
+          "wire_bytes": 407072,
+          "selected_wraps": 1,
+          "wrong_scores": 1024,
+          "passed": false,
+          "first_witness": {
+            "class": 0,
+            "coefficient": 160,
+            "sum": 5245410227061439,
+            "centered": -3761789027368258,
+            "wrap": 1,
+            "before_undoing_scale": [
+              107541,
+              57377
+            ],
+            "after_undoing_scale": [
+              20175,
+              88530
+            ]
+          }
+        },
+        {
+          "width": 8,
+          "objects": 2,
+          "wire_bytes": 271392,
+          "selected_wraps": 22,
+          "wrong_scores": 4608,
+          "passed": false,
+          "first_witness": {
+            "class": 0,
+            "coefficient": 7,
+            "sum": 4777403572012656,
+            "centered": -4229795682417041,
+            "wrap": 1,
+            "before_undoing_scale": [
+              51739,
+              1575
+            ],
+            "after_undoing_scale": [
+              51150,
+              119505
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "timing_eligible": false
+}

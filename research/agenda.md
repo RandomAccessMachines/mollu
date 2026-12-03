@@ -11,19 +11,20 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test the head-major blocked layout at the validated B145
-F25 affine profile. A cyclic head sum avoids the terminal
-mask. The trade is the full key, arithmetic and phase cost
-of block-local grade rotations earlier in the circuit.
-Use the B145 61.288 ms and paired CKKS 183.175 ms diagnostic
-comparators on the same prepared packet. This layout can
-inform another round-free value profile only if it passes.
-The original F28 approximation already fails on the full
-grid, and exact raw scalar selection remains too deep for
-the current arithmetic-only interface. An encrypted
-producer and security equivalence remain separate
-requirements for a model-level comparison.
-[B145 result](batches/145-encrypted-affine-cut.md) · [B146 obstruction](batches/146-raw-selector-depth.md) · [B147 failure](batches/147-round-free-affine-ingress.md) · [Continuation](continuation.md)
+Price and test an encrypted QK producer from the same
+encrypted projections as a composed CKKS comparison.
+Start with the finite bit-window oracle for the B153
+address and local coordinate. Include low-word carry and
+ties-to-even, the actual packing of the resulting two
+selector fields, and preparation of the one quarter-dual
+value operand. B150's trace pairing and B153's single
+value product establish the current prepared BGV cut.
+Validate the full upstream accuracy and cost before
+claiming a model-level benefit. Retain B145 as the
+strongest F25 prepared CPU control and B153 for native
+wire. Distinguish timing-eligible tests from diagnostics
+and modeled bit-packed data from measured native data.
+[B153 comparison](batches/153-encrypted-round-free-character.md) · [B089 prefix](batches/089-two-token-logit-lookup.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

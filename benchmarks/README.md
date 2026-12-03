@@ -124,3 +124,26 @@ records the exact root cardinality and ingress counterexamples.
 records all failure counts, three exact witnesses and the
 centered width at the fixed profile. [B146](../research/batches/146-raw-selector-depth.md) ·
 [B147](../research/batches/147-round-free-affine-ingress.md)
+
+## Batches 148–151
+
+[Repeated wrap masks](batch-148-blocked-affine-raw.json),
+[the initial parity error](batch-149-sheared-affine-row-parity-diagnostic-raw.json)
+and [corrected dense transport](batch-149-sheared-affine-corrected-raw.json)
+preserve the two layout failures and isolate the issuer bug.
+[Character pilot](batch-150-character-affine-pilot-raw.json),
+[balanced timing](batch-150-character-affine-campaign-raw.json)
+and [strict replay](batches-148-150-character-layout-replay.json)
+record the phase-margin gain and latency trade-off.
+[F29 exact grid](batch-151-round-free-character-grid.json)
+records the fixed-profile failure and signed range.
+[Commands](../research/batches/150-character-affine.md#reproduction)
+
+## Batches 152–153
+
+[F30 full grid](batch-152-round-free-f30-grid.json),
+[encrypted diagnostic](batch-153-round-free-character-pilot-raw.json),
+[balanced comparison](batch-153-round-free-character-campaign-raw.json)
+and [strict replay](batch-153-round-free-character-replay.json)
+bound the wider field, all-slot accuracy and native wire
+result. [Commands and scope](../research/batches/153-encrypted-round-free-character.md) · [Local verification](../research/reviews/batches-148-153-verification.md)

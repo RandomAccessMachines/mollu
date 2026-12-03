@@ -145,6 +145,22 @@ Mollu.CertifiedPrecision.refresh_total_error_le.{u_1} {I : Type u_1} [Fintype I]
       (Mollu.RefreshModel.errorBounds stages).sum i
 Mollu.CertifiedPrecision.sin_scaled_sub_self_le {m ρ : ℝ} (hm : |m| ≤ ρ) :
   |Real.sin (2 * Real.pi * m) / (2 * Real.pi) - m| ≤ 2 * Real.pi ^ 2 / 3 * ρ ^ 3
+Mollu.CharacterContraction.b150_rotation_exponent (h : Fin 4) : 5 ^ (2048 * ↑h) % 32768 = (1 + 24576 * ↑h) % 32768
+Mollu.CharacterContraction.b150_slot_orbit.{u_1} {F : Type u_1} [Field F] (ψ : F) (half_power : ψ ^ 16384 = -1) (e : ℕ)
+  (odd : Odd e) :
+  ψ ^ e ≠ 0 ∧
+    (ψ ^ (e * 24576)) ^ 2 = -1 ∧
+      ∀ (h : Fin 4), ψ ^ (e * 5 ^ (2048 * ↑h)) = Mollu.CharacterContraction.orbit (ψ ^ e) (ψ ^ (e * 24576)) h
+Mollu.CharacterContraction.quarter_turn_orthogonality.{u_1} {F : Type u_1} [Field F] (x₀ i : F) (base_nonzero : x₀ ≠ 0)
+  (quarter_turn : i ^ 2 = -1) (four_nonzero : 4 ≠ 0) (j k : Fin 4) :
+  ∑ h : Fin 4, Mollu.CharacterContraction.orbit x₀ i h ^ ↑j / Mollu.CharacterContraction.orbit x₀ i h ^ ↑k =
+    if j = k then 4 else 0
+Mollu.CharacterContraction.trace_pairing.{u_1} {F : Type u_1} [Field F] (x₀ i : F) (base_nonzero : x₀ ≠ 0)
+  (quarter_turn : i ^ 2 = -1) (four_nonzero : 4 ≠ 0) (a b : Fin 4 → F) :
+  ∑ h : Fin 4,
+      (∑ j : Fin 4, Mollu.CharacterContraction.orbit x₀ i h ^ ↑j * a j) *
+        (4⁻¹ * ∑ k : Fin 4, b k / Mollu.CharacterContraction.orbit x₀ i h ^ ↑k) =
+    ∑ j : Fin 4, a j * b j
 Mollu.CommutedRMS.norm_rowDifference_le.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [NormedField K]
   (a x rIn : I → K) (rOut : K) :
   ‖Mollu.CommutedRMS.rowDifference a x rIn rOut‖ ≤ ∑ j : I, ‖a j‖ * ‖x j‖ * ‖rOut - rIn j‖

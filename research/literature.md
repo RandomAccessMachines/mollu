@@ -748,3 +748,43 @@ the selector, leaving these distinctions material.
 [Multivariate LUTs](https://eprint.iacr.org/2024/274) ·
 [Independent-vector evaluation, v3](https://arxiv.org/html/2606.03191v3) ·
 [B146](batches/146-raw-selector-depth.md)
+
+## Batches 148–151 · Blocked layout and head trace pairing
+
+Halevi–Shoup's Eqs. 21–22 select between two
+automorphisms with a public mask for a nonnative
+dimension. B148 implements the corresponding composed
+rotations and fails at the first giant step. B149 moves
+the completed periodic coefficient image with a single
+dense layer. The weighted computation then passes, with
+three sampled terminal failures after the issuer fix.
+[Bad dimensions](https://shoup.net/papers/helib-design.pdf#page=15) ·
+[B148](batches/148-head-major-affine.md) · [B149](batches/149-sheared-affine.md)
+
+Gentry–Halevi–Peikert–Smart use field traces and dual
+bases in ring switching. Laurent polynomial transforms
+also pair positive and negative powers with a trace.
+Gentry–Lee §3.3 pairs traces across a separate cyclotomic
+coordinate for matrix products. B150 uses the existing
+monomial `X`, its actual order-four slot action and
+prepared inverse weights. It removes the dense transport
+in the same ring and retains native keyed rotations.
+The experimental contribution is its phase and workload
+trade-off. The trace identity itself is established.
+[GHPS §2.1.3–2.1.4](https://eprint.iacr.org/2012/240.pdf#page=9) ·
+[Laurent transforms §3.3](https://eprint.iacr.org/2025/957.pdf#page=17) ·
+[Gentry–Lee §3.3](https://opencryptology.org/2025/1935/versions/20260428T172000Z.pdf) ·
+[B150](batches/150-character-affine.md)
+
+There is also an established composite cyclotomic layout
+with the desired native head and grade axes. At index
+40,960, the factors of 8,192 and 5 give independent column,
+head and row rotations. HElib already supports this
+class of BGV rings. An exact CRT-slot check can place the
+same logical cut at a different splitting prime. A native
+comparison would need a separate CPU backend, split
+bases, joint security study and conversion budget.
+Defer that branch while the same-ring character path
+retains working encrypted precision.
+[HElib v2.3.0 native rotations](https://github.com/homenc/HElib/blob/v2.3.0/src/EncryptedArray.cpp#L60-L109) ·
+[Mixed-radix cyclotomics §2.3](https://opencryptology.org/2026/853/versions/20261114T033531Z.pdf#page=8)

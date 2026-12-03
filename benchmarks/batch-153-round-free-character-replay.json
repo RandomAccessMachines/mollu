@@ -1,0 +1,85 @@
+{
+  "artifact_sha256": {
+    "campaign": "9569e5d742705c05444cd5b3cc9158435fb88760738e1bfe1ea4a1598062a5ac",
+    "pilot": "cd3837bc78f8e7a8cf7a508f34799158187788a8ac5ab72e1fedc9ba20ade305"
+  },
+  "diagnostic_only": true,
+  "every_block_ahead_of_ckks": true,
+  "maximum_timed_model_error": 0.0003166373960609148,
+  "medians": {
+    "candidate": {
+      "alloc_bytes": 17845276.0,
+      "key_bytes": 15206398,
+      "online_ns": 66378500.0,
+      "prep_ns": 12975000.0,
+      "roundtrip_bytes": 2623110,
+      "wall_ns": 66176270.5
+    },
+    "head_fast_control": {
+      "alloc_bytes": 14563304.0,
+      "key_bytes": 15206526,
+      "online_ns": 61687500.0,
+      "prep_ns": 7821000.0,
+      "roundtrip_bytes": 3147732,
+      "wall_ns": 61305791.5
+    },
+    "paired_ckks": {
+      "alloc_bytes": 99927880.0,
+      "key_bytes": 20449150,
+      "online_ns": 184336500.0,
+      "prep_ns": 9468500.0,
+      "roundtrip_bytes": 3147128,
+      "wall_ns": 182393979.5
+    }
+  },
+  "paired_b145_target": false,
+  "paired_ckks_target": true,
+  "paired_median_ratios": {
+    "head_fast_control": "8280982965/7670016232",
+    "paired_ckks": "12199723907/33768097725"
+  },
+  "pilot_terminal_phases": [
+    130135,
+    120760,
+    108742,
+    101312,
+    130530,
+    101016,
+    106976,
+    118793
+  ],
+  "sampled_accuracy_gate": true,
+  "schema": "mollu/batch-153/round-free-character-replay/v1",
+  "single_residue_ingress_counterexample": {
+    "fixture_words_checked": 264,
+    "separation_f30": "58411/131072",
+    "synthetic_cases": [
+      {
+        "address": 255,
+        "local": 32,
+        "numerator_at_D8192": 16384,
+        "rounded_gap": 0,
+        "word": -1,
+        "word_mod_t": 3065085952
+      },
+      {
+        "address": 256,
+        "local": -31,
+        "numerator_at_D8192": 507904,
+        "rounded_gap": 1,
+        "word": 3065085952,
+        "word_mod_t": 3065085952
+      },
+      {
+        "address": 278,
+        "local": 22,
+        "numerator_at_D8192": 478519296,
+        "rounded_gap": 1462,
+        "word": 3138648015871,
+        "word_mod_t": 3065085952
+      }
+    ]
+  },
+  "sufficient_terminal_phase_margin": 376146548,
+  "t": 3065085953
+}

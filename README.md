@@ -70,6 +70,33 @@ equivalence remain open.
 [Native affine comparison](research/batches/145-encrypted-affine-cut.md) ·
 [Affine grid](research/batches/144-bin-local-affine-grid.md)
 
+An exact character pairing now replaces the dense masks
+in head aggregation. On four paired key blocks, the
+largest observed terminal coefficient residual fell from
+4,350,658,434 to **1,812**. In six fresh blocks the
+character path takes **66.194 ms** median online CPU
+against **61.834 ms** for the paired affine BGV control
+and **184.627 ms** for paired-complex CKKS. It leaves the
+native packet size unchanged. Lean checks the quarter-turn
+orbit and exact pairing. The headroom supports investigating
+a cheaper single-value-product continuation. The fixed F29
+profile failed one of 16,777,216 finite features before
+encrypted execution.
+[Character contraction](research/batches/150-character-affine.md) ·
+[F29 counterexample](research/batches/151-round-free-character-grid.md)
+
+The F30 follow-up computes the two affine terms before a
+single encrypted value product, removing one prepared
+ciphertext. It passes all 16,777,216 finite features and
+20 encrypted packets. On the same 32-query cut it takes
+**66.379 ms** median online CPU versus **184.337 ms** for
+paired CKKS and sends **16.65% fewer native bytes** per
+packet. Paired F25 BGV still uses less CPU. A modeled
+prime-bit codec favors CKKS. Equivalent security and the
+complete encrypted input path remain open.
+[F30 finite grid](research/batches/152-round-free-f30-grid.md) ·
+[F30 native result](research/batches/153-encrypted-round-free-character.md)
+
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first
 layer. Against the qualified 20-prime schedule, it used **11.11% less

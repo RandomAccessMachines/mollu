@@ -311,6 +311,12 @@ diff -u benchmarks/batch-145-bin-local-affine-replay.json .check/batch-145-bin-l
 python3 -m experiments.stories_raw_selector_depth > .check/batch-146-raw-selector-obstruction.json
 diff -u benchmarks/batch-146-raw-selector-obstruction.json .check/batch-146-raw-selector-obstruction.json
 python3 -m experiments.stories_bin_local_round_free_grid --verify
+python3 -m experiments.replay_character_layout > .check/batches-148-150-character-layout-replay.json
+diff -u benchmarks/batches-148-150-character-layout-replay.json .check/batches-148-150-character-layout-replay.json
+python3 -m experiments.stories_round_free_character_grid --verify
+python3 -m experiments.stories_round_free_f30_grid --verify
+python3 -m experiments.replay_character_layout --round-free > .check/batch-153-round-free-character-replay.json
+diff -u benchmarks/batch-153-round-free-character-replay.json .check/batch-153-round-free-character-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

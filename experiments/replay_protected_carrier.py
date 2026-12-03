@@ -112,7 +112,7 @@ def summarize(data, initial):
         "decoder_q_wraps": counts[2], "max_abs_decoder_argument": max_decoder,
         "max_abs_preinverse_chart_error_bound": max_chart_bound,
         "first_no_wrap_mismatch": first, "lanes": lanes,
-        "tape_bank_serialized_bytes": next(k["bytes"] for k in data["eval_keys"] if k["name"] == "qPR_binary_switch_rows"),
+        "selector_bank_serialized_bytes": next(k["bytes"] for k in data["eval_keys"] if k["name"] == "qPR_binary_switch_rows"),
         "total_serialized_evaluation_keys": sum(k["bytes"] for k in data["eval_keys"]),
         "all_nonzero_mask_serial_model": {"addresses": 256, "external_products": 256*687*RANK,
                                          "limb_transforms": 256*687*RANK*12},

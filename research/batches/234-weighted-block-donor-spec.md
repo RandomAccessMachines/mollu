@@ -12,8 +12,8 @@ the same actual rounded input. [B233](233-native-block-rotor.md) ·
 [B228](228-fused-constant-projection.md)
 
 Use the pinned B223 test overlay and add a pinned B228 test overlay
-that wraps only signed-carry and Trace key issuance with a shared
-cache. The committed donor, rotor and receiver source files remain
+that wraps signed-carry and Trace key issuance with a shared cache
+and records the already checked strand arguments. The donor, rotor and receiver source files remain
 byte-identical. Both protected arms must use the very same signed
 H32 RGSW pointer bank, nine Trace keys, receiver relin and single
 actual encrypted F13 value. Each arm derives its own rounded
@@ -45,3 +45,17 @@ two workers, GOGC 100 and GOMEMLIMIT 2500MiB. Prepare/build before
 the draw with the explicit immutable source overlays. Native calls
 may keep their inherited diagnostic counters. No confirmatory
 timing, speed ranking, end-to-end workload or security comparison.
+
+Pre-build review identified an early `t.Fatal` inside the shared
+B223 setup after both rotors have returned. B234's generated donor
+overlay intercepts only a well-formed numerical miss of the
+sequential carrier guard, records it, and skips constructing that
+arm's legacy chart. The common receiver and canonical chart
+metadata can then be returned for the peer. The separate arm
+checks retain the original guard and a malformed phase still
+aborts. The generated B228 overlay enforces the existing projected
+gain check before tensoring and the original checked pre-relin
+gate before executing the final relin in B234 subtests. This
+pre-build change preserves the verified arithmetic of passed paths
+and stops a rejected path at its first observed gate. Archived Go
+source files remain unchanged.

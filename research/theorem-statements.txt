@@ -704,6 +704,9 @@ Mollu.RotationPairCover.cover_card_bound.{u_1} {G : Type u_1} [DecidableEq G] [F
   (keys : Finset G) (covers : ∀ (r : G), ∃ a ∈ keys, ∃ b ∈ keys, a + b = r) : Fintype.card G ≤ (keys.card + 1).choose 2
 Mollu.RotationPairCover.native_4096_key_floor (keys : Finset (ZMod 4096)) (identity : 0 ∈ keys)
   (covers : ∀ (r : ZMod 4096), ∃ a ∈ keys, ∃ b ∈ keys, a + b = r) : 90 ≤ (keys.erase 0).card
+Mollu.ScaleCapacity.centered_product_capacity (q d torus units value c : ℝ) (hq : 0 < q) (hd : 0 < d) (ht : 0 < torus)
+  (hu : 0 < units) (hv : 0 < value) (hcenter : |c| ≤ q / (2 * d)) :
+  |c / (q * units / torus * value / d)| ≤ torus / (2 * units * value)
 Mollu.ScoreBasis.liftResidue_of_bounds (modulus lower residue value : ℤ) (lowerBound : lower ≤ value)
   (upperBound : value < lower + modulus) (congruent : residue % modulus = value % modulus) :
   Mollu.ScoreBasis.liftResidue modulus lower residue = value

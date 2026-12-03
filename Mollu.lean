@@ -69,3 +69,4 @@ import Mollu.LiftedScalarDepth
 import Mollu.RotationPairCover
 import Mollu.AddressCharacter
 import Mollu.SharedStochasticMask
+import Mollu.ScaleCapacity

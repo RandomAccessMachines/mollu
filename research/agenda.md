@@ -13,16 +13,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Bind a paid high-code two-pair return to the B197 three-source embedding and actual wide CKKS scale and slots. Require the B199 low-code control, B196's conditional rounding contract and B168's full comparison. |
-| Optimization | Retain B168 and delayed B177 controls. B193 closes odd depth-five gains on the tested weighted projection. Reopen lower-degree and rational fits only with a changed function space and a checked conditioning margin. |
+| Discovery | Screen a scale-compatible modular return for B201's two surviving clear gain coordinates. The direct Q4 lifts and equal-scale three-tap chart are closed. Charge exact fragment recovery, weighted arithmetic, conversion and key material before a B168 comparison. |
+| Optimization | Retain B168 and delayed B177 controls. Use B202's fixed P8 only under a separately frozen consumer contract. Require native suppression of the inactive heads and the full trained-block output on independent pairs before any throughput claim. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions and handoffs](decisions/batches-196-198.md) ·
-[B199 native discriminator](batches/199-low-code-rotation.md) ·
+[Current decisions and handoffs](decisions/batches-200-202.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

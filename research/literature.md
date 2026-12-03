@@ -91,6 +91,23 @@ that result. [Extended TFHE](https://eprint.iacr.org/2023/402) ·
 [Block-binary blind rotation](https://eprint.iacr.org/2023/958) ·
 [B199 evidence](batches/199-low-code-rotation.md)
 
+B200 separates the direct componentwise modulus
+switch from the repack-plus-Fmod approach in
+PEGASUS. Its centered-capacity argument bounds the
+consumer at the carried scale, and its fixed-scale
+lift keeps the torus wraps. B201 prices translated
+table overlaps before a proposed weighted return.
+Multi-value PBS can use other integer-linear
+readouts, and the tested one-digit ideal phase lattice
+has a distinct precision condition. B202 uses standard
+balanced factored evaluation and tests the prior
+all-head guard on disjoint actual inputs. Its
+head-zero observation motivates a separate
+consumer-contract experiment. [PEGASUS §III-D](https://eprint.iacr.org/2020/1606.pdf#page=6) ·
+[Multi-value PBS](https://doi.org/10.1007/978-3-030-12612-4_6) ·
+[CKKS polynomial depth baseline](https://eprint.iacr.org/2020/1549) ·
+[B200–202 decisions](decisions/batches-200-202.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

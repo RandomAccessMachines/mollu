@@ -1,24 +1,31 @@
-# Resume Mollu after Batch 199
+# Resume Mollu after Batch 202
 
-**Next discovery gate.** Test a high-code two-pair
-return using B197's three-source embedding. Freeze
-an explicit normalization and the actual wide CKKS
-value consumer's scale. Establish the phase equation
-on wrapped inputs and check centered capacity for
-the first gain square at that scale. Then isolate four selected
-coefficients in the presence of nonzero neighbors
-and carry the four slots into a weighted value product.
-Use B197's direct scale collapse and shifted-addition
-witness, and B199's native low-code failure, as
-controls. The protected error must fit B196's remaining
-1.70e-6 gain margin. The two-lane bank model leaves
-17,960,822 B for return, or 6,164,342 B after three
-hypothetical Q4 rows. Charge every row, automorphism
-and level before funding the full B168 roster.
-[B197 return geometry](batches/197-shared-mask-cohort.md) ·
-[B199 scale control](batches/199-low-code-rotation.md) ·
-[B196 precision](batches/196-shared-stochastic-mask.md) ·
-[B168 projection](batches/168-shared-weighted.md)
+**Next discovery gate.** Screen a modular receiver for
+B201's two clear gain coordinates. Its exact phase map
+must preserve the coarse and fine residues on an
+actually permitted modulus and stay inside the
+first rounding margin with realistic row error.
+Charge both extractions, their key family and the
+F13 weighted fold, including residual terms and
+the required released representation. B200 closes
+both direct high-code CKKS Q4 lifts even granting
+slot assembly. B201 rejects the unexpanded equal-scale
+three-function chart for heads zero and two. Keep
+the clear two-code gain and its conditional precision.
+[B200 native scale obstruction](batches/200-high-code-return.md) ·
+[B201 translated return](batches/201-weighted-return.md) ·
+[B168 paid projection](batches/168-shared-weighted.md)
+
+**Independent CKKS gate.** B202's unchanged P8 fit
+fails the prior all-head inverse check on holdout B.
+The exact head-zero clear layer still passes. A native
+consumer-specific test must prove the actual P8
+factorization and scales, measure approximate gamma
+suppression, and preserve the released first-block
+interface and all-slot energy range. Require the original
+control and a validation roster chosen without the P8 fit.
+[B202 all-head rejection](batches/202-factored-rms.md) ·
+[Current handoffs](decisions/batches-200-202.md)
 
 **Closed shapes and controls.** B197 rejects the
 B195 28-lane bank even with the favorable printed

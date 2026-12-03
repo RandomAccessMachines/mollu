@@ -14,6 +14,9 @@ from experiments.smooth_affine_gain_screen import (
 B192 = "benchmarks/batch-192-smooth-affine-gain.json"
 SOURCES = (B166, QK_FIXTURE, VALUE_FIXTURE, B192, "experiments/periodic_state_screen.py",
            "experiments/smooth_affine_gain_screen.py", "experiments/block_dither_screen.py",
+           "experiments/quantized/stories_aligned_torus_test.go",
+           "experiments/quantized/stories_module_sign_return_test.go",
+           "experiments/quantized/stories_packed_gain_slots_test.go",
            "research/batches/195-block-dither-spec.md")
 
 
@@ -92,12 +95,85 @@ def compare(gaps, rows, q):
             "directly_issued_selector_cost_unchanged": True}
 
 
+def adjacent_dither_constraints(indices, degree):
+    # A three-term block is exactly two signed adjacent equalities.
+    edges = {}
+    for slot in indices:
+        for block in range(SHORT_WEIGHT):
+            for i in (3 * block, 3 * block + 1):
+                left, right = slot - i - 1, slot - i
+                assert right == left + 1
+                sign = -1 if left < 0 and right >= 0 else 1
+                edges.setdefault(left % degree, (sign, slot, i))
+                assert edges[left % degree][0] == sign
+    return edges
+
+
+def check_reuse(indices, degree):
+    edges = adjacent_dither_constraints(indices, degree)
+    groups = [-1] * degree
+    if len(edges) == degree:
+        lengths = [degree]
+        groups = [0] * degree
+        assert list(k for k, (sign, _, _) in edges.items() if sign < 0) == [degree-1]
+    else:
+        missing = next(k for k in range(degree) if k not in edges)
+        lengths = []
+        component, count = 0, 0
+        for step in range(1, degree+1):
+            j = (missing + step) % degree
+            groups[j] = component
+            count += 1
+            if j not in edges:
+                lengths.append(count)
+                component, count = component + 1, 0
+        assert sum(lengths) == degree
+    touched = [len({groups[(j-i) % degree] for i in range(0, 3 * SHORT_WEIGHT, 3)}) for j in indices]
+    return {"positions": len(indices), "distinct_adjacent_constraints": len(edges),
+            "component_size_histogram": {n: lengths.count(n) for n in sorted(set(lengths))},
+            "full_negative_cycle": len(edges) == degree,
+            "signed_wrap_example": edges.get(degree-1), "max_component_sources_per_position": max(touched)}
+
+
+def check_shared_layout():
+    labels = []
+    for ordinal in range(128):
+        address = sum(((ordinal >> d) & 1) * 3**d for d in range(7))
+        if 16 * address + 14 >= 16384:
+            break
+        labels.append(address)
+    degree, retained = 1024, 256
+    positions = [labels[:min(len(labels), retained - first)] for first in range(0, retained, len(labels))]
+    groups = [check_reuse(indices, degree) for indices in positions]
+    assert [r["positions"] for r in groups] == [112, 112, 32]
+    # Same phase shift mod 3 gives a common partition on unwrapped
+    # coordinates. Limit the union's span so reduction introduces
+    # no repeated coefficient with a different sign.
+    cohorts = []
+    for indices in positions:
+        partition = []
+        for residue in range(3):
+            remaining = [j for j in indices if j % 3 == residue]
+            while remaining:
+                group = [j for j in remaining if j - remaining[0] <= degree - 3*SHORT_WEIGHT]
+                remaining = remaining[len(group):]
+                info = check_reuse(group, degree)
+                assert info["max_component_sources_per_position"] == SHORT_WEIGHT
+                partition.append({"positions": len(group), "range": [group[0], group[-1]],
+                                  "residue_mod_3": residue, "independent_blocks_per_position": SHORT_WEIGHT})
+        assert sum(c["positions"] for c in partition) == len(indices)
+        cohorts.append(partition)
+    return {"original_masks": groups, "sufficient_shared_cohorts": cohorts,
+            "cohort_count": sum(map(len, cohorts))}
+
+
 def main():
     f, values, profile, old = map(read, (QK_FIXTURE, VALUE_FIXTURE, B166, B192))
     gaps = gap_data([*f["pairs"], f["warmup"]], profile["phase_profile"])
     rows = [*values["pairs"], values["warmup"]]
     result = {"schema": "mollu/batch-195/block-dither/v1", "exact_phase": uniform_law_checks(),
               "tail": complete_tail(SHORT_WEIGHT, len(gaps)), "screen": compare(gaps, rows, old["protected_phase_basis"][0]),
+              "shared_coefficient_dither": check_shared_layout(),
               "source_sha256": {name: digest(name) for name in SOURCES}}
     print(json.dumps(result, indent=2, sort_keys=True))
 

@@ -82,6 +82,43 @@ These results supply no measured CPU advantage,
 concrete security assessment or end-to-end
 encrypted precision certificate.
 
+## Sharing a physical mask
+
+The original B178 short-ring masks carry 112, 112 and
+32 retained phases. For one coefficientwise dither
+array, any triple of extracted secret positions in one
+block forces equality between their signed dithers.
+These are adjacent equalities on the reduced ring,
+with a negative sign at the negacyclic wrap.
+Both 112-position masks force all 1,024 adjacent
+edges, including exactly one negative edge. Walking
+the cycle gives $u_0=-u_0$. Every coefficient dither
+is forced to zero, outside the half-grid support.
+On the 32-position mask the active graph has one
+808-coefficient component. Each retained phase
+touches one shared dither source across all its
+blocks. The independent per-block tail no longer
+applies when using the original three shared masks
+directly.
+
+A sufficient replacement is to group positions with
+the same residue modulo three and span at most 337.
+For such a group the union of the unwrapped intervals
+of 687 selected mask positions has width at most
+1,024. Reduction introduces no second representative,
+and the three-choice blocks align in the unwrapped
+array. Assign one independent draw per aligned triple.
+The 112-position masks each split into groups of
+sizes 28, 4, 24, 28, 4 and 24. The 32-position mask
+splits into two groups of 16. This gives 14
+sufficient public mask views with 229 independent
+draws per output, verified by the signed constraint
+replay. It makes no minimality claim. An actual
+batched coarse return must charge the views and the
+changed receiver layout. It is distinct from reuse
+of the original three full masks with the unchanged
+tail bound.
+
 ~~~sh
 python3 -B -m experiments.block_dither_screen |
   diff - benchmarks/batch-195-block-dither.json

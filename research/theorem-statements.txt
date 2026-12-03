@@ -420,6 +420,14 @@ Mollu.LaneProjection.projected_phase.{u_1, u_2, u_3, u_4} {R : Type u_1} {A : Ty
   project (body + mask * ∑ i : I, secret i • basis i) = project body + ∑ i : I, secret i • project (mask * basis i)
 Mollu.LaneProjection.unique_grade_index {d i r k : ℕ} (hi : i < d) (hr : r < d) (_hk : k < d)
   (selected : (i + r) % d = k) : (i = if r ≤ k then k - r else d + k - r) ∧ i + r = if r ≤ k then k else k + d
+Mollu.LiftedScalarDepth.b180_depth (c : Mollu.RawSelectorDepth.Circuit ℝ) (midpoint : ℝ) (inputs : Fin 66 → ℝ)
+  (ordered : StrictMono inputs)
+  (alternating :
+    ∀ (i : Fin 65),
+      (Polynomial.eval (inputs i.castSucc) c.polynomial - midpoint) *
+          (Polynomial.eval (inputs i.succ) c.polynomial - midpoint) <
+        0) :
+  7 ≤ c.depth
 Mollu.LinearPhaseBundle.field_divides_carrier (a d : ℤ) (p : ℕ) (u k n : ℤ) (_denominator_pos : 0 < d)
   (coprime : IsCoprime a d) (prime : Nat.Prime p) (nonzero : ¬↑p ∣ k) (read : ↑p * u * a = d * (k + ↑p * n)) :
   ↑p ∣ d ∧ d ∣ ↑p * u

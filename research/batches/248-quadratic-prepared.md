@@ -1,6 +1,6 @@
 # Batch 248 · Quadratic slots pass the clear Stories gate and miss the wire gate
 
-The quadratic-field receiver and a fully split base-field control each pass the original `5e-4` real residual gate on all 2,048 prepared Stories260K outputs. Both require 60-bit Q under the frozen one-reply phase model, compared with native B247's 55-bit CKKS prime. Each arm has nine physical ciphertext coefficient vectors and no evaluation keys. The fully split control uses a smaller plaintext field and asks for less phase headroom. Neither candidate advances to encryption. [Frozen protocol](248-quadratic-prepared-spec.md) · [Exact receipt](../../benchmarks/batch-248-quadratic-prepared.json) · [B247 native control](247-direct-prepared-ckks.md)
+The quadratic-field receiver and a fully split base-field control each pass the original `5e-4` real residual gate on all 2,048 prepared Stories260K outputs. The frozen sufficient one-reply phase check yields 60-bit Q thresholds for both, compared with native B247's 55-bit CKKS prime. Each arm has nine physical ciphertext coefficient vectors and no evaluation keys. The fully split control uses a smaller plaintext field and asks for less phase headroom. Neither candidate advances to encryption. [Frozen protocol](248-quadratic-prepared-spec.md) · [Exact receipt](../../benchmarks/batch-248-quadratic-prepared.json) · [Independent review](../reviews/batch-248-independent.md) · [B247 native control](247-direct-prepared-ckks.md)
 
 | Prepared 32-query receiver | Quadratic slots | Fully split slots |
 | --- | ---: | ---: |

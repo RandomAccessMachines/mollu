@@ -4,6 +4,18 @@ Reviewed through 2026-12-04. These are primary papers or public implementation s
 
 ## Construction and compatibility surveys
 
+B245–246 price both eigenspaces of one involution on a prepared
+BGV receiver. Geelen's trace decompositions already select
+coefficient subrings with Galois maps. B247 uses the standard
+CKKS complex embedding to pair real head products at a trusted
+readout. Smart and Vercauteren show extension-field SIMD using
+cyclotomic factors, the mechanism behind B248's degree-two
+modular comparison. The specialization, capacity witnesses and
+paid byte totals are workload-specific. [Geelen, §§3.2.1 and 4](https://eprint.iacr.org/2024/153) ·
+[CKKS](https://eprint.iacr.org/2016/421) ·
+[Smart–Vercauteren SIMD](https://eprint.iacr.org/2011/133) ·
+[Decisions](decisions/batches-244-248.md)
+
 B184's exact torus argument concerns independently translated
 linear state over a two-primary ring. The odd split-field
 control verifies a separate finite guarded chart. B186 tests

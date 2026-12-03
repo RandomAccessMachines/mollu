@@ -424,6 +424,11 @@ python3 -m experiments.replay_b239_classifier_transaction \
 python3 -m experiments.replay_b242_fresh_client --verify --require-pass
 python3 -m experiments.replay_b239_classifier_transaction \
   benchmarks/batch-243-fresh-client-transaction/2382cff9-7462-4a77-a6bc-368fbcfae2d2 --verify-summary
+python3 -m experiments.replay_b244_std_lean_chain --verify
+python3 -m experiments.stories_b245_parity_reply --verify
+python3 -m experiments.replay_b246_stories_parity_reply --verify
+python3 -m experiments.replay_b247_direct_prepared_ckks --verify --require-admission
+python3 -m experiments.stories_b248_quadratic_prepared --verify
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

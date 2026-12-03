@@ -1,17 +1,51 @@
-# Resume Mollu after Batch 241
+# Resume Mollu after Batch 248
 
-**Next experiment.** Separate immutable public parameter, model,
-layout and wire-plan construction from fresh client setup in both
-the early BGV and standard CKKS classifiers. Freeze one prospectively
-paired run measuring fresh client key issue, client encryptor and
-decryptor setup, then the first complete 512-query transaction on
-the already prepared public plan. Preserve separate per-context
-scratch, the admitted two-object replies and unchanged gates. The
-outcome decides whether higher BGV setup is an avoidable plan cost
-or a per-client penalty. B241's prepared result is eligible. Its
-setup-plus-two secondary median is 1.007881 and only four blocks
-favor early BGV. Do not replace this with a projected break-even
-claim for fresh sessions. [B241](batches/241-early-bgv-transaction.md)
+**Next experiment.** Continue the B247 prepared CKKS ciphertext
+through an evaluator-side real head reduction and the actual
+Stories260K pre-inverse RMS energy. The terminal control has four
+complex partials per feature and the trusted owner sums them.
+Require the server to perform that reduction for the successor.
+Retain the same prepared public roster and real residual gate,
+charge relinearization and every rotation or conjugation key, and
+verify the normalization statistic without intermediate release.
+The resulting layout, level and scale will define a paid boundary
+for competing schemes. Protected Q/K/V ingress and full nonlinear
+continuation remain separate. [Terminal CKKS](batches/247-direct-prepared-ckks.md) ·
+[Protected projection through normalization](batches/171-shared-rms-pair.md)
+
+**Closed classifier tests.** B243's eligible paired ratio is
+0.860726 with a fresh client key and both private codecs charged
+to every 512-query request on preloaded public plans. Every key
+block favors early BGV. Its frame saving is 434,176 B. Adding the
+one-time public plan descriptively reverses the first request.
+B244 tests three lower-wire CKKS chains at the original gate. All
+six checks fail. Its exact non-DC witness also excludes constant
+centering with the original scale and dropped-prime widths.
+[Measured fresh-client comparison](batches/243-fresh-client-transaction.md) ·
+[Smaller CKKS negative](batches/244-std-lean-chain.md)
+
+**Separate prepared release contracts.** B246 halves the prepared
+BGV reply and saves 526,084 B after charging its Galois key relative
+to the unmerged receiver. Two fresh draws preserve the exact signed
+residual fragments. The B245 prior-gain error counterexample closes
+direct reuse of that prepared precision bound on protected phases.
+B247 is the lower-wire prepared control when the trusted owner may
+decode complex partials and release their real sum. Across two fresh
+draws its paid bytes are 1,180,936 versus B246's 8,400,648 with
+keys. These are native sizes and sampled accuracy with no latency
+or security ranking. [B245](batches/245-stories-parity-reply.md) ·
+[B246](batches/246-native-stories-parity.md) ·
+[B247](batches/247-direct-prepared-ckks.md)
+
+**Closed one-prime modular transfer.** B248's selected quadratic
+and fully split codecs pass the clear finite residual gate. The
+sufficient error screen needs 60 bits for both versus the incumbent's
+55. A bounded-error corner at the incumbent prime wraps one physical
+coefficient and breaks every released real score in each codec.
+The stochastic requirement is conditional and the witness is a
+worst case. There is no new native measurement. Reopen only with
+different noise management or a costed representation with a lower
+payload forecast. [B248](batches/248-quadratic-prepared.md)
 
 **Admitted classifier alternative.** Each arm passes 36 encrypted
 batches. B240's early BGV profile sends 6,809,664 B per request and

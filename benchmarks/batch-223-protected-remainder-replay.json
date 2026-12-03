@@ -1,0 +1,63 @@
+{
+  "decision": "guarded_remainder_passes_weighted_correction_wraps",
+  "independent_key_draws": 1,
+  "timing_eligible": false,
+  "source_revision": "ef0ef3581ef277b21faedb2c13c00146235d8a02",
+  "fixture_sha256": "fdeaa34585bf427dd0b2649696499c5bf3f32486dbc7981713928162683c0198",
+  "native_remainder": {
+    "actual_address": 5769,
+    "z": 96336853160643,
+    "v": -1,
+    "carry": 0,
+    "r": 31,
+    "eta": 96336853160643,
+    "rotor_constant_argument": -8877,
+    "remainder_constant_argument": 9455122720,
+    "remainder_peak_argument": 17633749361,
+    "retained_field_coefficient_checks": 2048
+  },
+  "weighted": {
+    "expected": 58,
+    "original": 148,
+    "canonical": {
+      "argument": -273037,
+      "wrap": 0,
+      "residue": 58
+    },
+    "correction": {
+      "argument": 37933338481410,
+      "wrap": 431,
+      "residue": 37
+    },
+    "corrected_before_relin": {
+      "argument": -37933338753006,
+      "wrap": -431,
+      "residue": 111
+    },
+    "corrected_relin_executed": false,
+    "constant_term": -30918250779920,
+    "ambient_term": 68851589261330,
+    "actual_value_argument_at_zero": 1090,
+    "recode_argument_at_zero": -28365367688
+  },
+  "evaluation_key_serialized_bytes": {
+    "original_b220_union": 37838752,
+    "signed_selectors": 33751040,
+    "shared_trace": 148464,
+    "incremental": 33899504,
+    "native_union": 71738256
+  },
+  "source_model": {
+    "donor_external_products": 21984,
+    "donor_limb_transforms_in_external_products": 263808,
+    "additional_signed_external_products": 1024,
+    "additional_limb_transforms_in_signed_external_products": 10240,
+    "additional_projected_taps_galois_actions": 18,
+    "additional_limb_transforms_in_trace_and_compose_relin": 133,
+    "additional_q_tensor_products_completed": 2
+  },
+  "diagnostic_ns": {
+    "carrier": 1470535000,
+    "signed_rotor": 39407000
+  }
+}

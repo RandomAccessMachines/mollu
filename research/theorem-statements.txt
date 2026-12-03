@@ -587,6 +587,16 @@ Mollu.TangentProjection.prime_square_phase_handoff.{u_1} {A : Type u_1} [CommRin
 Mollu.Tensor.constantCoeff_eq_matmul.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {R : Type u_3} [Semiring R] {d : ℕ}
   (a : Matrix M (Fin d) R) (b : Matrix N (Fin d) R) : Mollu.Tensor.constantCoeff a b = a * b.transpose
 Mollu.Tensor.sub_mod_zero_iff {d : ℕ} (j k : Fin d) : (↑↑j - ↑↑k) % ↑d = 0 ↔ j = k
+Mollu.TorusResidue.field_decode_preserved (Q p factor m turn phase inv : ℤ) (hQ : 0 < Q)
+  (lo : -Q ≤ 2 * (p * phase - Q * (factor * m + p * turn))) (hi : 2 * (p * phase - Q * (factor * m + p * turn)) < Q)
+  (hScale : inv * -(Q * factor) ≡ 1 [ZMOD p]) :
+  inv * (p * phase - Q * Mollu.TorusResidue.nearestWord (p * phase) Q) ≡ m [ZMOD p]
+Mollu.TorusResidue.near_prime_rounding (M t unit p factor m e turn : ℤ) (hM : 0 < M) (hUnit : M = t * unit)
+  (hp : p = 1 + t * factor) (lo : -M ≤ 2 * (unit * m + p * e)) (hi : 2 * (unit * m + p * e) < M) :
+  Mollu.TorusResidue.nearestWord (p * (unit * m + e + M * turn)) M = factor * m + p * turn
+Mollu.TorusResidue.polynomial_phase_no_widening.{u_1} {ι : Type u_1} (P : MvPolynomial ι ℤ) (M d a b : ℤ)
+  (left right : ι → ℤ) (divides : d ∣ M) (same : ∀ (i : ι), left i ≡ right i [ZMOD d]) (distinct : ¬a ≡ b [ZMOD d]) :
+  ¬((MvPolynomial.eval left) P ≡ a [ZMOD M] ∧ (MvPolynomial.eval right) P ≡ b [ZMOD M])
 Mollu.TraceContinuation.contract_square_phase.{u_1, u_2} {R : Type u_1} {J : Type u_2} [CommRing R] [Fintype J]
   (body mask linear quadratic : J → R) (bias s : R) :
   bias + ∑ j : J, (linear j * body j + quadratic j * body j ^ 2) +

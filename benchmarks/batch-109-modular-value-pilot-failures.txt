@@ -1,0 +1,84 @@
+Batch 109 exploratory failures preserved before timing. Line numbers refer to the diagnostic source at each pilot. Fresh keys make the failing residue differ on replay.
+
+Q targets 49/31/31/31/31, two fields, original selector
+=== RUN   TestBatch109ModularValue
+    stories_modular_value_test.go:264: horner 2114764801 h3 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h2 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h1 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h0 stage exact
+    stories_modular_value_test.go:262: first checked stage mismatch horner 2114764801 weighted: got [591457633 1833691336] want [1157598872 1157598872]
+--- FAIL: TestBatch109ModularValue (0.11s)
+FAIL
+
+
+Q targets 49/31/31/31/31, three fields, original selector
+=== RUN   TestBatch109ModularValue
+    stories_modular_value_test.go:264: horner 2277377 h3 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h2 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h1 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h0 stage exact
+    stories_modular_value_test.go:264: horner 2277377 weighted stage exact
+    stories_modular_value_test.go:264: horner 2277377 mean stage exact
+    stories_modular_value_test.go:264: horner 2277377 mixed stage exact
+    stories_modular_value_test.go:264: horner 2424833 h3 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h2 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h1 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h0 stage exact
+    stories_modular_value_test.go:264: horner 2424833 weighted stage exact
+    stories_modular_value_test.go:264: horner 2424833 mean stage exact
+    stories_modular_value_test.go:264: horner 2424833 mixed stage exact
+    stories_modular_value_test.go:264: horner 2572289 h3 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h2 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h1 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h0 stage exact
+    stories_modular_value_test.go:264: horner 2572289 weighted stage exact
+    stories_modular_value_test.go:264: horner 2572289 mean stage exact
+    stories_modular_value_test.go:264: horner 2572289 mixed stage exact
+    stories_modular_value_test.go:419: field mismatch horner 2572289 draw 0 packet 0 slot 0: got 839220, want 1524274
+--- FAIL: TestBatch109ModularValue (0.22s)
+FAIL
+
+
+Q targets 53/30/30/30/30, two fields, original selector
+=== RUN   TestBatch109ModularValue
+    stories_modular_value_test.go:264: horner 2114764801 h3 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h2 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h1 stage exact
+    stories_modular_value_test.go:264: horner 2114764801 h0 stage exact
+    stories_modular_value_test.go:262: first checked stage mismatch horner 2114764801 weighted: got [1935704218 1085953647] want [1157598872 1157598872]
+--- FAIL: TestBatch109ModularValue (0.12s)
+FAIL
+
+
+Q targets 53/30/30/30/30, three fields, original selector
+=== RUN   TestBatch109ModularValue
+    stories_modular_value_test.go:264: horner 2277377 h3 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h2 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h1 stage exact
+    stories_modular_value_test.go:264: horner 2277377 h0 stage exact
+    stories_modular_value_test.go:264: horner 2277377 weighted stage exact
+    stories_modular_value_test.go:264: horner 2277377 mean stage exact
+    stories_modular_value_test.go:264: horner 2277377 mixed stage exact
+    stories_modular_value_test.go:264: horner 2424833 h3 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h2 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h1 stage exact
+    stories_modular_value_test.go:264: horner 2424833 h0 stage exact
+    stories_modular_value_test.go:264: horner 2424833 weighted stage exact
+    stories_modular_value_test.go:264: horner 2424833 mean stage exact
+    stories_modular_value_test.go:264: horner 2424833 mixed stage exact
+    stories_modular_value_test.go:264: horner 2572289 h3 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h2 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h1 stage exact
+    stories_modular_value_test.go:264: horner 2572289 h0 stage exact
+    stories_modular_value_test.go:264: horner 2572289 weighted stage exact
+    stories_modular_value_test.go:264: horner 2572289 mean stage exact
+    stories_modular_value_test.go:264: horner 2572289 mixed stage exact
+    stories_modular_value_test.go:264: packed 2277377 line stage exact
+    stories_modular_value_test.go:264: packed 2277377 m2 stage exact
+    stories_modular_value_test.go:264: packed 2277377 gate stage exact
+    stories_modular_value_test.go:264: packed 2277377 weighted stage exact
+    stories_modular_value_test.go:264: packed 2277377 mean stage exact
+    stories_modular_value_test.go:264: packed 2277377 mixed stage exact
+    stories_modular_value_test.go:423: field mismatch packed 2277377 draw 0 packet 0 slot 0: got 480097, want 1735474
+--- FAIL: TestBatch109ModularValue (0.28s)
+FAIL

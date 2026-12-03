@@ -11,16 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test an exact modular-integer successor for the same two-token
-attention output. The raised three-digit lookup qualifies on
-sampled ciphertexts. Its realized carries already defeat the
-real scalar degree available at Q14. Measure the range and error
-of a modular cubic and value contraction before choosing integer
-packing keys and any widening. Charge both conversions, the
-desired output layout, and any exact rounding or CRT lifts.
-Compare against the measured tuned CKKS gate and the same
-encrypted value and output contraction.
-[Raised cubic](batches/106-raised-cubic-parameters.md) · [Paid return obstruction](batches/103-paid-return-screen.md) · [Continuation](continuation.md)
+Test a first encrypted wide-integer product using a target-native
+decomposed BFV lookup. The three-field BGV continuation passes
+from freshly prepared leaves, while the shared dyadic lookup
+transport supplies only one usable field and insufficient residual
+headroom. Use the 59-bit exact-output target to test full and
+sparse public lattice-coordinate outputs under a shared rotation
+bank. Charge the added digits, error, relinearization, and layout
+before implementing the whole cubic. Keep the stock CKKS packed
+through encrypted value mixing and head folding as the comparator.
+[Decisions](decisions/batches-107-110.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

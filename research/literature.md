@@ -532,3 +532,32 @@ and expose a restricted degree obstruction on actual sampled
 carries. The tuned CKKS control realizes its previously modeled
 power schedule on genuine encrypted inputs.
 [HE Security Guidelines](https://cic.iacr.org/p/1/4/26/pdf) · [CHIMERA](https://eprint.iacr.org/2018/758) · [PEGASUS](https://eprint.iacr.org/2020/1606) · [Decisions](decisions/batches-101-106.md)
+
+## Batches 107–110 exact modular continuation
+
+CHIMERA §3.1.2 uses public functional switching after ensuring
+that TFHE messages lie at multiples of the target inverse
+plaintext modulus. It explicitly accounts for the smaller error
+tolerance of exact arithmetic. HERMES prices packing and level
+recovery. Okada, Player and Pohmann realize programmable
+bootstrapping in a BFV host. The one-field Mollu experiment
+starts from the realized *dyadic* lookup and tests the exact
+nearest-cell condition for a close odd prime. The larger
+field and fixed-scale continuation reveal limits of this route.
+Proportional modulus switching, Trace packing, public scale
+correction, and CRT exact arithmetic have established precedents.
+[CHIMERA §3.1.2](https://doi.org/10.1515/jmc-2019-0026) · [HERMES §5.1](https://eprint.iacr.org/2023/1244.pdf#page=25) · [BFV host experiment](https://eprint.iacr.org/2023/1304) · [Realized bridge](batches/108-torus-residue-bridge.md)
+
+Peikert, Zarchy and Zyskind use plaintext digit decompositions
+over an evaluation lattice to support high-precision exact BFV
+arithmetic. The August 2026 revision defines multiplication
+and key switching in §4, describes dGSW bootstrapping in §5.3,
+and gives finite-coordinate representation and dGSW phases in
+the appendices. The authors report single-operation integer
+costs at their own geometry. Mollu's follow-up studies whether
+the actual four cubic outputs allow a narrower digit program
+and one reusable ordinary rotation bank with enough margin for
+one encrypted product. Boneh and Kim give a separate large
+integer baseline via nested RNS. The measured three-field
+suffix uses ordinary BGV and shared compatible key objects.
+[dBFV and dGSW, 2026-08-14 revision](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf) · [Nested RNS](https://eprint.iacr.org/2025/346) · [Measured suffix](batches/109-modular-value.md) · [Batch decisions](decisions/batches-107-110.md)

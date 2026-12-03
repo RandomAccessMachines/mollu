@@ -237,6 +237,14 @@ python3 -m experiments.stories_odd_gap_gate \
   --verify benchmarks/batch-105-packed-odd-gap-replay.json
 python3 -m experiments.stories_raised_cubic \
   | diff - benchmarks/batch-106-raised-cubic-replay.json
+python3 -m experiments.stories_modular_attention \
+  --verify benchmarks/batch-107-modular-attention-width.json
+python3 -m experiments.stories_torus_residue_bridge --require-transport \
+  | diff - benchmarks/batch-108-torus-residue-bridge-replay.json
+python3 -m experiments.stories_modular_value replay \
+  --verify benchmarks/batch-109-modular-value-replay.json
+python3 -m experiments.stories_packed_attention \
+  --verify benchmarks/batch-110-packed-attention-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

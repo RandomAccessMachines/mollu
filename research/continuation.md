@@ -1,4 +1,61 @@
-# Resume Mollu after Batch 106
+# Resume Mollu after Batch 110
+
+The finite modular projected attention uses 59 signed bits at
+denominator `2^57` and reaches `4.622e-4` against the binary64
+reference on the fixed all-pair model and admitted address window.
+The existing torus phases cannot be widened by exact polynomial
+arithmetic on those phases. One prime can decode all 752 sampled
+coefficients after a real ring switch and Trace. It supplies too
+little output information and too little active error budget for
+the tested continuation. The second tested field does not qualify.
+[Finite output width](batches/107-modular-attention-width.md) · [Field transport](batches/108-torus-residue-bridge.md)
+
+The three-field packed BGV suffix with freshly prepared leaves
+returns the complete held-out feature vectors, using about
+`41.738 ms` diagnostic CPU and `3.671 MB` key payload per bank.
+Its unique key bytes are 22.22% below the three-field Horner
+control. A full CKKS cut charges the nonlinear gate, encrypted
+value product and three head rotations and takes `2.710 s`
+median diagnostic CPU on the same token roster. The field
+continuation requires an actual low-error lookup handoff and a
+valued successor before these data determine whole-workload cost.
+[Packed modular suffix](batches/109-modular-value.md) · [CKKS control](batches/110-packed-attention-control.md)
+
+**Next experiment.** On one unique decode pair, test one actual coefficient-times-gap
+product in a target-native decomposed BFV representation of
+the 59-bit fixed numerator. Use the August 2026 dBFV/dGSW
+construction as baseline. Compare a full lattice-coordinate
+output with sparse public LUT planes at bases `2^15` and
+`2^10`, using the same gap and held-out cubic rows. For radix
+`b`, use carry-lattice columns `b e_j−e_(j+1)` with top digit
+modulus `2^59/b^(d−1)`. Use an independent small exact model
+of taking representatives, multiplying and decoding, then one
+real masked product before expanding to the cubic schedule.
+The dense dGSW bank's 64-bit-per-plane geometry projects
+472.5 or 708.75 MiB for four or six planes. An ordinary shared
+bank can act independently on rational lattice coordinates,
+but needs more blind rotations and adds correlated errors.
+For the actual unshifted cubic words, narrow terminal windows
+use as few as three or four interleaved rotations. Their omitted
+fractional tails survive into multiplication. For example,
+one-plane base-`2^15` transport of the quadratic coefficient
+may omit a residual as large as `0.325` before another product.
+The independent preflight already refutes the one-plane
+noiseless product. For tokens `(5,113)`, head 0 and address −7,
+the cubic coefficient is `−2648` and the gap word is `59`.
+One plane represents each word `m` by `m(1−B/b)`. Their
+unwrapped product and per-digit integer decoding give `171448`
+instead of `−156232` at base `2^15`. A trailing guard changes
+the chosen-representative error `−2mn/b` to `−2mn/b²`, which
+has magnitude below `0.047` over the observed cubic-lane and
+gap magnitudes. Actual short ciphertext lifts may include
+lattice terms. Test those representatives, switching error and
+wrap before adopting a guarded window. Price digit-dependent
+relinearization and slot layout against the prepared CRT BGV
+suffix and Batch 110 CKKS cut.
+[Wide exact arithmetic and coordinate representation](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf#page=42) · [Decomposed GSW](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf#page=44) · [Latest decisions](decisions/batches-107-110.md)
+
+## Earlier results
 
 The exact categorical cut is the current rounding candidate.
 Against fixed mean compensation it reduces observed address RMS
@@ -19,21 +76,6 @@ samples require at least degree 37 and 33 even for separate
 lane-three decoders in the two draws. More nominal tuning of
 that scalar depth cannot remove the witnessed sign changes.
 [Priced return](batches/103-paid-return-screen.md) · [Raised-bank witness](reviews/batch-106-independent.md)
-
-**Next experiment.** Test a modular-integer attention successor
-for the same hidden token pairs. Use the passing lane encodings
-as residues modulo their native dyadic symbol moduli and count
-the actual signed-word range of the cubic, value product and
-output contraction on the full finite model. Calibrate the
-smallest gap and value quantizations under the same feature
-threshold, then charge any widening, rounding and CRT lanes.
-The resulting comparison should use actual encrypted modular
-packing or key-switching costs. A word count or a clear
-modular calculation cannot establish an FHE speedup. The
-tuned direct odd CKKS gate already passes at Q13 and costs
-2.345 seconds of diagnostic CPU per gate. Match its remaining
-encrypted value and output mapping if the alternative advances.
-[Cubic lane encoding](batches/097-interleaved-cubic-lookup.md) · [Known packing primitive](https://eprint.iacr.org/2023/1244) · [Measured CKKS control](batches/105-packed-odd-gap-gate.md)
 
 The 18-prime CKKS circuit restores both affine joins in the
 complete position-zero Stories260K first layer. Before real

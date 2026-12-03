@@ -2849,6 +2849,172 @@
       "outcome": {"class": "D", "scope": "A feasible sampled arithmetic profile for a different return mechanism."},
       "decision": "Advance only the three-digit raised profile as a numerical reference and track the actual joint security separately.",
       "next": "Test a charged representation-changing return and include the actual matched CKKS ingress and successor."
+    },
+    {
+      "id": "FHE-059",
+      "title": "Fixed-width modular two-token attention",
+      "origin": "Batch 107 tests the modular successor to the cubic LUT at the full public finite domain.",
+      "prior_art": [
+        "BFV and BGV exact arithmetic",
+        "HERMES packing",
+        "Plaintext-lattice high-precision FHE"
+      ],
+      "novelty": "A finite-workload representation and aliasing witness. Modular polynomial congruence is established algebra.",
+      "hypothesis": "The dyadic lookup coefficients may admit an efficient exact modular successor at matched projected accuracy.",
+      "construction": "Quantize each unary projected input separately, evaluate the signed cubic, include the mean, and test the complete width under every admitted head-address choice.",
+      "specification": "research/batches/107-modular-attention-width.md",
+      "manuscript": "research/batches/107-modular-attention-width.md",
+      "formal": [
+        "Mollu/TorusResidue.lean"
+      ],
+      "theorems": [
+        "Mollu.TorusResidue.polynomial_phase_no_widening"
+      ],
+      "assumptions": [
+        "ALG-49",
+        "NUM-18"
+      ],
+      "expected_correctness": "The selected 59-bit numerator reaches 4.622e-4 peak on the finite numerical model; the attained same-input modular collision excludes exact polynomial ring widening.",
+      "complexity": "The unreduced centered output needs a carrier of at least 411362315311792329.",
+      "memory": "One 786433 field exhibits actual incompatible projected features at one residue; multi-field or a different carrier is needed.",
+      "weaknesses": [
+        "Conditional address window.",
+        "Binary64 model reference.",
+        "Restricted unchanged-torus and coordinate-local decoder obstructions."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-107-modular-attention-width.json"
+      ],
+      "implementation": [
+        "experiments/stories_modular_attention.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-107-modular-attention-width.json"
+      ],
+      "review": "research/reviews/batch-107-independent.md",
+      "status": {
+        "finite_exact_width": "All finite pairs under the model",
+        "polynomial_widening": "Restricted rejection proved and instantiated",
+        "uniform_precision": "Open"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "Restricted width and residue failures tied to the actual attention model."
+      },
+      "decision": "Keep the selected integer contract and move beyond one-field or direct unchanged-word output.",
+      "next": "Test an actual target-native decomposed wide-integer product."
+    },
+    {
+      "id": "FHE-060",
+      "title": "Near-prime transport of dyadic lookup phases",
+      "origin": "Batch 108 tests a low-cost proportional transport without real scalar unwrap.",
+      "prior_art": [
+        "CHIMERA §3.1.2",
+        "HERMES ring packing",
+        "Standard LWE modulus switching",
+        "Okada–Player–Pohmann BFV host"
+      ],
+      "novelty": "Application of known transport and centered decoding, with an exact limitation on the tested dyadic output.",
+      "hypothesis": "Compatible odd primes can decode the existing d3 torus outputs and leave usable modular arithmetic.",
+      "construction": "Invert paired sample extraction, proportionally rebase to one odd limb, perform actual ring switch and Trace, and decode under a public field scale.",
+      "specification": "research/batches/108-residue-lean-targets.md",
+      "manuscript": "research/batches/108-torus-residue-bridge.md",
+      "formal": [
+        "Mollu/TorusResidue.lean"
+      ],
+      "theorems": [
+        "Mollu.TorusResidue.near_prime_rounding",
+        "Mollu.TorusResidue.field_decode_preserved"
+      ],
+      "assumptions": [
+        "ALG-49",
+        "SEC-10"
+      ],
+      "expected_correctness": "All 752 tested coefficients decode in one field, the larger field misses, and fixed-scale doubling can wrap.",
+      "complexity": "Two ring switches and 52 Galois switches per head for four constant broadcasts.",
+      "memory": "3,671,568 serialized bytes of additional bridge keys at the diagnostic geometry.",
+      "weaknesses": [
+        "One source address miss rejects the combined gate.",
+        "Single-field transport is too narrow and does not produce the prepared continuation input scales.",
+        "Related-key security remains open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-108-torus-residue-bridge-raw.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_torus_residue_bridge_test.go",
+        "experiments/stories_torus_residue_bridge.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-108-torus-residue-bridge-replay.json"
+      ],
+      "review": "research/reviews/batches-108-110-independent.md",
+      "status": {
+        "conditional_phase": "Proved",
+        "sampled_one_field_transport": "Passed transport gate",
+        "complete_handoff": "Rejected for frozen form"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "A validated single-field component and failed continuation."
+      },
+      "decision": "Retain the isolated one-field bridge. The unchanged dyadic bridge cannot qualify the full width and continuation.",
+      "next": "Issue a low-error wide representation directly, or price a genuinely compatible new odd-field encoding."
+    },
+    {
+      "id": "FHE-061",
+      "title": "Row-packed cubic continuation over shared-key CRT fields",
+      "origin": "Batches 109 and 110 compare prepared encrypted attention continuations and qualify the complete stock CKKS control.",
+      "prior_art": [
+        "BGV and BFV ring arithmetic",
+        "Paterson–Stockmeyer",
+        "CRT batching",
+        "Lattigo v6.2.0"
+      ],
+      "novelty": "Application-specific depth and bank reduction in a prepared arithmetic suffix. The underlying exact modular operations and row packing have prior art.",
+      "hypothesis": "Using two rows and a separately prepared squared gap brings the exact cubic and value product down one multiplicative level.",
+      "construction": "Evaluate low and high linear blocks together, apply the independently squared (1,gap) operands, multiply the encrypted value differences, and fold the mean and head outputs.",
+      "specification": "research/batches/109-modular-value.md",
+      "manuscript": "research/batches/109-modular-value.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "NUM-18",
+        "SEC-10"
+      ],
+      "expected_correctness": "The rebalanced three-field packed and Horner paths match exact CRT across all encrypted slots on the held-out roster.",
+      "complexity": "Four products at depth three instead of four, with a row swap, six prepared encrypted inputs per field and repeated independent field work. Packed/Horner diagnostic paired median CPU ratio 0.9580.",
+      "memory": "Packed serialized key bank 3,670,992 instead of 4,719,664 bytes. The field keys are physically shared across the applicable arithmetic contexts.",
+      "weaknesses": [
+        "The prepared cipher layouts and scales have no realized B108 handoff.",
+        "Two-field and earlier selector pilots failed.",
+        "Comparable CKKS whole-pipeline latency and security remain open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-109-modular-value-pilot-failures.txt"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_modular_value_test.go",
+        "experiments/stories_modular_value.py",
+        "experiments/quantized/stories_packed_attention_test.go",
+        "experiments/stories_packed_attention.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-109-modular-value-replay.json",
+        "benchmarks/batch-110-packed-attention-replay.json"
+      ],
+      "review": "research/reviews/batches-108-110-independent.md",
+      "status": {
+        "prepared_backend": "Sampled encrypted pass",
+        "paid_modular_composition": "Open",
+        "stock_ckks_attention": "Sampled encrypted pass and diagnostic timings"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Measured prepared-suffix savings versus exact modular Horner."
+      },
+      "decision": "Retain both executable comparators and charge the missing bridge before any whole-workload claim.",
+      "next": "Qualify one directly emitted wide modular product at actual digit and error costs."
     }
   ],
   "batches": [
@@ -2957,6 +3123,10 @@
     "103",
     "104",
     "105",
-    "106"
+    "106",
+    "107",
+    "108",
+    "109",
+    "110"
   ]
 }

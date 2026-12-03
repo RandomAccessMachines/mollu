@@ -396,6 +396,21 @@
       "scope": "Real-slot cubic return with a paid linear phase stage",
       "statement": "The return target is 32 real values in ordinary degree-32768 CKKS at Q14 and scale 2^34. The modeled partial decryption consumes one level from Q20. A phase-only polynomial on the resulting real scalar consumes at least one level per multiplicative layer and must preserve its signed torus representative to the declared tolerance.",
       "status": "The exact slot replay prices both supported linear schedules. Actual held-out carry witnesses contradict a local degree-32 phase-only repair on its stated scalar inputs. Other real encodings, auxiliary encrypted information and security-matched alternatives remain open."
+    },
+    "ALG-49": {
+      "scope": "Polynomial torus congruence and close-prime field transport",
+      "statement": "The same integer polynomial acts on phase coordinates sharing a congruence divisor of the torus word modulus. The transport has p = 1 + t*factor, uses the declared centered integer convention, and satisfies each stated half-cell condition and invertible public output scale.",
+      "status": "Lean proves the conditional congruence, nearest-cell and field-decoding statements. Local ring, Trace and centered noise are checked on the archived Go samples. The hypotheses do not imply safe continuation."
+    },
+    "NUM-18": {
+      "scope": "Finite fixed-width two-token attention and prepared arithmetic comparison",
+      "statement": "Use the pinned 512-token checkpoint, all 64 projected features, the existing cubic table, independent ten-step head address choices, and the held-out accuracy threshold. Native comparisons assume the declared prepared unary layout. The three-field ciphertext evaluation starts from the accepted integer words at the declared field scales.",
+      "status": "Exact integer width checks, binary64 finite accuracy and encrypted sampled continuation are separate evidence. Uniform error, bridge compatibility and whole-workload timing remain open."
+    },
+    "SEC-10": {
+      "scope": "Joint exposure of the modular attention arms",
+      "statement": "The source short and ring keys are related as in B106. The field transport publishes a bridge to an independent target and its Galois keys. The prepared modular suffix uses a common realized target key, relinearization and Galois rows across the CRT fields.",
+      "status": "Joint security across the torus source, bridge and three-field suffix is unproved. Conventional numeric modulus screens do not compare these transcripts to CKKS."
     }
   }
 }

@@ -75,10 +75,16 @@ CPU** than the single interleaved rotation at the same gadget
 depth. Follow-up adaptive rounding lowered address RMS by
 **14.8%** versus fixed mean compensation on four held-out key
 draws. A raised three-digit lookup meets every sampled numeric
-gate. Its actual carries defeat the priced scalar CKKS return
-at the available depth. Matched security and a cheaper
+gate in its original campaign. Its actual carries defeat the
+priced scalar CKKS return at the available depth. A three-field
+BGV continuation now returns complete projected features from
+prepared encrypted lookup and unary inputs. The realized
+torus transport supplies a single exact field, which has too
+little range and error headroom for the declared continuation.
+The tuned CKKS control completes the encrypted gate, value
+product and head fold. Matched security and a cheaper
 end-to-end alternative remain open.
-[Batches 101–106 decisions](research/decisions/batches-101-106.md) · [Continuation](research/continuation.md)
+[Batches 101–106](research/decisions/batches-101-106.md) · [Batches 107–110](research/decisions/batches-107-110.md) · [Continuation](research/continuation.md)
 
 ### Batches 014–023
 

@@ -64,3 +64,15 @@ Use the same bias roster with this signed domain and test
 the exact shifted baseline there as well. Require the
 packed coefficient phase to match direct computation
 after signed sample extraction before any extractor price.
+
+## Direct scalar field output
+
+If the high bits can be returned as a canonical scalar
+in the B184 value field, omit reciprocal character
+construction and interpolate the already selected codes
+directly on those scalar addresses. Check each old code
+exactly and keep the six-layer readout cap. Treat any
+depth floor for a raw-bit extractor as applying to that
+extractor's structural input domain and explicit bit
+outputs. An approximate gain circuit has a separate
+interface.

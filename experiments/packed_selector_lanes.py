@@ -115,12 +115,15 @@ def exact_replay():
     shifts = (y, (0, -1))
     comparisons = 0
     sample = None
+    crt_failure = None
     for bit in (0, 1):
         rows, errors = rows_for_bit(secret, bit, q, p)
         diffs = tuple(tuple(add(mul(c, r, q), scale(c, -1, q), q) for c in ct) for ct, r in zip(old, shifts, strict=True))
+        wide_rows = tuple(tuple(diagonal(c) for c in row) for row in rows)
         together, raw = external_product(tuple(join(a, b) for a, b in zip(*diffs, strict=True)),
-                                         tuple(tuple(diagonal(c) for c in row) for row in rows), q, p)
+                                         wide_rows, q, p)
         after = []
+        switched = []
         for lane, (ct, diff) in enumerate(zip(old, diffs, strict=True)):
             separate, accum = external_product(diff, rows, q, p)
             assert tuple(c[lane::2] for c in together) == separate
@@ -131,12 +134,23 @@ def exact_replay():
             current = tuple(add(c, d, q) for c, d in zip(ct, separate, strict=True))
             ideal = add(phase(ct, secret, q), scale(phase(diff, secret, q), bit, q), q)
             assert phase(current, secret, q) == add(ideal, residual, q)
+            switched.append(phase(separate, secret, q))
             after.append({"phase": phase(current, secret, q), "local_error": residual})
             comparisons += 1
         if bit:
             sample = after
+            alpha = alphas[q]
+            crt_digits = tuple(crt_pack(a, b, alpha, q) for a, b in zip(*diffs, strict=True))
+            crt_product, _ = external_product(crt_digits, wide_rows, q, p)
+            crt_phase = phase(crt_product, diagonal(secret), q)
+            projected = [project(crt_phase, a, q) for a in (alpha, scale(alpha, -1, q))]
+            assert crt_digits == ((1, 15, 14, 2), (14, 13, 9, 12))
+            assert projected == [(0, 16), (16, 10)] and switched == [(6, 14), (11, 9)]
+            crt_failure = {"crt_joined_input_differences": crt_digits, "crt_then_switch_phases": projected,
+                           "separate_same_key_switch_phases": switched}
     return {"degree_two_same_secret": secret, "q": q, "p": p, "fixed_prime_product_basis_checks": hom_checks,
             "same_bank_exact_strand_external_products": comparisons, "nonzero_bit_example": sample,
+            "reachable_crt_switch_counterexample": crt_failure,
             "q_to_p_lift_wide_then_project": q_lift, "q_to_p_lift_project_then_lift": lane_lift,
             "p_to_q_lower_wide_then_project": wide_lower, "p_to_q_lower_project_then_lower": lane_lower}
 

@@ -66,7 +66,13 @@ bits and two independently populated strands with one shared bank.
 On the bit-one update the two observed local error polynomials are
 `(16,0)` and `(0,1)` modulo 17. The full evaluated ciphertexts and
 their error terms agree with separate executions. The example also
-reproduces both failing CRT basis-change diagrams. [Exact oracle](../../experiments/packed_selector_lanes.py)
+reproduces both failing CRT basis-change diagrams. In the reviewer's
+reachable complete-switch counterexample, CRT-join the two bit-one
+shift differences as q-polynomials `(1,15,14,2)` and
+`(14,13,9,12)`. The wide native-style external product projects
+to phases `(0,16)` and `(16,10)`. Separate application of the exact
+same key gives `(6,14)` and `(11,9)`. Thus the two basis differences
+need not cancel in a full external product. [Exact oracle](../../experiments/packed_selector_lanes.py)
 
 ## Fixed workload and generous work forecast
 

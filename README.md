@@ -58,15 +58,16 @@ Every batch links its frozen claims, proofs, measurements, and independent revie
 ### Current CPU results
 
 On the prepared 32-query two-token attention projection,
-bin-local BGV takes **64.884 ms** median online CPU against
-**185.642 ms** for paired-complex CKKS. All sampled outputs
-pass under 12 BGV keys, including four paired timing blocks.
-The BGV bank and packet save 2.62 MB for the first packet.
-Recurrent BGV packet traffic is higher, and encrypted
-operand preparation and security equivalence remain open.
-An affine half-bin table now passes the finite accuracy
-screen with two issued weights in place of four.
-[Native comparison](research/decisions/batches-139-143.md) ·
+affine bin-local BGV takes **61.288 ms** median online CPU
+against **183.175 ms** for paired-complex CKKS across six
+diagnostic paired blocks. The affine arm passes every
+sampled accuracy check under 15 fresh keys, including its
+pilot and phase cohort. The native key bank and first
+packet save 5.24 MB, with 604 B more wire for each later
+packet. A modeled prime-bit codec favors CKKS on this
+workload. Encrypted preparation, later layers and security
+equivalence remain open.
+[Native affine comparison](research/batches/145-encrypted-affine-cut.md) ·
 [Affine grid](research/batches/144-bin-local-affine-grid.md)
 
 The 18-prime CKKS schedule with real projection passed sixteen

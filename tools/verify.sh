@@ -306,6 +306,11 @@ python3 -m experiments.stories_bin_local_grid --verify benchmarks/batch-138-bin-
 python3 -m experiments.replay_bin_local_native \
   | diff - benchmarks/batches-139-143-bin-local-native-replay.json
 python3 -m experiments.stories_bin_local_affine_grid --verify
+python3 -m experiments.replay_bin_local_affine --summary > .check/batch-145-bin-local-affine-replay.json
+diff -u benchmarks/batch-145-bin-local-affine-replay.json .check/batch-145-bin-local-affine-replay.json
+python3 -m experiments.stories_raw_selector_depth > .check/batch-146-raw-selector-obstruction.json
+diff -u benchmarks/batch-146-raw-selector-obstruction.json .check/batch-146-raw-selector-obstruction.json
+python3 -m experiments.stories_bin_local_round_free_grid --verify
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -1,31 +1,52 @@
-# Resume Mollu after Batch 144
+# Resume Mollu after Batch 147
 
-**Next experiment.** Implement the B144 two-term affine
-table at the B143 ciphertext basis and plaintext prime.
-Use grade `2*i+k`, 32 high rows, 16 periodic low columns
-and Q2 composed offsets 256 and 1,024. Add the Q1 4,096
-doubling to complete the high-row fold. Keep the head-fast
-signed mask. Compare every native stage and output against
-the independent half-bin oracle before a paired campaign.
-Charge the actual input and key bytes and retain B143 and
-paired-complex CKKS as measured controls. The projected
-wire delta is only 604 B per packet against CKKS plus a
-smaller bank. The native noise and throughput effect
-remain to be measured.
-[B144 finite profile](batches/144-bin-local-affine-grid.md) ·
-[B143 measured controls](decisions/batches-139-143.md)
+**Next experiment.** Test the existing F25 affine cut with
+the head index at the high end of each slot row. Use
+`q+32g+2048h` per row. Column rotations by 2,048 and
+4,096 then sum heads without crossing query or grade.
+The row exchange completes the eight-head sum. This
+removes the terminal signed selection mask and its
+broadcast. Within-head grade operations need a cyclic
+rotation local to a 2,048-slot block. At step `s`, combine
+rotations by `s` and `s−2048` at the public wrap boundary.
+Count both rotations and the public masks. Simulate the
+entire grade lookup and fold first, then test the exact
+whole encrypted cut at B145's unchanged Q/P/t. The first
+discriminating comparison is whether the removed terminal
+noise multiplier survives the earlier blocked-rotation
+cost and noise. Keep the measured affine cut as control
+and charge the changed bank. A passing small-field shape
+can then justify revisiting wider round-free precision.
+The direct composed shape has 31 Galois actions and 14
+public wrap selections. Reuse the Q2 `−2048` key for the
+Q0 head sum, with Q2 keys at `64,256,−2048`, Q1 keys at
+`32,1024` and Q0 keys at `4096` and row exchange. The
+modeled native bank is 16,779,406 B at the B145 basis.
+[B145 control](batches/145-encrypted-affine-cut.md) ·
+[F28 failure](batches/147-round-free-affine-ingress.md)
 
-The broader bottleneck is encrypted preparation. The B144
-issuer needs reliable nominal half-bin factors and a single
-rounded product of the unary difference and centered gap.
-Define the same inputs from a realistic encrypted upstream
-representation and price those operations explicitly. At
-the 32-query prepared cut B143 saves about 120.8 ms of
-online process CPU, which bounds a possible upstream
-overhead before the existing diagnostic advantage is lost.
-A smaller terminal bank and a sampled test on a prepared
-cut leave end-to-end encrypted inference and comparable
-security open.
+B145 passes 30 affine packets on 15 fresh keys. Across
+six paired blocks it uses 61.288 ms diagnostic CPU versus
+64.116 ms cubic BGV and 183.175 ms paired-complex CKKS.
+Its native bank saves 5,242,624 B against CKKS with a
+recurrent premium of 604 B per packet. A common modeled
+prime-bit codec favors CKKS. The measured prepared-cut
+CPU difference against CKKS is about 122 ms, relevant
+only as a budget for an additional upstream mechanism.
+
+B146 proves that a single unstructured exact field
+address requires depth at least nine for the designated
+high selector on the complete interval. A concrete B132
+witness rejects field division by 256 for the integer
+rounded local product. B147 puts `H` in the high selector
+and uses one encrypted value product under the proposed
+packing, but its fixed F28 full-grid profile fails 60
+features and needs a wider prime. Do not implement that
+rejected profile. Issuer-side gap rounding, exact bin
+selection, a composed encrypted producer and successor,
+and joint security remain open.
+[B146 proof and witnesses](batches/146-raw-selector-depth.md) ·
+[B147 result](batches/147-round-free-affine-ingress.md)
 
 B139 converges through the head gather and fails at the
 mask. B140 reduces the actual mask lift over 6,000-fold

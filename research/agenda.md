@@ -11,15 +11,19 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test the exact two-term half-bin lookup at the B143 native
-profile. If its stage and output checks pass, price the
-recurrent packet with only two issued weights. Then test an
-encrypted producer for the bin factors and scaled local
-product. Compare complete work against B143's 64.884 ms
-and paired CKKS's 185.642 ms for the same prepared packet.
-The upstream evaluation and security comparison remain
-separate requirements for a model-level claim.
-[B144 finite grid](batches/144-bin-local-affine-grid.md) · [Current decisions](decisions/batches-139-143.md) · [Continuation](continuation.md)
+Test the head-major blocked layout at the validated B145
+F25 affine profile. A cyclic head sum avoids the terminal
+mask. The trade is the full key, arithmetic and phase cost
+of block-local grade rotations earlier in the circuit.
+Use the B145 61.288 ms and paired CKKS 183.175 ms diagnostic
+comparators on the same prepared packet. This layout can
+inform another round-free value profile only if it passes.
+The original F28 approximation already fails on the full
+grid, and exact raw scalar selection remains too deep for
+the current arithmetic-only interface. An encrypted
+producer and security equivalence remain separate
+requirements for a model-level comparison.
+[B145 result](batches/145-encrypted-affine-cut.md) · [B146 obstruction](batches/146-raw-selector-depth.md) · [B147 failure](batches/147-round-free-affine-ingress.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

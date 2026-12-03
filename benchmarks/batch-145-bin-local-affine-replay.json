@@ -1,0 +1,132 @@
+{
+  "campaign": {
+    "artifact_sha256": "6cc1d47bb4c272c4b9094e039ca63eb16acdfc52e34b5808748f765f6ba2085e",
+    "output_gate": true
+  },
+  "pilot": {
+    "artifact_sha256": "3472ee49070bc6bc8cb6e9c28eefc40b107b6affaee80d2de6c9b610e911787b",
+    "output_gate": true
+  },
+  "schema": "mollu/batch-145/bin-local-affine-replay/v1",
+  "summary": {
+    "affine_terminal_phase_residual_peak_extra_cohort": 4658307149,
+    "affine_versus": {
+      "composed_bgv": {
+        "every_block_faster": true,
+        "median_paired_ratio": "1322696851/1389963968",
+        "paired_cpu_ratios": [
+          "20323/21344",
+          "60822/64351",
+          "60767/64200",
+          "30967/32561",
+          "61606/63653",
+          "20569/21288"
+        ]
+      },
+      "paired_complex": {
+        "every_block_faster": true,
+        "median_paired_ratio": "2783252491/8363466188",
+        "paired_cpu_ratios": [
+          "60969/182812",
+          "60822/183533",
+          "60767/182996",
+          "61934/182303",
+          "30803/91677",
+          "20569/62472"
+        ]
+      }
+    },
+    "diagnostic_only": true,
+    "key_draws_in_campaign": {
+      "affine_bgv": 6,
+      "affine_phase_only": 8,
+      "composed_bgv": 6,
+      "paired_complex": 6
+    },
+    "last_packet_count_below_ckks_native_wire": 8679,
+    "native_serialization": {
+      "affine_bgv": {
+        "bank_and_first_packet_bytes": 18354258,
+        "bank_bytes": 15206526,
+        "recurrent_bytes": 3147732,
+        "reply_bytes": 262462,
+        "request_bytes": 2885270
+      },
+      "composed_bgv": {
+        "bank_and_first_packet_bytes": 20976598,
+        "bank_bytes": 16779622,
+        "recurrent_bytes": 4196976,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514
+      },
+      "paired_complex": {
+        "bank_and_first_packet_bytes": 23596278,
+        "bank_bytes": 20449150,
+        "recurrent_bytes": 3147128,
+        "reply_bytes": 262462,
+        "request_bytes": 2884666
+      }
+    },
+    "order": [
+      [
+        "affine_bgv",
+        "composed_bgv",
+        "paired_complex"
+      ],
+      [
+        "composed_bgv",
+        "paired_complex",
+        "affine_bgv"
+      ],
+      [
+        "paired_complex",
+        "affine_bgv",
+        "composed_bgv"
+      ],
+      [
+        "affine_bgv",
+        "paired_complex",
+        "composed_bgv"
+      ],
+      [
+        "paired_complex",
+        "composed_bgv",
+        "affine_bgv"
+      ],
+      [
+        "composed_bgv",
+        "affine_bgv",
+        "paired_complex"
+      ]
+    ],
+    "packet_medians": {
+      "affine_bgv": {
+        "alloc_bytes": 16596948.0,
+        "key_ns": 27957500.0,
+        "online_ns": 61287500.0,
+        "prep_ns": 7790000.0,
+        "wall_ns": 61005146.0
+      },
+      "composed_bgv": {
+        "alloc_bytes": 16862024.0,
+        "key_ns": 28816000.0,
+        "online_ns": 64116000.0,
+        "prep_ns": 10841000.0,
+        "wall_ns": 63828479.0
+      },
+      "paired_complex": {
+        "alloc_bytes": 102225120.0,
+        "key_ns": 37673000.0,
+        "online_ns": 183175000.0,
+        "prep_ns": 9996500.0,
+        "wall_ns": 181283479.5
+      }
+    },
+    "packet_peak_errors": {
+      "affine_bgv": 0.0003201810784573267,
+      "composed_bgv": 0.0003124895878987219,
+      "paired_complex": 0.0002987404210378318
+    },
+    "practical_sampled_cpu_gate": true
+  }
+}

@@ -1,6 +1,6 @@
 # Literature and novelty registry
 
-Reviewed through 2026-12-02. These are primary papers or public implementation sources. ePrint identifiers refer to the linked revisions. Reported performance from those papers is external evidence.
+Reviewed through 2026-12-03. These are primary papers or public implementation sources. ePrint identifiers refer to the linked revisions. Reported performance from those papers is external evidence.
 
 ## Construction and compatibility surveys
 
@@ -696,7 +696,7 @@ in this case. The trade is a paired terminal representation
 and an unresolved price for a different nonlinear successor.
 [Kim–Song](https://eprint.iacr.org/2018/952) · [DuetFHE §II-B](https://arxiv.org/html/2611.29350v1#S2.SS2) · [Batches 134–137](decisions/batches-134-137.md)
 
-## Batches 139–144 · Native mask, rotation composition and affine bins
+## Batches 139–147 · Affine bins and public-scale selection
 
 Halevi–Shoup give masked packed rotations and sums in
 HElib, and §§4.5 and 6.3 of their later paper give the
@@ -722,3 +722,29 @@ finite model fidelity and centered width.
 [Encrypted integer activations](https://eprint.iacr.org/2023/257.pdf#page=5) ·
 [Word-wise tables](https://globals.ieice.org/en_transactions/fundamentals/10.1587/transfun.2023EAP1114/_f) ·
 [Affine grid](batches/144-bin-local-affine-grid.md)
+
+B145 realizes the scoped affine layout natively with
+scaled exact BGV arithmetic. CryptoNets already uses
+fixed-point integer scaling for encrypted inference.
+B147 tests whether assigning different fixed-point scales
+to the two local coefficients removes the private rounded
+product. That fixed profile misses the original accuracy
+contract. This outcome concerns the selected precision.
+[CryptoNets, §3.2](https://proceedings.mlr.press/v48/gilad-bachrach16.html) ·
+[B145](batches/145-encrypted-affine-cut.md) ·
+[B147](batches/147-round-free-affine-ingress.md)
+
+Cheon, Choe and Park's public table evaluator uses
+homomorphic comparisons and a baby-step/giant-step
+factorization. Chung, Kim, Kim and Lee instead encode the
+query in a higher-dimensional code before multivariate
+interpolation. Cheon, Jang, Kang and Rhee relax the
+one-hot requirement entirely by changing the query
+evaluation basis and precomputing the table's change of
+basis. B146's exact univariate obstruction has premises
+that exclude nonlinear query coordinates and refer to
+the selector, leaving these distinctions material.
+[Tree-based lookup, §§II–III](https://eprint.iacr.org/2024/087.pdf#page=7) ·
+[Multivariate LUTs](https://eprint.iacr.org/2024/274) ·
+[Independent-vector evaluation, v3](https://arxiv.org/html/2606.03191v3) ·
+[B146](batches/146-raw-selector-depth.md)

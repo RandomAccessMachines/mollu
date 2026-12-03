@@ -107,3 +107,20 @@ needs only the archived integer data. [Construction and commands](../research/ba
 - [Wide-switch direct](batch-141-bin-local-switch-direct-raw.json) and [composed](batch-141-bin-local-switch-composed-raw.json) establish the one-key stage checks and actual key footprints. [B142 fresh paired draws](batch-142-bin-local-paired-raw.json) retain both accuracy failures.
 - [B143 guarded broadcast](batch-143-bin-local-broadcast-raw.json) records four qualified diagnostic pairs plus eight independent BGV phase draws. [Replay](batches-139-143-bin-local-native-replay.json) audits key caps, stage digests, paired data and the exact packet-count wire crossing.
 - [B144 finite affine scan](batch-144-bin-local-affine-grid.json) verifies the full nominal grid at the same field with two weights. [Decision and reproduction](../research/decisions/batches-139-143.md) · [Next affine profile](../research/batches/144-bin-local-affine-grid.md) · [Local verification](../research/reviews/batches-139-144-verification.md)
+
+## Batch 145
+
+[Encrypted pilot](batch-145-bin-local-affine-pilot-raw.json),
+[balanced campaign](batch-145-bin-local-affine-campaign-raw.json)
+and [replay](batch-145-bin-local-affine-replay.json) record
+the native affine outcome against cubic BGV and paired-complex
+CKKS at the prepared 32-query cut. [Specification, decision and commands](../research/batches/145-encrypted-affine-cut.md) · [Local verification](../research/reviews/batches-145-147-verification.md)
+
+## Batches 146–147
+
+[Raw-selector obstruction](batch-146-raw-selector-obstruction.json)
+records the exact root cardinality and ingress counterexamples.
+[Round-free F28 grid](batch-147-bin-local-round-free-grid.json)
+records all failure counts, three exact witnesses and the
+centered width at the fixed profile. [B146](../research/batches/146-raw-selector-depth.md) ·
+[B147](../research/batches/147-round-free-affine-ingress.md)

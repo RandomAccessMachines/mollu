@@ -569,6 +569,16 @@ Mollu.RNSPlanning.step_covers.{u_1} {I : Type u_1} [Fintype I] (incoming : List 
         incoming))
     (List.flatMap (fun (entry : Mollu.RNSPlanning.Incoming I) => Mollu.RNSPlanning.extend entry.exactChoices entry.edge)
       incoming)
+Mollu.RawSelectorDepth.Circuit.b144_high_selector_depth [Fact (Nat.Prime 95813633)]
+  (c : Mollu.RawSelectorDepth.Circuit (ZMod 95813633))
+  (selector : ∀ (a : ℕ), 111 ≤ a → a ≤ 402 → Polynomial.eval (↑a) c.polynomial = if 112 ≤ a ∧ a ≤ 127 then 1 else 0) :
+  9 ≤ c.depth
+Mollu.RawSelectorDepth.Circuit.depth_ge_nine_of_roots.{u_1} {F : Type u_1} [Field F]
+  (c : Mollu.RawSelectorDepth.Circuit F) (roots : Finset F) (card : 256 < roots.card)
+  (vanishes : ∀ x ∈ roots, Polynomial.eval x c.polynomial = 0) (witness : F)
+  (nonzero : Polynomial.eval witness c.polynomial ≠ 0) : 9 ≤ c.depth
+Mollu.RawSelectorDepth.Circuit.natDegree_polynomial_le.{u_1} {R : Type u_1} [Semiring R]
+  (c : Mollu.RawSelectorDepth.Circuit R) : c.polynomial.natDegree ≤ 2 ^ c.depth
 Mollu.ReciprocalCRT.carry_of_guarded_interval (scale D size k r A Z : ℤ) (scale_pos : 0 < scale)
   (denominator_pos : 0 < D) (_size_nonnegative : 0 ≤ size) (residue_nonnegative : 0 ≤ r) (guard : r + size ≤ scale)
   (split : A = scale * k + r) (lower : D * A ≤ scale * Z) (upper : scale * Z < D * (A + size)) : Z / D = k

@@ -303,7 +303,7 @@ def audit(attempt, summarize=None):
     check_results(attempt, report, manifest, obs)
     if summarize is None:
         from experiments.replay_b210_isolated_first_block import summarize
-    details = summarize(report)
+    details = summarize(report, attempt / "records")
     eligible = obs["exit"]["code"] == 0 and interference == 0
     return {**details, "run_uuid": run_id, "eligible": eligible, "observer_checks": obs["checks"],
             "maximum_gap_ns": gap, "launch_to_exit_ns": duration, "interfering_observations": interference,

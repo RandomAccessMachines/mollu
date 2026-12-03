@@ -1,0 +1,140 @@
+{
+  "decision": "reject_degree_scaled_independent_address_packing_as_arithmetic_improvement",
+  "input_sha256": {
+    "batch-168-shared-weighted-replay.json": "a9b12ebfd3923aa5963f1aba2024fb343d517a2b514b19cbe2f8f08e02ba9f22",
+    "batch-220-protected-carrier-native.json": "eb7c90633df08497daec0c83b8b10e334b8c1ca480ee6461afc865d5df8d8174",
+    "batch-227-native-direct-carry-raw.json": "c5d8a173ba266b1fa9b1c5b1f21d9109f9ba4dd44cf0229085d14c2c3da1f363"
+  },
+  "native_execution": false,
+  "schema": "mollu/batch-229/packed-selector/v1",
+  "toy_ring": {
+    "degree_two_same_secret": [
+      0,
+      1
+    ],
+    "fixed_prime_product_basis_checks": 64,
+    "nonzero_bit_example": [
+      {
+        "local_error": [
+          16,
+          0
+        ],
+        "phase": [
+          1,
+          12
+        ]
+      },
+      {
+        "local_error": [
+          0,
+          1
+        ],
+        "phase": [
+          10,
+          2
+        ]
+      }
+    ],
+    "p": 41,
+    "p_to_q_lower_project_then_lower": [
+      8,
+      8
+    ],
+    "p_to_q_lower_wide_then_project": [
+      2,
+      2
+    ],
+    "q": 17,
+    "q_to_p_lift_project_then_lift": [
+      3,
+      3
+    ],
+    "q_to_p_lift_wide_then_project": [
+      12,
+      12
+    ],
+    "reachable_crt_switch_counterexample": {
+      "crt_joined_input_differences": [
+        [
+          1,
+          15,
+          14,
+          2
+        ],
+        [
+          14,
+          13,
+          9,
+          12
+        ]
+      ],
+      "crt_then_switch_phases": [
+        [
+          0,
+          16
+        ],
+        [
+          16,
+          10
+        ]
+      ],
+      "separate_same_key_switch_phases": [
+        [
+          6,
+          14
+        ],
+        [
+          11,
+          9
+        ]
+      ]
+    },
+    "same_bank_exact_strand_external_products": 4
+  },
+  "workload_model": {
+    "addresses": 256,
+    "b168_full_projection_measured_control": {
+      "ct_products": 16,
+      "diagnostic_cpu_median_ns": 206968000,
+      "rescales": 15,
+      "serialized_bank_bytes": 64493158
+    },
+    "crt_lanes_per_degree_512_strand": {
+      "carry_qp": 128,
+      "gain_qpr": 64
+    },
+    "crt_lanes_per_unsplit_logical_state": {
+      "carry_qp": 32,
+      "gain_qpr": 2
+    },
+    "degree_512_external_products": {
+      "carry": 1048576,
+      "gain": 5627904
+    },
+    "degree_coefficient_visits": {
+      "carry": 536870912,
+      "gain": 2881486848,
+      "independent": 3418357760,
+      "packed": 3418357760
+    },
+    "degree_wide_bank_coefficient_bytes_before_headers": {
+      "carry": 4294967296,
+      "gain": 2161115136
+    },
+    "difference_over_b168_bytes": 7245098,
+    "existing_single_serialized_bank_bytes": 71738256,
+    "independent_heads": 8,
+    "modeled_transformed_limb_coefficient_visits": 39946551296,
+    "native_prime_root_caps": {
+      "p": 65536,
+      "q": 131072,
+      "r": 32768
+    },
+    "optimistic_carries_per_address": 1,
+    "optimistic_wide_calls_by_packing_corresponding_strands": {
+      "carry": 8192,
+      "gain": 87936
+    },
+    "queries": 32
+  }
+}

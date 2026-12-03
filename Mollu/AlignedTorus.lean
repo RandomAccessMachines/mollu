@@ -2,7 +2,9 @@ import Mollu.ProgressionPacking
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -87,5 +89,57 @@ theorem fuse_trace4 {R I : Type*} [Semiring R] [Fintype I] (g h : R →+* R)
       (∑ j, a j * x j) + g (∑ j, b j * x j) +
         h ((∑ j, c j * x j) + g (∑ j, d j * x j)) := by
   simp only [map_add, map_sum, map_mul, ha, hb, hc, hd, mul_add, Finset.sum_add_distrib, add_assoc]
+
+/-- The lifted phase of a centered two-component ciphertext has a bounded carry. -/
+theorem centered_raise_carry (q w z r k : ℤ) (hq : 0 < q) (hw : 0 ≤ w)
+    (phase : z = r + q * k)
+    (liftBound : 2 * |z| ≤ (w + 1) * (q - 1)) (residueBound : 2 * |r| ≤ q - 1) :
+    2 * |k| ≤ w + 1 := by
+  have gap : q * k = z - r := by omega
+  have bound : 2 * |z - r| ≤ (w + 2) * (q - 1) := calc
+    _ ≤ 2 * |z| + 2 * |r| := by have triangle := abs_sub z r; omega
+    _ ≤ (w + 1) * (q - 1) + (q - 1) := add_le_add liftBound residueBound
+    _ = _ := by ring
+  have strict : (2 * |k|) * q < (w + 2) * q := calc
+    _ = 2 * |q * k| := by rw [abs_mul, abs_of_pos hq]; ring
+    _ = 2 * |z - r| := by rw [gap]
+    _ ≤ (w + 2) * (q - 1) := bound
+    _ < _ := mul_lt_mul_of_pos_left (by omega) (by omega)
+  have hi := lt_of_mul_lt_mul_right strict (le_of_lt hq)
+  omega
+
+/-- The second modulus reads the carry via the inverse of the base prime. -/
+theorem carry_second_limb (q p z r k i : ℤ) (phase : z = r + q * k)
+    (inverse : i * q ≡ 1 [ZMOD p]) : i * (z - r) ≡ k [ZMOD p] := calc
+  _ = (i * q) * k := by rw [phase]; ring
+  _ ≡ 1 * k [ZMOD p] := inverse.mul_right k
+  _ = k := one_mul k
+
+/-- The fixed-row three-residue combination has trivial kernel at the probe. -/
+theorem projected_three_sum_kernel {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
+    (a : V →ₗ[F] V) (v : V) (scale : F) (cycle : ((a : V → V)^[16]) v = scale • v)
+    (nontrivial : scale ^ 3 ≠ 1) (kernel : v + a v + a (a v) = 0) : v = 0 := by
+  have advance := congrArg (fun z => a z) kernel
+  simp only [map_add, map_zero] at advance
+  have h3 : a (a (a v)) = v := by
+    calc
+      _ = (a v + a (a v) + a (a (a v))) - (a v + a (a v)) := by abel
+      _ = (v + a v + a (a v)) - (a v + a (a v)) := by rw [advance, kernel]
+      _ = v := by abel
+  have period : ((a : V → V)^[3]) v = v := by
+    rw [show (3 : ℕ) = 1 + (1 + 1) by decide]
+    simp only [Function.iterate_add_apply, Function.iterate_one]
+    exact h3
+  have rotation : ((a : V → V)^[16]) v = a v := by
+    rw [show (16 : ℕ) = 1 + (3 + (3 + (3 + (3 + 3)))) by decide]
+    simp only [Function.iterate_add_apply, Function.iterate_one, period]
+  have scalar : a v = scale • v := rotation.symm.trans cycle
+  have cube : (scale ^ 3) • v = v := by
+    calc
+      _ = a (a (a v)) := by
+        simp only [scalar, map_smul, smul_smul, pow_succ, pow_zero, one_mul]
+      _ = v := h3
+  have residue : (scale ^ 3 - 1) • v = 0 := by simp [sub_smul, cube]
+  exact (smul_eq_zero.mp residue).resolve_left (sub_ne_zero.mpr nontrivial)
 
 end Mollu.AlignedTorus

@@ -116,6 +116,15 @@ security remain open.
 [Aligned gain decision](research/decisions/batches-158-163.md) ·
 [Reproduction](research/batches/158-163-reproduction.md)
 
+The fused BGV dot now reaches 256 correct protected real phases.
+Moving coefficient selection into the sparse return reduces the
+short-profile transport from **178.43 ms to 144.82 ms** in
+independent diagnostic runs. The shorter transport still uses
+**150.22 MB** of serialized keys before gain and value evaluation.
+The deep key model and missing encrypted tail gate further work.
+[Projected return](research/batches/166-projected-return.md) ·
+[Independent review](research/reviews/batches-165-166-independent.md)
+
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first
 layer. Against the qualified 20-prime schedule, it used **11.11% less

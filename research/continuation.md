@@ -1,29 +1,36 @@
-# Resume Mollu after Batch 164
+# Resume Mollu after Batch 167
 
-**Next experiment.** Keep the fused aligned RLWE base limb
-and test one protected coefficient-to-slot conversion followed
-by a periodic sine on its 256 selected coefficients. Start
-with exact centered carry diagnostics after modulus raise.
-The dense ternary secret can permit carry magnitudes in the
-thousands. The accurate modular phase alone gives insufficient
-evidence for a small EvalMod interval. Charge sparse
-encapsulation if needed, including the switch and key exposure.
-The two coefficient halves hold 160 and 96 selected positions.
-The public shifted placement in the independent review can
-combine them before the nonlinear stage after the slot permutation
-is validated. Price the masks, rotation and any extra rescale.
+**Optimization.** B167 kept the actual per-head `P47` and used
+one less level for the complete encrypted projection. It saved
+21.15% of serialized keys and lost 9.03% paired diagnostic CPU
+because two stock polynomial calls increased product and rescale
+counts. Retain the ordinary schedule for latency. Try explicit
+shared baby and giant powers on `L31 + T32*H15`, with equal
+usable output level and full costs. Through the Prune integration
+handoff, use the actual `attention_mixed` output and compare
+encrypted residual and RMS variance, inverse and normalized
+output. Hold the same successor budget across all contenders.
+[B167 results](batches/167-weighted-value.md) ·
+[Prune interface handoff](handoffs/collaborative-launch.md)
 
-Gate the stage on the actual weighted projected feature budget
-and actual elapsed cost before implementing the whole gain and
-value tail. The composed CKKS control is 241.8895 ms diagnostic
-CPU. A suffix costing 165.16 ms with the measured 14.7945 ms
-fused ingress would leave about 62 ms for the bridge and its
-overheads. This is a planning threshold under the stated
-suffix cost. Price all conversions and the new key bank in any
-eventual deployment comparison. Keep unselected coefficients
-protected and verify the final layout before releasing results.
-[Decision](decisions/batches-158-163.md) ·
-[Independent review](reviews/batches-158-163-independent.md) ·
+**Discovery.** The BGV bridge reaches 256 correct protected real phases.
+Projecting the sparse return into a smaller plaintext support
+reduced its diagnostic short transport to 144.821 ms from
+178.4285 ms. The keys still total 150.22 MB before the periodic
+function and value tail. Higher levels in its charged one-P
+model make the Galois bank alone 2.60 GB. Advance a distinct
+hybrid schedule only after a storage and security-basis screen.
+A single-row alternative can move coefficient selection into
+a weighted trace of order 16 at q alone. Independent review
+found that the low support can be lost in centered lifting,
+even for a zero modular phase. A four-row post-lift projection
+is a concrete correction. Even its fused-mask deep screen
+misses the current serialized bank with expanded rows and
+the tested gain. Change the storage or function representation
+before allocating a full deep comparison.
+[Deep cost and carry screen](../benchmarks/batch-166-projected-trace-storage-screen.json)
+[Decision](decisions/batches-165-166.md) ·
+[Independent review](reviews/batches-165-166-independent.md) ·
 [CKKS control](batches/154-encrypted-projection-control.md)
 
 Equal F13 fits the F30 field and fails nine model features. F14

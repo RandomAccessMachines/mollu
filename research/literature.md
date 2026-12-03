@@ -31,6 +31,19 @@ functional CKKS bootstrapping and its Fourier-extension variant.
 [Fourier extension](https://eprint.iacr.org/2026/367) ·
 [B158–163 decision](decisions/batches-158-163.md)
 
+Splitting the sparse secret over `X^16` and combining error-bearing
+rows gives the B166 selection map into `X^4` without changing the
+encrypted ring degree. Field Switching's target-linear trace and
+HERMES's module packing are relevant algebraic baselines. The
+restricted CoeffToSlots literature treats genuinely supported
+plaintexts. B166 obtains that support by a paid return. Keep the
+fixed-row rank result within its required complete polynomial map.
+[Field Switching](https://eprint.iacr.org/2012/240) ·
+[HERMES](https://eprint.iacr.org/2023/1244) ·
+[PaCo](https://doi.org/10.1007/978-981-95-5122-4_2) ·
+[Sparse transforms](https://eprint.iacr.org/2026/1023) ·
+[B166](batches/166-projected-return.md)
+
 FPTQuant gives the directly overlapping pre-RoPE query/key and value/output transforms for quantization. The Prune FHE fixture applies the same compatibility question to encrypted arithmetic. Real-slot and mixed-radix work provide representation baselines for future matched experiments. [FPTQuant](https://proceedings.mlr.press/v306/van-breugel26a.html) · [Native CI refresh](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) · [Mixed-radix bootstrapping](https://opencryptology.org/2026/853)
 
 ## Scheme baselines

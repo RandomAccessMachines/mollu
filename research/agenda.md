@@ -9,18 +9,20 @@ paired ratio of 0.450. The equal-width sampled control is a tie
 on wire and shows no clear total time advantage.
 [Batches 042–044 decisions](decisions/batches-042-044.md)
 
-## Highest-value discriminating experiment
+## Active coordinated work
 
-Try a packed periodic phasor directly from the fused aligned
-base limb. The scalar PBS already loses on precision and CPU.
-Measure the actual carries and the cost of getting one masked
-real batch into the periodic function. Compare against the
-composed CKKS path starting from separate encrypted projections.
-Preserve B145 as the prepared CPU control and B153 as the
-prepared wire control. A matched model successor, uniform
-precision and joint evaluation-key security remain open.
-[B154 control](batches/154-encrypted-projection-control.md) ·
-[B158–163 decision](decisions/batches-158-163.md) · [Continuation](continuation.md)
+| Track | Current question and decision gate |
+| --- | --- |
+| Discovery | Find a periodic gain or key representation that avoids the deep expanded bank while retaining encrypted projection ingress. The factored trace with a four-row post-lift correction fails the current storage screen. Require an exact phase check and charge the gain, value product, and next consumer before any full-ring allocation. |
+| Optimization | Can a shared native power schedule retain B167's smaller CKKS bank without the stock split's extra products and latency? Compare against the complete composed B154 control. |
+| Verification | Keep exact projection, parameter exposure, staged numerical error, and independent evidence checks in each track before promotion. |
+| Integration | Match the Prune `attention_mixed` boundary and actual encrypted residual and normalization. Compare the ordinary reference, fitted clear model, and encrypted candidates at the same usable successor levels and layout. |
+
+Keep CKKS first-class. Preserve B145 and B153 as prepared
+controls. Generation quality and security equivalence are separate
+requirements from the current measurements. [Research operations](operations.md) ·
+[Active handoffs](handoffs/collaborative-launch.md) ·
+[B165–166 decision](decisions/batches-165-166.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

@@ -324,6 +324,13 @@ python3 -m experiments.stories_small_gain_envelope --verify
 python3 -m experiments.replay_aligned_gain > .check/batches-158-163-aligned-gain-replay.json
 diff -u benchmarks/batches-158-163-aligned-gain-replay.json .check/batches-158-163-aligned-gain-replay.json
 python3 -m experiments.stories_rank_plateau --verify benchmarks/batch-164-rank-plateau.json
+python3 -m experiments.projected_return_oracle
+python3 -m experiments.replay_projected_slot_transport > .check/batches-165-166-slot-transport-replay.json
+diff -u benchmarks/batches-165-166-slot-transport-replay.json .check/batches-165-166-slot-transport-replay.json
+python3 -m experiments.p47_value_split > .check/batch-167-p47-value-split-exact.json
+diff -u benchmarks/batch-167-p47-value-split-exact.json .check/batch-167-p47-value-split-exact.json
+python3 -m experiments.replay_weighted_projection > .check/batch-167-weighted-projection-replay.json
+diff -u benchmarks/batch-167-weighted-projection-replay.json .check/batch-167-weighted-projection-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

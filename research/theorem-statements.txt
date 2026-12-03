@@ -21,6 +21,10 @@ Mollu.Affine.phase_rightMul_conjugated.{u_1} {R : Type u_1} [Semiring R] (s : R)
 Mollu.AffinePackingRank.independent_columns_require_coordinates.{u_1} {K : Type u_1} [Field K] (n k h : ℕ)
   (map : (Fin k → K) →ₗ[K] Fin h → K) (encoded : Fin n → Fin k → K) (column : Fin n → Fin h → K)
   (factorization : ∀ (i : Fin n), map (encoded i) = column i) (independent : LinearIndependent K column) : n ≤ k
+Mollu.AlignedTorus.carry_second_limb (q p z r k i : ℤ) (phase : z = r + q * k) (inverse : i * q ≡ 1 [ZMOD p]) :
+  i * (z - r) ≡ k [ZMOD p]
+Mollu.AlignedTorus.centered_raise_carry (q w z r k : ℤ) (hq : 0 < q) (hw : 0 ≤ w) (phase : z = r + q * k)
+  (liftBound : 2 * |z| ≤ (w + 1) * (q - 1)) (residueBound : 2 * |r| ≤ q - 1) : 2 * |k| ≤ w + 1
 Mollu.AlignedTorus.coefficient_alignment (q t k r m e u d : ℤ) (alignment : q = k * t + r)
   (lift : t * u = m + t * e + q * d) : t * (-r * u) - q * m ≡ -r * (t * e + m) [ZMOD q * t]
 Mollu.AlignedTorus.coefficient_torus_displacement (q t k r m e u d : ℤ) (E M : ℝ) (hq : 0 < q) (ht : 0 < t)
@@ -40,6 +44,9 @@ Mollu.AlignedTorus.fuse_trace4.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semirin
   (hd : ∀ (j : I), h (g (d j)) = w j) :
   ∑ j : I, w j * (x j + g (x j) + h (x j) + h (g (x j))) =
     ∑ j : I, a j * x j + g (∑ j : I, b j * x j) + h (∑ j : I, c j * x j + g (∑ j : I, d j * x j))
+Mollu.AlignedTorus.projected_three_sum_kernel.{u_1, u_2} {F : Type u_1} {V : Type u_2} [Field F] [AddCommGroup V]
+  [Module F V] (a : V →ₗ[F] V) (v : V) (scale : F) (cycle : (⇑a)^[16] v = scale • v) (nontrivial : scale ^ 3 ≠ 1)
+  (kernel : v + a v + a (a v) = 0) : v = 0
 Mollu.AlignedTorus.trace_alignment (q t k h r m e u d : ℤ) (coprime : IsCoprime t q) (alignment : q = k * t + h * r)
   (lift : t * u = h * m + t * e + q * d) : -r * u ≡ k * m - r * e [ZMOD q]
 Mollu.BGVDecode.centered_decode_exact_iff (q t m e : ℤ) (coprime : IsCoprime t q) :

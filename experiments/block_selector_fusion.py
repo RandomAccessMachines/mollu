@@ -133,6 +133,23 @@ def sequential(bits, keys):
     return current, locals_
 
 
+def combined_full_width_raw(keys):
+    """Premix the existing embedded key rows at the full logical degree."""
+    zero = (0,)*N
+    digits = tuple(centered(interleave(parts), ACTIVE) for parts in zip(*INPUT, strict=True))
+    output = []
+    for component in range(2):
+        signal = (0,)*(N*RANK)
+        for k, digit in enumerate(digits):
+            mixed_row = (0,)*(N*RANK)
+            for exponent, (rows, _) in zip(SHIFTS, keys, strict=True):
+                embedded = interleave((rows[k][component], zero))
+                mixed_row = coefficients(mixed_row, coefficients(ideal_rotate(embedded, exponent), embedded, -1))
+            signal = coefficients(signal, multiply(digit, mixed_row))
+        output.append(residues(signal, ACTIVE*AUX))
+    return tuple(output)
+
+
 def fused(bits, keys):
     zero = (0,)*N
     sums = [(zero, zero) for _ in INPUT]
@@ -148,6 +165,8 @@ def fused(bits, keys):
             sums[j] = combine(sums[j], raw, -1, modulus)
             error_sums[dst] = coefficients(error_sums[dst], rotate(err, power))
             error_sums[j] = coefficients(error_sums[j], err, -1)
+    require(tuple(interleave(parts) for parts in zip(*sums, strict=True)) == combined_full_width_raw(keys),
+            "source-major raw sum matches premixed logical key before centered lower")
     before = ideal_phases(INPUT)
     result, mistakes = [], []
     for j, (raw, err) in enumerate(zip(sums, error_sums, strict=True)):
@@ -208,6 +227,7 @@ def exact_fixture():
     require(serial != fused_ideal, "nonexclusive two-bit failure")
     return {"moduli": [17, 41, AUX], "physical_degree": N, "rank": RANK, "secret": SECRET,
             "public_exponents": SHIFTS, "logical_rotation_checks": len(wrap_shifts), "legal_patterns": results,
+            "equal_full_width_raw_accumulators": len(results),
             "nonexclusive_ideal_counterexample": {"selector": [1, 1, 0], "input": monomial(0),
                                                      "sequential_phase": serial, "fused_phase": fused_ideal}}
 

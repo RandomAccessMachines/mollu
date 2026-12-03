@@ -137,7 +137,8 @@ schedule. There is no loaded-memory or process peak measurement.
 ## Decision and reproduction
 
 Lee, Min, Seo and Song established the block-binary blind-rotation
-optimization. The pinned tfhe-go `blindRotateBlockTo` already
+optimization, with one external product of an aggregate row in
+Algorithm 2. The pinned tfhe-go `blindRotateBlockTo` already
 decomposes once, sums transformed `X^a−1` contributions, and applies
 output transforms once. BatchBoot also combines multi-bit CMux
 with transform-domain reuse, using extra indicator combinations
@@ -148,6 +149,17 @@ bank. It creates no new security claim or general packing result.
 [Block Binary Keys](https://eprint.iacr.org/2023/958) ·
 [Pinned block blind rotation](https://github.com/sp301415/tfhe-go/blob/1aaad14d98de/tfhe/bootstrap.go#L268-L318) ·
 [BatchBoot, §4.1 and Algorithm 2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf)
+
+Premixing the three embedded key entries at logical degree 16,384
+is a faithful alternative. The fixed q/P/R primes admit that order.
+The small oracle verifies that premixing the key rows and applying
+one wide contraction produces identical raw coefficients to the
+source-major scheme for all four legal patterns. It therefore has
+the same centered lowering and local error in the model. A concrete
+wide implementation would need to price per-address shifted-key
+mixing and wider transforms. The work result above compares the
+32-strand implementation with its existing sequential path.
+[Native prime root capacity](229-packed-selector.md)
 
 The decisive next test forks the same original protected Q/K
 input and B220 bank into sequential and fused donor rotors. Run

@@ -151,7 +151,7 @@ func b254KeyFingerprints(t *testing.T, keyset *rlwe.MemEvaluationKeySet, refs []
 			checkSignedCKKSError(t, err)
 			size = terminalAttentionWireRecord(t, ref.Wire.Name, key)
 		}
-		if size.Bytes != ref.Expanded {
+		if size.Bytes != int64(ref.Expanded) {
 			t.Fatal("B254 actual expanded key size differs from the seeded frame expansion")
 		}
 		hashes[ref.Wire.Name] = size.SHA

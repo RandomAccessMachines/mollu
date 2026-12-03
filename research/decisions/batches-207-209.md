@@ -17,3 +17,4 @@ before the final source guard. The portable replay now requires the
 exact archived native artifact and its successful process log. The
 fresh reproduction exits on a failed Go command. The archived
 driver, source hashes, and raw bytes remain available for comparison.
+[Repository verification](../reviews/batches-207-209-verification.md)

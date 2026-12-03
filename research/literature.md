@@ -474,3 +474,38 @@ performs a keyed linear map. Those algorithms have a different
 interface. The bound prices the sketch alone and leaves the
 cost of a keyed return open.
 [GHPS](https://web.eecs.umich.edu/~cpeikert/pubs/ring-switching.pdf) · [HERMES](https://eprint.iacr.org/2023/1244) · [Functional key switching](https://doi.org/10.1515/jmc-2019-0026) · [Batch 093](batches/093-multi-value-mask-compression.md)
+
+## Batches 094–100 direct lookup, comparator and return
+
+Crasson and Méhats return a function and its derivative in one
+programmable bootstrap for first-order modulus-switch correction.
+PBSmanyLUT places several outputs at fixed offsets by switching
+to rotation steps divisible by their stride. Batch 097 uses this
+established alignment for the four coefficients of a fixed
+local cubic while retaining the original gap. Its smaller-ring
+counterpart uses one key bank with four direct rotations. The
+pointwise compensated rounding and native measurements concern
+the pinned two-token model. The recent multi-value noise study
+addresses a separate prime-power design and supplies a related
+noise comparison. Batch 094 measures the difference-product
+amplification in a rank-one negacyclic backend.
+[Taylor correction](https://eprint.iacr.org/2026/1533) · [Stride alignment](https://eprint.iacr.org/2024/323.pdf#page=12) · [Shared output-noise analysis](https://eprint.iacr.org/2026/2332)
+
+CHIMERA and PEGASUS incorporate modular phase recovery into
+reverse real conversion. Batch 096 supplies concrete
+scale and full-mask degree obstructions for treating that
+step as recoding at the chosen level. The approach can still
+use paid encrypted partial decryption with a justified carry
+range. The direct odd Lattigo comparator uses existing
+Paterson–Stockmeyer power and lazy giant schedules.
+[CHIMERA](https://doi.org/10.1515/jmc-2019-0026) · [PEGASUS](https://eprint.iacr.org/2020/1606) · [Pinned Lattigo polynomial evaluator](https://github.com/tuneinsight/lattigo/tree/v6.2.0/circuits/common/polynomial) · [New decisions](decisions/batches-094-100.md)
+
+Mean compensation already adjusts the LWE body using the public
+rounding residuals and the secret's expected contribution. The
+authors combine it with late rounding for unrolled keys. The
+pending experiment fixes the backend's existing categorical
+zero-or-one secret distribution and compares per-mask block
+threshold choice with plain mean compensation under the same
+key. Separate sorted bootstrapping work chooses rounding modes
+to improve divisibility and prune some external products.
+[Mean compensation and late rounding](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Sorted bootstrapping](https://eprint.iacr.org/2025/2214)

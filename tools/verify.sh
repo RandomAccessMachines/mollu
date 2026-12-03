@@ -207,6 +207,24 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   python3 -m experiments.stories_mvb_mask_rank \
   --b089 benchmarks/batch-089-two-token-lut.json \
   --verify benchmarks/batch-093-mvb-mask-rank.json
+python3 -m experiments.stories_masked_multivalue replay \
+  | diff - benchmarks/batch-094-masked-multivalue-replay.json
+python3 -m experiments.stories_factored_gap_control \
+  --b089 benchmarks/batch-089-two-token-lut.json \
+  --verify benchmarks/batch-095-factored-gap-control.json
+python3 -m experiments.stories_torus_carry --b089 benchmarks/batch-089-two-token-lut.json \
+  | diff - benchmarks/batch-096-torus-carry.json
+python3 -m experiments.stories_interleaved_cubic \
+  --b094 benchmarks/batch-094-masked-multivalue-fixture.json \
+  --verify benchmarks/batch-097-interleaved-cubic-fixture.json
+python3 -m experiments.replay_stories_cubic \
+  | diff - benchmarks/batch-097-interleaved-cubic-replay.json
+python3 -m experiments.stories_cubic_address_envelope \
+  | diff - benchmarks/batch-098-cubic-address-envelope.json
+python3 -m experiments.stories_cubic_joint_noise \
+  --verify benchmarks/batch-099-cubic-joint-noise.json
+python3 -m experiments.stories_cubic_fresh_masks \
+  --verify benchmarks/batch-100-cubic-fresh-masks.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

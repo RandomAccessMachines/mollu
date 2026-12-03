@@ -352,6 +352,11 @@
       "statement": "The source mask has all N free coordinates, the public sketch is linear over Z/(2^64) and has k output words, and the decoder must work with every monomial basis secret using only the sketch and that secret. The same scope covers a set of secret actions that spans those probes. The deterministic approximation claim demands error strictly below one quarter of the torus for every mask and permitted secret.",
       "status": "The exact integer replay checks both extraction polynomials in the selected lookup. The algebra requires all N words for either derivative mask with nonzero reduction modulo two. Keyed preprocessing, other mask distributions, bit-packed nonlinear sketches and probabilistic error have separate scope."
     },
+    "ALG-47": {
+      "scope": "Torus-to-odd carry recovery at the frozen real affine return",
+      "statement": "Use arbitrary centered torus body and mask words, plus-sign LWE phase, and a fixed binary source secret with at least 64 active coordinates. The scalar-only decoder is a real polynomial, with strict pointwise normalized error below one quarter on the entire witness roster. Each ciphertext multiplication layer consumes one level of the declared chain.",
+      "status": "Exact witnesses and independent review reject the centered shortcut and require degree at least 65 where the six-layer model supplies at most 64. A proportional switch has a different scale. Distributional or structured returns, a new chain and encrypted side information are outside the obstruction."
+    },
     "NUM-12": {
       "scope": "Sampled physical-slot output error attribution in the first-layer FFN",
       "statement": "The frozen checkpoint and fits define the clear FFN. Public masks repeat at the 256-slot period, and native rotations act on the complete physical CKKS orbit. Attributed differences use binary64 exact-operation models on decoded stage values. The ideal real-handoff counterfactual preserves later observed residuals.",
@@ -365,12 +370,17 @@
     "NUM-14": {
       "scope": "Finite moment-annihilation certificates and conditional two-token lookup error",
       "statement": "Moment columns include the actual output weights and value contraction on each frozen row. One shared polynomial supplies the same coefficient across heads. The real witness annihilates every declared column, and an outward target enclosure supplies the strict separation. The lookup uses shared affine-coefficient indices, declared half-bin input displacement, and bounded accumulator error.",
-      "status": "Lean proves the separating implication. The independent exact rational and Decimal experiment verifies the degree-at-most-sixteen finite witness. Conditional lookup arithmetic passes the finite output gate. Real blind rotation, both bridge directions, correlated error and concrete security remain open."
+      "status": "Lean proves the separating implication. The independent exact rational and Decimal experiment verifies the degree-at-most-sixteen finite witness. Conditional lookup arithmetic passes the finite output gate. Batch 094 rejects the three tested shared-rotation profiles on real selected-address extraction. Security and both bridges remain open."
     },
     "NUM-15": {
       "scope": "Deferred query normalization with a persistent normalized CKKS key cache",
       "statement": "The finite workload uses the actual RoPE and GQA weights and two independent private token IDs in a fixed public-model fixture. The shared normalized cached K is produced in the same chain at its declared depth. Native and deferred schedules charge identical score demultiplexing, interpret the same real attention target, and retain ordinary cache updates.",
       "status": "The degree-nine reciprocal fits the finite attention contract. The same-chain cached key arrives too low to make the tested delayed join save a level. Even an optimistic anchor-mask fusion reaches only a tie against the existing masked baseline. A refreshed or separately provisioned cache requires a separate measured comparison."
+    },
+    "NUM-16": {
+      "scope": "Direct cubic torus lookup and conditional local coefficient error",
+      "statement": "Use the pinned two-token gaps and projection, radius 19, and signed quarter-width bins. Rounding all input words to the coarse modulus preserves the declared stride. Approximation bounds rely on a selected center within the stated distance, local compensated coefficient rounding and the archived sufficient gap and sensitivity bounds.",
+      "status": "Batch 097 finds a sampled old-window miss but the sampled output gate passes. Batch 098 extends the conditional clear bound. Batch 099 preserves the joint relationship between gap and weight, and the two-digit fresh cohort meets its finite feature and residual budgets. One fresh input exceeds the distinct ten-step address gate. A statistical address tail, compatible paid return and matched security remain open."
     }
   }
 }

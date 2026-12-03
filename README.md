@@ -67,11 +67,15 @@ lacked a cooperative reservation, so the timings are diagnostic.
 Uniform precision and security equivalence remain open.
 [Batch 092](research/batches/092-real-projected-commuted.md) · [Independent review](research/reviews/batch-092-independent.md)
 
-The two-private-token attention study found a separate multi-value
-lookup candidate. Its finite reference passes the fitted output gate
-and its modeled work is lower before encrypted conversions.
-The full encrypted round trip and its cost remain open.
-[Batch 089](research/batches/089-two-token-logit-lookup.md) · [Batches 088–093 decisions](research/decisions/batches-088-093.md) · [Continuation](research/continuation.md)
+On two-token attention, shared difference extraction failed
+precision on actual ciphertexts. Four direct small-ring rotations
+with cubic coefficients passed the sampled feature checks and
+used **75% fewer raw key bytes** and about **10% less diagnostic
+CPU** than the single interleaved rotation at the same gadget
+depth. A fresh two-digit test passed all sampled features and
+missed its fixed address window once. A compatible return to
+CKKS and a measured end-to-end advantage remain open.
+[Batches 094–100 decisions](research/decisions/batches-094-100.md) · [Continuation](research/continuation.md)
 
 ### Batches 014–023
 

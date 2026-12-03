@@ -11,17 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test the encrypted boundary of the Batch 089 shared multi-value
-lookup on two-token Stories260K attention. Use a full-mask degree-8192
-accumulator and measure phase error after the blind rotation and
-both public extraction differences. Then test a charged return that
-continues in the level-14 CKKS consumer representation. The public
-table and selected packed CKKS comparator already have finite
-accuracy and work references. Freeze both key and conversion costs
-before comparing complete execution.
-The unkeyed smaller mask fails under full secret action. Price
-any smaller keyed representation as a separate conversion.
-[Batch 089](batches/089-two-token-logit-lookup.md) · [Batch 093](batches/093-multi-value-mask-compression.md) · [Continuation](continuation.md)
+Test whether exact public modulus-switch rounding can reduce
+address jitter under the backend's categorical block-binary key.
+Compare native component rounding, known body mean compensation
+and per-mask block threshold selection on identical real masked
+packets. Retain the two-digit small bank and first test its existing
+ten-step condition on fresh inputs. This addresses the only failed
+condition in Batch 100. Before any whole-layer performance
+claim, charge both bridges, the protected return scale, gap
+powers and the ordinary successor.
+[Fresh-mask decision](batches/100-cubic-fresh-masks.md) · [Mean compensation](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

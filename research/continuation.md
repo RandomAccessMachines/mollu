@@ -1,4 +1,42 @@
-# Resume Mollu after Batch 093
+# Resume Mollu after Batch 100
+
+The degree-1,024 direct two-digit bank has a working finite
+precision path with four signed cubic coefficient lookups and
+51.25 MiB of raw key material. The joint full-pair sensitivity
+correctly couples active gap powers to actual output weights.
+Both fresh key draws meet the sampled feature and joint lane
+budgets, and the second exceeds the frozen ten-step address
+condition. This common address miss also occurs at three digits.
+The three-digit bank remains the tighter diagnostic control.
+[Local comparison](batches/097-interleaved-cubic-lookup.md) · [Joint sensitivity](batches/099-cubic-joint-noise.md) · [Fresh-mask decision](batches/100-cubic-fresh-masks.md)
+
+**Next experiment.** Reduce the actual selected-address error
+on the frozen two-digit cubic profile. Use the backend's independent
+blocks with five equally likely choices, including zero. For each
+block let `x_i` be the four mask coordinates in units of the
+coarse modulus step, with `x_0=0`. Compare nearest rounding with
+body mean compensation against choosing each block's public
+threshold to minimize the spread of the five remainders
+`e_i=k_i−x_i`. With `μ_b=mean_i(e_i)`, emit mask exponents
+`k_i−k_0` and the body exponent
+`round(x_body−Σ_b μ_b)+Σ_b k_0`. The same pins and bootstrap bank
+then add centered per-block remainders to one final body
+rounding. Test exact word semantics, conditional variance and
+fresh paired address errors before reusing the returned
+coefficient gate. Compare against known mean compensation and
+charge the actual rounding cost.
+[Mean compensation and late rounding](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Pinned categorical sampler](https://github.com/sp301415/tfhe-go/blob/1aaad14d98de/math/csprng/binary_sampler.go)
+
+If the address and noise gate qualify, build one paid packed
+partial-decryption and periodic return at compatible level-14
+phase. The model budget for both bridges is 179.75 MiB at two
+digits and 154.125 MiB at three, assuming the three gap-fold
+identities and charged gap powers close their consumers. A uniform
+scalar-only carry decoder at the older six-layer depth is already
+excluded on arbitrary masks. The current stronger packed
+comparator is stock odd degree 47. Qualify its actual scale
+trajectory at T32 before measuring a complete workload.
+[Return obstruction](batches/096-torus-carry-return.md) · [Stronger comparator](batches/095-factored-gap-control.md)
 
 The 18-prime CKKS circuit restores both affine joins in the
 complete position-zero Stories260K first layer. Before real
@@ -14,25 +52,15 @@ peak covers both arms. No cooperative reservation was held.
 Uniform precision and security equivalence remain open.
 [Failure and repair](decisions/batches-088-093.md) · [Raw timing](../benchmarks/batch-092-projected-commuted-timing.json)
 
-**Next experiment.** Run the Batch 089 shared multi-value table
-under fresh masks at degree 8192, retaining the accumulator in its
-full ring representation. Use the pinned table and the signed
-negacyclic address convention. Test the extremes, both sides of
-used bin boundaries, and held-out addresses. Measure the
-same-accumulator contribution to the two decoded table outputs
-under the stated joint error bound and report lookup input-index
-errors separately. If the accumulator or extraction already
-exhausts the finite feature margin, close that profile before
-implementing a return. Otherwise test a level-14 CKKS return and
-charge both directions, scales, key material, repacking and the
-retained-gap product against the packed CKKS control. Budget at
-most 160 MiB of additional raw bridge material under the current
-one-P cap model. Prove compatibility before applying that budget
-to actual keys. For the full negacyclic secret action, Batch 093
+The Batch 089 shared multi-value profile misses feature precision
+on real masks despite successful address selection. The direct
+same-bank controls isolate the noise amplification that motivates
+the new direct cubic lookup. For the full negacyclic secret action,
+Batch 093
 rules out a smaller unkeyed linear torus-word mask even with
 uniform circular error strictly below a quarter turn. Keyed
 conversion and stochastic contracts have separate scope.
-[Finite table, work and bridge budget](batches/089-two-token-logit-lookup.md) · [Independent error analysis](reviews/batch-089-independent.md) · [Mask obstruction](batches/093-multi-value-mask-compression.md)
+[Full-mask failure](batches/094-masked-multivalue-lookup.md) · [Mask obstruction](batches/093-multi-value-mask-compression.md)
 
 The exact B089 moment witness excludes a common polynomial of
 degree at most 16 on the audited two-token attention outputs.

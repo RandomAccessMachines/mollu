@@ -82,6 +82,15 @@ results from an encrypted deployment. [Randomized modulus switching](https://ope
 [Derivative correction](https://eprint.iacr.org/2026/1533) ·
 [Current decisions](decisions/batches-196-198.md)
 
+B199 tests the truncation grid of the pinned
+extended and block-binary blind rotation. The
+first and later updates vanish for the direct
+low-code table. The matched high-code control
+and ordinary mask-seeded price screen delimit
+that result. [Extended TFHE](https://eprint.iacr.org/2023/402) ·
+[Block-binary blind rotation](https://eprint.iacr.org/2023/958) ·
+[B199 evidence](batches/199-low-code-rotation.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

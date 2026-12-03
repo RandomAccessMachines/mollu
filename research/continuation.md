@@ -1,21 +1,21 @@
-# Resume Mollu after Batch 198
+# Resume Mollu after Batch 199
 
-**Next discovery gate.** Freeze a two-pair return using
-B197's three-source embedding with the B196 quadratic
-gain. Derive the signal transport from the stored
-64-bit phase into the actual wide CKKS modulus and
-scale. Isolate the four selected coefficients and test
-their declared slots with nonzero nearby coefficients
-and a following weighted value product. The B197
-direct scalar coding obstruction and shifted-addition
-witness are required controls. Count every additional
-row, automorphism and level, and check the 1.70e-6
-remaining gain margin. The two-lane bank model leaves
-17,960,822 B for this return. Three hypothetical Q4
-rows would leave 6,164,342 B for the other stages.
-Expand to the complete B168 roster only with a funded
-and correct receiver and a plausible work budget.
+**Next discovery gate.** Test a high-code two-pair
+return using B197's three-source embedding. Freeze
+an explicit normalization and the actual wide CKKS
+value consumer's scale. Establish the phase equation
+on wrapped inputs first. Then isolate four selected
+coefficients in the presence of nonzero neighbors
+and carry the four slots into a weighted value product.
+Use B197's direct scale collapse and shifted-addition
+witness, and B199's native low-code failure, as
+controls. The protected error must fit B196's remaining
+1.70e-6 gain margin. The two-lane bank model leaves
+17,960,822 B for return, or 6,164,342 B after three
+hypothetical Q4 rows. Charge every row, automorphism
+and level before funding the full B168 roster.
 [B197 return geometry](batches/197-shared-mask-cohort.md) ·
+[B199 scale control](batches/199-low-code-rotation.md) ·
 [B196 precision](batches/196-shared-stochastic-mask.md) ·
 [B168 projection](batches/168-shared-weighted.md)
 
@@ -23,7 +23,11 @@ and correct receiver and a plausible work budget.
 B195 28-lane bank even with the favorable printed
 seeded cost. B196 preserves the original three
 masks at 32,768 cells with coefficientwise stochastic
-rounding under a conditional tail. B198 passes clear
+rounding under a conditional tail. B199 closes
+direct F20 rotation with the pinned one-digit
+kernel. Three digits clear that threshold at the
+fixed base and already exceed the modeled pair
+allowance. B198 passes clear
 accuracy at 16,384 cells using approximate saturated
 antipodes and a cubic. Its stock key shape is over
 budget before return. Preserve those tables and the

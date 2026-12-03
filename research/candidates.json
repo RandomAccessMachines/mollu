@@ -4980,6 +4980,32 @@
       "outcome": {"class": "B", "scope": "Improved clear working grid with a negative cost decision for the stock bank."},
       "decision": "Keep the smaller table and stop the stock cubic deployment.",
       "next": "Consider the cubic only if a paid packed return and residual transport can satisfy the full projection budget."
+    },
+    {
+      "id": "FHE-128",
+      "title": "Direct F20 blind rotation through the pinned gadget",
+      "origin": "B199 challenges B197's direct low-code torus output before paying for a wide return.",
+      "prior_art": ["Extended TFHE", "Block-binary blind rotation", "Balanced gadget decomposition"],
+      "novelty": "Restricted zero-update obstruction and native same-key control for the declared hybrid gain encoding.",
+      "hypothesis": "A direct F20 low-code LUT can retain the one-digit B197 pair cost.",
+      "construction": "Use the actual fixed gadget grid and a zero-mask LUT. Check the complete output and reprice the smallest digit count whose decomposition can act on any F20 half-scale word.",
+      "specification": "research/batches/199-low-code-rotation-spec.md",
+      "manuscript": "research/batches/199-low-code-rotation.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-83"],
+      "expected_correctness": "The pinned low-code path ignores all mask operations. This occurs in all six changed-mask native probes across two corrected key draws.",
+      "complexity": "Balance precision at the fixed base against the ordinary mask-seeded bank. No timing comparison.",
+      "memory": "Two digits still erase the signal. Three digits cost 84,541,440 B in the ordinary pair model before return.",
+      "weaknesses": ["Native runs shorten only the source dimension for diagnosis.", "Different gadgets and well-scaled high-code returns remain unresolved."],
+      "counterexamples": ["benchmarks/batch-199-low-code-rotation-raw.json", "benchmarks/batch-199-invalid-key-alias.json"],
+      "implementation": ["experiments/low_code_rotation.py", "experiments/quantized/stories_b199_low_code_rotation_test.go"],
+      "benchmarks": ["benchmarks/batch-199-low-code-rotation-raw.json", "benchmarks/batch-199-low-code-rotation-replay.json"],
+      "review": "research/reviews/batch-199-independent.md",
+      "status": {"direct_F20": "Refuted by zero-update derivation and native probes", "high_control": "Sampled diagnostic pass", "three_digit_deployment": "Modeled cost rejection", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Direct low-torus code failure at the fixed gadget and bank."},
+      "decision": "Reject the direct low-code route. Preserve the high-amplitude reference with separate source and target secrets.",
+      "next": "Test a high-code two-pair return with a priced normalization into the actual value consumer."
     }
   ],
   "batches": [
@@ -5180,6 +5206,7 @@
     "195",
     "196",
     "197",
-    "198"
+    "198",
+    "199"
   ]
 }

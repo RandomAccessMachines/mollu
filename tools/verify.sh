@@ -365,6 +365,7 @@ python3 -m experiments.block_dither_screen | diff - benchmarks/batch-195-block-d
 python3 -m experiments.shared_stochastic_mask | diff - benchmarks/batch-196-shared-stochastic-mask.json
 python3 -B experiments/shared_mask_cohort_screen.py --verify
 python3 -m experiments.saturated_cubic_gain | diff - benchmarks/batch-198-saturated-cubic-gain.json
+python3 -m experiments.low_code_rotation | diff - benchmarks/batch-199-low-code-rotation-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

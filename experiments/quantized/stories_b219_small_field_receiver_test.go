@@ -1,7 +1,6 @@
 package quantized
 
 import (
-	"fmt"
 	"math"
 	"math/big"
 	"os"

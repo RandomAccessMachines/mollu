@@ -352,6 +352,15 @@ Mollu.KeylessColumns.normalized_square_two.{u_1} {R : Type u_1} [CommRing R] (t 
       (t * a ^ 2 + t * (2 * a * b) * s + t * (b ^ 2 + 2 * a * c) * s ^ 2 + t * (2 * b * c) * s ^ 3 +
         t * c ^ 2 * s ^ 4) =
     (t * (a + b * s + c * s ^ 2)) ^ 2
+Mollu.LaneProjection.no_feature_alias (F m i j f g w : ℤ) (hF : 0 < F) (hm : 0 < m) (hi : 0 ≤ i ∧ i < m)
+  (hj : 0 ≤ j ∧ j < m) (hf : 0 ≤ f ∧ f < F) (hg : 0 ≤ g ∧ g < F) (same : (i - j) * F + g - f = F * m * w) :
+  i = j ∧ g = f ∧ w = 0
+Mollu.LaneProjection.projected_phase.{u_1, u_2, u_3, u_4} {R : Type u_1} {A : Type u_2} {B : Type u_3} {I : Type u_4}
+  [CommRing R] [CommRing A] [Algebra R A] [AddCommMonoid B] [Module R B] [Fintype I] (project : A →ₗ[R] B)
+  (body mask : A) (basis : I → A) (secret : I → R) :
+  project (body + mask * ∑ i : I, secret i • basis i) = project body + ∑ i : I, secret i • project (mask * basis i)
+Mollu.LaneProjection.unique_grade_index {d i r k : ℕ} (hi : i < d) (hr : r < d) (_hk : k < d)
+  (selected : (i + r) % d = k) : (i = if r ≤ k then k - r else d + k - r) ∧ i + r = if r ≤ k then k else k + d
 Mollu.LinearPhaseBundle.field_divides_carrier (a d : ℤ) (p : ℕ) (u k n : ℤ) (_denominator_pos : 0 < d)
   (coprime : IsCoprime a d) (prime : Nat.Prime p) (nonzero : ¬↑p ∣ k) (read : ↑p * u * a = d * (k + ↑p * n)) :
   ↑p ∣ d ∧ d ∣ ↑p * u

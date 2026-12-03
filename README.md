@@ -131,6 +131,16 @@ on held-out pairs. The four-field encrypted reconstruction
 and a fair full CKKS comparison are still open.
 [Deep-bundle and rounding decisions](research/decisions/batches-128-129.md)
 
+A two-lane phase projection now preserves all 64 encrypted
+projected-value features on the sampled four-field workload.
+It reduces prepared input from 545.5 MB to 34.1 MB per
+query. The projected bundle takes 1.485 s online CPU. A
+stronger terminal CKKS control takes 0.390 s for one query
+and 0.388 s for 32 distinct queries, using 5.8 MB of
+prepared input per packet. Blind rotation remains the
+hybrid's bottleneck.
+[Full-feature results](research/decisions/batches-130-133.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

@@ -11,15 +11,15 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test the shift-27 value preparation and balanced four-field
-cover at the same output accuracy. Start with exact sampled
-residues and reuse each left lookup across every feature block
-to approach the complete 64-feature contract. Charge the
-prepared bytes as well as the native work. The current
-four-feature bundle wins on CPU at a larger key size.
-The 32-bit range result is clear-model evidence and needs
-larger carriers than those already tested.
-[Current decisions](decisions/batches-128-129.md) · [Continuation](continuation.md)
+The full projected value fold passes but native CKKS at
+32-query occupancy is considerably faster and cheaper.
+Screen batched ordinary integer arithmetic on the original
+gap/value interface. Bound intermediate integer widths and
+price each rounding operation before scheduling encrypted
+runs. Preserve full 64-feature accuracy at the B132 boundary.
+Avoid another per-head lookup campaign without changing its
+throughput mechanism.
+[Current decisions](decisions/batches-130-133.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

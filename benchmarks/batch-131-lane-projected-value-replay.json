@@ -1,0 +1,1266 @@
+{
+  "accuracy_pass": {
+    "bundle": true,
+    "separate": true
+  },
+  "crt_product": 4028444417,
+  "denominator": 1073741824,
+  "deployed_key_bytes": {
+    "bundle": 214830120,
+    "separate": 132254760
+  },
+  "fields": [
+    193,
+    337,
+    241,
+    257
+  ],
+  "max_real_error_gate": "1/2000",
+  "median_by_arm": {
+    "bundle": {
+      "fold_cpu_ns": 48073500.0,
+      "lookup_cpu_ns": 1384368500.0,
+      "online_allocated_bytes": 22783280.0,
+      "online_cpu_ns": 1484998500.0,
+      "switch_cpu_ns": 51469000.0
+    },
+    "separate": {
+      "fold_cpu_ns": 47142000.0,
+      "lookup_cpu_ns": 1773857000.0,
+      "online_allocated_bytes": 28075520.0,
+      "online_cpu_ns": 1922760500.0,
+      "switch_cpu_ns": 102444000.0
+    }
+  },
+  "median_online_cpu_bundle_over_separate": 0.7721533417914697,
+  "median_prepare_cpu_ns": 66037000.0,
+  "observations": [
+    {
+      "additional_rounding_max_error": "3111860036109/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 48386000,
+          "lookup_cpu_ns": 1387619000,
+          "max_discarded_switch_word_error": 4508,
+          "max_inherited_phase_error_numerator": 35912323109,
+          "max_real_error": "2957561583679/9007199254740992",
+          "max_retained_switch_word_error": 3450,
+          "online_allocated_bytes": 22849320,
+          "online_cpu_ns": 1487336000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1485354625,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              14761228156778,
+              24150223441839,
+              13776048194590,
+              15688123917804
+            ],
+            "lookup": [
+              35850208954,
+              35850208954,
+              35562619362,
+              35562619362
+            ],
+            "weighted": [
+              6282818095388,
+              11819209015591,
+              5797247880304,
+              6010586078169
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              263440063639,
+              720729119949,
+              424069470278,
+              516328514576
+            ],
+            "inherited_and_mean": [
+              14685548637991,
+              24643016570389,
+              13432816898822,
+              15531967021630
+            ],
+            "selected_switch": [
+              57377349052,
+              99965870647,
+              39833171188,
+              42859536882
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "switch_cpu_ns": 51331000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 50790000,
+          "lookup_cpu_ns": 1768015000,
+          "max_discarded_switch_word_error": 4434,
+          "max_inherited_phase_error_numerator": 1410781425,
+          "max_real_error": "2957561583679/9007199254740992",
+          "max_retained_switch_word_error": 3635,
+          "online_allocated_bytes": 28076424,
+          "online_cpu_ns": 1922192000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 1917218250,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              263283962467,
+              741217922232,
+              366649412001,
+              421503729630
+            ],
+            "lookup": [
+              842773077,
+              1410238855,
+              1073090877,
+              878819834
+            ],
+            "weighted": [
+              110970073098,
+              360525653399,
+              240620200363,
+              287145292123
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1546381620,
+              3840669702,
+              1878025035,
+              1552112950
+            ],
+            "inherited_and_mean": [
+              264333111625,
+              743187008177,
+              368264193218,
+              421875577019
+            ],
+            "selected_switch": [
+              131291145,
+              431745865,
+              290881698,
+              283804072
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "switch_cpu_ns": 103387000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_error": "2980428929087/9007199254740992",
+      "expected_numerator_range": [
+        -471093338,
+        525266540
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 6,
+      "prepare_cpu_ns": 67612000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        259,
+        421
+      ]
+    },
+    {
+      "additional_rounding_max_error": "5524966848849/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 48076000,
+          "lookup_cpu_ns": 1384455000,
+          "max_discarded_switch_word_error": 4488,
+          "max_inherited_phase_error_numerator": 60462629839,
+          "max_real_error": "9882793684177/36028797018963968",
+          "max_retained_switch_word_error": 3751,
+          "online_allocated_bytes": 22783152,
+          "online_cpu_ns": 1484138000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1481954250,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              18518316607032,
+              23193517173511,
+              17177378922377,
+              21552613736294
+            ],
+            "lookup": [
+              60414044212,
+              60414044212,
+              35823704260,
+              35823704260
+            ],
+            "weighted": [
+              8152672712439,
+              11710681668029,
+              10500480778965,
+              11064683472410
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              417816683233,
+              642739238689,
+              444692734870,
+              618647048206
+            ],
+            "inherited_and_mean": [
+              18684857329160,
+              23633762293091,
+              16869270171791,
+              21588059645833
+            ],
+            "selected_switch": [
+              54050176697,
+              84308095430,
+              69820465234,
+              68375536961
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "switch_cpu_ns": 51607000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 47788000,
+          "lookup_cpu_ns": 1768505000,
+          "max_discarded_switch_word_error": 4432,
+          "max_inherited_phase_error_numerator": 1363417813,
+          "max_real_error": "9882793684177/36028797018963968",
+          "max_retained_switch_word_error": 3799,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1919704000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1916819500,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              235975591040,
+              775513479994,
+              404622105591,
+              380822371381
+            ],
+            "lookup": [
+              583254834,
+              1363196067,
+              1029602856,
+              824679288
+            ],
+            "weighted": [
+              88796806713,
+              486940038586,
+              204805173270,
+              138525157621
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1149807343,
+              3749819220,
+              1566146935,
+              2066100614
+            ],
+            "inherited_and_mean": [
+              235569380852,
+              777252933128,
+              404361524823,
+              381972295779
+            ],
+            "selected_switch": [
+              241741185,
+              413533711,
+              260714041,
+              257097146
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "switch_cpu_ns": 103411000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_error": "10146732846289/36028797018963968",
+      "expected_numerator_range": [
+        -372174937,
+        304822653
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 5,
+      "prepare_cpu_ns": 64669000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        423,
+        111
+      ]
+    },
+    {
+      "additional_rounding_max_error": "4003578585329/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 48071000,
+          "lookup_cpu_ns": 1386096000,
+          "max_discarded_switch_word_error": 4084,
+          "max_inherited_phase_error_numerator": 52709130244,
+          "max_real_error": "3757433229849/18014398509481984",
+          "max_retained_switch_word_error": 3331,
+          "online_allocated_bytes": 22782976,
+          "online_cpu_ns": 1485859000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1484296166,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              9899154817592,
+              20999742835430,
+              17669818862239,
+              17953293575119
+            ],
+            "lookup": [
+              42442642994,
+              42442642994,
+              52693831805,
+              52693831805
+            ],
+            "weighted": [
+              6295884895134,
+              9619508143733,
+              7825124639622,
+              6825477456772
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              420580660744,
+              630712884145,
+              382122291193,
+              400675883924
+            ],
+            "inherited_and_mean": [
+              9961082247408,
+              20989009520230,
+              17821537140664,
+              18019289235283
+            ],
+            "selected_switch": [
+              41395409491,
+              91460849323,
+              52699963568,
+              55288063050
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "switch_cpu_ns": 51692000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 48694000,
+          "lookup_cpu_ns": 1773429000,
+          "max_discarded_switch_word_error": 4389,
+          "max_inherited_phase_error_numerator": 1101359071,
+          "max_real_error": "3757433229849/18014398509481984",
+          "max_retained_switch_word_error": 3760,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1926687000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1924150291,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              328466904445,
+              620837912234,
+              416110149758,
+              511821277359
+            ],
+            "lookup": [
+              1101306015,
+              1100978935,
+              867087550,
+              1096546511
+            ],
+            "weighted": [
+              156048606213,
+              379849492182,
+              242804481802,
+              322171478879
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1124386734,
+              3514640737,
+              1407676662,
+              2024940008
+            ],
+            "inherited_and_mean": [
+              328625090912,
+              620545567093,
+              415844783935,
+              511541260182
+            ],
+            "selected_switch": [
+              140854102,
+              299507065,
+              163231710,
+              231354484
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "switch_cpu_ns": 104564000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_error": "3790333350425/18014398509481984",
+      "expected_numerator_range": [
+        -1006175720,
+        273594529
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 5,
+      "prepare_cpu_ns": 67248000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        416,
+        457
+      ]
+    },
+    {
+      "additional_rounding_max_error": "3052280525877/36028797018963968",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 47914000,
+          "lookup_cpu_ns": 1384272000,
+          "max_discarded_switch_word_error": 4351,
+          "max_inherited_phase_error_numerator": 46526611866,
+          "max_real_error": "45269266639143/144115188075855872",
+          "max_retained_switch_word_error": 4002,
+          "online_allocated_bytes": 22784504,
+          "online_cpu_ns": 1487448000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 1482543458,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              16828395486326,
+              30583123790377,
+              17008451227624,
+              20576116183668
+            ],
+            "lookup": [
+              46551717692,
+              46551717692,
+              44146805255,
+              44146805255
+            ],
+            "weighted": [
+              6558119256897,
+              15111446667010,
+              8883568927774,
+              8931986432029
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              343377389394,
+              544133587999,
+              495775276825,
+              510175007577
+            ],
+            "inherited_and_mean": [
+              16538168084959,
+              30175841336702,
+              17022769953906,
+              20804263231596
+            ],
+            "selected_switch": [
+              49218606012,
+              76555013107,
+              67553942656,
+              69708792823
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "switch_cpu_ns": 55262000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 47341000,
+          "lookup_cpu_ns": 1770461000,
+          "max_discarded_switch_word_error": 4758,
+          "max_inherited_phase_error_numerator": 1501971926,
+          "max_real_error": "45269266639143/144115188075855872",
+          "max_retained_switch_word_error": 3787,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1920540000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1918008125,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              273018685432,
+              832259609089,
+              403114068775,
+              394781821290
+            ],
+            "lookup": [
+              849824634,
+              1501866108,
+              983997198,
+              1218438700
+            ],
+            "weighted": [
+              153756594138,
+              488504189020,
+              161024591590,
+              181711426991
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1002991664,
+              3329483164,
+              1619171996,
+              1828955149
+            ],
+            "inherited_and_mean": [
+              272989818229,
+              832829673571,
+              403116899320,
+              395328385246
+            ],
+            "selected_switch": [
+              183765529,
+              390011448,
+              231948522,
+              219304525
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "switch_cpu_ns": 102738000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_error": "45977399372071/144115188075855872",
+      "expected_numerator_range": [
+        -400279425,
+        428436273
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 6,
+      "prepare_cpu_ns": 66759000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        346,
+        62
+      ]
+    },
+    {
+      "additional_rounding_max_error": "3095817849357/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 47739000,
+          "lookup_cpu_ns": 1379222000,
+          "max_discarded_switch_word_error": 4408,
+          "max_inherited_phase_error_numerator": 52064444110,
+          "max_real_error": "2956362012735/9007199254740992",
+          "max_retained_switch_word_error": 3519,
+          "online_allocated_bytes": 22782976,
+          "online_cpu_ns": 1478004000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1475557083,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              16164928421325,
+              29934501486344,
+              17814234367449,
+              21631403452629
+            ],
+            "lookup": [
+              51977939580,
+              51977939580,
+              50978424653,
+              50978424653
+            ],
+            "weighted": [
+              6170086155591,
+              11064112665935,
+              8930640998746,
+              9520517128722
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              456123502723,
+              575597870687,
+              460174213852,
+              479953269136
+            ],
+            "inherited_and_mean": [
+              16197558026927,
+              30145842160101,
+              18045752139545,
+              21603971360780
+            ],
+            "selected_switch": [
+              55031645387,
+              79091872271,
+              84239398834,
+              89537985310
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "switch_cpu_ns": 51043000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 46914000,
+          "lookup_cpu_ns": 1774285000,
+          "max_discarded_switch_word_error": 4443,
+          "max_inherited_phase_error_numerator": 1311642106,
+          "max_real_error": "2956362012735/9007199254740992",
+          "max_retained_switch_word_error": 3551,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1923130000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1920262041,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              231331868823,
+              991939112228,
+              561543302300,
+              739161306211
+            ],
+            "lookup": [
+              654513373,
+              1311389356,
+              925407534,
+              1211676867
+            ],
+            "weighted": [
+              85657959802,
+              384435119761,
+              169749980898,
+              288115300712
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              984806625,
+              3451735980,
+              2252876676,
+              2213110268
+            ],
+            "inherited_and_mean": [
+              231347902298,
+              990900983728,
+              561635183309,
+              737747370082
+            ],
+            "selected_switch": [
+              113460261,
+              457940875,
+              182192144,
+              266887561
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "switch_cpu_ns": 101931000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_error": "2980428929087/9007199254740992",
+      "expected_numerator_range": [
+        -471093357,
+        525266490
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 8,
+      "prepare_cpu_ns": 65315000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        259,
+        421
+      ]
+    },
+    {
+      "additional_rounding_max_error": "5710158113933/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 50361000,
+          "lookup_cpu_ns": 1377368000,
+          "max_discarded_switch_word_error": 4654,
+          "max_inherited_phase_error_numerator": 42017672488,
+          "max_real_error": "9862661024977/36028797018963968",
+          "max_retained_switch_word_error": 3661,
+          "online_allocated_bytes": 22783864,
+          "online_cpu_ns": 1478774000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 1473768959,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              11983523049566,
+              19127022382517,
+              12802570143944,
+              12428873089854
+            ],
+            "lookup": [
+              41878316341,
+              41878316341,
+              41975679202,
+              41975679202
+            ],
+            "weighted": [
+              4845630865439,
+              9345770089359,
+              7121941491784,
+              7778590228862
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              417919402658,
+              642010194794,
+              484755307210,
+              469044982264
+            ],
+            "inherited_and_mean": [
+              11898061770150,
+              19569535862914,
+              12686495771062,
+              12497553381784
+            ],
+            "selected_switch": [
+              34034654480,
+              64405614471,
+              52480334966,
+              44039560606
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "switch_cpu_ns": 51045000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 46943000,
+          "lookup_cpu_ns": 1779309000,
+          "max_discarded_switch_word_error": 4465,
+          "max_inherited_phase_error_numerator": 1424780314,
+          "max_real_error": "9862661024977/36028797018963968",
+          "max_retained_switch_word_error": 4189,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1928402000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1925170875,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              179016907764,
+              735637464918,
+              380055897363,
+              753713604556
+            ],
+            "lookup": [
+              752807178,
+              1174966012,
+              817903571,
+              1424841737
+            ],
+            "weighted": [
+              125372663106,
+              374834551232,
+              170297783097,
+              344068087718
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1187302418,
+              3481451966,
+              1233326899,
+              2074057077
+            ],
+            "inherited_and_mean": [
+              178208598288,
+              736528933714,
+              381171743992,
+              753327577963
+            ],
+            "selected_switch": [
+              158576520,
+              435888269,
+              207911423,
+              210630518
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "switch_cpu_ns": 102150000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_error": "10146732846289/36028797018963968",
+      "expected_numerator_range": [
+        -372174137,
+        304821619
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 3,
+      "prepare_cpu_ns": 67973000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        423,
+        111
+      ]
+    },
+    {
+      "additional_rounding_max_error": "7795315613817/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 48954000,
+          "lookup_cpu_ns": 1386769000,
+          "max_discarded_switch_word_error": 4712,
+          "max_inherited_phase_error_numerator": 51768659470,
+          "max_real_error": "3757047353881/18014398509481984",
+          "max_retained_switch_word_error": 3263,
+          "online_allocated_bytes": 22783408,
+          "online_cpu_ns": 1487656000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1485224500,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              15506158091482,
+              28384746197552,
+              15559948106396,
+              16733377465881
+            ],
+            "lookup": [
+              51703358306,
+              51703358306,
+              48350073295,
+              48350073295
+            ],
+            "weighted": [
+              6897765851553,
+              11756816094379,
+              9525507129057,
+              9725480812152
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              363598226941,
+              605666556506,
+              479653034755,
+              373110582036
+            ],
+            "inherited_and_mean": [
+              15700622995643,
+              28608960642346,
+              15530666164402,
+              16334869493121
+            ],
+            "selected_switch": [
+              46263208013,
+              105761544075,
+              41509000597,
+              41203279565
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "switch_cpu_ns": 51933000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 46117000,
+          "lookup_cpu_ns": 1776333000,
+          "max_discarded_switch_word_error": 4258,
+          "max_inherited_phase_error_numerator": 841581988,
+          "max_real_error": "3757047353881/18014398509481984",
+          "max_retained_switch_word_error": 3671,
+          "online_allocated_bytes": 28076048,
+          "online_cpu_ns": 1923836000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1920411709,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              235351015672,
+              515591377303,
+              356457336751,
+              376624159634
+            ],
+            "lookup": [
+              800252297,
+              821055005,
+              807338191,
+              841341950
+            ],
+            "weighted": [
+              88005498537,
+              245498847012,
+              166891823268,
+              169754388262
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1084951237,
+              3375286519,
+              1412356400,
+              1406689243
+            ],
+            "inherited_and_mean": [
+              234705157577,
+              515407003929,
+              357056758699,
+              376073376252
+            ],
+            "selected_switch": [
+              141568395,
+              476495084,
+              138728276,
+              221266463
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "switch_cpu_ns": 101386000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_error": "3790333350425/18014398509481984",
+      "expected_numerator_range": [
+        -1006176394,
+        273592794
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 5,
+      "prepare_cpu_ns": 65194000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        416,
+        457
+      ]
+    },
+    {
+      "additional_rounding_max_error": "12080990176153/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 46869000,
+          "lookup_cpu_ns": 1384282000,
+          "max_discarded_switch_word_error": 4385,
+          "max_inherited_phase_error_numerator": 55681396225,
+          "max_real_error": "44911710611751/144115188075855872",
+          "max_retained_switch_word_error": 3597,
+          "online_allocated_bytes": 22782976,
+          "online_cpu_ns": 1481865000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1479370125,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              16286399929187,
+              24212220302749,
+              21738891114734,
+              21226989743639
+            ],
+            "lookup": [
+              55682306799,
+              55682306799,
+              50110264745,
+              50110264745
+            ],
+            "weighted": [
+              7380294080580,
+              14047099417916,
+              9271179402870,
+              9462594048062
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              361947401441,
+              623010322166,
+              453759636388,
+              586428078983
+            ],
+            "inherited_and_mean": [
+              16145877251419,
+              24386760390819,
+              21497708383232,
+              21304514474689
+            ],
+            "selected_switch": [
+              40002751599,
+              69361413466,
+              51408329370,
+              62967755554
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "switch_cpu_ns": 50714000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "fold_cpu_ns": 46233000,
+          "lookup_cpu_ns": 1774826000,
+          "max_discarded_switch_word_error": 4329,
+          "max_inherited_phase_error_numerator": 1391985577,
+          "max_real_error": "44911710611751/144115188075855872",
+          "max_retained_switch_word_error": 3765,
+          "online_allocated_bytes": 28075520,
+          "online_cpu_ns": 1922391000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 1919239917,
+          "output_wire_bytes": 525560,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              191397983343,
+              740958811393,
+              455302223937,
+              434808411150
+            ],
+            "lookup": [
+              648336158,
+              1392016581,
+              976912994,
+              1001941127
+            ],
+            "weighted": [
+              101149472818,
+              405859043726,
+              226748486768,
+              278814123072
+            ]
+          },
+          "phase_contribution_numerators_by_field": {
+            "dense_and_external": [
+              1201228333,
+              4053310299,
+              1452171287,
+              1331407775
+            ],
+            "inherited_and_mean": [
+              191486163113,
+              740587391898,
+              455785385316,
+              434650011513
+            ],
+            "selected_switch": [
+              120338781,
+              446535784,
+              230905233,
+              223939520
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "switch_cpu_ns": 101332000,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_error": "45977399372071/144115188075855872",
+      "expected_numerator_range": [
+        -400282474,
+        428432444
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 6,
+      "prepare_cpu_ns": 64034000,
+      "prepared_input_bytes": 34132728,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        346,
+        62
+      ]
+    }
+  ],
+  "phase_error_denominator": 70368744210433,
+  "raw_sha256": "ce017dfa7a7ba3e9cca214a884180caf32be2d43001771de8cbef75207485497",
+  "schema": "mollu/batch-131/lane-projected-value-replay/v1"
+}

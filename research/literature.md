@@ -640,3 +640,18 @@ model domain. The result concerns the required centered CRT
 output range. Physical encrypted cost remains a separate
 experimental property.
 [CryptoNets (ICML 2016)](https://proceedings.mlr.press/v48/gilad-bachrach16.html) · [Neural Network Quantisation for Faster Homomorphic Encryption](https://eprint.iacr.org/2023/503) · [Current decisions](decisions/batches-128-129.md)
+
+## Batches 130–133 projected switching
+
+HERMES's twisted extraction and MLWE packing provide the
+underlying decomposition and shared lowering. The projected
+switch interleaves two specific source grades for the learned
+value contraction. Batched decomposition key switching
+also gathers multiple products under the same target before
+lowering. GHPS field switching uses a subring secret and a
+trace-based field map. B131 keeps a dense large-ring target
+secret and transforms its public mask subring at smaller
+degree. The branch carries newly added switch noise. The
+32-lane CKKS baseline records the terminal price a new
+implementation must beat at full occupancy.
+[HERMES Eq. 2 and 5](https://opencryptology.org/2023/1244/versions/20260428T172000Z.pdf#page=18) · [Batched decomposition key switching](https://eprint.iacr.org/2026/1340) · [GHPS field switching](https://sites.cc.gatech.edu/fac/cpeikert/pubs/ring-switching.pdf) · [Results](decisions/batches-130-133.md)

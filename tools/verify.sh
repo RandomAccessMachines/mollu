@@ -286,6 +286,16 @@ python3 -m experiments.stories_rounded_weights \
   | diff - benchmarks/batch-129-rounded-value-weights.json
 python3 -m experiments.stories_rounded_weights \
   --check-witness benchmarks/batch-129-held-out-witness.json
+python3 -m experiments.stories_quantized_full_value --require-arm separate \
+  | diff - benchmarks/batch-130-quantized-full-value-replay.json
+python3 -m experiments.stories_lane_projected_value --require-arm both \
+  | diff - benchmarks/batch-131-lane-projected-value-replay.json
+python3 -m experiments.stories_terminal_packed_attention replay --require-pass \
+  --fixture benchmarks/batch-132-terminal-packed-attention-fixture.json \
+  --raw benchmarks/batch-132-terminal-packed-attention-raw.json \
+  | diff - benchmarks/batch-132-terminal-packed-attention-replay.json
+python3 -m experiments.stories_four_lane_screen \
+  | diff - benchmarks/batch-133-four-lane-screen.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -1,33 +1,40 @@
-# Resume Mollu after Batch 129
+# Resume Mollu after Batch 133
 
-**Next experiment.** Test the public shift-27 preparation and
-the balanced four-field pair cover `(193,337),(241,257)`.
-The clear grid needs a centered CRT product of 3,064,806,133.
-The proposed product is 4,028,444,417 with carrier products
-65,041 and 61,937. Their precision must be established on fresh
-independent keys. Use separate-field transport with the same
-rounded weights as the primary arithmetic control. Reuse the
-left lookup and raise across all feature blocks, then require
-the complete 64-feature reconstruction and the same
-`5e-4` clear-target gate. Debit required key material,
-prepared operands, issued bytes and the packed CKKS control
-when evaluating usefulness. At current stride four the 16
-feature blocks require 1,024 external products per query.
-If that transfer or arithmetic dominates, change the packing
-and producer before optimizing the lookup bank again.
-[Certified finite range and measured scope](decisions/batches-128-129.md)
+**Next experiment.** Screen an ordinary packed integer
+polynomial for the encrypted two-token gate and value fold.
+Use the B129 gap grid and public value sensitivity to search
+degree and fixed-point representations. Verify every
+intermediate signed range and explicitly price the cadence
+of any non-exact rounding or scheme conversion. Do not pass
+secret-dependent powers or weights from a trusted issuer in
+the arithmetic candidate. The useful performance target is the
+same full 64-feature output on 32 independent queries. Keep
+the short-chain B132 CKKS packet at 388.426 ms online CPU and
+5,768,250 prepared bytes as the current comparator. A branch
+that needs another functional rotation for each query and
+each head must first demonstrate actual amortization.
+[Current decisions](decisions/batches-130-133.md)
 
-B128's five-digit bundle passed all 64 final residues on
-eight paired inputs and two keys. Its median paired diagnostic
-CPU is 21.7% lower with 66.5% more reusable serialized keys.
-This result applies to prepared four-feature output residues.
-B129 independently cut the real output's full finite-model
-CRT requirement from 59 to 32 bits by rounding right weights
-before encryption. Shift 28 passes the frozen nine-pair
-grid and fails the larger model. Shift 27 passes all 262,144
-ordered pairs and all features in the clear grid. Wide-field
-encrypted precision, full packing and matched security
-remain open.
+The B130 four-field fold resolves the signed range, with
+all separate features correct and one bundled CRT error.
+B131's two-grade source-to-target projection returns all
+64 features in both arms. It makes the prepared input about
+16 times smaller (34.13 MB), with 64 external products.
+The passing bundle takes 1.485 s diagnostic online CPU and
+uses 214.83 MB of reusable keys. Its measured error is
+dominated by inherited lookup phase. Lean verifies the
+ideal projection identity and unique participating indices.
+
+The terminal CKKS comparator with unused low Q limbs
+removed takes 390.460 ms for one query and 388.426 ms for
+32 distinct queries. It uses 40.90 MB of reusable key wire.
+The hybrid still loses on time, prepared wire and key wire.
+The next encrypted consumer and matched security are separate.
+The four-lane B133 shape halves rotations but still exceeds
+the CKKS single-query budget at the measured rotation rate.
+The model gate also fails at coarse radius six. Defer that
+unchanged rotation mechanism.
+[Projection](batches/131-lane-projected-switch.md) · [CKKS control](batches/132-terminal-packed-ckks.md) · [Four-lane witness](batches/133-four-lane-geometry.md)
 
 At `p=65537`, field rounding removes terminal coefficient
 misses. The fresh native invariant products also fail at that

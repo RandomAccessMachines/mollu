@@ -1,0 +1,904 @@
+{
+  "accuracy_pass": {
+    "bundle": false,
+    "separate": true
+  },
+  "crt_product": 4028444417,
+  "denominator": 1073741824,
+  "deployed_key_bytes": {
+    "bundle": 206700680,
+    "separate": 124125320
+  },
+  "fields": [
+    193,
+    337,
+    241,
+    257
+  ],
+  "max_real_error_gate": "1/2000",
+  "median_online_cpu_bundle_over_separate": 0.8392891976371345,
+  "median_online_cpu_ns": {
+    "bundle": 2145327500.0,
+    "separate": 2555355500.0
+  },
+  "median_online_cpu_ratio_by_key_draw": [
+    0.8397936102693438,
+    0.8388568202603434
+  ],
+  "median_prepare_cpu_ns": 1038239500.0,
+  "observations": [
+    {
+      "additional_rounding_max_error": "1541502950275/36028797018963968",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "2942906685503/9007199254740992",
+          "online_allocated_bytes": 158669824,
+          "online_cpu_ns": 2154912000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2152988833,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              16809922663302,
+              33535112473903,
+              20574474752911,
+              18778792065276
+            ],
+            "lookup": [
+              43386485262,
+              43386485262,
+              36135644475,
+              36135644475
+            ],
+            "weighted": [
+              6308386323699,
+              13085607779835,
+              8619050128717,
+              9995957114033
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "2942906685503/9007199254740992",
+          "online_allocated_bytes": 165646824,
+          "online_cpu_ns": 2554706000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2551743791,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              355922514442,
+              719694187119,
+              516148926125,
+              464761973262
+            ],
+            "lookup": [
+              1167757671,
+              1076264069,
+              1006633440,
+              1012224605
+            ],
+            "weighted": [
+              197804608248,
+              315296327464,
+              254805390092,
+              245141467347
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_max_error": "2980428929087/9007199254740992",
+      "expected_model_max_error": "2942906685503/9007199254740992",
+      "expected_numerator_range": [
+        -471091901,
+        525265121
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 6,
+      "mean_peak_phase_error_numerator_by_field": [
+        1510,
+        2718,
+        1906,
+        2466
+      ],
+      "prepare_cpu_ns": 1039740000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        259,
+        421
+      ]
+    },
+    {
+      "additional_rounding_max_error": "5672397316497/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [
+            {
+              "actual": 691290609,
+              "expected": -121570579,
+              "feature": 21
+            }
+          ],
+          "max_real_error": "13639584552536357/18014398509481984",
+          "online_allocated_bytes": 160311256,
+          "online_cpu_ns": 2143789000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2141246333,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              22866756020231,
+              35882772781940,
+              14157003206591,
+              17632570486658
+            ],
+            "lookup": [
+              54573292747,
+              54573292747,
+              40302799229,
+              40302799229
+            ],
+            "weighted": [
+              10919534063284,
+              19654977984948,
+              8259151690130,
+              7988530081736
+            ]
+          },
+          "real_error_peak_feature": 21,
+          "wrong": {
+            "crt": 1,
+            "final": 1,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 1,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "9851420290257/36028797018963968",
+          "online_allocated_bytes": 164005376,
+          "online_cpu_ns": 2549262000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2546195625,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              262897733898,
+              616305359127,
+              333836454683,
+              419740004308
+            ],
+            "lookup": [
+              1047765318,
+              1226386073,
+              749454923,
+              1057901078
+            ],
+            "weighted": [
+              183508794313,
+              402634281091,
+              153956985048,
+              236472915750
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_max_error": "10146732846289/36028797018963968",
+      "expected_model_max_error": "9851420290257/36028797018963968",
+      "expected_numerator_range": [
+        -372174726,
+        304821578
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 5,
+      "mean_peak_phase_error_numerator_by_field": [
+        1869,
+        2490,
+        2244,
+        2352
+      ],
+      "prepare_cpu_ns": 1043409000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        423,
+        111
+      ]
+    },
+    {
+      "additional_rounding_max_error": "4063045889965/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "3739313836569/18014398509481984",
+          "online_allocated_bytes": 158671960,
+          "online_cpu_ns": 2141647000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 2135272333,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              19436831887400,
+              25737892221775,
+              17908121087150,
+              20310079284327
+            ],
+            "lookup": [
+              41786190195,
+              41786190195,
+              46975264743,
+              46975264743
+            ],
+            "weighted": [
+              7442794449905,
+              12967180518305,
+              7891672793278,
+              6903480905870
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "3739313836569/18014398509481984",
+          "online_allocated_bytes": 164007808,
+          "online_cpu_ns": 2554974000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2551513000,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              262478885428,
+              758564074020,
+              298981517333,
+              492141684060
+            ],
+            "lookup": [
+              652628039,
+              1580971602,
+              1052317141,
+              1260237646
+            ],
+            "weighted": [
+              131528641532,
+              419057463548,
+              135351477572,
+              243844586432
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_max_error": "3790333350425/18014398509481984",
+      "expected_model_max_error": "3739313836569/18014398509481984",
+      "expected_numerator_range": [
+        -1006173704,
+        273596703
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 5,
+      "mean_peak_phase_error_numerator_by_field": [
+        1532,
+        3318,
+        1489,
+        2011
+      ],
+      "prepare_cpu_ns": 1042122000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        416,
+        457
+      ]
+    },
+    {
+      "additional_rounding_max_error": "6042937693057/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "44403964946727/144115188075855872",
+          "online_allocated_bytes": 158934568,
+          "online_cpu_ns": 2146021000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 2137800834,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              13540533831922,
+              25159674012880,
+              18890338318634,
+              12183797966460
+            ],
+            "lookup": [
+              65008983101,
+              65008983101,
+              33674589467,
+              33674589467
+            ],
+            "weighted": [
+              7991715938412,
+              13285036704978,
+              6990078926655,
+              7484202303263
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "44403964946727/144115188075855872",
+          "online_allocated_bytes": 164005376,
+          "online_cpu_ns": 2558923000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2556077125,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              355321489226,
+              1012171742429,
+              353277875332,
+              402833967162
+            ],
+            "lookup": [
+              988990334,
+              1891844935,
+              987336048,
+              997218849
+            ],
+            "weighted": [
+              152747249636,
+              451631672895,
+              224877828941,
+              182094564060
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 0,
+      "expected_address_window_max_error": "45977399372071/144115188075855872",
+      "expected_model_max_error": "44403964946727/144115188075855872",
+      "expected_numerator_range": [
+        -400278406,
+        428430638
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 6,
+      "mean_peak_phase_error_numerator_by_field": [
+        2018,
+        2146,
+        1636,
+        1486
+      ],
+      "prepare_cpu_ns": 1032710000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        346,
+        62
+      ]
+    },
+    {
+      "additional_rounding_max_error": "3072533635341/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "2939643516991/9007199254740992",
+          "online_allocated_bytes": 158672256,
+          "online_cpu_ns": 2148056000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2144761000,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              16917376301103,
+              26927794956348,
+              19090814295896,
+              15729163676894
+            ],
+            "lookup": [
+              46236338811,
+              46236338811,
+              30726431485,
+              30726431485
+            ],
+            "weighted": [
+              6853653946499,
+              12018814956847,
+              9282928413586,
+              8613495433953
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "2939643516991/9007199254740992",
+          "online_allocated_bytes": 164005376,
+          "online_cpu_ns": 2557404000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2554189375,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              278063940643,
+              921144671104,
+              480678720120,
+              551249641884
+            ],
+            "lookup": [
+              838916226,
+              1401284096,
+              900726713,
+              1077748811
+            ],
+            "weighted": [
+              157872140414,
+              418899739564,
+              196863423642,
+              245474920563
+            ]
+          },
+          "real_error_peak_feature": 56,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_max_error": "2980428929087/9007199254740992",
+      "expected_model_max_error": "2939643516991/9007199254740992",
+      "expected_numerator_range": [
+        -471091911,
+        525264613
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 4,
+      "mean_peak_phase_error_numerator_by_field": [
+        1588,
+        2101,
+        1817,
+        2911
+      ],
+      "prepare_cpu_ns": 1046932000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        259,
+        421
+      ]
+    },
+    {
+      "additional_rounding_max_error": "5568448242949/144115188075855872",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "9901651274961/36028797018963968",
+          "online_allocated_bytes": 158672384,
+          "online_cpu_ns": 2144634000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2141573208,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              15103388723481,
+              28213865726440,
+              14867103798080,
+              19415480981105
+            ],
+            "lookup": [
+              48347461620,
+              48347461620,
+              51946343083,
+              51946343083
+            ],
+            "weighted": [
+              7035260279050,
+              12325925251568,
+              7720520490385,
+              8942653694071
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "9901651274961/36028797018963968",
+          "online_allocated_bytes": 164007808,
+          "online_cpu_ns": 2569085000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2565377500,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              357021900550,
+              723641070268,
+              517916285866,
+              400621835788
+            ],
+            "lookup": [
+              811598049,
+              1558511040,
+              1509304074,
+              804850064
+            ],
+            "weighted": [
+              158767534711,
+              442713103024,
+              233384532317,
+              221097238701
+            ]
+          },
+          "real_error_peak_feature": 46,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_max_error": "10146732846289/36028797018963968",
+      "expected_model_max_error": "9901651274961/36028797018963968",
+      "expected_numerator_range": [
+        -372174163,
+        304822708
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 5,
+      "mean_peak_phase_error_numerator_by_field": [
+        1529,
+        2399,
+        1572,
+        2326
+      ],
+      "prepare_cpu_ns": 1027979000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        423,
+        111
+      ]
+    },
+    {
+      "additional_rounding_max_error": "3986781425013/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "3755554181657/18014398509481984",
+          "online_allocated_bytes": 158671608,
+          "online_cpu_ns": 2158645000,
+          "online_gc_cycles": 1,
+          "online_wall_ns": 2149457625,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              14722970516881,
+              28649627974773,
+              18123961882604,
+              19144665114581
+            ],
+            "lookup": [
+              45344556055,
+              45344556055,
+              50850896370,
+              50850896370
+            ],
+            "weighted": [
+              8729377856837,
+              15216557011490,
+              8339406896909,
+              8790242246030
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "3755554181657/18014398509481984",
+          "online_allocated_bytes": 164006080,
+          "online_cpu_ns": 2552654000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2548497958,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              212896244476,
+              760774953837,
+              400429161678,
+              351508045837
+            ],
+            "lookup": [
+              1126831666,
+              1975865888,
+              987302952,
+              1200805541
+            ],
+            "weighted": [
+              122934981074,
+              365746197024,
+              180294542030,
+              225504619601
+            ]
+          },
+          "real_error_peak_feature": 60,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_max_error": "3790333350425/18014398509481984",
+      "expected_model_max_error": "3755554181657/18014398509481984",
+      "expected_numerator_range": [
+        -1006176092,
+        273594904
+      ],
+      "first_arm": 1,
+      "max_address_displacement": 4,
+      "mean_peak_phase_error_numerator_by_field": [
+        1394,
+        2176,
+        1972,
+        1930
+      ],
+      "prepare_cpu_ns": 1029274000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        416,
+        457
+      ]
+    },
+    {
+      "additional_rounding_max_error": "6029619707049/72057594037927936",
+      "arms": {
+        "bundle": {
+          "crt_mismatches": [],
+          "max_real_error": "44564757784871/144115188075855872",
+          "online_allocated_bytes": 158669824,
+          "online_cpu_ns": 2141139000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2138202500,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              14945802035327,
+              26686414935917,
+              16723192679358,
+              19702272731397
+            ],
+            "lookup": [
+              70914480706,
+              70914480706,
+              42612957499,
+              42612957499
+            ],
+            "weighted": [
+              7498660208046,
+              15956037760855,
+              8317081541134,
+              8789393002237
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        },
+        "separate": {
+          "crt_mismatches": [],
+          "max_real_error": "44564757784871/144115188075855872",
+          "online_allocated_bytes": 164007808,
+          "online_cpu_ns": 2555737000,
+          "online_gc_cycles": 0,
+          "online_wall_ns": 2555938333,
+          "output_wire_bytes": 8408960,
+          "peak_phase_error_numerator_by_field": {
+            "final": [
+              313781883709,
+              817329352585,
+              359444363688,
+              682434114684
+            ],
+            "lookup": [
+              1211918603,
+              1112947203,
+              931465880,
+              1221780135
+            ],
+            "weighted": [
+              157782487028,
+              372571689088,
+              153772595685,
+              276241563031
+            ]
+          },
+          "real_error_peak_feature": 52,
+          "wrong": {
+            "crt": 0,
+            "final": 0,
+            "lookup": 0,
+            "phase_sum": 0,
+            "real_gate": 0,
+            "weighted": 0
+          }
+        }
+      },
+      "draw": 1,
+      "expected_address_window_max_error": "45977399372071/144115188075855872",
+      "expected_model_max_error": "44564757784871/144115188075855872",
+      "expected_numerator_range": [
+        -400278085,
+        428431844
+      ],
+      "first_arm": 0,
+      "max_address_displacement": 4,
+      "mean_peak_phase_error_numerator_by_field": [
+        1886,
+        2176,
+        2537,
+        2655
+      ],
+      "prepare_cpu_ns": 1036739000,
+      "prepared_input_bytes": 545516928,
+      "shared_wrong": {
+        "address_window": 0,
+        "centered_range": 0,
+        "mean": 0,
+        "reference_window": 0
+      },
+      "tokens": [
+        346,
+        62
+      ]
+    }
+  ],
+  "phase_error_denominator": 70368744210433,
+  "raw_sha256": "9af70113f0752636bff314d16ea58b10f8e770413d61837563153ce969679a22",
+  "schema": "mollu/batch-130/quantized-full-value-replay/v1"
+}

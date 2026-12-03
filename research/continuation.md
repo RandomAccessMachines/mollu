@@ -1,21 +1,33 @@
-# Resume Mollu after Batch 216
+# Resume Mollu after Batch 217
 
-**Next discovery gate.** Produce the two centered field gains from
-the actual encrypted F40 gaps and assemble them into one four-query
-coefficient panel. Reuse the B214 prepared receiver to locate the
-first differing phase. Keep the exact two-unit inherited gain and
-value support witnesses, and charge sample extraction or switching,
-public maps, relinearization and protected selected-output conversion.
-Keep the actual weighted output encrypted into the next consumer.
-Reject the profile if its cap or precision fails before funding a
-full packet comparison against B168. Recheck its physical degree,
-samplers and joint key transcript before drawing security conclusions.
-At field 50,177 with degree 2,048 the pinned backend's plaintext ring
-has degree 512. Use the raw phase codec and explicitly check unsigned
-coefficient extraction beyond position 511.
+**Next discovery gate.** Bind the gain panel to the actual encrypted
+F40 gap and retain ciphertext lineage through the weighted value
+receiver and the next encrypted consumer. Compare the full 32-query
+four-field layout at degree 16,384 with two 16-query panels in three
+fields at degree 8,192 under the same declared output. Use a prepared
+native receiver as the phase reference before installing the protected
+gain. Check raw QP issuance and unsigned coefficient extraction past
+the smaller plaintext-ring degree. Price each lookup field, shared
+key identities, sample extraction or switching, relinearization and
+protected selected-output conversion. Keep B214's two-unit prior and
+stock-support witnesses as failure gates. Compare against B168 after
+the paid encrypted path passes. Assess security with the actual
+physical degrees, samplers and joint key inventory.
 [B214 receiver](batches/214-delayed-coefficient-fold.md) ·
-[B216 occupancy gate](batches/216-query-crt-head-fold.md) ·
+[B217 full-packet frontier](batches/217-small-field-occupancy.md) ·
 [B168 paid comparison](batches/168-shared-weighted.md)
+
+**Four smaller fields survive the exact joint box.** B217 uses
+193, 257, 449 and 577 to carry all 32 queries at the original Q0.
+The exact decode-interval obstruction excludes every catalog trio
+at that same physical degree, including alternate decode-preserving
+integer lifts under the stated unit box. At degree 8,192, splitting
+into 16-query chunks restores the analytic three-field envelope
+with more tensor calls and fewer total coefficient positions. These
+are checks in the centered coefficient model. Native packed error,
+data movement, protected ingress and end-to-end runtime remain open.
+[Exact obstruction and controls](batches/217-small-field-occupancy.md) ·
+[Independent review](reviews/batch-217-independent.md)
 
 **Prepared receiver and packing.** B214 checks 768 selected native
 field values through one degree-two lowering and relin with separately

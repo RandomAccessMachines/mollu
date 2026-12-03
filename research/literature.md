@@ -158,6 +158,17 @@ and error findings within known algebraic mechanisms.
 [Lattigo BGV and CKKS](https://github.com/tuneinsight/lattigo/tree/v6.2.0/schemes) ·
 [B214–216 decisions](decisions/batches-214-216.md)
 
+B217 keeps the prior coefficient/CRT mechanism and increases the
+number of smaller plaintext fields. The new comparison is a finite
+capacity and simultaneous-error frontier for the actual packet.
+The centered decoder induces a cyclic interval of acceptable
+phases. Its width rules out compensating this three-field profile
+by alternate lifts that preserve the decoded value coefficients.
+This argument applies to the fixed coefficient layout and error
+box. [BGV phase convention](https://eprint.iacr.org/2011/277) ·
+[NeuJeans local convolution](https://arxiv.org/pdf/2312.04356#page=7) ·
+[B217 decision](decisions/batch-217.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

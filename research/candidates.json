@@ -5317,7 +5317,33 @@
       "status": {"nominal_CRT": "Exact finite pass", "unit_error_catalog": "Four-query scoped pass", "eight_query_unit_box": "Refuted", "native": "Open"},
       "outcome": {"class": "C", "scope": "Exact counterexample and bounded occupancy tradeoff on the prepared packet."},
       "decision": "Keep four queries as the largest bounded prototype. Exclude the tested larger layouts from the same deterministic box.",
-      "next": "Price a protected gain assembler and run the selected packed receiver on the actual ciphertext without reissuing the gain."
+      "next": "Retain the original two-field result and use B217's smaller-field full and split packet controls for protected gain assembly."
+    },
+    {
+      "id": "FHE-141",
+      "title": "Small-field CRT frontier for a full coefficient head-fold packet",
+      "origin": "Batch 217 changes the number and width of fields after Batch 216 finds the original full packing fails even a value-only unit box.",
+      "prior_art": ["BGV centered decoding and plaintext CRT", "NeuJeans query-factor local convolution", "Cheetah coefficient inner products"],
+      "novelty": "A scoped minimal full-packet field count and a cyclic decoding interval obstruction to alternate lifts on the fixed BGV model workload.",
+      "hypothesis": "Additional smaller fields allow all 32 queries to fit a simultaneous unit coefficient box with the original Q0 despite the two-field failure.",
+      "construction": "Keep the degree-16,384 coefficient contraction, select smaller distinct primes congruent to one modulo 64 and reconstruct the original factored integer outputs by CRT. Compare all three-field choices in the bounded catalog and the smallest-maximal four-field profile.",
+      "specification": "research/batches/217-small-field-occupancy-spec.md",
+      "manuscript": "research/batches/217-small-field-occupancy.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-96"],
+      "expected_correctness": "Four fields at 193, 257, 449 and 577 satisfy the simultaneous unit box for all selected coefficients. The cyclic decoding interval excludes every three-field full-packet option even under decode-preserving alternative value lifts in this model.",
+      "complexity": "Eight ideal QP tensors use 131,072 coefficient positions per limb in the four-field full packet. A three-field control at degree 8,192 uses 12 tensors and 98,304 positions for two chunks under the same box. Both prices exclude the protected predecessor and successor.",
+      "memory": "Neither packed deployment was issued. Shared keys require actual compatible material and a complete exposure and traffic analysis.",
+      "weaknesses": ["The result is exact and analytic under the frozen carrier and dense unit error assumptions.", "Native packed precision, security and paid application performance remain open."],
+      "counterexamples": ["benchmarks/batch-217-small-field-occupancy.json"],
+      "implementation": ["experiments/small_field_occupancy.py"],
+      "benchmarks": ["benchmarks/batch-217-small-field-occupancy.json"],
+      "review": "research/reviews/batch-217-independent.md",
+      "status": {"full_packet_three_field": "Restricted analytic rejection", "full_packet_four_field": "Exact and analytic conditional pass", "protected_pipeline": "Open"},
+      "outcome": {"class": "C", "scope": "Packing feasibility and a restricted lower bound on the number of fields for the full packet."},
+      "decision": "Fund the four-field full packet and retain the two-chunk three-field control for the next packed native comparison.",
+      "next": "Price and execute a protected gain and successor using both exact packings before ranking against B168."
     }
   ],
   "batches": [
@@ -5536,6 +5562,7 @@
     "213",
     "214",
     "215",
-    "216"
+    "216",
+    "217"
   ]
 }

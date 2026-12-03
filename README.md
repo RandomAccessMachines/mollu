@@ -117,12 +117,15 @@ runtime remains unmeasured. [Isolated first block](research/batches/210-isolated
 The prepared BGV receiver folds all eight heads by one coefficient
 product. A same-input comparison reduced wrong residues from **654
 of 768 to zero** by lowering after the product. An exact packed
-experiment retains four
-queries per ciphertext under the value-only unit error box. Eight
-already produce a wrong residue at the same Q0. Encrypted gain
-assembly, protected continuation and matched security remain open.
+experiment retains four queries per ciphertext under the value-only
+unit error box. Eight
+already produce a wrong residue at the same Q0. Four smaller fields
+fit the entire 32-query packet in an exact joint unit-error model.
+All three-field choices in that full-packet catalog fail. Encrypted
+gain assembly, protected continuation and matched security remain open.
 [Native receiver](research/batches/214-delayed-coefficient-fold.md) ·
-[Packed error frontier](research/batches/216-query-crt-head-fold.md)
+[Packed error frontier](research/batches/216-query-crt-head-fold.md) ·
+[Full packet with smaller fields](research/batches/217-small-field-occupancy.md)
 
 Three coefficient dot batches can now share one protected ring
 pair. The fused schedule halves the automorphism count and uses

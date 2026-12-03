@@ -108,6 +108,18 @@ consumer-contract experiment. [PEGASUS §III-D](https://eprint.iacr.org/2020/160
 [CKKS polynomial depth baseline](https://eprint.iacr.org/2020/1549) ·
 [B200–202 decisions](decisions/batches-200-202.md)
 
+B203 retains the standard balanced polynomial evaluation and
+changes the accuracy contract to match the actual head-zero
+gamma consumer. B205 applies rational Bernstein enclosures to
+the same fit and prices the remaining vector operands. In B204
+the BFV coefficient scaling and the BGV metadata tag are distinct
+from the recentering required by the next product. The alias
+concerns the pinned ordinary product and declared torus chart.
+[CKKS polynomial scheduling](https://eprint.iacr.org/2020/1549) ·
+[BFV in the torus, CHIMERA §3](https://eprint.iacr.org/2018/758) ·
+[Lattigo v6.2.0 BGV tensor](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/bgv/evaluator.go#L592-L681) ·
+[B203–205 decisions](decisions/batches-203-205.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

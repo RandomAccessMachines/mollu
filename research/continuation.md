@@ -1,31 +1,35 @@
-# Resume Mollu after Batch 202
+# Resume Mollu after Batch 205
 
-**Next discovery gate.** Screen a modular receiver for
-B201's two clear gain coordinates. Its exact phase map
-must preserve the coarse and fine residues on an
-actually permitted modulus and stay inside the
-first rounding margin with realistic row error.
-Charge both extractions, their key family and the
-F13 weighted fold, including residual terms and
-the required released representation. B200 closes
-both direct high-code CKKS Q4 lifts even granting
-slot assembly. B201 rejects the unexpanded equal-scale
-three-function chart for heads zero and two. Keep
-the clear two-code gain and its conditional precision.
-[B200 native scale obstruction](batches/200-high-code-return.md) ·
+**Next measurement gate.** Pair B203's complete head-zero
+release with composed B177 using fresh key blocks, disjoint
+warmup and a bound exclusive CPU window. B203 passed the two
+held-out packets and reduced the serialized bank by
+164,631,936 B on one correctness draw. Public preparation
+increased by 21,495,808 coefficient bytes. Keep the two
+deployments' basis and key differences explicit. Retain
+B177's separately measured delayed alternative. If the
+compact result warrants a further intervention, B205's
+exact broadcast chart can remove the eight prepared
+vector factors. Its scalar backend remains untested.
+[B203 native consumer](batches/203-consumer-rms.md) ·
+[B205 broadcast bound](batches/205-broadcast-inverse.md) ·
+[Current handoffs](decisions/batches-203-205.md)
+
+**Discovery gate.** B204 closes decode-only odd alignment
+for B201's gain fragments. The standard value product
+loses a centered carry on the pinned first witness, and
+the complementary BFV-style scalar path also fails.
+Require the next receiver to separate both aliased
+weighted samples and retain the value product at its
+canonical protected scale before pricing full assembly.
+Charge both extractions, return keys, rounding and
+release against B168. B200 closes both direct high-code
+Q4 lifts. B201 closes the unexpanded equal-scale
+three-function chart and preserves the clear two-code gain.
+[B200 centered capacity](batches/200-high-code-return.md) ·
 [B201 translated return](batches/201-weighted-return.md) ·
+[B204 product obstruction](batches/204-aligned-odd-carrier.md) ·
 [B168 paid projection](batches/168-shared-weighted.md)
-
-**Independent CKKS gate.** B202's unchanged P8 fit
-fails the prior all-head inverse check on holdout B.
-The exact head-zero clear layer still passes. A native
-consumer-specific test must prove the actual P8
-factorization and scales, measure approximate gamma
-suppression, and preserve the released first-block
-interface and all-slot energy range. Require the original
-control and a validation roster chosen without the P8 fit.
-[B202 all-head rejection](batches/202-factored-rms.md) ·
-[Current handoffs](decisions/batches-200-202.md)
 
 **Closed shapes and controls.** B197 rejects the
 B195 28-lane bank even with the favorable printed

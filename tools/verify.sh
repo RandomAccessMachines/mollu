@@ -369,6 +369,9 @@ python3 -m experiments.low_code_rotation | diff - benchmarks/batch-199-low-code-
 python3 -m experiments.high_code_return | diff - benchmarks/batch-200-high-code-return-replay.json
 python3 -m experiments.taylor_weighted_return_screen --verify
 python3 -m experiments.replay_b202_witness
+python3 -m experiments.replay_b203_consumer_rms | diff - benchmarks/batch-203-consumer-rms-replay.json
+python3 -m experiments.aligned_odd_carrier_screen --verify
+python3 -m experiments.broadcast_inverse_screen | diff - benchmarks/batch-205-broadcast-inverse.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

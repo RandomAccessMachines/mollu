@@ -17,6 +17,9 @@ MAX_GAP_NS = 5_000_000_000
 GO_TEST_ARGS = ["-test.run=^TestMinimalPipelineCampaign$", "-test.v", "-test.timeout=10m", "-test.count=1"]
 COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verification"}
 FRESH_CLASSIFIER = "classifier-fresh-client"
+COLD_CLASSIFIER = "classifier-cold-plan"
+COLD_JOINT_SHA256 = "4327155670129975488ec7ec14388b421956bbc744898b64b5b0dd696c76bda6"
+COLD_ORDERS = ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
 PROTOCOLS = {
     "confirmation": "mollu-batch015-confirmation/v1",
     "mixed-one-p": "mollu-batch016-mixed-one-p/v1",
@@ -26,11 +29,13 @@ PROTOCOLS = {
     "classifier-transaction": "mollu-batch239-classifier-transaction/v1",
     "classifier-early-bgv": "mollu-batch241-classifier-early-bgv/v1",
     FRESH_CLASSIFIER: "mollu-batch243-classifier-fresh-client/v1",
+    COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
 }
 CLASSIFIER_TESTS = {
     "classifier-transaction": "TestBatch239ClassifierTransaction",
     "classifier-early-bgv": "TestBatch241ClassifierTransaction",
     FRESH_CLASSIFIER: "TestBatch243FreshClientTransaction",
+    COLD_CLASSIFIER: "TestBatch253ColdPlanFirstTransaction",
 }
 
 
@@ -83,9 +88,12 @@ def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
     if mode in CLASSIFIER_TESTS:
         order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
-        return {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
-                "arm_order": list(order),
-                "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100"}
+        config = {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
+                  "arm_order": list(order), "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100"}
+        if mode == COLD_CLASSIFIER:
+            config.update(arm_order=list(COLD_ORDERS), joint_basis_sha256=COLD_JOINT_SHA256,
+                          preparation="fresh_public_plan_cached_raw_joint_basis", warmups=0)
+        return config
     config = {
         "mode": mode,
         "layout": "indexed",
@@ -154,7 +162,19 @@ def validate_prepared(prepared):
     workdir = Path(prepared["working_directory"])
     require(binary.is_absolute() and workdir.is_absolute() and is_digest(prepared["executable_sha256"]),
             "invalid prepared executable identity")
-    require(prepared["command"] == ["go", "test", "-c", "-p=2", "-o", str(binary), "."]
+    options = []
+    if "b253_overlay" in prepared:
+        if __package__:
+            from .b253_classifier_overlay import SOURCE, definition_bytes, payload
+        else:
+            from experiments.b253_classifier_overlay import SOURCE, definition_bytes, payload
+        overlay = prepared["b253_overlay"]
+        definition, replacement = Path(overlay["definition"]), Path(overlay["replacement"])
+        require(definition.is_absolute() and replacement.is_absolute() and definition.parent == replacement.parent and
+                overlay["definition_sha256"] == sha256(definition_bytes(workdir/SOURCE.name,replacement)) and
+                overlay["replacement_sha256"] == sha256(payload()), "B253 prepared build overlay mismatch")
+        options = ["-overlay",str(definition)]
+    require(prepared["command"] == ["go", "test", "-c", "-p=2", *options, "-o", str(binary), "."]
             and prepared["exit"] == 0 and prepared["go_version"].startswith("go version "),
             "invalid prepared build receipt")
     return binary, workdir
@@ -170,6 +190,9 @@ def validate_manifest(manifest):
             and manifest["configuration_sha256"] == digest_json(config), "configuration or protocol mismatch")
     prepared = manifest["prepared"]
     binary, workdir = validate_prepared(prepared)
+    require(("b253_overlay" in prepared) == (mode == COLD_CLASSIFIER), "classifier mode and compiled overlay differ")
+    if mode == COLD_CLASSIFIER:
+        require(not prepared["source_dirty"], "B253 confirmation requires the committed source revision")
     if mode in CLASSIFIER_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong classifier build")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
@@ -288,6 +311,14 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
     require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
             and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
+    if config["mode"] == COLD_CLASSIFIER:
+        if __package__:
+            from .replay_b253_cold_first_transaction import validate_report as validate_cold_classifier
+        else:
+            from experiments.replay_b253_cold_first_transaction import validate_report as validate_cold_classifier
+        require(report["overlay_sha256"] == manifest["prepared"]["b253_overlay"]["replacement_sha256"],
+                "B253 runner overlay differs from prepared material")
+        return validate_cold_classifier(report, config, started, ended)
     if config["mode"] in CLASSIFIER_TESTS:
         if __package__:
             from .replay_b239_classifier_transaction import validate_report as validate_classifier

@@ -18,14 +18,14 @@ import uuid
 
 try:
     from .execution_provenance import (
-        CLASSIFIER_TESTS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        CLASSIFIER_TESTS, COLD_CLASSIFIER, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
-        CLASSIFIER_TESTS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        CLASSIFIER_TESTS, COLD_CLASSIFIER, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
@@ -105,6 +105,13 @@ def prepare(output, repo=REPO, mode="confirmation"):
     build_env = {key: os.environ[key] for key in ("PATH", "HOME", "TMPDIR") if key in os.environ}
     build_env.update(LC_ALL="C", GOENV="off")
     try:
+        if mode == COLD_CLASSIFIER:
+            if __package__:
+                from .b253_classifier_overlay import generate
+            else:
+                from experiments.b253_classifier_overlay import generate
+            receipt["b253_overlay"] = generate(output / "overlay", workdir)
+            receipt["command"][4:4] = ["-overlay", receipt["b253_overlay"]["definition"]]
         receipt.update(source_identity(repo))
         receipt["go_version"] = subprocess.check_output(
             ["go", "version"], cwd=workdir, env=build_env, text=True, timeout=20).strip()
@@ -257,6 +264,11 @@ def run_attempt(series, prepared_path, reservation_path, mode):
             check_budget(series, attempt, PROTOCOLS[mode])
             prepared = strict_json(prepared_path.read_bytes())
             binary, workdir = validate_prepared(prepared)
+            require(("b253_overlay" in prepared) == (mode == COLD_CLASSIFIER), "launch mode differs from prepared overlay")
+            if mode == COLD_CLASSIFIER:
+                overlay = prepared["b253_overlay"]
+                require(not prepared["source_dirty"] and all(file_sha256(Path(overlay[name])) == overlay[name+"_sha256"]
+                        for name in ("definition", "replacement")), "B253 prepared overlay or committed source changed")
             require(file_sha256(binary) == prepared["executable_sha256"], "prepared executable hash mismatch")
             require(all(prepared[key] == value for key, value in source_identity(workdir.parent.parent).items()),
                     "launch source differs from prepared build")

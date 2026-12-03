@@ -126,6 +126,7 @@ def native_replay(raw, records, fixture_bytes):
     assert raw["input_sha256"] == sha256(fixture_bytes).hexdigest()
     assert len(raw["draws"]) == 2
     seen_keys = set()
+    results = []
     for draw in raw["draws"]:
         assert len(draw["transfers"]) == 8 and len(draw["switch_bank_bytes"]) == RANK
         assert all(n > 0 for n in draw["switch_bank_bytes"])
@@ -146,7 +147,14 @@ def native_replay(raw, records, fixture_bytes):
         assert high["gain_max_error"] <= 1.7e-6 and low["gain_max_error"] <= 1.7e-6
         for name in ("square", "weighted", "constant_weighted"):
             assert high[name+"_max_error"] > .2 and low[name+"_max_error"] <= .0005
-    return raw["draws"]
+        results.append({
+            "serialized_switch_bank_bytes": sum(draw["switch_bank_bytes"]),
+            "ratio_preserving_accepted_taps": sum(t["matches_gain_gate"] for t in draw["transfers"][:4]),
+            "normalized_lift_accepted_taps": sum(t["matches_gain_gate"] for t in draw["transfers"][4:]),
+            "largest_native_coefficient_delta": max(abs(int(t["actual_minus_exact"])) for t in draw["transfers"]),
+            "consumer_maximum_errors": draw["consumer"],
+        })
+    return results
 
 
 def main():

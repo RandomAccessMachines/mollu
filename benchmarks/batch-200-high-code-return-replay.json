@@ -50,7 +50,7 @@
   ],
   "native": [
     {
-      "consumer": {
+      "consumer_maximum_errors": {
         "normalized_control": {
           "constant_weighted_max_error": 1.8653984154745411e-06,
           "gain_max_error": 4.2504549355185055e-10,
@@ -64,93 +64,13 @@
           "weighted_max_error": 0.5000008582329158
         }
       },
-      "switch_bank_bytes": [
-        7865056,
-        7865056,
-        7865056
-      ],
-      "switch_bank_sha256": [
-        "c0870ad14c03d95e658bd473fb925814cb7823c11561d54c99f3428ff433de5c",
-        "5da6437eaea1866ae861671ad3a759bca294e4ae4896e7b49db6d5c8c5b737f9",
-        "d26a9b75cdd261a2299693856d4639d83039838810ff94209d97c7b34858e7b9"
-      ],
-      "transfers": [
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "47",
-          "centered_coefficient": "29230752136149869956620455079851552276991532780",
-          "lane": 0,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 0
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "-49",
-          "centered_coefficient": "-43846128204224804934930682619777328415487299146",
-          "lane": 1,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 0
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "-3",
-          "centered_coefficient": "58461504272299739913240910159703104553983065455",
-          "lane": 0,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 1
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "13",
-          "centered_coefficient": "-29230752136149869956620455079851552276991532714",
-          "lane": 1,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 1
-        },
-        {
-          "absolute_error": 131071.99999999965,
-          "actual_minus_exact": "6",
-          "centered_coefficient": "-2251795518717946",
-          "lane": 0,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 0
-        },
-        {
-          "absolute_error": 65536.00000000314,
-          "actual_minus_exact": "54",
-          "centered_coefficient": "1125893464391734",
-          "lane": 1,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 0
-        },
-        {
-          "absolute_error": 196608.00000000058,
-          "actual_minus_exact": "10",
-          "centered_coefficient": "3377708310462474",
-          "lane": 0,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 1
-        },
-        {
-          "absolute_error": 262143.99999999668,
-          "actual_minus_exact": "57",
-          "centered_coefficient": "-4503603922337735",
-          "lane": 1,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 1
-        }
-      ]
+      "largest_native_coefficient_delta": 57,
+      "normalized_lift_accepted_taps": 0,
+      "ratio_preserving_accepted_taps": 4,
+      "serialized_switch_bank_bytes": 23595168
     },
     {
-      "consumer": {
+      "consumer_maximum_errors": {
         "normalized_control": {
           "constant_weighted_max_error": 9.837010753923694e-07,
           "gain_max_error": 9.464934569612404e-10,
@@ -164,90 +84,10 @@
           "weighted_max_error": 0.5000008583462009
         }
       },
-      "switch_bank_bytes": [
-        7865056,
-        7865056,
-        7865056
-      ],
-      "switch_bank_sha256": [
-        "a11dffc0eb688d6bbb3ef744a750f4d13a0a35eebc5d20e82dca8572ea0f5261",
-        "b69ea16bde4ef8a56c08e315015c26066573debb82e723286de46ec040ff309a",
-        "2950692f73bf9ddde00b78613434a48367bd21236371bcc862647c7d5b92d16a"
-      ],
-      "transfers": [
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "34",
-          "centered_coefficient": "29230752136149869956620455079851552276991532767",
-          "lane": 0,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 0
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "-36",
-          "centered_coefficient": "-43846128204224804934930682619777328415487299133",
-          "lane": 1,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 0
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "51",
-          "centered_coefficient": "58461504272299739913240910159703104553983065509",
-          "lane": 0,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 1
-        },
-        {
-          "absolute_error": 0,
-          "actual_minus_exact": "-36",
-          "centered_coefficient": "-29230752136149869956620455079851552276991532763",
-          "lane": 1,
-          "matches_gain_gate": true,
-          "mode": "ratio_preserving",
-          "pair": 1
-        },
-        {
-          "absolute_error": 131071.9999999915,
-          "actual_minus_exact": "146",
-          "centered_coefficient": "-2251795518717806",
-          "lane": 0,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 0
-        },
-        {
-          "absolute_error": 65535.999999995984,
-          "actual_minus_exact": "-69",
-          "centered_coefficient": "1125893464391611",
-          "lane": 1,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 0
-        },
-        {
-          "absolute_error": 196608.00000000518,
-          "actual_minus_exact": "89",
-          "centered_coefficient": "3377708310462553",
-          "lane": 0,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 1
-        },
-        {
-          "absolute_error": 262143.99999999808,
-          "actual_minus_exact": "33",
-          "centered_coefficient": "-4503603922337759",
-          "lane": 1,
-          "matches_gain_gate": false,
-          "mode": "normalized_lift",
-          "pair": 1
-        }
-      ]
+      "largest_native_coefficient_delta": 146,
+      "normalized_lift_accepted_taps": 0,
+      "ratio_preserving_accepted_taps": 4,
+      "serialized_switch_bank_bytes": 23595168
     }
   ],
   "normalization_depth_and_price": {
@@ -297,7 +137,7 @@
     "benchmarks/batch-168-shared-weighted-comparison-raw.json": "d096f5998b8c80bf53d0a593d4197dd123256a6c664905fd4e74be8d318e10a2",
     "benchmarks/batch-197-shared-mask-cohort.json": "462e0c1ae0bf1e25abe082c70363be47cb599ded044479903a9bea788460e029",
     "benchmarks/batch-200-high-code-return-raw.json": "491c3ea30b9304e54032f3b759296933f7a92e908e89735f866b61b6a7d8870f",
-    "experiments/high_code_return.py": "d540b477b9270bae6ced3303c504f14cd66ef425229a1ae49322630c2dc8e01e",
+    "experiments/high_code_return.py": "14c2be85c3b851f1eb69158937c60471ec03545e436db2b416d03f3a1bcbb4af",
     "experiments/quantized/stories_b200_high_code_return_test.go": "67ef6b4d4d26e74d8f36aacc99b9e669eaaa5db41801c7c01bf8651f4bba9723",
     "research/batches/200-high-code-return-spec.md": "f11755cc13ac223f7f67b13bee85dbae38540351324342d80338eed42434d492"
   }

@@ -72,3 +72,23 @@ distinct amplification points in the shared carry correction.
 [Pinned scale-invariant evaluator](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/bgv/evaluator.go) ·
 [Fan and Vercauteren](https://eprint.iacr.org/2012/144) ·
 [B225 frozen receiver](225-early-carry-spec.md)
+
+## Metadata correction before the paid arithmetic gate
+
+The first field-193 launch stopped at the scale invariant metadata
+assertion. Its donor was created with the generic RLWE default
+real number scale 1, so Lattigo's BFV division used real division
+instead of modular division. Keep the first receipt. For one
+fresh field-193 execution only, explicitly attach the modular
+type to the two original scale-one tap copies. This preserves
+their already validated physical coefficient encoding and
+decoded scale of one. The corrected run compares both
+compositions on a single shared source draw. No weighted
+candidate completed in that field before the setup correction.
+
+The field-1,249 draw fails the actual raw P/6 guard. Its
+centered coefficient `−2,075,185,192,888,591` lies outside the
+allowed interval. Preserve that rejection with no further
+field-1,249 native issuance. Use the prepared remainder control
+on the actual field-193 input alongside the B225 archive. The
+second field contributes only the upstream guard result.

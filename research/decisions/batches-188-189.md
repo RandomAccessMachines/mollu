@@ -5,7 +5,8 @@ and Optimization ran a same-product native fold comparison in
 separate worktrees. Verification reconstructed the fixtures,
 checked the proposed arithmetic interfaces, and reproduced the
 decisive measurements from their original receipts.
-[Independent review](../reviews/batches-188-189-independent.md)
+[Independent review](../reviews/batches-188-189-independent.md) ·
+[Verification](../reviews/batches-188-190-verification.md)
 
 | Sender → recipient | Evidence | Decision |
 | --- | --- | --- |

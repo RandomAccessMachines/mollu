@@ -49,9 +49,9 @@ over both tested remainder representations. The quotient
 is exact for the earlier grid-16 contract.
 
 The fixed reciprocal roster first passes at $k=18,m=273$,
-with $b=32$ for the signed split. The affine quotient can
-shift the boundary by at most 0.028077 address units in
-this remainder range. Its sufficient guard uses 475
+with $b=32$ for the signed split. The argument before
+flooring changes by at most $115/4096$ address units
+in this remainder range. Its sufficient guard uses 475
 head/cells. For (423,111), head 0, a legal signed phase
 has grid-16 address 1842 and new address 1841. Both are
 admitted by the refit. At $k=17$, both screened
@@ -80,6 +80,21 @@ are 264, for both the 43- and 35-bit words. An evaluator
 receiving only those rounded tuples cannot distinguish
 them. This is a structural same-secret counterexample
 for two legal low-phase inputs.
+
+An aligned least-bit sign lookup also has a same-secret
+collision at 1,024 cells. At head one, (259,421) and
+(163,271) admit phases −47,408,640 and −12,602,864
+with disjoint gain bands. Fix public body −47,416,320
+and two selected bits. The respective public masks
+[3,856, 3,824] and [34,809,632, 3,824] produce true
+addresses 127,985 and 130,252. After alignment modulo
+$2^{19}$ and nearest division by 512, both masks are
+[129, 127], and the common body rounds to 768.
+A common body offset leaves the two rounded tuples equal.
+This rules out that independent exact lowest-bit path
+without restricting joint extraction or a direct gain
+function. Use the signed map in the replay to reproduce
+the shifted word at each listed coefficient.
 
 A direct exact bit extractor from encrypted secret bits
 has a separate cost problem. On a legal mask subcube,
@@ -118,7 +133,8 @@ sign-compatible public preparation. Encrypted extraction,
 matched security and end-to-end runtime remain open.
 [Multiply-shift division](https://doi.org/10.1145/178243.178249) ·
 [Prime-power digit removal](https://eprint.iacr.org/2022/1363) ·
-[Extended TFHE](https://eprint.iacr.org/2023/402)
+[Extended TFHE](https://eprint.iacr.org/2023/402) ·
+[Independent review](../reviews/batch-190-independent.md)
 
 ~~~sh
 python3 -B -m experiments.affine_torus_address |

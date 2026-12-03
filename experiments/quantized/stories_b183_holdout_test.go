@@ -217,10 +217,11 @@ func TestBatch183B179Holdout(t *testing.T) {
 		}
 	}
 	complete = maps.Equal(sources, complexPanelSourceHashes(t))
-	var controls, candidate bool = true, codecPass
+	controls, candidate, structural := true, codecPass, true
 	for _, block := range blocks {
 		for _, arm := range block.Arms {
 			for _, packet := range arm.Packets {
+				structural = structural && len(packet.Checks) == 10 && packet.Failure != "mutated input"
 				if arm.Name == "composed" {
 					controls = controls && packet.Pass
 				} else {
@@ -230,7 +231,7 @@ func TestBatch183B179Holdout(t *testing.T) {
 		}
 	}
 	switch {
-	case !complete || !controls:
+	case !complete || !controls || !structural:
 		qualification = "inconclusive"
 	case !candidate:
 		qualification = "rejected"

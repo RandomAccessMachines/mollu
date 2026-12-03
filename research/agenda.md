@@ -11,16 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Transport bounded table digits into one small odd plaintext
-field and execute the first encrypted multiply. The fine
-Trace and direct strided value paths missed the required
-output gate despite stronger sampled controls. Use the
-original B108 transport and a fresh native encrypted field
-value at matched scale and level. Continue to multiple
-fields only if the first operation has enough precision
-to matter. Keep the tuned CKKS cut through value mixing
-and head folding as the full comparator.
-[Current decisions](decisions/batches-118-122.md) · [Continuation](continuation.md)
+Compare the five-digit two-field bundle with the three-digit
+separate bank through the complete eight-head, four-feature
+prepared fold. Keep the final exact residue gate and charge
+the larger rotation bank, prepared input wire and all online
+head work. The current three-digit bundle halves rotations
+and raises and fails two final residues. A passing stronger
+bank would justify testing complete field coverage. Keep
+the tuned CKKS cut through value mixing and head folding
+as the full comparator.
+[Current decisions](decisions/batches-123-127.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

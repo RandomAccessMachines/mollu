@@ -609,3 +609,20 @@ The same-ring extraction result follows from geometric
 orthogonality for a 2-adic negacyclic root. The stride
 screen evaluates inherited arithmetic error after changing
 that output contract. [Extended accumulators](https://eprint.iacr.org/2023/402) · [HERMES](https://eprint.iacr.org/2023/1244) · [Current results](decisions/batches-118-122.md)
+
+## Batches 123–127 coefficient fields and prepared products
+
+CHIMERA is a direct antecedent for torus-to-ring scale and
+representation changes. HERMES prices a degree-raising ring
+embedding and related packing interfaces. The shared lookup
+uses ordinary CRT scaling atop that kind of degree raise.
+Full-domain functional bootstrapping and digit decomposition
+already address high-precision input encodings. The batches
+compare where the digit and residue representations run out
+of phase margin on the same learned table and distinguish
+native invariant multiplication from prepared RGSW action.
+The single-rational-phase theorem models exact scalar reads
+and limits their error multipliers. The full eight-head
+experiment shows why that local mechanism needs a separate
+folding budget, even when each head decodes correctly.
+[CHIMERA](https://eprint.iacr.org/2018/758) · [HERMES](https://eprint.iacr.org/2023/1244) · [FDFB and digits](https://eprint.iacr.org/2023/645) · [Results](decisions/batches-123-127.md)

@@ -446,6 +446,21 @@
       "scope": "Joint transcript of server gap-gadget conversion",
       "statement": "The short LWE key is related to the long binary key. One or two rotation banks encrypt the short secret under that long key. The scheme-switch key encodes the long secret under itself, and the Trace keys expose its automorphic versions. The input may supply several GLWE encryptions of the same gap at different row scales.",
       "status": "The exact exposure was inventoried. No joint security reduction or CKKS security equivalence has been established."
+    },
+    "ALG-53": {
+      "scope": "Exact reads of a single rational phase in two distinct prime fields",
+      "statement": "The carrier is reduced with positive denominator. Each read is one integer multiple of that same phase and has nonzero message scale modulo its field prime. Exactness at the unit message gives the stated integer equation for each read.",
+      "status": "Lean proves divisibility by the product of the field primes and the resulting lower bound on the absolute phase-error multiplier. Several lanes, approximate reads, and nonlinear work have separate scope."
+    },
+    "NUM-21": {
+      "scope": "Coefficient-field transport and prepared value continuation",
+      "statement": "Use the archived table and model fixture, proportional switching and keyed stride embedding, with declared common target modulus and actual centered field reads. The external-product paths receive pre-issued gap or gap-and-value polynomials. Accuracy gates cover the specified coefficients and sampled inputs; output signed range is a separate CRT obligation.",
+      "status": "Narrow two-field multiplication qualifies on the sampled packets. Its eight-head, four-feature continuation loses two final residues in the bundle and has insufficient CRT range in both arms."
+    },
+    "SEC-13": {
+      "scope": "Joint exposure of the prepared coefficient-field experiment",
+      "statement": "A short LWE secret is related to the degree-2048 source GLWE secret. A keyed bridge transports from its embedded version to an independent degree-8192 target. Fields share the realized target secret; the issuer prepares request-dependent encrypted gap/value polynomials and means under it. B123 additionally exposes target automorphism and relinearization material; B126 exposes a relinearization key for its ordinary multiplication control.",
+      "status": "The realized material and its serialization costs are recorded. Joint security and equivalence with the packed CKKS comparator remain open."
     }
   }
 }

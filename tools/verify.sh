@@ -270,6 +270,14 @@ python3 -m experiments.stories_server_gap 120 \
   | diff - benchmarks/batch-120-trace-noise-replay.json
 python3 -m experiments.stories_strided_value \
   | diff - benchmarks/batch-122-strided-value.json
+python3 -m experiments.stories_field_bridge 123 \
+  | diff - benchmarks/batch-123-small-field-products-replay.json
+python3 -m experiments.stories_field_bridge 124 \
+  | diff - benchmarks/batch-124-bundled-fields-replay.json
+python3 -m experiments.stories_field_bridge 126 \
+  | diff - benchmarks/batch-126-field-operators-replay.json
+python3 -m experiments.stories_field_bridge 127 --require-arm separate \
+  | diff - benchmarks/batch-127-prepared-field-value-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

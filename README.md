@@ -109,6 +109,18 @@ that extraction, yet inherited weight error still exceeded
 the application gate in direct arithmetic.
 [Gap and value decisions](research/decisions/batches-118-122.md)
 
+A shared coefficient lookup now feeds two small fields into
+prepared encrypted multiplication. On all 24 sampled packets
+it preserves every coefficient and takes about half the
+diagnostic CPU time of separate lookups. The eight-head,
+four-feature value fold exposes the next constraint. Each
+weighted head is exact, while the bundled path misses two
+of 48 final residues after addition. Lean establishes the
+minimum phase-error multiplier for an exact single-carrier
+two-field scalar read. Full CRT range, operand preparation,
+and a matched advantage over the packed CKKS cut remain open.
+[Coefficient-field decisions](research/decisions/batches-123-127.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

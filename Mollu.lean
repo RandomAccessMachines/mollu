@@ -55,3 +55,4 @@ import Mollu.TorusResidue
 import Mollu.DigitCoordinateProduct
 import Mollu.PairedDigitHorner
 import Mollu.LinearScalarExtraction
+import Mollu.LinearPhaseBundle

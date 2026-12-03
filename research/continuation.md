@@ -1,32 +1,36 @@
-# Resume Mollu after Batch 122
+# Resume Mollu after Batch 127
 
-**Next experiment.** Change the error representation before
-the value multiply. At target degree 8,192 first test the
-NTT-friendly plaintext field `p=65537`, with `p=1+2^16`,
-against the one-field B108 bridge. Split a real cubic table
-coefficient into balanced radix-`2^15` digits, so each
-lookup phase has `|m|/2^16 ≤ 1/4`. The existing close-prime
-arithmetic then leaves a quarter-cell for error before
-transport. Use the first derivative coefficient `a₁` for
-this test. Its signed folded range is `[-45530,45530]`,
-and the split has maximum low magnitude 15,728 and high
-magnitude 1. The last two coefficient tables fit one
-digit each at the same radix. On the 128 table rows and
-their negations the noiseless check `phase = round(Q*m/2^16)`
-followed by the B108 centered decoder gives 56 direct misses
-at `p=65537` and none after splitting. This uses the archived
-`Q=70368744210433` and omits ring-switch and Trace error.
-Recombine in the field, then multiply by an actual encrypted
-quantized `G` at the same native ciphertext level and scale.
-Compare to B108 transport and fresh target-field
-encryption. Record every stage's actual signed residual,
-all slot mismatches, output level and scale, keys and
-operation costs. The pre-transport margin does not pay
-the ring switch, constant Trace, or the ciphertext product.
-Continue to a CRT cover and the existing BGV contraction
-only if one real field operation passes the declared gate.
-[Bridge semantics](batches/108-torus-residue-bridge.md) ·
-[Paid field suffix](batches/109-modular-value.md) · [Packed CKKS control](batches/110-packed-attention-control.md)
+**Next experiment.** Reuse the exact two-field prepared cubic
+and four-feature value contraction across all eight heads. Keep
+the original separate `11×3` bank and compare it with one
+predeclared bundled `9×5` bank on fresh paired inputs and keys.
+Use the same target switch, RGSW operands, means and final
+integer-residue gate. Time both paths including the fold and
+report the separate issuance costs and reusable serialized
+material. The candidate doubles field occupancy per lookup
+and uses the larger rotation bank. B124 suggests better
+terminal phase margin at `9×5`. The final head fold is the
+decisive test. Retain every failed packet and stop tuning this
+profile if it misses the gate. Only a pass motivates an exact
+field-cover and feature-throughput comparison with the packed
+CKKS cut. The current two-field modulus leaves the full signed
+range obligation unsatisfied.
+[Prepared fold](batches/127-prepared-field-value-dot.md) ·
+[Current decisions](decisions/batches-123-127.md) · [Packed CKKS control](batches/110-packed-attention-control.md)
+
+At `p=65537`, field rounding removes terminal coefficient
+misses. The fresh native invariant products also fail at that
+profile. Narrower no-Trace fields give passing fresh controls,
+but invariant multiplication still fails on transported inputs.
+Field-specific prepared RGSW passes at `(113,257)`, using
+about half the diagnostic CPU of separate lookups. The wider
+bundle also fails under public scaling. A single exact rational
+carrier read by public scalars has an absolute error multiplier
+at least the product of the two distinct field primes. In the
+actual eight-head cut the narrower three-digit bundle is exact
+through every weighted head, then misses two of 48 final
+residues due to accumulated phase error.
+[Operator evidence](batches/126-field-multiplication-carry.md) · [Formal scope](batches/125-linear-bundle-targets.md)
 
 The current server-gap route fails. In B119, independently
 scaled and fresh wide gadgets fail on the same largest

@@ -352,6 +352,13 @@ Mollu.KeylessColumns.normalized_square_two.{u_1} {R : Type u_1} [CommRing R] (t 
       (t * a ^ 2 + t * (2 * a * b) * s + t * (b ^ 2 + 2 * a * c) * s ^ 2 + t * (2 * b * c) * s ^ 3 +
         t * c ^ 2 * s ^ 4) =
     (t * (a + b * s + c * s ^ 2)) ^ 2
+Mollu.LinearPhaseBundle.field_divides_carrier (a d : ℤ) (p : ℕ) (u k n : ℤ) (_denominator_pos : 0 < d)
+  (coprime : IsCoprime a d) (prime : Nat.Prime p) (nonzero : ¬↑p ∣ k) (read : ↑p * u * a = d * (k + ↑p * n)) :
+  ↑p ∣ d ∧ d ∣ ↑p * u
+Mollu.LinearPhaseBundle.two_field_exact_read_lower_bound (a d : ℤ) (p q : ℕ) (u v k l n m : ℤ) (denominator_pos : 0 < d)
+  (coprime : IsCoprime a d) (pPrime : Nat.Prime p) (qPrime : Nat.Prime q) (distinct : p ≠ q) (pNonzero : ¬↑p ∣ k)
+  (qNonzero : ¬↑q ∣ l) (pRead : ↑p * u * a = d * (k + ↑p * n)) (qRead : ↑q * v * a = d * (l + ↑q * m)) :
+  ↑p * ↑q ∣ d ∧ ↑p * ↑q ≤ |↑p * u| ∧ ↑p * ↑q ≤ |↑q * v|
 Mollu.LinearScalarExtraction.negacyclic_geometric_sum.{u_1} {R : Type u_1} [CommRing R] (r a : ℕ) (y : R)
   (root : y ^ 2 ^ r = -1) (positive : 0 < a) (below : a < 2 ^ r) : ∑ i ∈ Finset.range (2 ^ r), (y ^ (2 * a)) ^ i = 0
 Mollu.LinearScalarExtraction.uniform_extractor_coeff_divisible.{u_1} {R : Type u_1} [CommRing R] (r w : ℕ) (y α : R)

@@ -1,0 +1,273 @@
+{
+  "guarded_gaps": 264,
+  "phase_error_bound": {
+    "combined_real_gap_error": "24907/125829120",
+    "incoming_phase_turn_guard": "1/524288",
+    "maximum_component_rounding_sum_q_units": 1840,
+    "maximum_lift": 115,
+    "maximum_signed_remainder_sum": 110400,
+    "modulus_scale_conversion_turns": "3911/4026531840",
+    "reciprocal_approximation_turns": "115/536870912"
+  },
+  "protected_phase_basis": [
+    2013265921,
+    1099510054913
+  ],
+  "schema": "mollu/batch-192/smooth-affine-gain-screen/v1",
+  "screen": [
+    {
+      "Taylor_order": 2,
+      "Taylor_remainder_bound": "1520875/6442450944",
+      "combined_gain_error_bound": "3066141/10737418240",
+      "full_turn_cells": 32768,
+      "full_weighted_feature_error_bound": "8184294489268925039/9444732965739290427392",
+      "maximum_bound_feature": {
+        "feature": 20,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "meets_feature_bound": false,
+      "meets_gain_bound": false,
+      "pricing": {
+        "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+        "B168_complete_serialized_budget_bytes": 64493158,
+        "B178_ingress_serialized_bytes": 3933936,
+        "actual_coarse_CKKS_return_bytes": null,
+        "actual_online_cpu_ns": null,
+        "direct_enlarged_LUT_BRK_serialized_bytes": 1440743464,
+        "extended_LUT_chunks_per_lane": 32,
+        "issued_padded_selector_ciphertexts": 24,
+        "minimum_initial_residue_level": 4,
+        "one_B178_BRK_serialized_bytes": 45023272,
+        "optimistic_one_poly_cost_first_relin_after_rescale": 2621440,
+        "optimistic_one_poly_cost_one_rotate_at_input_level": 3932160,
+        "optimistic_one_poly_selector_coeff_bytes": 15728640,
+        "partial_total_bytes_including_one_rotate_and_one_relin": 71239448,
+        "pinned_extended_interior_external_products_all_lanes": 5578752,
+        "reduction_to_match_B168_before_coarse_value_return_bytes": 6746290,
+        "stock_BRK_ingress_selectors_subtotal_bytes": 64685848
+      },
+      "real_residue_gap_bound": "115/512",
+      "synthetic_failure_in_actual_guard": {
+        "absolute_error_lower_bound_f60": 148506369981900,
+        "active_secret_blocks": 229,
+        "affine_mask_word": 524288,
+        "coarse_gap": "173/256",
+        "coarse_half_cell_word": 524288,
+        "continuous_gap": "120695199/134217728",
+        "dyadic_residual_gap": "29993375/134217728",
+        "f40": 988734991470,
+        "head": 0,
+        "nominal_q_phase": 28287935,
+        "public_body": 21253055,
+        "query": 1,
+        "repeated_public_mask": 30720,
+        "tokens": [
+          423,
+          111
+        ]
+      }
+    },
+    {
+      "Taylor_order": 2,
+      "Taylor_remainder_bound": "1520875/51539607552",
+      "combined_gain_error_bound": "20356759/257698037760",
+      "full_turn_cells": 65536,
+      "full_weighted_feature_error_bound": "26806314643677039199/70835497243044678205440",
+      "maximum_bound_feature": {
+        "feature": 56,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "meets_feature_bound": true,
+      "meets_gain_bound": true,
+      "pricing": {
+        "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+        "B168_complete_serialized_budget_bytes": 64493158,
+        "B178_ingress_serialized_bytes": 3933936,
+        "actual_coarse_CKKS_return_bytes": null,
+        "actual_online_cpu_ns": null,
+        "direct_enlarged_LUT_BRK_serialized_bytes": 2881486888,
+        "extended_LUT_chunks_per_lane": 64,
+        "issued_padded_selector_ciphertexts": 24,
+        "minimum_initial_residue_level": 4,
+        "one_B178_BRK_serialized_bytes": 45023272,
+        "optimistic_one_poly_cost_first_relin_after_rescale": 2621440,
+        "optimistic_one_poly_cost_one_rotate_at_input_level": 3932160,
+        "optimistic_one_poly_selector_coeff_bytes": 15728640,
+        "partial_total_bytes_including_one_rotate_and_one_relin": 71239448,
+        "pinned_extended_interior_external_products_all_lanes": 11157504,
+        "reduction_to_match_B168_before_coarse_value_return_bytes": 6746290,
+        "stock_BRK_ingress_selectors_subtotal_bytes": 64685848
+      },
+      "real_residue_gap_bound": "115/1024"
+    },
+    {
+      "Taylor_order": 1,
+      "Taylor_remainder_bound": "2645/4194304",
+      "combined_gain_error_bound": "342307/503316480",
+      "full_turn_cells": 65536,
+      "full_weighted_feature_error_bound": "57809224685335811917/28334198897217871282176",
+      "maximum_bound_feature": {
+        "feature": 20,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "meets_feature_bound": false,
+      "meets_gain_bound": false,
+      "pricing": {
+        "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+        "B168_complete_serialized_budget_bytes": 64493158,
+        "B178_ingress_serialized_bytes": 3933936,
+        "actual_coarse_CKKS_return_bytes": null,
+        "actual_online_cpu_ns": null,
+        "direct_enlarged_LUT_BRK_serialized_bytes": 2881486888,
+        "extended_LUT_chunks_per_lane": 64,
+        "issued_padded_selector_ciphertexts": 24,
+        "minimum_initial_residue_level": 3,
+        "one_B178_BRK_serialized_bytes": 45023272,
+        "optimistic_one_poly_cost_first_relin_after_rescale": 1572864,
+        "optimistic_one_poly_cost_one_rotate_at_input_level": 2621440,
+        "optimistic_one_poly_selector_coeff_bytes": 12582912,
+        "partial_total_bytes_including_one_rotate_and_one_relin": 65734424,
+        "pinned_extended_interior_external_products_all_lanes": 11157504,
+        "reduction_to_match_B168_before_coarse_value_return_bytes": 1241266,
+        "stock_BRK_ingress_selectors_subtotal_bytes": 61540120
+      },
+      "real_residue_gap_bound": "115/1024",
+      "synthetic_failure_in_actual_guard": {
+        "absolute_error_lower_bound_f60": 674017055759437,
+        "active_secret_blocks": 229,
+        "affine_mask_word": 262144,
+        "coarse_gap": "-829/512",
+        "coarse_half_cell_word": 262144,
+        "continuous_gap": "-809132331/536870912",
+        "dyadic_residual_gap": "60137173/536870912",
+        "f40": -1657102946211,
+        "head": 1,
+        "nominal_q_phase": -47410096,
+        "public_body": -50927536,
+        "query": 0,
+        "repeated_public_mask": 15360,
+        "tokens": [
+          259,
+          421
+        ]
+      }
+    },
+    {
+      "Taylor_order": 1,
+      "Taylor_remainder_bound": "2645/16777216",
+      "combined_gain_error_bound": "104257/503316480",
+      "full_turn_cells": 131072,
+      "full_weighted_feature_error_bound": "17943142393355114317/28334198897217871282176",
+      "maximum_bound_feature": {
+        "feature": 20,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "meets_feature_bound": false,
+      "meets_gain_bound": false,
+      "pricing": {
+        "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+        "B168_complete_serialized_budget_bytes": 64493158,
+        "B178_ingress_serialized_bytes": 3933936,
+        "actual_coarse_CKKS_return_bytes": null,
+        "actual_online_cpu_ns": null,
+        "direct_enlarged_LUT_BRK_serialized_bytes": 5762973736,
+        "extended_LUT_chunks_per_lane": 128,
+        "issued_padded_selector_ciphertexts": 24,
+        "minimum_initial_residue_level": 3,
+        "one_B178_BRK_serialized_bytes": 45023272,
+        "optimistic_one_poly_cost_first_relin_after_rescale": 1572864,
+        "optimistic_one_poly_cost_one_rotate_at_input_level": 2621440,
+        "optimistic_one_poly_selector_coeff_bytes": 12582912,
+        "partial_total_bytes_including_one_rotate_and_one_relin": 65734424,
+        "pinned_extended_interior_external_products_all_lanes": 22315008,
+        "reduction_to_match_B168_before_coarse_value_return_bytes": 1241266,
+        "stock_BRK_ingress_selectors_subtotal_bytes": 61540120
+      },
+      "real_residue_gap_bound": "115/2048",
+      "synthetic_failure_in_actual_guard": {
+        "absolute_error_lower_bound_f60": 171270581696853,
+        "active_secret_blocks": 229,
+        "affine_mask_word": 131040,
+        "coarse_gap": "-3201/2048",
+        "coarse_half_cell_word": 131072,
+        "continuous_gap": "-809139627/536870912",
+        "dyadic_residual_gap": "29983317/536870912",
+        "f40": -1657102946211,
+        "head": 1,
+        "nominal_q_phase": -47410096,
+        "public_body": -49168816,
+        "query": 0,
+        "repeated_public_mask": 7680,
+        "tokens": [
+          259,
+          421
+        ]
+      }
+    },
+    {
+      "Taylor_order": 1,
+      "Taylor_remainder_bound": "2645/67108864",
+      "combined_gain_error_bound": "89489/1006632960",
+      "full_turn_cells": 262144,
+      "full_weighted_feature_error_bound": "27521280531999803999/70835497243044678205440",
+      "maximum_bound_feature": {
+        "feature": 56,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "meets_feature_bound": true,
+      "meets_gain_bound": true,
+      "pricing": {
+        "B168_complete_process_cpu_median_ns_diagnostic": 206968000,
+        "B168_complete_serialized_budget_bytes": 64493158,
+        "B178_ingress_serialized_bytes": 3933936,
+        "actual_coarse_CKKS_return_bytes": null,
+        "actual_online_cpu_ns": null,
+        "direct_enlarged_LUT_BRK_serialized_bytes": 11525947432,
+        "extended_LUT_chunks_per_lane": 256,
+        "issued_padded_selector_ciphertexts": 24,
+        "minimum_initial_residue_level": 3,
+        "one_B178_BRK_serialized_bytes": 45023272,
+        "optimistic_one_poly_cost_first_relin_after_rescale": 1572864,
+        "optimistic_one_poly_cost_one_rotate_at_input_level": 2621440,
+        "optimistic_one_poly_selector_coeff_bytes": 12582912,
+        "partial_total_bytes_including_one_rotate_and_one_relin": 65734424,
+        "pinned_extended_interior_external_products_all_lanes": 44630016,
+        "reduction_to_match_B168_before_coarse_value_return_bytes": 1241266,
+        "stock_BRK_ingress_selectors_subtotal_bytes": 61540120
+      },
+      "real_residue_gap_bound": "115/4096"
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/batch-132-terminal-packed-attention-fixture.json": "6d3cffbfef6cea3190abcba244dcad0209bbedea63f1421478da85e3c3dd2f22",
+    "benchmarks/batch-154-projection-fixture.json": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "benchmarks/batch-166-projected-full-raw.json": "02e34e56d6e06bbe21e14101bcde1b4dccc27fc4b9fdc6562e8fff58603cda23",
+    "benchmarks/batch-168-shared-weighted-comparison-raw.json": "d096f5998b8c80bf53d0a593d4197dd123256a6c664905fd4e74be8d318e10a2",
+    "benchmarks/batch-178-module-sign-raw.json": "3df1a054936cb8cfe3aca11b623ce8c99d36074a7619062adb99335d2b59470e",
+    "benchmarks/batch-190-affine-torus-address.json": "dbe298290655d17933b294736a79f779baaa357504171469f8dc374eeedcfb49",
+    "experiments/periodic_state_screen.py": "585c694563d9dda8208b37554f76ccd34c742059a2af8175eabfccbd90ec9986",
+    "experiments/smooth_affine_gain_screen.py": "1330d2d5827b8decbbffa3aae73f574d312b5810db6f6203cd24c7bec922708f",
+    "research/batches/192-smooth-affine-gain-spec.md": "13a88294437fb4ee67201ccc165ef9227eeabd7920eb0bbd9b5e9310bac56984"
+  },
+  "weighted_features": 2112
+}

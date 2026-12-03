@@ -13,7 +13,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Keep the qualified B228 one-head carry receiver. Screen batched protected addresses with all selector and basis costs charged. Require packed gain transport and B221's actual encrypted residual boundary before comparing against B168. |
+| Discovery | Keep the qualified B228 one-head carry receiver and close B229's degree-scaled address packing. Test a sparse producer before per-head extraction, with a charged return to the B221 encrypted residual boundary. |
 | Optimization | Retain B210's smaller scalar P8 deployment and the closed timing decision. B215 passes the trained successor bit for bit with three fewer relinearized products. Compare shared square with the same scalar deployment if a separately reserved schedule-only campaign is warranted. |
 | Verification | Preserve B223 and B226 wrapped products, the B226 guard rejection and B228's one-head scope. Challenge any batched producer's key compatibility, dense error and arithmetic count before encrypted confirmation. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |

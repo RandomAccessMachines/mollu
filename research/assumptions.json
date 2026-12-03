@@ -802,6 +802,11 @@
       "statement": "Use positive odd P and a degree-one negacyclic phase congruent to P times the chart plus its error modulo qP. The sum of the two centered component remainders has phase equal to the chart error plus P times the carry at the selected coordinate. To infer a decoded weighted residue also require a correctly transported carry, a constant ideal value with error divisible by t, and a centered unwrapped decoder argument at q.",
       "status": "Lean proves the integer quotient phase and constant-value residue under their stated assumptions. Exact native fixtures compare q/P words and actual same-key lowering. Neither theorem bounds native noise or establishes a full Go refinement."
     },
+    "ALG-100": {
+      "scope": "Independent coefficient strands and cross-prime CRT-lane conversion",
+      "statement": "Keep the same realized selector row coefficients, small-ring secret embedded in the large ring by Y=X^b, active prime bases and coefficientwise lift and centered lowering. Direct work counts use the B220 and B227 schedules, 256 addresses and one carry per address. The CRT witness uses q=17, P=41 and Y=X².",
+      "status": "Exact small-ring replay and separate review establish both compatible coefficient-strand action and cross-prime CRT failure. Operation counts are structural and no native wide packed switch was timed."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

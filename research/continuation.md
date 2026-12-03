@@ -1,17 +1,33 @@
-# Resume Mollu after Batch 228
+# Resume Mollu after Batch 229
 
-**Next discovery gate.** Find a public batched address map
-for the 32-query, eight-head boundary. For independent protected
-addresses, require exact address and signed lookup correspondence,
-count external-product coefficients and transforms after packing,
-and price the realized selector and output keys. Include the
-gain transport to the packed receiver and its actual encrypted
-skip. A serial rotor per address, or merely larger ciphertexts
-with the same arithmetic per address, misses this gate.
-Only share a carry across fields if they have one common physical
-P-limb phase and guard. Compare budgets against B168 before
-funding a many-address native campaign.
+**Next discovery gate.** Move batching before independent
+address extraction. Starting with the actual B178 projected
+coefficient roster, compare a sparse RLWE-to-MLWE extraction
+with the BatchBoot decryption and support-encoded update rule.
+First derive an exact two-address example under the same
+realized source law or charge any new secret and conversion.
+Require guarded outputs at two independently varied addresses,
+then price all 256, including odd-field return and the encrypted
+skip. Rule out the proposed shape if it only reduces calls by
+growing the ring, needs an unsupported map across Q/P, or
+exceeds the B168 key budget before return. Keep time estimates
+separate from arithmetic. A promising shape must qualify
+against the existing same-bank serial reference before a full
+campaign. [BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
 [B168 paid control](batches/168-shared-weighted.md) · [Handoff](handoffs/guarded-carry.md)
+
+**Closed degree-scaled address packing.** B229 maintains the
+same realized selector and local errors in coefficient-interleaved
+strands under the embedded secret. The modeled 3,418,357,760
+direct external-product coefficient visits stay the same at
+256 addresses even at one optimistic carry per address.
+Actual prime root capacities also limit wider CRT lanes.
+Fixed-prime CRT products agree with separate execution, while
+the tested lift and centered lowering fail to commute with the
+cross-prime projection. Keep the exact same-bank strand identity
+and both counterexamples. A different sparse producer or a
+different basis-conversion algorithm has its own obligation.
+[B229](batches/229-packed-selector.md) · [Review](reviews/batch-229-independent.md)
 
 **Qualified protected receiver.** B227 recovers a nonzero
 carry from the actual encrypted F40 gap. B228 applies one

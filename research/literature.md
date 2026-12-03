@@ -1099,3 +1099,19 @@ and supports a receiver schedule for one protected head.
 [BFV](https://eprint.iacr.org/2012/144) ·
 [Pinned Lattigo ring trace](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_automorphism.go) ·
 [Decisions](decisions/batches-223-228.md)
+
+B229 isolates two distinct uses of CRT. Li et al. §4.3 and
+Algorithm 5 work at fixed degree with lane-specific composite
+moduli, per-lane digit decomposition and a split before lowering.
+B229 expands the degree at fixed prime bases and tries to reuse
+the exact same key coefficients across independently rotated
+lanes. Both fixed-prime products are valid. The small-ring
+counterexample shows that the cross-prime lift and lowering
+of the tested implementation fail to preserve those lanes.
+A separate coefficient interleaving does preserve the
+realized errors and retains all coefficient work. Sparse
+extraction and support-aware CMux in BatchBoot §4.2 make a
+different intervention before independent addresses are formed.
+[Composite NTT, §4.3](https://doi.org/10.46586/tches.v2024.i1.563-591) ·
+[BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
+[B229](batches/229-packed-selector.md)

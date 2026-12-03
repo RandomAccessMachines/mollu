@@ -5448,6 +5448,32 @@
       "outcome": {"class": "D", "scope": "Workload-specific receiver placement and Trace scheduling with a conditional arithmetic proof and sampled encrypted value path."},
       "decision": "Retain the early q-level receiver with fused gain and carry projection. Reject the unprojected scalar extension for the encrypted vector.",
       "next": "Amortize independent protected addresses before paying for packed gain assembly, weighted release and actual encrypted skip."
+    },
+    {
+      "id": "FHE-146",
+      "title": "Shared-selector packing for independent protected addresses",
+      "origin": "B229 tests whether the B228 receiver can amortize the many independent B220/B227 address rotors by direct degree scaling.",
+      "prior_art": ["BatchBoot sparse MLWE extraction", "Sharing the Mask", "Li et al. composite NTT with lane-specific bases"],
+      "novelty": "A restricted incompatibility and coefficient-work calculation for the actual fixed-basis selector and gain geometry. Subring action and direct product decompositions are established.",
+      "hypothesis": "Bundle independent addresses and reuse compatible realized rows without retaining all the original coefficient work.",
+      "construction": "Compare exact coefficient-strand embedding under one subring secret, ring CRT projection over each prime, and the actual cross-prime digit and centered lowering maps.",
+      "specification": "research/batches/229-packed-selector-spec.md",
+      "manuscript": "research/batches/229-packed-selector.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-100", "SEC-17"],
+      "expected_correctness": "The coefficient-strand action preserves individual realized errors. The CRT projections preserve each fixed-prime product but the same realized rows do not give the same centered external product across q and P.",
+      "complexity": "Direct bundling still uses 3,418,357,760 degree-coefficient visits on 256 addresses in the optimistic one-carry scenario. Fixed-prime root limits restrict bundle width. This is a structural screen, with no latency model.",
+      "memory": "Reuse of the same small realized bank is already available in serial. Claim no measured savings for wider representations.",
+      "weaknesses": ["The obstruction covers the native lift and lowering convention in the modeled shape.", "Different digit schemes, sparse producer organization, transform sharing and cache effects remain open."],
+      "counterexamples": ["benchmarks/batch-229-packed-selector.json"],
+      "implementation": ["experiments/packed_selector_lanes.py"],
+      "benchmarks": ["benchmarks/batch-229-packed-selector.json"],
+      "review": "research/reviews/batch-229-independent.md",
+      "status": {"coefficient_strands": "Exact model pass", "direct_CRT_fixed_basis": "Restricted exact refutation", "direct_work_saving": "Refuted in fixed schedule model", "sparse_producer": "Open"},
+      "outcome": {"class": "C", "scope": "Concrete basis-conversion counterexamples and a workload-specific arithmetic screen."},
+      "decision": "Close wider packing of already extracted addresses as an arithmetic improvement. Preserve the identical-key coefficient-strand embedding.",
+      "next": "Test sparse extraction before per-head address decomposition against BatchBoot and the paid B168 boundary."
     }
   ],
   "batches": [
@@ -5678,6 +5704,7 @@
     "225",
     "226",
     "227",
-    "228"
+    "228",
+    "229"
   ]
 }

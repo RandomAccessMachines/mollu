@@ -25,3 +25,9 @@ weighted encrypted receiver. Use the same B168 boundary for a
 cost target and the B221 encrypted skip as the downstream control.
 Keep the Prune B182 default and the supported CKKS schedules.
 [Continuation](../continuation.md) · [Handoffs](../handoffs/guarded-carry.md)
+
+B229 carried out that screen and recovered the same per-lane
+errors only for the coefficient-strand representation. Direct
+degree scaling keeps the modeled arithmetic. CRT lanes fail the
+native cross-prime seam. The next producer question moves
+batching before per-head extraction. [B229 decision](../batches/229-packed-selector.md)

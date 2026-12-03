@@ -402,6 +402,7 @@ python3 -m experiments.early_carry_replay
 python3 -m experiments.scaled_carry_replay
 python3 -m experiments.replay_b227_direct_carry --verify
 python3 -m experiments.replay_b228_fused_projection --verify
+python3 -m experiments.packed_selector_lanes --verify
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

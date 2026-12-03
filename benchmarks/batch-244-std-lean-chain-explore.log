@@ -1,0 +1,12 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b244-lean-ckks", "pid": 43384, "ram_mib": 3072, "reservation_id": "502b26ef-537a-4041-b41b-2e2ac92e39ec", "scratch_mib": 96, "started_wall_ns": 1796335612809589000, "vram_mib": 0}
+=== RUN   TestBatch244StdLeanChain
+    two_stage_b244_std_lean_test.go:364: std-n4096-two-drops draw 0 extrema: error 0.0409412/0.0553151, hidden 7.01465e-05, wraps 0, bytes 7243840, qualification false
+    two_stage_b244_std_lean_test.go:364: std-n4096-two-drops draw 0 pilot: error 0.0102071/0.0126527, hidden 5.94763e-05, wraps 0, bytes 7243840, qualification false
+    two_stage_b244_std_lean_test.go:364: A draw 0 extrema: error 0.263042/0.626893, hidden 0.000411532, wraps 0, bytes 6749248, qualification false
+    two_stage_b244_std_lean_test.go:364: A draw 0 pilot: error 0.145205/0.325371, hidden 0.00036187, wraps 0, bytes 6749248, qualification false
+    two_stage_b244_std_lean_test.go:364: B draw 0 extrema: error 0.447299/0.418095, hidden 0.000524872, wraps 0, bytes 6744128, qualification false
+    two_stage_b244_std_lean_test.go:364: B draw 0 pilot: error 0.206561/0.341574, hidden 0.000476228, wraps 0, bytes 6744128, qualification false
+    two_stage_b244_std_lean_test.go:364: C draw 0 extrema: error 0.557668/0.582214, hidden 0.000533487, wraps 0, bytes 6809664, qualification false
+    two_stage_b244_std_lean_test.go:364: C draw 0 pilot: error 0.154477/0.445664, hidden 0.00052581, wraps 0, bytes 6809664, qualification false
+--- PASS: TestBatch244StdLeanChain (1.46s)
+PASS

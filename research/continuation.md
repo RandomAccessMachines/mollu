@@ -1,22 +1,29 @@
-# Resume Mollu after Batch 177
+# Resume Mollu after Batch 182
 
-**Next discriminating experiment.** Take the two actual B173
-same-residue inputs, heads zero at token pairs `(448,361)` and
-`(0,380)`. Carry their F40 phases from the retained wide producer
-through the protected ingress. Test the signed output at F10
-threshold 4,608 in one batched or shared-cost return. Freeze
-the input phase-error budget and verify the exact address,
-destination phase, and signed output under fresh keys. Use the
-B173 exact replay first. Reject a serial or oversized key plan
-before an expensive run. For shared masks, apply the already
-known shifted-secret sample extraction and price either the
-destination switch or a well-defined related-secret consumer.
-A sign alone would qualify the
-missing protected interface for these witnesses. The actual
-gain, weighted release and next encrypted consumer would still
-need a separate paid comparison with CKKS.
-[B173 witness and budgets](batches/173-guarded-coordinates.md#small-next-discriminator) ·
-[Existing protected wide entry](batches/165-encrypted-lift-and-slots.md)
+**Next discriminating encrypted experiment.** Freeze held-out
+in-domain two-token fixtures and fresh key blocks for the fixed
+B179 lower-cap CKKS schedule. Check the original `1e−5` all-slot
+gap gate and the complete first-block gates against composed
+CKKS. Include the public domain boundaries and previously
+unseen pairs. B179 saves 84,937,440 serialized key bytes versus
+composed on the sampled first block. Its largest qualifying gap
+leaves only about 1.3% margin. Hold the configuration fixed and
+preserve any failures. A passing independent cohort would
+justify an isolated comparison of loaded memory and complete
+latency. [B179 result and reproduction](batches/179-early-dot-scale.md)
+
+**Independent discovery.** B178 transports the full undilated
+packet to a smaller ring and returns two protected signs. The
+fixed chart has an exact half-table collision and serial PBS
+misses the complete projection budget. B180 refutes the
+short-ring monomial splice and the declared degree-4096
+integer-lift polynomial and gather. Test whether a compact
+translation-invariant periodic state can hold the gain directly
+in modular phase coordinates. Screen the number of live state
+coordinates, exact action under lane-dependent masks, output
+gain margins, and paid wide value return against B168 before
+native execution. [B178](batches/178-module-sign-return.md) ·
+[B180](batches/180-compact-periodic.md)
 
 **Paid native incumbent.** The B174 composed CKKS circuit reaches the
 actual trained first block after the projected inputs. The original
@@ -42,15 +49,17 @@ only with a justified domain, a sufficient error analysis, and a
 price below the paid level-reserve comparator.
 [B172](batches/172-rms-refresh-continuation.md) · [B175](batches/175-rms-retag-outcome.md)
 
-**Parallel engineering.** Use the public Prune graph and adapter
-for the same trained operator contract. Explicit CSE dominates the
-duplicated W1/W3 rotation count. Native hoisting is a separate
-applicable control. The available fan-out question concerns measured
-peak live values and key traffic under the actual resource and
-accuracy contract. There is no matching Prune/Mollu timing result
-through that seam. Assign the read-only reference and any future
-shared worker through Herdr and the existing scheduler.
-[Handoffs and exact boundary](handoffs/attention-successor.md)
+**Parallel engineering.** The public pinned Prune W1/W3 replay
+rejects full baby-major traversal. Serial paired giants save
+0.053% of modeled full-session uploads at 768 MiB, tie at the
+larger budgets, and increase the position-one arena by 100 MiB.
+Retain the existing default. A lower-cost same-key encrypted
+differential through SwiGLU can check the remaining execution
+gap if this schedule is selected. Keep the distinct packed
+layout, Q/P exposures, and host and device contracts visible.
+[B181 local trade-off](batches/181-prune-fanout.md) ·
+[B182 full trace](batches/182-prune-session-trace.md) ·
+[Current handoffs](handoffs/compact-attention-and-ckks.md)
 
 **Why the successor is funded.** B168's explicit shared powers make the same
 two-token projection both faster and smaller in four diagnostic

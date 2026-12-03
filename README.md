@@ -125,6 +125,13 @@ The deep key model and missing encrypted tail gate further work.
 [Projected return](research/batches/166-projected-return.md) ·
 [Independent review](research/reviews/batches-165-166-independent.md)
 
+The reduced-ring transport passes all **1,024** sampled gap
+checks and returns both protected signs in four independent
+draws. Its paid key bank is **49.01 MB**. An exact collision
+rules out extending the fixed sign chart to the pinned input
+domain. The direct serial PBS plan also misses the full
+attention budget. [Protected sign experiment](research/batches/178-module-sign-return.md)
+
 The shared-power CKKS projection reduces paired diagnostic
 CPU by **14.20%** and serialized keys by **21.15%** on the
 32-pair workload. Both arms begin at separate encrypted
@@ -345,6 +352,6 @@ python3 -m experiments.finite
 
 - **Benchmarks & raw samples**: [benchmarks/README.md](benchmarks/README.md)
 - **Research state & next questions**: [Current agenda](research/agenda.md) · [Continuation](research/continuation.md) · [Candidate registry](research/candidates.json)
-- **Collaborative research**: [Role instructions, scheduling, and promotion](research/operations.md) · [Active cross-project handoffs](research/handoffs/attention-successor.md)
+- **Collaborative research**: [Role instructions, scheduling, and promotion](research/operations.md) · [Current handoffs](research/handoffs/compact-attention-and-ckks.md) · [Prune application boundary](research/handoffs/attention-successor.md)
 - **Assumptions, baselines & literature**: [Assumptions](research/assumptions.json) · [Baseline map](research/baselines.md) · [Literature](research/literature.md) · [Tooling survey](research/tooling.md)
 - **Batch 001 archive**: [Frozen targets](research/batch-001-spec.md) · [Counterexamples](research/rejected/batch-001.md) · [Independent review](research/reviews/batch-001.md) · [Verification record](research/reviews/batch-001-verification.md)

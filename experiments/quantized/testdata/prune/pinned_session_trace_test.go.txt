@@ -1,0 +1,264 @@
+package calibration
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"testing"
+
+	"github.com/tuneinsight/lattigo/v6/circuits/ckks/bootstrapping"
+
+	"prunefhe/backends/execute"
+	"prunefhe/backends/rnsckks"
+	"prunefhe/compiler"
+	"prunefhe/ir"
+)
+
+const b182ManagedCap = 13147045888
+
+var b182Budgets = []uint64{768 << 20, 32 << 30, 64 << 30}
+
+type b182Arm struct {
+	Label            string                `json:"label"`
+	Trace            string                `json:"native_key_trace_sha256"`
+	Accesses         int                   `json:"native_gadget_accesses"`
+	PhaseArenaBytes  []uint64              `json:"phase_arena_bytes_decode_feedback_order"`
+	ArenaBytes       uint64                `json:"max_phase_arena_bytes"`
+	BorrowedLiveness uint64                `json:"borrowed_ciphertext_peak_bytes"`
+	ManagedBase      uint64                `json:"managed_preflight_base_bytes"`
+	PrefixBacking    uint64                `json:"prefix_backing_total_bytes"`
+	Caches           []PackedKeyCacheStudy `json:"prefix_lru"`
+}
+
+func TestB182PinnedNativeSessionTrace(t *testing.T) {
+	raw, err := os.ReadFile(b181Plan)
+	b181OK(t, err)
+	var frozen CheckpointContract
+	b181OK(t, json.Unmarshal(raw, &frozen))
+	assets := os.Getenv("B182_ASSETS")
+	modelFiles := pinnedCheckpoint(filepath.Join(assets, "stories260K.bin"), filepath.Join(assets, "tok512.bin"))
+	preparedCap := uint64(256 << 20)
+	options := EncryptedOptions{
+		Horizon: 3, Feedback: true, NativeRefreshProfile: true, analyticalLogN: 18,
+		Precision: PrecisionCombined, ResidualLevels: 41, ResidualLogScale: 50, PairAttention: true, PackedAttention: true,
+		ParallelNewtonRefinements: true, RefreshFinalRMS: true, ShareBootstrapSpecialPrimes: true,
+		BootstrapSpecialPrimeCount: 16, BootstrapEvalModLogScale: 60, AlignFeedbackEmbeddingScale: true,
+		PrecisionTrace: true, Budget: SessionBudget{PreparedOperandBytes: &preparedCap},
+	}
+	var plan CheckpointPlan
+	var selectors []*ir.Graph
+	var bootstrap bootstrapping.Parameters
+	var capture []rnsckks.PackedKeyAccess
+	b182PlanHook = func(p *CheckpointPlan, graphs []*ir.Graph, params bootstrapping.Parameters) {
+		plan, selectors, bootstrap = *p, graphs, params
+		plan.steps = slices.Clone(p.steps)
+	}
+	b182TraceHook = func(native bool, trace []rnsckks.PackedKeyAccess) {
+		if native {
+			capture = slices.Clone(trace)
+		}
+	}
+	defer func() { b182PlanHook, b182TraceHook = nil, nil }()
+	stock, err := CompileSession(modelFiles, options)
+	b181OK(t, err)
+	b182PlanHook = nil
+	contract := stock.Contract()
+	b181Assert(t, len(plan.steps) == 3 && len(selectors) == 2, "missing exact session phases")
+	b181Assert(t, contract.Checkpoint == frozen.Checkpoint && contract.GraphSHA256 == frozen.GraphSHA256 &&
+		contract.CalibrationSHA256 == frozen.CalibrationSHA256 && contract.ParameterSHA256 == frozen.ParameterSHA256,
+		"stock identity drift: graph=%s calibration=%s params=%s", contract.GraphSHA256, contract.CalibrationSHA256, contract.ParameterSHA256)
+	b181Assert(t, reflect.DeepEqual(contract.Keys, frozen.Keys), "published source keys or caps differ")
+	want := frozen.Resources.NativeSchedule
+	b181Assert(t, contract.Resources.NativeSchedule.KeyTraceSHA256 == want.KeyTraceSHA256 && len(capture) == want.KeyAccesses &&
+		reflect.DeepEqual(contract.Resources.NativeSchedule.CacheStudy, want.CacheStudy), "published native trace or simulations did not reproduce")
+	b181Assert(t, contract.ContractSHA256 == frozen.ContractSHA256, "stock contract digest mismatch: got %s expected %s", contract.ContractSHA256, frozen.ContractSHA256)
+	stockTrace := slices.Clone(capture)
+	t.Logf("published checkpoint=%s graph=%s calibration=%s params=%s contract=%s trace=%s published_accesses=%d",
+		contract.Checkpoint.WeightsSHA256, contract.GraphSHA256, contract.CalibrationSHA256, contract.ParameterSHA256, contract.ContractSHA256, want.KeyTraceSHA256, len(stockTrace))
+
+	step := plan.steps[1]
+	start, end := b182Bounds(t, step)
+	cut := b182Extract(t, step.graph, start, end)
+	cse, stats, err := compiler.OptimizeWithStats(cut)
+	b181OK(t, err)
+	b181Assert(t, stats.EquivalentReused == 15 && stats.BeforeNodes-stats.AfterNodes == 15, "cut CSE=%+v", stats)
+	greedy, schedule, err := compiler.ScheduleForMemory(cse)
+	b181OK(t, err)
+	b181Assert(t, schedule.Selected, "public cut no longer selects CSE + memory scheduler")
+	hoisted := b181Reorder(t, greedy, b181EagerBabies(greedy))
+	m, _, err := load(modelFiles.WeightsPath, modelFiles.TokenizerPath)
+	b181OK(t, err)
+	giants, babies := b181Supports(t, m.gate[:hidden*dimension], m.up[:hidden*dimension])
+	paired := b181Reorder(t, cse, b181Parse(t, cse, giants, babies, true).serialGiant(true))
+	input := make([]float64, cut.Params.Slots())
+	for i := range dimension {
+		input[i] = float64((11*i)%23-11) / 32
+	}
+	bindings := map[string][]float64{"z": input}
+	ref, err := execute.Plain(cut, bindings)
+	b181OK(t, err)
+	traceMap := map[string][]rnsckks.PackedKeyAccess{"archived_stock": stockTrace}
+	results := []b182Arm{b182Summarize(t, "archived_stock", plan.steps, selectors, contract.Resources.NativeSchedule)}
+	for _, arm := range []struct {
+		label string
+		cut   *ir.Graph
+	}{
+		{"hoisted_cse_greedy", hoisted}, {"hoisted_serial_paired_giants", paired},
+	} {
+		plain, err := execute.Plain(arm.cut, bindings)
+		b181OK(t, err)
+		b181Assert(t, reflect.DeepEqual(plain, ref), "%s changed 512-slot plaintext SwiGLU", arm.label)
+		p := plan
+		p.steps = slices.Clone(plan.steps)
+		p.steps[1].graph = b182Splice(t, step.graph, start, end, arm.cut)
+		var resources CheckpointContract
+		b181OK(t, p.describeResidentSchedules(&resources, selectors, bootstrap))
+		traceMap[arm.label] = slices.Clone(capture)
+		results = append(results, b182Summarize(t, arm.label, p.steps, selectors, resources.Resources.NativeSchedule))
+	}
+
+	control, candidate := results[1], results[2]
+	ct, pt := traceMap[control.Label], traceMap[candidate.Label]
+	b181Assert(t, len(ct) == len(stockTrace)-15 && reflect.DeepEqual(b182KeyCounts(ct), b182KeyCounts(pt)), "arm counts differ or CSE removed unexpected gadgets")
+	expected := b182KeyCounts(stockTrace)
+	working := bootstrap.BootstrappingParameters
+	for b := 1; b < 16; b++ {
+		expected[rnsckks.PackedKeyAccess{Galois: working.GaloisElement(b), QLimbs: 14}]--
+	}
+	b181Assert(t, reflect.DeepEqual(expected, b182KeyCounts(ct)), "removed gadget differs from known shared baby accesses")
+	head, tail := 0, 0
+	for head < len(ct) && ct[head] == pt[head] {
+		head++
+	}
+	for tail < len(ct)-head && ct[len(ct)-tail-1] == pt[len(pt)-tail-1] {
+		tail++
+	}
+	b181Assert(t, head > 0 && tail > 0, "no common prefix or suffix in native trace")
+	advance := candidate.ArenaBytes <= control.ArenaBytes && candidate.ManagedBase <= b182ManagedCap
+	for i, budget := range b182Budgets {
+		before, after := control.Caches[i].Counters, candidate.Caches[i].Counters
+		t.Logf("budget=%d uploads %d -> %d evictions %d -> %d", budget, before.UploadBytes, after.UploadBytes, before.Evictions, after.Evictions)
+		advance = advance && after.UploadBytes <= before.UploadBytes && after.Evictions <= before.Evictions
+		if i == 0 {
+			advance = advance && after.UploadBytes < before.UploadBytes
+		}
+	}
+	t.Logf("arena phase bytes control=%v candidate=%v; max=%d -> %d; preflight=%d -> %d; borrowed=%d -> %d; common trace head=%d tail=%d; advance=%t",
+		control.PhaseArenaBytes, candidate.PhaseArenaBytes, control.ArenaBytes, candidate.ArenaBytes, control.ManagedBase, candidate.ManagedBase,
+		control.BorrowedLiveness, candidate.BorrowedLiveness, head, tail, advance)
+	out := os.Getenv("B182_OUT")
+	b182Write(t, filepath.Join(out, "traces.json"), traceMap)
+	b182Write(t, filepath.Join(out, "endpoints.json"), map[string]any{"checkpoint_sha256": contract.Checkpoint.WeightsSHA256,
+		"graph_sha256": contract.GraphSHA256, "parameter_sha256": contract.ParameterSHA256, "contract_sha256": contract.ContractSHA256,
+		"common_trace_prefix": head, "common_trace_suffix": tail, "cut_decode_position": 1, "cut_layer": 0, "cut_local_start": start, "cut_local_end": end,
+		"arms": results, "advances_to_encrypted_differential": advance})
+}
+
+func b182Bounds(t *testing.T, step checkpointStep) (ir.ID, ir.ID) {
+	var z, end ir.ID = -1, -1
+	for id, phase := range step.roles {
+		if z < 0 && phase == "gate_projection" {
+			z = ir.ID(id - 1)
+		}
+		if phase == "swiglu" {
+			end = ir.ID(id)
+		} else if end >= 0 {
+			break
+		}
+	}
+	b181Assert(t, z >= 0 && end > z && step.report.Position == 1 && step.roles[z] == "rms_mlp" &&
+		step.origins[z] == 4308 && step.graph.Nodes[z].Value.Level == 13, "cannot bind layer-zero position-one cut, local %d..%d", z, end)
+	t.Logf("bound position %d cut stage nodes %d..%d prefix identities %d..%d", step.report.Position, z, end, step.origins[z], step.origins[end])
+	return z, end
+}
+
+func b182Extract(t *testing.T, g *ir.Graph, z, end ir.ID) *ir.Graph {
+	out, err := ir.New(g.Params)
+	b181OK(t, err)
+	v := g.Nodes[z].Value
+	x, err := out.Add(ir.Input, nil, ir.Attrs{Name: "z", Shape: v.Shape, Layout: v.Layout.Kind, InputLevel: &v.Level, InputScaleLog2: &v.ScaleLog2})
+	b181OK(t, err)
+	ids := map[ir.ID]ir.ID{z: x}
+	for id := z + 1; id <= end; id++ {
+		b182Append(t, out, g.Nodes[id], ids)
+	}
+	out.Outputs = []ir.ID{ids[end]}
+	return out
+}
+func b182Splice(t *testing.T, g *ir.Graph, z, end ir.ID, cut *ir.Graph) *ir.Graph {
+	out, err := ir.New(g.Params)
+	b181OK(t, err)
+	ids := make(map[ir.ID]ir.ID)
+	for _, node := range g.Nodes[:z+1] {
+		b182Append(t, out, node, ids)
+	}
+	local := map[ir.ID]ir.ID{0: ids[z]}
+	for _, node := range cut.Nodes[1:] {
+		b182Append(t, out, node, local)
+	}
+	ids[end] = local[cut.Outputs[0]]
+	b181Assert(t, reflect.DeepEqual(out.Nodes[ids[end]].Value, g.Nodes[end].Value), "splice exit changes original full-graph metadata")
+	for _, node := range g.Nodes[end+1:] {
+		b182Append(t, out, node, ids)
+		b181Assert(t, reflect.DeepEqual(out.Nodes[ids[node.ID]].Value, node.Value), "suffix value drift at %d", node.ID)
+	}
+	for _, id := range g.Outputs {
+		renamed, ok := ids[id]
+		b181Assert(t, ok, "cut dropped public output %d", id)
+		out.Outputs = append(out.Outputs, renamed)
+	}
+	b181OK(t, out.Validate())
+	return out
+}
+func b182Append(t *testing.T, out *ir.Graph, n ir.Node, ids map[ir.ID]ir.ID) {
+	t.Helper()
+	args := make([]ir.ID, 0, len(n.Inputs))
+	for _, id := range n.Inputs {
+		renamed, ok := ids[id]
+		b181Assert(t, ok, "node %d depends on unmapped node %d", n.ID, id)
+		args = append(args, renamed)
+	}
+	renamed, err := out.Add(n.Op, args, n.Attrs)
+	b181OK(t, err)
+	ids[n.ID] = renamed
+}
+func b182Summarize(t *testing.T, label string, steps []checkpointStep, selectors []*ir.Graph, r *ResidentScheduleResources) b182Arm {
+	a := b182Arm{Label: label, Trace: r.KeyTraceSHA256, Accesses: r.KeyAccesses, ManagedBase: r.ManagedBase,
+		BorrowedLiveness: r.BorrowedCiphertextPeak, PrefixBacking: r.PrefixBackingBytes}
+	add := func(g *ir.Graph) {
+		mem, err := ir.Lifetimes(g)
+		b181OK(t, err)
+		a.PhaseArenaBytes = append(a.PhaseArenaBytes, mem.ArenaBytes)
+		a.ArenaBytes = max(a.ArenaBytes, mem.ArenaBytes)
+	}
+	for pos, step := range steps {
+		add(step.graph)
+		if pos < len(selectors) {
+			add(selectors[pos])
+		}
+	}
+	for _, cache := range r.CacheStudy {
+		if cache.Policy == rnsckks.PrefixLRU {
+			a.Caches = append(a.Caches, cache)
+		}
+	}
+	b181Assert(t, len(a.Caches) == len(b182Budgets), "did not replay frozen budgets for %s", label)
+	for i, b := range b182Budgets {
+		b181Assert(t, a.Caches[i].Budget == b, "unexpected byte cap")
+	}
+	return a
+}
+func b182KeyCounts(trace []rnsckks.PackedKeyAccess) map[rnsckks.PackedKeyAccess]int {
+	counts := make(map[rnsckks.PackedKeyAccess]int)
+	for _, key := range trace {
+		counts[key]++
+	}
+	return counts
+}
+func b182Write(t *testing.T, path string, v any) {
+	data, err := json.MarshalIndent(v, "", "  ")
+	b181OK(t, err)
+	b181OK(t, os.WriteFile(path, append(data, '\n'), 0600))
+}

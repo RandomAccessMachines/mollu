@@ -13,16 +13,16 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | B173 closes the ordinary scalar guarded coordinate. Test the proposed protected sign discriminator on its two actual encrypted witness phases before investing in a gain or value return. Count the complete exposed key bank. |
-| Optimization | Keep composed CKKS as the first-block latency reference after B177. The repaired shared arm is a sampled smaller bank with a timing target miss. In Prune, price memory scheduling on top of explicit CSE and hoisting for W1/W3. |
-| Verification | Independently verify protected return semantics and the exact compatibility of keys, layouts and numerical gates. Qualify any new timing via a bound observer. Compare per-arm live memory separately from serialization and combined process RSS. |
-| Integration | The tested boundary now extends through the first trained block. Match the projected ciphertext contract at W_O, skip, RMS and SwiGLU in the Prune execution engine. Pay all layout and level changes before comparing complete chains. |
+| Discovery | Keep B178's protected phase transporter. The fixed sign chart has an exact alias and the serial PBS path misses the full budget. Screen a packed gain and its paid weighted output against B168. |
+| Optimization | Keep composed CKKS as the first-block reference. B179 passes one complete encrypted draw with a 5.23% smaller serialized bank. Qualify its narrow gap margin on declared held-out fixtures before timing. |
+| Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
+| Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Active handoffs](handoffs/attention-successor.md) ·
-[B172–177 decisions](decisions/batches-172-177.md) · [Continuation](continuation.md)
+[Current handoffs](handoffs/compact-attention-and-ckks.md) ·
+[Previous decisions](decisions/batches-172-177.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

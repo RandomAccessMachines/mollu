@@ -1,0 +1,23 @@
+from pathlib import Path
+p = Path("source/models/calibration/session_resource_schedule.go")
+s = p.read_text()
+anchor = "func (p *CheckpointPlan) describeResidentSchedules("
+assert s.count(anchor) == 1
+s = s.replace(anchor, '''// Scratch-only capture points for B182. Pure observers of the pinned planner.
+var b182PlanHook func(*CheckpointPlan, []*ir.Graph, bootstrapping.Parameters)
+var b182TraceHook func(bool, []rnsckks.PackedKeyAccess)
+
+''' + anchor)
+marker = "\t\treturn b.finish()"
+assert s.count(marker) == 1
+s = s.replace(marker, """		if b182TraceHook != nil {
+			b182TraceHook(native, b.keyTrace)
+		}
+""" + marker)
+marker = "\tc.Resources.NativeSchedule, c.Resources.HostRefreshSchedule = &native, &host"
+assert s.count(marker) == 1
+s = s.replace(marker, marker + '''
+	if b182PlanHook != nil {
+		b182PlanHook(p, selectors, params)
+	}''')
+p.write_text(s)

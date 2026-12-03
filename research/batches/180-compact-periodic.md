@@ -33,6 +33,13 @@ The respective minimum-bank BSGS layouts use 134 and 150 rotations across the tw
 
 ## Reproduction and next gate
 
+Lean checks the real arithmetic depth implication in
+`Mollu.LiftedScalarDepth.b180_depth`. Its input is the strictly ordered
+list with alternating midpoint residual signs. The exact rational
+replay supplies the application witnesses and the lift contract
+under which these signs are required. [Frozen theorem](180-compact-periodic-proof.md) ·
+[Lean source](../../Mollu/LiftedScalarDepth.lean)
+
 The exact replay ran on macOS ARM64 using CPython 3.12 and the standard library. It reads tracked receipts and source hashes. The small arithmetic checks use seed `570180`. No native or hosted verification run is asserted for this preflight. The independent check archived by Verification agrees on supports, exact residue separation, minimum NTT product and both merge key counts.
 
 ```sh

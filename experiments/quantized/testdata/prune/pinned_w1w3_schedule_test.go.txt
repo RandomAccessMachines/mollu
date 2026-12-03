@@ -1,0 +1,479 @@
+package calibration
+
+import (
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"testing"
+
+	"prunefhe/backends/execute"
+	"prunefhe/backends/rnsckks"
+	"prunefhe/compiler"
+	"prunefhe/ir"
+)
+
+const b181Plan = "../../security/results/stories-session/n18-packed-50bit-p16-plan.json"
+
+type b181Basis struct {
+	RingDimension, LogSlots, LogDefaultScale, LevelsPerRescale int
+	Q, P                                                       []uint64
+}
+
+type b181PlanRecord struct {
+	Graph     string            `json:"graph_sha256"`
+	Positions int               `json:"positions"`
+	Precision PrecisionPolicy   `json:"precision_policy"`
+	Pair      bool              `json:"paired_attention"`
+	Packed    bool              `json:"packed_attention"`
+	BabyStep  int               `json:"bsgs_width"`
+	Fitted    *replayPlan       `json:"fitted_polynomials"`
+	Cuts      []DepthRefreshCut `json:"depth_refresh_cuts"`
+	Parallel  bool              `json:"parallel_newton_refinements"`
+	Exposure  struct {
+		Residual b181Basis                      `json:"residual"`
+		Working  struct{ Parameters b181Basis } `json:"working_bootstrap"`
+	} `json:"security_exposure"`
+}
+
+func b181OK(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func b181Assert(t *testing.T, ok bool, format string, v ...any) {
+	t.Helper()
+	if !ok {
+		t.Fatalf(format, v...)
+	}
+}
+
+func TestB181RealProjectionSchedules(t *testing.T) {
+	assets := os.Getenv("B181_ASSETS")
+	m, _, err := load(filepath.Join(assets, "stories260K.bin"), filepath.Join(assets, "tok512.bin"))
+	b181OK(t, err)
+	raw, err := os.ReadFile(b181Plan)
+	b181OK(t, err)
+	var archived b181PlanRecord
+	b181OK(t, json.Unmarshal(raw, &archived))
+	q := archived.Exposure.Residual
+	workingP := len(archived.Exposure.Working.Parameters.P)
+	_, p := parameters(FullPrefix, len(q.Q)-1, q.LogDefaultScale)
+	p.LogN, p.LogSlots = int(math.Log2(float64(q.RingDimension))), q.LogSlots
+	p.RescaleLimbs = q.LevelsPerRescale
+	for i, prime := range q.Q {
+		log := math.Log2(float64(prime))
+		p.QLog2 = append(p.QLog2, log)
+		p.QBits[i] = int(math.Round(log))
+	}
+	p.PBits = nil
+	for _, prime := range q.P {
+		p.PBits = append(p.PBits, int(math.Round(math.Log2(float64(prime)))))
+	}
+	b181Assert(t, p.Slots() == 512 && archived.BabyStep == 16 && workingP == 16, "wrong archived profile")
+	circuit, err := circuitForLowering(FullPrefix, p, m, archived.Fitted, archived.Positions, EncryptedOptions{
+		Precision: archived.Precision, PairAttention: archived.Pair, PackedAttention: archived.Packed,
+		BabyStep: archived.BabyStep, depthRefreshCuts: archived.Cuts, ParallelNewtonRefinements: archived.Parallel,
+	})
+	b181OK(t, err)
+	t.Logf("public archived graph identity=%s ring=%d slots=%d residual_p=%d working_p=%d", archived.Graph, q.RingDimension, p.Slots(), len(q.P), workingP)
+	for _, cut := range circuit.traceCuts {
+		if cut.Phase == "rms_mlp" && cut.Layer == 0 {
+			v := circuit.graph.Nodes[cut.Result].Value
+			t.Logf("archived-options circuit layer=%d position=%d rms_mlp node=%d Q_limbs=%d log2_scale=%.16g", cut.Layer, cut.Position, cut.Result, v.Level+1, v.ScaleLog2)
+		}
+	}
+
+	const position = 1
+	find := func(phase string) ir.ID {
+		for _, cut := range circuit.traceCuts {
+			if cut.Position == position && cut.Layer == 0 && cut.Phase == phase {
+				return cut.Result
+			}
+		}
+		t.Fatalf("no trace cut for %s", phase)
+		return -1
+	}
+	z, gate, up, swiglu := find("rms_mlp"), find("gate_projection"), find("up_projection"), find("swiglu")
+	v := circuit.graph.Nodes[z].Value
+	for _, withConsumer := range []bool{false, true} {
+		t.Run(fmt.Sprintf("swiglu=%v", withConsumer), func(t *testing.T) {
+			stock, err := ir.New(p)
+			b181OK(t, err)
+			x, err := stock.Add(ir.Input, nil, ir.Attrs{Name: "z", Shape: v.Shape, Layout: v.Layout.Kind, InputLevel: &v.Level, InputScaleLog2: &v.ScaleLog2})
+			b181OK(t, err)
+			last := up
+			if withConsumer {
+				last = swiglu
+			}
+			ids := map[ir.ID]ir.ID{z: x}
+			for i := z + 1; i <= last; i++ {
+				n := circuit.graph.Nodes[i]
+				var args []ir.ID
+				for _, orig := range n.Inputs {
+					id, ok := ids[orig]
+					b181Assert(t, ok, "outside cut: node %d reads %d", i, orig)
+					args = append(args, id)
+				}
+				ids[i], err = stock.Add(n.Op, args, n.Attrs)
+				b181OK(t, err)
+				clone := stock.Nodes[ids[i]].Value
+				// Depth is local to the cut, while physical shape and scale must agree with the original.
+				b181Assert(t, clone.Level == n.Value.Level && clone.ScaleLog2 == n.Value.ScaleLog2 &&
+					clone.Components == n.Value.Components && reflect.DeepEqual(clone.Layout, n.Value.Layout), "mismatched cut metadata at %d", i)
+			}
+			stock.Outputs = []ir.ID{ids[gate], ids[up]}
+			if withConsumer {
+				stock.Outputs = []ir.ID{ids[swiglu]}
+			}
+			cse, rw, err := compiler.OptimizeWithStats(stock)
+			b181OK(t, err)
+			b181Assert(t, rw.EquivalentReused == 15 && rw.BeforeNodes-rw.AfterNodes == 15, "rewrite=%+v", rw)
+			scheduled, sched, err := compiler.ScheduleForMemory(cse)
+			b181OK(t, err)
+			t.Logf("CSE %+v greedy %+v", rw, sched)
+
+			w1, w3 := m.gate[:hidden*dimension], m.up[:hidden*dimension]
+			giants, babies := b181Supports(t, w1, w3)
+			order := b181Parse(t, cse, giants, babies, withConsumer)
+			candidate := b181Reorder(t, cse, order.babyMajor())
+			groupMajor := b181Reorder(t, cse, order.groupMajor(false))
+			batchHoistedOrder := b181Reorder(t, cse, order.groupMajor(true))
+			serialGiant := b181Reorder(t, cse, order.serialGiant(false))
+			serialGiantHoisted := b181Reorder(t, cse, order.serialGiant(true))
+			hoistedGreedy := b181Reorder(t, scheduled, b181EagerBabies(scheduled))
+			clear := make([]float64, p.Slots())
+			for i := range dimension {
+				clear[i] = math.Sin(float64(i)) / 2
+			}
+			base, err := execute.Plain(cse, map[string][]float64{"z": clear})
+			b181OK(t, err)
+			if !withConsumer {
+				for o, w := range [][]float32{w1, w3} {
+					for row := range p.Slots() {
+						var want float64
+						if row < hidden {
+							for col := range dimension {
+								want += float64(w[row*dimension+col]) * clear[col]
+							}
+						}
+						b181Assert(t, math.Abs(base[o][row]-want) <= 1e-12, "plaintext mismatch at %d %d", o, row)
+					}
+				}
+			}
+			for _, arm := range []struct {
+				name  string
+				graph *ir.Graph
+			}{
+				{"stock", stock}, {"cse", cse}, {"cse_greedy", scheduled}, {"baby_major", candidate},
+				{"batched_babies_then_greedy", hoistedGreedy},
+				{"paired_giant_major", groupMajor}, {"batched_babies_then_paired_giants", batchHoistedOrder},
+				{"serial_giant_pairs", serialGiant}, {"batched_babies_then_serial_giant_pairs", serialGiantHoisted},
+			} {
+				got, err := execute.Plain(arm.graph, map[string][]float64{"z": clear})
+				b181OK(t, err)
+				b181Assert(t, reflect.DeepEqual(base, got), "%s changed output bits", arm.name)
+				b181Report(t, arm.name, arm.graph, v.Level+1, workingP)
+			}
+		})
+	}
+}
+
+func b181Supports(t *testing.T, w1, w3 []float32) ([]int, map[int][]int) {
+	var supports [2][]int
+	for o, w := range [][]float32{w1, w3} {
+		offsets := map[int]bool{}
+		var maxRow float64
+		for row := range hidden {
+			var norm float64
+			for col := range dimension {
+				if val := w[row*dimension+col]; val != 0 {
+					offsets[(col-row+512)%512] = true
+					norm += math.Abs(float64(val))
+				}
+			}
+			maxRow = max(maxRow, norm)
+		}
+		for d := range offsets {
+			supports[o] = append(supports[o], d)
+		}
+		slices.Sort(supports[o])
+		t.Logf("W%d nonzero diagonals=%d max_row_l1=%.16g", 1+2*o, len(offsets), maxRow)
+	}
+	b181Assert(t, len(supports[0]) == 235 && slices.Equal(supports[0], supports[1]), "unexpected supports")
+	var giants []int
+	babies := map[int][]int{}
+	for _, d := range supports[0] {
+		g := d / 16 * 16
+		if len(babies[g]) == 0 {
+			giants = append(giants, g)
+		}
+		babies[g] = append(babies[g], d-g)
+	}
+	b181Assert(t, len(giants) == 15, "giants=%v", giants)
+	return giants, babies
+}
+
+type b181Group struct {
+	terms, adds  [16]ir.ID
+	babies       []int
+	giant, outer ir.ID
+}
+type b181Order struct {
+	babies  [16]ir.ID
+	groups  [2][]b181Group
+	rescale [2]ir.ID
+	suffix  []ir.ID
+}
+
+func b181Parse(t *testing.T, g *ir.Graph, giants []int, babies map[int][]int, withConsumer bool) *b181Order {
+	o := new(b181Order)
+	var finals []ir.ID
+	for _, n := range g.Nodes {
+		if n.Op == ir.Rescale {
+			finals = append(finals, n.ID)
+		}
+	}
+	b181Assert(t, len(finals) >= 2, "missing projection rescales")
+	if !withConsumer {
+		b181Assert(t, slices.Equal(finals, g.Outputs), "wrong projection output nodes")
+	}
+	var chain func(ir.ID, []ir.ID, []ir.ID)
+	chain = func(id ir.ID, terms, adds []ir.ID) {
+		if len(terms) == 1 {
+			terms[0], adds[0] = id, -1
+			return
+		}
+		n := g.Nodes[id]
+		b181Assert(t, n.Op == ir.Add, "expected left-associated Add at %d, got %s", id, n.Op)
+		k := len(terms) - 1
+		terms[k], adds[k] = n.Inputs[1], id
+		chain(n.Inputs[0], terms[:k], adds[:k])
+	}
+	for branch, out := range finals[:2] {
+		o.rescale[branch] = out
+		groupValues := make([]ir.ID, len(giants))
+		outerAdds := make([]ir.ID, len(giants))
+		chain(g.Nodes[out].Inputs[0], groupValues, outerAdds)
+		for index, giant := range giants {
+			ids := babies[giant]
+			part := b181Group{babies: ids, giant: -1, outer: outerAdds[index]}
+			id := groupValues[index]
+			if giant != 0 {
+				n := g.Nodes[id]
+				b181Assert(t, n.Op == ir.Rotate && n.Attrs.Offset == giant, "expected giant %d at %d", giant, id)
+				part.giant = id
+				id = n.Inputs[0]
+			}
+			terms := make([]ir.ID, len(ids))
+			adds := make([]ir.ID, len(ids))
+			chain(id, terms, adds)
+			for j, b := range ids {
+				n := g.Nodes[terms[j]]
+				b181Assert(t, n.Op == ir.MulPlain, "expected product at %d", n.ID)
+				in := g.Nodes[n.Inputs[0]]
+				b181Assert(t, (b == 0 && in.ID == 0 && in.Op == ir.Input) ||
+					(b != 0 && in.Op == ir.Rotate && in.Attrs.Offset == b && in.Inputs[0] == 0), "invalid baby %d at %d", b, n.ID)
+				b181Assert(t, o.babies[b] == 0 || o.babies[b] == in.ID, "unmerged baby %d", b)
+				o.babies[b] = in.ID
+				part.terms[b], part.adds[b] = terms[j], adds[j]
+			}
+			o.groups[branch] = append(o.groups[branch], part)
+		}
+	}
+	for i := o.rescale[1] + 1; i < ir.ID(len(g.Nodes)); i++ {
+		o.suffix = append(o.suffix, i)
+	}
+	return o
+}
+
+func b181Step(order []ir.ID, group b181Group, b int) []ir.ID {
+	order = append(order, group.terms[b])
+	if group.adds[b] >= 0 {
+		order = append(order, group.adds[b])
+	}
+	if b == group.babies[len(group.babies)-1] {
+		if group.giant >= 0 {
+			order = append(order, group.giant)
+		}
+		if group.outer >= 0 {
+			order = append(order, group.outer)
+		}
+	}
+	return order
+}
+
+func (o *b181Order) babyMajor() []ir.ID {
+	order := []ir.ID{0}
+	for b, baby := range o.babies {
+		if b != 0 {
+			order = append(order, baby)
+		}
+		for a := range o.groups[0] {
+			for side := range o.groups {
+				group := o.groups[side][a]
+				if slices.Contains(group.babies, b) {
+					order = b181Step(order, group, b)
+				}
+			}
+		}
+	}
+	order = append(order, o.rescale[:]...)
+	return append(order, o.suffix...)
+}
+
+func (o *b181Order) groupMajor(eagerBabies bool) []ir.ID {
+	order := []ir.ID{0}
+	var emitted [16]bool
+	emitted[0] = true
+	if eagerBabies {
+		for b := 1; b < len(o.babies); b++ {
+			order = append(order, o.babies[b])
+			emitted[b] = true
+		}
+	}
+	for index := range o.groups[0] {
+		for j, b := range o.groups[0][index].babies {
+			if !emitted[b] {
+				order = append(order, o.babies[b])
+				emitted[b] = true
+			}
+			if j == len(o.groups[0][index].babies)-1 {
+				// Consume the two same-offset giant keys consecutively.
+				g0, g1 := o.groups[0][index], o.groups[1][index]
+				order = append(order, g0.terms[b], g1.terms[b], g0.adds[b], g1.adds[b])
+				if g0.giant >= 0 {
+					order = append(order, g0.giant, g1.giant)
+				}
+				if g0.outer >= 0 {
+					order = append(order, g0.outer, g1.outer)
+				}
+			} else {
+				for side := range o.groups {
+					order = b181Step(order, o.groups[side][index], b)
+				}
+			}
+		}
+	}
+	order = append(order, o.rescale[:]...)
+	return append(order, o.suffix...)
+}
+
+// serialGiant finishes and folds each branch before opening the next.
+// After the first group all shared babies are ready, so each same-offset
+// giant pair is consecutive in the key access trace.
+func (o *b181Order) serialGiant(eagerBabies bool) []ir.ID {
+	order := []ir.ID{0}
+	var emitted [16]bool
+	emitted[0] = true
+	if eagerBabies {
+		for b := 1; b < len(o.babies); b++ {
+			order = append(order, o.babies[b])
+			emitted[b] = true
+		}
+	}
+	for index := range o.groups[0] {
+		for side := range o.groups {
+			group := o.groups[side][index]
+			for _, b := range group.babies {
+				if !emitted[b] {
+					order = append(order, o.babies[b])
+					emitted[b] = true
+				}
+				order = b181Step(order, group, b)
+			}
+		}
+	}
+	order = append(order, o.rescale[:]...)
+	return append(order, o.suffix...)
+}
+
+// b181EagerBabies models the graph lifetime effect of one materialized
+// RotateHoisted call. It still uses the scalar IR for plaintext execution.
+func b181EagerBabies(g *ir.Graph) []ir.ID {
+	order := []ir.ID{0}
+	var rest []ir.ID
+	for _, n := range g.Nodes[1:] {
+		if n.Op == ir.Rotate && n.Inputs[0] == 0 {
+			order = append(order, n.ID)
+		} else {
+			rest = append(rest, n.ID)
+		}
+	}
+	return append(order, rest...)
+}
+
+func b181Reorder(t *testing.T, g *ir.Graph, order []ir.ID) *ir.Graph {
+	b181Assert(t, len(order) == len(g.Nodes), "order has %d nodes, required %d", len(order), len(g.Nodes))
+	out, err := ir.New(g.Params)
+	b181OK(t, err)
+	seen := map[ir.ID]ir.ID{}
+	for _, id := range order {
+		_, duplicate := seen[id]
+		b181Assert(t, !duplicate, "order uses %d twice", id)
+		n := g.Nodes[id]
+		var args []ir.ID
+		for _, in := range n.Inputs {
+			renamed, ok := seen[in]
+			b181Assert(t, ok, "node %d lacks dependency %d", id, in)
+			args = append(args, renamed)
+		}
+		seen[id], err = out.Add(n.Op, args, n.Attrs)
+		b181OK(t, err)
+		b181Assert(t, reflect.DeepEqual(n.Value, out.Nodes[seen[id]].Value), "value drift at %d", id)
+	}
+	for _, id := range g.Outputs {
+		out.Outputs = append(out.Outputs, seen[id])
+	}
+	return out
+}
+
+func b181Report(t *testing.T, name string, g *ir.Graph, q, p int) {
+	mem, err := ir.Lifetimes(g)
+	b181OK(t, err)
+	peak, step := 0, 0
+	for i := range g.Nodes {
+		count := 0
+		for _, v := range mem.Values {
+			if v.First <= i && i <= v.Last {
+				count++
+			}
+		}
+		if count > peak {
+			peak, step = count, i
+		}
+	}
+	count := map[ir.Op]int{}
+	var accesses, allGadgets []rnsckks.PackedKeyAccess
+	var rotations []int
+	for _, n := range g.Nodes {
+		count[n.Op]++
+		if n.Op == ir.Rotate {
+			b181Assert(t, n.Value.Level+1 == q, "rotation basis changed")
+			rotations = append(rotations, n.Attrs.Offset)
+			key := rnsckks.PackedKeyAccess{Galois: uint64(n.Attrs.Offset), QLimbs: q}
+			accesses = append(accesses, key)
+			allGadgets = append(allGadgets, key)
+		} else if n.Op == ir.Relinearize {
+			allGadgets = append(allGadgets, rnsckks.PackedKeyAccess{Galois: 0, QLimbs: n.Value.Level + 1})
+		}
+	}
+	keyBytes := rnsckks.PackedKeyBytes(1<<g.Params.LogN, q, p, 8)
+	var miss, allUploadMiB []uint64
+	for _, capacity := range []uint64{0, 1, 2, 8, 14, 15, 29} {
+		sim, err := rnsckks.SimulatePackedKeyCache(accesses, 1<<g.Params.LogN, p, 8, capacity*keyBytes, rnsckks.PrefixLRU)
+		b181OK(t, err)
+		miss = append(miss, sim.Misses)
+		total, err := rnsckks.SimulatePackedKeyCache(allGadgets, 1<<g.Params.LogN, p, 8, capacity*keyBytes, rnsckks.PrefixLRU)
+		b181OK(t, err)
+		b181Assert(t, total.UploadBytes%(1<<20) == 0, "expected MiB-aligned payload")
+		allUploadMiB = append(allUploadMiB, total.UploadBytes>>20)
+	}
+	t.Logf("%s modeled_peak_cts=%d at=%s/%d modeled_peak_bytes=%d modeled_arena_bytes=%d operations=%v key_ids=%v packed_key_bytes=%d cold_prefix_lru_misses_for_0_1_2_8_14_15_29_keys=%v all_gadgets_prefix_lru_upload_mib=%v rotation_order=%v",
+		name, peak, g.Nodes[step].Op, step, mem.PeakLiveBytes, mem.ArenaBytes, count, g.RequiredKeys().Rotations, keyBytes, miss, allUploadMiB, rotations)
+}

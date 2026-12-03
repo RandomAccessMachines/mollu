@@ -1,0 +1,12 @@
+=== RUN   TestB182PinnedNativeSessionTrace
+    b182_test.go:78: published checkpoint=b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696 graph=ee8d0e511d64e743084a92e1a325de3059e2443607578ec20fa1a55949fac5e2 calibration=12352f12c157dab93ce0fbdf5549233870850585f26b00172ad04cc217763d57 params=33e409e5575fa61165438c5e2c51aaa34dd05edcef2398854b0773089aea7cae contract=72899f3d293a2ca4b9cb66f08bd4239b2384c4ba589935c151dcf27fd4616d97 trace=58acaed13d1890e62ea90fb7e8a70e38d5c0e6dc75c6d954425dd81543fec90e published_accesses=10547
+    b182_test.go:173: bound position 1 cut stage nodes 1682..2746 prefix identities 4308..5372
+    b181_test.go:206: W1 nonzero diagonals=235 max_row_l1=16.57948336284608
+    b181_test.go:206: W3 nonzero diagonals=235 max_row_l1=11.12117442674935
+    b182_test.go:142: budget=805306368 uploads 7621889228800 -> 7617883668480 evictions 6156 -> 6140
+    b182_test.go:142: budget=34359738368 uploads 1817027018752 -> 1817027018752 evictions 1927 -> 1927
+    b182_test.go:142: budget=68719476736 uploads 50725912576 -> 50725912576 evictions 0 -> 0
+    b182_test.go:148: arena phase bytes control=[42259709952 17175674880 44396707840 17175674880 46137344000] candidate=[42259709952 17175674880 44501565440 17175674880 46137344000]; max=46137344000 -> 46137344000; preflight=13147045888 -> 13147045888; borrowed=11538530304 -> 11538530304; common trace head=2856 tail=7642; advance=true
+--- PASS: TestB182PinnedNativeSessionTrace (5.47s)
+PASS
+ok  	prunefhe/models/calibration	5.861s

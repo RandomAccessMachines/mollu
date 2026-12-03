@@ -346,6 +346,9 @@ python3 -m experiments.replay_dot_rounding | diff - benchmarks/batch-176-dot-rou
 python3 -m experiments.replay_delayed_pair_layer | diff - benchmarks/batch-177-delayed-first-layer-replay.json
 python3 -m experiments.replay_module_sign | diff - benchmarks/batch-178-module-sign-replay.json
 python3 -m experiments.stories_sign_alias --verify | diff - benchmarks/batch-178-sign-alias.json
+python3 -m experiments.replay_early_dot_scale | diff - benchmarks/batch-179-early-dot-scale-replay.json
+python3 -m experiments.compact_periodic_gain_screen | diff - benchmarks/batch-180-compact-periodic-screen.json
+python3 -m experiments.replay_prune_session_trace > .check/batch-182-prune-trace.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

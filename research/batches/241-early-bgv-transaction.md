@@ -75,8 +75,10 @@ Encoding and encryption (17.707 vs 20.763 ms) and the first layer
 (10.179 vs 13.416 ms) account for most of the timed difference.
 Allocation volume is measured for the entire transaction. Per-arm
 resident peak and network time remain open. Each arm has an empty
-evaluation-key bank. Ordered Q differs, and a matched-security
-assessment remains a separate obligation.
+evaluation-key bank. Ordered Q differs. The separate pinned
+ordinary-LWE analysis estimates higher completed attack costs
+for early BGV and leaves hybrid-dual and matched security open.
+[Ordinary-LWE screen](../reviews/batch-241-lwe-screen.md)
 
 **Setup sensitivity.** On the exploratory setup-plus-two accounting,
 C/B's median is 1.007881 and C wins four blocks. Using each block's

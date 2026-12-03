@@ -62,6 +62,18 @@ still has to be paid. Lean proves the high-word
 quotient identity under the explicit digit-sum bound.
 [Lean](../../Mollu/AddressCharacter.lean)
 
+Dropping the small carry gives a distinct failure. The
+same public body 4,049,223 and two mask terms 15,359
+and 1,053 in separate blocks admit equal A=263 when
+neither or both are selected. The resulting phases
+4,049,223 and 4,065,635 are allowed under the two
+real head-two guard intervals. They demand different
+relaxed addresses, 264 and 265, with disjoint gain bands.
+A readout that receives only A and the public mask
+cannot distinguish this pair. The witness allows
+separate legal secrets and does not assert that both
+occur under one key.
+
 An exact direct scalar character remains expensive
 even with the comparator removed. For a single legal
 fixed public mask on the structural domain, use body

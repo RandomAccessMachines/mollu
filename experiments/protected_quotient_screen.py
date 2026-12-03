@@ -206,6 +206,27 @@ def fixed_mask_screen(q, t, z):
             "scalar_character_min_depth": depth}
 
 
+def missing_remainder_witness(q, gaps):
+    body, selected = 4_049_223, [15_359, 1_053]
+    # Two choices alter separate one-of-three blocks. Both have zero
+    # per-term quotient, so the exposed A and the public mask are the same.
+    assert all(a // DIVISOR == 0 for a in selected)
+    phases = [body, body + sum(selected)]
+    pair = [(307, 479), (233, 109)]
+    bands = []
+    for tokens, residue in zip(pair, phases, strict=True):
+        gap = next(g for g in gaps if g.tokens == tokens and g.head == 2)
+        assert abs(Fraction(residue, q) - Fraction(gap.word, 1 << 46)) <= PHASE_ERROR
+        bands.append(gap.code_interval())
+    separation = max(bands[0][0] - bands[1][1], bands[1][0] - bands[0][1])
+    assert separation > 0
+    addresses = [(r + DIVISOR // 2) // DIVISOR for r in phases]
+    assert addresses == [264, 265]
+    return {"fixed_body": body, "nonzero_mask_terms_separate_blocks": selected, "same_A": body // DIVISOR,
+            "phases": phases, "relaxed_addresses": addresses, "head": 2, "token_pairs": pair,
+            "separation_f62": separation}
+
+
 def storage_model(base, depth):
     upstream = base["cost_screen"]["B178_protected_ingress_serialized_bytes"]
     budget = base["cost_screen"]["B168_complete_projection_budget"]["serialized_keys"]
@@ -247,6 +268,7 @@ def run():
     return {"schema": "mollu/batch-188/protected-quotient/v1", "protected_phase_prime": q, "field": t,
             "divisor": check_divisor(), "checked_centered_residues": tested, "lanes": len(gaps),
             "single_lane_plateau": plateau, "fixed_mask_raw_character": witness,
+            "dropping_remainder_sum_counterexample": missing_remainder_witness(q, gaps),
             "no_comparator": {"extra_addresses": new, "head_cells": counts, "max_abs_exponents": exponents,
                               "readout_depth": (max(exponents) - 1).bit_length(),
                               "old_polynomial_sha256": old_hash,

@@ -1080,3 +1080,22 @@ parameters and hardware.
 [Leveled Functional Bootstrapping, §6](https://eprint.iacr.org/2025/022.pdf) ·
 [Packing-based BFV functional bootstrapping](https://opencryptology.org/2026/975) ·
 [B222](batches/222-carrier-carry.md)
+
+## Batches 223–228 · Signed carry and receiver projection
+
+The direct signed lookup uses established antiperiodic
+programmable rotation. B224's exact placement result covers
+the tested scalar chart, guarded addresses and affine side
+inputs. B225 changes where the carry is applied across a
+centered auxiliary division. The relevant phase equations are
+conditional on the original component remainders. The native
+scale-invariant tensor in B226 uses the stock BFV-style rule.
+It improves the remainder one stage earlier and still loses
+the weighted residue at q. B228 uses the linearity of the
+normalized Galois Trace to project both gain and correction once.
+The native comparison tests realized switching error separately
+and supports a receiver schedule for one protected head.
+[Exact Error Bootstrapping](https://opencryptology.org/2026/2630.pdf) ·
+[BFV](https://eprint.iacr.org/2012/144) ·
+[Pinned Lattigo ring trace](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_automorphism.go) ·
+[Decisions](decisions/batches-223-228.md)

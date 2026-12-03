@@ -797,10 +797,20 @@
       "statement": "Use 0 < p, 0 < m, z=p*k+eta, 6*|eta|≤p, 2*|p*v−m*z|≤width*p and 3*width<2*m. The application sets width=33 for a signed Hamming-32 mask and its body. All finite obstructions concern exact maps of the stated scalar residues or a single scalar polynomial.",
       "status": "Lean proves the strict carry cell. Exact integer witnesses, finite interpolation and protected six-bit factorization checks are separate. The guard and bit transport remain open for an actual packed producer."
     },
+    "ALG-99": {
+      "scope": "Early centered carry quotient and weighted residue",
+      "statement": "Use positive odd P and a degree-one negacyclic phase congruent to P times the chart plus its error modulo qP. The sum of the two centered component remainders has phase equal to the chart error plus P times the carry at the selected coordinate. To infer a decoded weighted residue also require a correctly transported carry, a constant ideal value with error divisible by t, and a centered unwrapped decoder argument at q.",
+      "status": "Lean proves the integer quotient phase and constant-value residue under their stated assumptions. Exact native fixtures compare q/P words and actual same-key lowering. Neither theorem bounds native noise or establishes a full Go refinement."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",
       "status": "Modeled and sampled key identities and payload sizes are recorded. No joint security estimate or matched-security ranking follows from these correctness experiments."
+    },
+    "SEC-17": {
+      "scope": "Joint issuance for encrypted carry recovery",
+      "statement": "Retain the B220 donor transcript and account for independent ciphertexts of the positive and negative indicators of every realized H32 receiver coefficient at q with P auxiliary, their full dependence on that receiver secret, its q Galois keys, and compatible q relin. Include the earlier qP and qPR exposures and any decoded output in the same game.",
+      "status": "Native pilot bank bytes and shared key identities are recorded. Joint security, uniform precision and security matching with B168 remain open."
     }
   }
 }

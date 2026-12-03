@@ -1,19 +1,42 @@
-# Resume Mollu after Batch 222
+# Resume Mollu after Batch 228
 
-**Next discovery gate.** Test one actual native six-bit
-error-residue conversion under the signed H32 receiver key.
-From a protected raw chart P limb, form the public rounded
-torus sample, then recover the two antiperiodic taps at stride
-16. Pay their canonical transport and composition and compare
-the final weighted residue with a fresh canonical control.
-Keep the measured and conditional phase guards distinct.
-Share extraction across fields only when a common physical
-P-limb phase satisfies the guard. Before advancing to a complete
-campaign, show how independent addresses can be produced
-and corrected together within the B168 budget. A second
-per-field serial rotor will not qualify.
-[B222 carry interface](batches/222-carrier-carry.md) ·
-[B168 paid control](batches/168-shared-weighted.md)
+**Next discovery gate.** Find a public batched address map
+for the 32-query, eight-head boundary. For independent protected
+addresses, require exact address and signed lookup correspondence,
+count external-product coefficients and transforms after packing,
+and price the realized selector and output keys. Include the
+gain transport to the packed receiver and its actual encrypted
+skip. A serial rotor per address, or merely larger ciphertexts
+with the same arithmetic per address, misses this gate.
+Only share a carry across fields if they have one common physical
+P-limb phase and guard. Compare budgets against B168 before
+funding a many-address native campaign.
+[B168 paid control](batches/168-shared-weighted.md) · [Handoff](handoffs/guarded-carry.md)
+
+**Qualified protected receiver.** B227 recovers a nonzero
+carry from the actual encrypted F40 gap. B228 applies one
+nine-action normalized Trace to the sum of early quotient and
+raw protected carry. This clears off-constant gain residues and
+gives all 64 original encrypted F13 features and 448 padding
+positions on one native draw. The 18-action separate-projection
+control passes at the same key union. Projecting only the carry
+fails every active feature with no decoder wraps. The serial bank
+is 71,738,256 B, already larger than the complete CKKS control's
+64,493,158 B. Timing remains diagnostic. Uniform precision,
+joint security and packed projection or skip from this protected
+input still require evidence.
+[B228](batches/228-fused-constant-projection.md) · [Review](reviews/batch-228-independent.md)
+
+**Preserved arithmetic and failures.** B225 proves the
+centered quotient modulo q and the constant-value residue
+under the stated integer hypotheses. On native inputs the
+paid two-tap path recovers the remainder but fails after
+weighting. The scale-invariant product reduces remainder error
+and still wraps at the weighted output. The field-1,249 raw
+guard failure is separate from the corrected modular scale
+metadata. Keep the signed degree-2,048 lookup and the exact
+smaller-table obstructions within their domain.
+[Decisions](decisions/batches-223-228.md)
 
 **Retained prepared receiver.** B219's original split three-field
 tuple has 17 exact CRT aliases after the actual encrypted F13

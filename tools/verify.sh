@@ -396,6 +396,12 @@ python3 -m experiments.replay_protected_carrier --verify
 python3 -m experiments.b221_split_residual_preflight | diff - benchmarks/batch-221-split-residual-preflight.json
 python3 -m experiments.replay_b221_split_residual | diff - benchmarks/batch-221-split-residual-replay.json
 python3 -m experiments.carrier_carry --verify
+python3 -m experiments.replay_b223_protected_remainder --verify
+python3 -m experiments.signed_carry_lookup --verify
+python3 -m experiments.early_carry_replay
+python3 -m experiments.scaled_carry_replay
+python3 -m experiments.replay_b227_direct_carry --verify
+python3 -m experiments.replay_b228_fused_projection --verify
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

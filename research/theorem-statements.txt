@@ -349,6 +349,20 @@ Mollu.DigitCoordinateProduct.integral_top_reconstruction (b top ratio middle end
   top * (b * ratio * middle + b * endpoints - ratio * previous) = b * b * middle + b * top * endpoints - b * previous
 Mollu.DigitCoordinateProduct.rounded_word_congruence (x q carry : ℤ) (hq : 0 < q) :
   Mollu.TorusResidue.nearestWord (x + carry * (q * q)) q ≡ Mollu.TorusResidue.nearestWord x q [ZMOD q]
+Mollu.EarlyCarryQuotient.constant_weight_residue {n : ℕ} (zero : Fin n) (hzero : ↑zero = 0) (t j d : ℤ)
+  (g e : Fin n → ℤ) (gain : t ∣ g zero - j) :
+  t ∣ Mollu.SparseReturnLowering.productCoeff g (fun (i : Fin n) => (if i = zero then d else 0) + t * e i) zero - j * d
+Mollu.EarlyCarryQuotient.quotient_phase {n : ℕ} (P q : ℤ) (u₀ u₁ s J η : Fin n → ℤ) (hP : 0 < P) (odd : P % 2 = 1)
+  (i : Fin n) (K : ℤ)
+  (phase : ∀ (k : Fin n), P * q ∣ u₀ k + Mollu.SparseReturnLowering.productCoeff u₁ s k - (P * J k + η k))
+  (carry :
+    Mollu.TraceSchedule.centeredRemainder P (u₀ i) +
+        Mollu.SparseReturnLowering.productCoeff (Mollu.TraceSchedule.centeredRemainder P ∘ u₁) s i =
+      η i + P * K) :
+  q ∣
+    Mollu.SparseReturnLowering.lowerCentered P u₀ i +
+        Mollu.SparseReturnLowering.productCoeff (Mollu.SparseReturnLowering.lowerCentered P u₁) s i -
+      (J i - K)
 Mollu.FeatureClosure.card_le_dimension.{u_1, u_2, u_3} {F : Type u_1} {C : Type u_2} {K : Type u_3} [Field F]
   [AddCommGroup C] [Module F C] [Fintype K] [Module.Finite F C] (ev : C →ₗ[F] K → F) (one : 1 ∈ ev.range)
   (closed : ∀ (p q : K → F), p ∈ ev.range → q ∈ ev.range → p * q ∈ ev.range)

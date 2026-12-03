@@ -97,6 +97,16 @@ complete encrypted input path remain open.
 [F30 finite grid](research/batches/152-round-free-f30-grid.md) ·
 [F30 native result](research/batches/153-encrypted-round-free-character.md)
 
+The 32-query CKKS control now starts from separate encrypted query,
+key and projected value inputs. It passes all sampled features at
+**241.8895 ms** median diagnostic CPU. The exact two-limb BGV producer
+computes the query/key gap in **7.136 ms**. It wins that isolated block
+against narrower F14 and centered-split alternatives. Producing an
+encrypted gain from the exact gap and matching the remaining workload
+are the next comparison boundary.
+[Encrypted projection control](research/batches/154-encrypted-projection-control.md) ·
+[Paired native gap](research/batches/157-two-limb-gap.md)
+
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first
 layer. Against the qualified 20-prime schedule, it used **11.11% less

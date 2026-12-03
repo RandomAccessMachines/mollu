@@ -1,36 +1,41 @@
-# Resume Mollu after Batch 153
+# Resume Mollu after Batch 157
 
-**Next experiment.** Move the comparison boundary to
-identical encrypted query, key and value projections.
-Use the B089 packed dot product as the CKKS prefix and
-compose it with the paired terminal control. Independently
-screen a fixed-width bit-sliced producer for the F30
-high and low half-bin factors. Use exact arithmetic on
-the pinned model before implementing encrypted carries.
-The shifted gap word `a=word+2^45` supplies the nine
-address bits by `a>>37`. At the lower boundary, extract
-six bits `31..36`, bit 30, and the sticky OR from bits
-`0..29`. The guard bit and the odd quotient bit or sticky
-bit decide nearest-even carry. This yields the local
-`H` after subtracting 32. The identities replay on all
-264 B132 gap words. A single F30 residue loses necessary
-information. The synthetic admitted words `−1` and
-`1024t−1` have the same residue and disjoint numerical
-output intervals under the prepared F30 contract.
-Charge the mixed products,
-lower-word carries, any boundaries where quantizing the
-QK input changes the bin, selector packing and the
-quarter-dual value preparation. Exact raw scalar depth
-and earlier phase-transport failures rule out assuming
-these operations free. Advance to native CPU only when
-one concrete representation stays within the shared
-accuracy contract and a defensible fitted budget against
-the composed CKKS prefix. The present prepared issuer-plus-
-online CPU difference is about 114 ms. This number is an
-incremental budget reference from the measured cut.
-[BGV cut](batches/153-encrypted-round-free-character.md) ·
-[CKKS prefix algebra](batches/089-two-token-logit-lookup.md) ·
-[Exact scalar obstruction](batches/146-raw-selector-depth.md)
+**Next experiment.** Attempt a protected return of the single
+affine gain `A0+A1H` directly from the exact wide F40 gap into
+the periodic Q1 coefficient representation used by the native
+value contraction. First use the pinned full grid and the signed
+boundary witness to decide whether an approximate interpolation
+with shared endpoints can remove the exact index requirement.
+If it passes, use a priced functional evaluation/return on the
+actual wide gap and a small concrete signed fixture. A lone
+clear model or exact prime-field polynomial gives insufficient
+evidence for this return. The complete-interval exact route
+already has a 43-layer lower bound. The earlier torus bridge
+failed at fields far smaller than the existing F30 field, so
+revalidate any proposed return against its exact output domain.
+Only advance after charging extraction, layout conversion,
+key material, the Q1 gate and the final weighted release.
+The strongest measured common-projection CPU reference is
+241.8895 ms for CKKS, including the paired value tail. The
+native exact-wide dot costs 7.136 ms at Q1→Q0 by itself.
+[Decision](decisions/batches-154-157.md) ·
+[CKKS control](batches/154-encrypted-projection-control.md) ·
+[Wide native dot](batches/157-two-limb-gap.md)
+
+Equal F13 fits the F30 field and fails nine model features. F14
+passes the finite accuracy contract and needs a wider field.
+The centered B14 split of the separately rounded F20 inputs
+fits the existing field and passes all 16,777,216 features.
+It causes 754 bin changes and 64,776 rounded-word changes.
+One more rotation makes it lose against exact wide at Q2→Q1.
+Both can drop the third limb, and exact wide remains faster
+and smaller in key bytes at Q1→Q0. Close field-width tuning for
+the isolated gap. The exact rounding and lower-depth evidence
+has a restricted interface. No comparison has yet encrypted
+the F30 gain from these projections or matched joint security.
+[Finite grid](batches/155-sticky-free-ingress.md) ·
+[Centered dot](batches/156-centered-split-producer.md) ·
+[Independent review](reviews/batches-154-157-independent.md)
 
 B148's repeated masks fail the first giant on all eight
 packets. Corrected B149 passes all intermediates and

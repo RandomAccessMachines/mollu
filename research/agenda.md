@@ -11,20 +11,18 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Price and test an encrypted QK producer from the same
-encrypted projections as a composed CKKS comparison.
-Start with the finite bit-window oracle for the B153
-address and local coordinate. Include low-word carry and
-ties-to-even, the actual packing of the resulting two
-selector fields, and preparation of the one quarter-dual
-value operand. B150's trace pairing and B153's single
-value product establish the current prepared BGV cut.
-Validate the full upstream accuracy and cost before
-claiming a model-level benefit. Retain B145 as the
-strongest F25 prepared CPU control and B153 for native
-wire. Distinguish timing-eligible tests from diagnostics
-and modeled bit-packed data from measured native data.
-[B153 comparison](batches/153-encrypted-round-free-character.md) · [B089 prefix](batches/089-two-token-logit-lookup.md) · [Continuation](continuation.md)
+Test a direct encrypted return of the affine gain into the
+periodic Q1 coefficient image. Start at the actual wide F40
+BGV gap and use the composed CKKS path from separate encrypted
+projections as the complete control. Verify the finite
+near-boundary accuracy before an encrypted return experiment.
+Include the necessary scheme/basis changes and the cost of the
+encrypted value representation. Stop adding split-dot variants
+until a real consumer benefits from the narrower field. Preserve
+B145 as the prepared CPU control and B153 as the prepared wire
+control. A matched model successor, uniform precision and joint
+evaluation-key security remain open.
+[B154 control](batches/154-encrypted-projection-control.md) · [B157 decision](batches/157-two-limb-gap.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

@@ -535,6 +535,16 @@ Mollu.ProjectedProduct.single_hop_phase.{u_1, u_2} {R : Type u_1} [CommRing R] {
       Mollu.Affine.phase target (rows i j) = gadget j * Mollu.ProjectedProduct.features y s i + errors i j) :
   Mollu.Affine.phase target (Mollu.Parity.switch (Mollu.ProjectedProduct.projected y b a c) digits rows) =
     (Mollu.ProjectedProduct.quadraticPhase y b a c s).1 + ∑ i : Fin 4, ∑ j : J, digits i j * errors i j
+Mollu.ProjectionIngress.depth_from_flat_interval {p : ℕ} [Fact (Nat.Prime p)]
+  (c : Mollu.RawSelectorDepth.Circuit (ZMod p)) (start count : ℕ) (gain : ZMod p) (within_field : start + count ≤ p)
+  (flat : ∀ (a : ℕ), start ≤ a → a < start + count → Polynomial.eval (↑a) c.polynomial = gain)
+  (different_at_zero : Polynomial.eval 0 c.polynomial ≠ gain) : count ≤ 2 ^ c.depth
+Mollu.ProjectionIngress.round_even_scale (d h z : ℤ) (positive : 0 < d) :
+  Mollu.ProjectionIngress.roundEven (d * z) (d * h) = Mollu.ProjectionIngress.roundEven z h
+Mollu.ProjectionIngress.scaled_remainder_zero_iff (d m z : ℤ) (positive : 0 < d) : d * z % (d * m) = 0 ↔ z % m = 0
+Mollu.ProjectionIngress.split_difference_residual (B qH qL k0H k0L k1H k1L : ℤ) :
+  (B * qH + qL) * (B * k0H + k0L - (B * k1H + k1L)) - B * (qH * (B * k0H + k0L - (B * k1H + k1L)) + qL * (k0H - k1H)) =
+    qL * (k0L - k1L)
 Mollu.ProjectiveRMSNorm.balancedCross_degree_and_depth (k : ℕ) :
   Mollu.ProjectiveRMSNorm.denomDegree (Mollu.ProjectiveRMSNorm.balancedCross k) = 2 ^ k ∧
     Mollu.ProjectiveRMSNorm.denomDepth (Mollu.ProjectiveRMSNorm.balancedCross k) = k

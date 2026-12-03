@@ -3899,7 +3899,59 @@
       "status": {"finite_accuracy": "Full-grid pass", "native_accuracy": "Sampled exact pass", "native_wire": "Lower against both controls", "cpu": "Diagnostic gain against CKKS; B145 target missed", "security": "Open"},
       "outcome": {"class": "D", "scope": "A smaller and faster prepared native comparison against CKKS with explicit wider-field and issuer dependencies."},
       "decision": "Retain F30 as the prepared wire control and B145 as the strongest prepared CPU control. Stop local terminal tuning until a shared upstream-input cost is established.",
-      "next": "Price a producer for the B153 nominal selector and H from actual encrypted query/key inputs against B089's native CKKS prefix."
+      "next": "Use B154's actual encrypted-projection control and price a direct packed gain return. B157 closes the smaller-field dot optimization."
+    },
+    {
+      "id": "FHE-091",
+      "title": "Separate encrypted CKKS projections and fixed-field ingress screening",
+      "origin": "Batches 154–155 move the reference upstream from issuer-ready factors and test simpler fixed-point coordinates under the established F30 field.",
+      "prior_art": ["CKKS RNS arithmetic", "Jiang–Kim–Lauter–Song packed dot and matrix evaluation", "DuetFHE complex packing", "Geelen–Vercauteren digit extraction"],
+      "novelty": "A workload reference plus a restricted field-depth obstruction with a pinned application-specific witness.",
+      "hypothesis": "An optimized native CKKS encrypted dot composes with the paired suffix. A smaller independently rounded lattice might preserve the F30 output gate inside the realized field.",
+      "construction": "Compose separate encrypted Q/K and U/V operations. Screen signed gap integer carriers at five equal-fraction resolutions and check constant-field intervals using the actual F30 table.",
+      "specification": "research/batches/155-ingress-theorems.md",
+      "manuscript": "research/batches/154-encrypted-projection-control.md",
+      "formal": ["Mollu/ProjectionIngress.lean"],
+      "theorems": ["Mollu.ProjectionIngress.scaled_remainder_zero_iff", "Mollu.ProjectionIngress.round_even_scale", "Mollu.ProjectionIngress.depth_from_flat_interval"],
+      "assumptions": ["ALG-59", "NUM-31"],
+      "expected_correctness": "All four composed CKKS blocks satisfy the complex gap and scalar feature gates. F12/F13 fit but fail the finite feature gate. F14/F15/F20 pass and exceed the existing centered field.",
+      "complexity": "Composed CKKS takes 241.8895 ms median diagnostic online CPU. An exact scalar gain circuit over the complete candidate F14 test interval requires depth at least 31 in the widened injective field.",
+      "memory": "Composed request 8,128,470 B, reply 262,462 B, and 81,795,910 B shared serialized key bank. No direct comparison with an upstream BGV deployment.",
+      "weaknesses": ["The CKKS control releases distinct features at head zero. Its later nonlinear consumer has not been evaluated.", "The field-depth result excludes approximate extraction and sparse-domain circuits."],
+      "counterexamples": ["benchmarks/batch-155-coarse-ingress-grid.json"],
+      "implementation": ["experiments/stories_projection_ingress.py", "experiments/quantized/stories_projection_ingress_test.go", "experiments/replay_projection_ingress.py"],
+      "benchmarks": ["benchmarks/batch-154-projection-diagnostic-raw.json", "benchmarks/batches-154-157-projection-ingress-replay.json"],
+      "review": "research/reviews/batches-154-157-independent.md",
+      "status": {"arithmetic": "Lean-checked", "native_accuracy": "Sampled pass", "equal_lattice": "Refuted over five declared profiles", "cpu": "Diagnostic", "security": "Open"},
+      "outcome": {"class": "E", "scope": "Executable CKKS baseline and a scoped negative result for raw-scalar ingress."},
+      "decision": "Use the composed control. Preserve exact F40 in the wide BGV gap control until a real same-field consumer justifies narrower input.",
+      "next": "Produce an encrypted affine gain in the periodic coefficient layout without exporting two selectors."
+    },
+    {
+      "id": "FHE-092",
+      "title": "One-product centered split for encrypted gap production",
+      "origin": "Batches 156–157 retain both mixed products while omitting only the low-by-low term.",
+      "prior_art": ["Centered radix decomposition", "Known SIMD dot product", "B154 separately encrypted query/key control"],
+      "novelty": "A tested representation trade-off for this model, with no deployed advantage over the exact same-prefix arithmetic control.",
+      "hypothesis": "Dropping the centered low-by-low term retains finite accuracy and yields a narrower field that may save a physical RNS limb.",
+      "construction": "Pack query high/low digits and each full/high key in a repeated two-grade block. Use one tensor, one rescale and four rotated reductions.",
+      "specification": "research/batches/156-centered-split-producer.md",
+      "manuscript": "research/batches/157-two-limb-gap.md",
+      "formal": ["Mollu/ProjectionIngress.lean"],
+      "theorems": ["Mollu.ProjectionIngress.split_difference_residual"],
+      "assumptions": ["ALG-59", "NUM-30", "NUM-31"],
+      "expected_correctness": "B14 passes the finite 16,777,216-feature gate with a gap that fits the current field. Both BGV paths agree with their respective integer oracle at Q1 and Q0 in all sampled packets.",
+      "complexity": "Same-prefix exact-wide BGV is faster in every matched block and also executes at Q0. The split has one extra rotation and requires issuer-split coordinates.",
+      "memory": "At Q0 the exact and split requests and replies have the same byte sizes. The split bank uses 524,408 additional serialized bytes.",
+      "weaknesses": ["A terminal F26 gap alone cannot produce the encrypted F30 table factors.", "Further arithmetic at Q0 may require a separately priced continuation."],
+      "counterexamples": ["benchmarks/batch-157-two-limb-gap-raw.json"],
+      "implementation": ["experiments/stories_centered_split_grid.py", "experiments/quantized/stories_centered_split_dot_test.go", "experiments/stories_compact_gap_fixture.py", "experiments/quantized/stories_compact_gap_test.go"],
+      "benchmarks": ["benchmarks/batch-156-centered-split-grid.json", "benchmarks/batch-156-centered-split-diagnostic-raw.json", "benchmarks/batch-157-two-limb-gap-raw.json"],
+      "review": "research/reviews/batches-154-157-independent.md",
+      "status": {"residual_identity": "Lean-checked", "finite_accuracy": "Full-grid pass", "encrypted_dot": "Sampled exact pass", "deployment": "Rejected against exact wide at matched levels", "security": "Open"},
+      "outcome": {"class": "F", "scope": "A field-width advantage does not reduce physical cost in the tested encrypted dot."},
+      "decision": "Stop radix/field tuning for the isolated dot. Keep exact wide F40 as the arithmetic timing floor and F14 as a straightforward narrower control.",
+      "next": "Test the direct encrypted gain/packing interface at the same upstream boundary."
     }
   ],
   "batches": [
@@ -4055,6 +4107,10 @@
     "150",
     "151",
     "152",
-    "153"
+    "153",
+    "154",
+    "155",
+    "156",
+    "157"
   ]
 }

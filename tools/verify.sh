@@ -317,6 +317,8 @@ python3 -m experiments.stories_round_free_character_grid --verify
 python3 -m experiments.stories_round_free_f30_grid --verify
 python3 -m experiments.replay_character_layout --round-free > .check/batch-153-round-free-character-replay.json
 diff -u benchmarks/batch-153-round-free-character-replay.json .check/batch-153-round-free-character-replay.json
+python3 -m experiments.replay_projection_ingress > .check/batches-154-157-projection-ingress-replay.json
+diff -u benchmarks/batches-154-157-projection-ingress-replay.json .check/batches-154-157-projection-ingress-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

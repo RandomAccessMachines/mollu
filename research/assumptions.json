@@ -536,6 +536,16 @@
       "scope": "Fixed round-free F30 grid and sampled native character evaluation",
       "statement": "Pin the B152 nominal half-bin chart, F17 intercept and F12 slope, F13 unaries, outward binary64 comparison and width 2^30. For encrypted evaluation use the B153 per-level moduli, t=3,065,085,953, prepared signed H selector and one quarter-dual affine weight ciphertext.",
       "status": "The exact finite grid passes all 16,777,216 features. Twenty native packets pass under ten independent F30 keys. The measured speed and native wire gain against CKKS pertains to prepared inputs. Uniform accuracy, security equivalence, optimized wire and encrypted factor production remain open."
+    },
+    "ALG-59": {
+      "scope": "Signed integer gap rescaling and the exact scalar gain circuit",
+      "statement": "A positive integer scale acts on the signed gap and its rounding divisor together. For the degree lower bound require a prime plaintext field, injective interval of forced constant values and a distinct value at zero. Treat the gap as one scalar circuit input, with addition, public scaling and binary multiplication.",
+      "status": "Lean proves the signed rounding identity, exact centered-split residual and conditional field degree bound. The finite scan verifies its plateau and interval premises. Encrypted digit extraction, restricted reachable circuits and approximate lookup remain separate."
+    },
+    "NUM-31": {
+      "scope": "Separately rounded Stories260K Q/K projections and CPU dot/attention controls",
+      "statement": "Pin the B132 roster and the first-layer pre-residual attention output. Project values at F13. For the common B154/B156 query and key ingress use separately rounded F20 coordinates at their actual rotary positions. Use the B157 separately rounded F14 inputs only for that explicit third control.",
+      "status": "The B154 CKKS composition and all B156/B157 encrypted gap samples pass their respective contracts. The finite equal-F13 model misses nine features. The centered split passes the model gate but loses the same-prefix producer comparisons. Uniform precision and joint evaluation-key security remain open."
     }
   }
 }

@@ -1,0 +1,280 @@
+{
+  "ckks": {
+    "candidate": "composed",
+    "control": "prepared",
+    "median_of_paired_cpu_ratios": 1.4695475731715366,
+    "native_serialized_bytes": {
+      "composed": {
+        "reply": 262462,
+        "request": 8128470,
+        "serialized_bank": 81795910
+      },
+      "prepared": {
+        "reply": 262462,
+        "request": 2884666,
+        "serialized_bank": 81795910
+      }
+    },
+    "process_cpu_ns_medians": [
+      165162500.0,
+      241889500.0
+    ],
+    "samples": [
+      {
+        "candidate_over_control": 1.4819186095700836,
+        "cpu_ns": [
+          165474000,
+          245219000
+        ],
+        "key": 1,
+        "order": [
+          "prepared",
+          "composed"
+        ]
+      },
+      {
+        "candidate_over_control": 1.4611430335983338,
+        "cpu_ns": [
+          165157000,
+          241318000
+        ],
+        "key": 2,
+        "order": [
+          "composed",
+          "prepared"
+        ]
+      },
+      {
+        "candidate_over_control": 1.4779521127447395,
+        "cpu_ns": [
+          164052000,
+          242461000
+        ],
+        "key": 3,
+        "order": [
+          "prepared",
+          "composed"
+        ]
+      },
+      {
+        "candidate_over_control": 1.4601012302625205,
+        "cpu_ns": [
+          165168000,
+          241162000
+        ],
+        "key": 4,
+        "order": [
+          "composed",
+          "prepared"
+        ]
+      }
+    ]
+  },
+  "exact_wide_scalar_depth_witness": {
+    "field": 40311838474241,
+    "first_bin": 96,
+    "gain_at_zero": -2,
+    "gain_on_roots": 65536,
+    "minimum_product_depth": 43,
+    "roots_and_minimum_degree": 6961779652862,
+    "unscaled_first_root": 13194139533312,
+    "unscaled_last_root": 20155919186173
+  },
+  "matched_bgv_q1_direct_f14": {
+    "candidate": "direct_f28",
+    "control": "exact_wide_f40",
+    "median_of_paired_cpu_ratios": 1.05394133185041,
+    "native_serialized_bytes": {
+      "direct_f28": {
+        "reply": 262462,
+        "request": 1573866,
+        "serialized_bank": 3146302
+      },
+      "exact_wide_f40": {
+        "reply": 262462,
+        "request": 1573866,
+        "serialized_bank": 3146302
+      }
+    },
+    "process_cpu_ns_medians": [
+      7136000,
+      7581000
+    ],
+    "samples": [
+      {
+        "candidate_over_control": 1.05394133185041,
+        "cpu_ns": [
+          7193000,
+          7581000
+        ],
+        "key": 1,
+        "order": [
+          "exact_wide_f40",
+          "centered_split_f26",
+          "direct_f28"
+        ]
+      },
+      {
+        "candidate_over_control": 1.0625,
+        "cpu_ns": [
+          7136000,
+          7582000
+        ],
+        "key": 2,
+        "order": [
+          "centered_split_f26",
+          "direct_f28",
+          "exact_wide_f40"
+        ]
+      },
+      {
+        "candidate_over_control": 1.019549929676512,
+        "cpu_ns": [
+          7110000,
+          7249000
+        ],
+        "key": 3,
+        "order": [
+          "direct_f28",
+          "exact_wide_f40",
+          "centered_split_f26"
+        ]
+      }
+    ]
+  },
+  "matched_bgv_q1_split": {
+    "candidate": "centered_split_f26",
+    "control": "exact_wide_f40",
+    "median_of_paired_cpu_ratios": 1.232865285694425,
+    "native_serialized_bytes": {
+      "centered_split_f26": {
+        "reply": 262462,
+        "request": 1573866,
+        "serialized_bank": 3670710
+      },
+      "exact_wide_f40": {
+        "reply": 262462,
+        "request": 1573866,
+        "serialized_bank": 3146302
+      }
+    },
+    "process_cpu_ns_medians": [
+      7136000,
+      8810000
+    ],
+    "samples": [
+      {
+        "candidate_over_control": 1.232865285694425,
+        "cpu_ns": [
+          7193000,
+          8868000
+        ],
+        "key": 1,
+        "order": [
+          "exact_wide_f40",
+          "centered_split_f26",
+          "direct_f28"
+        ]
+      },
+      {
+        "candidate_over_control": 1.1968890134529149,
+        "cpu_ns": [
+          7136000,
+          8541000
+        ],
+        "key": 2,
+        "order": [
+          "centered_split_f26",
+          "direct_f28",
+          "exact_wide_f40"
+        ]
+      },
+      {
+        "candidate_over_control": 1.2390998593530238,
+        "cpu_ns": [
+          7110000,
+          8810000
+        ],
+        "key": 3,
+        "order": [
+          "direct_f28",
+          "exact_wide_f40",
+          "centered_split_f26"
+        ]
+      }
+    ]
+  },
+  "matched_bgv_q2": {
+    "candidate": "centered_split_f26",
+    "control": "exact_wide_f40",
+    "median_of_paired_cpu_ratios": 1.1982797246365995,
+    "native_serialized_bytes": {
+      "centered_split_f26": {
+        "reply": 524622,
+        "request": 2360346,
+        "serialized_bank": 9438470
+      },
+      "exact_wide_f40": {
+        "reply": 524622,
+        "request": 2360346,
+        "serialized_bank": 7865374
+      }
+    },
+    "process_cpu_ns_medians": [
+      12750500.0,
+      15347000.0
+    ],
+    "samples": [
+      {
+        "candidate_over_control": 1.176164999612313,
+        "cpu_ns": [
+          12897000,
+          15169000
+        ],
+        "key": 1,
+        "order": [
+          "exact_wide_f40",
+          "centered_split_f26"
+        ]
+      },
+      {
+        "candidate_over_control": 1.202078705172961,
+        "cpu_ns": [
+          12604000,
+          15151000
+        ],
+        "key": 2,
+        "order": [
+          "centered_split_f26",
+          "exact_wide_f40"
+        ]
+      },
+      {
+        "candidate_over_control": 1.1944807441002383,
+        "cpu_ns": [
+          13009000,
+          15539000
+        ],
+        "key": 3,
+        "order": [
+          "exact_wide_f40",
+          "centered_split_f26"
+        ]
+      },
+      {
+        "candidate_over_control": 1.2344942748091603,
+        "cpu_ns": [
+          12576000,
+          15525000
+        ],
+        "key": 4,
+        "order": [
+          "centered_split_f26",
+          "exact_wide_f40"
+        ]
+      }
+    ]
+  },
+  "schema": "mollu/batches-154-157/projection-ingress-replay/v1",
+  "timing_eligibility": "diagnostic"
+}

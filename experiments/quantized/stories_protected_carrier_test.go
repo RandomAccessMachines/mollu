@@ -316,16 +316,14 @@ func b220Errors(p rlwe.Parameters, dec *rlwe.Decryptor, state [b220Rank]*rlwe.Ci
 		coeff := dec.DecryptNew(ct).Value
 		r.INTT(coeff, coeff)
 		phase := make([]*big.Int, b214N)
-		for i := range phase {
-			phase[i] = &errors[j+b220Rank*i]
-		}
 		r.PolyToBigint(coeff, 1, phase)
 		if j == goal%b220Rank {
 			at := phase[goal/b220Rank]
 			at.Sub(at, big.NewInt(sign*b214P))
 		}
-		for _, v := range phase {
+		for i, v := range phase {
 			b220Center(v, r.ModulusAtLevel[1])
+			errors[j+b220Rank*i].Set(v)
 			if magnitude.Abs(v).Cmp(&maximum) > 0 {
 				maximum.Set(&magnitude)
 			}
@@ -380,7 +378,7 @@ func b220CheckProduct(t *testing.T, high, low bgv.Parameters, hr, lr *rlwe.Decry
 		b220Center(&gainErrors[i], modulus)
 	}
 	if gainErrors[0].Cmp(&reference) != 0 {
-		t.Fatal("coefficient-zero integer chart reference disagrees with native filter")
+		t.Fatalf("coefficient-zero chart reference %v disagrees with phase %v", &reference, &gainErrors[0])
 	}
 
 	valueWords := make([]int64, b214N)

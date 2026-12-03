@@ -27,6 +27,7 @@ The actual allocated vector factor capacity is four Q10 arrays and four Q9 array
 Protocol `f496779e9e20cf37f562e0e774ea41ebc2511d47`, compiled source `90fcd40e836408acb1ebe2d8f477ece95669e1f3`, executable SHA-256 `c123c6cc675e04f490abafff5a648408836bec36579bebe323a0eaf0d8931b38`, no-key artifact SHA-256 `ab3ac5d1bc6c2ef9d3194c148e9d8e409f5f0a5f867cae3adf2b073efb87fd57`, and full raw SHA-256 `cb58e4ba35b195135eceda351e4f37650aaf3e7385ffc1caf603582070e3c6cc`. The native run was Go 1.25.2 and Lattigo v6.2.0 on Apple M1 Max macOS arm64. It held ordinary cooperative lease `8e3696c7-d0d3-45fd-b1fe-2d3971366096` with two CPUs, 6,144 MiB requested RAM, GOMAXPROCS=2, GOGC=100 and GOMEMLIMIT=4000MiB. The public fixture is fixed and the one native secret and encryption draws are fresh.
 
 ```sh
+set -euo pipefail
 lab="$PWD"
 b209_out="$(mktemp -d)"
 export MOLLU_B203_FIXTURE="$lab/benchmarks/batch-203-consumer-rms-fixture.json"
@@ -56,4 +57,4 @@ env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
   | diff - benchmarks/batch-209-scalar-metadata-replay.json
 ```
 
-The deterministic no-key test, one complete encrypted comparison, and exact archive replay passed. The replay rejected a modified rounded scalar coefficient. The supported addition removes vector factor preparation from the compact first block; a separately reserved timing comparison still needs the strong delayed B177 control and isolated preparation and memory accounting.
+The deterministic no-key test, one complete encrypted comparison, and exact archive replay passed. The replay rejected a modified rounded scalar coefficient. It binds the published receipt to the successful Go completion log. Fresh runs require a successful test process in addition to the JSON status. The supported addition removes vector factor preparation from the compact first block. A separately reserved timing comparison still needs the strong delayed B177 control and isolated preparation and memory accounting.

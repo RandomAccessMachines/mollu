@@ -120,6 +120,18 @@ concerns the pinned ordinary product and declared torus chart.
 [Lattigo v6.2.0 BGV tensor](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/bgv/evaluator.go#L592-L681) ·
 [B203–205 decisions](decisions/batches-203-205.md)
 
+For B208, BootMMPM's companion monomial cycles use the known
+polynomial-vector mechanism for wider lookup addressing. Meta-PBS
+uses repeated input refinement and coefficient replication to
+control address perturbations. B208 asks about the amplitude and
+noise of canonical odd-ring output at the first encrypted value
+product, with ciphertext assembly still owed. B209 uses the
+existing pinned scalar-add kernel with the receiver's input scale
+already initialized. [BootMMPM §4](https://opencryptology.org/2025/1717.pdf) ·
+[Meta-PBS §§3 and 5](https://opencryptology.org/2025/2284.pdf) ·
+[Lattigo scalar addition](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/evaluator.go#L50-L130) ·
+[B207–209 decisions](decisions/batches-207-209.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

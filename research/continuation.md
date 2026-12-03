@@ -1,16 +1,17 @@
-# Resume Mollu after Batch 206
+# Resume Mollu after Batch 209
 
-**Next execution gate.** Test B205's broadcast inverse against
-the B203 vector factors using the same compact basis, realized
-keys and ciphertexts. First compare a scalar addition with its
-constant-vector encoding at both actual factor scales. Feed the
-broadcast factors through the complete trained first block and
-require the same active and guard tests. Establish whether the
-22,020,096 B prepared-coefficient saving survives actual
-allocation and encoding. A later eligible performance test
-should include the smaller delayed B177 control, with setup and
-online costs kept separate.
-[B205 broadcast bound](batches/205-broadcast-inverse.md) ·
+**Next execution gate.** Pair a separately loaded B209 scalar
+deployment against delayed P15 B177 through the same trained
+release. Keep the strongest smaller P15 key provisioning and
+charge both public preparation and actual loaded memory. B209
+matches each common-constant addition bitwise and passes the
+sampled output contract. Its shared correctness worker still
+holds the vector control, which prevents an RSS attribution.
+Preserve B207's default-scale failure and the B202 all-head
+inverse decision. Use one preregistered complete comparison
+with fresh key blocks and a bound, isolated CPU window.
+[B207 failure](batches/207-native-scalar-factor.md) ·
+[B209 corrected receiver](batches/209-scalar-metadata.md) ·
 [B177 delayed control](batches/177-delayed-first-layer.md)
 
 **Closed B206 timing attempt.** Four fresh key blocks confirm the
@@ -24,20 +25,22 @@ incumbent for performance comparisons.
 [B203 native consumer](batches/203-consumer-rms.md) ·
 [B206 comparison](batches/206-paired-consumer-rms.md)
 
-**Discovery gate.** B204 closes decode-only odd alignment
-for B201's gain fragments. The standard value product
-loses a centered carry on the pinned first witness, and
-the complementary BFV-style scalar path also fails.
-Require the next receiver to separate both aliased
-weighted samples and retain the value product at its
-canonical protected scale before pricing full assembly.
-Charge both extractions, return keys, rounding and
-release against B168. B200 closes both direct high-code
-Q4 lifts. B201 closes the unexpanded equal-scale
-three-function chart and preserves the clear two-code gain.
+**Discovery gate.** B208 separates the B204 aliased
+weights in the clean canonical representation. A Q0
+factored two-field terminal replay survives. Its declared
+gain-error allowance assumes ideal value and mean phases,
+and its full-width single-digit row admits a failure.
+The Q1 two-limb, two-digit, two-lane model exceeds the
+complete B168 key budget with the modeled ingress even
+under tight prime bits. Reopen with a cheaper selector and
+corresponding pre-product bound, then price the real
+fragment arithmetic and required encrypted release. The
+B200 direct Q4 lifts and B201 equal-scale three-way layout
+remain closed.
 [B200 centered capacity](batches/200-high-code-return.md) ·
 [B201 translated return](batches/201-weighted-return.md) ·
 [B204 product obstruction](batches/204-aligned-odd-carrier.md) ·
+[B208 canonical receiver](batches/208-canonical-odd-rgsw.md) ·
 [B168 paid projection](batches/168-shared-weighted.md)
 
 **Closed shapes and controls.** B197 rejects the

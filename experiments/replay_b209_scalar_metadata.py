@@ -12,6 +12,9 @@ from experiments.stories_projection_ingress import BENCH, ROOT
 
 SMALL = BENCH / "batch-209-scalar-receiver-preflight.json"
 NATIVE = BENCH / "batch-209-scalar-metadata-raw.json"
+NATIVE_LOG = BENCH / "batch-209-scalar-metadata.log"
+NATIVE_SHA256 = "cb58e4ba35b195135eceda351e4f37650aaf3e7385ffc1caf603582070e3c6cc"
+NATIVE_LOG_SHA256 = "4c034ac25dcac072f7097638cd8edd2538e483e3d0270734e0704a6463f2f10d"
 STAGES = ("gap", "projected", "residual", "adjoint", "energy_coordinate", "gamma")
 PACKETS = ("warmup", "holdout_b", "fresh")
 SLOT_PROBE_AXES = ("inverse", "normalized", "layer")
@@ -97,6 +100,9 @@ def replay():
                 all(len(d)==2 and all(math.isfinite(v) and v>=0 for v in d) for d in differences.values()),
                 "active/inactive differences")
         data.append({"packet":sample["name"],"guards":guards,"differences":differences})
+    require(digest(NATIVE) == NATIVE_SHA256 and digest(NATIVE_LOG) == NATIVE_LOG_SHA256
+            and NATIVE_LOG.read_text(encoding="utf-8").endswith("\nPASS\n"),
+            "expected the published native artifact with its successful Go completion")
     return {"decision":"qualified_sampled", "native_launches":1, "no_key_addition_pairs":8,
             "full_ring_identical_addition_pairs":len(data)*len(OPERANDS), "minimum_exact_half_margin":str(min(margins)),
             "configured_additions_per_packet":len(OPERANDS), "shared_serialized_key_bytes":raw["key_bank"]["bytes"],

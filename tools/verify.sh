@@ -374,6 +374,9 @@ python3 -m experiments.aligned_odd_carrier_screen --verify
 python3 -m experiments.broadcast_inverse_screen | diff - benchmarks/batch-205-broadcast-inverse.json
 python3 -m experiments.observe_b206_consumer_rms audit \
   benchmarks/batch-206-paired-consumer-rms/4c75f9e1-fa2b-4829-ac18-d9a47af2ba02 --verify-summary
+python3 -m experiments.replay_b207_scalar_factor
+python3 -m experiments.canonical_odd_rgsw_screen --verify
+python3 -m experiments.replay_b209_scalar_metadata | diff - benchmarks/batch-209-scalar-metadata-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

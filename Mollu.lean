@@ -58,6 +58,7 @@ import Mollu.LinearScalarExtraction
 import Mollu.LinearPhaseBundle
 import Mollu.LaneProjection
 import Mollu.FeaturePanels
+import Mollu.FoldSupport
 import Mollu.NibbleSelection
 import Mollu.RawSelectorDepth
 import Mollu.CharacterContraction

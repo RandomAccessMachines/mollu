@@ -7,9 +7,9 @@ from pathlib import Path
 from statistics import median, quantiles
 
 if __package__:
-    from .execution_provenance import inspect_execution, positive_int, require, strict_json
+    from .execution_provenance import FRESH_CLASSIFIER, inspect_execution, is_digest, positive_int, require, strict_json
 else:
-    from execution_provenance import inspect_execution, positive_int, require, strict_json
+    from execution_provenance import FRESH_CLASSIFIER, inspect_execution, is_digest, positive_int, require, strict_json
 
 
 MODE = "classifier-transaction"
@@ -23,6 +23,7 @@ ARMS = {
 }
 REQUEST_BYTES = 6946848
 EARLY_REQUEST_BYTES = 6553632
+B242_REPLAY = Path(__file__).resolve().parents[1] / "benchmarks/batch-242-fresh-client-plan-replay.json"
 STAGES = ("encode", "request_pack", "request_open", "first", "second", "combine",
           "reply_pack", "reply_open", "release")
 
@@ -32,21 +33,38 @@ def finite_error(value):
 
 
 def profile_contracts(mode):
-    if mode == EARLY_BGV:
-        return ARMS | {"C": ("bgv-100-early-packed", [1125899906826241, 33538049, 33292289], 256032)}
+    if mode in (EARLY_BGV, FRESH_CLASSIFIER):
+        early_bgv = {"C": ("bgv-100-early-packed", [1125899906826241, 33538049, 33292289], 256032)}
+        return ({"B": ARMS["B"]} if mode == FRESH_CLASSIFIER else ARMS) | early_bgv
     require(mode == MODE, "wrong classifier campaign")
     return ARMS
 
 
 def request_size(mode, arm):
-    return EARLY_REQUEST_BYTES if mode == EARLY_BGV and arm == "C" else REQUEST_BYTES
+    return EARLY_REQUEST_BYTES if mode in (EARLY_BGV, FRESH_CLASSIFIER) and arm == "C" else REQUEST_BYTES
+
+
+def stages_for(mode):
+    return ("client_setup", *STAGES) if mode == FRESH_CLASSIFIER else STAGES
+
+
+def validate_public_plans(plans, arms):
+    expected = strict_json(B242_REPLAY.read_bytes())["profiles"]
+    require(set(plans) == set(arms), "missing classifier public plan")
+    for arm, row in plans.items():
+        profile = arms[arm][0]
+        reference = expected[profile]["prepared_material_sha256"]
+        require(row["material_sha256_before"] == row["material_sha256_after"] == reference
+                and row["server_workspace_count"] == 1 and positive_int(row["prepare_ns"])
+                and positive_int(row["allocation_bytes"]), "changed or incompatible classifier public plan")
 
 
 def validate_report(report, config, started, ended):
     mode = config["mode"]
     arms = profile_contracts(mode)
-    schema = ("mollu/batch-241/classifier-early-bgv/v1" if mode == EARLY_BGV else
-              "mollu/batch-239/classifier-transaction/v1")
+    fresh = mode == FRESH_CLASSIFIER
+    schema = {MODE: "mollu/batch-239/classifier-transaction/v1", EARLY_BGV: "mollu/batch-241/classifier-early-bgv/v1",
+              FRESH_CLASSIFIER: "mollu/batch-243/classifier-fresh-client/v1"}[mode]
     require(report["schema"] == schema
             and report["model_sha256"] == MODEL and report["fixture_sha256"] == FIXTURE,
             "classifier model, fixture or report schema mismatch")
@@ -54,6 +72,10 @@ def validate_report(report, config, started, ended):
         require(report[key] == config[key], f"classifier configuration mismatch for {key}")
     blocks = report["blocks"]
     require(len(blocks) == config["draws"], "missing classifier key block")
+    if fresh:
+        validate_public_plans(report["public_plans"], arms)
+    requests, replies = set(), set()
+    ordinal = 0
     last_end, drawn, admitted = started, 0, True
     for index, block in enumerate(blocks):
         order = config["arm_order"][index]
@@ -64,7 +86,7 @@ def validate_report(report, config, started, ended):
             require(row["profile"] == name and row["q"] == q and row["p"] == [] and row["key_bytes"] == 0
                     and row["secret"] == {"Type": "Ternary", "P": 2 / 3}
                     and row["error"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}
-                    and positive_int(row["setup_ns"]), "incompatible classifier exposure or setup")
+                    and (fresh or positive_int(row["setup_ns"])), "incompatible classifier exposure or setup")
             samples = [row["warmup"], *row["samples"]]
             require([s["input"] for s in samples] == ["extrema", "confirmation0", "confirmation1"],
                     "missing or reordered classifier input")
@@ -75,7 +97,7 @@ def validate_report(report, config, started, ended):
                         and positive_int(sample["complete_ns"]) and positive_int(sample["process_cpu_ns"])
                         and abs(t1 - t0 - sample["complete_ns"]) <= 1_000_000,
                         "unbound classifier sample")
-                stage_times = [sample[s + "_ns"] for s in STAGES]
+                stage_times = [sample[s + "_ns"] for s in stages_for(mode)]
                 require(all(type(v) is int and v >= 0 for v in stage_times)
                         and sum(stage_times) == sample["complete_ns"]
                         and positive_int(sample["allocation_bytes"]) and type(sample["gc"]) is int
@@ -97,11 +119,24 @@ def validate_report(report, config, started, ended):
                             "reported passing score gate exceeds contract")
                 if sample["hidden_passed"]:
                     require(sample["hidden_error"] <= tolerance, "reported passing hidden gate exceeds contract")
-                require(sample["passed"] == (sample["hidden_passed"] and score["passed"]),
+                client_distinct = True
+                if fresh:
+                    client_distinct = sample["client_key_distinct"]
+                    require(type(sample["client_ordinal"]) is int and sample["client_ordinal"] == ordinal
+                            and type(client_distinct) is bool and positive_int(sample["client_setup_ns"]),
+                            "missing fresh client setup or identity")
+                    for field, frames in (("request_sha256", requests), ("reply_sha256", replies)):
+                        stamp = sample[field]
+                        require(is_digest(stamp) and stamp not in frames, "missing or reused classifier frame")
+                        frames.add(stamp)
+                    ordinal += 1
+                require(sample["passed"] == (sample["hidden_passed"] and score["passed"] and client_distinct),
                         "classifier sample outcome mismatch")
                 admitted = admitted and sample["passed"]
                 last_end = t1
             drawn += len(row["samples"])
+    if fresh:
+        require(report["client_context_count"] == ordinal, "incomplete fresh-client accounting")
     require(report["execution_complete"] and report["accepted"] == admitted
             and report["numerical_status"] == ("pass" if admitted else "fail"), "campaign verdict mismatch")
     return drawn
@@ -123,16 +158,21 @@ def summarize(report, provenance):
             "profile": name, "complete_wire_bytes": request_size(mode, arm) + reply_bytes, "reply_bytes": reply_bytes,
             "wall_ns": distribution([s["complete_ns"] for s in samples]),
             "cpu_ns": distribution([s["process_cpu_ns"] for s in samples]),
-            "stages_median_ns": {stage: median(s[stage + "_ns"] for s in samples) for stage in STAGES},
-            "median_setup_ns": median(x["setup_ns"] for x in entries),
+            "stages_median_ns": {stage: median(s[stage + "_ns"] for s in samples) for stage in stages_for(mode)},
             "median_allocated_bytes": median(s["allocation_bytes"] for s in samples),
             "gc_cycles": sum(s["gc"] for s in samples), "passing_samples_including_warmup": sum(s["passed"] for s in checked),
             "max_hidden": max(s["hidden_error"] for s in checked),
             "max_score": max(s["score_gate"]["max_absolute_error"] for s in checked),
             "max_paired_complex": max(s["score_gate"]["max_paired_complex_error"] for s in checked),
         }
+        if mode == FRESH_CLASSIFIER:
+            profiles[arm]["public_preparation"] = report["public_plans"][arm]
+            profiles[arm]["distinct_timed_clients"] = sum(s["client_key_distinct"] for s in samples)
+        else:
+            profiles[arm]["median_setup_ns"] = median(x["setup_ns"] for x in entries)
     same_scheme = ("C", "A") if mode == EARLY_BGV else ("A", "C")
-    for candidate, incumbent in (("A", "B"), same_scheme, ("C", "B")):
+    pairs = (("C", "B"),) if mode == FRESH_CLASSIFIER else (("A", "B"), same_scheme, ("C", "B"))
+    for candidate, incumbent in pairs:
         rows = []
         for b, pair in zip(report["blocks"], arms_by_block, strict=True):
             row = {"draw": b["draw"], "order": b["order"], "first": min((candidate, incumbent), key=b["order"].index)}

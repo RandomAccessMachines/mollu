@@ -16,6 +16,7 @@ INTERVAL_NS = 2_000_000_000
 MAX_GAP_NS = 5_000_000_000
 GO_TEST_ARGS = ["-test.run=^TestMinimalPipelineCampaign$", "-test.v", "-test.timeout=10m", "-test.count=1"]
 COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verification"}
+FRESH_CLASSIFIER = "classifier-fresh-client"
 PROTOCOLS = {
     "confirmation": "mollu-batch015-confirmation/v1",
     "mixed-one-p": "mollu-batch016-mixed-one-p/v1",
@@ -24,10 +25,12 @@ PROTOCOLS = {
     "cap-one-p-balanced": "mollu-batch018-cap-one-p-balanced/v1",
     "classifier-transaction": "mollu-batch239-classifier-transaction/v1",
     "classifier-early-bgv": "mollu-batch241-classifier-early-bgv/v1",
+    FRESH_CLASSIFIER: "mollu-batch243-classifier-fresh-client/v1",
 }
 CLASSIFIER_TESTS = {
     "classifier-transaction": "TestBatch239ClassifierTransaction",
     "classifier-early-bgv": "TestBatch241ClassifierTransaction",
+    FRESH_CLASSIFIER: "TestBatch243FreshClientTransaction",
 }
 
 
@@ -79,8 +82,9 @@ def positive_int(value):
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
     if mode in CLASSIFIER_TESTS:
+        order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
         return {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
-                "arm_order": list(("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2),
+                "arm_order": list(order),
                 "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100"}
     config = {
         "mode": mode,

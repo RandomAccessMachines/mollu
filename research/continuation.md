@@ -1,18 +1,36 @@
-# Resume Mollu after Batch 209
+# Resume Mollu after Batch 213
 
-**Next execution gate.** Pair a separately loaded B209 scalar
-deployment against delayed P15 B177 through the same trained
-release. Keep the strongest smaller P15 key provisioning and
-charge both public preparation and actual loaded memory. B209
-matches each common-constant addition bitwise and passes the
-sampled output contract. Its shared correctness worker still
-holds the vector control, which prevents an RSS attribution.
-Preserve B207's default-scale failure and the B202 all-head
-inverse decision. Use one preregistered complete comparison
-with fresh key blocks and a bound, isolated CPU window.
-[B207 failure](batches/207-native-scalar-factor.md) ·
-[B209 corrected receiver](batches/209-scalar-metadata.md) ·
-[B177 delayed control](batches/177-delayed-first-layer.md)
+**Next discovery gate.** Use B211's canonical centered codes at
+40,961 and 50,177. Test a gain phase `P*t^-1*j+eta_G` against
+native QP value issuance. Carry the weighted contribution and
+scaled mean through the head fold, then lower once at its actual
+degree. Use the unit-error passing box and the two-unit wrapped
+nominal witness. Charge earlier selector lowerings, actual
+polynomial maps, relinearization and the encrypted output release.
+The scalar and Hankel checks supply no native noise guarantee.
+[B211 centered carrier](batches/211-factored-noise-maps.md) ·
+[B168 paid comparison](batches/168-shared-weighted.md)
+
+**Measured CKKS deployment.** B210 separately loads the minimal
+delayed P15 and scalar P8 banks. All 24 accuracy packets pass.
+The eligible scalar median paired CPU is 7.54% lower. The
+third draw loses, so the predeclared every-draw speed criterion
+fails. The scalar bank is 142,611,120 B smaller and its median
+process peak RSS through completion is 242,884,608 B lower.
+Preserve both paths, the single eligible attempt and the
+earlier all-head inverse and receiver metadata failures.
+[B210 comparison](batches/210-isolated-first-block.md) ·
+[B209 corrected receiver](batches/209-scalar-metadata.md)
+
+**Closed shared projective profiles.** B212 and B213 rule out
+the three tested fixed-statistic families under their conditioned
+coefficient and denominator bounds. Their exact worst-feature
+bounds exceed the unchanged projection gate. A full-value-panel
+comparison would also spend more products than B168 in the
+tested schedule. Retest only with a distinct mixed basis and a
+paid occupied layout.
+[B212](batches/212-shared-projective.md) ·
+[B213](batches/213-projective-statistics.md)
 
 **Closed B206 timing attempt.** Four fresh key blocks confirm the
 sampled release and the 164,631,936 B wire-key difference against
@@ -25,7 +43,7 @@ incumbent for performance comparisons.
 [B203 native consumer](batches/203-consumer-rms.md) ·
 [B206 comparison](batches/206-paired-consumer-rms.md)
 
-**Discovery gate.** B208 separates the B204 aliased
+**Earlier carrier evidence.** B208 separates the B204 aliased
 weights in the clean canonical representation. A Q0
 factored two-field terminal replay survives. Its declared
 gain-error allowance assumes ideal value and mean phases,

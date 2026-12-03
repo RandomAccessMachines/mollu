@@ -132,6 +132,18 @@ already initialized. [BootMMPM §4](https://opencryptology.org/2025/1717.pdf) ·
 [Lattigo scalar addition](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/evaluator.go#L50-L130) ·
 [B207–209 decisions](decisions/batches-207-209.md)
 
+B211 uses exact centered representatives for a low-field BGV
+value carrier and the known idea of an extension-field scalar
+acting on its feature module. Its twisted basis fixes the
+nonwrapping head fold; the encrypted transforms remain a separate
+cost. B212 and B213 use the existing projective RMS cancellation
+with one learned shared denominator. The finite dual bounds
+concern the tested cross-head statistics. THOR's normalization
+applies inside attention rows, with different semantics from that
+common head denominator. [FIMD](https://eprint.iacr.org/2022/771) ·
+[THOR](https://eprint.iacr.org/2024/1881.pdf#page=9) ·
+[B210–213 decisions](decisions/batches-210-213.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

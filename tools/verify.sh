@@ -377,6 +377,13 @@ python3 -m experiments.observe_b206_consumer_rms audit \
 python3 -m experiments.replay_b207_scalar_factor
 python3 -m experiments.canonical_odd_rgsw_screen --verify
 python3 -m experiments.replay_b209_scalar_metadata | diff - benchmarks/batch-209-scalar-metadata-replay.json
+python3 -m experiments.replay_b210_isolated_first_block benchmarks/batch-210-isolated-qualification/qualification.json \
+  | diff - benchmarks/batch-210-isolated-qualification/replay.json
+python3 -m experiments.observe_b210_isolated_first_block audit \
+  benchmarks/batch-210-isolated-first-block/8be33bfd-f5e5-41ea-b78d-cba337cc8bc6 --verify-summary \
+  > .check/batch-210-isolated-timing.json
+python3 -m experiments.factored_noise_maps_screen --verify
+python3 -m experiments.shared_projective_attention --verify
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

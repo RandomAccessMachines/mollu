@@ -13,15 +13,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | B208 separates the clean B204 alias. A viable odd receiver still needs a proved pre-product error allowance and a priced selector, fragmented output arithmetic, and release below the B168 budget. |
-| Optimization | Carry B209's initialized scalar factors into a separately loaded compact deployment. Pair the trained release against delayed B177, tracking preparation, key residency and complete online costs. B206 timing remains diagnostic. |
+| Discovery | Test a paid final QP lowering after the centered B211 value product and head fold. Use the actual unit and two-unit wrap witnesses, then charge earlier lookup error, field maps and an encrypted release below B168's budget. |
+| Optimization | B210 measures smaller scalar P8 banks and memory against the minimal delayed B177 comparator. The eligible median is faster and draw three loses. Retain both paths and require a distinct intervention for another timing gate. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions and handoffs](decisions/batches-207-209.md) ·
+[Current decisions and handoffs](decisions/batches-210-213.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

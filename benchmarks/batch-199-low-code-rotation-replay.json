@@ -1,0 +1,49 @@
+{
+  "native": {
+    "maximum_high_control_code_error": 509069056,
+    "maximum_high_control_relative_error": "1988551/549755813888",
+    "observed_low_misses": 6,
+    "phase_records": 16
+  },
+  "receipt_source_sha256": {
+    "benchmarks/batch-197-shared-mask-cohort.json": "462e0c1ae0bf1e25abe082c70363be47cb599ded044479903a9bea788460e029",
+    "benchmarks/batch-199-invalid-key-alias.json": "9e9da401a3684de1dcd009c720ba368817affcd81b47a0a28bcfb76a951c241e",
+    "benchmarks/batch-199-low-code-rotation-raw.json": "acf9f6190b0e734dfb986d98e3751096f452d74acfc8df9952e6a147b6561b9b",
+    "experiments/low_code_rotation.py": "32fe29dce1ba3a85890c0877dc58916d359b3a433c5d2bed66afd1c60b315286",
+    "experiments/quantized/stories_b199_low_code_rotation_test.go": "c9a4f582fe7c418bf2355ee1cebb6e7cb4d2e8c0e1763939ccb262c32eb7e6e5",
+    "research/batches/199-low-code-rotation-spec.md": "6804b3db4b6363ce2c66eb42964876e73fd136cebb2408deaea3b8b381c0797a"
+  },
+  "schema": "mollu/batch-199/low-code-rotation-replay/v1",
+  "two_lane_model": [
+    {
+      "after_granting_public_zero_row_removal_bytes": 28164096,
+      "all_F20_half_scale_codes_wiped": true,
+      "allowance_before_return": 46141302,
+      "base_log2": 18,
+      "can_fit_bank_before_return": true,
+      "declared_seeded_bytes": 28180480,
+      "digits": 1,
+      "positive_first_retained_word": 35184372088832
+    },
+    {
+      "after_granting_public_zero_row_removal_bytes": 56328192,
+      "all_F20_half_scale_codes_wiped": true,
+      "allowance_before_return": 46141302,
+      "base_log2": 18,
+      "can_fit_bank_before_return": false,
+      "declared_seeded_bytes": 56360960,
+      "digits": 2,
+      "positive_first_retained_word": 134217728
+    },
+    {
+      "after_granting_public_zero_row_removal_bytes": 84492288,
+      "all_F20_half_scale_codes_wiped": false,
+      "allowance_before_return": 46141302,
+      "base_log2": 18,
+      "can_fit_bank_before_return": false,
+      "declared_seeded_bytes": 84541440,
+      "digits": 3,
+      "positive_first_retained_word": 512
+    }
+  ]
+}

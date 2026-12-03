@@ -1,0 +1,393 @@
+{
+  "median_differences": {
+    "key_bytes": -22020816.0,
+    "mlp_and_final_residual_cpu_ns": -755500.0,
+    "online_allocated_bytes": 75510352.0,
+    "online_cpu_ns": -25967500.0,
+    "projection_cpu_ns": -16454500.0,
+    "request_bytes": -524304.0,
+    "residual_rms_cpu_ns": -10202000.0
+  },
+  "median_ratio": "2631633499009/2644314033816",
+  "order": [
+    [
+      "composed",
+      "shared_weighted"
+    ],
+    [
+      "shared_weighted",
+      "composed"
+    ],
+    [
+      "composed",
+      "shared_weighted"
+    ],
+    [
+      "shared_weighted",
+      "composed"
+    ]
+  ],
+  "pairs": [
+    {
+      "composed": {
+        "key_bytes": 1624303966,
+        "mlp_and_final_residual_cpu_ns": 710926000,
+        "online_allocated_bytes": 503229512,
+        "online_cpu_ns": 5438221000,
+        "online_wall_ns": 5424685916,
+        "packet": {
+          "affine_max_complex": 4.820189512326803e-06,
+          "gap_max_complex": 3.7288882364193127e-06,
+          "layer_max_complex": 0.0003718811582082107,
+          "model_ffn": {
+            "aggregate": 0.005091753735514055,
+            "max_component": 0.03190291995282035,
+            "worst_row": 0.06993744124028853
+          },
+          "model_layer": {
+            "aggregate": 0.005058025647374652,
+            "max_component": 0.03178510931834055,
+            "worst_row": 0.024610570327970146
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3626934000,
+        "reply_bytes": 524606,
+        "request_bytes": 54529428,
+        "residual_rms_cpu_ns": 1100361000,
+        "warmup": {
+          "affine_max_complex": 4.761698831672174e-06,
+          "gap_max_complex": 3.4857822610575225e-06,
+          "layer_max_complex": 0.00032869097968915415,
+          "model_ffn": {
+            "aggregate": 0.006124386133549127,
+            "max_component": 0.01778307881806418,
+            "worst_row": 0.006154029328916499
+          },
+          "model_layer": {
+            "aggregate": 0.006059751624248028,
+            "max_component": 0.017743914136643113,
+            "worst_row": 0.006089403604934232
+          },
+          "pass": true
+        }
+      },
+      "shared_weighted": {
+        "key_bytes": 1602283150,
+        "mlp_and_final_residual_cpu_ns": 711389000,
+        "online_allocated_bytes": 578218336,
+        "online_cpu_ns": 5325058000,
+        "online_wall_ns": 5312309542,
+        "packet": {
+          "affine_max_complex": 3.5239491126189683e-05,
+          "gap_max_complex": 6.014117071918387e-06,
+          "layer_max_complex": 0.0003932158331647747,
+          "model_ffn": {
+            "aggregate": 0.005086970725103738,
+            "max_component": 0.031891643664987535,
+            "worst_row": 0.06986002228971559
+          },
+          "model_layer": {
+            "aggregate": 0.0050534342066042995,
+            "max_component": 0.03176722354828422,
+            "worst_row": 0.024617388191757485
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3522499000,
+        "reply_bytes": 524606,
+        "request_bytes": 54005124,
+        "residual_rms_cpu_ns": 1091170000,
+        "warmup": {
+          "affine_max_complex": 1.2733958676784416e-05,
+          "gap_max_complex": 4.7756136809828785e-06,
+          "layer_max_complex": 0.0003357963640482157,
+          "model_ffn": {
+            "aggregate": 0.006123760038206397,
+            "max_component": 0.017760089551668745,
+            "worst_row": 0.00614883732276386
+          },
+          "model_layer": {
+            "aggregate": 0.006059171304725651,
+            "max_component": 0.01771841375927563,
+            "worst_row": 0.006083323275424535
+          },
+          "pass": true
+        }
+      }
+    },
+    {
+      "composed": {
+        "key_bytes": 1624303966,
+        "mlp_and_final_residual_cpu_ns": 715297000,
+        "online_allocated_bytes": 503232792,
+        "online_cpu_ns": 5373508000,
+        "online_wall_ns": 5362589167,
+        "packet": {
+          "affine_max_complex": 4.456950747244959e-06,
+          "gap_max_complex": 3.19807920403455e-06,
+          "layer_max_complex": 0.0003351348108539134,
+          "model_ffn": {
+            "aggregate": 0.005087911931650024,
+            "max_component": 0.03176065769241579,
+            "worst_row": 0.06986698754561672
+          },
+          "model_layer": {
+            "aggregate": 0.005054276249612882,
+            "max_component": 0.031646090442735544,
+            "worst_row": 0.024670186475952677
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3556970000,
+        "reply_bytes": 524606,
+        "request_bytes": 54529428,
+        "residual_rms_cpu_ns": 1101241000,
+        "warmup": {
+          "affine_max_complex": 4.538302186374245e-06,
+          "gap_max_complex": 4.070876585961366e-06,
+          "layer_max_complex": 0.00038678725699076025,
+          "model_ffn": {
+            "aggregate": 0.006124287016931815,
+            "max_component": 0.01766769258525347,
+            "worst_row": 0.006157485041795879
+          },
+          "model_layer": {
+            "aggregate": 0.006059617927967548,
+            "max_component": 0.017630674150731274,
+            "worst_row": 0.006092896963620399
+          },
+          "pass": true
+        }
+      },
+      "shared_weighted": {
+        "key_bytes": 1602283150,
+        "mlp_and_final_residual_cpu_ns": 708449000,
+        "online_allocated_bytes": 578216184,
+        "online_cpu_ns": 5376067000,
+        "online_wall_ns": 5364469666,
+        "packet": {
+          "affine_max_complex": 2.9882434848142086e-05,
+          "gap_max_complex": 6.449280535577669e-06,
+          "layer_max_complex": 0.00032233302633802595,
+          "model_ffn": {
+            "aggregate": 0.005086148430400403,
+            "max_component": 0.0318072995038472,
+            "worst_row": 0.06983530258641145
+          },
+          "model_layer": {
+            "aggregate": 0.005052667046470574,
+            "max_component": 0.031744278302512884,
+            "worst_row": 0.02462338900774779
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3569064000,
+        "reply_bytes": 524606,
+        "request_bytes": 54005124,
+        "residual_rms_cpu_ns": 1098554000,
+        "warmup": {
+          "affine_max_complex": 1.6883287207411832e-05,
+          "gap_max_complex": 3.977336597494312e-06,
+          "layer_max_complex": 0.0003181261061845709,
+          "model_ffn": {
+            "aggregate": 0.006123557273575274,
+            "max_component": 0.017761464597430887,
+            "worst_row": 0.006153848216387865
+          },
+          "model_layer": {
+            "aggregate": 0.006058749357841165,
+            "max_component": 0.01771802670025968,
+            "worst_row": 0.00608672947099863
+          },
+          "pass": true
+        }
+      }
+    },
+    {
+      "composed": {
+        "key_bytes": 1624303966,
+        "mlp_and_final_residual_cpu_ns": 710309000,
+        "online_allocated_bytes": 502960096,
+        "online_cpu_ns": 4881649000,
+        "online_wall_ns": 4869519042,
+        "packet": {
+          "affine_max_complex": 5.353797206049465e-06,
+          "gap_max_complex": 3.3050501513773447e-06,
+          "layer_max_complex": 0.00032104118390964326,
+          "model_ffn": {
+            "aggregate": 0.005090614105200341,
+            "max_component": 0.03186535948868635,
+            "worst_row": 0.06982557651438533
+          },
+          "model_layer": {
+            "aggregate": 0.005056911587542351,
+            "max_component": 0.03174492338129292,
+            "worst_row": 0.024590813571694344
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3133983000,
+        "reply_bytes": 524606,
+        "request_bytes": 54529428,
+        "residual_rms_cpu_ns": 1037357000,
+        "warmup": {
+          "affine_max_complex": 4.4491002026440965e-06,
+          "gap_max_complex": 3.112879937099275e-06,
+          "layer_max_complex": 0.00033748570990011867,
+          "model_ffn": {
+            "aggregate": 0.006123930837729425,
+            "max_component": 0.01776132312016987,
+            "worst_row": 0.0061447951354335305
+          },
+          "model_layer": {
+            "aggregate": 0.0060592792301582595,
+            "max_component": 0.017721702681262386,
+            "worst_row": 0.00608010444518164
+          },
+          "pass": true
+        }
+      },
+      "shared_weighted": {
+        "key_bytes": 1602283150,
+        "mlp_and_final_residual_cpu_ns": 708335000,
+        "online_allocated_bytes": 579001712,
+        "online_cpu_ns": 4900599000,
+        "online_wall_ns": 4895100750,
+        "packet": {
+          "affine_max_complex": 3.110484142773254e-05,
+          "gap_max_complex": 5.4833523113243e-06,
+          "layer_max_complex": 0.0004278242835250779,
+          "model_ffn": {
+            "aggregate": 0.005088302219755088,
+            "max_component": 0.03174369180306974,
+            "worst_row": 0.06986578542037163
+          },
+          "model_layer": {
+            "aggregate": 0.005054137187244314,
+            "max_component": 0.031614986573979806,
+            "worst_row": 0.024616848513105208
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3174707000,
+        "reply_bytes": 524606,
+        "request_bytes": 54005124,
+        "residual_rms_cpu_ns": 1017557000,
+        "warmup": {
+          "affine_max_complex": 1.4870140686158039e-05,
+          "gap_max_complex": 4.780425357290307e-06,
+          "layer_max_complex": 0.0003592979893806969,
+          "model_ffn": {
+            "aggregate": 0.00612624811048758,
+            "max_component": 0.017741847306930847,
+            "worst_row": 0.006157702803571256
+          },
+          "model_layer": {
+            "aggregate": 0.006061576426326796,
+            "max_component": 0.01771543380804408,
+            "worst_row": 0.0060928189747394765
+          },
+          "pass": true
+        }
+      }
+    },
+    {
+      "composed": {
+        "key_bytes": 1624303966,
+        "mlp_and_final_residual_cpu_ns": 711941000,
+        "online_allocated_bytes": 502705256,
+        "online_cpu_ns": 5413122000,
+        "online_wall_ns": 5397969792,
+        "packet": {
+          "affine_max_complex": 4.434378077557942e-06,
+          "gap_max_complex": 3.1926139537128e-06,
+          "layer_max_complex": 0.00033488465678829484,
+          "model_ffn": {
+            "aggregate": 0.005088200751851755,
+            "max_component": 0.03176127750400645,
+            "worst_row": 0.06982181188065263
+          },
+          "model_layer": {
+            "aggregate": 0.005054535604074516,
+            "max_component": 0.03164704365224672,
+            "worst_row": 0.024599236867711753
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3592677000,
+        "reply_bytes": 524606,
+        "request_bytes": 54529428,
+        "residual_rms_cpu_ns": 1108504000,
+        "warmup": {
+          "affine_max_complex": 4.171445360002971e-06,
+          "gap_max_complex": 3.287692650941505e-06,
+          "layer_max_complex": 0.00034209720112390423,
+          "model_ffn": {
+            "aggregate": 0.006123887437881234,
+            "max_component": 0.017698589817888077,
+            "worst_row": 0.006144938246240641
+          },
+          "model_layer": {
+            "aggregate": 0.006059201854266557,
+            "max_component": 0.017656830581512573,
+            "worst_row": 0.006080007830274938
+          },
+          "pass": true
+        }
+      },
+      "shared_weighted": {
+        "key_bytes": 1602283150,
+        "mlp_and_final_residual_cpu_ns": 713663000,
+        "online_allocated_bytes": 578737136,
+        "online_cpu_ns": 5358628000,
+        "online_wall_ns": 5347243958,
+        "packet": {
+          "affine_max_complex": 3.468912548794926e-05,
+          "gap_max_complex": 5.70586784371813e-06,
+          "layer_max_complex": 0.00034559757017988237,
+          "model_ffn": {
+            "aggregate": 0.005086278611427698,
+            "max_component": 0.03178717134423048,
+            "worst_row": 0.06977146189206078
+          },
+          "model_layer": {
+            "aggregate": 0.005052720230123508,
+            "max_component": 0.03169910194151984,
+            "worst_row": 0.024616709540681347
+          },
+          "pass": true
+        },
+        "projection_cpu_ns": 3547674000,
+        "reply_bytes": 524606,
+        "request_bytes": 54005124,
+        "residual_rms_cpu_ns": 1097291000,
+        "warmup": {
+          "affine_max_complex": 1.0596808704663224e-05,
+          "gap_max_complex": 4.861735270980768e-06,
+          "layer_max_complex": 0.00036957003495005717,
+          "model_ffn": {
+            "aggregate": 0.006124016222790748,
+            "max_component": 0.017753687739704205,
+            "worst_row": 0.006151387580525143
+          },
+          "model_layer": {
+            "aggregate": 0.006059370395959382,
+            "max_component": 0.0177054081921737,
+            "worst_row": 0.006085651861297923
+          },
+          "pass": true
+        }
+      }
+    }
+  ],
+  "passes_diagnostic_target": false,
+  "ratios": [
+    "5325058/5438221",
+    "5376067/5373508",
+    "4900599/4881649",
+    "243574/246051"
+  ],
+  "schema": "mollu/batch-177/delayed-first-layer-replay/v1",
+  "timing": "four paired diagnostic key draws"
+}

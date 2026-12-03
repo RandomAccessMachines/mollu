@@ -26,7 +26,12 @@ def load(suffix):
             and r["timing_eligibility"] == "diagnostic" and r["order"] == want
             and len(r["runs"]) == 2*len(want) and len(r["common_key_issuance_cpu_ns"]) == len(want), "paired execution binding")
     for name, sha in r["source_sha256"].items():
-        require(digest(ROOT / "experiments/quantized" / name) == sha, f"changed B171 compiled leaf {name}")
+        path = ROOT / "experiments/quantized" / name
+        if name == "stories_attention_successor_test.go":
+            historical = path.parent / "testdata/b171/stories_attention_successor_test.go.txt"
+            if historical.is_file():
+                path = historical
+        require(digest(path) == sha, f"changed B171 compiled leaf {name}")
     return r
 
 

@@ -100,11 +100,19 @@ func successorInputs(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, enc
 	rows []projectionIngressRow, fixture []successorRow, radii []int, gapScale rlwe.Scale, weighted bool, skipCT *rlwe.Ciphertext,
 ) []*rlwe.Ciphertext {
 	t.Helper()
+	return successorInputsAt(t, p, encoder, enc, rows, fixture, radii, gapScale, weighted, skipCT, 0)
+}
+
+func successorInputsAt(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, enc *rlwe.Encryptor,
+	rows []projectionIngressRow, fixture []successorRow, radii []int, gapScale rlwe.Scale, weighted bool, skipCT *rlwe.Ciphertext,
+	base int,
+) []*rlwe.Ciphertext {
+	t.Helper()
 	query, k0, k1 := make([]float64, p.MaxSlots()), make([]float64, p.MaxSlots()), make([]float64, p.MaxSlots())
 	u, v, skip := make([]complex128, p.MaxSlots()), make([]complex128, p.MaxSlots()), make([]complex128, p.MaxSlots())
 	for i := range query {
 		lane := i % terminalAttentionLanes % len(rows)
-		h, f := i/terminalAttentionLanes%oddGapHeads, i/projectionStride
+		h, f := i/terminalAttentionLanes%oddGapHeads, i/projectionStride%complexPanelWidth
 		row := &rows[lane]
 		query[i] = math.Ldexp(float64(row.Query[h][f%8]), -20) / float64(radii[h])
 		k0[i] = math.Ldexp(float64(row.Previous[h][f%8]), -20)
@@ -123,21 +131,21 @@ func successorInputs(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, enc
 		return ct
 	}
 	ks, vs := rlwe.NewScale(p.Q()[p.MaxLevel()]), rlwe.NewScale(1<<33)
-	valueLevel := successorLevel + 1
+	valueLevel := base + successorLevel + 1
 	if weighted {
 		valueLevel++
 	}
 	if skipCT == nil {
-		skipCT = ready(skip, successorLevel, p.DefaultScale())
+		skipCT = ready(skip, base+successorLevel, p.DefaultScale())
 	}
 	return []*rlwe.Ciphertext{ready(query, p.MaxLevel(), gapScale), ready(k0, p.MaxLevel(), ks),
 		ready(k1, p.MaxLevel(), ks), ready(u, valueLevel, vs), ready(v, valueLevel, vs), skipCT}
 }
 
 func successorComposedProjection(p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
-	gate polynomial.PolynomialVector, gap *rlwe.Ciphertext, values featurePanelInput,
+	gate polynomial.PolynomialVector, gap *rlwe.Ciphertext, values featurePanelInput, outLevel int,
 ) (*rlwe.Ciphertext, error) {
-	weight, err := eval.Evaluate(gap, gate, rlwe.NewScale(2*p.Q()[successorLevel+1]))
+	weight, err := eval.Evaluate(gap, gate, rlwe.NewScale(2*p.Q()[outLevel+1]))
 	if err != nil {
 		return nil, fmt.Errorf("P47: %w", err)
 	}
@@ -162,9 +170,28 @@ func successorEvaluate(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval
 	shared *sharedWeightedPlan,
 ) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
 	t.Helper()
+	return successorEvaluateAt(t, p, trace, eval, gate, inverse, weights, in, shared, 0)
+}
+
+func successorEvaluateAt(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
+	gate polynomial.PolynomialVector, inverse bignum.Polynomial, weights [2]*rlwe.Plaintext, in []*rlwe.Ciphertext,
+	shared *sharedWeightedPlan, base int,
+) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
+	t.Helper()
+	return successorEvaluateWithDot(t, p, trace, eval, gate, inverse, weights, in, shared, base, projectionIngressDot)
+}
+
+type successorDot func(*oddGapTrace, *rlwe.Ciphertext, *rlwe.Ciphertext, *rlwe.Ciphertext) (*rlwe.Ciphertext, error)
+
+func successorEvaluateWithDot(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
+	gate polynomial.PolynomialVector, inverse bignum.Polynomial, weights [2]*rlwe.Plaintext, in []*rlwe.Ciphertext,
+	shared *sharedWeightedPlan, base int, dot successorDot,
+) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
+	t.Helper()
 	start := mvbCPU(t)
+	level := base + successorLevel
 	output = make(map[string]*rlwe.Ciphertext)
-	gap, err := projectionIngressDot(trace, in[0], in[1], in[2])
+	gap, err := dot(trace, in[0], in[1], in[2])
 	if err != nil {
 		return output, 0, fmt.Errorf("gap: %w", err)
 	}
@@ -175,12 +202,12 @@ func successorEvaluate(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval
 		if err != nil {
 			return output, 0, fmt.Errorf("value difference: %w", err)
 		}
-		projected, err = successorComposedProjection(p, trace, eval, gate, gap, values)
+		projected, err = successorComposedProjection(p, trace, eval, gate, gap, values, level)
 		if err != nil {
 			return output, 0, err
 		}
 	} else {
-		values, err := sharedWeightedValues(trace, in[3], in[4], successorLevel)
+		values, err := sharedWeightedValues(trace, in[3], in[4], level)
 		if err != nil {
 			return output, 0, fmt.Errorf("shared value difference: %w", err)
 		}
@@ -215,7 +242,7 @@ func successorEvaluate(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval
 		return output, prefixCPU, fmt.Errorf("energy coordinate: %w", err)
 	}
 	output["energy_coordinate"] = z
-	r, err := eval.Evaluate(z, inverse, rlwe.NewScale(p.Q()[1]))
+	r, err := eval.Evaluate(z, inverse, rlwe.NewScale(p.Q()[base+1]))
 	if err != nil {
 		return output, prefixCPU, fmt.Errorf("inverse polynomial: %w", err)
 	}
@@ -276,12 +303,17 @@ func successorCheck(p ckks.Parameters, encoder *ckks.Encoder, dec *rlwe.Decrypto
 }
 
 func successorRotation(p ckks.Parameters, shift int) (cap int, gal uint64) {
-	cap, gal = successorLevel, p.GaloisElement(shift)
+	return successorRotationAt(p, shift, 0)
+}
+
+func successorRotationAt(p ckks.Parameters, shift, base int) (cap int, gal uint64) {
+	level := base + successorLevel
+	cap, gal = level, p.GaloisElement(shift)
 	switch shift {
 	case 256, 512, 1024:
 		cap = p.MaxLevel() - 1
 	case 2048, 4096:
-		cap = successorLevel - 1
+		cap = level - 1
 	case -1:
 		gal = p.GaloisElementForComplexConjugation()
 	}

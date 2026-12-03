@@ -208,8 +208,8 @@ func TestBatch251ColdReplyPlan(t *testing.T) {
 		!b251CompatibleRoot(old.output.base.p.RingQ(), candidate.output.base.p.RingQ()) {
 		t.Fatal("B251 public Q0 or T roots/tables differ")
 	}
-	if !bytes.Equal(old.request.header, candidate.request.header) || !bytes.Equal(old.reply.original.header, candidate.reply.original.header) ||
-		!bytes.Equal(old.reply.packed.header, candidate.reply.packed.header) {
+	if old.request.header != candidate.request.header || old.reply.original.header != candidate.reply.original.header ||
+		old.reply.packed.header != candidate.reply.packed.header {
 		t.Fatal("B251 public frame layout changed")
 	}
 	report["q"], report["plaintext_modulus"] = old.input.base.p.Q(), columnT

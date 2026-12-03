@@ -1,0 +1,90 @@
+{
+  "conditional_rounding": {
+    "absolute_error_cells": 63,
+    "failure_bound_over_rounding_alone": "1/1099511627776",
+    "hoeffding_exponent": "15625/458",
+    "log_threshold_upper": "136149/4000",
+    "selected_term_limit": 229,
+    "union_lanes": 264
+  },
+  "optimistic_key_price": {
+    "b168_complete_serialized_budget": 64493158,
+    "coarse_value_input_level": 4,
+    "increase_over_quadratic_subtotal": 4194304,
+    "partial_subtotal_before_return": 67569432,
+    "partial_subtotal_with_one_modeled_return": 71501592,
+    "pinned_extended_interior_calls_at_16384": 2789376,
+    "residual_input_level": 3,
+    "stock_shape_fold_rotation_bytes": 2621440,
+    "stock_shape_selector_bytes": 12582912
+  },
+  "profiles": [
+    {
+      "coarse_gain_lipschitz_bound": "3466709/2097152",
+      "cubic_remainder_bound": "5250987/10737418240",
+      "full_turn_cells": 8192,
+      "gain_gate_margin": "-10218583290760667017771453/22667359117774297025740800000",
+      "half_table_F20_sha256": "f19fe6fa465a98455f57c54564af4729a3ecf4c0e6c715ef57b7e138831e3fc3",
+      "minimum_absolute_gap_in_antipodal_pairs": "1727/128",
+      "occupied_antipodal_pairs": 89,
+      "occupied_coarse_cells": 2831,
+      "outward_table_error": "1593002875415/1152921504606846976",
+      "passes_analytic_saturation_domain": false,
+      "passes_clear_bounds": false,
+      "residue_bound_gap_units": "63/128",
+      "total_gain_bound": "19613832978176566000141/36267774588438875241185280",
+      "weighted_feature_error_bound": "48305676032681963561409985/29710560942849126597578981376",
+      "worst_bounded_feature": {
+        "feature": 20,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "worst_table_cell": 6465
+    },
+    {
+      "coarse_gain_lipschitz_bound": "21497365/16777216",
+      "cubic_remainder_bound": "5250987/171798691840",
+      "full_turn_cells": 16384,
+      "gain_gate_margin": "2689011863/322122547200000",
+      "half_table_F20_sha256": "f59963405c2a0b12b0d4cc629e6a4595c1366d01bbab9744f87c959d5f071bec",
+      "minimum_absolute_gap_in_antipodal_pairs": "879/64",
+      "occupied_antipodal_pairs": 53,
+      "occupied_coarse_cells": 4378,
+      "outward_table_error": "625181327447/576460752303423488",
+      "passes_analytic_saturation_domain": true,
+      "passes_clear_bounds": true,
+      "residue_bound_gap_units": "63/256",
+      "total_gain_bound": "5260403477/64424509440000",
+      "weighted_feature_error_bound": "3374768874308637479011/8854437155380584775680000",
+      "worst_bounded_feature": {
+        "feature": 56,
+        "lane_including_warmup": 0,
+        "tokens": [
+          259,
+          421
+        ]
+      },
+      "worst_table_cell": 12868
+    }
+  ],
+  "schema": "mollu/batch-198/saturated-cubic-gain/v1",
+  "source_sha256": {
+    "benchmarks/batch-132-terminal-packed-attention-fixture.json": "6d3cffbfef6cea3190abcba244dcad0209bbedea63f1421478da85e3c3dd2f22",
+    "benchmarks/batch-154-projection-fixture.json": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "benchmarks/batch-166-projected-full-raw.json": "02e34e56d6e06bbe21e14101bcde1b4dccc27fc4b9fdc6562e8fff58603cda23",
+    "benchmarks/batch-178-module-sign-raw.json": "3df1a054936cb8cfe3aca11b623ce8c99d36074a7619062adb99335d2b59470e",
+    "benchmarks/batch-192-smooth-affine-gain.json": "04862d0360469d06ae15f2512ce0a6c6fe9f245080841a6e857addb5328ef6f9",
+    "benchmarks/batch-195-block-dither.json": "3e1347b1c47a5a6c73ed548f2c82ce292f36277358417258dfc62292caa7f782",
+    "benchmarks/batch-196-shared-stochastic-mask.json": "d47185e088730164a19b7e94b5c6681bfab6d5c07df0370dfe4f37c09e85941a",
+    "experiments/block_dither_screen.py": "9ce952b39f61dc76564e5da38e1ad90349e634148500597c047aa38d2aa72ff6",
+    "experiments/periodic_state_screen.py": "585c694563d9dda8208b37554f76ccd34c742059a2af8175eabfccbd90ec9986",
+    "experiments/saturated_cubic_gain.py": "5ce78c5c9918500c235a85b4c6087c492a0da0219ddb2968f078d92ea69a8f8f",
+    "experiments/shared_stochastic_mask.py": "742676bc80c3a84a267e23af1994aac94955f25574950a18ceb72bbc88abe781",
+    "experiments/smooth_affine_gain_screen.py": "651edad61a02d878ea548c3a12e73730e7de826151cdb5bc74996dd0348d2543",
+    "research/batches/198-saturated-cubic-spec.md": "d0146bd8f0036f9deb87efd78d6f5a616d75f907f2b65b56e2f40469a018e0a2"
+  },
+  "table_error_gate": "1/800000"
+}

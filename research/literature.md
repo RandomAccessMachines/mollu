@@ -4,6 +4,22 @@ Reviewed through 2026-12-03. These are primary papers or public implementation s
 
 ## Construction and compatibility surveys
 
+B184's exact torus argument concerns independently translated
+linear state over a two-primary ring. The odd split-field
+control verifies a separate finite guarded chart. B186 tests
+the phase character at the actual low prime and finds that
+both exact nominal field interpolations fail immediately at
+neighboring phases. SPRU uses complex roots to bypass the
+arithmetic carry, and SWIFT evaluates harmonic powers in
+parallel. The late-gather calculation in B185 prices canonical
+dense CtS. Zheng's repeated-slot work exploits a different
+domain and operator layout. [B184](batches/184-periodic-state.md) ·
+[B185](batches/185-late-periodic-return.md) ·
+[B186](batches/186-prime-character.md) ·
+[SPRU](https://eprint.iacr.org/2025/651) ·
+[SWIFT](https://opencryptology.org/2026/1163) ·
+[Zheng](https://opencryptology.org/2026/1023)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

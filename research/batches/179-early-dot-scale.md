@@ -1,5 +1,10 @@
 # Batch 179 · Qualify the early dot at a different scale
 
+The later held-out run closes the fixed all-early profile for the
+broader frozen input contract. The passing pilot and serialized
+key measurements here remain evidence for their original inputs.
+[B183 qualification](183-b179-holdout.md)
+
 The lower-cap weighted CKKS route passed the fixed stage pilot and a separate complete first-block correctness draw. Both full runs use the archived encrypted input contract from B177 and return the same output shape. The candidate bank serialized to **1,539,366,526 B**, down **84,937,440 B (5.23%)** from the composed control. It saves **62,916,624 B** against B177's delayed weighted bank. Timing and resident-memory comparisons remain open. The largest qualifying early gap was `9.869945e-6` against `1e-5`. Keep the composed route as the latency and precision reference.
 [Frozen protocol](179-early-dot-scale-spec.md) · [B177 incumbent](177-delayed-first-layer.md) · [Stage raw](../../benchmarks/batch-179-early-dot-scale-raw.json) · [First-block raw](../../benchmarks/batch-179-early-dot-first-layer-raw.json)
 

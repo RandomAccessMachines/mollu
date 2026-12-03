@@ -66,3 +66,4 @@ import Mollu.AlignedTorus
 import Mollu.PairLayer
 import Mollu.NegacyclicLookup
 import Mollu.LiftedScalarDepth
+import Mollu.RotationPairCover

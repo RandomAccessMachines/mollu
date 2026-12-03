@@ -1,40 +1,47 @@
-# Resume Mollu after Batch 182
+# Resume Mollu after Batch 187
 
-**Next discriminating encrypted experiment.** Freeze held-out
-in-domain two-token fixtures and fresh key blocks for the fixed
-B179 lower-cap CKKS schedule. Check the original `1e−5` all-slot
-gap gate and the complete first-block gates against composed
-CKKS. Include the public domain boundaries and previously
-unseen pairs. B179 saves 84,937,440 serialized key bytes versus
-composed on the sampled first block. Its largest qualifying gap
-leaves only about 1.3% margin. Hold the configuration fixed and
-preserve any failures. A passing independent cohort would
-justify an isolated comparison of loaded memory and complete
-latency. [B179 result and reproduction](batches/179-early-dot-scale.md)
+**Next discovery gate.** B184 has a six-layer split-field gain
+chart that passes the clearance contract if it receives accurate
+17-bit addresses, including one final rounding after bounded
+phase error. Its published-key budget currently fails on the
+protected initializer. B187 closes the clear correspondence
+gate at `q' = 2^17·15360 + 1`. All 264 integer-grid address
+sets match the chart, and the exact quotient isolates one
+nonnegative sum of remainders bounded by 3,532,570. Implement
+and price a protected fixed-divisor quotient and the residual
+comparison on this narrower input. Check both real head-two
+inputs with nominal addresses 263 and 265 first, then the
+entire packed contract. Charge the protected operations and
+wide value tail against B168 before issuing a full bank.
+[Actual address interface](batches/187-address-correction.md) ·
+[Guarded chart and priced failures](batches/184-periodic-state.md)
 
-Start fixture construction from the seed-174 holdout in the B174
-independent receipt. All 64 token pairs are distinct and disjoint
-from the B170/B179 packet and warmup. Their maximum clear gate
-magnitude is 4.6461 against the 5.5 radius. Their worst complex-step
-first-block relative error is 3.292% in the clear model. Add
-prospectively chosen feasible domain-edge pairs before any encrypted
-results, and rebuild the F20 inputs and fitted references from the
-pinned checkpoint. The clear holdout supplies a public fixture
-screen. The `1e−5` encrypted gap gate still needs fresh execution.
-[Held-out reference](../benchmarks/batch-174-independent-finite.json)
+**Closed alternatives.** B185's smaller base and late gather
+lower the gather price and leave dense CtS over budget under
+its surviving whole-modulus case. B186 retains the exact
+prime-aligned character identity and rejects both nominal
+F30 interpolations. They pass all nominal outputs and fail
+all admitted adjacent addresses. Another root-of-unity route
+needs robust readout and a paid initializer. Use the known
+SPRU and SWIFT constructions as controls for smooth or
+packed harmonic state.
+[Late gathering](batches/185-late-periodic-return.md) ·
+[Prime-aligned control](batches/186-prime-character.md) ·
+[SPRU](https://eprint.iacr.org/2025/651) ·
+[SWIFT](https://opencryptology.org/2026/1163)
 
-**Independent discovery.** B178 transports the full undilated
-packet to a smaller ring and returns two protected signs. The
-fixed chart has an exact half-table collision and serial PBS
-misses the complete projection budget. B180 refutes the
-short-ring monomial splice and the declared degree-4096
-integer-lift polynomial and gather. Test whether a compact
-translation-invariant periodic state can hold the gain directly
-in modular phase coordinates. Screen the number of live state
-coordinates, exact action under lane-dependent masks, output
-gain margins, and paid wide value return against B168 before
-native execution. [B178](batches/178-module-sign-return.md) ·
-[B180](batches/180-compact-periodic.md)
+**Independent optimization.** B183 closes B179's fixed
+all-early K16 configuration for the held-out contract.
+The 64 seed-174 pairs pass. The frozen edge cohort fails the
+same complex gap gate at `(32,477)`, while composed passes
+every cohort. Keep the raw failure and composed baseline.
+An independent candidate can move one of the B177 folds
+before rescale at the original K64/value scales, keeping
+one Q19 and two Q18 rotation caps. Compare early, late,
+and mixed on the same encrypted product before funding a
+whole block. Freeze fresh held-out fixtures for admission.
+[B183 result](batches/183-b179-holdout.md) ·
+[Coordinated decisions](decisions/batches-183-187.md)
 
 **Paid native incumbent.** The B174 composed CKKS circuit reaches the
 actual trained first block after the projected inputs. The original

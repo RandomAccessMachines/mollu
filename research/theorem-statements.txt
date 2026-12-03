@@ -694,6 +694,10 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
 Mollu.ResidueFold.fold_eq_sum.{u_1} {R : Type u_1} [AddCommMonoid R] (period t : ℕ) (f : ℕ → R) (s : ℕ) :
   Mollu.ResidueFold.fold period t f s = ∑ i ∈ Finset.range (2 ^ t), f (s + period * i)
 Mollu.ResidueFold.odd_stride_residue (g k : ℕ) : 33 * (64 * g + 33 * k % 64) % 64 = k % 64
+Mollu.RotationPairCover.cover_card_bound.{u_1} {G : Type u_1} [DecidableEq G] [Fintype G] [AddCommMonoid G]
+  (keys : Finset G) (covers : ∀ (r : G), ∃ a ∈ keys, ∃ b ∈ keys, a + b = r) : Fintype.card G ≤ (keys.card + 1).choose 2
+Mollu.RotationPairCover.native_4096_key_floor (keys : Finset (ZMod 4096)) (identity : 0 ∈ keys)
+  (covers : ∀ (r : ZMod 4096), ∃ a ∈ keys, ∃ b ∈ keys, a + b = r) : 90 ≤ (keys.erase 0).card
 Mollu.ScoreBasis.liftResidue_of_bounds (modulus lower residue value : ℤ) (lowerBound : lower ≤ value)
   (upperBound : value < lower + modulus) (congruent : residue % modulus = value % modulus) :
   Mollu.ScoreBasis.liftResidue modulus lower residue = value

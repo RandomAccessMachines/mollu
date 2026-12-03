@@ -13,16 +13,16 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Keep B178's protected phase transporter. The fixed sign chart has an exact alias and the serial PBS path misses the full budget. Screen a packed gain and its paid weighted output against B168. |
-| Optimization | Keep composed CKKS as the first-block reference. B179 passes one complete encrypted draw with a 5.23% smaller serialized bank. Qualify its narrow gap margin on declared held-out fixtures before timing. |
+| Discovery | B187 binds B184's guarded field chart to the actual transported residue grid and isolates the quotient and tie correction. Price a protected divider and comparator against the complete B168 budget. |
+| Optimization | Keep composed CKKS as the first-block reference. B183 closes the fixed all-early K16 configuration. Test any mixed fold at the original B177 scales on the same product before issuing new keys. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current handoffs](handoffs/compact-attention-and-ckks.md) ·
-[Previous decisions](decisions/batches-172-177.md) · [Continuation](continuation.md)
+[Current decisions and handoffs](decisions/batches-183-187.md) ·
+[Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

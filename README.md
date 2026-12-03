@@ -132,6 +132,17 @@ rules out extending the fixed sign chart to the pinned input
 domain. The direct serial PBS plan also misses the full
 attention budget. [Protected sign experiment](research/batches/178-module-sign-return.md)
 
+A split-field gain chart meets the full prepared attention
+output tolerance when given an accurate final rounded address.
+The priced protected initializer exceeds the complete CKKS
+key budget. Exact characters at the original input prime
+avoid the second address rounding, while both tested nominal
+fits fail at adjacent phases. The fixed smaller CKKS key
+profile also fails its held-out complex-gap gate.
+[Guarded field chart](research/batches/184-periodic-state.md) ·
+[Prime-aligned control](research/batches/186-prime-character.md) ·
+[Held-out encrypted result](research/batches/183-b179-holdout.md)
+
 The shared-power CKKS projection reduces paired diagnostic
 CPU by **14.20%** and serialized keys by **21.15%** on the
 32-pair workload. Both arms begin at separate encrypted

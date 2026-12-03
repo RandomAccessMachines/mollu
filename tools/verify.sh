@@ -349,6 +349,11 @@ python3 -m experiments.stories_sign_alias --verify | diff - benchmarks/batch-178
 python3 -m experiments.replay_early_dot_scale | diff - benchmarks/batch-179-early-dot-scale-replay.json
 python3 -m experiments.compact_periodic_gain_screen | diff - benchmarks/batch-180-compact-periodic-screen.json
 python3 -m experiments.replay_prune_session_trace > .check/batch-182-prune-trace.json
+python3 -m experiments.replay_b183_holdout | diff - benchmarks/batch-183-first-block-holdout-replay.json
+python3 -m experiments.periodic_state_screen | diff - benchmarks/batch-184-periodic-state-screen.json
+python3 -m experiments.late_periodic_return | diff - benchmarks/batch-185-late-periodic-return-screen.json
+python3 -m experiments.prime_character_return | diff - benchmarks/batch-186-prime-character-return.json
+python3 -m experiments.address_carry_screen | diff - benchmarks/batch-187-address-carry-screen.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

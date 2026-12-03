@@ -389,6 +389,13 @@ python3 -m experiments.replay_b215_common_rms_square | diff - benchmarks/batch-2
 python3 -m experiments.query_crt_head_fold --verify
 python3 experiments/independent_query_crt_witness.py > .check/batch-216-independent.json
 python3 -m experiments.small_field_occupancy --verify
+python3 -m experiments.shared_field_readouts --verify
+python3 experiments/independent_sparse_alignment.py
+python3 -m experiments.replay_b219_small_field_receiver | diff - benchmarks/batch-219-small-field-receiver-replay.json
+python3 -m experiments.replay_protected_carrier --verify
+python3 -m experiments.b221_split_residual_preflight | diff - benchmarks/batch-221-split-residual-preflight.json
+python3 -m experiments.replay_b221_split_residual | diff - benchmarks/batch-221-split-residual-replay.json
+python3 -m experiments.carrier_carry --verify
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

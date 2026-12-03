@@ -70,7 +70,26 @@ Let r be the six low bits of `v+32`. A protected copy of r
 or its exact odd-field image gives
 `k = (v+32−r)·64⁻¹ mod t`. With the existing encoded z this
 reconstructs `η mod t`. The oracle checks all 16,335 outputs
-from this composition. The remaining cost is evaluating and
+from this composition. One r serves several destination fields
+when they read the same physical P-limb phase. B220 uses distinct
+centered integer charts, and both their phases and error words can
+differ. Each distinct raw phase needs its own remainder unless a
+common representation meets the same guard.
+
+The P-limb sample itself yields an exact six-bit torus input. Map
+each rounded word to its multiple of `2^58` and add 32 at the
+body before that scaling. The resulting phase under the same
+secret is `2^58 r` modulo `2^64`. On degree 512 the 64 addresses
+are 16 coefficients apart in the double cover. One table can use
+two disjoint taps for the antiperiodic functions
+`σ=(-1)^floor(r/32)` and `ℓ=σ·(r mod 32)`.
+The exact identity `r=σℓ+16(1−σ)` also holds in all the destination
+fields. One signed tap and a fixed offset fail because the
+antipodal sums differ. The oracle checks both taps and the
+reconstruction. Native issuance, the two-tap lookup, multiplication
+and odd-field output transport still need to be paid.
+
+The remaining cost is evaluating and
 transporting one protected six-bit remainder for each needed
 coefficient, and paying the correction into a compatible gain
 or weighted state. The material for the B220 receiver's

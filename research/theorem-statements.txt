@@ -136,6 +136,9 @@ Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [C
       restore (Mollu.BranchProjection.project u p) (label p) =
         Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
   Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
+Mollu.CarrierCarry.rounded_carry_interior (p m z k eta v width : ℤ) (hp : 0 < p) (hm : 0 < m) (phase : z = p * k + eta)
+  (guard : 6 * |eta| ≤ p) (rounding : 2 * |p * v - m * z| ≤ width * p) (margin : 3 * width < 2 * m) :
+  2 * |v - m * k| < m
 Mollu.CategoricalRounding.compensated_phase_error.{u_1} {B : Type u_1} (blocks : Finset B) (body roundedBody : ℝ)
   (original chosen mean : B → ℝ) :
   roundedBody + ∑ i ∈ blocks, chosen i - (body + ∑ i ∈ blocks, original i) =
@@ -725,6 +728,10 @@ Mollu.ScoreBasis.recoverLast_of_total (modulus lower : ℤ) (known : List ℤ) (
 Mollu.SharedError.margin_abs_le.{u_1} {I : Type u_1} [Fintype I] (left right source : I → ℝ) (r₁ r₂ e₁ e₂ : ℝ)
   (unit : ∀ (i : I), |source i| ≤ 1) (left_bound : |r₁| ≤ e₁) (right_bound : |r₂| ≤ e₂) :
   |∑ i : I, left i * source i + r₁ - (∑ i : I, right i * source i + r₂)| ≤ ∑ i : I, |left i - right i| + e₁ + e₂
+Mollu.SharedGainAlignment.no_wrap_residue_iff {t p r δ η d other : ℤ} (coprime : IsCoprime t p)
+  (phase : p * δ = η * d + t * other) : (r + δ) % t = r % t ↔ t ∣ η * d
+Mollu.SharedGainAlignment.quotient_dvd_iff {t p δ η d other : ℤ} (coprime : IsCoprime t p)
+  (phase : p * δ = η * d + t * other) : t ∣ δ ↔ t ∣ η * d
 Mollu.SharedScore.contrast_decision (s t observedS observedT : ℂ) (es et : ℝ) (hs : ‖observedS - s‖ ≤ es)
   (ht : ‖observedT - t‖ ≤ et) :
   |Mollu.SharedScore.contrast observedS observedT - Mollu.SharedScore.contrast s t| ≤ es + et ∧

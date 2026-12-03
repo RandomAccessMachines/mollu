@@ -61,6 +61,30 @@ def modular_interpolation_degree(points, field):
     return degree, difference[degree]
 
 
+
+def two_tap_table():
+    # The 64 addresses are 16 coefficients apart in the degree-512
+    # double cover. Use two nonoverlapping antiperiodic tracks.
+    n, step = 512, 16
+    table = [0]*n
+    for value in range(32):
+        table[step*value] = 1
+        table[step*value+1] = value
+    checks = 0
+    for value in range(64):
+        taps = [table[(step*value+j) % n] * (1 if value < 32 else -1) for j in (0, 1)]
+        sign, low = taps
+        assert sign*low+16*(1-sign) == value
+        for field in FIELDS:
+            # A single signed track with a fixed offset would require
+            # the same antipodal sum at r=0 and at r=1.
+            assert (0+32-1-33) % field != 0
+            assert (sign*low+16*(1-sign)-value) % field == 0
+            checks += 1
+    return {"n": n, "address_stride": step, "tap_indices": [0, 1],
+            "field_checks": checks, "encrypted_lookup_executed": False}
+
+
 def analyze():
     narrow = [
         carry([P//64+1]*17 + [-(P//64)]*16, 32),
@@ -124,6 +148,7 @@ def analyze():
         "polynomial_degree_floor": len(roots)+1, "exact_minimum_polynomial_degree": degree,
         "newton_leading_coefficient": top, "ordinary_binary_multiplicative_depth_floor": (degree-1).bit_length(),
         "shared_low_six_bit_residue_checks": residue_reconstruction_checks,
+        "two_tap_next_control": two_tap_table(),
         "encrypted_carry_measured": False,
     }
 

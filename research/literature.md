@@ -1043,3 +1043,40 @@ trained first-block cut. Prune's existing CSE and Lattigo hoisting
 remain the relevant controls for potential joint affine fan-out.
 [SIMD diagonal transforms](https://eprint.iacr.org/2018/1041) ·
 [Continuation and cross-project controls](handoffs/attention-successor.md)
+
+## Batches 218–222 · Shared extraction and centered error repair
+
+Carpov, Izabachène and Mollimard factor multiple lookups
+through shared blind rotation. Chartier, Koskas and Lemou §2
+and Proposition 2 compare shared and single-value output
+noise through the same covariance. B218's signed translations
+and filter prices specialize this pattern to a guarded
+small-field attention chart. B220 supplies a separate
+exact-modular requirement. A weighted BGV residue may change
+without any centered decoder wrap if the pre-lowering lookup
+error is not aligned to the plaintext field. The prepared
+B221 receiver requires the canonical phase before its native
+weighted tensor. The existing functional lookup technique
+does not supply that phase by itself.
+[Multi-value bootstrapping](https://doi.org/10.1007/978-3-030-12612-4_6) ·
+[Rotate Once, Read Many Times](https://opencryptology.org/2026/2332) ·
+[B218](batches/218-shared-field-readouts.md) · [B220](batches/220-protected-carrier.md)
+
+Chartier and Lemou §§4–5 align regular torus messages with a
+rounding lattice, isolate small errors, and lift them with a
+programmable or comb-packed rotation. B222 instead has an
+existing odd P limb with a vanished signal. It asks only for
+the small centering carry modulo the destination fields.
+Its scope includes exact same-field collisions and a scalar
+interpolation degree. Li et al. use BFV homomorphic digit
+extraction for packed leveled functional bootstrapping. That
+is a control for any alternative packed synthesis of the
+low-six-bit correction. The return basis, scaling and key
+conversion remain explicit work. Zheng, Li and Wang supply
+a separate packed BFV functional bootstrap control for the
+entire nonlinear step, with reported costs on their own
+parameters and hardware.
+[Exact Error Bootstrapping](https://opencryptology.org/2026/2630.pdf) ·
+[Leveled Functional Bootstrapping, §6](https://eprint.iacr.org/2025/022.pdf) ·
+[Packing-based BFV functional bootstrapping](https://opencryptology.org/2026/975) ·
+[B222](batches/222-carrier-carry.md)

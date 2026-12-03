@@ -786,6 +786,21 @@
       "scope": "Dense simultaneous unit errors in a full-packet coefficient CRT receiver",
       "statement": "At degree 16,384 and the B216 Q0 keep the original factored output and query layout. Permit independently chosen minus-one, zero or plus-one errors in every gain and value coefficient, with unit high mean error. Grant final errors zero for admission. The alternate-lift obstruction assumes decoded nominal value coefficients are preserved and uses the centered scale-one decoder and invertible output query map.",
       "status": "All three-field catalog choices fail. The smaller four-field shape survives exact and analytic envelopes. A smaller physical degree gives a separate three-field two-chunk control. The cryptographic error law, key exposure and protected continuation remain open."
+    },
+    "ALG-97": {
+      "scope": "Contribution of an unaligned shared lookup error to a centered weighted residue",
+      "statement": "For the selected coefficient use the exact integer equation Pδ=ηD+t·other and IsCoprime t P. Relate integer residue equality to actual native decoding only while the decoder arguments are centered. The realized compact carrier checks this equation on selected outputs and has no noise-uniform guarantee.",
+      "status": "Lean proves divisibility equivalence. B218 exact and B220 native failures witness that a no-wrap interval alone does not protect the field residue."
+    },
+    "ALG-98": {
+      "scope": "Carry-only recovery from a rounded P-limb affine sum",
+      "statement": "Use 0 < p, 0 < m, z=p*k+eta, 6*|eta|≤p, 2*|p*v−m*z|≤width*p and 3*width<2*m. The application sets width=33 for a signed Hamming-32 mask and its body. All finite obstructions concern exact maps of the stated scalar residues or a single scalar polynomial.",
+      "status": "Lean proves the strict carry cell. Exact integer witnesses, finite interpolation and protected six-bit factorization checks are separate. The guard and bit transport remain open for an actual packed producer."
+    },
+    "SEC-16": {
+      "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
+      "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",
+      "status": "Modeled and sampled key identities and payload sizes are recorded. No joint security estimate or matched-security ranking follows from these correctness experiments."
     }
   }
 }

@@ -1,21 +1,48 @@
-# Resume Mollu after Batch 217
+# Resume Mollu after Batch 222
 
-**Next discovery gate.** Bind the gain panel to the actual encrypted
-F40 gap and retain ciphertext lineage through the weighted value
-receiver and the next encrypted consumer. Compare the full 32-query
-four-field layout at degree 16,384 with two 16-query panels in three
-fields at degree 8,192 under the same declared output. Use a prepared
-native receiver as the phase reference before installing the protected
-gain. Check raw QP issuance and unsigned coefficient extraction past
-the smaller plaintext-ring degree. Price each lookup field, shared
-key identities, sample extraction or switching, relinearization and
-protected selected-output conversion. Keep B214's two-unit prior and
-stock-support witnesses as failure gates. Compare against B168 after
-the paid encrypted path passes. Assess security with the actual
-physical degrees, samplers and joint key inventory.
-[B214 receiver](batches/214-delayed-coefficient-fold.md) ·
-[B217 full-packet frontier](batches/217-small-field-occupancy.md) ·
-[B168 paid comparison](batches/168-shared-weighted.md)
+**Next discovery gate.** Test one actual native six-bit
+error-residue conversion under the signed H32 receiver key.
+From a protected raw chart P limb, form the public rounded
+torus sample, then recover the two antiperiodic taps at stride
+16. Pay their canonical transport and composition and compare
+the final weighted residue with a fresh canonical control.
+Keep the measured and conditional phase guards distinct.
+Share extraction across fields only when a common physical
+P-limb phase satisfies the guard. Before advancing to a complete
+campaign, show how independent addresses can be produced
+and corrected together within the B168 budget. A second
+per-field serial rotor will not qualify.
+[B222 carry interface](batches/222-carrier-carry.md) ·
+[B168 paid control](batches/168-shared-weighted.md)
+
+**Retained prepared receiver.** B219's original split three-field
+tuple has 17 exact CRT aliases after the actual encrypted F13
+skip. B221 uses two degree-8,192 panels in fields 1,249, 1,409 and
+1,601. One fresh native draw reproduces all 2,048 projection and
+skip outputs of the degree-16,384 four-field control. The actual
+shared relin is 262,240 B and the prepared QP wire is 6,299,472 B.
+The difference buys smaller preparation and reply geometry
+with more, smaller tensor calls. Protected input generation,
+encrypted release, uniform precision, joint security and
+eligible performance are open.
+[B219](batches/219-small-field-receiver.md) ·
+[B221](batches/221-split-residual.md) · [Independent review](reviews/batch-221-independent.md)
+
+**Closed protected-lookup shapes.** B218 excludes translating
+canonical plots into one table. Its noiseless common map needs
+aligned raw errors. The dense four-field bound admits zero
+units, the support-preserving bound admits 17, and those
+premises differ. B220 runs actual encrypted F40 ingress into
+one qP rotor and a weighted output. Both input addresses are
+inside the declared guards, but every one of the 16 weighted
+residues fails without decoder wrap. The exact local
+divisibility explains the failures before and after relin.
+The serial work already exceeds the CKKS control's scope.
+B222 also rules out maps of only the two same-field affine
+residues and computes exact minimum degree 1,813 for the
+wide one-scalar carry. Preserve those gates.
+[B218](batches/218-shared-field-readouts.md) · [B220](batches/220-protected-carrier.md) ·
+[Decisions](decisions/batches-218-222.md)
 
 **Four smaller fields survive the exact joint box.** B217 uses
 193, 257, 449 and 577 to carry all 32 queries at the original Q0.

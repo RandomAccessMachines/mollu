@@ -302,6 +302,7 @@ lake env lean experiments/ReferenceNibbleSelection.lean
 python3 -m experiments.stories_nibble_table_fold --verify benchmarks/batch-136-nibble-table-fold-exact.json
 python3 -m experiments.replay_packed_gate_cycle \
   | diff - benchmarks/batches-135-137-packed-gate-replay.json
+python3 -m experiments.stories_bin_local_grid --verify benchmarks/batch-138-bin-local-grid.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

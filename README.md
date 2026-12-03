@@ -148,11 +148,12 @@ with identical ciphertext and reusable-key serialization.
 Both profiles pass the sampled accuracy gate. The exact
 integer polynomial needs 548 centered bits at its narrowest
 passing scale. A factored BGV lookup reads its coefficients
-correctly, but two encrypted profiles fail at the weighted
-product or final head gather. The remaining question is
-whether bin-local coordinates can lower the required field
-width enough for a cheaper exact pipeline.
-[Batches 134–137](research/decisions/batches-134-137.md)
+correctly. Two encrypted profiles then fail at the weighted
+product or final head gather. Bin-local cubic coordinates
+reduce the required plaintext prime by about 32× on the
+complete finite model. The smaller field still needs a
+native encrypted test.
+[Batches 134–137](research/decisions/batches-134-137.md) · [Batch 138](research/batches/138-bin-local-field.md)
 
 ### Batches 014–023
 

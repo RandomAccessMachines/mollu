@@ -11,17 +11,14 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test whether bin-local arithmetic can replace the 32-bit
-plaintext field in the factored word-wise lookup and fold.
-Begin with the full-grid exact public envelope for the
-recentered cubic, the published B132 output contract, and a
-priced composed rotation bank. The initial BGV profiles
-fail the accuracy gate and already exceed the strongest
-CKKS wire. Use the 182.641 ms, 32-query paired-complex
-comparison at 23.596 MB including ciphertext wire and the
-reusable bank. Preserve the cost of prepared operands and
-keep downstream encrypted continuation separate.
-[Current decisions](decisions/batches-134-137.md) · [Continuation](continuation.md)
+Test the 27-bit field made possible by B138's passing
+bin-local accuracy and width envelope. Run one BGV pilot
+with stage gates at the weighted accumulation, Q0 head
+gather and mask. Keep the best CKKS control at 182.641 ms
+for 32 queries and 23.596 MB including ciphertext wire
+and reusable bank. An exact BGV pilot must pass before
+pricing the composed lookup bank in a paired campaign.
+[B138 construction](batches/138-bin-local-field.md) · [Current decisions](decisions/batches-134-137.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

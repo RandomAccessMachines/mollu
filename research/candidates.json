@@ -3666,6 +3666,32 @@
       "outcome": {"class": "D", "scope": "Useful terminal CKKS throughput improvement at the same serialized footprint."},
       "decision": "Use the paired arm as the strongest measured comparison for this terminal cut.",
       "next": "Keep this control fixed while screening a smaller-range exact field."
+    },
+    {
+      "id": "FHE-082",
+      "title": "Bin-local cubic weights reduce the centered terminal field",
+      "origin": "Batch 138 tests a representation change after B136's wide field caused two native noise failures.",
+      "prior_art": ["Binomial translation of piecewise polynomials", "B102 categorical cubic", "Fixed-point homomorphic table evaluation"],
+      "novelty": "A smaller measured finite-domain plaintext profile for the B102 projected cut. Polynomial recentering is established arithmetic.",
+      "hypothesis": "A bin-centered power basis and separate fractional bits for left and right operands can meet the model gate with substantially smaller exact modulus.",
+      "construction": "Translate each cubic by the nominal bin midpoint, issue powers of its local coordinate multiplied by the unary difference, and use a common 25-bit denominator for all terms and mean.",
+      "specification": "research/batches/138-bin-local-field.md",
+      "manuscript": "research/batches/138-bin-local-field.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["NUM-24"],
+      "expected_correctness": "The 25-bit profile passes 16,777,216 finite features with outward maximum 0.000453748990269294. The 24-bit profile fails 23 features.",
+      "complexity": "Exact finite reference computation. The proposed encrypted path keeps the B136 two-product-depth geometry and must requalify all noise stages.",
+      "memory": "The minimum N16384 splitting field is 95,813,633. The centered field is about 32 times smaller. Serialized key and packet counts are unaffected at the existing native layout.",
+      "weaknesses": ["Requires the same nominal issuer bin for addressing and weight preparation.", "Backend noise after the additive head gather and mask remains open.", "The original direct key bank loses the wire comparison."],
+      "counterexamples": ["benchmarks/batch-138-bin-local-grid.json"],
+      "implementation": ["experiments/stories_bin_local_grid.py"],
+      "benchmarks": ["benchmarks/batch-138-bin-local-grid.json"],
+      "review": "research/reviews/batch-138-independent.md",
+      "status": {"finite_model_accuracy": "Exact accumulation and outward finite comparison", "centered_range": "Checked on the complete nominal grid", "encrypted_correctness": "Uninvestigated"},
+      "outcome": {"class": "C", "scope": "Finite width reduction and an adjacent rejected precision profile."},
+      "decision": "Advance only the 25-bit profile to an untimed native pilot at the new field.",
+      "next": "Measure exact BGV phase checkpoints at t=95,813,633 before introducing composed rotations."
     }
   ],
   "batches": [
@@ -3805,6 +3831,7 @@
     "134",
     "135",
     "136",
-    "137"
+    "137",
+    "138"
   ]
 }

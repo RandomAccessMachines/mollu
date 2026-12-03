@@ -1,32 +1,31 @@
-# Resume Mollu after Batch 137
+# Resume Mollu after Batch 138
 
-**Next experiment.** Screen exact bin-local cubic arithmetic
-on the complete nominal-address Stories260K two-token grid.
-For bin `β=word>>38`, let `G` be the nearest-even nine-bit
-gap word and use the coordinate `(G−128β−64)/64`. Recenter
-the B102 polynomial by exact binomial expansion. Start at
-terminal denominator `2^25`, with coefficient fractional
-bits `(12,15,18,20)` and the complementary right-operand
-fractions `(13,10,7,5)`. This public split passed a small
-independent screen and requires the same bin in the two
-issued selectors and each centered right operand. Recompute
-the 512²×64 nominal-address output range and finite accuracy.
-Keep a lower 24-bit denominator as the early falsifier and
-record the least splitting plaintext prime for the passing
-bound. The previous coarse-address tolerance does not apply.
+**Next experiment.** Run one encrypted full-ring BGV
+pilot at `t=95,813,633` with the F25 bin-local weights,
+including every exact output and stage check from B136.
+Hold the B136 ciphertext basis fixed in the first pilot.
+Start with the direct lookup as a diagnostic control.
+Separate the Q0 additive gathering, the public mask and
+the final broadcast. The previous profile failed before
+the mask, while B138 only measures the model and centered
+range. If the new profile passes, test a bank with composed
+baby and giant steps at offsets 512 and 2,048. This gives
+an exact ideal path to replacing six high-prefix lookup
+keys with two. Price extra switch noise, prepared public
+buffers and full online CPU. Preserve B137's strongest
+control at 182.641 ms diagnostic CPU and 23,596,278 bytes
+including input, reply and reusable bank.
+[B138 construction](batches/138-bin-local-field.md) · [B137 reference comparison](decisions/batches-134-137.md)
 
-Advance to one full-ring encrypted cut only if this screen
-supplies enough new phase headroom and a priced key
-schedule below the qualifying CKKS bank. Compare the
-terminal additive head residual and public mask separately.
-Two composed short rotations can replace six high-prefix
-lookup keys within the ideal map. Charge any extra switch
-error, buffers and CPU. Keep the fresh B137 paired-complex
-control at 182.641 ms diagnostic CPU, 2,884,666 input bytes
-and 23,596,278 bytes including reply and reusable bank.
-Server production of the issued factors, continuation and
-matched security are separate challenges.
-[Decisions and commands](decisions/batches-134-137.md) · [Independent review](reviews/batches-134-137-independent.md)
+The recentered F25 coefficients and prepared weights
+pass all 16,777,216 finite nominal-address features. A
+24-bit variant fails 23. The minimum splitting modulus at
+degree 16,384 is about 32 times smaller than the earlier
+field. Issuer-side addressing and the polynomial center
+must agree. The precision result concerns the declared
+binary64 model and exact integer arithmetic. Native
+accuracy, security equivalence and server-side factor
+production remain open.
 
 The ordinary exact fixed-point P47 gate needs 548 centered
 bits on the narrowest passing variant at one common scale.

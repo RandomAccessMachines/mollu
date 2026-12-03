@@ -92,3 +92,11 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Feature panels](batch-135-feature-panels-raw.json) compare four native layouts on four balanced blocks. [Paired complex](batch-137-complex-panel-control-raw.json) compares the faster single-complex-panel layout to native real CKKS. Timings are diagnostic.
 - [Exact BGV slot oracle](batch-136-nibble-table-fold-exact.json) matches independent direct selection and passes the finite accuracy contract. [Initial encrypted pilot](batch-136-nibble-table-fold-pilot.json) and [wider pilot](batch-136-nibble-table-fold-wider-pilot.json) identify two distinct phase boundaries that fail. Neither is a timed performance observation.
 - [Paired and phase replay](batches-135-137-packed-gate-replay.json), [decisions and commands](../research/decisions/batches-134-137.md), and [independent review](../research/reviews/batches-134-137-independent.md) give the exact scope of all results.
+
+## Batch 138
+
+[The bin-local grid receipt](batch-138-bin-local-grid.json)
+records the signed range and exact witness arithmetic for
+both fixed profiles. The local full scan needs the pinned
+checkpoint in Prune FHE. The lightweight receipt replay
+needs only the archived integer data. [Construction and commands](../research/batches/138-bin-local-field.md)

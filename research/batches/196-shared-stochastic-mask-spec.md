@@ -4,8 +4,8 @@ Freeze 2026-12-04 KST from `d9fdc3b`. Test whether one
 public rounded array per original B178 mask can retain the
 32,768-cell B195 quadratic contract. Keep the B190 affine word,
 B192 phase guard, F13 weighted projection and packet gate of
-\(2^{-40}\) for rounding alone. Compare with B195's 14 timed
-views and B192's ordinary nearest-even quantizer.
+\(2^{-40}\) for rounding alone. Compare with B195's 14 modeled
+views for the timed roster and B192's ordinary nearest-even quantizer.
 
 For integer word \(a=\Delta q+r\), \(0\le r<\Delta\), draw
 one independent uniform integer \(u\in[0,\Delta)\) per physical

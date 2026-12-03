@@ -1,0 +1,95 @@
+{
+  "scalar_rounding_cases": 21885,
+  "schema": "mollu/batch-196/shared-stochastic-mask/v1",
+  "screen": {
+    "b168_complete_serialized_budget": 64493158,
+    "b195_coefficientwise_dither_views": 14,
+    "profiles": [
+      {
+        "full_turn_cells": 16384,
+        "gain_error_bound": "1449491/4026531840",
+        "gain_gate_margin": "-679439459/2516582400000",
+        "occupied_antipodal_pairs": 53,
+        "occupied_coarse_cells_in_sufficient_guard": 4378,
+        "passes_clear_bounds": false,
+        "residue_bound_gap_units": "63/256",
+        "weighted_feature_error_bound": "30826455959499380557/28334198897217871282176",
+        "worst_feature": {
+          "feature": 20,
+          "lane_including_warmup": 0,
+          "tokens": [
+            259,
+            421
+          ]
+        }
+      },
+      {
+        "full_turn_cells": 32768,
+        "gain_error_bound": "2844283/32212254720",
+        "gain_gate_margin": "34262453/20132659200000",
+        "occupied_antipodal_pairs": 0,
+        "occupied_coarse_cells_in_sufficient_guard": 6665,
+        "passes_clear_bounds": true,
+        "residue_bound_gap_units": "63/512",
+        "weighted_feature_error_bound": "27477885519249590879/70835497243044678205440",
+        "worst_feature": {
+          "feature": 56,
+          "lane_including_warmup": 0,
+          "tokens": [
+            259,
+            421
+          ]
+        }
+      }
+    ],
+    "serial_kernel_interior_external_products_at_32768": 5578752,
+    "unchanged_seeded_late_return_price": {
+      "coarse_gain_and_value_input_level": 4,
+      "one_modeled_seeded_Q4_switch_coeff_bytes": 3932160,
+      "optimistic_subtotal_before_return_bytes": 63375128,
+      "partial_subtotal_with_one_modeled_return_bytes": 67307288,
+      "priced_one_seeded_Q2_rotate_coeff_bytes": 1572864,
+      "priced_seeded_selector_coeff_bytes": 9437184,
+      "priced_three_seeded_Q0_head_rotates_coeff_bytes": 786432,
+      "remaining_headroom_before_return_bytes": 1118030,
+      "residue_input_level": 2
+    }
+  },
+  "signed_extraction": {
+    "packets": 8,
+    "phase_checks": 2112,
+    "planned_warmup_lanes": 8,
+    "ring_degree": 1024,
+    "seed": 196,
+    "selected_terms": 368016,
+    "source_support_indices": 687,
+    "timed_mask_counts": [
+      112,
+      112,
+      32
+    ],
+    "wrapped_terms": 182156
+  },
+  "source_sha256": {
+    "benchmarks/batch-132-terminal-packed-attention-fixture.json": "6d3cffbfef6cea3190abcba244dcad0209bbedea63f1421478da85e3c3dd2f22",
+    "benchmarks/batch-154-projection-fixture.json": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "benchmarks/batch-166-projected-full-raw.json": "02e34e56d6e06bbe21e14101bcde1b4dccc27fc4b9fdc6562e8fff58603cda23",
+    "benchmarks/batch-178-module-sign-raw.json": "3df1a054936cb8cfe3aca11b623ce8c99d36074a7619062adb99335d2b59470e",
+    "benchmarks/batch-195-block-dither.json": "3e1347b1c47a5a6c73ed548f2c82ce292f36277358417258dfc62292caa7f782",
+    "experiments/periodic_state_screen.py": "585c694563d9dda8208b37554f76ccd34c742059a2af8175eabfccbd90ec9986",
+    "experiments/quantized/stories_aligned_torus_test.go": "0b37c973c779d862f4d41ef0274ae326672354d6e24ae38cada4f7a6db25e4c5",
+    "experiments/quantized/stories_module_sign_return_test.go": "a57cb18ae2d8f3a7dcb1aced170228d4a632098d98fbfd6aed863b6ca623aeb4",
+    "experiments/quantized/stories_packed_gain_slots_test.go": "b2bb054fa3e08d8f285d757dec318e70489293f56bec27bb85b43977c3ce86d0",
+    "experiments/shared_stochastic_mask.py": "742676bc80c3a84a267e23af1994aac94955f25574950a18ceb72bbc88abe781",
+    "experiments/smooth_affine_gain_screen.py": "651edad61a02d878ea548c3a12e73730e7de826151cdb5bc74996dd0348d2543",
+    "research/batches/196-shared-stochastic-mask-spec.md": "bfad31127efde4d81c76c742066a3772ec0ae1ca6a8ffdfb94742e357eaca9db"
+  },
+  "tail": {
+    "absolute_error_cells": 63,
+    "failure_bound_over_rounding_alone": "1/1099511627776",
+    "hoeffding_exponent": "15625/458",
+    "log_threshold_upper": "136149/4000",
+    "selected_term_limit": 229,
+    "union_lanes": 264
+  }
+}

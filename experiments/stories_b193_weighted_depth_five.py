@@ -5,6 +5,7 @@ from fractions import Fraction as F
 import json
 from pathlib import Path
 import platform
+import warnings
 
 import numpy as np
 from numpy.polynomial.chebyshev import chebval, chebvander
@@ -42,12 +43,12 @@ def odd_values(x):
     return out
 
 
-def row_system(row, radii):
-    require(len(row["gap"]) == len(row["u"]) == len(row["v"]) == len(radii) == 8, "row shape")
+def row_system(row, radii, basis_words):
+    require(len(row["gap"]) == len(row["u"]) == len(row["v"]) == len(radii) == len(basis_words) == 8, "row shape")
     values = []
-    for g, u, v, radius in zip(row["gap"], row["u"], row["v"], radii, strict=True):
-        x = F(g, radius << 40)
-        require(abs(x) <= 1, "row exceeds head radius")
+    for g, u, v, radius, basis in zip(row["gap"], row["u"], row["v"], radii, basis_words, strict=True):
+        require(abs(g) <= basis and 0 < basis <= radius << 40, "row exceeds radius or basis")
+        x = F(g, basis)
         d = F(u-v, 8192)
         values.extend(d*t for t in odd_values(x))
     binary64 = F(float.fromhex(row["target_binary64"]))
@@ -55,12 +56,12 @@ def row_system(row, radii):
     return values, b
 
 
-def inverse_bound(pivots, inverse, radii):
+def inverse_bound(pivots, inverse, radii, basis_words):
     """Prove an infinity-norm inverse bound from a rounded dyadic matrix."""
     unit = 1 << PREC_MAT
     lift = 1 << PREC_INV
     require(len(pivots) == len(inverse) == NCOEF and all(len(row) == NCOEF for row in inverse), "pivot dimensions")
-    systems = [row_system(row, radii) for row in pivots]
+    systems = [row_system(row, radii, basis_words) for row in pivots]
     a = [[round(x*unit) for x in row] for row, _ in systems]
     product = np.asarray(inverse, dtype=object) @ np.asarray(a, dtype=object)
     defect = max(sum(abs(int(product[i,j]) - (unit*lift if i==j else 0)) for j in range(NCOEF)) for i in range(NCOEF))
@@ -71,11 +72,11 @@ def inverse_bound(pivots, inverse, radii):
     return norm_delta, norm_l, rhs
 
 
-def exact_dual(support, pivots, inverse, radii):
+def exact_dual(support, pivots, inverse, radii, basis_words):
     column_residual = [F(0)]*NCOEF
     rhs, weight = F(0), F(0)
     for row in support:
-        a,b = row_system(row, radii)
+        a,b = row_system(row, radii, basis_words)
         lam = F(float.fromhex(row["lambda_binary64"]))
         weight += abs(lam)
         rhs += lam*b
@@ -83,7 +84,7 @@ def exact_dual(support, pivots, inverse, radii):
     require(weight > 0, "empty dual")
     rhs = abs(rhs)
     residual = sum(map(abs,column_residual))
-    d,l,y = inverse_bound(pivots,inverse,radii)
+    d,l,y = inverse_bound(pivots,inverse,radii,basis_words)
     no_cap = d<1
     coeff_cap = l*(y+GATE)/(1-d) if no_cap else F(CAP)
     gate_bound = (rhs-residual*coeff_cap)/weight
@@ -202,26 +203,48 @@ def equation_pool(checkpoint):
     return radii.tolist(),ids,matrix,target,record,traces(disjoint(4096,4224))
 
 
-def generate(checkpoint):
+def dilated_basis(records):
+    # A positive change of variable in an odd degree-31 polynomial keeps its
+    # function space. Use the observed public equation radii to condition it.
+    words = np.asarray([row["gap"] for row in records], dtype=np.int64)
+    differences = np.asarray([row["u"] for row in records])-np.asarray([row["v"] for row in records])
+    basis = np.max(np.abs(words),axis=0)
+    require(np.all(basis>0),"degenerate certificate basis")
+    vandermonde = chebvander(words/basis,DEGREE)[:,:,1::2]
+    matrix = (differences[:,:,None]*vandermonde/8192).reshape(-1,NCOEF)
+    return basis.tolist(), matrix
+
+
+def generate(checkpoint, solver_log=False):
     import scipy
     from scipy.linalg import qr
-    from scipy.optimize import linprog
+    from scipy.optimize import OptimizeWarning, linprog
 
     require(digest(checkpoint)==CHECKPOINT,"wrong checkpoint")
-    radii,ids,mat,b,record,holdout=equation_pool(checkpoint)
+    radii,ids,_,b,record,holdout=equation_pool(checkpoint)
+    basis_words,mat = dilated_basis([record(i) for i in range(len(b))])
     require(np.isfinite(mat).all() and np.isfinite(b).all(),"nonfinite minimax equations")
     nrows=len(b)
     constraints=np.column_stack([np.vstack([mat,-mat]),-np.ones(2*nrows)])
     objective=np.zeros(NCOEF+1)
     objective[-1]=1
-    lp=linprog(objective,A_ub=constraints,b_ub=np.concatenate([b,-b]),bounds=[(None,None)]*NCOEF+[(0,None)],
-               method="highs-ds",options={"primal_feasibility_tolerance":1e-9,"dual_feasibility_tolerance":1e-9,"time_limit":90.0})
+    solver = "highs-ds"
+    options = {
+        "primal_feasibility_tolerance":1e-9, "dual_feasibility_tolerance":1e-9,
+        "time_limit":90.0, "threads":1, "disp":solver_log,
+    }
+    with warnings.catch_warnings():
+        # This option is passed through by SciPy to restrict the native HiGHS pool.
+        warnings.filterwarnings("ignore", message=r"Unrecognized options detected: .*threads", category=OptimizeWarning)
+        lp = linprog(objective, A_ub=constraints, b_ub=np.concatenate([b,-b]),
+                     bounds=[(None,None)]*NCOEF+[(0,None)], method=solver, options=options)
     base = {
         "schema":"mollu/batch-193/weighted-depth-five/v1","checkpoint_sha256":CHECKPOINT,
         "source_sha256":digest(BASE),"archive_sha256":{n:digest(p) for n,p in FILES.items()},
         "versions":{"python":platform.python_version(),"numpy":np.__version__,"scipy":scipy.__version__},
         "pairs":len(ids),"tested_feature_equations":nrows,"reserved_pairs":len(holdout[0]),"radii":radii,
-        "solver":{"status":int(lp.status),"message":lp.message},"cost":model_cost(),
+        "basis_words":basis_words,
+        "solver":{"method":solver,"options":options,"status":int(lp.status),"message":lp.message},"cost":model_cost(),
     }
     if not lp.success:
         base["decision"]="solver_unavailable"
@@ -230,14 +253,17 @@ def generate(checkpoint):
     support = [{**record(k),"lambda_binary64":float(lam[k]).hex()} for k in range(nrows) if lam[k]!=0]
     _,_,p = qr(mat.T,pivoting=True,mode="economic")
     pivots = [record(int(k)) for k in p[:NCOEF]]
-    approx = np.linalg.inv(mat[p[:NCOEF],:])
+    try:
+        approx = np.linalg.inv(mat[p[:NCOEF],:])
+    except np.linalg.LinAlgError:
+        approx = np.zeros((NCOEF,NCOEF))
     inverse = [[round(float(value)*(1<<PREC_INV)) for value in row] for row in approx]
-    exact = exact_dual(support,pivots,inverse,radii)
+    exact = exact_dual(support,pivots,inverse,radii,basis_words)
     base.update(solver_objective=float(lp.fun),support=support,pivots=pivots,inverse_q32=inverse,certified=exact,
                 decision="reject" if exact["rejected"] else "unresolved")
     if not exact["rejected"]:
         ids,g,u,v,out = holdout
-        predicted = np.stack([chebval(g[h]/(radii[h]<<40),np.ravel(np.column_stack((np.zeros(16),lp.x[16*h:16*h+16]))))
+        predicted = np.stack([chebval(g[h]/basis_words[h],np.ravel(np.column_stack((np.zeros(16),lp.x[16*h:16*h+16]))))
                               for h in range(8)])
         projection=((u+v)/16384 + predicted[...,None]*(u-v)/8192).sum(axis=0)
         error=np.abs(projection-out)
@@ -252,12 +278,17 @@ def verify(path,checkpoint=None):
     require(data["schema"]=="mollu/batch-193/weighted-depth-five/v1" and data["checkpoint_sha256"]==CHECKPOINT and
             data["source_sha256"]==digest(BASE) and data["archive_sha256"]=={n:digest(p) for n,p in FILES.items()},"receipt integrity")
     require(data["cost"]==model_cost(),"changed paid comparison")
-    require("certified" in data and data["certified"]==exact_dual(data["support"],data["pivots"],data["inverse_q32"],data["radii"]),
+    require(data["radii"]==read(FILES["B089"])["selected_ckks"]["radii"],"changed public normalization")
+    require("certified" in data and data["certified"]==exact_dual(data["support"],data["pivots"],data["inverse_q32"],
+                                                               data["radii"],data["basis_words"]),
             "exact certificate replay")
     if checkpoint is not None:
+        require(digest(checkpoint)==CHECKPOINT,"wrong checkpoint")
         radii,_,mat,_,record,_=equation_pool(checkpoint)
         equations={(*r["tokens"],r["feature"]):r for r in (record(i) for i in range(len(mat)))}
-        require(radii==data["radii"],"head normalization")
+        basis,_ = dilated_basis(list(equations.values()))
+        require(radii==data["radii"] and basis==data["basis_words"] and len(equations)==data["tested_feature_equations"],
+                "selected equations or their normalization changed")
         for row in data["support"]+data["pivots"]:
             base=equations[(*row["tokens"],row["feature"])]
             for key,value in base.items():
@@ -275,11 +306,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--checkpoint",type=Path)
     p.add_argument("--verify",type=Path)
+    p.add_argument("--solver-log",action="store_true",help="include native HiGHS diagnostics before the JSON receipt")
     args=p.parse_args()
     if args.verify:
         print(pack(verify(args.verify,args.checkpoint)),end="")
     elif args.checkpoint:
-        print(pack(generate(args.checkpoint)),end="")
+        print(pack(generate(args.checkpoint,args.solver_log)),end="")
     else:
         p.error("provide a checkpoint or frozen receipt")
 

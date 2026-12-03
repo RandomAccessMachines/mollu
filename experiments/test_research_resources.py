@@ -79,23 +79,48 @@ class ResearchResourcesTests(unittest.TestCase):
 
     def test_existing_observer_can_consume_a_coordinated_window(self):
         receipt = self.path / "reservation.json"
+        acknowledged_end = time.time_ns() + 60_000_000_000
         response = subprocess.run(self.launch("--exclusive", "--observer-reservation", str(receipt), "--window-seconds", "10",
-                                              "--coordination-evidence", "fixture acknowledgment", "--", sys.executable, "-c",
+                                              "--coordination-evidence", "fixture acknowledgment",
+                                              "--coordination-end-wall-ns", str(acknowledged_end), "--", sys.executable, "-c",
                                               "import os; print(os.environ['MOLLU_RESEARCH_RESERVATION'])"),
                                   capture_output=True, text=True, check=True, timeout=15)
         self.assertEqual(response.stdout.strip(), str(receipt.resolve()))
         record = json.loads(receipt.read_text())
         start = record["start_wall_ns"]
+        self.assertEqual(record["coordination_end_wall_ns"], acknowledged_end)
         validate_reservation(record, {"name": self.status()["host"]}, start, start + 1)
+        record["end_wall_ns"] = acknowledged_end + 1
+        with self.assertRaisesRegex(ValueError, "exceeds the acknowledged hold"):
+            validate_reservation(record, {"name": self.status()["host"]}, start, start + 1)
         self.assertEqual(self.status()["active"], [])
+
+    def test_admission_cannot_renew_a_peer_hold(self):
+        receipt = self.path / "reservation.json"
+        for remaining in (None, -1, 2):
+            with self.subTest(remaining=remaining):
+                hold = [] if remaining is None else [
+                    "--coordination-end-wall-ns", str(time.time_ns() + remaining * 1_000_000_000)]
+                response = subprocess.run(self.launch(
+                    "--exclusive", "--observer-reservation", str(receipt), "--window-seconds", "10",
+                    "--coordination-evidence", "fixture acknowledgment", *hold,
+                    "--", sys.executable, "-c", "print('started')"),
+                    capture_output=True, text=True, check=False, timeout=15)
+                self.assertEqual(response.returncode, 2)
+                self.assertIn("acknowledged hold" if hold else "--coordination-end-wall-ns", response.stderr)
+                self.assertEqual(response.stdout, "")
+                self.assertFalse(receipt.exists())
+                self.assertEqual(self.status()["active"], [])
 
     def test_running_command_failure_leaves_existing_observer_receipt_intact(self):
         receipt = self.path / "reservation.json"
         receipt.write_text("original")
         response = subprocess.run(self.launch("--exclusive", "--observer-reservation", str(receipt), "--window-seconds", "10",
-                                              "--coordination-evidence", "fixture acknowledgment", "--", "true"),
+                                              "--coordination-evidence", "fixture acknowledgment",
+                                              "--coordination-end-wall-ns", str(time.time_ns() + 60_000_000_000), "--", "true"),
                                   capture_output=True, check=False, timeout=15)
         self.assertEqual(response.returncode, 2)
+        self.assertIn(b"File exists", response.stderr)
         self.assertEqual(receipt.read_text(), "original")
         self.assertEqual(self.status()["active"], [])
 

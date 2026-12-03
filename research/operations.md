@@ -54,7 +54,10 @@ Assign a bounded check with one owner and a separate reviewer before
 substantial work. Link the handoff from the active agenda row so
 another role can take over from evidence and source rather than
 terminal history. Once the evidence is ready, send the exact artifact
-and next gate directly to the affected role. A refutation can move an
+and next gate directly to the affected role. The receiving role
+acknowledges the boundary and records a disposition, including any
+mismatch that changes the sender's next experiment. Keep this exchange
+in the same handoff. A refutation can move an
 assignment straight from evidence to a reviewed rejection and open a
 different question in parallel. Review the landed source and its
 receipts before marking a result integrated. Keep branch ownership in
@@ -96,10 +99,13 @@ python3 tools/research_resources.py run --owner optimization --kind build \
 Use `--exclusive` for a performance window. Verify no external
 heavy job is expected, agree the exact interval with the Prune lead
 and other affected workers, and use the existing execution observer
-where supported. Its receipt can be created by the allocator with
-`--observer-reservation`, `--window-seconds` and the explicit
-`--coordination-evidence`. The launched command receives
-`MOLLU_RESEARCH_RESERVATION` for `observe_cpu_window.py run`.
+where supported. Supply `--observer-reservation`, `--window-seconds`,
+`--coordination-evidence`, and `--coordination-end-wall-ns` with the
+acknowledged hold end in host Unix nanoseconds. Queueing consumes part
+of that hold. The allocator refuses to launch if the requested interval
+will no longer fit. Request a new acknowledgment before another attempt.
+The launched command receives `MOLLU_RESEARCH_RESERVATION` for
+`observe_cpu_window.py run`.
 Avoid nesting leases inside a reserved command. Correctness
 pilots can run concurrently when admission permits. Their timing
 stays diagnostic, as does any unsupported measurement without a

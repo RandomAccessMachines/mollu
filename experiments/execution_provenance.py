@@ -118,6 +118,9 @@ def validate_reservation(reservation, host, start_wall_ns, end_wall_ns):
             and COVERED_WORK <= set(reservation["covered_work"]), "reservation scope is incomplete")
     start, end = reservation["start_wall_ns"], reservation["end_wall_ns"]
     require(positive_int(start) and positive_int(end) and start < end, "invalid reservation interval")
+    if "coordination_end_wall_ns" in reservation:
+        hold_end = reservation["coordination_end_wall_ns"]
+        require(positive_int(hold_end) and end <= hold_end, "reservation exceeds the acknowledged hold")
     require(start <= start_wall_ns <= end_wall_ns <= end, "reservation does not cover the execution interval")
 
 

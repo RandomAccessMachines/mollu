@@ -111,15 +111,22 @@ def admission_reason(request, active, capacity, disk_path):
 def finishable_window(args, request, environment):
     if args.observer_reservation is None:
         return
-    if not args.exclusive or not args.window_seconds or not args.coordination_evidence:
-        raise ValueError("an observer reservation needs --exclusive, --window-seconds and --coordination-evidence")
+    if (not args.exclusive or not args.window_seconds or not args.coordination_evidence
+            or not args.coordination_end_wall_ns):
+        raise ValueError("an observer reservation needs --exclusive, --window-seconds, "
+                         "--coordination-evidence and --coordination-end-wall-ns")
+    start = request["started_wall_ns"]
+    end = start + args.window_seconds * 1_000_000_000
+    if end > args.coordination_end_wall_ns or end <= time.time_ns():
+        raise ValueError("requested observer interval exceeds the remaining acknowledged hold")
     # Reuse the existing bound-observer input. The coordinator must attest
     # actual agreement with peers outside the cooperative lease ledger.
     reservation = {
         "schema": "mollu-cpu-reservation/v1", "reservation_id": request["reservation_id"], "host": HOST,
         "coordinator": args.owner, "evidence": args.coordination_evidence,
-        "start_wall_ns": request["started_wall_ns"],
-        "end_wall_ns": request["started_wall_ns"] + args.window_seconds * 1_000_000_000,
+        "start_wall_ns": start,
+        "end_wall_ns": end,
+        "coordination_end_wall_ns": args.coordination_end_wall_ns,
         "covered_work": ["mollu", "prune", "builds", "calibration", "estimation", "verification"],
     }
     path = args.observer_reservation.resolve()
@@ -207,6 +214,8 @@ def main():
     launch.add_argument("--wait-seconds", type=nonnegative, default=0)
     launch.add_argument("--observer-reservation", type=Path)
     launch.add_argument("--coordination-evidence")
+    launch.add_argument("--coordination-end-wall-ns", type=positive,
+                        help="acknowledged absolute hold expiry in host Unix nanoseconds")
     launch.add_argument("--window-seconds", type=positive)
     launch.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()

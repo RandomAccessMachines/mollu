@@ -24,15 +24,17 @@ sibling checkout and a public reference.
 ## Shared application contract
 
 For a two-token Stories260K comparison, begin at the projected
-encrypted Q/K/V and pre-attention skip. Prune's second token uses
-512 logical slots with history rows half a period apart and
-four K/V heads expanded to eight query heads by the model's
-GQA map. Its public model driver constructs Q/K projections at their
+encrypted Q/K/V and pre-attention skip. At the pinned Prune revision,
+the default separate-row path exposes `attention_mixed`. The explicit
+`-paired-attention` path exposes `attention_paired` at position one
+and uses 512 logical slots with history rows half a period apart.
+Four K/V heads expand to eight query heads by the model's GQA map.
+The public model driver constructs Q/K projections at their
 trained rotary positions with the required query normalization.
 Mollu's B177 fixture uses 32 independent token pairs at N=32,768
 with independent issue levels for the compared constructions.
-Match the public tensors and model arithmetic first. The Prune
-`attention_mixed` state precedes W_O. Compare after W_O, skip,
+Match the public tensors and model arithmetic first. Both Prune
+states precede W_O. Compare after W_O, skip,
 MLP RMS, projection and SwiGLU. Include W_O, mask uncontracted
 head lanes before a consumer reads them, and charge any layout,
 level, or scale changes. Encrypt separately for each representation

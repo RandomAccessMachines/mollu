@@ -10,4 +10,4 @@ The B210 comparison ends at the actual encrypted trained first-block
 release for 32 independent two-token pairs. The odd-field design still
 needs a protected continuation. Joint security, uniform precision and
 throughput through subsequent model layers remain open.
-[Continuation](../continuation.md)
+[Continuation](../continuation.md) · [Verification](../reviews/batches-210-213-verification.md)

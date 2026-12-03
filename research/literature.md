@@ -1139,3 +1139,36 @@ costs for the exact conflicting head.
 [LUTune, §3.2](https://opencryptology.org/2026/3037) ·
 [Descent-PBS, §§3–4](https://opencryptology.org/2026/2616) ·
 [B232](batches/232-full-head-holdout.md)
+
+## Batches 234–241 · Protected weighted return and a complete keyless classifier
+
+The protected donor reuses the B233 qPR selector update and
+combines it with the B228 normalized constant extraction. A
+different signed carry is observed for each donor order. Both
+give the intended weighted residues under the single checked
+head and shared receiver bank. BatchBoot's algorithm starts
+from antiperiodic module extraction and encrypted support gaps.
+B235 checks that exact extraction on B166 and prices a direct
+independent-row implementation before a B221 odd-field return.
+The scoped key and arithmetic rejection leaves other protected
+selection algorithms open.
+[BatchBoot §4.2 and Appendix C](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
+[B234](batches/234-weighted-block-donor.md) · [B235](batches/235-sparse-batch-ingress.md)
+
+Brakerski, Gentry and Vaikuntanathan use modulus switching to
+control noise in leveled FHE. In the B240 classifier the first
+drop changes the error presented to the second trained square.
+B241 measures the combination with a narrow request chain and a
+terminal same-key module reply. These are established operations.
+The work assigns concrete full-transaction costs to the output
+contract, including the wider late-drop wrap counterexample.
+HERMES supplies a related module decomposition, with independent
+encrypted computation and a different key and return contract.
+The conjugate-invariant CKKS packing control uses a real
+subring and a direct disjoint-coset projection. Its first native
+qualification and subsequent extrema failure constrain the
+sampled profile.
+[Leveled BGV, modulus switching](https://eprint.iacr.org/2011/277.pdf) ·
+[HERMES, module geometry](https://opencryptology.org/2023/1244) ·
+[Conjugate-invariant CKKS](https://eprint.iacr.org/2018/952) ·
+[Decisions](decisions/batches-234-241.md)

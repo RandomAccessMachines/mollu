@@ -407,6 +407,20 @@ python3 -m experiments.block_selector_fusion --verify
 python3 -m experiments.retained_pitch_donor --verify
 python3 -m experiments.replay_b232_holdout_witnesses
 python3 -m experiments.replay_b233_block_rotor --verify
+python3 -m experiments.replay_b234_weighted_block_donor --verify
+if [[ -n "${MOLLU_BATCHBOOT_ARCHIVE:-}" ]]; then
+  python3 -m experiments.sparse_batch_ingress --batchboot "$MOLLU_BATCHBOOT_ARCHIVE" --verify
+else
+  printf '%s\n' 'B235 external BatchBoot archive replay skipped. Set MOLLU_BATCHBOOT_ARCHIVE to the pinned archive.'
+fi
+python3 -m experiments.replay_b236_packed_reply > .check/batch-236-replay.json
+python3 -m experiments.replay_b237_bgv_packed_phase --verify
+python3 -m experiments.replay_b238_ci_quarter_reply --verify
+python3 -m experiments.replay_b239_classifier_transaction \
+  benchmarks/batch-239-classifier-transaction/3b082775-f4e2-460a-8aab-8d1dc082ae7e --verify-summary
+python3 -m experiments.replay_b240_bgv_early_drop --verify --require-admission
+python3 -m experiments.replay_b239_classifier_transaction \
+  benchmarks/batch-241-early-bgv-transaction/68ff6813-6a74-4f11-a83c-c1d999a17e5d --verify-summary
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

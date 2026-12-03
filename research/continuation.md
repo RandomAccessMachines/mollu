@@ -1,19 +1,47 @@
-# Resume Mollu after Batch 233
+# Resume Mollu after Batch 241
 
-**Next discovery gate.** Continue the actual sequential and
-fused B233 charts through the B228 weighted receiver on one
-fresh paired block. Keep the same input and realized qPR donor
-rows within the block. Issue the signed H32 carry bank, nine
-Trace keys and F13 value once and reuse the native material
-in both arms. Each arm computes its own carry from its actual
-P-limb, applies its own centered quotient, calls one fused
-Trace and consumes the same value's q limb. Keep the prepared
-canonical control and check all 64 active and 448 padded
-residues before and after relin. Preserve any guard or phase
-failure in its own receipt without replacing the draw.
-The weighted contract decides whether the new donor order
-deserves timed work. [B233 probe](batches/233-native-block-rotor.md) ·
-[B228 receiver](batches/228-fused-constant-projection.md)
+**Next experiment.** Separate immutable public parameter, model,
+layout and wire-plan construction from fresh client setup in both
+the early BGV and standard CKKS classifiers. Freeze one prospectively
+paired run measuring fresh client key issue, client encryptor and
+decryptor setup, then the first complete 512-query transaction on
+the already prepared public plan. Preserve separate per-context
+scratch, the admitted two-object replies and unchanged gates. The
+outcome decides whether higher BGV setup is an avoidable plan cost
+or a per-client penalty. B241's prepared result is eligible. Its
+setup-plus-two secondary median is 1.007881 and only four blocks
+favor early BGV. Do not replace this with a projected break-even
+claim for fresh sessions. [B241](batches/241-early-bgv-transaction.md)
+
+**Admitted classifier alternative.** Each arm passes 36 encrypted
+batches. B240's early BGV profile sends 6,809,664 B per request and
+reply together, 434,176 B lower than packed standard CKKS. Its eligible
+paired ratio is 0.873011 and all twelve draws are faster than standard.
+The late BGV control keeps the best CPU time at higher wire. This
+workload leaves security matching, uniform error and Transformer
+extension open. [Decision](decisions/batches-234-241.md)
+
+**Preserved classifier negatives.** B237 isolates new modular wraps
+when packing four or eight late-drop BGV columns. Both tested pairs
+of active rows pass at width two across one key, a larger wire than
+packed standard. B238's three-reply CI passes its first eight cohorts
+and misses the existing 0.25 gate on three B239 extrema warmups.
+B240's two-prime early BGV variant fails the original decode even
+before packing. [B237](batches/237-bgv-packed-phase.md) ·
+[B239](batches/239-classifier-transaction.md) ·
+[B240](batches/240-bgv-early-drop.md)
+
+**Protected donor closed at one head.** B234 threads both B233
+chart orders through their own realized carries and one shared
+signed H32 receiver bank and ciphertext value. The probe passes
+all 64 active and 448 padded residues before and after relin.
+Its 71,738,256 B bank exceeds the full B168 64,493,158 B control.
+The direct B235 sparse selector needs at least 176,160,768 B in
+the charged stock geometry. Fund no timing at those shapes. A
+different sparse selection still requires an exact two-lane
+distinct-mask ingress and an explicit odd-field return.
+[B234](batches/234-weighted-block-donor.md) ·
+[B235](batches/235-sparse-batch-ingress.md)
 
 **Qualified native donor.** At address 5,776 B233 shares
 all 687 public mask words and one actual selector bank.
@@ -55,8 +83,10 @@ different basis-conversion algorithm has its own obligation.
 
 The B168 key and CPU budgets still require a different
 independent-address producer beyond those component changes.
-Retain sparse extraction before per-head decomposition as
-a possible route, with a charged return, layout and encrypted
+Retain the exact sparse extraction before per-head decomposition.
+The B235 direct protected geometry exceeds the bank budget, and
+the smaller common-bank model exceeds the arithmetic budget.
+An alternative still needs a charged return, layout and encrypted
 skip. [BatchBoot, §4.2](https://www.usenix.org/system/files/conference/usenixsecurity26/sec26_prepub_li-zhihao.pdf) ·
 [B168 paid control](batches/168-shared-weighted.md)
 

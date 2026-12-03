@@ -5577,7 +5577,33 @@
       "status": {"standard_packed": "Qualified on sampled native campaign", "BGV_wide_pack": "Rejected on unchanged late-drop profile", "CI_quarter_pack": "Rejected on larger sample", "security": "Open", "latency": "Diagnostic"},
       "outcome": {"class": "D", "scope": "Stronger standard CKKS wire control and scoped native precision diagnoses for a complete trained classifier."},
       "decision": "Use packed standard CKKS for complete classifier comparisons. Preserve B237's exact wrap witness and do not retry B239's rejected CI configuration.",
-      "next": "Reduce phase growth before the second trained square and price a smaller BGV chain with the same eight-column reply contract."
+      "next": "Use the packed standard arm as the B240–241 baseline. Resume direct real packing only with a new deterministic or experimentally discriminating accuracy argument."
+    },
+    {
+      "id": "FHE-151",
+      "title": "Early BGV modulus drop for a packed trained classifier",
+      "origin": "B237 isolates terminal wrap at unchanged Q. B240 moves one drop before the second weighted square and qualifies a narrower total Q with a safe sampled wide pack. B241 measures the actual transaction.",
+      "prior_art": ["Brakerski–Gentry–Vaikuntanathan modulus switching", "Same-key module packing", "B049 keyless degree-four classifier and tight transport"],
+      "novelty": "The modulus switch and module packing are established. The contribution is the closed fit between the trained graph, modulus placement and boundary representation, with a measured workload tradeoff against the packed CKKS incumbent.",
+      "hypothesis": "A smaller BGV chain with an early degree-two drop can support the exact eight-column reply and beat packed standard CKKS's complete prepared speed and wire.",
+      "construction": "Use Q=(1125899906826241,33538049,33292289) at N4096 and field 147457. Drop one 25-bit limb before the second square and the other after combining its results. Use the owner's unchanged dense secret and combine the ten degree-four output ciphertexts into two reply objects with disjoint coefficient cosets.",
+      "specification": "research/batches/241-early-bgv-transaction-spec.md",
+      "manuscript": "research/batches/241-early-bgv-transaction.md",
+      "formal": ["Mollu/KeylessColumns.lean", "Mollu/BGVDecode.lean"],
+      "theorems": ["Mollu.KeylessColumns.normalized_lower_phase", "Mollu.BGVDecode.centered_decode_exact_iff"],
+      "assumptions": ["ALG-104", "ALG-105"],
+      "expected_correctness": "Zero wrong scores or selected packed wraps on all four fresh B240 holdout batches. All 36 B241 encrypted candidate batches pass exactly. The two-prime early control fails at its ordinary release before packing.",
+      "complexity": "In the eligible B241 experiment, prepared end-to-end paired wall ratio 0.873011 across 12 independent blocks, with every block favorable against packed standard CKKS. The earlier BGV remains faster when wire is secondary. The candidate has higher setup cost.",
+      "memory": "6,809,664 actual complete tight bytes, 434,176 below the packed standard control. Median transaction allocation volume is 39,893,072 B. Evaluation-key material is absent and process residency is open.",
+      "weaknesses": ["Setup plus two transactions has a paired median ratio of 1.007881. The prepared result does not settle short-lived clients.", "Sampled precision, exact phase correspondence and performance cover a trained classifier. A practical Transformer claim needs a stronger integrated model boundary and cryptographic evaluation."],
+      "counterexamples": ["benchmarks/batch-240-bgv-early-drop-explore.json"],
+      "implementation": ["experiments/quantized/two_stage_b240_early_drop_test.go", "experiments/quantized/two_stage_transaction_test.go", "experiments/replay_b240_bgv_early_drop.py", "experiments/replay_b239_classifier_transaction.py"],
+      "benchmarks": ["benchmarks/batch-240-bgv-early-drop-holdout.json", "benchmarks/batch-241-early-bgv-transaction/68ff6813-6a74-4f11-a83c-c1d999a17e5d/campaign.json", "benchmarks/batch-241-early-bgv-transaction/68ff6813-6a74-4f11-a83c-c1d999a17e5d/summary.json"],
+      "review": "research/reviews/batch-241-independent.md",
+      "status": {"phase": "Conditional Lean and exact sampled correspondence", "prepared_performance": "Eligible workload improvement against packed standard CKKS", "cold_setup": "Open for reusable public plans", "uniform_precision": "Open", "security": "Unmatched"},
+      "outcome": {"class": "D", "scope": "Verified and measured workload-specific BGV algorithm using established primitives."},
+      "decision": "Keep early packed BGV as an experimental prepared classifier path. Keep late BGV for the lower CPU latency boundary and packed standard CKKS as the strongest packed approximation control.",
+      "next": "Sharing identical public plans across fresh keys in both schemes, measure the complete first prepared-plan session including per-client issuance and the first encrypted request and release."
     }
   ],
   "batches": [
@@ -5819,6 +5845,8 @@
     "236",
     "237",
     "238",
-    "239"
+    "239",
+    "240",
+    "241"
   ]
 }

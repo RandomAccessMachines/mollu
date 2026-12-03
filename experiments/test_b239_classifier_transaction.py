@@ -8,6 +8,8 @@ from experiments.execution_provenance import configuration, inspect_execution, s
 
 BUNDLE = (Path(__file__).resolve().parents[1] / "benchmarks" / "batch-239-classifier-transaction"
           / "3b082775-f4e2-460a-8aab-8d1dc082ae7e")
+EARLY_BUNDLE = (BUNDLE.parents[1] / "batch-241-early-bgv-transaction"
+                / "68ff6813-6a74-4f11-a83c-c1d999a17e5d")
 
 
 class ClassifierTransactionTests(unittest.TestCase):
@@ -53,6 +55,21 @@ class ClassifierTransactionTests(unittest.TestCase):
         ):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, reason):
                 self.validate(mutate(field, value))
+
+    def test_early_profile_requires_its_actual_prime_basis_and_wire(self):
+        path = EARLY_BUNDLE / "campaign.json"
+        campaign = strict_json(path.read_bytes())
+        provenance = inspect_execution(EARLY_BUNDLE / "observer.json", path)
+        self.assertEqual(provenance["eligibility"]["timing_eligibility"], "eligible")
+        result = replay.summarize(campaign, provenance)["contrasts"]["C/B"]
+        self.assertTrue(result["joint_target"])
+        self.assertEqual(result["wire_delta_bytes"], -434176)
+        c = campaign["blocks"][0]["arms"][2]
+        c["q"][1] += 2
+        stamps = campaign["execution"]
+        with self.assertRaisesRegex(ValueError, "incompatible classifier exposure"):
+            replay.validate_report(campaign, configuration(replay.EARLY_BGV),
+                                   stamps["started_wall_ns"], stamps["ended_wall_ns"])
 
 
 if __name__ == "__main__":

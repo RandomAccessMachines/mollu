@@ -1,5 +1,14 @@
 # Next bounded research batches
 
+The early-drop packed BGV path beats packed standard CKKS on the
+complete prepared two-stage classifier. The eligible paired median
+is 12.70% lower with 5.99% fewer frame bytes and exact released
+integer scores. The short-session result changes when setup is
+charged. Use the established CKKS and two BGV deployments as
+the reference set. The next test measures per-client initialization
+and the first encrypted transaction with the same prepared public
+plan policy in both schemes. [Batch 241](batches/241-early-bgv-transaction.md)
+
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
 lifts and the joint score basis, BGV uses one prime under the
@@ -13,15 +22,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | B233 qualifies the fused one-hot donor through its actual protected chart. Test both donor orders through the same B228 receiver bank and encrypted value. Keep the broader signed period and CRT lane rejections. |
-| Optimization | Retain B210's smaller scalar P8 deployment and the closed timing decision. B215 passes the trained successor bit for bit with three fewer relinearized products. Compare shared square with the same scalar deployment if a separately reserved schedule-only campaign is warranted. |
-| Verification | Preserve B223 and B226 wrapped products and the separate B226 guard rejection. B228 qualifies one head and B233 qualifies the donor chart on a separate draw. Verify the actual carry errors and downstream residues before upgrading the fused donor's claim. |
+| Discovery | B234 qualifies both protected donor orders through one encrypted weighted head at the same bank. B235 rejects the direct full-degree protected sparse port at the B168 cap. Fund a new protected selector only after an exact two-lane distinct-mask preflight with explicit odd-field return and a charged bank. |
+| Optimization | B241 separates the smaller early BGV path from the faster late BGV deployment. Keep packed standard CKKS as its matched-output control. Measure the effect of public-plan reuse on the first request. Retain B210's scalar P8 deployment and its timing decision. |
+| Verification | Preserve B237's exact wrap witnesses and B239's real-CKKS extrema failures. Check the actual primitive assumptions behind B240's coefficient headroom and the associated fresh-key precision risk. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions](decisions/batches-230-232.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
+[Current decisions](decisions/batches-234-241.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

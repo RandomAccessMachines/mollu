@@ -154,7 +154,25 @@ def summarize(report, provenance):
             "wire_delta_bytes": wire_delta, "speed_target": speed_target if eligible else None,
             "joint_target": speed_target and wire_delta < 0 if eligible else None, "blocks": rows,
         }
-    return {"provenance": provenance, "profiles": profiles, "contrasts": contrasts}
+    summary = {"provenance": provenance, "profiles": profiles, "contrasts": contrasts}
+    if mode == EARLY_BGV:
+        cold_ratios, cold_deltas, break_even = [], [], []
+        for pair in arms_by_block:
+            baseline, early = pair["B"], pair["C"]
+            baseline_time = sum(s["complete_ns"] for s in baseline["samples"])
+            early_time = sum(s["complete_ns"] for s in early["samples"])
+            extra_setup = early["setup_ns"] - baseline["setup_ns"]
+            saving = baseline_time - early_time
+            cold_ratios.append((early_time + early["setup_ns"]) / (baseline_time + baseline["setup_ns"]))
+            cold_deltas.append(extra_setup - saving)
+            break_even.append(max(1, (2 * extra_setup) // saving + 1) if saving > 0 else None)
+        summary["exploratory_setup_account"] = {
+            "C_over_B_setup_plus_two_ratios": distribution(cold_ratios),
+            "C_minus_B_setup_plus_two_median_ns": median(cold_deltas),
+            "key_blocks_C_faster_with_setup_plus_two": sum(x < 1 for x in cold_ratios),
+            "minimum_reuse_uniform_at_observed_per_packet_rate_by_block": break_even,
+        }
+    return summary
 
 
 def main():

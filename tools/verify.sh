@@ -319,6 +319,10 @@ python3 -m experiments.replay_character_layout --round-free > .check/batch-153-r
 diff -u benchmarks/batch-153-round-free-character-replay.json .check/batch-153-round-free-character-replay.json
 python3 -m experiments.replay_projection_ingress > .check/batches-154-157-projection-ingress-replay.json
 diff -u benchmarks/batches-154-157-projection-ingress-replay.json .check/batches-154-157-projection-ingress-replay.json
+python3 -m experiments.stories_direct_gain_envelope --verify
+python3 -m experiments.stories_small_gain_envelope --verify
+python3 -m experiments.replay_aligned_gain > .check/batches-158-163-aligned-gain-replay.json
+diff -u benchmarks/batches-158-163-aligned-gain-replay.json .check/batches-158-163-aligned-gain-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

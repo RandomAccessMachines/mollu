@@ -62,3 +62,4 @@ import Mollu.NibbleSelection
 import Mollu.RawSelectorDepth
 import Mollu.CharacterContraction
 import Mollu.ProjectionIngress
+import Mollu.AlignedTorus

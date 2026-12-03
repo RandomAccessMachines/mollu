@@ -16,6 +16,21 @@ The [bridge and decomposition review](literature/bridge-and-decomposition.md) tr
 
 The projection-to-attention CKKS control uses the established SIMD dot and complex real-pair arithmetic. The centered split weighs fewer gap bits against one extra encrypted rotation. Prime-power digit removal operates in a different plaintext algebra from the odd split field in this comparison. Functional bootstrapping offers a distinct return mechanism and must price the payload, protected input range and conversion into a periodic coefficient image. [Packed matrix operations](https://eprint.iacr.org/2018/1041) · [DuetFHE §II-B](https://arxiv.org/html/2611.29350v1#S2.SS2) · [Prime-power digit extraction](https://eprint.iacr.org/2022/1363) · [Functional bootstrapping](https://eprint.iacr.org/2021/1135) · [Sparse polynomial functional bootstrapping](https://eprint.iacr.org/2024/1376) · [Mollu decision](decisions/batches-154-157.md)
 
+CHIMERA supplies the scheme-switching precedent for a torus phase.
+Lee–Yoon extended TFHE supplies the larger scalar accumulator.
+Mollu's scalar trial uses the realized coefficient phase and loses
+accuracy and time at that boundary. Geelen's exact transforms
+cover the related coefficient and slot representation question.
+The fused three-way trace is an application-specific ingress
+schedule. Test a single protected packed phasor against general
+functional CKKS bootstrapping and its Fourier-extension variant.
+[CHIMERA](https://doi.org/10.1515/jmc-2019-0026) ·
+[Extended TFHE](https://eprint.iacr.org/2023/402) ·
+[Exact transforms](https://eprint.iacr.org/2024/153) ·
+[Functional CKKS](https://eprint.iacr.org/2024/1623) ·
+[Fourier extension](https://eprint.iacr.org/2026/367) ·
+[B158–163 decision](decisions/batches-158-163.md)
+
 FPTQuant gives the directly overlapping pre-RoPE query/key and value/output transforms for quantization. The Prune FHE fixture applies the same compatibility question to encrypted arithmetic. Real-slot and mixed-radix work provide representation baselines for future matched experiments. [FPTQuant](https://proceedings.mlr.press/v306/van-breugel26a.html) · [Native CI refresh](https://eprint.iacr.org/2026/2618) · [CI-GL](https://eprint.iacr.org/2026/2887) · [Mixed-radix bootstrapping](https://opencryptology.org/2026/853)
 
 ## Scheme baselines

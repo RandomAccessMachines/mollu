@@ -1,0 +1,91 @@
+import Mollu.ProgressionPacking
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Real.Basic
+import Mathlib.RingTheory.Coprime.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+namespace Mollu.AlignedTorus
+
+open scoped BigOperators
+
+private theorem scaleLift (q t k r m e u d : ℤ)
+    (alignment : q = k * t + r) (lift : t * u = m + t * e + q * d) :
+    (-r) * u = k * m - r * e + q * (k * d - u + e) := by
+  calc
+    (-r) * u = k * (t * u) - q * u := by rw [alignment]; ring
+    _ = k * m - r * e + q * (k * d - u + e) := by rw [lift, alignment]; ring
+
+/-- Multiplying the physical phase by the negative remainder aligns its message. -/
+theorem coefficient_alignment (q t k r m e u d : ℤ)
+    (alignment : q = k * t + r) (lift : t * u = m + t * e + q * d) :
+    t * ((-r) * u) - q * m ≡ -r * (t * e + m) [ZMOD q * t] := by
+  apply Int.modEq_iff_dvd.mpr
+  refine ⟨-(k * d - u + e), ?_⟩
+  rw [scaleLift q t k r m e u d alignment lift, alignment]
+  ring
+
+/-- Remove an integer turn before comparing the aligned phase with the ideal value. -/
+theorem coefficient_torus_displacement (q t k r m e u d : ℤ) (E M : ℝ)
+    (hq : 0 < q) (ht : 0 < t) (alignment : q = k * t + r)
+    (lift : t * u = m + t * e + q * d) (noise : |(e : ℝ)| ≤ E) (signal : |(m : ℝ)| ≤ M) :
+    (-(r : ℝ) * u) / q - (m : ℝ) / t - (k * d - u + e : ℤ) =
+      -(r : ℝ) * ((e : ℝ) + (m : ℝ) / t) / q ∧
+    |(-(r : ℝ) * u) / q - (m : ℝ) / t - (k * d - u + e : ℤ)| ≤
+      |(r : ℝ)| / q * (E + M / t) := by
+  have hq' : 0 < (q : ℝ) := by exact_mod_cast hq
+  have ht' : 0 < (t : ℝ) := by exact_mod_cast ht
+  have lift' : -(r : ℝ) * u = k * (m : ℝ) - r * (e : ℝ) + q * (k * d - u + e : ℤ) := by
+    exact_mod_cast scaleLift q t k r m e u d alignment lift
+  have alignment' : (q : ℝ) = k * (t : ℝ) + r := by exact_mod_cast alignment
+  have exactShift : (-(r : ℝ) * u) / q - (m : ℝ) / t - (k * d - u + e : ℤ) =
+      -(r : ℝ) * ((e : ℝ) + (m : ℝ) / t) / q := by
+    rw [lift']
+    field_simp [ne_of_gt hq', ne_of_gt ht']
+    rw [alignment']
+    ring
+  refine ⟨exactShift, ?_⟩
+  rw [exactShift, abs_div, abs_mul, abs_neg, abs_of_pos hq']
+  have inner : |(e : ℝ) + (m : ℝ) / t| ≤ E + M / t := by
+    refine (abs_add_le _ _).trans (add_le_add noise ?_)
+    rw [abs_div, abs_of_pos ht']
+    exact div_le_div_of_nonneg_right signal ht'.le
+  calc
+    _ ≤ |(r : ℝ)| * (E + M / t) / q :=
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left inner (abs_nonneg (r : ℝ))) hq'.le
+    _ = _ := by ring
+
+/-- The readout coefficient selects exactly the matching terms of one dot. -/
+theorem dot_target_term (depth i j k x y : ℕ) (hx : x < 8) (hy : y < 8)
+    (position :
+      8 * ((ProgressionPacking.ternaryWord depth i : ℤ) + ProgressionPacking.ternaryWord depth j) + x + 7 - y =
+        16 * (ProgressionPacking.ternaryWord depth k : ℤ) + 7) :
+    x = y ∧ ProgressionPacking.ternaryWord depth i = ProgressionPacking.ternaryWord depth k ∧
+      ProgressionPacking.ternaryWord depth j = ProgressionPacking.ternaryWord depth k := by
+  have equal : x = y := by omega
+  have midpoint : ProgressionPacking.ternaryWord depth i + ProgressionPacking.ternaryWord depth j =
+      2 * ProgressionPacking.ternaryWord depth k := by omega
+  exact ⟨equal, ProgressionPacking.midpoint depth i j k midpoint⟩
+
+/-- A remainder divisible by the trace multiplier gives integer phase alignment. -/
+theorem trace_alignment (q t k h r m e u d : ℤ) (coprime : IsCoprime t q)
+    (alignment : q = k * t + h * r) (lift : t * u = h * m + t * e + q * d) :
+    (-r) * u ≡ k * m - r * e [ZMOD q] := by
+  apply Int.modEq_iff_dvd.mpr
+  apply coprime.symm.dvd_of_dvd_mul_left
+  refine ⟨m + r * d, ?_⟩
+  calc
+    t * (k * m - r * e - (-r) * u) = k * t * m - r * t * e + r * (t * u) := by ring
+    _ = q * (m + r * d) := by rw [lift, alignment]; ring
+
+/-- Move weights inside each endomorphism, then share the outer trace branch. -/
+theorem fuse_trace4 {R I : Type*} [Semiring R] [Fintype I] (g h : R →+* R)
+    (x w a b c d : I → R) (ha : ∀ j, a j = w j) (hb : ∀ j, g (b j) = w j)
+    (hc : ∀ j, h (c j) = w j) (hd : ∀ j, h (g (d j)) = w j) :
+    (∑ j, w j * (x j + g (x j) + h (x j) + h (g (x j)))) =
+      (∑ j, a j * x j) + g (∑ j, b j * x j) +
+        h ((∑ j, c j * x j) + g (∑ j, d j * x j)) := by
+  simp only [map_add, map_sum, map_mul, ha, hb, hc, hd, mul_add, Finset.sum_add_distrib, add_assoc]
+
+end Mollu.AlignedTorus

@@ -21,6 +21,27 @@ Mollu.Affine.phase_rightMul_conjugated.{u_1} {R : Type u_1} [Semiring R] (s : R)
 Mollu.AffinePackingRank.independent_columns_require_coordinates.{u_1} {K : Type u_1} [Field K] (n k h : ℕ)
   (map : (Fin k → K) →ₗ[K] Fin h → K) (encoded : Fin n → Fin k → K) (column : Fin n → Fin h → K)
   (factorization : ∀ (i : Fin n), map (encoded i) = column i) (independent : LinearIndependent K column) : n ≤ k
+Mollu.AlignedTorus.coefficient_alignment (q t k r m e u d : ℤ) (alignment : q = k * t + r)
+  (lift : t * u = m + t * e + q * d) : t * (-r * u) - q * m ≡ -r * (t * e + m) [ZMOD q * t]
+Mollu.AlignedTorus.coefficient_torus_displacement (q t k r m e u d : ℤ) (E M : ℝ) (hq : 0 < q) (ht : 0 < t)
+  (alignment : q = k * t + r) (lift : t * u = m + t * e + q * d) (noise : |↑e| ≤ E) (signal : |↑m| ≤ M) :
+  -↑r * ↑u / ↑q - ↑m / ↑t - ↑(k * d - u + e) = -↑r * (↑e + ↑m / ↑t) / ↑q ∧
+    |-↑r * ↑u / ↑q - ↑m / ↑t - ↑(k * d - u + e)| ≤ |↑r| / ↑q * (E + M / ↑t)
+Mollu.AlignedTorus.dot_target_term (depth i j k x y : ℕ) (hx : x < 8) (hy : y < 8)
+  (position :
+    8 * (↑(Mollu.ProgressionPacking.ternaryWord depth i) + ↑(Mollu.ProgressionPacking.ternaryWord depth j)) + ↑x + 7 -
+        ↑y =
+      16 * ↑(Mollu.ProgressionPacking.ternaryWord depth k) + 7) :
+  x = y ∧
+    Mollu.ProgressionPacking.ternaryWord depth i = Mollu.ProgressionPacking.ternaryWord depth k ∧
+      Mollu.ProgressionPacking.ternaryWord depth j = Mollu.ProgressionPacking.ternaryWord depth k
+Mollu.AlignedTorus.fuse_trace4.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semiring R] [Fintype I] (g h : R →+* R)
+  (x w a b c d : I → R) (ha : ∀ (j : I), a j = w j) (hb : ∀ (j : I), g (b j) = w j) (hc : ∀ (j : I), h (c j) = w j)
+  (hd : ∀ (j : I), h (g (d j)) = w j) :
+  ∑ j : I, w j * (x j + g (x j) + h (x j) + h (g (x j))) =
+    ∑ j : I, a j * x j + g (∑ j : I, b j * x j) + h (∑ j : I, c j * x j + g (∑ j : I, d j * x j))
+Mollu.AlignedTorus.trace_alignment (q t k h r m e u d : ℤ) (coprime : IsCoprime t q) (alignment : q = k * t + h * r)
+  (lift : t * u = h * m + t * e + q * d) : -r * u ≡ k * m - r * e [ZMOD q]
 Mollu.BGVDecode.centered_decode_exact_iff (q t m e : ℤ) (coprime : IsCoprime t q) :
   Mollu.MaskReuse.centered q (m + t * e) ≡ m [ZMOD t] ↔ t ∣ Mollu.BGVDecode.wrapQuotient q (m + t * e)
 Mollu.BGVDecode.phase_support_collision (q t e : ℤ) (lower : q < 2 * (t * e)) (upper : 2 * (t * e) < q + t) :

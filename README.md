@@ -26,7 +26,7 @@
 
 In Korean internet culture, **`몰?루`** (*mollu*) is the art of cheerfully shrugging *"I have no idea?"*. Turns out that's the single most honest motto for **Fully Homomorphic Encryption (FHE)** research:
 
-- **M** — **Machine-checked**: every accepted mathematical claim is proved in Lean 4, replayed by the kernel, tracked in an axiom inventory, and optionally cross-checked by a standalone Rust checker.
+- **M** — **Machine-checked**: registered Lean 4 theorems are replayed by the kernel, tracked in an axiom inventory, and independently checked with nanoda when available. Finite calculations and numerical experiments have separate reproducible checks.
 - **O** — **Oblivious**: homomorphic computation operates on encrypted data without ever peeking at the plaintext.
 - **L** — **Lattice**: RLWE/RNS polynomial rings, CKKS bootstrapping & refresh, rotations, switching keys, and matrix contractions.
 - **L** — **Lab**: small, fast, falsifiable research batches—where counterexamples and dead ends are documented just as proudly as wins.
@@ -101,11 +101,20 @@ The 32-query CKKS control now starts from separate encrypted query,
 key and projected value inputs. It passes all sampled features at
 **241.8895 ms** median diagnostic CPU. The exact two-limb BGV producer
 computes the query/key gap in **7.136 ms**. It wins that isolated block
-against narrower F14 and centered-split alternatives. Producing an
-encrypted gain from the exact gap and matching the remaining workload
-are the next comparison boundary.
+against narrower F14 and centered-split alternatives.
 [Encrypted projection control](research/batches/154-encrypted-projection-control.md) ·
 [Paired native gap](research/batches/157-two-limb-gap.md)
+
+Three coefficient dot batches can now share one protected ring
+pair. The fused schedule halves the automorphism count and uses
+**42.97% less paired median diagnostic CPU** for packing, or
+**20.38% less** including the common dot, against the two-step
+trace comparator. Both arms pass their sampled phase gates.
+The scalar lookup failed its output gate and was too expensive.
+Packed nonlinear gain, complete attention cost, and matched
+security remain open.
+[Aligned gain decision](research/decisions/batches-158-163.md) ·
+[Reproduction](research/batches/158-163-reproduction.md)
 
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first

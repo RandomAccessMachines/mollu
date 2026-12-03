@@ -11,18 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test a direct encrypted return of the affine gain into the
-periodic Q1 coefficient image. Start at the actual wide F40
-BGV gap and use the composed CKKS path from separate encrypted
-projections as the complete control. Verify the finite
-near-boundary accuracy before an encrypted return experiment.
-Include the necessary scheme/basis changes and the cost of the
-encrypted value representation. Stop adding split-dot variants
-until a real consumer benefits from the narrower field. Preserve
-B145 as the prepared CPU control and B153 as the prepared wire
-control. A matched model successor, uniform precision and joint
-evaluation-key security remain open.
-[B154 control](batches/154-encrypted-projection-control.md) · [B157 decision](batches/157-two-limb-gap.md) · [Continuation](continuation.md)
+Try a packed periodic phasor directly from the fused aligned
+base limb. The scalar PBS already loses on precision and CPU.
+Measure the actual carries and the cost of getting one masked
+real batch into the periodic function. Compare against the
+composed CKKS path starting from separate encrypted projections.
+Preserve B145 as the prepared CPU control and B153 as the
+prepared wire control. A matched model successor, uniform
+precision and joint evaluation-key security remain open.
+[B154 control](batches/154-encrypted-projection-control.md) ·
+[B158–163 decision](decisions/batches-158-163.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

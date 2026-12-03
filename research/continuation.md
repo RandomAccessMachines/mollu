@@ -1,26 +1,30 @@
-# Resume Mollu after Batch 157
+# Resume Mollu after Batch 163
 
-**Next experiment.** Attempt a protected return of the single
-affine gain `A0+A1H` directly from the exact wide F40 gap into
-the periodic Q1 coefficient representation used by the native
-value contraction. First use the pinned full grid and the signed
-boundary witness to decide whether an approximate interpolation
-with shared endpoints can remove the exact index requirement.
-If it passes, use a priced functional evaluation/return on the
-actual wide gap and a small concrete signed fixture. A lone
-clear model or exact prime-field polynomial gives insufficient
-evidence for this return. The complete-interval exact route
-already has a 43-layer lower bound. The earlier torus bridge
-failed at fields far smaller than the existing F30 field, so
-revalidate any proposed return against its exact output domain.
-Only advance after charging extraction, layout conversion,
-key material, the Q1 gate and the final weighted release.
-The strongest measured common-projection CPU reference is
-241.8895 ms for CKKS, including the paired value tail. The
-native exact-wide dot costs 7.136 ms at Q1→Q0 by itself.
-[Decision](decisions/batches-154-157.md) ·
-[CKKS control](batches/154-encrypted-projection-control.md) ·
-[Wide native dot](batches/157-two-limb-gap.md)
+**Next experiment.** Keep the fused aligned RLWE base limb
+and test one protected coefficient-to-slot conversion followed
+by a periodic sine on its 256 selected coefficients. Start
+with exact centered carry diagnostics after modulus raise.
+The dense ternary secret can permit carry magnitudes in the
+thousands. The accurate modular phase alone gives insufficient
+evidence for a small EvalMod interval. Charge sparse
+encapsulation if needed, including the switch and key exposure.
+The two coefficient halves hold 160 and 96 selected positions.
+The public shifted placement in the independent review can
+combine them before the nonlinear stage after the slot permutation
+is validated. Price the masks, rotation and any extra rescale.
+
+Gate the stage on the actual weighted projected feature budget
+and actual elapsed cost before implementing the whole gain and
+value tail. The composed CKKS control is 241.8895 ms diagnostic
+CPU. A suffix costing 165.16 ms with the measured 14.7945 ms
+fused ingress would leave about 62 ms for the bridge and its
+overheads. This is a planning threshold under the stated
+suffix cost. Price all conversions and the new key bank in any
+eventual deployment comparison. Keep unselected coefficients
+protected and verify the final layout before releasing results.
+[Decision](decisions/batches-158-163.md) ·
+[Independent review](reviews/batches-158-163-independent.md) ·
+[CKKS control](batches/154-encrypted-projection-control.md)
 
 Equal F13 fits the F30 field and fails nine model features. F14
 passes the finite accuracy contract and needs a wider field.

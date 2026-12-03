@@ -546,6 +546,21 @@
       "scope": "Separately rounded Stories260K Q/K projections and CPU dot/attention controls",
       "statement": "Pin the B132 roster and the first-layer pre-residual attention output. Project values at F13. For the common B154/B156 query and key ingress use separately rounded F20 coordinates at their actual rotary positions. Use the B157 separately rounded F14 inputs only for that explicit third control.",
       "status": "The B154 CKKS composition and all B156/B157 encrypted gap samples pass their respective contracts. The finite equal-F13 model misses nine features. The centered split passes the model gate but loses the same-prefix producer comparisons. Uniform precision and joint evaluation-key security remain open."
+    },
+    "ALG-60": {
+      "scope": "Aligned integer torus phase and ideal weighted trace",
+      "statement": "Use physical coefficient phase t⁻¹m+e modulo q. Choose q=k*t+r, or q=k*t+h*r with coprime t and q and integer trace multiplier h. For ideal fusion require ring endomorphisms and monomial preweights with the stated images.",
+      "status": "Lean proves coefficient alignment, a conditional real displacement bound, exact ternary index selection, trace alignment and the finite fusion equality. Ciphertext correspondence is sampled and all later modular carries, keys and ciphertext security have separate obligations."
+    },
+    "NUM-32": {
+      "scope": "Finite F10 gain and signed lookup geometry",
+      "statement": "Use the pinned Stories checkpoint, separate F20 query/key projections, F13 projected values, exact nearest-even Q17 gain words and a binary64 reference model. Perturb independently across heads before rounding the F40 gap. Check the whole finite feature roster and the fixed F30 field.",
+      "status": "B158 proves the finite endpoint gate at 2^-11. B160 rules out every integer symmetric clip for the unchanged F10 table at period 32 and degree 16,384. Uniform backend lookup and cryptographic failure tails remain open."
+    },
+    "NUM-33": {
+      "scope": "Native coefficient-to-torus experiment and scalar return screen",
+      "statement": "Use the actual B154 public roster, fresh realization of the pinned Go engines and recorded odd split primes, key caps and packed indices. Accept specific modular coefficient outputs and real gap errors within 2^-13 before lookup. Measure each later gate separately.",
+      "status": "Aligned and fused native adapters pass all recorded targeted coefficients. Both scalar gadgets fail local exact BGV return. No tested arm executes a packed functional gain or final consumer and no matched security ranking is established."
     }
   }
 }

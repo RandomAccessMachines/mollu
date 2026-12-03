@@ -37,8 +37,9 @@ The CKKS native-format totals sum measured object lengths. The proposed BGV obje
 
 The tight first-use trade-off supports at most a bounded correctness probe on actual high-relinearized split-field ciphertexts. Its key-switch error, rounded phase, exact field outputs and both signed releases should pass before considering timing. The current result establishes clean-phase placement. It leaves native precision, concrete security, actual tight serialization, live memory and speed open.
 
-The official exact replay passed, as did the separate integer calculation against the retained receipt. Reproduction starts from the B259 source tree.
+The official exact replay passed, as did the separate integer calculation against the retained receipt. The focused regression reconstructs the clean aggregate constant, checks the stock drop at every changed coefficient, and verifies each first query witness and all 32 changed roots per field. [Masked-drop regression](../../experiments/review_b259_masked_drop.py)
 
 ```sh
 python3.12 -B -m experiments.stories_b259_high_fold_drop --verify
+python3.12 -B -m experiments.review_b259_masked_drop
 ```

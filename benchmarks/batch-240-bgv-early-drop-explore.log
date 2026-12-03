@@ -1,0 +1,15 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "experiment", "owner": "mollu-b240-explore", "pid": 28642, "ram_mib": 4096, "reservation_id": "c93b71ae-4b37-4905-bb6f-0aa3962c2690", "scratch_mib": 96, "started_wall_ns": 1796333913052252000, "vram_mib": 0}
+=== RUN   TestBatch240PublicPrimeGeometry
+--- PASS: TestBatch240PublicPrimeGeometry (0.06s)
+PASS
+=== RUN   TestBatch240EarlyBGVDrop
+    two_stage_b240_early_drop_test.go:471: bgv-n4096-106-drop block 0 extrema, hidden true, ordinary true, packed false, wraps 16, off-coset 0, bytes 7218240
+    two_stage_b240_early_drop_test.go:471: bgv-n4096-106-drop block 0 pilot, hidden true, ordinary true, packed false, wraps 9, off-coset 0, bytes 7218240
+    two_stage_b240_early_drop_test.go:471: A block 0 extrema, hidden true, ordinary false, packed false, wraps 2503, off-coset 5097, bytes 6991936
+    two_stage_b240_early_drop_test.go:471: A block 0 pilot, hidden true, ordinary false, packed false, wraps 2503, off-coset 5089, bytes 6991936
+    two_stage_b240_early_drop_test.go:471: B block 0 extrema, hidden true, ordinary true, packed true, wraps 0, off-coset 0, bytes 6809664
+    two_stage_b240_early_drop_test.go:471: B block 0 pilot, hidden true, ordinary true, packed true, wraps 0, off-coset 0, bytes 6809664
+    two_stage_b240_early_drop_test.go:471: C block 0 extrema, hidden true, ordinary true, packed true, wraps 0, off-coset 0, bytes 7001152
+    two_stage_b240_early_drop_test.go:471: C block 0 pilot, hidden true, ordinary true, packed true, wraps 0, off-coset 0, bytes 7001152
+--- PASS: TestBatch240EarlyBGVDrop (1.36s)
+PASS

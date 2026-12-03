@@ -13,9 +13,9 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Keep the qualified B228 one-head carry receiver. Test B230 same-bank one-hot fusion on its real input. Close larger CRT lanes and the unchanged B231 full-vocabulary degree reduction at their exact failure gates. |
+| Discovery | B233 qualifies the fused one-hot donor through its actual protected chart. Test both donor orders through the same B228 receiver bank and encrypted value. Keep the broader signed period and CRT lane rejections. |
 | Optimization | Retain B210's smaller scalar P8 deployment and the closed timing decision. B215 passes the trained successor bit for bit with three fewer relinearized products. Compare shared square with the same scalar deployment if a separately reserved schedule-only campaign is warranted. |
-| Verification | Preserve B223 and B226 wrapped products, the B226 guard rejection and B228's one-head scope. Challenge any batched producer's key compatibility, dense error and arithmetic count before encrypted confirmation. |
+| Verification | Preserve B223 and B226 wrapped products and the separate B226 guard rejection. B228 qualifies one head and B233 qualifies the donor chart on a separate draw. Verify the actual carry errors and downstream residues before upgrading the fused donor's claim. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared

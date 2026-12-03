@@ -5478,7 +5478,7 @@
     {
       "id": "FHE-147",
       "title": "Same-bank fusion of exclusive selector updates",
-      "origin": "B230 retains the B220 projected block-binary source and avoids repeating centered lifts and lowering for each indicator.",
+      "origin": "B230 retains the B220 projected block-binary source and avoids repeating centered lifts and lowering for each indicator. B233 runs both donor orders on one actual protected F40 gap.",
       "prior_art": ["Lee, Min, Seo and Song block-binary TFHE", "Pinned tfhe-go blindRotateBlockTo", "BatchBoot multi-bit CMux"],
       "novelty": "The exact qPR strand correspondence, error change and resource account concern the Mollu carrier. One-hot fusion is established prior art.",
       "hypothesis": "A shared lift and one lowering can reduce row-handling work while retaining the ideal phase of the original same-bank qPR update.",
@@ -5488,18 +5488,18 @@
       "formal": [],
       "theorems": [],
       "assumptions": ["ALG-101", "SEC-17"],
-      "expected_correctness": "The ideal phases agree for all four legal selector blocks. Nonexclusive bits and realized native row and lowering error have separate exact counterexamples to stronger equivalence.",
-      "complexity": "The original 263,808 modeled limb transforms per address reduce to 87,936 while gadget contractions remain fixed. Raw accumulation, monomial multiplies and lowering have their own costs.",
-      "memory": "Same modeled bank. The source-major schedule adds 786,432 B of raw accumulator scratch before the shared pools and monomial table.",
-      "weaknesses": ["The bound on accumulated fused raw carrier error exceeds the existing guard. It cannot certify the full native receiver.", "The result has no measured latency or equal-error claim."],
+      "expected_correctness": "The ideal phases agree for all four legal selector blocks. Nonexclusive bits and realized error have separate exact counterexamples to stronger equivalence. Both native orders meet carrier and selected-chart precision on one fresh protected input.",
+      "complexity": "The actual sample uses all 687 public words and 229 blocks. Their modeled source-loop limb transforms fall from 263,808 to 87,936 with 21,984 native gadget contractions in either arm.",
+      "memory": "One shared realized selector bank. The source-major schedule adds 786,432 B of raw accumulator scratch. Fixed-order process allocation volume falls from 26,836,752 B to 20,339,904 B, with actual peak residency still open.",
+      "weaknesses": ["The bound on accumulated fused raw carrier error exceeds the existing guard. It cannot certify the full native receiver.", "The native observation covers the selected chart before the protected carry and encrypted weight. An eligible latency result is open."],
       "counterexamples": ["benchmarks/batch-230-block-selector-fusion.json"],
-      "implementation": ["experiments/block_selector_fusion.py"],
-      "benchmarks": ["benchmarks/batch-230-block-selector-fusion.json"],
-      "review": "research/reviews/batch-230-independent.md",
-      "status": {"ideal_phase": "Exact model pass", "bitwise_equivalence": "Refuted", "transform_count": "Modeled reduction", "native_accuracy": "Open", "security": "Open"},
-      "outcome": {"class": "D", "scope": "Same-bank receiver-stage adaptation of established block-binary fusion."},
-      "decision": "Retain for a paired native guard test. Keep sequential switching and logical-width key premixing as strong comparators.",
-      "next": "Use a real guarded F40 donor and one B228 value vector to test whether the changed error still admits full carry correction."
+      "implementation": ["experiments/block_selector_fusion.py", "experiments/b233_donor_overlay.py", "experiments/quantized/stories_b233_block_rotor_test.go", "experiments/replay_b233_block_rotor.py"],
+      "benchmarks": ["benchmarks/batch-230-block-selector-fusion.json", "benchmarks/batch-233-native-block-rotor-raw.json"],
+      "review": "research/reviews/batch-233-independent.md",
+      "status": {"ideal_phase": "Exact model pass", "bitwise_equivalence": "Refuted", "transform_count": "Modeled reduction on observed loops", "native_donor_accuracy": "One matched draw passes", "weighted_continuation": "Open", "security": "Open"},
+      "outcome": {"class": "D", "scope": "Same-bank adaptation of established block-binary fusion, qualified through one native protected chart."},
+      "decision": "Keep the sampled fused donor alongside sequential switching and logical-width key premixing as strong comparators.",
+      "next": "Extend both native donors through carry, Trace and the same F13 value. Reuse one actual signed-carry and Trace bank and check the complete B228 contract."
     },
     {
       "id": "FHE-148",
@@ -5760,6 +5760,7 @@
     "229",
     "230",
     "231",
-    "232"
+    "232",
+    "233"
   ]
 }

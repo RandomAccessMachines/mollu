@@ -406,6 +406,7 @@ python3 -m experiments.packed_selector_lanes --verify
 python3 -m experiments.block_selector_fusion --verify
 python3 -m experiments.retained_pitch_donor --verify
 python3 -m experiments.replay_b232_holdout_witnesses
+python3 -m experiments.replay_b233_block_rotor --verify
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean

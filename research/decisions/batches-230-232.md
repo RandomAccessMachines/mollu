@@ -15,3 +15,10 @@ the actual key union and any wide-row premixing. A guard or phase
 failure closes this ordering at the declared workload.
 [B230 review](../reviews/batch-230-independent.md) ·
 [B232 review](../reviews/batch-232-independent.md) · [Continuation](../continuation.md)
+
+B233 carried out the paired native donor portion at the
+original degree. Both paths meet the observed guards with
+unchanged realized qPR key rows. Carry the two actual chart
+outputs through the same B228 receiver bank in the next
+paired test. [B233](../batches/233-native-block-rotor.md) ·
+[Independent review](../reviews/batch-233-independent.md)

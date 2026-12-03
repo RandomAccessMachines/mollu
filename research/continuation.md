@@ -1,19 +1,31 @@
-# Resume Mollu after Batch 232
+# Resume Mollu after Batch 233
 
-**Next discovery gate.** At the original logical degree and
-one protected F40 input, compare the B230 fused one-hot donor
-against the original sequential donor with the same realized
-qPR rows and original F13 vector. Use the original centering
-rules in both paths and charge raw scratch and any logical-width
-key premixing. Carry the actual output of each
-arm through its own B228 correction and one Trace. Require
-the original raw guard and all 64 active and 448 padded
-residues before and after relin. Use one draw and preserve
-any first failure. The exact model reduces transforms by
-two thirds but has insufficient worst-case headroom. This
-encrypted precision test decides whether the cheaper schedule
-deserves timed work. [B230 protocol](batches/230-block-selector-fusion-spec.md) ·
-[B228 receiver](batches/228-fused-constant-projection.md) · [Decisions](decisions/batches-230-232.md)
+**Next discovery gate.** Continue the actual sequential and
+fused B233 charts through the B228 weighted receiver on one
+fresh paired block. Keep the same input and realized qPR donor
+rows within the block. Issue the signed H32 carry bank, nine
+Trace keys and F13 value once and reuse the native material
+in both arms. Each arm computes its own carry from its actual
+P-limb, applies its own centered quotient, calls one fused
+Trace and consumes the same value's q limb. Keep the prepared
+canonical control and check all 64 active and 448 padded
+residues before and after relin. Preserve any guard or phase
+failure in its own receipt without replacing the draw.
+The weighted contract decides whether the new donor order
+deserves timed work. [B233 probe](batches/233-native-block-rotor.md) ·
+[B228 receiver](batches/228-fused-constant-projection.md)
+
+**Qualified native donor.** At address 5,776 B233 shares
+all 687 public mask words and one actual selector bank.
+The fused donor's carrier peak rises from 541,810,595,096
+to 751,836,504,464 while the absolute selected chart error
+falls. Both original guards pass. The source-derived transform
+count falls from 263,808 to 87,936 with 21,984 native
+contractions per arm. Allocation volume is diagnostic and
+no latency or residency ranking follows. The conditional
+B230 worst-case carrier ceiling still exceeds the guard.
+[Native receipt](../benchmarks/batch-233-native-block-rotor-raw.json) ·
+[Independent review](reviews/batch-233-independent.md)
 
 **Closed full-vocabulary period reduction.** B231 keeps both
 gain words at the original input pitch on the 32-query roster

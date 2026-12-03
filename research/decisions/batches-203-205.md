@@ -18,4 +18,5 @@ also missed the requirement for a gain in every draw. The vector
 factor path survives as a provisioning improvement. Scalar factor
 preparation is the next separately testable mechanism.
 [B206 decision](../batches/206-paired-consumer-rms.md) ·
-[B206 independent review](../reviews/batch-206-independent.md)
+[B206 independent review](../reviews/batch-206-independent.md) ·
+[Repository verification](../reviews/batches-203-206-verification.md)

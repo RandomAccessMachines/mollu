@@ -173,6 +173,14 @@ for batch in 075 076; do
 done
 python3 -m experiments.stories_first_layer_replay 081 --check-current-sources \
   | diff - benchmarks/batch-081-first-layer-replay.json
+python3 -m experiments.stories_first_layer_basis_replay --failure --check-current-sources \
+  | diff - benchmarks/batch-082-first-layer-replay.json
+python3 -m experiments.stories_commuted_layer_replay --failure --check-current-sources \
+  | diff - benchmarks/batch-083-commuted-layer-replay.json
+python3 -c 'from experiments.stories_grade_orbit import check_small; check_small()'
+python3 -m experiments.stories_layer_attribution_replay --check-current-sources \
+  | diff - benchmarks/batch-085-layer-attribution-replay.json
+python3 -c 'from experiments.stories_two_token_rank import packing_check; packing_check()'
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

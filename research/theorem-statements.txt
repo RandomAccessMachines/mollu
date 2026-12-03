@@ -135,6 +135,15 @@ Mollu.CertifiedPrecision.refresh_total_error_le.{u_1} {I : Type u_1} [Fintype I]
       (Mollu.RefreshModel.errorBounds stages).sum i
 Mollu.CertifiedPrecision.sin_scaled_sub_self_le {m ρ : ℝ} (hm : |m| ≤ ρ) :
   |Real.sin (2 * Real.pi * m) / (2 * Real.pi) - m| ≤ 2 * Real.pi ^ 2 / 3 * ρ ^ 3
+Mollu.CommutedRMS.norm_rowDifference_le.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [NormedField K]
+  (a x rIn : I → K) (rOut : K) :
+  ‖Mollu.CommutedRMS.rowDifference a x rIn rOut‖ ≤ ∑ j : I, ‖a j‖ * ‖x j‖ * ‖rOut - rIn j‖
+Mollu.CommutedRMS.rowDifference_add_common.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [NormedField K]
+  (a x rIn : I → K) (rOut c : K) :
+  Mollu.CommutedRMS.rowDifference a x (fun (j : I) => rIn j + c) (rOut + c) =
+    Mollu.CommutedRMS.rowDifference a x rIn rOut
+Mollu.CommutedRMS.rowDifference_eq_sum.{u_1, u_2} {I : Type u_1} {K : Type u_2} [Fintype I] [NormedField K]
+  (a x rIn : I → K) (rOut : K) : Mollu.CommutedRMS.rowDifference a x rIn rOut = ∑ j : I, a j * x j * (rOut - rIn j)
 Mollu.ComplexStep.monomial_im_eq_odd_sum (n : ℕ) (x h : ℝ) :
   ((↑x + Complex.I * ↑h) ^ n).im =
     ∑ j ∈ Finset.range (n + 1), if j % 2 = 1 then (-1) ^ (j / 2) * ↑(n.choose j) * x ^ (n - j) * h ^ j else 0

@@ -11,20 +11,26 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Odd-stride CKKS preserves ordinary encrypted addresses throughout
-the single-query FFN interface. It reduces paired diagnostic server
-time by 22.03% and serialized evaluation keys by 40.04% on the
-pretrained cut. The wider degree-eight fit passes the public domain.
-The original target-ring predecessor fails after scale transport
-and with a wider special basis. Adjusting the two square primes
-qualifies the actual first encrypted layer for both layouts on
-eight sampled inputs. The down-map quotient merges 127 diagonals
-into 64 for ordinary and both striped hidden layouts. Holding
-the one-P prefix bank fixed rules out a 5% suffix-only storage
-gain in the composed workload. Combine the corrected scales
-with the smaller two-P precursor bank before full-layer timing.
-Use the quotient in both arms and report the different exposures.
-[Batches 070–072](decisions/batches-070-072.md) · [Full encrypted layer](batches/081-composed-layer-qualification.md) · [Quotient](batches/079-output-residue-quotient.md) · [Continuation](continuation.md)
+Both current whole-layer basis plans miss the final `5e-4` physical
+output gate once in sixteen requests. Moving the affine maps off
+the critical path saves two Q primes and misses that gate in all
+sixteen requests with the frozen split. The sequential attribution
+points to the blocked antiderivative, which dominates RMS and the
+worst slot on all eight new inputs. Test a higher internal gate
+and antiderivative scale with a matched rescale-prime ladder.
+Keep the fitted function, final scale, levels, output geometry and
+precision gates. Report the exact additional QP exposure and
+qualify before timing.
+[Decisions](decisions/batches-082-086.md) · [Continuation](continuation.md)
+
+Odd-stride CKKS reduces paired diagnostic server time by 22.03%
+and serialized evaluation keys by 40.04% on the pretrained
+ordinary-output FFN cut. The whole first layer includes both
+encrypted normalizations. Its high-cap prefix bank limits a
+suffix-only storage reduction to 1.307%. The strongest ordinary
+down map merges 127 diagonals into 64 by quotienting through the
+final residue fold. Use that ordinary baseline for subsequent
+deployments. [Batches 070–072](decisions/batches-070-072.md) · [Full encrypted layer](batches/081-composed-layer-qualification.md) · [Quotient](batches/079-output-residue-quotient.md)
 
 The exact adaptive carry loses on both uniform conversion
 shapes. One coefficient convolution is too wide for the

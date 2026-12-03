@@ -48,3 +48,4 @@ import Mollu.AffinePackingRank
 import Mollu.StripedAffine
 import Mollu.ResidueFold
 import Mollu.QuotientDestination
+import Mollu.CommutedRMS

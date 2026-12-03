@@ -9,7 +9,10 @@ import subprocess
 import time
 import uuid
 
-from experiments.stories_ffn_inherited_replay import ADJUSTED_LAYER_SOURCES, LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest
+from experiments.stories_ffn_inherited_replay import (
+    ADJUSTED_LAYER_SOURCES, ATTRIBUTION_LAYER_SOURCES, BASIS_LAYER_SOURCES, COMMUTED_LAYER_SOURCES,
+    LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest,
+)
 from experiments.stories_ffn_single_query_replay import ROOT, digest, require
 
 
@@ -33,13 +36,19 @@ def main():
                 "072": ("ODD_STRIDE", "TestBatch072StoriesOddStride", ODD_SOURCES),
                 "075": ("FIRST_LAYER", "TestBatch075FirstLayer", LAYER_SOURCES),
                 "076": ("FIRST_LAYER", "TestBatch076FirstLayer", LAYER_SOURCES),
-                "081": ("FIRST_LAYER", "TestBatch081FirstLayer", ADJUSTED_LAYER_SOURCES)}
+                "081": ("FIRST_LAYER", "TestBatch081FirstLayer", ADJUSTED_LAYER_SOURCES),
+                "082": ("FIRST_LAYER", "TestBatch082FirstLayerBasis", BASIS_LAYER_SOURCES),
+                "083": ("FIRST_LAYER", "TestBatch083CommutedLayer", COMMUTED_LAYER_SOURCES),
+                "085": ("FIRST_LAYER", "TestBatch085LayerAttribution", ATTRIBUTION_LAYER_SOURCES)}
     p.add_argument("batch", choices=profiles)
     p.add_argument("mode", choices=("qualification", "timing"))
     p.add_argument("--fixture", type=Path)
     p.add_argument("--qualification", type=Path)
+    p.add_argument("--basis", choices=("one_p", "two_p"))
     a = p.parse_args()
     batch, mode = a.batch, a.mode
+    require((batch == "083") == (a.basis is not None), "Batch 083 requires an explicit special basis")
+    require(batch not in {"083", "085"} or mode == "qualification", "this profile covers the untimed screen")
     folder = ROOT / ".check" / f"b{batch}"
     binary = folder / "quantized.test"
     execution = str(uuid.uuid4())
@@ -50,6 +59,8 @@ def main():
     fixture = a.fixture or ROOT / (".check/b075/composition-fixture.json" if tag == "FIRST_LAYER" else ".check/b054/encrypted-fixture.json")
     prefix = f"MOLLU_B{batch}"
     env = dict(os.environ, GOMAXPROCS="1", GOGC="100", MOLLU_STORIES_FFN_FIXTURE=str(fixture.resolve()))
+    if a.basis is not None:
+        env["MOLLU_B083_BASIS"] = a.basis
     source_sha, binary_sha = source_digest(names), digest(binary.read_bytes())
     env.update({f"{prefix}_EXECUTION_ID": execution, f"{prefix}_SOURCE_SHA256": source_sha,
                 f"{prefix}_SOURCE_REVISION": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -61,6 +72,8 @@ def main():
         require(qualification["mode"] == "qualification" and qualification["completed"] is True
                 and qualification["source_sha256"] == source_sha and qualification["binary_sha256"] == binary_sha
                 and qualification["source_revision"] == env[f"{prefix}_SOURCE_REVISION"], "qualification does not bind the executable")
+        if a.basis is not None:
+            require(a.basis == qualification["selected_basis"], "special basis differs from qualification")
         env[f"{prefix}_QUALIFICATION_SHA256"] = digest(raw)
     command = [str(binary.relative_to(ROOT)), "-test.v", "-test.run", f"^{test}$"]
     observed = dict(schema=f"mollu/batch-{batch}/process/v1", execution_id=execution, source_sha256=source_sha,

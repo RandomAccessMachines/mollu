@@ -21,6 +21,9 @@ ODD_SOURCES = ("stories_ffn_odd_stride_test.go", "stories_ffn_odd_stride_campaig
 LAYER_SOURCES = ("stories_first_layer_campaign_test.go", "stories_first_layer_prefix_test.go", *ODD_SOURCES)
 ADJUSTED_LAYER_SOURCES = ("stories_first_layer_adjusted_test.go", "stories_first_layer_square_primes_test.go",
                           "stories_first_layer_wide_p_test.go", *LAYER_SOURCES)
+BASIS_LAYER_SOURCES = ("stories_first_layer_basis_test.go", "stories_quotient_down_test.go", *ADJUSTED_LAYER_SOURCES)
+COMMUTED_LAYER_SOURCES = ("stories_commuted_layer_campaign_test.go", "stories_commuted_rms_test.go", *BASIS_LAYER_SOURCES)
+ATTRIBUTION_LAYER_SOURCES = ("stories_layer_attribution_test.go", *BASIS_LAYER_SOURCES)
 PARTS = ("projections_ns", "activation_ns", "down_ns", "real_output_ns",
          "response_codec_ns", "decrypt_ns", "decode_ns")
 
@@ -30,7 +33,7 @@ def source_digest(names):
     return digest(b"".join((source / n).read_bytes() for n in names))
 
 
-def read_receipt(path, observer_path, mode, batch, *, fixture=FIXTURE, degree=16_384, primes=Q, completed=True):
+def read_receipt(path, observer_path, mode, batch, *, fixture=FIXTURE, degree=16_384, primes=Q, special=P, completed=True):
     raw = path.read_bytes()
     run, observed = json.loads(raw), json.loads(observer_path.read_bytes())
     fields = ("pid", "execution_id", "source_sha256", "binary_sha256")
@@ -42,7 +45,7 @@ def read_receipt(path, observer_path, mode, batch, *, fixture=FIXTURE, degree=16
             and all(run[k] == observed[k] for k in fields), "incomplete or unbound execution")
     require(str(UUID(run["execution_id"])) == run["execution_id"]
             and run["fixture_sha256"] == fixture and run["ring_degree"] == degree
-            and tuple(run["q"]) == primes and tuple(run["p"]) == P and run["default_log_scale"] == 34
+            and tuple(run["q"]) == primes and tuple(run["p"]) == special and run["default_log_scale"] == 34
             and run["gomaxprocs"] == 1 and run["gogc"] == "100", "experiment contract changed")
     clock = [observed["preflight"], observed["launch"], *observed["active"],
              observed["finish"], observed["postflight"]]

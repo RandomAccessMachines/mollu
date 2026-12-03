@@ -415,3 +415,30 @@ shares the server primitive and wire width with BGV, and the released
 coefficients expose the table. Terminal readout leaves a separately
 charged conversion for a nonlinear successor.
 [Cheetah](https://eprint.iacr.org/2022/207) · [HELUT](https://proceedings.mlr.press/v235/kim24ab.html) · [IVE-PEL §1.4](https://arxiv.org/html/2606.03191v1#S1.SS4) · [Exact terminal comparison](batches/077-terminal-first-layer-table.md)
+
+## Batches 082–086 key banks, normalization and continuation
+
+Full RNS CKKS and the pinned Lattigo gadget product provide the
+variable native digit counts used in the two-P test. Both
+matched banks miss the full physical accuracy contract. The
+commuted schedule uses linearity in the inverse RMS scalar. It
+reduces the schedule's depth, and its checked row commutator bounds
+the effect of decoupled input and output inverse-root values in
+exact slot arithmetic. The measured scale split fails accuracy.
+Internal scaling choices retain separate noise and QP obligations.
+[Full RNS CKKS](https://eprint.iacr.org/2018/931) · [Lattigo v6.2.0](https://github.com/tuneinsight/lattigo/blob/v6.2.0/core/rlwe/evaluator_gadget_product.go) · [EncryptedLLM](https://proceedings.mlr.press/v267/de-castro25a.html) · [Batches 082–086](decisions/batches-082-086.md)
+
+The grade-orbit bound concerns a single monomial table query and
+keyless base-linear grade projection. GHPS ring switching instead
+accounts for key material and the changed secret, so the grade
+bound leaves that route open. The fixed pretrained table supplies
+the coefficient-orbit witness for the restricted shortcut.
+[Gentry–Halevi–Peikert–Smart](https://web.eecs.umich.edu/~cpeikert/pubs/ring-switching.pdf) · [Batch 084](batches/084-grade-projected-continuation.md)
+
+Performer approximates attention through kernel features, and THOR
+studies encrypted iterative softmax and normalization. Batch 086
+tests a different cut with two separately hidden tokens and a
+fixed public sigmoid matrix over their vocabulary. Truncating
+per-head gate SVD misses the all-pair maximum error gate. The
+matched complex CKKS product can use the same unary factors.
+[Performer](https://arxiv.org/abs/2009.14794) · [THOR](https://eprint.iacr.org/2024/1881) · [Batch 086](batches/086-two-private-token-rank.md)

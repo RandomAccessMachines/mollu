@@ -336,6 +336,26 @@
       "scope": "Cyclic placement at the quotient by a public output period",
       "statement": "The ordinary output is the sum over each residue class modulo the public feature period, which divides the physical orbit. Source anchors are distinct. Positive automorphisms use the pinned cyclic rotation convention. The public masks prescribe the only live source contributions.",
       "status": "Lean proves source and destination residues on integer coordinates. Exact finite and sampled encrypted checks cover the masks, arbitrary off-anchor values and ordinary release. The proof concerns placement; uniform CKKS error and assembly into a verified full-layer run remain open."
+    },
+    "ALG-44": {
+      "scope": "Commuting an inverse-RMS scalar with a public linear row",
+      "statement": "The exact row lives over a normed field with finitely many input coordinates. Both operation orders refer to the same weights, features, and inverse-root slot values. The public map is linear and includes the learned per-channel weights. The ordering difference vanishes when the inverse root equals a common value on the contributing inputs and output slot.",
+      "status": "Lean proves the row difference, its weighted norm bound, and invariance under a common offset in the scalar. The bound excludes independent backend errors between the schedules. The tested two-level reduction fails the fixed physical output contract."
+    },
+    "ALG-45": {
+      "scope": "Keyless negacyclic grade projection for exact first-layer table words",
+      "statement": "The input phase is one monomial times a nonzero field scalar. The public multiplication is by a single fixed table. The retained payload is grade zero in a declared fixed coefficient layout. The ternary secret lies entirely in the base ring. The separate four-grade calculation assumes independent uniform mask grades and bounded fresh integer error.",
+      "status": "The base-linear projector implies one orbit per grade under signed coordinate permutation and nonzero scalar. Exact finite signatures reject degree greater than 64 for the hashed integer tables at N=32768. The conditional small-secret arithmetic count leaves full-degree switched alternatives and joint security open."
+    },
+    "NUM-12": {
+      "scope": "Sampled physical-slot output error attribution in the first-layer FFN",
+      "statement": "The frozen checkpoint and fits define the clear FFN. Public masks repeat at the 256-slot period, and native rotations act on the complete physical CKKS orbit. Attributed differences use binary64 exact-operation models on decoded stage values. The ideal real-handoff counterfactual preserves later observed residuals.",
+      "status": "The slot oracle and telescope agree to the reported sampled tolerance, with nonfinite rejection and source-bound receipts. The component estimates carry no uniform bound, runtime or cryptographic security claim."
+    },
+    "NUM-13": {
+      "scope": "Finite two-token attention factorization and ideal fixed-point sizing",
+      "statement": "The public checkpoint is fixed at the first layer and positions zero and one. Each hidden token supplies unary public features under a compatible encryption basis. The two-key softmax is a sigmoid of the actual RoPE logit difference. The exact fixed-point model assumes nearest-even bounded operands and no intermediate rounding in the direct signed CRT continuation.",
+      "status": "Every frozen SVD rank through 128 misses the finite output gate. Exact arithmetic sizes the separate quantization-only diagnostic and witness; no encrypted run, general rank lower bound, uniform backend certificate, or alternative scheme advantage follows."
     }
   }
 }

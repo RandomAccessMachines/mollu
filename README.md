@@ -55,7 +55,16 @@ FHE literature is packed with clever ideas that look great on a whiteboard until
 
 Every batch links its frozen claims, proofs, measurements, and independent reviews.
 
-### Recent Batches (014–023)
+### Current CPU results
+
+The complete first encrypted Stories260K layer now exposes its late
+precision boundary. Two special primes cut serialized keys 45.65%,
+and a separate exact scheduling change removes two Q levels. Both
+profiles miss the frozen physical accuracy contract. The observed
+antiderivative error identifies the next precision intervention.
+[Batches 082–086](research/decisions/batches-082-086.md) · [Continuation](research/continuation.md)
+
+### Batches 014–023
 
 | Batch | Summary | Evidence |
 | --- | --- | --- |

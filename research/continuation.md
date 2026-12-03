@@ -1,4 +1,46 @@
-# Resume Mollu after Batch 081
+# Resume Mollu after Batch 086
+
+The complete position-zero layer with the 64-diagonal ordinary
+quotient missed the physical accuracy gate on one of sixteen
+requests in both native basis arms. The two-P bank stores 45.65%
+fewer key bytes with additional QP exposure. The two-level shorter
+commuted schedule stores 11.89% fewer key bytes and moves 9.52%
+fewer native wire bytes, but its frozen scale split has zero of
+sixteen full-layer passes. Neither experiment advances to timing.
+[Batches 082–086 decisions](decisions/batches-082-086.md)
+
+**Start at the FFN antiderivative.** The whole-slot telescope
+finds its backend error largest on eight diagnostic requests.
+A hypothetical real handoff changes no accuracy decision.
+Compare a dyadically boosted gate and matched activation rescale
+primes with the frozen sequential control. Decode the gate and
+hidden antiderivative independently, use the same fitted polynomial
+and final scale, and report the exact QP exposure. Keep the
+64-diagonal quotient and all 16,384 physical slots. A sustained
+precision margin on fresh draws, including the previously offending
+inputs, gates timing. The short schedule has a separate earlier
+affine/product precision boundary.
+[Error attribution](batches/085-full-layer-error-attribution.md)
+
+A public scale-geometry check supplies a concrete candidate.
+Raise the level-five gate scale from `2^34` to `2^36` and use
+Q1 through Q5 equal to `68718428161, 68720459777, 68720066561,
+68722032641, 68725309441`. Each is a distinct NTT prime for
+N=32768 and the nearest supported prime to four times its
+control value. The level-one hidden scale rises from about
+`2^35.03564` to `2^37.03562` while the W2 plaintext scale
+stays near `2^32.96436`. The full one-P QP product grows by
+about 10 bits. This exact-profile geometry precedes encrypted
+qualification and concrete security analysis.
+
+Two alternatives to the CKKS layer are closed in their tested form.
+Keyless projection of the selected coefficient table row forces
+base degree at most 64 in the exact ternary model. Truncated SVD
+through rank 128 misses the two-private-token maximum error gate
+and the direct fixed-point successor has multiple CRT lanes.
+An alternative factorization needs a new finite output-accuracy
+witness and a continuation cost advantage before backend work.
+[Grade projection](batches/084-grade-projected-continuation.md) · [Two-token gate](batches/086-two-private-token-rank.md)
 
 Both composed layouts now pass the actual encrypted first layer on
 eight position-zero inputs. Adjusting only two square primes repairs
@@ -8,14 +50,12 @@ banks are about 2.327 GB and 2.377 GB, so the earlier isolated bank
 saving is absent in this composition.
 [Full-layer qualification](batches/081-composed-layer-qualification.md) · [Independent replay](reviews/batches-078-081-independent.md) · [Local verification](reviews/batches-074-081-verification.md)
 
-The retained one-P prefix bank alone limits any suffix-only storage
-saving to `1.307%` against the measured deployment. The next
-decisive experiment combines the corrected normalization scales
-with the smaller two-P precursor bank. Qualify the complete layer
-against the one-P counterpart. Use the stronger output-residue
-quotient in both arms and count the actual cap unions, different
-public exposures and wire. If both pass, time the whole layer first.
-Compare striped and ordinary layouts as a separate ablation.
+The retained one-P prefix bank limits any suffix-only storage
+saving to `1.307%` against the measured deployment. Batch 082
+used the output-residue quotient in both basis arms and found
+a separate late accuracy failure. Its exact cap union and
+source-bound archive remain the basis comparator.
+[Basis comparison](batches/082-matched-first-layer-special-basis.md)
 
 Odd-stride row folding now takes ordinary CKKS feature slots and
 returns ordinary feature slots with the same degree, scale, level and

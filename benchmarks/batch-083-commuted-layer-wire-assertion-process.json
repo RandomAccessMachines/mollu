@@ -1,0 +1,451 @@
+{
+  "schema": "mollu/batch-083/process/v1",
+  "execution_id": "78ddd03d-fffb-44c1-ab32-df88065d798e",
+  "source_sha256": "edc64733ac2d43abee1a507febf9af90fa91c45359f0df96799229431ea09839",
+  "binary_sha256": "bbee616a265673b298608e09d74d8e662a0d5ee8d21080d8076ba83c44ae30a7",
+  "command": [
+    ".check/b083/quantized.test",
+    "-test.v",
+    "-test.run",
+    "^TestBatch083CommutedLayer$"
+  ],
+  "reservation": false,
+  "preflight": {
+    "time": "2026-12-03T00:11:59.784294+00:00",
+    "monotonic_ns": 490573769495791,
+    "tasks": [
+      {
+        "pid": 93836,
+        "cpu_percent": 39.4,
+        "rss_kib": 379376,
+        "command": "mediaanalysisd"
+      }
+    ]
+  },
+  "active": [
+    {
+      "time": "2026-12-03T00:12:00.324052+00:00",
+      "monotonic_ns": 490574309014583,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 13.7,
+          "rss_kib": 77696,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 751,
+          "cpu_percent": 12.9,
+          "rss_kib": 36320,
+          "command": "syspolicyd"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 63.9,
+          "rss_kib": 380880,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:00.855349+00:00",
+      "monotonic_ns": 490574840314333,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 14.4,
+          "rss_kib": 77696,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 78.7,
+          "rss_kib": 710128,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 47.3,
+          "rss_kib": 380304,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:01.386024+00:00",
+      "monotonic_ns": 490575370981375,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 12.5,
+          "rss_kib": 27104,
+          "command": "launchd"
+        },
+        {
+          "pid": 656,
+          "cpu_percent": 11.7,
+          "rss_kib": 77712,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 96.0,
+          "rss_kib": 1171472,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 45.1,
+          "rss_kib": 383648,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:01.916620+00:00",
+      "monotonic_ns": 490575901576041,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 10.4,
+          "rss_kib": 77696,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 98.4,
+          "rss_kib": 1454064,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 45.1,
+          "rss_kib": 383616,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:02.446952+00:00",
+      "monotonic_ns": 490576431907166,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 98.6,
+          "rss_kib": 1730048,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 44.8,
+          "rss_kib": 386880,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:02.973675+00:00",
+      "monotonic_ns": 490576958625333,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 19.4,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 962,
+          "cpu_percent": 60.0,
+          "rss_kib": 438912,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 98.5,
+          "rss_kib": 2008400,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 42.6,
+          "rss_kib": 381104,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:03.504538+00:00",
+      "monotonic_ns": 490577489487000,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 99.8,
+          "rss_kib": 2292304,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 45.9,
+          "rss_kib": 381296,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:04.030741+00:00",
+      "monotonic_ns": 490578015689208,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 99.9,
+          "rss_kib": 2568544,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 49.3,
+          "rss_kib": 387712,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:04.561710+00:00",
+      "monotonic_ns": 490578546654166,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 96.4,
+          "rss_kib": 2846112,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 52910,
+          "cpu_percent": 62.2,
+          "rss_kib": 51328,
+          "command": "python3.12"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 46.1,
+          "rss_kib": 382528,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:05.092595+00:00",
+      "monotonic_ns": 490579077536375,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 101.5,
+          "rss_kib": 3128864,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 43.7,
+          "rss_kib": 384304,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:05.623634+00:00",
+      "monotonic_ns": 490579608576791,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 100.9,
+          "rss_kib": 3215888,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 43.7,
+          "rss_kib": 385600,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:06.153991+00:00",
+      "monotonic_ns": 490580138931166,
+      "tasks": [
+        {
+          "pid": 17205,
+          "cpu_percent": 14.0,
+          "rss_kib": 33392,
+          "command": "PerfPowerService"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 98.8,
+          "rss_kib": 3491168,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 45.6,
+          "rss_kib": 392528,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:06.684380+00:00",
+      "monotonic_ns": 490580669314416,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 101.4,
+          "rss_kib": 3762208,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 45.9,
+          "rss_kib": 386544,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:07.211376+00:00",
+      "monotonic_ns": 490581196309166,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 100.1,
+          "rss_kib": 4037808,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 46.7,
+          "rss_kib": 385632,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:07.738047+00:00",
+      "monotonic_ns": 490581722981000,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 101.1,
+          "rss_kib": 4309296,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 48.4,
+          "rss_kib": 385488,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:08.263125+00:00",
+      "monotonic_ns": 490582248051291,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 100.0,
+          "rss_kib": 4576592,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 46.9,
+          "rss_kib": 385536,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:08.793569+00:00",
+      "monotonic_ns": 490582778491833,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 98.0,
+          "rss_kib": 4854176,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 11.3,
+          "rss_kib": 42400,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 49.2,
+          "rss_kib": 385568,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:09.318378+00:00",
+      "monotonic_ns": 490583303299000,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 36.2,
+          "rss_kib": 439712,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 43259,
+          "cpu_percent": 10.6,
+          "rss_kib": 557088,
+          "command": "codex"
+        },
+        {
+          "pid": 52892,
+          "cpu_percent": 100.9,
+          "rss_kib": 5126256,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 93836,
+          "cpu_percent": 42.3,
+          "rss_kib": 385792,
+          "command": "mediaanalysisd"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T00:12:09.850010+00:00",
+      "monotonic_ns": 490583834932166,
+      "tasks": [
+        {
+          "pid": 52892,
+          "cpu_percent": 98.9,
+          "rss_kib": 5249408,
+          "command": "quantized.test"
+        }
+      ]
+    }
+  ],
+  "launch": {
+    "time": "2026-12-03T00:11:59.784723+00:00",
+    "monotonic_ns": 490573769681416
+  },
+  "pid": 52892,
+  "exit_code": 1,
+  "finish": {
+    "time": "2026-12-03T00:12:10.360365+00:00",
+    "monotonic_ns": 490584345384083
+  },
+  "postflight": {
+    "time": "2026-12-03T00:12:10.420494+00:00",
+    "monotonic_ns": 490584405426083,
+    "tasks": []
+  },
+  "artifact_sha256": "14d1c318901b144b93458f96c2fe984c8a8514c7336784d3d7e45f5e360c0007"
+}

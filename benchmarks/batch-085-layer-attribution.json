@@ -1,0 +1,470 @@
+{
+  "binary_sha256": "9e1694f7927418b1c6c902d1d1a9100f7549e9e3bd3daaf73744f71c906a8d65",
+  "completed": true,
+  "default_log_scale": 34,
+  "ended_utc": "2026-12-03T00:18:05.401307Z",
+  "execution_id": "99842e18-18c0-4ed8-9153-11ed6efb1769",
+  "fixture_sha256": "67427f431c78100025a4362d87bffb6bb10a0ec124e60185774e8ab297acf735",
+  "go_version": "go1.25.2",
+  "gogc": "100",
+  "gomaxprocs": 1,
+  "mode": "qualification",
+  "p": [
+    4503599627763713
+  ],
+  "pid": 55365,
+  "platform": "darwin/arm64",
+  "q": [
+    140737488486401,
+    17179672577,
+    17180262401,
+    17179410433,
+    17180393473,
+    17181442049,
+    17183014913,
+    17176854529,
+    17183408129,
+    17183932417,
+    17175674881,
+    17174691841,
+    87961108481,
+    17173774337,
+    17186357249,
+    17186947073,
+    17172791297,
+    17172594689,
+    17187667969,
+    71468187649
+  ],
+  "ring_degree": 32768,
+  "samples": [
+    {
+      "draw": 0,
+      "token": 128,
+      "input_sha256": "30820b4dbf557b595299459f8de2d5d9dd764505522e2fd964bd3c92881dc729",
+      "physical_slots": 16384,
+      "worst_slot": 852,
+      "oracle_delta": 1.7763568394002505e-15,
+      "telescoping_residual": 1.7763568394002505e-15,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.0003936278211834384,
+        "rms": 0.00006844381641316828,
+        "signed_at_output_maximum": -0.0003936273854932004
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.00040544070883640084,
+        "rms": 0.00006540258727924303,
+        "signed_at_output_maximum": -0.0003529096176939639
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000018034800401522944,
+          "rms": 0.00000256066348842594,
+          "signed_at_output_maximum": -0.000005173408448300165
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00015173342355057073,
+          "rms": 0.000023704305462929977,
+          "signed_at_output_maximum": -0.000040717767799236526
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.0002122020364800914,
+          "rms": 0.00003222962753394138,
+          "signed_at_output_maximum": -0.0001005924221764154
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.00033903873713114763,
+          "rms": 0.00005669463063451844,
+          "signed_at_output_maximum": -0.0002427467793786331
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000015960392204750207,
+          "rms": 0.00000206538685551221,
+          "signed_at_output_maximum": -0.000004397007690171151
+        }
+      ]
+    },
+    {
+      "draw": 0,
+      "token": 304,
+      "input_sha256": "c5ea918fd3828107aa48fae15889ac87211d7506f2e8595e34e13b79c33f7a4e",
+      "physical_slots": 16384,
+      "worst_slot": 5780,
+      "oracle_delta": 9.71445146547012e-16,
+      "telescoping_residual": 9.71445146547012e-16,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.00029937467884443724,
+        "rms": 0.0000502708243245629,
+        "signed_at_output_maximum": 0.0002993740818767465
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.0002876623062318964,
+        "rms": 0.000049408164301748014,
+        "signed_at_output_maximum": 0.0002876616849581959
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000004034486132398207,
+          "rms": 5.997075361215125e-7,
+          "signed_at_output_maximum": 6.648191372971013e-7
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00004334660555010972,
+          "rms": 0.000007358010283335237,
+          "signed_at_output_maximum": 0.000011712396918550638
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.0000647891830451719,
+          "rms": 0.000012175994527595784,
+          "signed_at_output_maximum": 0.000019037348196526693
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.0002767300638988335,
+          "rms": 0.00004756492217769333,
+          "signed_at_output_maximum": 0.00026731522821987763
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000011897677897720893,
+          "rms": 0.000002016935107415627,
+          "signed_at_output_maximum": 6.442894049940584e-7
+        }
+      ]
+    },
+    {
+      "draw": 0,
+      "token": 340,
+      "input_sha256": "5b463bb07b41e336ff4e8563f86ce86e68d65dc48bec6b5e5f0891081fd05569",
+      "physical_slots": 16384,
+      "worst_slot": 4180,
+      "oracle_delta": 8.465450562766819e-16,
+      "telescoping_residual": 8.465450562766819e-16,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.00027427580037889547,
+        "rms": 0.00005089390677647265,
+        "signed_at_output_maximum": -0.0002742756084636172
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.00024054987141485272,
+        "rms": 0.00004932245381926255,
+        "signed_at_output_maximum": -0.00024054965259236172
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000004358783361635421,
+          "rms": 7.753044506278586e-7,
+          "signed_at_output_maximum": -0.000002366894465255509
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00008875328634955215,
+          "rms": 0.000010845346253641123,
+          "signed_at_output_maximum": -0.000033725955871255486
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.00006454679568501653,
+          "rms": 0.000012508056026532653,
+          "signed_at_output_maximum": -0.000039070157194343036
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.00021759562407494548,
+          "rms": 0.000046977126541523226,
+          "signed_at_output_maximum": -0.0001981952312676838
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000010701125666673361,
+          "rms": 0.0000020717797086588628,
+          "signed_at_output_maximum": -9.173696648989704e-7
+        }
+      ]
+    },
+    {
+      "draw": 0,
+      "token": 0,
+      "input_sha256": "6c8019af403bd143ab65d620a653fea36d624b333aaf865784c5fd34c30bbdd6",
+      "physical_slots": 16384,
+      "worst_slot": 14676,
+      "oracle_delta": 1.3322676295501878e-15,
+      "telescoping_residual": 1.3322676295501878e-15,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.00038387882678523065,
+        "rms": 0.00006867541598097834,
+        "signed_at_output_maximum": -0.00038387810241991005
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.0003749918435275851,
+        "rms": 0.0000655556904635795,
+        "signed_at_output_maximum": -0.0003675853283486852
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000019507026872034317,
+          "rms": 0.000002741163691225253,
+          "signed_at_output_maximum": -0.0000031256920771660646
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00012920215015155279,
+          "rms": 0.000021579784647862002,
+          "signed_at_output_maximum": -0.00001629277407122487
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.00016068091920562466,
+          "rms": 0.000030321793729574694,
+          "signed_at_output_maximum": -0.00005612611055649808
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.00038328333798975933,
+          "rms": 0.000056463191646004626,
+          "signed_at_output_maximum": -0.0003081770957655827
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000012473379854327504,
+          "rms": 0.0000020494850527335195,
+          "signed_at_output_maximum": -1.5642994943831923e-7
+        }
+      ]
+    },
+    {
+      "draw": 1,
+      "token": 128,
+      "input_sha256": "67f05b12ed97adf28e91df2caa336d93aa0ba54923b8afc74b1703a05b8a0bfa",
+      "physical_slots": 16384,
+      "worst_slot": 3348,
+      "oracle_delta": 1.7763568394002505e-15,
+      "telescoping_residual": 1.7763568394002505e-15,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.00044874056570593386,
+        "rms": 0.00007135952513326297,
+        "signed_at_output_maximum": -0.00044873947464973973
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.00041681977342355135,
+        "rms": 0.000066730673973772,
+        "signed_at_output_maximum": -0.00040443326503480925
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.00002022944164004059,
+          "rms": 0.0000028965355046824483,
+          "signed_at_output_maximum": 0.0000018460295085898082
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00015864761500372637,
+          "rms": 0.000021523639541051855,
+          "signed_at_output_maximum": -0.00004430620961493048
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.000208325284986266,
+          "rms": 0.000031814773120907975,
+          "signed_at_output_maximum": -0.0001030379619770816
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.0003328387987056036,
+          "rms": 0.00005844740787980581,
+          "signed_at_output_maximum": -0.0002988412132276519
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.00000979253949084935,
+          "rms": 0.0000020695881828849285,
+          "signed_at_output_maximum": -0.000004400119337999442
+        }
+      ]
+    },
+    {
+      "draw": 1,
+      "token": 304,
+      "input_sha256": "8ecb0688c02848826273dd44e1bf2cceb3f1afe3dbc884dffc2dca66e53f03e6",
+      "physical_slots": 16384,
+      "worst_slot": 2900,
+      "oracle_delta": 9.71445146547012e-16,
+      "telescoping_residual": 9.71445146547012e-16,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.0002952411011194296,
+        "rms": 0.000050788559948775575,
+        "signed_at_output_maximum": 0.0002952397565246234
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.0002894961369955032,
+        "rms": 0.000049895514923271295,
+        "signed_at_output_maximum": 0.00028949476571749067
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000003911069711315385,
+          "rms": 5.599807878031279e-7,
+          "signed_at_output_maximum": -6.963423982431216e-7
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00005991808819454103,
+          "rms": 0.000008252938069621654,
+          "signed_at_output_maximum": 0.000005744990807132755
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.000059832674320220436,
+          "rms": 0.00001242749317011577,
+          "signed_at_output_maximum": 0.000013424470026779378
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.0002774036531508761,
+          "rms": 0.00004818609992319317,
+          "signed_at_output_maximum": 0.0002774036531508761
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.00001177129494624174,
+          "rms": 0.0000020723331885663624,
+          "signed_at_output_maximum": -6.37015061366597e-7
+        }
+      ]
+    },
+    {
+      "draw": 1,
+      "token": 340,
+      "input_sha256": "a3236e6fb2f881196dac7d1e98ae2fd57a86b0f88763c988a8e9290742c8adde",
+      "physical_slots": 16384,
+      "worst_slot": 15060,
+      "oracle_delta": 8.465450562766819e-16,
+      "telescoping_residual": 8.465450562766819e-16,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.0002465865364237609,
+        "rms": 0.00005135150388576957,
+        "signed_at_output_maximum": -0.0002465854202823997
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.0002663947543514988,
+        "rms": 0.00004982983192616319,
+        "signed_at_output_maximum": -0.0002663937212029899
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000005902853994488311,
+          "rms": 8.053608493236968e-7,
+          "signed_at_output_maximum": 0.000001839246536128325
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00009020520946129151,
+          "rms": 0.000012692023089130852,
+          "signed_at_output_maximum": 0.00001980830092059016
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.00007643398446849359,
+          "rms": 0.00001259406475311419,
+          "signed_at_output_maximum": -0.00003873713662068401
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.0002713110931061302,
+          "rms": 0.00004801221948197412,
+          "signed_at_output_maximum": -0.00023529253844724318
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000010676405067133743,
+          "rms": 0.0000020760056572683957,
+          "signed_at_output_maximum": 0.000005796707329003281
+        }
+      ]
+    },
+    {
+      "draw": 1,
+      "token": 0,
+      "input_sha256": "c64da250ad510037818625b009b5748ce20e630dc1c96e2040907dd35d1a4ccc",
+      "physical_slots": 16384,
+      "worst_slot": 3535,
+      "oracle_delta": 1.3322676295501878e-15,
+      "telescoping_residual": 1.3322676295501878e-15,
+      "output": {
+        "name": "complex_output_error",
+        "maximum": 0.0003919042795014149,
+        "rms": 0.00006814069139568484,
+        "signed_at_output_maximum": -0.000391904221285877
+      },
+      "without_imaginary_handoff_model": {
+        "name": "remove_inherited_imaginary_term",
+        "maximum": 0.0003801941713650626,
+        "rms": 0.00006480368322497948,
+        "signed_at_output_maximum": -0.0003265726324777063
+      },
+      "errors": [
+        {
+          "name": "normalized_real",
+          "maximum": 0.000015002151490861593,
+          "rms": 0.0000026612960631236296,
+          "signed_at_output_maximum": -5.165839054299681e-7
+        },
+        {
+          "name": "normalized_imaginary",
+          "maximum": 0.00016900905525618626,
+          "rms": 0.00002382397401769702,
+          "signed_at_output_maximum": -0.00006533158880817069
+        },
+        {
+          "name": "gate_backend",
+          "maximum": 0.0002221838998841541,
+          "rms": 0.00003191502777168678,
+          "signed_at_output_maximum": -0.000025532513012738178
+        },
+        {
+          "name": "antiderivative_backend",
+          "maximum": 0.0003268915123531002,
+          "rms": 0.00005692408190378933,
+          "signed_at_output_maximum": -0.00029934467158510003
+        },
+        {
+          "name": "down_backend",
+          "maximum": 0.000010599604728156464,
+          "rms": 0.0000020325176391515864,
+          "signed_at_output_maximum": -0.0000011788639739940265
+        }
+      ]
+    }
+  ],
+  "schema": "mollu/batch-085/layer-attribution/v1",
+  "source_revision": "8083cb2d60b0b33c0563d6fcee86d5d07c1d513f",
+  "source_sha256": "c2bfa39eec51e6960639dd8cba40912a0a4cbd97cabb55512933808dac95e8ba",
+  "started_utc": "2026-12-03T00:17:16.458109Z"
+}

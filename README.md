@@ -99,6 +99,16 @@ preparation, encrypted value folding and joint security
 remain open.
 [Wide integer decisions](research/decisions/batches-111-117.md)
 
+Server conversion of the first gap power now has matched
+fresh controls and an instrumented Trace. Fine switch keys
+cut the measured Trace residual by 15.3×. Every converted
+operand still missed the full even-output contract. Lean
+proves the required factor for uniform linear same-ring
+constant extraction. A stride-based value layout avoids
+that extraction, yet inherited weight error still exceeded
+the application gate in direct arithmetic.
+[Gap and value decisions](research/decisions/batches-118-122.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

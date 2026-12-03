@@ -1,4 +1,48 @@
-# Resume Mollu after Batch 117
+# Resume Mollu after Batch 122
+
+**Next experiment.** Change the error representation before
+the value multiply. At target degree 8,192 first test the
+NTT-friendly plaintext field `p=65537`, with `p=1+2^16`,
+against the one-field B108 bridge. Split a real cubic table
+coefficient into balanced radix-`2^15` digits, so each
+lookup phase has `|m|/2^16 ≤ 1/4`. The existing close-prime
+arithmetic then leaves a quarter-cell for error before
+transport. Use the first derivative coefficient `a₁` for
+this test. Its signed folded range is `[-45530,45530]`,
+and the split has maximum low magnitude 15,728 and high
+magnitude 1. The last two coefficient tables fit one
+digit each at the same radix. On the 128 table rows and
+their negations the noiseless check `phase = round(Q*m/2^16)`
+followed by the B108 centered decoder gives 56 direct misses
+at `p=65537` and none after splitting. This uses the archived
+`Q=70368744210433` and omits ring-switch and Trace error.
+Recombine in the field, then multiply by an actual encrypted
+quantized `G` at the same native ciphertext level and scale.
+Compare to B108 transport and fresh target-field
+encryption. Record every stage's actual signed residual,
+all slot mismatches, output level and scale, keys and
+operation costs. The pre-transport margin does not pay
+the ring switch, constant Trace, or the ciphertext product.
+Continue to a CRT cover and the existing BGV contraction
+only if one real field operation passes the declared gate.
+[Bridge semantics](batches/108-torus-residue-bridge.md) ·
+[Paid field suffix](batches/109-modular-value.md) · [Packed CKKS control](batches/110-packed-attention-control.md)
+
+The current server-gap route fails. In B119, independently
+scaled and fresh wide gadgets fail on the same largest
+gaps. Fresh redundant inputs pass even when the carry
+differs from its canonical value. Converting those digits
+still fails after a stronger blind-rotation bank and then
+after fine Trace. Fine Trace improves the median injected
+constant-phase residual by 15.3× but preserves no full even
+output. The additive constant extractor in the same ring
+needs a factor of 1,024 on the entire even subring. A stride
+lift avoids that factor, yet an exact value action on the
+inherited phases fails four of six model packets per arm.
+Dropping the identically zero weighted top lane alone
+would leave five noisy quotient lanes. Do not repeat the
+same server profile solely to repair a subset of decoded
+coefficients. [Current decisions](decisions/batches-118-122.md)
 
 Prepared balanced GGSW powers let the paired wide-integer
 lookup evaluate the complete 59-bit cubic. The full-power
@@ -12,38 +56,7 @@ per-head median to 225.024 ms from 308.755 ms. It preserves
 all 1,024 relevant even coefficients in each of twelve
 paired packets. Keep the complete even-grade contract in
 any continuation, since some odd coefficients change.
-[Current decisions](decisions/batches-111-117.md) · [Guarded cubic evidence](batches/117-even-guarded-cubic.md)
-
-**Next experiment.** Produce one actual signed gap digit
-GGSW from a higher-precision encrypted gap at the intended
-single-pair boundary. Use circuit bootstrapping or a priced
-private functional switch as the direct control. Record the
-digit decoding errors near a balanced carry and the final
-external-product equation, online material, fresh cost and
-operator precision. Compare with measured client-prepared
-issuance and the full CKKS packed cut. The noisy short LWE
-that suffices for selecting a lookup bin uses a noise width
-of one quantized gap step. Trusted nearest decoding recovers
-67 of 188 exact gap words. An optimistic replay that reuses
-the actual chosen coefficient rows and makes all subsequent
-integer operations exact still misses one of eighteen model
-outputs. Start with the balanced low radix-1024 digit. For
-the archived gap encoding, undo the public address offset
-and multiply the torus phase by 32 to obtain the low-digit
-phase modulo one. This preserves the relative noise and still
-requires the conversion into GGSW. Coarse address zero alone
-aliases gap words 0 and 15. Their exact cubic outputs differ
-by `16103044155/2199023255552` on that row, above twice the
-declared output tolerance for unit head sensitivity. Qualify this one digit and
-one encrypted consumer before pricing the ten-digit fan-out.
-The other even coefficients contain different
-table addresses, so preserving parity alone cannot turn
-the selected coefficient into a value multiplier. A ten-step
-Trace sum on the even subring can isolate the constant with
-a factor of `2^10`. Retaining 59 bits after an exact division
-would require starting that path at 69 plaintext bits. Price
-those switches and the resulting layout before claiming a
-complete value fold. [Noisy gap replay](../benchmarks/batch-116-noisy-gap-projection.json) · [Circuit bootstrapping control](https://eprint.iacr.org/2024/323) · [CKKS baseline](batches/110-packed-attention-control.md)
+[Prepared-power decisions](decisions/batches-111-117.md) · [Guarded cubic evidence](batches/117-even-guarded-cubic.md)
 
 ## Earlier results
 

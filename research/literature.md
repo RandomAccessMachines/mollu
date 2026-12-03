@@ -584,3 +584,28 @@ TUTTI is a later parallel small-message CKKS refresh reference
 with different representation and output contracts. It gives
 no measured comparison against the current packed attention
 cut. [Circuit bootstrapping](https://eprint.iacr.org/2017/430) · [Faster and Smaller](https://eprint.iacr.org/2024/323) · [TUTTI](https://arxiv.org/abs/2611.12854) · [Guarded prepared cubic](batches/117-even-guarded-cubic.md)
+
+## Batches 118–122 gap conversion and linear extraction
+
+The pinned FFT-style circuit bootstrapping already combines
+multi-output functional bootstrapping, normalization before
+HomTrace and gadget multiplication by encrypted ring
+secrets. Wang et al. extend the circuit bootstrap to higher
+precision integers. Liu, Micciancio and Polyakov, and Ma et
+al., treat full-domain flooring and digit extraction.
+Li, Liu and Ma's head-first approximate block decomposition
+already uses coarse leading information and noncanonical
+remainders. Mollu tests the concrete paired consumer with a
+reused coarse lookup, redundant pair and correlated error.
+The measured native replacements fail the declared useful
+consumer. [Integer FFT circuit bootstrapping](https://eprint.iacr.org/2024/1318) · [Head-first decomposition](https://eprint.iacr.org/2024/1672) · [Homomorphic floor](https://eprint.iacr.org/2021/1337) · [FDFB and digits](https://eprint.iacr.org/2023/645)
+
+Extended accumulators can reduce address discretization
+error without changing ring-key degree. That addresses a
+different error than the post-rotation Trace measured here.
+General ring switching already supplies degree-raising
+embeddings, and HERMES gives costs for changing layouts.
+The same-ring extraction result follows from geometric
+orthogonality for a 2-adic negacyclic root. The stride
+screen evaluates inherited arithmetic error after changing
+that output contract. [Extended accumulators](https://eprint.iacr.org/2023/402) · [HERMES](https://eprint.iacr.org/2023/1244) · [Current results](decisions/batches-118-122.md)

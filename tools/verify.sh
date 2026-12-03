@@ -262,6 +262,14 @@ python3 -m experiments.stories_noisy_gap_projection \
   | diff - benchmarks/batch-116-noisy-gap-projection.json
 python3 -m experiments.stories_guarded_cubic \
   | diff - benchmarks/batch-117-guarded-cubic-replay.json
+python3 -m experiments.stories_server_gap 118 \
+  | diff - benchmarks/batch-118-server-gap-replay.json
+python3 -m experiments.stories_server_gap 119 \
+  | diff - benchmarks/batch-119-gap-row-isolation-replay.json
+python3 -m experiments.stories_server_gap 120 \
+  | diff - benchmarks/batch-120-trace-noise-replay.json
+python3 -m experiments.stories_strided_value \
+  | diff - benchmarks/batch-122-strided-value.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

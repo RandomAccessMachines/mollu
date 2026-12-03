@@ -11,16 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test server-side preparation of a wide-integer gap digit for
-the working paired cubic. The asymmetric external product and
-prepared powers pass the encrypted 59-bit cubic output gate.
-The inputs are currently freshly issued GGSWs, and the
-ordinary affine product from lookup phases fails. Charge the
-precision, private functional switching, and published key
-material needed to produce one true digit from the encrypted
-gap. Keep the stock CKKS cut through value mixing and head
-folding as the full comparator.
-[Current decisions](decisions/batches-111-117.md) · [Continuation](continuation.md)
+Transport bounded table digits into one small odd plaintext
+field and execute the first encrypted multiply. The fine
+Trace and direct strided value paths missed the required
+output gate despite stronger sampled controls. Use the
+original B108 transport and a fresh native encrypted field
+value at matched scale and level. Continue to multiple
+fields only if the first operation has enough precision
+to matter. Keep the tuned CKKS cut through value mixing
+and head folding as the full comparator.
+[Current decisions](decisions/batches-118-122.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

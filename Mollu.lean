@@ -54,3 +54,4 @@ import Mollu.CategoricalRounding
 import Mollu.TorusResidue
 import Mollu.DigitCoordinateProduct
 import Mollu.PairedDigitHorner
+import Mollu.LinearScalarExtraction

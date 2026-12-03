@@ -431,6 +431,21 @@
       "scope": "Wide modular prepared external-product transcript",
       "statement": "The B106 short key is related to the long binary GLWE target. Request-dependent GGSWs encrypt signed gap digits under that long key. Joint security requires a transcript model for any server-side GGSW producer, recurrence, or conversion. The offline benchmark prepares already-quantized gap inputs with the secret in the issuer role.",
       "status": "Reference estimates do not establish security equivalence with CKKS or joint related-key security."
+    },
+    "ALG-52": {
+      "scope": "Linear constant extraction on a negacyclic power-of-two subring",
+      "statement": "The source lies in a commutative ring with y^(2^r)=-1. The extractor has fixed coefficients multiplying odd-root substitutions, and every input monomial must satisfy the complete scalar extraction equation. An additive coefficient map to ZMod (2^w) with r<=w determines divisibility of its representative.",
+      "status": "Lean proves geometric cancellation, the full extraction factor and coefficient divisibility. Alternate representations, restricted supports and cryptographic precision are outside the statement."
+    },
+    "NUM-20": {
+      "scope": "Gap-row substitution and one-head inherited value noise",
+      "statement": "The gate starts with declared fresh scalar GLWE or fresh gadget inputs on public fixtures. In the value screen, one measured head's phase error is propagated by ideal strided embedding and external multiplication with actual rounded value digits. Other heads and all added arithmetic are exact.",
+      "status": "Fresh controls, sampled server failures, exact Trace recurrences and the one-head finite screen are retained separately. This model is not a failure lower bound for encrypted error correction or a uniform accuracy guarantee."
+    },
+    "SEC-12": {
+      "scope": "Joint transcript of server gap-gadget conversion",
+      "statement": "The short LWE key is related to the long binary key. One or two rotation banks encrypt the short secret under that long key. The scheme-switch key encodes the long secret under itself, and the Trace keys expose its automorphic versions. The input may supply several GLWE encryptions of the same gap at different row scales.",
+      "status": "The exact exposure was inventoried. No joint security reduction or CKKS security equivalence has been established."
     }
   }
 }

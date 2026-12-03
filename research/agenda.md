@@ -14,7 +14,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Require protected recentering or a distinct carrier before B204's first wrapped value product. Separate the actual alias, then charge fragment recovery, arithmetic, conversion and key material against B168. |
-| Optimization | Pair B203's qualified compact prefix against composed B177 at the trained first-block release. Retain the delayed control and B202's historical all-head rejection. Consider B205's scalar-factor footprint only as a separate intervention. |
+| Optimization | Evaluate B205's broadcast factors using B203's compact ciphertexts and keys. B206 retained the sampled outputs and bank saving, with diagnostic timing only. Preserve the delayed B177 control and B202's historical all-head rejection. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
 

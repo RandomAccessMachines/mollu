@@ -1,19 +1,28 @@
-# Resume Mollu after Batch 205
+# Resume Mollu after Batch 206
 
-**Next measurement gate.** Pair B203's complete head-zero
-release with composed B177 using fresh key blocks, disjoint
-warmup and a bound exclusive CPU window. B203 passed the two
-held-out packets and reduced the serialized bank by
-164,631,936 B on one correctness draw. Public preparation
-increased by 21,495,808 coefficient bytes. Keep the two
-deployments' basis and key differences explicit. Retain
-B177's separately measured delayed alternative. If the
-compact result warrants a further intervention, B205's
-exact broadcast chart can remove the eight prepared
-vector factors. Its scalar backend remains untested.
-[B203 native consumer](batches/203-consumer-rms.md) ·
+**Next execution gate.** Test B205's broadcast inverse against
+the B203 vector factors using the same compact basis, realized
+keys and ciphertexts. First compare a scalar addition with its
+constant-vector encoding at both actual factor scales. Feed the
+broadcast factors through the complete trained first block and
+require the same active and guard tests. Establish whether the
+22,020,096 B prepared-coefficient saving survives actual
+allocation and encoding. A later eligible performance test
+should include the smaller delayed B177 control, with setup and
+online costs kept separate.
 [B205 broadcast bound](batches/205-broadcast-inverse.md) ·
-[Current handoffs](decisions/batches-203-205.md)
+[B177 delayed control](batches/177-delayed-first-layer.md)
+
+**Closed B206 timing attempt.** Four fresh key blocks confirm the
+sampled release and the 164,631,936 B wire-key difference against
+composed B177. The single allowed attempt completed and bound all
+artifacts. The observer detected a competing host process, making
+the timing diagnostic. The paired CPU median was about 9.59%
+lower and the compact path lost the fourth block. Preserve the
+compact candidate for its provisioning gain and preserve the
+incumbent for performance comparisons.
+[B203 native consumer](batches/203-consumer-rms.md) ·
+[B206 comparison](batches/206-paired-consumer-rms.md)
 
 **Discovery gate.** B204 closes decode-only odd alignment
 for B201's gain fragments. The standard value product

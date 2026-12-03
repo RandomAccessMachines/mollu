@@ -5099,17 +5099,17 @@
       "theorems": [],
       "assumptions": ["ALG-87"],
       "expected_correctness": "The control and the compact candidate pass the distinct required inverse and shared trained-release gates on the archived and new held-out packets. The original inactive inverse condition remains failed.",
-      "complexity": "The inverse uses four squares, two pair products and one final product across three ciphertext multiplication levels. Comparative latency is pending.",
+      "complexity": "The inverse uses four squares, two pair products and one final product across three ciphertext multiplication levels. B206's 9.59% lower paired CPU median was diagnostic, with one key-block loss and a disqualifying process observation.",
       "memory": "Actual serialized bank decreases by 164,631,936 B and requests by 3,145,824 B. Prepared public coefficient geometry increases by 21,495,808 B. Loaded memory is open.",
-      "weaknesses": ["One fresh key draw with a frozen two-token packet contract.", "The Q0 output releases head zero. Uniform precision, RSS and the joint security transcript are unresolved."],
+      "weaknesses": ["Five sampled key draws with a frozen two-token packet contract across B203 and B206.", "The Q0 output releases head zero. Uniform precision, RSS and the joint security transcript are unresolved."],
       "counterexamples": ["benchmarks/batch-202-factored-rms.json"],
       "implementation": ["experiments/stories_b203_consumer_rms.py", "experiments/replay_b203_consumer_rms.py", "experiments/quantized/stories_b203_consumer_rms_test.go"],
-      "benchmarks": ["benchmarks/batch-203-consumer-rms-fixture.json", "benchmarks/batch-203-consumer-rms-raw.json", "benchmarks/batch-203-consumer-rms-replay.json"],
+      "benchmarks": ["benchmarks/batch-203-consumer-rms-fixture.json", "benchmarks/batch-203-consumer-rms-raw.json", "benchmarks/batch-203-consumer-rms-replay.json", "benchmarks/batch-206-paired-consumer-rms/4c75f9e1-fa2b-4829-ac18-d9a47af2ba02/summary.json"],
       "review": "research/reviews/batch-203-independent.md",
-      "status": {"consumer_precision": "Sampled native pass", "serialized_wire": "Measured and independently replayed", "latency": "Pending", "security": "Open"},
+      "status": {"consumer_precision": "Sampled native pass", "serialized_wire": "Measured and independently replayed", "latency": "Diagnostic and below the all-block criterion", "security": "Open"},
       "outcome": {"class": "D", "scope": "Smaller CKKS provisioning for the trained first-block release."},
       "decision": "Retain the qualified head-zero candidate. Keep the B202 all-head rejection and B177 baseline.",
-      "next": "Pair the complete composed and compact paths across fresh keys under a bound exclusive CPU window."
+      "next": "Evaluate the scalar prepared-footprint intervention separately and retain delayed B177 for the next full performance comparison."
     },
     {
       "id": "FHE-133",
@@ -5369,6 +5369,7 @@
     "202",
     "203",
     "204",
-    "205"
+    "205",
+    "206"
   ]
 }

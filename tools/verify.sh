@@ -372,6 +372,8 @@ python3 -m experiments.replay_b202_witness
 python3 -m experiments.replay_b203_consumer_rms | diff - benchmarks/batch-203-consumer-rms-replay.json
 python3 -m experiments.aligned_odd_carrier_screen --verify
 python3 -m experiments.broadcast_inverse_screen | diff - benchmarks/batch-205-broadcast-inverse.json
+python3 -m experiments.observe_b206_consumer_rms audit \
+  benchmarks/batch-206-paired-consumer-rms/4c75f9e1-fa2b-4829-ac18-d9a47af2ba02 --verify-summary
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -1,0 +1,275 @@
+{
+  "contrasts": {
+    "C/B": {
+      "blocks": [
+        {
+          "cpu_difference_ns": -11566000,
+          "cpu_ratio": 0.8800145235748742,
+          "draw": 0,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -11434582,
+          "wall_ratio": 0.8812614977936625
+        },
+        {
+          "cpu_difference_ns": -12282000,
+          "cpu_ratio": 0.871026683048231,
+          "draw": 1,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -12292667,
+          "wall_ratio": 0.8709226889965158
+        },
+        {
+          "cpu_difference_ns": -12949000,
+          "cpu_ratio": 0.8641708537442438,
+          "draw": 2,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -12935124,
+          "wall_ratio": 0.8643136782574892
+        },
+        {
+          "cpu_difference_ns": -10046000,
+          "cpu_ratio": 0.8953279986663333,
+          "draw": 3,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -9926499,
+          "wall_ratio": 0.8964550660995187
+        },
+        {
+          "cpu_difference_ns": -13411000,
+          "cpu_ratio": 0.859629474565627,
+          "draw": 4,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -13396416,
+          "wall_ratio": 0.8597772910492164
+        },
+        {
+          "cpu_difference_ns": -13995000,
+          "cpu_ratio": 0.8537816179620323,
+          "draw": 5,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -14016292,
+          "wall_ratio": 0.8535710835575715
+        },
+        {
+          "cpu_difference_ns": -13836000,
+          "cpu_ratio": 0.8559695200024984,
+          "draw": 6,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -13822709,
+          "wall_ratio": 0.855939541900402
+        },
+        {
+          "cpu_difference_ns": -14130000,
+          "cpu_ratio": 0.8544169465680315,
+          "draw": 7,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -14197333,
+          "wall_ratio": 0.8537429215660446
+        },
+        {
+          "cpu_difference_ns": -14083000,
+          "cpu_ratio": 0.8531414568017102,
+          "draw": 8,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -14060835,
+          "wall_ratio": 0.8533404796572535
+        },
+        {
+          "cpu_difference_ns": -13518000,
+          "cpu_ratio": 0.8582037887846938,
+          "draw": 9,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -13515959,
+          "wall_ratio": 0.8582059247736717
+        },
+        {
+          "cpu_difference_ns": -11862000,
+          "cpu_ratio": 0.8756668937686704,
+          "draw": 10,
+          "first": "B",
+          "order": "BC",
+          "wall_difference_ns": -11840041,
+          "wall_ratio": 0.8758825868013015
+        },
+        {
+          "cpu_difference_ns": -13165000,
+          "cpu_ratio": 0.8637657163553578,
+          "draw": 11,
+          "first": "C",
+          "order": "CB",
+          "wall_difference_ns": -13384458,
+          "wall_ratio": 0.8616748369663167
+        }
+      ],
+      "cpu_median_difference_ns": -13288000.0,
+      "cpu_ratios": {
+        "max": 0.8953279986663333,
+        "min": 0.8531414568017102,
+        "quartiles": [
+          0.8555813766438817,
+          0.8616975954604924,
+          0.8721867357283409
+        ]
+      },
+      "joint_target": true,
+      "order_wall_median_ratios": {
+        "B": 0.8620454846533527,
+        "C": 0.8599403808699942
+      },
+      "speed_target": true,
+      "wall_median_difference_ns": -13390437.0,
+      "wall_ratios": {
+        "max": 0.8964550660995187,
+        "min": 0.8533404796572535,
+        "quartiles": [
+          0.8553903868168127,
+          0.8607260640077665,
+          0.8721626634477122
+        ]
+      },
+      "wire_delta_bytes": -434176
+    }
+  },
+  "profiles": {
+    "B": {
+      "complete_wire_bytes": 7243840,
+      "cpu_ns": {
+        "max": 49447000,
+        "min": 47236000,
+        "quartiles": [
+          47632750.0,
+          47919500.0,
+          48103500.0
+        ]
+      },
+      "distinct_timed_clients": 24,
+      "gc_cycles": 55,
+      "max_hidden": 8.367575954767793e-05,
+      "max_paired_complex": 0.08645230515902387,
+      "max_score": 0.08389047825767193,
+      "median_allocated_bytes": 43414800.0,
+      "passing_samples_including_warmup": 36,
+      "profile": "std-n4096-two-drops",
+      "public_preparation": {
+        "allocation_bytes": 4281136,
+        "material_sha256_after": "024305b2197d527acede0f6a22689a0c146e83fe5b8d7c2a2adbd3c68b26eab5",
+        "material_sha256_before": "024305b2197d527acede0f6a22689a0c146e83fe5b8d7c2a2adbd3c68b26eab5",
+        "prepare_ns": 5031375,
+        "server_workspace_count": 1
+      },
+      "reply_bytes": 296992,
+      "stages_median_ns": {
+        "client_setup": 237604.0,
+        "combine": 219063.0,
+        "encode": 20393645.5,
+        "first": 13321041.5,
+        "release": 198437.5,
+        "reply_open": 112625.0,
+        "reply_pack": 55833.0,
+        "request_open": 4129333.5,
+        "request_pack": 1811271.0,
+        "second": 7239500.5
+      },
+      "wall_ns": {
+        "max": 49454125,
+        "min": 47224208,
+        "quartiles": [
+          47637020.5,
+          47845562.0,
+          48093865.0
+        ]
+      }
+    },
+    "C": {
+      "complete_wire_bytes": 6809664,
+      "cpu_ns": {
+        "max": 44242000,
+        "min": 40783000,
+        "quartiles": [
+          40991500.0,
+          41341500.0,
+          41546000.0
+        ]
+      },
+      "distinct_timed_clients": 24,
+      "gc_cycles": 50,
+      "max_hidden": 0,
+      "max_paired_complex": 0,
+      "max_score": 0,
+      "median_allocated_bytes": 40056928.0,
+      "passing_samples_including_warmup": 36,
+      "profile": "bgv-100-early-packed",
+      "public_preparation": {
+        "allocation_bytes": 14917864,
+        "material_sha256_after": "6555ac79599f285020f8fc315bc0db1bd3af5884fd9630469e3f8345d7b1ec93",
+        "material_sha256_before": "6555ac79599f285020f8fc315bc0db1bd3af5884fd9630469e3f8345d7b1ec93",
+        "prepare_ns": 17519916,
+        "server_workspace_count": 1
+      },
+      "reply_bytes": 256032,
+      "stages_median_ns": {
+        "client_setup": 218916.5,
+        "combine": 218791.5,
+        "encode": 17241520.5,
+        "first": 10083145.5,
+        "release": 205521.0,
+        "reply_open": 104396.0,
+        "reply_pack": 50750.0,
+        "request_open": 3961541.5,
+        "request_pack": 1863395.5,
+        "second": 7177708.0
+      },
+      "wall_ns": {
+        "max": 44238542,
+        "min": 40776375,
+        "quartiles": [
+          40971384.75,
+          41332750.5,
+          41557801.5
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "campaign_pid": 42410,
+    "campaign_sha256": "8515c7f6f0408cbf8b841b1d762e65d2c9fd447c8865079dada4af4f351c408d",
+    "configuration_sha256": "5d731038ac8d2273d9ee7f2a1113524915d1e2a6772cc61695d705b880c5eeca",
+    "eligibility": {
+      "execution_completeness": "complete",
+      "numerical_and_metadata_correctness": "pass",
+      "observed_interference": "none_sampled",
+      "provenance_validation": "pass",
+      "reservation": "covers_execution",
+      "timing_eligibility": "eligible"
+    },
+    "eligibility_failure": null,
+    "executable_sha256": "f5b6cbbfe3c5a13576957a79563f247b48ef48bb73d1379f7dbacdbe1074a6a6",
+    "expected_manifest_sha256": "1500879459819e39d643095276b0301d54c8dd60bfe42d0bee68bf2ebb46670e",
+    "host": {
+      "boot_identity": "1795766150:114746",
+      "clock": "mach_absolute_time()",
+      "machine": "arm64",
+      "name": "leektui-MacBookPro.local",
+      "system": "Darwin"
+    },
+    "launch_to_exit_ns": 4342079770,
+    "maximum_gap_ns": 2099525937,
+    "observer_checks": 5,
+    "protocol": "mollu-batch243-classifier-fresh-client/v1",
+    "run_uuid": "2382cff9-7462-4a77-a6bc-368fbcfae2d2",
+    "samples_bound_to_execution": 48,
+    "source_dirty": false,
+    "source_revision": "5f0321af6f2e4b818c6a1d97757f2e76edf1f608",
+    "source_tree_sha256": "2dd6daf0158c00bd19e4a6c4932d980e04196358296676204b4fd838235564f5"
+  }
+}

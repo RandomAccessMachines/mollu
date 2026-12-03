@@ -1,0 +1,18 @@
+# Batch 240 · Early BGV modulus drop before the second trained square
+
+Freeze 2026-12-04 KST from `a542fb4` with the B237 phase diagnosis as the reference. The observed width-eight failure came from new wraps at the final ciphertext prime. The original post-drop off-coset field residues were zero on those inputs. Test whether one ordinary centered level drop on the degree-two hidden state reduces the phase before the second square enough for the same width-eight reply. Keep the B046 trained two-stage model, B049/B236 layout, all 64 encrypted input columns, degree 4,096, field 147,457, 512 slots, dense ternary key and empty evaluation-key bank. Keep both nonlinear stages and the original exact ten-score release from the joint output basis.
+
+The three new rows use the pinned Lattigo `LogQ` sampler at root order 16,384 without changing its upstream-first alternation. Independently derive and match the exact prime integers and active wire widths before a draw. Put one ordinary drop at the end of the first layer in each candidate.
+
+| Row, tie order | Nominal LogQ | Exact ordered Q primes | Wire bits | Hidden, final drops | Full width-eight wire forecast |
+|---|---|---|---|---|---:|
+| A | 59, 42 | 576460752303439873, 4398046150657 | 60, 42 | 1, 0 | 6,991,936 B |
+| B | 50, 25, 25 | 1125899906826241, 33538049, 33292289 | 50, 25, 25 | 1, 1 | 6,809,664 B |
+| C | 49, 23, 29 | 562949952847873, 8404993, 536903681 | 49, 24, 30 | 1, 1 | 7,001,152 B |
+| Incumbent | B049 | 9007199254429697, 9007199254364161 | 53, 53 | 0, 1 | 7,218,240 B |
+
+The incumbent request is 6,946,848 B. Validate actual tight request and reply lengths against every prime's width and measure each complete in-process wire. Compare against the admitted B236 standard CKKS complete wire of **7,243,840 B**, using its unchanged request and two packed replies. This is a qualification of the BGV alternative, without a runtime claim.
+
+Explore exactly one fresh key per row for the extrema and the original 512-query pilot. Each cohort uses one encrypted request and one evaluated output; both ordinary and packed replies use those realized output words. Require the exact hidden state and all ten ordinary and packed released scores, the correct metadata and canonical round-trip words, and the whole wire strictly below the standard CKKS control. Preserve numerical failures and every phase diagnostic. Among eligible new candidates the smallest complete wire wins, breaking ties in A, B, C order. The incumbent remains a control and has its own recorded outcome. If no new row meets the frozen gate, record the negative result and consume no holdout keys. Otherwise bind the selected row to the exploratory receipt hash, then use it on both archived 512-query confirmation groups on each of two fresh independent keys. Keep the same gates and parameters, with no retuning, replacement keys or post-hoc exclusions.
+
+Audit the centered T-scaled phase of the hidden and output states, before and after each actual ordinary drop. Use an independent exact CRT reconstruction, verify component quotient and phase quotient identities and record the amount and location of wrapping and the off-coset residues with actual scale metadata. For the width-eight output, reuse the existing public monomial combination and small-ring decode. Check native complete packed phases against the integer shifted sums. Report separately the selected off-coset residue, the new packing wrap and their possible cancellation. Use one CPU lease and no timing campaign. [B237 phase diagnosis source](237-bgv-packed-phase-spec.md) · [B236 known packed paths](236-keyless-packed-reply.md) · [BGV modulus switching](https://eprint.iacr.org/2011/277)

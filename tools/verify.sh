@@ -336,6 +336,8 @@ diff -u benchmarks/batch-168-shared-weighted-replay.json .check/batch-168-shared
 python3 -m experiments.stories_raw_bgv_gain --verify
 python3 -m experiments.replay_attention_successor > .check/batch-170-projected-residual-rms-replay.json
 diff -u benchmarks/batch-170-projected-residual-rms-replay.json .check/batch-170-projected-residual-rms-replay.json
+python3 -m experiments.replay_shared_rms > .check/batch-171-shared-rms-replay.json
+diff -u benchmarks/batch-171-shared-rms-replay.json .check/batch-171-shared-rms-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

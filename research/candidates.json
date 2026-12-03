@@ -4203,6 +4203,32 @@
       "outcome": {"class": "E", "scope": "Actual encrypted CKKS baseline through a first-layer nonlinear successor at matched model semantics."},
       "decision": "Retain the tuned composed-projection successor as the paid control for the shared-power projection and all later hybrid comparisons.",
       "next": "Give B168 and this control the same forecast six-limb successor and run both real chained arms in one paired campaign."
+    },
+    {
+      "id": "FHE-103",
+      "title": "Shared-power projection with an unchanged encrypted RMS successor",
+      "origin": "Batch 171 funds both B168 and the B170 composed control with the same usable Q6 residual and normalization boundary.",
+      "prior_art": ["Paterson–Stockmeyer", "Lazy CKKS polynomial evaluation, ePrint 2020/1549", "B170 paid composed successor"],
+      "novelty": "An observed application-specific schedule improvement through a real nonlinear successor. The constituent projection and RMS identities remain established algebra.",
+      "hypothesis": "The shared schedule remains faster and uses less serialized key material when both arms must execute the same subsequent residual and RMSNorm on their actual ciphertexts.",
+      "construction": "Translate the shared projection six levels down in the output schedule without changing its consumed prime sequence. Pair the exact same skip ciphertext and six downstream Galois keys, then run the unchanged B170 Hermitian-RMS suffix.",
+      "specification": "research/batches/171-shared-rms-pair.md",
+      "manuscript": "research/batches/171-shared-rms-pair.md",
+      "formal": ["Mollu/FeaturePanels.lean"],
+      "theorems": ["Mollu.FeaturePanels.paired_feature_energy", "Mollu.FeaturePanels.paired_feature_weight", "Mollu.FeaturePanels.head_rotation"],
+      "assumptions": ["ALG-64", "NUM-31", "NUM-34"],
+      "expected_correctness": "The offset regression validates level and scale and rejects an insufficient value operand. The full-ring pilot and both paired schedules pass all declared RMS checks.",
+      "complexity": "Four paired diagnostic key blocks all favor the candidate. Median total CPU ratio is 0.911867 and median paired delta is minus 81.2665 ms. The common suffix has a median paired delta of +0.128 ms.",
+      "memory": "Measured serialized key bank drops from 308829518 to 278943086 B. One net request limb is saved. Allocation volume rises about 20.04 percent. Peak residency remains unmeasured.",
+      "weaknesses": ["The cooperative exclusive campaign has no bound observer.", "Different Q exposures and related-key transcripts leave security comparability open.", "Both Q0 replies need a paid next-stage plan. The four paired model blocks represent 32 independent two-token pairs each."],
+      "counterexamples": [],
+      "implementation": ["experiments/quantized/stories_shared_weighted_projection_test.go", "experiments/quantized/stories_attention_successor_test.go", "experiments/replay_shared_rms.py"],
+      "benchmarks": ["benchmarks/batch-171-shared-rms-pilot-raw.json", "benchmarks/batch-171-shared-rms-diagnostic-raw.json", "benchmarks/batch-171-shared-rms-replay.json"],
+      "review": "research/reviews/batch-171-independent.md",
+      "status": {"native": "Sampled pass", "cpu": "Paired diagnostic win", "storage": "Measured serialized reduction", "security": "Open"},
+      "outcome": {"class": "D", "scope": "Diagnostic complete encrypted projection-to-RMS schedule improvement at a fixed two-token model boundary."},
+      "decision": "Retain the shared-power projection as the stronger observed native comparison through the real RMS successor.",
+      "next": "Price a common secure continuation and carry both actual encrypted results through the pinned first MLP and residual before expanding to more layers."
     }
   ],
   "batches": [
@@ -4375,6 +4401,7 @@
     "167",
     "168",
     "169",
-    "170"
+    "170",
+    "171"
   ]
 }

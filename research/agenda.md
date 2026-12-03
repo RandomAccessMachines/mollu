@@ -14,9 +14,9 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Screen a protected coarse coordinate before any wrapped gain experiment. The direct F17 scalar and no-wrap integer proposals fail their scoped B169 tests, and the deep projected return fails its key screen. Price actual conversion and the next encrypted consumer. |
-| Optimization | Compare B168's exact shared-power evaluator and composed CKKS through the same B170 encrypted residual and RMSNorm, with equal output depth, error, and packing. |
-| Verification | Bind paired execution to the actual staged error, key inventory and phase scope. Look for a numerical failure when the high-prefix limbs are shifted, before interpreting timing. |
-| Integration | Use the post-W_O boundary already matched to Prune model semantics. After pairing the two usable RMS outputs, carry the actual cipher into the first MLP without hiding refresh or slot conversion costs. |
+| Optimization | Use B171's paid matched RMS successor as the incumbent. Price a common continuation at usable security, including extra upstream key levels versus refresh, before carrying both outputs through the first MLP. |
+| Verification | Bind paired execution to the actual staged error, key inventory and phase scope. Review conventional and joint key exposure separately and require observer-bound timing for confirmation. |
+| Integration | Consume the actual B171 post-RMS ciphertext through the pinned first MLP and residual. Charge any layout conversion and keep end-to-end error and terminal levels matched. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate

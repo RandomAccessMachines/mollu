@@ -3,6 +3,7 @@ package quantized
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"math"
 	"math/cmplx"
 	"os"
@@ -17,14 +18,16 @@ import (
 )
 
 const (
-	successorLevel   = 6
-	successorLow     = 1.0 / 32
-	successorHigh    = 1.0 / 4
-	successorCenter  = (successorLow + successorHigh) / 2
-	successorRadius  = (successorHigh - successorLow) / 2
-	successorEpsilon = 1e-5
-	successorSquareQ = 120259674113
-	successorSHA     = "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
+	successorComposed = "composed"
+	successorShared   = "shared_weighted"
+	successorLevel    = 6
+	successorLow      = 1.0 / 32
+	successorHigh     = 1.0 / 4
+	successorCenter   = (successorLow + successorHigh) / 2
+	successorRadius   = (successorHigh - successorLow) / 2
+	successorEpsilon  = 1e-5
+	successorSquareQ  = 120259674113
+	successorSHA      = "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
 )
 
 type successorRow struct {
@@ -79,6 +82,7 @@ type successorPacket struct {
 }
 
 type successorRun struct {
+	Arm    string                  `json:"arm"`
 	Bank   terminalAttentionWire   `json:"key_bank"`
 	Keys   []terminalAttentionWire `json:"key_material"`
 	Caps   map[int]int             `json:"rotation_caps"`
@@ -93,7 +97,7 @@ func successorPack(v [attentionFeatures]float64, f int) complex128 {
 }
 
 func successorInputs(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, enc *rlwe.Encryptor,
-	rows []projectionIngressRow, fixture []successorRow, radii []int, gapScale rlwe.Scale,
+	rows []projectionIngressRow, fixture []successorRow, radii []int, gapScale rlwe.Scale, weighted bool, skipCT *rlwe.Ciphertext,
 ) []*rlwe.Ciphertext {
 	t.Helper()
 	query, k0, k1 := make([]float64, p.MaxSlots()), make([]float64, p.MaxSlots()), make([]float64, p.MaxSlots())
@@ -119,13 +123,43 @@ func successorInputs(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, enc
 		return ct
 	}
 	ks, vs := rlwe.NewScale(p.Q()[p.MaxLevel()]), rlwe.NewScale(1<<33)
+	valueLevel := successorLevel + 1
+	if weighted {
+		valueLevel++
+	}
+	if skipCT == nil {
+		skipCT = ready(skip, successorLevel, p.DefaultScale())
+	}
 	return []*rlwe.Ciphertext{ready(query, p.MaxLevel(), gapScale), ready(k0, p.MaxLevel(), ks),
-		ready(k1, p.MaxLevel(), ks), ready(u, successorLevel+1, vs), ready(v, successorLevel+1, vs),
-		ready(skip, successorLevel, p.DefaultScale())}
+		ready(k1, p.MaxLevel(), ks), ready(u, valueLevel, vs), ready(v, valueLevel, vs), skipCT}
+}
+
+func successorComposedProjection(p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
+	gate polynomial.PolynomialVector, gap *rlwe.Ciphertext, values featurePanelInput,
+) (*rlwe.Ciphertext, error) {
+	weight, err := eval.Evaluate(gap, gate, rlwe.NewScale(2*p.Q()[successorLevel+1]))
+	if err != nil {
+		return nil, fmt.Errorf("P47: %w", err)
+	}
+	projected, err := trace.MulRelinNew(weight, values.difference)
+	if err != nil {
+		return nil, fmt.Errorf("weighted value: %w", err)
+	}
+	if err := trace.Rescale(projected, projected); err != nil {
+		return nil, fmt.Errorf("projection rescale: %w", err)
+	}
+	if err := trace.Add(projected, values.mean, projected); err != nil {
+		return nil, fmt.Errorf("projection mean: %w", err)
+	}
+	if err := projectionIngressFold(trace, projected, []int{32, 64, 128}); err != nil {
+		return nil, fmt.Errorf("head fold: %w", err)
+	}
+	return projected, nil
 }
 
 func successorEvaluate(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
 	gate polynomial.PolynomialVector, inverse bignum.Polynomial, weights [2]*rlwe.Plaintext, in []*rlwe.Ciphertext,
+	shared *sharedWeightedPlan,
 ) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
 	t.Helper()
 	start := mvbCPU(t)
@@ -135,26 +169,25 @@ func successorEvaluate(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval
 		return output, 0, fmt.Errorf("gap: %w", err)
 	}
 	output["gap"] = gap
-	values, err := projectionIngressValues(trace, in[3], in[4])
-	if err != nil {
-		return output, 0, fmt.Errorf("value difference: %w", err)
-	}
-	weight, err := eval.Evaluate(gap, gate, rlwe.NewScale(2*p.Q()[successorLevel+1]))
-	if err != nil {
-		return output, 0, fmt.Errorf("P47: %w", err)
-	}
-	projected, err := trace.MulRelinNew(weight, values.difference)
-	if err != nil {
-		return output, 0, fmt.Errorf("weighted value: %w", err)
-	}
-	if err := trace.Rescale(projected, projected); err != nil {
-		return output, 0, fmt.Errorf("projection rescale: %w", err)
-	}
-	if err := trace.Add(projected, values.mean, projected); err != nil {
-		return output, 0, fmt.Errorf("projection mean: %w", err)
-	}
-	if err := projectionIngressFold(trace, projected, []int{32, 64, 128}); err != nil {
-		return output, 0, fmt.Errorf("head fold: %w", err)
+	var projected *rlwe.Ciphertext
+	if shared == nil {
+		values, err := projectionIngressValues(trace, in[3], in[4])
+		if err != nil {
+			return output, 0, fmt.Errorf("value difference: %w", err)
+		}
+		projected, err = successorComposedProjection(p, trace, eval, gate, gap, values)
+		if err != nil {
+			return output, 0, err
+		}
+	} else {
+		values, err := sharedWeightedValues(trace, in[3], in[4], successorLevel)
+		if err != nil {
+			return output, 0, fmt.Errorf("shared value difference: %w", err)
+		}
+		projected, err = sharedWeightedTail(trace, eval, p, *shared, gap, values, nil)
+		if err != nil {
+			return output, 0, fmt.Errorf("shared projection: %w", err)
+		}
 	}
 	output["projected"] = projected
 	prefixCPU = mvbCPU(t) - start
@@ -242,14 +275,41 @@ func successorCheck(p ckks.Parameters, encoder *ckks.Encoder, dec *rlwe.Decrypto
 	return m, nil
 }
 
+func successorRotation(p ckks.Parameters, shift int) (cap int, gal uint64) {
+	cap, gal = successorLevel, p.GaloisElement(shift)
+	switch shift {
+	case 256, 512, 1024:
+		cap = p.MaxLevel() - 1
+	case 2048, 4096:
+		cap = successorLevel - 1
+	case -1:
+		gal = p.GaloisElementForComplexConjugation()
+	}
+	return cap, gal
+}
+
 func TestBatch170ProjectedResidualRMS(t *testing.T) {
+	runSuccessorCampaign(t, false)
+}
+
+func TestBatch171SharedRMS(t *testing.T) {
+	runSuccessorCampaign(t, true)
+}
+
+func runSuccessorCampaign(t *testing.T, paired bool) {
+	t.Helper()
 	archivePath, rosterPath, ingressPath := os.Getenv("MOLLU_B154_B089"), os.Getenv("MOLLU_B154_B132"), os.Getenv("MOLLU_B154_FIXTURE")
-	fixturePath, mode, receipt := os.Getenv("MOLLU_B170_FIXTURE"), os.Getenv("MOLLU_B170_MODE"), os.Getenv("MOLLU_B170_RECEIPT")
-	if fixturePath == "" && mode == "" && receipt == "" {
+	experiment, fullMode := "170", "profile"
+	if paired {
+		experiment, fullMode = "171", "diagnostic"
+	}
+	fixturePath := os.Getenv("MOLLU_B170_FIXTURE")
+	mode, receipt := os.Getenv("MOLLU_B"+experiment+"_MODE"), os.Getenv("MOLLU_B"+experiment+"_RECEIPT")
+	if mode == "" && receipt == "" {
 		t.Skip("requires the B170 public residual and normalization fixture")
 	}
 	if archivePath == "" || rosterPath == "" || ingressPath == "" || fixturePath == "" || receipt == "" ||
-		(mode != "pilot" && mode != "profile") || runtime.GOMAXPROCS(0) != 2 || os.Getenv("GOGC") != "100" ||
+		(mode != "pilot" && mode != fullMode) || runtime.GOMAXPROCS(0) != 2 || os.Getenv("GOGC") != "100" ||
 		os.Getenv("GOMEMLIMIT") != "2000MiB" {
 		t.Fatal("invalid B170 configuration")
 	}
@@ -276,48 +336,58 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 	q = append(q, archive.Moduli.Q[1:successorLevel]...)
 	q = append(q, successorSquareQ)
 	q = append(q, archive.Moduli.Q[featurePanelOffset+1:oddGapInputLevel+2]...)
-	p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{LogN: 14, Q: q, P: []uint64{archive.Moduli.P}, LogDefaultScale: 34})
+	full, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{LogN: 14, Q: q, P: []uint64{archive.Moduli.P}, LogDefaultScale: 34})
 	checkSignedCKKSError(t, err)
-	if p.MaxLevel() != successorLevel+8 || p.MaxSlots() != projectionStride*complexPanelWidth || p.LevelsConsumedPerRescaling() != 1 {
+	if full.MaxLevel() != successorLevel+8 || full.MaxSlots() != projectionStride*complexPanelWidth || full.LevelsConsumedPerRescaling() != 1 {
 		t.Fatal("wrong native successor shape")
 	}
-	gate := oddGapPolynomial(t, archive, p.MaxSlots())
+	gate := oddGapPolynomial(t, archive, full.MaxSlots())
 	gate.Mapping = make(map[int][]int, oddGapHeads)
-	for i := 0; i < p.MaxSlots(); i++ {
+	for i := 0; i < full.MaxSlots(); i++ {
 		h := i / terminalAttentionLanes % oddGapHeads
 		gate.Mapping[h] = append(gate.Mapping[h], i)
 	}
-	gapScale := projectionIngressScale(p.Q()[successorLevel:], rlwe.NewScale(2*p.Q()[successorLevel+1]))
-	squareScale := p.DefaultScale().Mul(p.DefaultScale()).Div(rlwe.NewScale(p.Q()[successorLevel]))
+	composedGapScale := projectionIngressScale(full.Q()[successorLevel:], rlwe.NewScale(2*full.Q()[successorLevel+1]))
+	squareScale := full.DefaultScale().Mul(full.DefaultScale()).Div(rlwe.NewScale(full.Q()[successorLevel]))
 	inverse := bignum.NewPolynomial(bignum.Chebyshev, fixture.Chebyshev, [2]float64{-1, 1})
-	var runs []successorRun
-	keyDraws := 3
-	if mode == "pilot" {
-		keyDraws = 1
+	var capped ckks.Parameters
+	var sharedPlan sharedWeightedPlan
+	orders := [][]string{{successorComposed}, {successorComposed}, {successorComposed}}
+	if paired {
+		capped, err = ckks.NewParametersFromLiteral(ckks.ParametersLiteral{LogN: 14, Q: q[:len(q)-1], P: full.P(), LogDefaultScale: 34})
+		checkSignedCKKSError(t, err)
+		sharedPlan = makeSharedWeightedPlanAt(t, capped, gate, successorLevel)
+		orders = [][]string{{successorComposed, successorShared}, {successorShared, successorComposed},
+			{successorComposed, successorShared}, {successorShared, successorComposed}}
 	}
-	for draw := 0; draw < keyDraws; draw++ {
-		var run successorRun
+	if mode == "pilot" {
+		orders = orders[:1]
+	}
+	shifts := []int{32, 64, 128, 256, 512, 1024, 2048, 4096, -1}
+	sources := complexPanelSourceHashes(t)
+	measureArm := func(arm string, secret *rlwe.SecretKey, common map[int]*rlwe.GaloisKey,
+		skips *[2]*rlwe.Ciphertext) successorRun {
+		run := successorRun{Arm: arm}
+		p, gapScale := full, composedGapScale
+		var weighted *sharedWeightedPlan
+		if arm == successorShared {
+			p, gapScale, weighted = capped, sharedPlan.gapScale, &sharedPlan
+		}
+		runtime.GC()
 		start := mvbCPU(t)
 		keygen := rlwe.NewKeyGenerator(p)
-		secret := keygen.GenSecretKeyNew()
 		relin := keygen.GenRelinearizationKeyNew(secret)
 		if relin.LevelQ() != p.MaxLevel() || relin.LevelP() != 0 {
 			t.Fatal("wrong successor relinearization basis")
 		}
 		var keys []*rlwe.GaloisKey
 		run.Caps = make(map[int]int)
-		for _, shift := range []int{32, 64, 128, 256, 512, 1024, 2048, 4096, -1} {
-			cap := successorLevel
-			gal := p.GaloisElement(shift)
-			switch shift {
-			case 256, 512, 1024:
-				cap = successorLevel + 7
-			case 2048, 4096:
-				cap = successorLevel - 1
-			case -1:
-				gal = p.GaloisElementForComplexConjugation()
+		for _, shift := range shifts {
+			cap, gal := successorRotation(p, shift)
+			key := common[shift]
+			if key == nil {
+				key = keygen.GenGaloisKeyNew(gal, secret, rlwe.EvaluationKeyParameters{LevelQ: &cap})
 			}
-			key := keygen.GenGaloisKeyNew(gal, secret, rlwe.EvaluationKeyParameters{LevelQ: &cap})
 			if key.LevelQ() != cap || key.LevelP() != 0 || key.GaloisElement != gal {
 				t.Fatal("wrong successor Galois basis or identity")
 			}
@@ -328,7 +398,7 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 		bank := rlwe.NewMemEvaluationKeySet(relin, keys...)
 		run.Bank = terminalAttentionWireRecord(t, "successor_bank", bank)
 		run.Keys = []terminalAttentionWire{terminalAttentionWireRecord(t, "relinearization", relin)}
-		for i, shift := range []int{32, 64, 128, 256, 512, 1024, 2048, 4096, -1} {
+		for i, shift := range shifts {
 			run.Keys = append(run.Keys, terminalAttentionWireRecord(t, fmt.Sprintf("rotation_%d", shift), keys[i]))
 		}
 		encoder, enc, dec := ckks.NewEncoder(p), rlwe.NewEncryptor(p, secret), rlwe.NewDecryptor(p, secret)
@@ -351,8 +421,9 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 			checkSignedCKKSError(t, encoder.Encode(coeff, weights[branch]))
 		}
 		run.Setup = mvbCPU(t) - start
-		packet := func(in []projectionIngressRow, reference []successorRow) (out successorPacket) {
-			inputs := successorInputs(t, p, encoder, enc, in, reference, archive.Selected.Radii, gapScale)
+		packet := func(sample int, in []projectionIngressRow, reference []successorRow) (out successorPacket) {
+			inputs := successorInputs(t, p, encoder, enc, in, reference, archive.Selected.Radii, gapScale, weighted != nil, skips[sample])
+			skips[sample] = inputs[5]
 			for i, name := range []string{"query", "previous_key", "current_key", "previous_value", "current_value", "skip"} {
 				out.Inputs = append(out.Inputs, terminalAttentionWireRecord(t, name, inputs[i]))
 			}
@@ -360,7 +431,7 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 			trace.events = nil
 			runtime.ReadMemStats(&before)
 			startCPU, startWall := mvbCPU(t), time.Now()
-			stages, prefix, err := successorEvaluate(t, p, trace, evaluator, gate, inverse, weights, inputs)
+			stages, prefix, err := successorEvaluate(t, p, trace, evaluator, gate, inverse, weights, inputs, weighted)
 			out.CPU, out.Wall = mvbCPU(t)-startCPU, time.Since(startWall).Nanoseconds()
 			out.PrefixCPU, out.SuffixCPU = prefix, out.CPU-prefix
 			runtime.ReadMemStats(&after)
@@ -380,7 +451,7 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 				level int
 				scale rlwe.Scale
 			}{
-				{"gap", successorLevel + 7, gapScale}, {"projected", successorLevel, p.DefaultScale()},
+				{"gap", p.MaxLevel() - 1, gapScale}, {"projected", successorLevel, p.DefaultScale()},
 				{"residual", successorLevel, p.DefaultScale()}, {"energy_coordinate", successorLevel - 1, squareScale.Mul(rlwe.NewScale(64 * successorRadius))},
 				{"inverse", 1, rlwe.NewScale(p.Q()[1])}, {"normalized", 0, p.DefaultScale()}, {"model", 0, p.DefaultScale()},
 			} {
@@ -433,28 +504,51 @@ func TestBatch170ProjectedResidualRMS(t *testing.T) {
 			out.Pass = out.Failure == ""
 			return out
 		}
-		run.Warmup = packet([]projectionIngressRow{ingress.Warmup}, []successorRow{fixture.Warmup})
-		run.Packet = packet(ingress.Pairs, fixture.Pairs)
-		runs = append(runs, run)
-		t.Logf("draw %d projection %.1f ms successor %.1f ms, gate warmup=%q packet=%q", draw+1, float64(run.Packet.PrefixCPU)/1e6,
-			float64(run.Packet.SuffixCPU)/1e6, run.Warmup.Failure, run.Packet.Failure)
+		run.Warmup = packet(0, []projectionIngressRow{ingress.Warmup}, []successorRow{fixture.Warmup})
+		run.Packet = packet(1, ingress.Pairs, fixture.Pairs)
+		return run
+	}
+	var runs []successorRun
+	sharedKeyCPU := make([]int64, len(orders))
+	for draw, order := range orders {
+		start := mvbCPU(t)
+		issuer := rlwe.NewKeyGenerator(full)
+		secret := issuer.GenSecretKeyNew()
+		common := make(map[int]*rlwe.GaloisKey)
+		if paired {
+			for _, shift := range shifts {
+				cap, gal := successorRotation(full, shift)
+				if cap <= successorLevel {
+					common[shift] = issuer.GenGaloisKeyNew(gal, secret, rlwe.EvaluationKeyParameters{LevelQ: &cap})
+				}
+			}
+		}
+		sharedKeyCPU[draw] = mvbCPU(t) - start
+		var skips [2]*rlwe.Ciphertext
+		for _, arm := range order {
+			run := measureArm(arm, secret, common, &skips)
+			runs = append(runs, run)
+			t.Logf("draw %d %s projection %.1f ms successor %.1f ms, gate warmup=%q packet=%q", draw+1, arm,
+				float64(run.Packet.PrefixCPU)/1e6, float64(run.Packet.SuffixCPU)/1e6, run.Warmup.Failure, run.Packet.Failure)
+		}
 	}
 	exe, err := os.Executable()
 	checkSignedCKKSError(t, err)
-	sources := complexPanelSourceHashes(t)
-	for _, name := range []string{"stories_attention_successor_test.go", "stories_projection_ingress_test.go"} {
-		sources[name] = complexPanelFileHash(t, name)
-	}
+	unchanged := maps.Equal(sources, complexPanelSourceHashes(t))
 	out, err := os.OpenFile(receipt, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 	checkSignedCKKSError(t, err)
 	w := json.NewEncoder(out)
 	w.SetIndent("", "  ")
-	checkSignedCKKSError(t, w.Encode(map[string]any{"schema": "mollu/batch-170/projected-residual-rms/v1", "mode": mode,
-		"timing_eligibility": "diagnostic", "q": p.Q(), "p": p.P(), "log_n": p.LogN(), "slots": p.MaxSlots(), "runs": runs,
+	checkSignedCKKSError(t, w.Encode(map[string]any{"schema": "mollu/batch-" + experiment + "/projected-residual-rms/v1", "mode": mode,
+		"timing_eligibility": "diagnostic", "q": full.Q(), "p": full.P(), "log_n": full.LogN(), "slots": full.MaxSlots(), "runs": runs,
+		"order": orders, "common_key_issuance_cpu_ns": sharedKeyCPU, "unchanged_during_execution": unchanged,
 		"fixture_sha256": successorSHA, "source_sha256": sources, "binary_sha256": complexPanelFileHash(t, exe),
 		"go": runtime.Version(), "os": runtime.GOOS, "arch": runtime.GOARCH, "gomaxprocs": runtime.GOMAXPROCS(0),
 		"gogc": os.Getenv("GOGC"), "gomemlimit": os.Getenv("GOMEMLIMIT")}))
 	checkSignedCKKSError(t, out.Close())
+	if !unchanged {
+		t.Error("changed source during evaluation")
+	}
 	for _, run := range runs {
 		if !run.Warmup.Pass || !run.Packet.Pass {
 			t.Error("the B170 composed path failed its gate")

@@ -1,16 +1,44 @@
-# Resume Mollu after Batches 168–170
+# Resume Mollu after Batch 171
 
-**Next comparison.** B168's explicit shared powers make the same
+**Next discriminating experiment.** B171 combines the faster
+shared-power projection with the same encrypted residual and
+RMSNorm as the composed control. Its 8.81% lower paired median
+diagnostic CPU and 9.68% lower serialized key bytes survive the
+full cut, with higher allocation volume and both outputs at Q0.
+Use the pinned first MLP as the next required consumer. First
+price keeping its levels throughout the upstream projection
+against a refresh at the actual post-RMS boundary. Use the best
+paid plan for both arms, require a viable security profile, and
+check the trained gate, value product and encrypted residual on
+the same ciphertext lineage with the cost of any repacking.
+[Paired projection and RMS](batches/171-shared-rms-pair.md) ·
+[Independent review](reviews/batch-171-independent.md)
+
+**Continuation preflight.** The B171 Q and P primes are all
+1 modulo 65,536, so the exact ordered basis permits the ordinary
+N=32,768 NTT geometry. This establishes algebraic compatibility,
+with security and a new packing contract still required. Adding
+six lower Q limbs and increasing the existing consumers' caps
+at N=32,768 models 1,448,083,456 B composed and 1,363,148,800 B
+shared key coefficients before any new MLP keys. These counts
+come from the current key union and `16*N*(L+1)*(L+2)` per
+singleton row bank at cap L. A direct Q0 refresh cannot use the
+stock message-ratio-256 profile on the B171 output. Its exact
+Q0 is 87,961,108,481 and Q0/scale is about 5.12, below the
+ScaleDown rounding threshold 128. Screen a different base prime
+or explicitly configured message ratio, then check the actual
+raise and nonlinear domain before measuring.
+[Pinned ScaleDown](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/evaluator.go)
+
+**Why the successor is funded.** B168's explicit shared powers make the same
 two-token projection both faster and smaller in four diagnostic
 paired blocks. Its Q0 output still has no nonlinear successor
 budget. B170 separately carried projected attention through the
 actual encrypted skip and model RMS weights at six added levels.
 An untuned energy-square prime failed the inverse step. The tuned
-prime succeeds and leaves the result at Q0. Give both projection
-arms that identical Q6 successor and compare full runtime and
-serialized banks without counting the earlier projection-only
-percentage as a combined speedup. Also carry the actual output
-into a gated feed-forward path before any model-level claim.
+prime succeeds and leaves the result at Q0. B171 used that
+identical Q6 contract in both arms and measured the combined
+workload independently of the projection-only result.
 [Measured shared projection](batches/168-shared-weighted.md) ·
 [Paid encrypted successor](batches/170-projected-residual-rms.md)
 

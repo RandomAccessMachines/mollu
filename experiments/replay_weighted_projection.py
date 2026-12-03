@@ -8,7 +8,7 @@ from experiments.replay_projection_ingress import F20, require
 from experiments.stories_projection_ingress import BENCH, ROOT, digest
 
 
-def load(name):
+def load(name, *, archived_source_leaves=None):
     raw = json.loads((BENCH / name).read_bytes(), parse_constant=lambda word: require(False, word))
     require(raw["archive_sha256"] == digest(BENCH / "batch-089-two-token-lut.json")
             and raw["roster_sha256"] == digest(BENCH / "batch-132-terminal-packed-attention-fixture.json")
@@ -18,8 +18,10 @@ def load(name):
             and raw["log_n"] == 14 and raw["gomaxprocs"] == 2 and raw["gogc"] == "100"
             and raw["gomemlimit"] == "2000MiB", "weighted experiment binding")
     require("stories_weighted_projection_test.go" in raw["source_sha256"], "missing native source binding")
+    sources = ROOT / "experiments/quantized"
     for name, sha in raw["source_sha256"].items():
-        require(digest(ROOT / "experiments/quantized" / name) == sha, f"changed source {name}")
+        leaf = (archived_source_leaves or {}).get(name, sources / name)
+        require(digest(leaf) == sha, f"changed source {name}")
     return raw
 
 

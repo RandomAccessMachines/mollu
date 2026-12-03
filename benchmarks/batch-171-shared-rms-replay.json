@@ -1,0 +1,337 @@
+{
+  "cpu_ratios": [
+    "843163/923190",
+    "419477/462443",
+    "20081/20736",
+    "838523/921029"
+  ],
+  "median_cpu_difference_ns": -81266500.0,
+  "median_cpu_ratio": "1550693623097/1700569525020",
+  "median_ratios_by_first_arm": {
+    "composed": "6003734393/6381089280",
+    "shared_weighted": "387059786761/425923413847"
+  },
+  "order": [
+    [
+      "composed",
+      "shared_weighted"
+    ],
+    [
+      "shared_weighted",
+      "composed"
+    ],
+    [
+      "composed",
+      "shared_weighted"
+    ],
+    [
+      "shared_weighted",
+      "composed"
+    ]
+  ],
+  "paired": [
+    {
+      "composed": {
+        "allocated_bytes": 121541880,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9464010754406903,
+          0.3782636738679681
+        ],
+        "key_bank_bytes": 308829518,
+        "key_coefficient_bytes": 308805632,
+        "max_fitted_rms_complex_error": 5.720122569431144e-06,
+        "max_guard_magnitude": 4.419979143986643e-06,
+        "max_model_rms_component_error": 0.0006917278090706747,
+        "max_projection_component_error": 0.0002964197536923577,
+        "online_cpu_ns": 923190000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 11,
+          "mul_relin": 16,
+          "relin": 6,
+          "rescale": 28,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 766749000,
+        "request_bytes": 17828692,
+        "successor_cpu_ns": 156441000,
+        "wall_ns": 919051500
+      },
+      "shared_weighted": {
+        "allocated_bytes": 145819704,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9464035666141455,
+          0.37826282155909025
+        ],
+        "key_bank_bytes": 278943086,
+        "key_coefficient_bytes": 278921216,
+        "max_fitted_rms_complex_error": 7.497190822081417e-05,
+        "max_guard_magnitude": 4.170719103933332e-06,
+        "max_model_rms_component_error": 0.00066934168926569,
+        "max_projection_component_error": 0.0002886027088203069,
+        "online_cpu_ns": 843163000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 12,
+          "mul_relin": 16,
+          "relin": 7,
+          "rescale": 27,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1,
+          "t16_integer_scale_raise": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 687348000,
+        "request_bytes": 17566532,
+        "successor_cpu_ns": 155815000,
+        "wall_ns": 839317708
+      }
+    },
+    {
+      "composed": {
+        "allocated_bytes": 121409744,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9463996808412918,
+          0.37826137513816394
+        ],
+        "key_bank_bytes": 308829518,
+        "key_coefficient_bytes": 308805632,
+        "max_fitted_rms_complex_error": 7.486784243658962e-06,
+        "max_guard_magnitude": 5.2543794511269424e-06,
+        "max_model_rms_component_error": 0.0006941677019194348,
+        "max_projection_component_error": 0.00029801368300878123,
+        "online_cpu_ns": 924886000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 11,
+          "mul_relin": 16,
+          "relin": 6,
+          "rescale": 28,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 770087000,
+        "request_bytes": 17828692,
+        "successor_cpu_ns": 154799000,
+        "wall_ns": 922190583
+      },
+      "shared_weighted": {
+        "allocated_bytes": 145819704,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9463987799204094,
+          0.3782623752882481
+        ],
+        "key_bank_bytes": 278943086,
+        "key_coefficient_bytes": 278921216,
+        "max_fitted_rms_complex_error": 7.450297863875615e-05,
+        "max_guard_magnitude": 4.919913146599024e-06,
+        "max_model_rms_component_error": 0.0007037367562158225,
+        "max_projection_component_error": 0.0003010272834290048,
+        "online_cpu_ns": 838954000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 12,
+          "mul_relin": 16,
+          "relin": 7,
+          "rescale": 27,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1,
+          "t16_integer_scale_raise": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 684040000,
+        "request_bytes": 17566532,
+        "successor_cpu_ns": 154914000,
+        "wall_ns": 835052791
+      }
+    },
+    {
+      "composed": {
+        "allocated_bytes": 121410352,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9464017934739111,
+          0.3782628051983795
+        ],
+        "key_bank_bytes": 308829518,
+        "key_coefficient_bytes": 308805632,
+        "max_fitted_rms_complex_error": 6.553035767883428e-06,
+        "max_guard_magnitude": 5.79140592879148e-06,
+        "max_model_rms_component_error": 0.0006898073807771743,
+        "max_projection_component_error": 0.0002961763831133765,
+        "online_cpu_ns": 850176000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 11,
+          "mul_relin": 16,
+          "relin": 6,
+          "rescale": 28,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 695479000,
+        "request_bytes": 17828692,
+        "successor_cpu_ns": 154697000,
+        "wall_ns": 848942416
+      },
+      "shared_weighted": {
+        "allocated_bytes": 145951040,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9464000744760337,
+          0.3782550337134169
+        ],
+        "key_bank_bytes": 278943086,
+        "key_coefficient_bytes": 278921216,
+        "max_fitted_rms_complex_error": 7.66973348832606e-05,
+        "max_guard_magnitude": 6.135743109074623e-06,
+        "max_model_rms_component_error": 0.0006880236082190683,
+        "max_projection_component_error": 0.0002934979145666275,
+        "online_cpu_ns": 823321000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 12,
+          "mul_relin": 16,
+          "relin": 7,
+          "rescale": 27,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1,
+          "t16_integer_scale_raise": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 668483000,
+        "request_bytes": 17566532,
+        "successor_cpu_ns": 154838000,
+        "wall_ns": 827838209
+      }
+    },
+    {
+      "composed": {
+        "allocated_bytes": 121939264,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9464001373104108,
+          0.3782633964832512
+        ],
+        "key_bank_bytes": 308829518,
+        "key_coefficient_bytes": 308805632,
+        "max_fitted_rms_complex_error": 7.574053240816165e-06,
+        "max_guard_magnitude": 4.0585354045109585e-06,
+        "max_model_rms_component_error": 0.000693688386426472,
+        "max_projection_component_error": 0.0002966597002219476,
+        "online_cpu_ns": 921029000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 11,
+          "mul_relin": 16,
+          "relin": 6,
+          "rescale": 28,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 766400000,
+        "request_bytes": 17828692,
+        "successor_cpu_ns": 154629000,
+        "wall_ns": 916835458
+      },
+      "shared_weighted": {
+        "allocated_bytes": 145819704,
+        "checked_complex_slots": 1024,
+        "energy_coordinate_range": [
+          -0.9463994753946987,
+          0.3782652767754925
+        ],
+        "key_bank_bytes": 278943086,
+        "key_coefficient_bytes": 278921216,
+        "max_fitted_rms_complex_error": 0.00011278356068168619,
+        "max_guard_magnitude": 3.987351402883011e-06,
+        "max_model_rms_component_error": 0.000692564848419952,
+        "max_projection_component_error": 0.00029651070046460976,
+        "online_cpu_ns": 838523000,
+        "operations": {
+          "coefficient_mul_then_add": 35,
+          "conjugate": 1,
+          "mul_raw": 12,
+          "mul_relin": 16,
+          "relin": 7,
+          "rescale": 27,
+          "rotate_1024": 2,
+          "rotate_128": 1,
+          "rotate_2048": 1,
+          "rotate_256": 2,
+          "rotate_32": 1,
+          "rotate_4096": 1,
+          "rotate_512": 2,
+          "rotate_64": 1,
+          "t16_integer_scale_raise": 1
+        },
+        "output_bytes": 262462,
+        "projection_cpu_ns": 683654000,
+        "request_bytes": 17566532,
+        "successor_cpu_ns": 154869000,
+        "wall_ns": 834602500
+      }
+    }
+  ],
+  "passes_diagnostic_target": true,
+  "schema": "mollu/batch-171/shared-rms-replay/v1",
+  "timing": "paired diagnostic"
+}

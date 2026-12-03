@@ -33,14 +33,14 @@ type sharedWeightedPlan struct {
 	weightedProjectionPlan
 	pairs     [3]sharedWeightedPair // low L15, high L15, H15
 	scale, q3 rlwe.Scale
+	base      int
 }
 
-func sharedWeightedScale(p ckks.Parameters) (input, power rlwe.Scale) {
-	q := p.Q()
-	power = rlwe.NewScale(q[2]).Div(rlwe.NewScale(sharedWeightedScaleRaise * sharedWeightedScaleRaise))
+func sharedWeightedScale(q []uint64, base int) (input, power rlwe.Scale) {
+	power = rlwe.NewScale(q[base+2]).Div(rlwe.NewScale(sharedWeightedScaleRaise * sharedWeightedScaleRaise))
 	product := new(big.Float).SetPrec(256).Set(&power.Value)
-	for level := 3; level <= 6; level++ {
-		e := new(big.Int).Exp(new(big.Int).SetUint64(q[level]), big.NewInt(1<<(level-3)), nil)
+	for offset := 3; offset <= 6; offset++ {
+		e := new(big.Int).Exp(new(big.Int).SetUint64(q[base+offset]), big.NewInt(1<<(offset-3)), nil)
 		product.Mul(product, new(big.Float).SetPrec(256).SetInt(e))
 	}
 	for i := 0; i < 4; i++ {
@@ -51,16 +51,25 @@ func sharedWeightedScale(p ckks.Parameters) (input, power rlwe.Scale) {
 
 func makeSharedWeightedPlan(t *testing.T, p ckks.Parameters, original polynomial.PolynomialVector) sharedWeightedPlan {
 	t.Helper()
+	return makeSharedWeightedPlanAt(t, p, original, 0)
+}
+
+func makeSharedWeightedPlanAt(t *testing.T, p ckks.Parameters, original polynomial.PolynomialVector, base int) sharedWeightedPlan {
+	t.Helper()
+	if base < 0 || base > p.MaxLevel()-7 || p.LevelsConsumedPerRescaling() != 1 {
+		t.Fatal("invalid shared weighted output base or rescale profile")
+	}
 	l, h := weightedProjectionPolynomials(t, original)
-	gapScale, powerScale := sharedWeightedScale(p)
-	gateScale := rlwe.NewScale(2 * p.Q()[1])
-	q2, q3 := rlwe.NewScale(p.Q()[2]), rlwe.NewScale(p.Q()[3])
+	q := p.Q()
+	gapScale, powerScale := sharedWeightedScale(q, base)
+	gateScale := rlwe.NewScale(2 * q[base+1])
+	q2, q3 := rlwe.NewScale(q[base+2]), rlwe.NewScale(q[base+3])
 	lo := gateScale.Mul(q2)
 	hi := lo.Div(powerScale)
 	lhi, llo := commonpoly.PolynomialVector(l).Factorize(16)
 	plan := sharedWeightedPlan{
 		weightedProjectionPlan: weightedProjectionPlan{low: l, high: h, gapScale: gapScale, lowScale: gateScale, t32Scale: powerScale},
-		scale:                  powerScale, q3: q3,
+		scale:                  powerScale, q3: q3, base: base,
 	}
 	for i, pv := range []commonpoly.PolynomialVector{llo, lhi, commonpoly.PolynomialVector(h)} {
 		right, left := pv.Factorize(8)
@@ -77,27 +86,27 @@ func makeSharedWeightedPlan(t *testing.T, p ckks.Parameters, original polynomial
 }
 
 func sharedWeightedPairEval(trace *oddGapTrace, eval *polynomial.Evaluator, basis commonpoly.PowerBasis,
-	pair sharedWeightedPair, q3 rlwe.Scale,
+	pair sharedWeightedPair, q3 rlwe.Scale, level int,
 ) (*rlwe.Ciphertext, error) {
 	t8 := basis.Value[8]
 	mergeScale := pair.scale.Mul(q3)
-	left, err := eval.EvaluatePolynomialVectorFromPowerBasis(3, pair.left, basis, mergeScale)
+	left, err := eval.EvaluatePolynomialVectorFromPowerBasis(level, pair.left, basis, mergeScale)
 	if err != nil {
 		return nil, fmt.Errorf("prepare left baby: %w", err)
 	}
-	right, err := eval.EvaluatePolynomialVectorFromPowerBasis(3, pair.right, basis, mergeScale.Div(t8.Scale))
+	right, err := eval.EvaluatePolynomialVectorFromPowerBasis(level, pair.right, basis, mergeScale.Div(t8.Scale))
 	if err != nil {
 		return nil, fmt.Errorf("prepare right baby: %w", err)
 	}
-	if left.Level() != 3 || right.Level() != 3 || left.Degree() != 1 || right.Degree() != 1 || !left.Scale.InDelta(mergeScale, 100) {
-		return nil, fmt.Errorf("invalid Q3 baby levels or left scale")
+	if left.Level() != level || right.Level() != level || left.Degree() != 1 || right.Degree() != 1 || !left.Scale.InDelta(mergeScale, 100) {
+		return nil, fmt.Errorf("invalid Q%d baby levels or left scale", level)
 	}
 	out, err := trace.MulNew(right, t8)
 	if err != nil {
 		return nil, fmt.Errorf("T8 giant: %w", err)
 	}
-	if out.Level() != 3 || !out.Scale.InDelta(mergeScale, 100) {
-		return nil, fmt.Errorf("invalid T8 giant Q3 merge scale")
+	if out.Level() != level || !out.Scale.InDelta(mergeScale, 100) {
+		return nil, fmt.Errorf("invalid T8 giant Q%d merge scale", level)
 	}
 	left.Scale, out.Scale = mergeScale, mergeScale
 	if err := trace.Add(left, out, out); err != nil {
@@ -109,9 +118,22 @@ func sharedWeightedPairEval(trace *oddGapTrace, eval *polynomial.Evaluator, basi
 	return out, nil
 }
 
+func sharedWeightedValues(trace *oddGapTrace, u, v *rlwe.Ciphertext, base int) (featurePanelInput, error) {
+	if u.Level() != base+2 || v.Level() != base+2 {
+		return featurePanelInput{}, fmt.Errorf("value inputs require Q%d", base+2)
+	}
+	values, err := projectionIngressValues(trace, u, v)
+	if err == nil {
+		trace.DropLevel(values.mean, values.mean.Level()-base)
+	}
+	return values, err
+}
+
 func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.Parameters, plan sharedWeightedPlan,
 	gap *rlwe.Ciphertext, values featurePanelInput, stages *[]weightedProjectionStage,
 ) (*rlwe.Ciphertext, error) {
+	base := plan.base
+	first, second, third := base+1, base+2, base+3
 	stage := func(name string, ct *rlwe.Ciphertext, level int, scale rlwe.Scale) error {
 		if err := projectionIngressMeta(p, ct, level, scale); err != nil {
 			return fmt.Errorf("%s L%d/%.12g: %w", name, ct.Level(), ct.Scale.Log2(), err)
@@ -121,8 +143,14 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 		}
 		return nil
 	}
-	if err := projectionIngressMeta(p, gap, 6, plan.gapScale); err != nil {
+	if err := projectionIngressMeta(p, gap, base+6, plan.gapScale); err != nil {
 		return nil, fmt.Errorf("gap: %w", err)
+	}
+	if err := projectionIngressMeta(p, values.difference, second, rlwe.NewScale(uint64(1<<33))); err != nil {
+		return nil, fmt.Errorf("value difference: %w", err)
+	}
+	if err := projectionIngressMeta(p, values.mean, base, p.DefaultScale()); err != nil {
+		return nil, fmt.Errorf("value mean: %w", err)
 	}
 	basis := commonpoly.NewPowerBasis(gap, bignum.Chebyshev)
 	for _, power := range []int{16, 7, 5} {
@@ -133,7 +161,7 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if len(basis.Value) != 8 {
 		return nil, fmt.Errorf("unexpected power basis size %d", len(basis.Value))
 	}
-	if err := stage("t16", basis.Value[16], 2, plan.scale); err != nil {
+	if err := stage("t16", basis.Value[16], second, plan.scale); err != nil {
 		return nil, err
 	}
 	event := oddGapStart("t16_integer_scale_raise", basis.Value[16], nil)
@@ -158,17 +186,17 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if err := trace.Rescale(t32, t32); err != nil {
 		return nil, fmt.Errorf("T32 rescale: %w", err)
 	}
-	if err := stage("t32", t32, 1, plan.scale); err != nil {
+	if err := stage("t32", t32, first, plan.scale); err != nil {
 		return nil, err
 	}
-	high, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[2], plan.q3)
+	high, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[2], plan.q3, third)
 	if err != nil {
 		return nil, fmt.Errorf("H15: %w", err)
 	}
 	if err := trace.Relinearize(high, high); err != nil {
 		return nil, fmt.Errorf("H15 relinearize: %w", err)
 	}
-	if err := stage("high", high, 2, plan.pairs[2].scale); err != nil {
+	if err := stage("high", high, second, plan.pairs[2].scale); err != nil {
 		return nil, err
 	}
 	weightedHigh, err := trace.MulRelinNew(high, values.difference)
@@ -178,15 +206,15 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if err := trace.Rescale(weightedHigh, weightedHigh); err != nil {
 		return nil, fmt.Errorf("D*H15 rescale: %w", err)
 	}
-	mergeScale := p.DefaultScale().Mul(rlwe.NewScale(p.Q()[1]))
-	if err := stage("weighted_high", weightedHigh, 1, mergeScale.Div(t32.Scale)); err != nil {
+	mergeScale := p.DefaultScale().Mul(rlwe.NewScale(p.Q()[first]))
+	if err := stage("weighted_high", weightedHigh, first, mergeScale.Div(t32.Scale)); err != nil {
 		return nil, err
 	}
-	left, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[0], plan.q3)
+	left, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[0], plan.q3, third)
 	if err != nil {
 		return nil, fmt.Errorf("Llo15: %w", err)
 	}
-	right, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[1], plan.q3)
+	right, err := sharedWeightedPairEval(trace, eval, basis, plan.pairs[1], plan.q3, third)
 	if err != nil {
 		return nil, fmt.Errorf("Lhi15: %w", err)
 	}
@@ -197,8 +225,8 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if err != nil {
 		return nil, fmt.Errorf("T16*Lhi15: %w", err)
 	}
-	if low.Level() != 2 || low.Degree() != 2 || left.Level() != 2 || left.Degree() != 2 || !low.Scale.InDelta(left.Scale, 100) {
-		return nil, fmt.Errorf("invalid T16 Q2 merge")
+	if low.Level() != second || low.Degree() != 2 || left.Level() != second || left.Degree() != 2 || !low.Scale.InDelta(left.Scale, 100) {
+		return nil, fmt.Errorf("invalid T16 Q%d merge", second)
 	}
 	low.Scale = left.Scale
 	if err := trace.Add(left, low, low); err != nil {
@@ -210,7 +238,7 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if err := trace.Relinearize(low, low); err != nil {
 		return nil, fmt.Errorf("L31 relinearize: %w", err)
 	}
-	if err := stage("low", low, 1, plan.lowScale); err != nil {
+	if err := stage("low", low, first, plan.lowScale); err != nil {
 		return nil, err
 	}
 	l, err := trace.MulNew(low, values.difference)
@@ -221,19 +249,19 @@ func sharedWeightedTail(trace *oddGapTrace, eval *polynomial.Evaluator, p ckks.P
 	if err != nil {
 		return nil, fmt.Errorf("T32*(D*H15): %w", err)
 	}
-	if l.Level() != 1 || h.Level() != 1 || l.Degree() != 2 || h.Degree() != 2 ||
+	if l.Level() != first || h.Level() != first || l.Degree() != 2 || h.Degree() != 2 ||
 		!l.Scale.InDelta(mergeScale, 100) || !h.Scale.InDelta(mergeScale, 100) {
-		return nil, fmt.Errorf("invalid Q1 weighted merge")
+		return nil, fmt.Errorf("invalid Q%d weighted merge", first)
 	}
 	l.Scale, h.Scale = mergeScale, mergeScale
 	if err := trace.Add(l, h, l); err != nil {
-		return nil, fmt.Errorf("Q1 weighted merge: %w", err)
+		return nil, fmt.Errorf("Q%d weighted merge: %w", first, err)
 	}
 	if err := trace.Relinearize(l, l); err != nil {
-		return nil, fmt.Errorf("Q1 shared relinearization: %w", err)
+		return nil, fmt.Errorf("Q%d shared relinearization: %w", first, err)
 	}
 	if err := trace.Rescale(l, l); err != nil {
-		return nil, fmt.Errorf("Q1 shared rescale: %w", err)
+		return nil, fmt.Errorf("Q%d shared rescale: %w", first, err)
 	}
 	if err := trace.Add(l, values.mean, l); err != nil {
 		return nil, fmt.Errorf("projected mean: %w", err)
@@ -252,10 +280,10 @@ type sharedWeightedCodec struct {
 	Failure       string        `json:"codec_failure,omitempty"`
 }
 
-func sharedWeightedPublicPowers(p ckks.Parameters, gapScale rlwe.Scale) map[int]rlwe.Scale {
+func sharedWeightedPublicPowers(p ckks.Parameters, gapScale rlwe.Scale, base int) map[int]rlwe.Scale {
 	q := p.Q()
 	scales := map[int]rlwe.Scale{1: gapScale}
-	levels := map[int]int{1: 6}
+	levels := map[int]int{1: base + 6}
 	for _, n := range []int{2, 4, 8, 16, 3, 5, 7} {
 		a, b := commonpoly.SplitDegree(n)
 		level := min(levels[a], levels[b])
@@ -280,7 +308,7 @@ func sharedWeightedCodecCheck(p ckks.Parameters, plan sharedWeightedPlan, archiv
 	var receipt sharedWeightedCodec
 	enc := ckks.NewEncoder(p)
 	getter := polynomial.NewEvaluator(p, ckks.NewEvaluator(p, nil)).CoefficientGetter
-	scales := sharedWeightedPublicPowers(p, plan.gapScale)
+	scales := sharedWeightedPublicPowers(p, plan.gapScale, plan.base)
 	var coefficient [6][4][]complex128
 	for i, pair := range plan.pairs {
 		merge := pair.scale.Mul(plan.q3)
@@ -293,7 +321,7 @@ func sharedWeightedCodecCheck(p ckks.Parameters, plan sharedWeightedPlan, archiv
 			for k := range coefficient[index] {
 				power := 2*k + 1
 				v := getter.GetVectorCoefficient(baby, power)
-				pt := ckks.NewPlaintext(p, 3)
+				pt := ckks.NewPlaintext(p, plan.base+3)
 				pt.Scale = s.Div(scales[power])
 				receipt.BabyLogScales[index][k] = pt.Scale.Log2()
 				if err := enc.Encode(v, pt); err != nil {
@@ -392,9 +420,7 @@ func measureSharedWeightedProjection(t *testing.T, p ckks.Parameters, plan share
 	if err == nil {
 		valueCPU := mvbCPU(t)
 		var values featurePanelInput
-		if values, err = projectionIngressValues(trace, input[3], input[4]); err == nil {
-			trace.DropLevel(values.mean, values.mean.Level())
-		}
+		values, err = sharedWeightedValues(trace, input[3], input[4], plan.base)
 		r.ValueCPU = mvbCPU(t) - valueCPU
 		if err == nil {
 			tailCPU := mvbCPU(t)
@@ -609,5 +635,81 @@ func TestBatch168SharedWeightedProjection(t *testing.T) {
 	checkSignedCKKSError(t, out.Close())
 	if !passed || !unchanged {
 		t.Error("failed shared weighted codec, encrypted accuracy, metadata or source stability")
+	}
+}
+
+func TestBatch171SharedWeightedOutputOffset(t *testing.T) {
+	var archive oddGapArchive
+	if oddGapLoad(t, "../../benchmarks/batch-089-two-token-lut.json", &archive) != complexPanelArchiveSHA {
+		t.Fatal("unexpected P47 archive")
+	}
+	rescalePrimes := archive.Moduli.Q[featurePanelOffset : featurePanelOffset+8]
+	extended := append([]uint64{rescalePrimes[0]}, archive.Moduli.Q[1:6]...)
+	extended = append(extended, 120259674113)
+	extended = append(extended, rescalePrimes[1:]...)
+	s, power := sharedWeightedScale(rescalePrimes, 0)
+	x, y := sharedWeightedScale(extended, 6)
+	if s.Cmp(x) != 0 || power.Cmp(y) != 0 {
+		t.Fatal("adding the successor prefix changed the projection scales")
+	}
+
+	for _, profile := range []struct {
+		name string
+		q    []uint64
+		base int
+	}{{"terminal", rescalePrimes, 0}, {"successor", extended, 6}} {
+		t.Run(profile.name, func(t *testing.T) {
+			p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{LogN: 9, RingType: ring.Standard,
+				Q: profile.q, P: []uint64{archive.Moduli.P}, LogDefaultScale: 34})
+			checkSignedCKKSError(t, err)
+			vector := oddGapPolynomial(t, archive, p.MaxSlots())
+			vector.Mapping = make(map[int][]int, oddGapHeads)
+			gap, d, mean := make([]complex128, p.MaxSlots()), make([]complex128, p.MaxSlots()), make([]complex128, p.MaxSlots())
+			want := make([]complex128, terminalAttentionLanes)
+			for i := range gap {
+				h, lane := i/terminalAttentionLanes, i%terminalAttentionLanes
+				vector.Mapping[h] = append(vector.Mapping[h], i)
+				z := math.Ldexp(float64((h+lane)%15-7), -3)
+				gap[i], d[i], mean[i] = complex(z, 0), complex(0.25, -0.125), complex(-0.0625, 0.125)
+				want[lane] += mean[i] + complex(weightedProjectionCheb(archive.Selected.Coefficients[h], z), 0)*d[i]
+			}
+			plan := makeSharedWeightedPlanAt(t, p, vector, profile.base)
+			gen := rlwe.NewKeyGenerator(p)
+			sk := gen.GenSecretKeyNew()
+			rlk := gen.GenRelinearizationKeyNew(sk)
+			rot := make([]*rlwe.GaloisKey, 0, 3)
+			for _, shift := range []int{32, 64, 128} {
+				rot = append(rot, gen.GenGaloisKeyNew(p.GaloisElement(shift), sk, rlwe.EvaluationKeyParameters{LevelQ: &profile.base}))
+			}
+			enc, encr := ckks.NewEncoder(p), rlwe.NewEncryptor(p, sk)
+			makeCT := func(v []complex128, level int, scale rlwe.Scale) *rlwe.Ciphertext {
+				pt := ckks.NewPlaintext(p, level)
+				pt.Scale = scale
+				checkSignedCKKSError(t, enc.Encode(v, pt))
+				ct, err := encr.EncryptNew(pt)
+				checkSignedCKKSError(t, err)
+				return ct
+			}
+			gapCT := makeCT(gap, profile.base+6, plan.gapScale)
+			values := featurePanelInput{difference: makeCT(d, profile.base+2, rlwe.NewScale(uint64(1<<33))),
+				mean: makeCT(mean, profile.base, p.DefaultScale())}
+			trace := &oddGapTrace{Evaluator: ckks.NewEvaluator(p, rlwe.NewMemEvaluationKeySet(rlk, rot...))}
+			eval := polynomial.NewEvaluator(p, trace.Evaluator)
+			eval.Evaluator.Evaluator = trace
+			out, err := sharedWeightedTail(trace, eval, p, plan, gapCT, values, nil)
+			checkSignedCKKSError(t, err)
+			row, _, err := projectionIngressDecoded(t, p, enc, rlwe.NewDecryptor(p, sk), out, profile.base, p.DefaultScale(), func(i int) (complex128, bool) {
+				return want[i%terminalAttentionLanes], i < terminalAttentionLanes
+			})
+			checkSignedCKKSError(t, err)
+			if row.Slots != terminalAttentionLanes || row.MaxError > 1e-3 {
+				t.Fatalf("output offset %d complex error %.9g", profile.base, row.MaxError)
+			}
+			trace.DropLevel(values.difference, 1)
+			if _, err := sharedWeightedTail(trace, eval, p, plan, gapCT, values, nil); err == nil {
+				t.Fatal("accepted an input one level below its value contract")
+			}
+			t.Logf("Q%d shared weighted output max complex error %.9g", profile.base, row.MaxError)
+		})
 	}
 }

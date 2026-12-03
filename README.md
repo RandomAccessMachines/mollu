@@ -131,9 +131,11 @@ CPU by **14.20%** and serialized keys by **21.15%** on the
 Q/K/value projections. A separately provisioned CKKS control
 carries those inputs and an encrypted skip through the model's
 first residual and RMSNorm, with maximum sampled original-model
-component error **6.94e-4**. The successor has its own six-level
-budget. [Shared projection](research/batches/168-shared-weighted.md) ·
-[Encrypted successor](research/batches/170-projected-residual-rms.md)
+component error **6.94e-4**. With that common six-level budget,
+the paired projection-to-RMSNorm workload reduces diagnostic
+CPU by **8.81%** and serialized keys by **9.68%**. Allocation
+volume increases **20.04%**. [Shared projection](research/batches/168-shared-weighted.md) ·
+[Paired encrypted successor](research/batches/171-shared-rms-pair.md)
 
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first

@@ -125,6 +125,8 @@ projection primes are unchanged. The structural forecast is
 before any optional compression, and 17,566,532 B of requests.
 Neither the original B168 latency ratio nor its 21.15% key saving
 applies to the extended workload. Confirm both independently.
+The paired B171 campaign tests the forecast and observes the
+actual complete CPU change. [B171](171-shared-rms-pair.md)
 
 [Initial failed pilot](../../benchmarks/batch-170-untuned-scale-pilot-raw.json) ·
 [Repaired pilot](../../benchmarks/batch-170-scale-repaired-pilot-raw.json) ·

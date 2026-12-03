@@ -10,7 +10,7 @@ import struct
 
 from experiments.replay_projection_ingress import require
 from experiments.replay_weighted_projection import load
-from experiments.stories_projection_ingress import BENCH, digest
+from experiments.stories_projection_ingress import BENCH, ROOT, digest
 
 
 COMPOSED = "composed"
@@ -20,6 +20,8 @@ COMPARISON = "batch-168-shared-weighted-comparison-raw.json"
 PRODUCTS = {COMPOSED: 15, SHARED: 16}
 RESCALES = {COMPOSED: 16, SHARED: 15}
 ROTATIONS = [32, 64, 128, 256, 512, 1024]
+ARCHIVED_SOURCE = "stories_shared_weighted_projection_test.go"
+ARCHIVED_DIGEST = "64e773b44802e1540a8b5f9e61e825653b21a50e903055c7a8a0013b34bd10a6"
 
 
 def cut(row, degree):
@@ -128,7 +130,13 @@ def check_pilot(pilot):
 
 
 def main():
-    pilot, comparison = load(PILOT), load(COMPARISON)
+    # The active kernel can accept a different output base. Check the
+    # exact noncompiled timed leaf when replaying the frozen B168 runs.
+    frozen_leaf = ROOT / "experiments/quantized/testdata/b168" / ARCHIVED_SOURCE
+    require(digest(frozen_leaf) == ARCHIVED_DIGEST, "changed frozen B168 source leaf")
+    leaves = {ARCHIVED_SOURCE: frozen_leaf}
+    pilot = load(PILOT, archived_source_leaves=leaves)
+    comparison = load(COMPARISON, archived_source_leaves=leaves)
     base = json.loads((BENCH / "batch-154-projection-diagnostic-raw.json").read_bytes())
     orders = [[COMPOSED, SHARED], [SHARED, COMPOSED]] * 2
     for row in (pilot, comparison):

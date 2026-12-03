@@ -3,13 +3,15 @@ from pathlib import Path
 import unittest
 
 from experiments import replay_b239_classifier_transaction as replay
-from experiments.execution_provenance import configuration, inspect_execution, strict_json
+from experiments.execution_provenance import FRESH_CLASSIFIER, configuration, inspect_execution, strict_json
 
 
 BUNDLE = (Path(__file__).resolve().parents[1] / "benchmarks" / "batch-239-classifier-transaction"
           / "3b082775-f4e2-460a-8aab-8d1dc082ae7e")
 EARLY_BUNDLE = (BUNDLE.parents[1] / "batch-241-early-bgv-transaction"
                 / "68ff6813-6a74-4f11-a83c-c1d999a17e5d")
+FRESH_BUNDLE = (BUNDLE.parents[1] / "batch-243-fresh-client-transaction"
+                / "2382cff9-7462-4a77-a6bc-368fbcfae2d2")
 
 
 class ClassifierTransactionTests(unittest.TestCase):
@@ -70,6 +72,31 @@ class ClassifierTransactionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incompatible classifier exposure"):
             replay.validate_report(campaign, configuration(replay.EARLY_BGV),
                                    stamps["started_wall_ns"], stamps["ended_wall_ns"])
+
+    def test_fresh_profile_rejects_reused_contexts_frames_and_altered_plan(self):
+        path = FRESH_BUNDLE / "campaign.json"
+        campaign = strict_json(path.read_bytes())
+        provenance = inspect_execution(FRESH_BUNDLE / "observer.json", path)
+        summary = replay.summarize(campaign, provenance)
+        self.assertEqual(provenance["samples_bound_to_execution"], 48)
+        self.assertTrue(summary["contrasts"]["C/B"]["joint_target"])
+        self.assertEqual([p["distinct_timed_clients"] for p in summary["profiles"].values()], [24, 24])
+        config = configuration(FRESH_CLASSIFIER)
+        stamps = campaign["execution"]
+
+        wrong = copy.deepcopy(campaign)
+        wrong["blocks"][0]["arms"][0]["samples"][0]["client_ordinal"] = 0
+        with self.assertRaisesRegex(ValueError, "missing fresh client setup or identity"):
+            replay.validate_report(wrong, config, stamps["started_wall_ns"], stamps["ended_wall_ns"])
+        wrong = copy.deepcopy(campaign)
+        first = wrong["blocks"][0]["arms"][0]
+        first["samples"][0]["request_sha256"] = first["warmup"]["request_sha256"]
+        with self.assertRaisesRegex(ValueError, "missing or reused classifier frame"):
+            replay.validate_report(wrong, config, stamps["started_wall_ns"], stamps["ended_wall_ns"])
+        wrong = copy.deepcopy(campaign)
+        wrong["public_plans"]["B"]["material_sha256_before"] = wrong["public_plans"]["B"]["material_sha256_after"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "changed or incompatible classifier public plan"):
+            replay.validate_report(wrong, config, stamps["started_wall_ns"], stamps["ended_wall_ns"])
 
 
 if __name__ == "__main__":

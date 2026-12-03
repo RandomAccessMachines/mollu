@@ -47,9 +47,9 @@ the full accuracy contract. [B197 replacement budget](197-shared-mask-cohort.md)
 The diagnostic uses degree 512, rank three, a 16,384
 coefficient LUT and three one-of-three input blocks.
 It uses deterministic bodies and grid-aligned masks
-with a known synthetic source selector. Each cleared
-amplitude shares the same realized BRK within each of
-two independent destination draws. The experiment
+with a known synthetic source selector. Both amplitudes
+share one realized BRK within each of two independent
+destination draws. The experiment
 exercises a nontrivial cross-chunk rotation in the
 first, middle or last block and a zero-mask control.
 The low arm keeps the complete initial chunk body and
@@ -67,7 +67,8 @@ The corrected fixture allocates a separate selector
 and repeats both key draws. The original archive
 remains disqualified. There was no timed comparison
 or matched security study. [Disqualified archive](../../benchmarks/batch-199-invalid-key-alias.json) ·
-[Independent review](../reviews/batch-199-independent.md)
+[Independent review](../reviews/batch-199-independent.md) ·
+[Local verification](../reviews/batch-199-verification.md)
 
 The corrected source was `0f6458f` on macOS ARM64
 with Go 1.25.2. The receipt binds the driver and the

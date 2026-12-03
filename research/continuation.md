@@ -4,7 +4,8 @@
 return using B197's three-source embedding. Freeze
 an explicit normalization and the actual wide CKKS
 value consumer's scale. Establish the phase equation
-on wrapped inputs first. Then isolate four selected
+on wrapped inputs and check centered capacity for
+the first gain square at that scale. Then isolate four selected
 coefficients in the presence of nonzero neighbors
 and carry the four slots into a weighted value product.
 Use B197's direct scale collapse and shifted-addition

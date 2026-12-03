@@ -2,6 +2,7 @@ import Mollu.ProgressionPacking
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Real.Basic
+import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Tactic.Abel
@@ -141,5 +142,29 @@ theorem projected_three_sum_kernel {F V : Type*} [Field F] [AddCommGroup V] [Mod
       _ = v := h3
   have residue : (scale ^ 3 - 1) • v = 0 := by simp [sub_smul, cube]
   exact (smul_eq_zero.mp residue).resolve_left (sub_ne_zero.mpr nontrivial)
+
+/-- Decoding the ordinary tagged product exposes its second centering quotient. -/
+theorem tagged_product_carry (t : ℕ) (q m stride j d u k : ℤ) (s : (ZMod t)ˣ)
+    (alignment : m * stride + 1 = (t : ℤ))
+    (tag : (s : ZMod t) = -(q : ZMod t) * (m : ZMod t)) :
+    (↑s⁻¹ : ZMod t) * (↑((t * u - q * (m * j)) * d - q * k) : ZMod t) =
+      (↑(j * d - stride * k) : ZMod t) := by
+  have aligned : (m : ZMod t) * (stride : ZMod t) + 1 = 0 := by
+    simpa using congrArg (fun a : ℤ => (a : ZMod t)) alignment
+  have inverseStride : (m : ZMod t) * (stride : ZMod t) = -1 :=
+    eq_neg_of_add_eq_zero_left aligned
+  have scaledStride : (s : ZMod t) * (stride : ZMod t) = (q : ZMod t) := by
+    rw [tag, mul_assoc, inverseStride]
+    ring
+  have product : (↑((t * u - q * (m * j)) * d - q * k) : ZMod t) =
+      (s : ZMod t) * (↑(j * d - stride * k) : ZMod t) := by
+    push_cast
+    calc
+      _ = (s : ZMod t) * ((j : ZMod t) * (d : ZMod t)) - (q : ZMod t) * (k : ZMod t) := by
+        rw [ZMod.natCast_self, tag]
+        ring
+      _ = _ := by rw [← scaledStride]; ring
+  rw [product, ← mul_assoc]
+  simp
 
 end Mollu.AlignedTorus

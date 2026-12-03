@@ -362,6 +362,9 @@ python3 -m experiments.smooth_affine_gain_screen | diff - benchmarks/batch-192-s
 python3 -m experiments.stories_b193_weighted_depth_five --verify benchmarks/batch-193-weighted-depth-five.json > .check/batch-193-depth-five-verified.json
 python3 -m experiments.projective_pade_attention | diff - benchmarks/batch-194-projective-pade-attention.json
 python3 -m experiments.block_dither_screen | diff - benchmarks/batch-195-block-dither.json
+python3 -m experiments.shared_stochastic_mask | diff - benchmarks/batch-196-shared-stochastic-mask.json
+python3 -B experiments/shared_mask_cohort_screen.py --verify
+python3 -m experiments.saturated_cubic_gain | diff - benchmarks/batch-198-saturated-cubic-gain.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

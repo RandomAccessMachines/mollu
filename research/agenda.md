@@ -13,7 +13,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Test a charged coarse batch and wide-value return on one B195 signed mask cohort. Carry the numerical and failure contract through the complete B168 comparison. Keep the B191 native sparse bit as a reference and its single-cell collapses as rejection gates. |
+| Discovery | Bind a paid two-pair gain return to the B197 three-source embedding and actual wide CKKS scale and slots. Keep B196's conditional rounding contract and B168's full comparison. Defer expansion while that conversion and its cost remain open. |
 | Optimization | Retain B168 and delayed B177 controls. B193 closes odd depth-five gains on the tested weighted projection. Reopen lower-degree and rational fits only with a changed function space and a checked conditioning margin. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |
@@ -21,7 +21,7 @@ on wire and shows no clear total time advantage.
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions and handoffs](decisions/batches-191-195.md) ·
+[Current decisions and handoffs](decisions/batches-196-198.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

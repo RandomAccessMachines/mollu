@@ -66,6 +66,22 @@ denominator with the unchanged inverse-root circuit.
 [Dithered quantizers](https://ieeexplore.ieee.org/document/256489/) ·
 [Projective Padé](batches/194-projective-pade.md)
 
+B196 uses the randomized modulus-switching argument
+discussed after Liu and Wang's Lemma 3.1. Its result
+is compatibility with a physical shared mask and
+a conditional gain guard on the pinned roster.
+B197 audits seeding on the actual CM-GGSW body
+layout and compares large cohorts with reused
+translated pairs. The interleaving preserves the
+coefficient phase and leaves slot conversion open.
+B198 uses one approximate signed table on
+the saturated antipodes with a third-order correction.
+The failed stock budget separates these arithmetic
+results from an encrypted deployment. [Randomized modulus switching](https://opencryptology.org/2023/910/versions/20230612T074244Z.pdf#page=8) ·
+[Common-mask key rows and seeded costs](https://opencryptology.org/2025/2112/versions/20260428T172000Z.pdf#page=42) ·
+[Derivative correction](https://eprint.iacr.org/2026/1533) ·
+[Current decisions](decisions/batches-196-198.md)
+
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and
 one known negacyclic half-table rule. The fixed chart admits an exact

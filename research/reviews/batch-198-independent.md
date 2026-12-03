@@ -1,0 +1,21 @@
+# Batch 198 independent review
+
+I reviewed writer `85a7899c765fbb266cc5e9cba319502d0054e002` against the frozen protocol, B196's conditional rounding result, and B192's input guard and level model. I reproduced all source hashes and the archived JSON SHA-256 `5ba673ccab82879066854b2b8c857aca85ed44c7f978a2b826ec55b117ec02cb`. This command matched the receipt byte for byte on macOS ARM64. [Protocol](../batches/198-saturated-cubic-spec.md) · [Receipt](../../benchmarks/batch-198-saturated-cubic-gain.json)
+
+```sh
+set -o pipefail
+uv run --offline --no-project --python 3.12.10 python -B -m experiments.saturated_cubic_gain |
+  diff - benchmarks/batch-198-saturated-cubic-gain.json
+```
+
+## Signed table and error
+
+An independent rational recomputation from the 264 frozen F40 phases and F13 value fixture agreed on 4,378 occupied cells, 53 occupied antipodal pairs, and a minimum magnitude of `879/64` over both members of those pairs on the 16,384-cell grid. The checked guard lies within the signed half-turn. Within an antipodal pair the first-half coordinate is positive and the second-half coordinate is negative. The positive exponential series through degree 18 gives `exp(137/10) > 799999`, so saturation at the corresponding signed half has error below `1/800000` in every paired cell. For singletons, rounding the rational interval midpoint to F20 keeps it in `[-1/2, 1/2]`. The code then checks the exact code against both outward-rounded endpoints. The largest resulting table enclosure is `625181327447/576460752303423488`, approximately `1.08451673e-6`, at cell 12,868. [Table construction](../../experiments/saturated_cubic_gain.py)
+
+For `y = g(x)` and `p = 1/4 - y²`, the cubic coefficients are `p`, `-yp` and `p(y² - 1/12)`. The fourth derivative is `4yp(1 - 6y²)`, whose magnitude is at most `1/(3√3) < 1/5` on the entire real argument domain. Differentiating the correction in `y` gives the frozen Lipschitz bound on `[-1/2, 1/2]`. Its coefficients beyond the constant have absolute bounds `1`, `1/2`, and `1/3`. With the prior input discrepancy divided by four, the frozen `1/800000` table allowance, and `|δ| ≤ 63/256`, I recomputed gain bound `5260403477/64424509440000` and output-feature bound `3374768874308637479011/8854437155380584775680000`. They meet `9e-5` and `5e-4`, respectively. The remaining gain allowance is about `8.34779e-6` in gain-output units. The worst feature is 56 on tokens `(259, 421)`. The rounding event is conditional as in B196, and physical representation, table production, and encrypted return have no bound in this calculation. [Prior input and feature bounds](../../experiments/smooth_affine_gain_screen.py) · [Rounding tail](batch-196-independent.md)
+
+The 8,192-cell control has 89 occupied pairs, minimum pair magnitude `1727/128`, and an outward maximum table deviation of approximately `1.38170974e-6`. It misses the prescribed saturation floor and table gate, and its sufficient gain and feature bounds are `5.40806079e-4` and `1.62587560e-3`. This closes the tested table and sufficient screen at 8,192 cells. Alternative approximations and tighter error models remain outside the test.
+
+## Cost and disposition
+
+The level arithmetic permits `y²` at Q3, the cubic coefficient at Q2, and the coefficient times the Q4 value at Q1. A Q3 residue gives `δ²` at Q2 and `δ³` at Q1, so the final product can reach Q0. This grants usable scales and ciphertext primitives. The extra selector limb across 24 ciphertexts costs 3,145,728 coefficient bytes. The one seeded fold increases from `3 × 4` to `4 × 5` limbs of 16,384 words, adding 1,048,576 bytes. The resulting modeled subtotal is 67,569,432 B before the coarse return and 71,501,592 B with the hypothetical Q4 row. Even the subtotal exceeds B168's complete measured serialized key inventory of 64,493,158 B. The stock 16-chunk loop models 2,789,376 timed-roster interior products. A cheaper key layout or converter would need a separate accountable comparison. I ran the exact replay and inspected the model. This review supplies no encrypted execution, runtime, actual memory or security result. [Cost model](../batches/198-saturated-cubic.md) · [Incumbent](../batches/168-shared-weighted.md)

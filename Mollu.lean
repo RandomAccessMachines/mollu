@@ -68,3 +68,4 @@ import Mollu.NegacyclicLookup
 import Mollu.LiftedScalarDepth
 import Mollu.RotationPairCover
 import Mollu.AddressCharacter
+import Mollu.SharedStochasticMask

@@ -1,29 +1,40 @@
-# Resume Mollu after Batch 195
+# Resume Mollu after Batch 198
 
-**Next discovery gate.** Test one shared-mask coarse
-evaluation and paid wide return on a B195 28-position
-cohort. Use the 32,768-cell guarded quadratic Taylor
-contract and keep its dither-only failure bound
-conditional on the original phase. The unchanged
-B178 three-mask layout cannot carry that bound under
-coefficientwise constant dither. The exact 14-view
-partition restores independence within each output.
-Price the common-mask construction on that cohort
-with its actual signed shifts of the source secret.
-A common physical mask gives different extracted
-secrets when the shifts are moved into the secrets.
-Charge the resulting joint key material, view handling
-and conversion into the B192 wide value key. Compare
-with the serial extended loop's 5,578,752 modeled
-interior external products. The late-residue subtotal
-leaves 1,118,030 B before the coarse return, and the
-modeled Q4 switch alone costs 3,932,160 B. Require
-a complete 256-lane bank and operation model under
-the unchanged feature gate before more native tests.
-[B195 conditional profile and mask geometry](batches/195-block-dither.md) ·
-[B192 late residue](batches/192-smooth-affine-gain.md) ·
-[Common-mask extraction and return](https://opencryptology.org/2025/2112/versions/20260428T172000Z.pdf#page=41) ·
+**Next discovery gate.** Freeze a two-pair return using
+B197's three-source embedding with the B196 quadratic
+gain. Derive the signal transport from the stored
+64-bit phase into the actual wide CKKS modulus and
+scale. Isolate the four selected coefficients and test
+their declared slots with nonzero nearby coefficients
+and a following weighted value product. The B197
+direct scalar coding obstruction and shifted-addition
+witness are required controls. Count every additional
+row, automorphism and level, and check the 1.70e-6
+remaining gain margin. The two-lane bank model leaves
+17,960,822 B for this return. Three hypothetical Q4
+rows would leave 6,164,342 B for the other stages.
+Expand to the complete B168 roster only with a funded
+and correct receiver and a plausible work budget.
+[B197 return geometry](batches/197-shared-mask-cohort.md) ·
+[B196 precision](batches/196-shared-stochastic-mask.md) ·
 [B168 projection](batches/168-shared-weighted.md)
+
+**Closed shapes and controls.** B197 rejects the
+B195 28-lane bank even with the favorable printed
+seeded cost. B196 preserves the original three
+masks at 32,768 cells with coefficientwise stochastic
+rounding under a conditional tail. B198 passes clear
+accuracy at 16,384 cells using approximate saturated
+antipodes and a cubic. Its stock key shape is over
+budget before return. Preserve those tables and the
+single-lane CM control. A smaller residual bank can
+be revisited after the return gate. Its two public
+difference polynomials have a bounded unwrapped
+phase, with the short-secret switch and selected
+coefficient transport still to price.
+[B195 signed dither](batches/195-block-dither.md) ·
+[B198 cubic gate](batches/198-saturated-cubic.md) ·
+[Decisions and handoffs](decisions/batches-196-198.md)
 
 **Protected return reference.** B191 packs four sparse
 bits under the wide odd field. Q1 passes both draws.

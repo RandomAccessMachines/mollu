@@ -721,6 +721,12 @@ Mollu.SharedScore.contrast_decision (s t observedS observedT : ℂ) (es et : ℝ
       (Mollu.SharedScore.contrast observedS observedT < -(es + et) → Mollu.SharedScore.contrast s t < 0)
 Mollu.SharedScore.square_error_envelope (x dx k r : ℂ) (X e K R : ℝ) (hx : ‖x‖ ≤ X) (hdx : ‖dx‖ ≤ e) (hk : ‖k‖ ≤ K)
   (hr : ‖r‖ ≤ R) : ‖(x + dx) ^ 2 + k + r - x ^ 2‖ ≤ 2 * X * e + e ^ 2 + K + R
+Mollu.SharedStochasticMask.roundWord_neg_reflect (step a u : ℤ) (hstep : 0 < step) (hu₀ : 0 ≤ u) (hu₁ : u < step) :
+  Mollu.SharedStochasticMask.roundWord step (-a) (step - 1 - u) = -Mollu.SharedStochasticMask.roundWord step a u
+Mollu.SharedStochasticMask.weighted_rounding_error_zero (step a : ℤ) (hstep : 0 < step) :
+  a % step * (Mollu.SharedStochasticMask.roundWord step a 0 - a) +
+      (step - a % step) * (Mollu.SharedStochasticMask.roundWord step a (a % step) - a) =
+    0
 Mollu.SignedActivation.ternaryThreshold_compatible_iff (t r m : ℤ) (ht : 1 ≤ t) (htr : t ≤ r) (hm : 1 ≤ m) :
   (∀ (x : ℤ),
       -r ≤ x →

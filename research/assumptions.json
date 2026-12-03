@@ -701,6 +701,21 @@
       "scope": "Conditional blockwise dither concentration and layout",
       "statement": "Use public discrete uniform midpoint dithers chosen independently after the input and short secret are fixed, one per block with the implicit zero included, and subtract their sum at the body. Treat the original B192 phase contract as a condition. Shared-mask constraints apply only to a single coefficientwise dither array.",
       "status": "The exact packet tail and clear gain bounds pass at the reduced grid. Signed graph replay closes original full-mask sharing and certifies a sufficient 14-cohort layout. Complete protected work and return remain open."
+    },
+    "ALG-80": {
+      "scope": "Signed stochastic rounding of a physical short-ring mask",
+      "statement": "Fix the B192 input phase and a legal short secret before drawing independent uniform integer coins on the positive step interval, one per physical mask coefficient. Use the three B178 packet arrays, no more than 229 selected coordinates per phase, and nearest-even rounding for the bodies.",
+      "status": "Lean proves sign reflection and the zero weighted rounding-error identity. Explicit extraction, Hoeffding and exact replay give a conditional rounding-only bound for the frozen cyclic geometry and 264-phase packet. Native precision and sampler correspondence remain open."
+    },
+    "ALG-81": {
+      "scope": "Common-mask coarse bank and interleaved pair return geometry",
+      "statement": "Use the B195 supplied cohort or B196 translated low-ternary templates. Price one-gadget-digit rank-three CM banks with 512-coefficient chunks and 64-bit words. Generate only masks from seeds and retain every body in the deployed model.",
+      "status": "The 28-lane shape is over budget even under the favorable table count. The two-lane template and its three-source interleaving pass exact geometry and partial storage checks. Coarse scale conversion, keys, slot packing, transcript security and actual runtime are open."
+    },
+    "ALG-82": {
+      "scope": "Outward-enclosed signed cubic Taylor gain",
+      "statement": "Condition on the B196 rounding event and B192 phase guard. Use the actual F40/F13 fixture, the F20 half table with coherent saturated antipodes, the centered-sigmoid cubic and the declared Q3-residue level model.",
+      "status": "The 16,384-cell clear model passes the unchanged gain and feature gates. The stock residual-bank price exceeds the complete baseline before return. The sufficiency tests cover neither encrypted gain error nor a uniform model certificate."
     }
   }
 }

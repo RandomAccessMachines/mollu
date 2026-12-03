@@ -16,7 +16,7 @@ STAGES = {
 GAP_ROTATIONS = {"31745", "61441", "63489"}
 
 
-def packet_summary(packet, q, shared):
+def packet_summary(packet, q, shared, expect_pass):
     stages = packet["checks"]
     require(set(stages) == set(STAGES), "missing encrypted stages")
     for name, (level, slots) in STAGES.items():
@@ -46,8 +46,8 @@ def packet_summary(packet, q, shared):
     timing = [packet[f"{stage}_cpu_ns"] for stage in ("projection", "residual_rms", "mlp_and_final_residual")]
     require(all(v > 0 for v in timing) and sum(timing) == packet["online_cpu_ns"], "pilot time boundary")
     gap = stages["gap"]["max_complex_error"]
-    require(packet["pass"] == (not shared) == (gap <= 1e-5)
-            and packet.get("failure") == ("gap" if shared else None), "frozen pilot disposition")
+    require(packet["pass"] == expect_pass == (gap <= 1e-5)
+            and packet.get("failure") == (None if expect_pass else "gap"), "frozen gap disposition")
     return {"gap_max_complex": gap, "affine_max_complex": stages["affine_gate"]["max_complex_error"],
             "layer_max_complex": stages["layer"]["max_complex_error"],
             "model_ffn": packet["ffn_vs_model"], "model_layer": packet["layer_vs_model"],
@@ -100,7 +100,7 @@ def replay():
         require({k: v["bytes"] for k, v in by_arm[i].items()} == {k: v[1] for k, v in inventory.items()}
                 and run["key_bank"]["bytes"] == bank, "one-P key serialization geometry")
         summaries[run["arm"]] = {"serialized_key_bytes": bank,
-                                 **{k: packet_summary(run[k], q, bool(i)) for k in ("warmup", "packet")}}
+                                 **{k: packet_summary(run[k], q, bool(i), not i) for k in ("warmup", "packet")}}
     return {"schema": "mollu/batch-174/pilot-replay/v1", "source_sha256": digest(raw),
             "prepared_plaintext_bytes": source["prepared_plaintext_bytes"], "arms": summaries,
             "timing": "unqualified diagnostic pilot",

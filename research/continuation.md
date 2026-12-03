@@ -12,6 +12,17 @@ preserve any failures. A passing independent cohort would
 justify an isolated comparison of loaded memory and complete
 latency. [B179 result and reproduction](batches/179-early-dot-scale.md)
 
+Start fixture construction from the seed-174 holdout in the B174
+independent receipt. All 64 token pairs are distinct and disjoint
+from the B170/B179 packet and warmup. Their maximum clear gate
+magnitude is 4.6461 against the 5.5 radius. Their worst complex-step
+first-block relative error is 3.292% in the clear model. Add
+prospectively chosen feasible domain-edge pairs before any encrypted
+results, and rebuild the F20 inputs and fitted references from the
+pinned checkpoint. The clear holdout supplies a public fixture
+screen. The `1e−5` encrypted gap gate still needs fresh execution.
+[Held-out reference](../benchmarks/batch-174-independent-finite.json)
+
 **Independent discovery.** B178 transports the full undilated
 packet to a smaller ring and returns two protected signs. The
 fixed chart has an exact half-table collision and serial PBS

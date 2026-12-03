@@ -379,6 +379,10 @@ Mollu.FeatureClosure.sandwich_seam_eq.{u_4, u_5, u_6} {A : Type u_4} {B : Type u
       Mollu.FeatureClosure.sandwichPhase left right (c * seam * d) =
         Mollu.FeatureClosure.sandwichPhase left right c * Mollu.FeatureClosure.sandwichPhase left right d) :
   seam = right * left
+Mollu.FeaturePanels.feature_rotation_mod_head_block (lanes features heads q f h r : ℕ) (hq : q < lanes)
+  (hf : 0 < features) :
+  (Mollu.FeaturePanels.slot lanes features q f h + r * lanes) % (lanes * features * heads) % (lanes * features) =
+    q + lanes * ((f + r) % features)
 Mollu.FeaturePanels.head_rotation (lanes features heads q f h r : ℕ) (hq : q < lanes) (hf : f < features)
   (hh : h < heads) :
   (Mollu.FeaturePanels.slot lanes features q f h + r * (lanes * features)) % (lanes * features * heads) =

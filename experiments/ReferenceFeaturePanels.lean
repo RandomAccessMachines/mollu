@@ -10,6 +10,11 @@ example : (slot 32 32 31 31 7 + 3 * (32 * 32)) % (32 * 32 * 8) = slot 32 32 31 3
 
 example : slot 32 32 31 31 2 = 3071 := by decide
 
+-- The last physical slot wraps across both the feature and head axes.
+example : ((slot 32 64 31 63 3 + 32) % 8192) % 2048 = 31 := by
+  have rotated := feature_rotation_mod_head_block 32 64 4 31 63 3 1 (by decide) (by decide)
+  exact rotated
+
 private def layout : Fin 2 × Fin 32 ≃ Fin 64 := finProdFinEquiv
 private def gate (q : Fin 32) (h : Fin 8) : ℕ := q.val + h.val
 private def difference (_ : Fin 32) (f : Fin 64) (_ : Fin 8) : ℕ := f.val + 1

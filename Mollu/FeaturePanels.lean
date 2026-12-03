@@ -44,6 +44,33 @@ theorem head_rotation (lanes features heads q f h r : ℕ)
       _ = _ := by rw [Nat.mul_add, ← Nat.mul_assoc, ← Nat.add_assoc offset]
   rw [split, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt rotatedBound]
 
+/-- A feature shift across replicated head blocks preserves the query and wraps the feature. -/
+theorem feature_rotation_mod_head_block (lanes features heads q f h r : ℕ)
+    (hq : q < lanes) (hf : 0 < features) :
+    ((slot lanes features q f h + r * lanes) % (lanes * features * heads)) %
+        (lanes * features) = q + lanes * ((f + r) % features) := by
+  let block := lanes * features
+  have within : q + lanes * ((f + r) % features) < block := by
+    calc
+      q + lanes * ((f + r) % features) < lanes + lanes * ((f + r) % features) :=
+        Nat.add_lt_add_right hq _
+      _ = lanes * (((f + r) % features) + 1) := by rw [Nat.mul_add, Nat.mul_one, Nat.add_comm]
+      _ ≤ block := Nat.mul_le_mul_left _ (Nat.succ_le_of_lt (Nat.mod_lt _ hf))
+  have split : slot lanes features q f h + r * lanes =
+      q + lanes * ((f + r) % features) + block * (h + (f + r) / features) := by
+    calc
+      slot lanes features q f h + r * lanes = q + lanes * (f + r) + block * h := by
+        dsimp [slot, block]
+        ring
+      _ = q + lanes * (((f + r) % features) + features * ((f + r) / features)) + block * h :=
+        congrArg (fun n => q + lanes * n + block * h) (Nat.mod_add_div (f + r) features).symm
+      _ = _ := by
+        dsimp [block]
+        ring
+  change ((slot lanes features q f h + r * lanes) % (block * heads)) % block = _
+  rw [Nat.mod_mod_of_dvd _ (dvd_mul_right block heads), split, Nat.add_mul_mod_self_left,
+    Nat.mod_eq_of_lt within]
+
 /-- The ideal value contraction at a logical query and feature. -/
 def idealFold {R : Type*} [CommSemiring R] {lanes features heads : ℕ}
     (gate : Fin lanes → Fin heads → R)

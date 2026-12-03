@@ -1,16 +1,27 @@
-# Resume Mollu after Batch 248
+# Resume Mollu after Batch 249
 
-**Next experiment.** Continue the B247 prepared CKKS ciphertext
-through an evaluator-side real head reduction and the actual
-Stories260K pre-inverse RMS energy. The terminal control has four
-complex partials per feature and the trusted owner sums them.
-Require the server to perform that reduction for the successor.
-Retain the same prepared public roster and real residual gate,
-charge relinearization and every rotation or conjugation key, and
-verify the normalization statistic without intermediate release.
-The resulting layout, level and scale will define a paid boundary
-for competing schemes. Protected Q/K/V ingress and full nonlinear
-continuation remain separate. [Terminal CKKS](batches/247-direct-prepared-ckks.md) ·
+**Next experiment.** Exact-screen a fully split BGV continuation
+for B249's encrypted real residual and pre-inverse RMS energy.
+Freeze the same roster and both numerical gates. Check centered
+residual and energy capacity across one field and a two-field
+alternative with only final CRT. Price all introduced key material,
+rescaling, operand and reply bytes before committing to native
+issuance. B249 uses 7,080,902 B on first use and 2,360,950 B with
+keys installed, in both cases exporting the residual and energy.
+Reason separately about keeping both states on the evaluator.
+[Paid encrypted endpoint](batches/249-ckks-rms-energy.md)
+
+**Qualified encrypted continuation control.** B249's server
+reduces the four complex head pairs and evaluates the actual
+normalized energy with no intervening trusted release. Both native
+draws pass the 5e-4 complex residual and energy gates. A Lean
+theorem proves the feature-coordinate wrap inside a replicated head
+block. One level-zero energy ciphertext and the retained level-one
+residual are available at the end. The inverse and trained gamma
+suffix require a newly provisioned boundary. Protected Q/K/V
+ingress, uniform decoded precision and joint security remain open.
+[Frozen layout statement](batches/249-feature-readout-spec.md) ·
+[Independent review](reviews/batch-249-independent.md) ·
 [Protected projection through normalization](batches/171-shared-rms-pair.md)
 
 **Closed classifier tests.** B243's eligible paired ratio is

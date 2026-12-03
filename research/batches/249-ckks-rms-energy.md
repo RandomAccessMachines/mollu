@@ -6,6 +6,8 @@ The query-fast CKKS layout passed both fresh draws on the 32 prepared Stories260
 
 The packed B247 product and encrypted offset first occupy `q+32(f+64h)`. Two cyclic head folds at 2,048 and 4,096 give all four head-pair contributions in every corresponding position. Adding the conjugate and doubling the decode scale removes the ideal imaginary cross terms. After squaring and dropping `q₁`, the six cyclic feature shifts at `32×{1,2,4,8,16,32}` cover all 64 features for each query. Some paths wrap into another head block, which holds the same residual. The exact replay enumerates the accessed indices. Thus reducing the features needs no mask and every output slot belongs to a known query. The final scale factor of seven and public bias produce B170's chart `((Σ_r x_r²)/64 + 1e-5 − 9/64)/(7/64)`. The largest ideal square sum is 11.60233, below half the level-zero real coefficient radius for the unnormalized sum. [B247 packed product](247-direct-prepared-ckks.md) · [B170 chart](170-projected-residual-rms.md) · [Existing slot identities](../../Mollu/FeaturePanels.lean) · [CKKS](https://eprint.iacr.org/2016/421) · [Packed matrix arithmetic](https://eprint.iacr.org/2018/1041)
 
+`feature_rotation_mod_head_block` proves that projecting a cyclic feature shift to one head block preserves the query and wraps the feature index. The physical reference checks the final degree-16,384 ring's wrap from slot 8,191. Rotation, rescaling and decoded precision are checked on the native run, with ideal head replication used in the layout argument. [Frozen theorem statement](249-feature-readout-spec.md) · [Lean and boundary instance](../../experiments/ReferenceFeaturePanels.lean) · [Independent review](../reviews/batch-249-independent.md)
+
 | Draw | Residual complex model error | Residual complex prepared error | Normalized energy complex model error | Energy complex prepared error |
 |---|---:|---:|---:|---:|
 | 0 | `3.211512e-4` | `3.379194e-5` | `1.846909e-4` | `2.912488e-5` |
@@ -34,7 +36,7 @@ An unpaired conjugate-invariant CKKS model fits 16,384 real slots at the same ph
 
 ## Reproduction
 
-The local run compiled source `96f1d1697990eb707319c4a0629a167b115e69d5` with Go 1.25.2 and Lattigo 6.2.0 on macOS ARM64. Executable SHA-256 `7f93fd22dadd497a31771b8925f9948467a4ceafbf51e32c6c326f3821c61a04`. CPython 3.12 replayed the retained executable binding and all-slot evidence. The next discriminating check is whether the B210 inverse can consume this replicated chart at a separately provisioned higher level while preserving the residual branch, the model contract and the measured key inventory. [Execution log](../../benchmarks/batch-249-ckks-rms-energy.log) · [B210 inverse control](210-isolated-first-block.md)
+The local run compiled source `96f1d1697990eb707319c4a0629a167b115e69d5` with Go 1.25.2 and Lattigo 6.2.0 on macOS ARM64. Executable SHA-256 `7f93fd22dadd497a31771b8925f9948467a4ceafbf51e32c6c326f3821c61a04`. CPython 3.12 replayed the retained executable binding and all-slot evidence. Use this endpoint to compare the paid modular energy path in the next batch. Applying the B210 inverse to the replicated chart requires a separately provisioned higher level and a preserved residual branch. [Execution log](../../benchmarks/batch-249-ckks-rms-energy.log) · [B210 inverse control](210-isolated-first-block.md)
 
 ```sh
 python3.12 -B -m experiments.replay_b249_ckks_rms_energy --verify --require-admission

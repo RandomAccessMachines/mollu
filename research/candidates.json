@@ -5708,6 +5708,32 @@
       "outcome": {"class": "C", "scope": "Exact finite codec correspondence and fixed modulus failure with an explicit modeled-error corner."},
       "decision": "Stop the tested native design. The full split control admits a smaller plaintext modulus and both one-prime screens need wider ciphertext coefficients than the incumbent.",
       "next": "Require a new codec or noise management mechanism that changes the priced phase geometry before reopening terminal modular packing."
+    },
+    {
+      "id": "FHE-156",
+      "title": "Encrypted paired-head CKKS through the pre-inverse RMS statistic",
+      "origin": "B249 strengthens the B247 output boundary by keeping the real head sum and model normalization statistic under encryption.",
+      "prior_art": ["CKKS complex encoding", "Packed diagonal and cyclic reductions", "B170 model RMS chart"],
+      "novelty": "The paid prepared-residual continuation and exact slot correspondence concern this trained attention boundary. The cryptographic and linear algebra mechanisms are established.",
+      "hypothesis": "Finish the real residual and the trained model's pre-inverse RMS statistic on the evaluator, with no intermediate owner involvement and the original sampled residual gate.",
+      "construction": "Use query-fast slot order, fold four complex paired heads, project the real part by conjugation and a scale tag, then square, rescale, fold 64 feature shifts and apply the public B170 chart constants.",
+      "specification": "research/batches/249-ckks-rms-energy-spec.md",
+      "manuscript": "research/batches/249-ckks-rms-energy.md",
+      "formal": ["Mollu/FeaturePanels.lean", "experiments/ReferenceFeaturePanels.lean"],
+      "theorems": ["Mollu.FeaturePanels.feature_rotation_mod_head_block", "Mollu.FeaturePanels.head_rotation"],
+      "assumptions": ["ALG-109"],
+      "expected_correctness": "The Lean theorem reduces cyclic feature shifts to the coordinate inside one head block, including wrap. The exact fixture and two fresh native draws independently pass all 32,768 complex checks on the real residual and normalized energy.",
+      "complexity": "Two relinearized products share one Q1 key. There are two Q1 head rotations and a conjugation, one rescale and six Q0 feature rotations. No performance ranking was timed.",
+      "memory": "The paid first transaction with residual and energy export uses 7,080,902 native bytes, including 4,719,952 bytes of seeded keys. Expanded key coefficient payload is 9,437,184 bytes. Actual peak RSS remains unmeasured.",
+      "weaknesses": ["The ingress stays prepared. The energy at level zero is the statistic before the inverse. A native CI result, inverse evaluation, complete model and matched security are outside this result."],
+      "counterexamples": [],
+      "implementation": ["experiments/quantized/stories_b249_ckks_rms_energy_test.go", "experiments/replay_b249_ckks_rms_energy.py"],
+      "benchmarks": ["benchmarks/batch-249-ckks-rms-energy-raw.json", "benchmarks/batch-249-ckks-rms-energy-replay.json"],
+      "review": "research/reviews/batch-249-independent.md",
+      "status": {"layout": "Lean-checked cyclic coordinate and exact finite mapping", "sampled_accuracy": "Two native draws pass", "serialized_bytes": "Native object measurements", "runtime": "Unmeasured", "uniform_precision": "Open", "security": "Open"},
+      "outcome": {"class": "D", "scope": "An executable paid CKKS control for an encrypted trained continuation."},
+      "decision": "Use B249 as the incumbent at the encrypted residual and pre-inverse energy boundary, keeping the cheaper trusted terminal schedule for its own output contract.",
+      "next": "Exact-screen a fully split modular continuation against the same paid boundary, including centered signed energy capacity, any CRT fields, and the complete shared key geometry."
     }
   ],
   "batches": [
@@ -5958,6 +5984,7 @@
     "245",
     "246",
     "247",
-    "248"
+    "248",
+    "249"
   ]
 }

@@ -847,6 +847,11 @@
       "statement": "Use B248's centered encoder, exact unrelinearized BGV phase and separate fresh centered errors on the three inputs. For the sufficient stochastic screen assume errors are independent across inputs and coefficients with mean zero, variance at most 16 and absolute value at most 19. Apply the coefficient tail union to one reply only.",
       "status": "Exact public codecs and corner witnesses were independently replayed. The sufficient modulus thresholds exceed the wire gate for both selected codecs. The error law's correspondence to native samples and the native implementation remain open."
     },
+    "ALG-109": {
+      "scope": "Prepared CKKS encrypted real residual and normalized RMS statistic",
+      "statement": "Start with the pinned prepared B219 tensors in positive query-fast cyclic packing. The ideal head fold replicates each feature across all head blocks. The cyclic feature index theorem assumes a legal query lane and positive feature count. Interpret the physical layout with a positive head count, and apply the stated CKKS scales, rescale and seeded key caps to the sampled backend.",
+      "status": "The cyclic coordinate and wrap are proved in Lean. Exact fixture arithmetic, all-slot native precision and key shape are independently checked on the sampled two-draw profile. Uniform error, inverse root evaluation and joint evaluation-key security remain open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

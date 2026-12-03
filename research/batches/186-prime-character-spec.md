@@ -62,3 +62,18 @@ BGV depth and noise at the new plaintext prime, and matching
 attack costs are separate gates. Intended decision is the
 admission of the declared exact-field implementation, not
 a lower bound on other packed field readouts or hybrid rows.
+
+## Frozen stronger control · reciprocal character
+
+After the one-way screen, also allow a second character
+tree with negated public exponents, sharing the published
+secret selectors and material identities. Use the same
+centered F30 interpolation targets. Translate the consecutive
+powers by half the nominal degree so the readout may use
+both `ω^r` and `ω^(−r)`. Test both adjacent phase cells
+again. Charge the earlier of each shared rotation key and
+the common maximum relinearization capacity. Even if all
+other costs are granted, the first rotation key and the
+relinearization key are distinct published material in the
+declared format. Preserve this result separately from the
+one-way polynomial.

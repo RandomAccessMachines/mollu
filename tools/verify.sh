@@ -278,6 +278,14 @@ python3 -m experiments.stories_field_bridge 126 \
   | diff - benchmarks/batch-126-field-operators-replay.json
 python3 -m experiments.stories_field_bridge 127 --require-arm separate \
   | diff - benchmarks/batch-127-prepared-field-value-replay.json
+python3 -m experiments.stories_field_bridge 128 --require-arm separate \
+  | diff - benchmarks/batch-128-deep-field-value-replay.json
+python3 -m experiments.stories_field_bridge 128 --require-arm bundle \
+  | diff - benchmarks/batch-128-deep-field-value-replay.json
+python3 -m experiments.stories_rounded_weights \
+  | diff - benchmarks/batch-129-rounded-value-weights.json
+python3 -m experiments.stories_rounded_weights \
+  --check-witness benchmarks/batch-129-held-out-witness.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

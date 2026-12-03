@@ -121,6 +121,16 @@ two-field scalar read. Full CRT range, operand preparation,
 and a matched advantage over the packed CKKS cut remain open.
 [Coefficient-field decisions](research/decisions/batches-123-127.md)
 
+The five-digit bundle preserves all 64 sampled final residues
+in the four-feature fold, with 21.7% lower paired diagnostic
+CPU and 66.5% more serialized reusable keys than separate
+lookup. Rounding prepared weights reduces the required signed
+output width from 59 to 32 bits over the complete finite
+Stories260K two-token grid. A larger rounding shift fails
+on held-out pairs. The four-field encrypted reconstruction
+and a fair full CKKS comparison are still open.
+[Deep-bundle and rounding decisions](research/decisions/batches-128-129.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

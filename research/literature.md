@@ -626,3 +626,17 @@ and limits their error multipliers. The full eight-head
 experiment shows why that local mechanism needs a separate
 folding budget, even when each head decodes correctly.
 [CHIMERA](https://eprint.iacr.org/2018/758) · [HERMES](https://eprint.iacr.org/2023/1244) · [FDFB and digits](https://eprint.iacr.org/2023/645) · [Results](decisions/batches-123-127.md)
+
+## Batches 128–129 value width
+
+CryptoNets uses fixed precision with public scaling for the
+integer plaintext arithmetic. Legiest et al. evaluate narrower
+integer networks through quantization-aware training in BFV.
+Mollu's rounded value weights use fixed-point arithmetic at
+the prepared right operand of a particular learned table
+contraction. The trained parameters stay fixed. The independent
+address hull is checked over the complete finite two-token
+model domain. The result concerns the required centered CRT
+output range. Physical encrypted cost remains a separate
+experimental property.
+[CryptoNets (ICML 2016)](https://proceedings.mlr.press/v48/gilad-bachrach16.html) · [Neural Network Quantisation for Faster Homomorphic Encryption](https://eprint.iacr.org/2023/503) · [Current decisions](decisions/batches-128-129.md)

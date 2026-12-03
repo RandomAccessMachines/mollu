@@ -3406,6 +3406,58 @@
       "outcome": {"class": "F", "scope": "The three-digit bundle fails the declared eight-head output gate."},
       "decision": "Keep the separate fold and the two exact bundle witnesses. Do not qualify a 48.7% reduction from failed runs.",
       "next": "Compare one prespecified five-digit grouped bank with the three-digit separate control and include its measured reusable bytes."
+    },
+    {
+      "id": "FHE-072",
+      "title": "Finer bundled bank for the prepared two-field fold",
+      "origin": "Batch 128 tests the narrower CRT bundle through accumulation with the established five-digit bank.",
+      "prior_art": ["Multi-output functional bootstrapping", "HERMES ring embedding", "Ring-GSW external products"],
+      "novelty": "Profile-level accuracy and cost tradeoff for an existing prepared representation. No standalone construction novelty claim.",
+      "hypothesis": "A five-digit bundled bank preserves the complete declared residue fold and retains a local CPU benefit after its greater digit depth is charged.",
+      "construction": "Share the realized bridge, input, prepared mean and field-dependent RGSW in both arms. Use two bundled polynomial lookups per head with a 9×5 rotation bank and compare to four separate lookups at 11×3.",
+      "specification": "research/batches/128-deep-bundled-value.md",
+      "manuscript": "research/decisions/batches-128-129.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-53", "NUM-21", "SEC-13"],
+      "expected_correctness": "Both arms pass all 64 final residues and every declared intermediate decoded word. The two-field product is insufficient to recover signed model values.",
+      "complexity": "The paired median diagnostic CPU ratio is 0.782869 across eight pairs and two independent key blocks. Actual rotation digit units change from 96 to 80, and both arms use 32 external products.",
+      "memory": "Measured reusable serialized key counts are 124125320 and 206700680 bytes. Both arms consume 17086588 bytes of prepared input per query. Whole deployment residency was not measured.",
+      "weaknesses": ["Small two-field range.", "Prepared encrypted inputs.", "Larger rotation keys and weaker sampled phase margin."],
+      "counterexamples": ["benchmarks/batch-127-prepared-field-value-replay.json"],
+      "implementation": ["experiments/quantized/stories_deep_value_fold_test.go", "experiments/stories_field_bridge.py"],
+      "benchmarks": ["benchmarks/batch-128-deep-field-value-raw.json", "benchmarks/batch-128-deep-field-value-replay.json"],
+      "review": "research/reviews/batches-128-129-independent.md",
+      "status": {"narrow_fold": "Sampled encrypted pass", "local_cpu": "Diagnostic tradeoff", "full_ckks_comparison": "Open"},
+      "outcome": {"class": "D", "scope": "Lower sampled prepared fold CPU with a larger rotation bank and incomplete CRT output range."},
+      "decision": "Retain as a validated two-field component. Require a reduced real-output width before more fields.",
+      "next": "Screen public rounding of prepared right weights and exact centered range."
+    },
+    {
+      "id": "FHE-073",
+      "title": "Rounded prepared right weights for a lower CRT range",
+      "origin": "Batch 129 changes the real output approximation before choosing CRT fields.",
+      "prior_art": ["Fixed-point weight rounding", "Centered signed CRT", "B107 finite range planning"],
+      "novelty": "The algebra is ordinary rounding and linearity. Repository evidence gives a lower exact width for the actual frozen value representation and refutes an overfitted public shift.",
+      "hypothesis": "Round the right operand while it is prepared to reduce the required signed output width under the fixed model-output contract.",
+      "construction": "Use a public dyadic rounding shift on integer gap/value coefficients, divide the exact mean by the same power of two, and carry the corresponding output denominator into centered CRT. Enumerate each head's full local address interval independently.",
+      "specification": "research/batches/129-rounded-value-weights.md",
+      "manuscript": "research/decisions/batches-128-129.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["NUM-22"],
+      "expected_correctness": "Shift 28 passes the frozen nine pairs and fails a held-out witness. Shift 27 passes the full finite checkpoint grid with a required centered modulus of 3064806133.",
+      "complexity": "Public range shrink allows a four-field cover in place of the wider exact target. At current packing, four fields and 16 feature blocks still require 1024 external products per query with complete reuse of left lookups.",
+      "memory": "No encrypted width-reduced profile has been deployed. The exact proposed two-pair balanced cover uses carrier products 65041 and 61937.",
+      "weaknesses": ["The smaller centered output range requires new field precision validation.", "Rounding occurs in the trusted prepared-operand interface.", "Current packed layout still needs many products and transmitted gadgets."],
+      "counterexamples": ["benchmarks/batch-129-held-out-witness.json", "benchmarks/batch-129-full-grid-r28.json"],
+      "implementation": ["experiments/stories_rounded_weights.py", "experiments/stories_rounded_weights_full.py"],
+      "benchmarks": ["benchmarks/batch-129-rounded-value-weights.json", "benchmarks/batch-129-full-grid-r27.json"],
+      "review": "research/reviews/batches-128-129-independent.md",
+      "status": {"clear_finite_width": "Exactly enumerated with outward comparison to binary64", "encrypted_width": "Open", "full_ckks_comparison": "Open"},
+      "outcome": {"class": "D", "scope": "Proven finite-range geometry and qualified numerical reference for a smaller prepared CRT computation."},
+      "decision": "Use shift 27 for the full-domain prepared comparison. Keep shift 28 only as a documented held-out failure.",
+      "next": "Test a balanced four-field cover with reused left lookups against fair complete value-fold controls."
     }
   ],
   "batches": [
@@ -3535,6 +3587,8 @@
     "124",
     "125",
     "126",
-    "127"
+    "127",
+    "128",
+    "129"
   ]
 }

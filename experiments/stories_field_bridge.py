@@ -1,4 +1,4 @@
-"""Exact phase, geometry and performance replay for Batches 123–127."""
+"""Exact phase, geometry and performance replay for Batches 123–128."""
 
 import argparse
 from fractions import Fraction
@@ -33,6 +33,7 @@ FILES = {
     124: "bundled-fields",
     126: "field-operators",
     127: "prepared-field-value",
+    128: "deep-field-value",
 }
 SOURCE_ADDITIONS = {
     123: (),
@@ -45,7 +46,9 @@ SOURCE_ADDITIONS = {
         "stories_modular_value_test.go",
     ),
 }
+SOURCE_ADDITIONS[128] = SOURCE_ADDITIONS[127] + ("stories_deep_value_fold_test.go",)
 VALUES = ROOT / "benchmarks/batch-109-modular-value-fixture.json"
+DEEP_TOKENS = ((259, 421), (423, 111), (416, 457), (346, 62))
 BLIND, DEEP, SWITCH, RGSW = 123_863_080, 206_438_440, 262_240, 524_480
 
 
@@ -77,6 +80,12 @@ def key_inventory(batch):
             ("ring-switch", 0, SWITCH),
             ("relinearization", 0, SWITCH),
             ("blind-rotation", 0, BLIND),
+        ]
+    if batch == 128:
+        return [
+            ("ring-switch", 0, SWITCH),
+            ("blind-rotation", 0, BLIND),
+            ("blind-rotation", 1, DEEP),
         ]
     return [("blind-rotation", 0, BLIND), ("ring-switch", 0, SWITCH)]
 
@@ -143,7 +152,10 @@ def check_stage(s, scale, p, wants, mode):
 
 
 def check_base(path, batch, binary, fixture):
-    f = json.loads(path.read_bytes())
+    def reject_nonfinite(token):
+        raise ValueError(f"nonfinite receipt value {token}")
+
+    f = json.loads(path.read_bytes(), parse_constant=reject_nonfinite)
     sources = BASE_SOURCES + SOURCE_ADDITIONS[batch]
     if (
         f["schema"] != f"mollu/batch-{batch}/{FILES[batch]}/v1"
@@ -159,12 +171,14 @@ def check_base(path, batch, binary, fixture):
     params = {"q": Q, "aux": P, "source_degree": 2048, "target_degree": 8192}
     if batch == 123:
         params.update(source_gadget_bits=11, source_gadget_digits=3)
-    elif batch == 127:
+    elif batch in (127, 128):
         params.update(
             fields=list(FIELDS[0]),
             feature_indices=[0, 20, 37, 52],
             values_sha256=digest(VALUES),
         )
+        if batch == 128:
+            params.update(gadget_base_bits=[11, 9], gadget_digits=[3, 5])
     else:
         params.update(fields=list(map(list, FIELDS)))
     if params != f["parameters"]:
@@ -466,13 +480,21 @@ def replay_bundles(f, batch, table, words, seen):
                 "fields": pair,
                 "mode": mode,
                 "probes": len(records),
-                "peak_displacement": max(d for a, e, l, d in records),
+                "peak_displacement": max(
+                    displacement for _, _, _, displacement in records
+                ),
                 **times,
                 "stages": {
                     k: {
-                        "whole_passes": sum(e[k] == 0 for a, e, l, d in records),
-                        "selected_passes": sum(l[k] == 0 for a, e, l, d in records),
-                        "coefficient_mismatches": sum(e[k] for a, e, l, d in records),
+                        "whole_passes": sum(
+                            whole[k] == 0 for _, whole, _, _ in records
+                        ),
+                        "selected_passes": sum(
+                            selected[k] == 0 for _, _, selected, _ in records
+                        ),
+                        "coefficient_mismatches": sum(
+                            whole[k] for _, whole, _, _ in records
+                        ),
                     }
                     for k in metrics
                 },
@@ -481,27 +503,62 @@ def replay_bundles(f, batch, table, words, seen):
     return reports
 
 
-def replay_value(f, table, words, seen):
+def deep_mean_and_operands(case, features, packet, seen):
+    mean = [
+        sum((u[f] + v[f]) << 43 for u, v in zip(case["u"], case["v"], strict=True))
+        for f in features
+    ]
+    expected = [
+        entry
+        for p in FIELDS[0]
+        for entry in (
+            [("mean", p, 131390)]
+            + [(f"operand-{h}-{tile}", p, RGSW) for h in range(8) for tile in range(2)]
+        )
+    ]
+    operands = packet["prepared_operands"]
+    if [(k["name"], k["field"], k["serialized_bytes"]) for k in operands] != expected:
+        raise ValueError("wrong prepared field operand inventory")
+    for k in operands:
+        add_hash(k["sha256"], seen)
+    means = packet["mean_features"]
+    mismatches = sum(
+        check_stage(stage, -Q % p, p, [x % p for x in mean], "features")[1]
+        for p, stage in zip(FIELDS[0], means, strict=True)
+    )
+    return means, mismatches
+
+
+def replay_value(f, table, words, seen, batch=127):
     value = json.loads(VALUES.read_bytes())
     ns = [[], []]
     evidence = []
     features = f["parameters"]["feature_indices"]
+    deep = batch == 128
+    tokens_to_check = DEEP_TOKENS if deep else ((259, 421), (169, 160), (416, 457))
+    block_ratios = []
     for draw in f["draws"]:
         rows = {tuple(case["tokens"]): case for case in value["cases"][draw["draw"]]}
+        ratios = []
         for i, (r, tokens) in enumerate(
-            zip(draw["probes"], ((259, 421), (169, 160), (416, 457)), strict=True)
+            zip(draw["probes"], tokens_to_check, strict=True)
         ):
             if (
                 tuple(r["tokens"]) != tokens
                 or r["first_arm"] != (draw["draw"] + i) % 2
+                or type(r["prepare_cpu_ns"]) is not int
                 or r["prepare_cpu_ns"] <= 0
             ):
                 raise ValueError("wrong value circuit input schedule")
             if r["prepared_input_bytes"] != 32 * RGSW + 2 * 131390 + 8 * 5056:
                 raise ValueError("wrong prepared input payload size")
+            if len(r["input_sha256"]) != 8:
+                raise ValueError("missing input fingerprints")
             for h in r["input_sha256"]:
                 add_hash(h, seen)
             case = rows[tokens]
+            if deep:
+                means, bad_means = deep_mean_and_operands(case, features, r, seen)
             addrs = [h["address"] for h in r["arms"][0]["heads"]]
             exact = [0] * len(features)
             for a, (name, arm) in enumerate(
@@ -512,12 +569,24 @@ def replay_value(f, table, words, seen):
                     or arm["lookup_rotations"] != (32 >> a)
                     or arm["ring_switches"] != (32 >> a)
                     or arm["external_products"] != 32
+                    or any(
+                        type(arm[k]) is not int
+                        for k in (
+                            "online_cpu_ns",
+                            "online_wall_ns",
+                            "online_allocated_bytes",
+                        )
+                    )
                     or min(arm["online_cpu_ns"], arm["online_wall_ns"]) <= 0
+                    or arm["online_allocated_bytes"] < 0
                 ):
                     raise ValueError("wrong value pipeline or measurements")
                 n = [0] * len(features)
                 wrong = {"input": 0, "weighted": 0, "final": 0}
+                if deep:
+                    wrong["mean"] = bad_means
                 errors = []
+                final_peak = 0
                 drift = 0
                 for j, (address, head, g) in enumerate(
                     zip(addrs, arm["heads"], case["gaps"], strict=True)
@@ -533,9 +602,9 @@ def replay_value(f, table, words, seen):
                     weighted = [
                         gate * (case["u"][j][f] - case["v"][j][f]) for f in features
                     ]
-                    for k, f in enumerate(features):
+                    for k, feature in enumerate(features):
                         n[k] += weighted[k] + (
-                            (case["u"][j][f] + case["v"][j][f]) << 43
+                            (case["u"][j][feature] + case["v"][j][feature]) << 43
                         )
                     for p, inputs, got in zip(
                         FIELDS[0],
@@ -556,10 +625,27 @@ def replay_value(f, table, words, seen):
                     wrong["final"] += check_stage(
                         got, -Q % p, p, [x % p for x in n], "features"
                     )[1]
+                    if deep:
+                        phase_sum = [
+                            (
+                                m
+                                + sum(
+                                    h["weighted_features"][k]["phases"][j]
+                                    for h in arm["heads"]
+                                )
+                            )
+                            % Q
+                            for j, m in enumerate(means[k]["phases"])
+                        ]
+                        if phase_sum != got["phases"]:
+                            raise ValueError(
+                                "head phases and mean do not reproduce final ciphertext phase"
+                            )
                     for j, (phase, want) in enumerate(
                         zip(got["phases"], n, strict=True)
                     ):
                         e = centered(p * phase - Q * (want % p), p * Q)
+                        final_peak = max(final_peak, abs(e))
                         if abs(e) > Q // 2:
                             errors.append(
                                 {
@@ -578,32 +664,68 @@ def replay_value(f, table, words, seen):
                         "paired value arms differ in expected fixed-point result"
                     )
                 ns[a].append(arm["online_cpu_ns"])
-                evidence.append(
-                    {
-                        "draw": draw["draw"],
-                        "tokens": tokens,
-                        "arm": name,
-                        "wrong": wrong,
-                        "max_address_displacement": drift,
-                        "bad_final_residues": errors,
-                        "clear_reference_peak": float(
-                            max(
-                                abs(
-                                    Fraction(x, 1 << 57)
-                                    - Fraction(case["real_target"][j])
-                                )
-                                for x, j in zip(n, features, strict=True)
-                            )
-                        ),
-                    }
+                record = {
+                    "draw": draw["draw"],
+                    "tokens": tokens,
+                    "arm": name,
+                    "wrong": wrong,
+                    "max_address_displacement": drift,
+                    "bad_final_residues": errors,
+                    "clear_reference_peak": float(
+                        max(
+                            abs(Fraction(x, 1 << 57) - Fraction(case["real_target"][j]))
+                            for x, j in zip(n, features, strict=True)
+                        )
+                    ),
+                }
+                if deep:
+                    record.update(
+                        first_arm=r["first_arm"],
+                        online_cpu_ns=arm["online_cpu_ns"],
+                        online_wall_ns=arm["online_wall_ns"],
+                        online_allocated_bytes=arm["online_allocated_bytes"],
+                        prepared_input_bytes=r["prepared_input_bytes"],
+                        prepare_cpu_ns=r["prepare_cpu_ns"],
+                        max_final_phase_error_numerator=final_peak,
+                        phase_denominator=Q,
+                    )
+                evidence.append(record)
+            if deep:
+                ratios.append(
+                    r["arms"][1]["online_cpu_ns"] / r["arms"][0]["online_cpu_ns"]
                 )
-    return {
+        if deep:
+            block_ratios.append(median(ratios))
+    result = {
         "observations": evidence,
         "median_online_cpu_ns": [median(x) for x in ns],
         "median_paired_bundle_over_separate": median(
             b / a for a, b in zip(*ns, strict=True)
         ),
     }
+    if deep:
+        sizes = [k["serialized_bytes"] for k in f["draws"][0]["keys"]]
+        gate = {
+            name: all(
+                not any(p["wrong"].values()) and p["max_address_displacement"] <= 10
+                for p in evidence
+                if p["arm"] == name
+            )
+            for name in ("separate", "bundle")
+        }
+        result.update(
+            separate_and_bundle_reusable_serialized_bytes=[
+                sizes[0] + n for n in sizes[1:]
+            ],
+            median_paired_cpu_by_key_draw=block_ratios,
+            accuracy_pass=gate,
+            practical_component_latency_target=(
+                all(gate.values())
+                and result["median_paired_bundle_over_separate"] <= 0.95
+                and all(r < 1 for r in block_ratios)
+            ),
+        )
+    return result
 
 
 def replay(batch, raw, binary=None):
@@ -619,8 +741,8 @@ def replay(batch, raw, binary=None):
         check_keys(draw["keys"], key_inventory(batch), seen)
     if batch == 123:
         report = replay_small(f, table, words, seen)
-    elif batch == 127:
-        report = replay_value(f, table, words, seen)
+    elif batch in (127, 128):
+        report = replay_value(f, table, words, seen, batch)
     else:
         report = replay_bundles(f, batch, table, words, seen)
     return {
@@ -637,8 +759,8 @@ def main():
     parser.add_argument("--binary", type=Path)
     parser.add_argument("--require-arm", choices=("separate", "bundle"))
     args = parser.parse_args()
-    if args.require_arm is not None and args.batch != 127:
-        parser.error("--require-arm applies to the Batch 127 projected value gate")
+    if args.require_arm is not None and args.batch not in (127, 128):
+        parser.error("--require-arm applies to the projected value gate")
     raw = (
         args.raw or ROOT / f"benchmarks/batch-{args.batch}-{FILES[args.batch]}-raw.json"
     )

@@ -1,22 +1,33 @@
-# Resume Mollu after Batch 127
+# Resume Mollu after Batch 129
 
-**Next experiment.** Reuse the exact two-field prepared cubic
-and four-feature value contraction across all eight heads. Keep
-the original separate `11×3` bank and compare it with one
-predeclared bundled `9×5` bank on fresh paired inputs and keys.
-Use the same target switch, RGSW operands, means and final
-integer-residue gate. Time both paths including the fold and
-report the separate issuance costs and reusable serialized
-material. The candidate doubles field occupancy per lookup
-and uses the larger rotation bank. B124 suggests better
-terminal phase margin at `9×5`. The final head fold is the
-decisive test. Retain every failed packet and stop tuning this
-profile if it misses the gate. Only a pass motivates an exact
-field-cover and feature-throughput comparison with the packed
-CKKS cut. The current two-field modulus leaves the full signed
-range obligation unsatisfied.
-[Prepared fold](batches/127-prepared-field-value-dot.md) ·
-[Current decisions](decisions/batches-123-127.md) · [Packed CKKS control](batches/110-packed-attention-control.md)
+**Next experiment.** Test the public shift-27 preparation and
+the balanced four-field pair cover `(193,337),(241,257)`.
+The clear grid needs a centered CRT product of 3,064,806,133.
+The proposed product is 4,028,444,417 with carrier products
+65,041 and 61,937. Their precision must be established on fresh
+independent keys. Use separate-field transport with the same
+rounded weights as the primary arithmetic control. Reuse the
+left lookup and raise across all feature blocks, then require
+the complete 64-feature reconstruction and the same
+`5e-4` clear-target gate. Debit required key material,
+prepared operands, issued bytes and the packed CKKS control
+when evaluating usefulness. At current stride four the 16
+feature blocks require 1,024 external products per query.
+If that transfer or arithmetic dominates, change the packing
+and producer before optimizing the lookup bank again.
+[Certified finite range and measured scope](decisions/batches-128-129.md)
+
+B128's five-digit bundle passed all 64 final residues on
+eight paired inputs and two keys. Its median paired diagnostic
+CPU is 21.7% lower with 66.5% more reusable serialized keys.
+This result applies to prepared four-feature output residues.
+B129 independently cut the real output's full finite-model
+CRT requirement from 59 to 32 bits by rounding right weights
+before encryption. Shift 28 passes the frozen nine-pair
+grid and fails the larger model. Shift 27 passes all 262,144
+ordered pairs and all features in the clear grid. Wide-field
+encrypted precision, full packing and matched security
+remain open.
 
 At `p=65537`, field rounding removes terminal coefficient
 misses. The fresh native invariant products also fail at that

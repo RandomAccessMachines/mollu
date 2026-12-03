@@ -11,16 +11,15 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Compare the five-digit two-field bundle with the three-digit
-separate bank through the complete eight-head, four-feature
-prepared fold. Keep the final exact residue gate and charge
-the larger rotation bank, prepared input wire and all online
-head work. The current three-digit bundle halves rotations
-and raises and fails two final residues. A passing stronger
-bank would justify testing complete field coverage. Keep
-the tuned CKKS cut through value mixing and head folding
-as the full comparator.
-[Current decisions](decisions/batches-123-127.md) · [Continuation](continuation.md)
+Test the shift-27 value preparation and balanced four-field
+cover at the same output accuracy. Start with exact sampled
+residues and reuse each left lookup across every feature block
+to approach the complete 64-feature contract. Charge the
+prepared bytes as well as the native work. The current
+four-feature bundle wins on CPU at a larger key size.
+The 32-bit range result is clear-model evidence and needs
+larger carriers than those already tested.
+[Current decisions](decisions/batches-128-129.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

@@ -4,9 +4,9 @@ Frozen on 2026-12-04 KST after the B245 finite discriminator and
 before native sampling. Use the native B221 trained attention
 projection and encrypted F13 skip stages for all 32 pinned Stories260K
 pairs, 64 features, two panels and fields 1249, 1409 and 1601. Keep
-the same degree 8192, ordered Q and P, two H32 secret and error draws,
-same-secret prepared operands, existing relinearization, and encrypted
-skip as in B221. Within each draw, compare both formats on the same
+the same degree 8192, ordered Q and P, same-secret prepared operands,
+existing relinearization, and encrypted skip as in B221. Use two fresh
+draws from its H32 secret and error laws. Compare both formats on the same
 realized high-after-skip and fine ciphertexts. Preserve the base
 projection check inside the harness. The compared release contract
 is the exact signed residual high and original fine numerators, with

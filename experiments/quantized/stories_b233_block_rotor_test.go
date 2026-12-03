@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
-	"github.com/tuneinsight/lattigo/v6/ringqp"
+	"github.com/tuneinsight/lattigo/v6/ring/ringqp"
 )
 
 type b233Arm struct {

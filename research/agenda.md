@@ -11,15 +11,17 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-The full projected value fold passes but native CKKS at
-32-query occupancy is considerably faster and cheaper.
-Screen batched ordinary integer arithmetic on the original
-gap/value interface. Bound intermediate integer widths and
-price each rounding operation before scheduling encrypted
-runs. Preserve full 64-feature accuracy at the B132 boundary.
-Avoid another per-head lookup campaign without changing its
-throughput mechanism.
-[Current decisions](decisions/batches-130-133.md) · [Continuation](continuation.md)
+Test whether bin-local arithmetic can replace the 32-bit
+plaintext field in the factored word-wise lookup and fold.
+Begin with the full-grid exact public envelope for the
+recentered cubic, the published B132 output contract, and a
+priced composed rotation bank. The initial BGV profiles
+fail the accuracy gate and already exceed the strongest
+CKKS wire. Use the 182.641 ms, 32-query paired-complex
+comparison at 23.596 MB including ciphertext wire and the
+reusable bank. Preserve the cost of prepared operands and
+keep downstream encrypted continuation separate.
+[Current decisions](decisions/batches-134-137.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

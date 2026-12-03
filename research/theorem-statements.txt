@@ -304,6 +304,16 @@ Mollu.FeatureClosure.sandwich_seam_eq.{u_4, u_5, u_6} {A : Type u_4} {B : Type u
       Mollu.FeatureClosure.sandwichPhase left right (c * seam * d) =
         Mollu.FeatureClosure.sandwichPhase left right c * Mollu.FeatureClosure.sandwichPhase left right d) :
   seam = right * left
+Mollu.FeaturePanels.head_rotation (lanes features heads q f h r : ℕ) (hq : q < lanes) (hf : f < features)
+  (hh : h < heads) :
+  (Mollu.FeaturePanels.slot lanes features q f h + r * (lanes * features)) % (lanes * features * heads) =
+    Mollu.FeaturePanels.slot lanes features q f ((h + r) % heads)
+Mollu.FeaturePanels.panel_fold_eq_ideal.{u_1} {R : Type u_1} [CommSemiring R]
+  {lanes features heads panels panelFeatures : ℕ} (layout : Fin panels × Fin panelFeatures ≃ Fin features)
+  (gate : Fin lanes → Fin heads → R) (difference mean : Fin lanes → Fin features → Fin heads → R) (q : Fin lanes)
+  (f : Fin panels × Fin panelFeatures) (start : Fin heads) :
+  Mollu.FeaturePanels.panelFold layout gate difference mean q f start =
+    Mollu.FeaturePanels.idealFold gate difference mean q (layout f)
 Mollu.IndexedSeeds.support_bound.{u_1, u_2} {Seed : Type u_1} {Mask : Type u_2} [DecidableEq Mask] (seeds : Finset Seed)
   (expand : Seed → Mask) : (Finset.image expand seeds).card ≤ seeds.card
 Mollu.KeyGraphSecurity.acyclic_hybrid_peeling (k : ℕ) (prob : ℕ → ℝ) (ε : Fin k → ℝ)
@@ -423,6 +433,15 @@ Mollu.NegacyclicLift.energy_of_modular_square_coeff_one {h : ℕ} [NeZero h] (q 
   ↑q - 1 ≤ ∑ i : Fin h, (even i ^ 2 + odd i ^ 2)
 Mollu.NegacyclicLift.folded_square_coeff_one {h : ℕ} [NeZero h] (even odd : Fin h → ℤ) :
   Mollu.NegacyclicLift.foldedSquareOne even odd = Mollu.BranchProjection.squareCoeffOne even odd
+Mollu.NibbleSelection.contract_selection.{u_1, u_2, u_3, u_4} {R : Type u_1} {A : Type u_2} {B : Type u_3}
+  {K : Type u_4} [CommSemiring R] [Fintype A] [Fintype B] [Fintype K] (table : A → B → K → R) (high : A → R)
+  (low : B → R) (weight : K → R) :
+  ∑ k : K, (∑ a : A, ∑ b : B, high a * low b * table a b k) * weight k =
+    ∑ a : A, ∑ b : B, high a * low b * ∑ k : K, table a b k * weight k
+Mollu.NibbleSelection.select_coefficients.{u_1, u_2, u_3, u_4} {R : Type u_1} {A : Type u_2} {B : Type u_3}
+  {K : Type u_4} [CommSemiring R] [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] (table : A → B → K → R)
+  (i : A) (j : B) (k : K) :
+  ∑ a : A, ∑ b : B, ((if a = i then 1 else 0) * if b = j then 1 else 0) * table a b k = table i j k
 Mollu.PackedTransport.field_after_split (R M D a v tail : ℕ) (hR : 0 < R) (_hM : 0 < M) (_hD : 0 < D) (hRM : R ∣ M)
   (ha : a < R) (hv : v < D) :
   have x := a + R * (v + D * tail);

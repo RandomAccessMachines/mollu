@@ -85,3 +85,10 @@ Interpret times and failure events inside the individual workload contracts. CPU
 - [Eligible frozen bundle](batch-016-frozen-confirmation/review.json) records the 3.73% paired reduction and both missed targets. Its expected launch, exact report, observer and process log are preserved together.
 - [First same-return bundle](batch-016-mixed-one-p-interference/review.json) and [retry](batch-016-mixed-one-p-retry-interference/review.json) capture bound numerical and memory evidence. CPU interference excludes both from timing targets.
 - [Exact full-prefix oracle](batch-016-trace-schedule-oracle.json) lists all 128 schedules at each fixed return basis. [Small seven-step run](batch-016-mixed-seven-step-small-m1-max.json) and [independent receipts](batch-016-independent-receipts.json) check the measured schedule and phase on the smaller fixture. [Decisions and reproduction](../research/decisions/batch-016.md)
+
+## Batches 134–137
+
+- [Exact integer gate width](batch-134-integer-gate-width.json) evaluates 15 dyadic profiles over the shared 32-query roster and disjoint warmup. The smallest accurate profile requires a 548-bit centered modulus.
+- [Feature panels](batch-135-feature-panels-raw.json) compare four native layouts on four balanced blocks. [Paired complex](batch-137-complex-panel-control-raw.json) compares the faster single-complex-panel layout to native real CKKS. Timings are diagnostic.
+- [Exact BGV slot oracle](batch-136-nibble-table-fold-exact.json) matches independent direct selection and passes the finite accuracy contract. [Initial encrypted pilot](batch-136-nibble-table-fold-pilot.json) and [wider pilot](batch-136-nibble-table-fold-wider-pilot.json) identify two distinct phase boundaries that fail. Neither is a timed performance observation.
+- [Paired and phase replay](batches-135-137-packed-gate-replay.json), [decisions and commands](../research/decisions/batches-134-137.md), and [independent review](../research/reviews/batches-134-137-independent.md) give the exact scope of all results.

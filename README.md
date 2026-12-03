@@ -141,6 +141,19 @@ prepared input per packet. Blind rotation remains the
 hybrid's bottleneck.
 [Full-feature results](research/decisions/batches-130-133.md)
 
+On that same 32-query terminal cut, paired-complex CKKS
+now takes **182.641 ms** median diagnostic CPU. It is
+**9.41% faster** by paired median than native real CKKS,
+with identical ciphertext and reusable-key serialization.
+Both profiles pass the sampled accuracy gate. The exact
+integer polynomial needs 548 centered bits at its narrowest
+passing scale. A factored BGV lookup reads its coefficients
+correctly, but two encrypted profiles fail at the weighted
+product or final head gather. The remaining question is
+whether bin-local coordinates can lower the required field
+width enough for a cheaper exact pipeline.
+[Batches 134–137](research/decisions/batches-134-137.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

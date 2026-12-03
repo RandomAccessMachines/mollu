@@ -57,3 +57,5 @@ import Mollu.PairedDigitHorner
 import Mollu.LinearScalarExtraction
 import Mollu.LinearPhaseBundle
 import Mollu.LaneProjection
+import Mollu.FeaturePanels
+import Mollu.NibbleSelection

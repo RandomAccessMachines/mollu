@@ -476,6 +476,21 @@
       "scope": "Projected grades under a larger independent target secret",
       "statement": "The TFHE rotation bank uses the existing related short/source secret. Each of the 32 dense target evaluation-key rows encrypts one embedded source grade and uses the same independent degree-8192 target. Prepared value ciphertexts share that target and are request-dependent. The small mask transform operates on public coefficient masks and introduces no small-degree target secret.",
       "status": "Declared row payloads and the observed work and wire footprints are inventoried. Joint KDM and matched security against the terminal CKKS control remain open."
+    },
+    "ALG-55": {
+      "scope": "Feature panels and whole-head slot rotation",
+      "statement": "Queries and features lie within their declared finite blocks. For ideal arithmetic the feature panels map bijectively to the logical features and their gate depends only on query and head. Expressions take values in a commutative semiring.",
+      "nonvacuity": "A 32-query by 32-feature by eight-head wrap maps slot 8191 to 3071. A nonconstant gate and upper-panel example gives the ideal fold 9688 at every head copy."
+    },
+    "ALG-56": {
+      "scope": "Two-axis one-hot selection and weighted table contraction",
+      "statement": "The two selector index types and the coefficient index type are finite. The selection equation uses exact finite one-hot functions over a commutative semiring. Arbitrary selector values suffice for the contraction identity.",
+      "nonvacuity": "An asymmetric finite table reads 23 at the chosen coefficient. Changing only the high selector changes the weighted output from 149 to 67."
+    },
+    "NUM-23": {
+      "scope": "Sampled terminal projected cut on the B132 32-query roster",
+      "statement": "The issuer has the clear scalar gaps and projected unary values and uses the pinned public profile. All repeated heads are checked. Single-real outputs use maximum complex residual and paired-real output checks the maximum scalar residual per component. BGV pilots also require exact centered integers at every terminal slot.",
+      "status": "The CKKS controls pass the finite roster and disjoint warmup across four key blocks. Two ordinary BGV profiles miss the encrypted exact gate at different measured phase boundaries. No uniform precision certificate, matched security study or encrypted successor follows."
     }
   }
 }

@@ -1,19 +1,44 @@
-# Resume Mollu after Batch 133
+# Resume Mollu after Batch 137
 
-**Next experiment.** Screen an ordinary packed integer
-polynomial for the encrypted two-token gate and value fold.
-Use the B129 gap grid and public value sensitivity to search
-degree and fixed-point representations. Verify every
-intermediate signed range and explicitly price the cadence
-of any non-exact rounding or scheme conversion. Do not pass
-secret-dependent powers or weights from a trusted issuer in
-the arithmetic candidate. The useful performance target is the
-same full 64-feature output on 32 independent queries. Keep
-the short-chain B132 CKKS packet at 388.426 ms online CPU and
-5,768,250 prepared bytes as the current comparator. A branch
-that needs another functional rotation for each query and
-each head must first demonstrate actual amortization.
-[Current decisions](decisions/batches-130-133.md)
+**Next experiment.** Screen exact bin-local cubic arithmetic
+on the complete nominal-address Stories260K two-token grid.
+For bin `β=word>>38`, let `G` be the nearest-even nine-bit
+gap word and use the coordinate `(G−128β−64)/64`. Recenter
+the B102 polynomial by exact binomial expansion. Start at
+terminal denominator `2^25`, with coefficient fractional
+bits `(12,15,18,20)` and the complementary right-operand
+fractions `(13,10,7,5)`. This public split passed a small
+independent screen and requires the same bin in the two
+issued selectors and each centered right operand. Recompute
+the 512²×64 nominal-address output range and finite accuracy.
+Keep a lower 24-bit denominator as the early falsifier and
+record the least splitting plaintext prime for the passing
+bound. The previous coarse-address tolerance does not apply.
+
+Advance to one full-ring encrypted cut only if this screen
+supplies enough new phase headroom and a priced key
+schedule below the qualifying CKKS bank. Compare the
+terminal additive head residual and public mask separately.
+Two composed short rotations can replace six high-prefix
+lookup keys within the ideal map. Charge any extra switch
+error, buffers and CPU. Keep the fresh B137 paired-complex
+control at 182.641 ms diagnostic CPU, 2,884,666 input bytes
+and 23,596,278 bytes including reply and reusable bank.
+Server production of the issued factors, continuation and
+matched security are separate challenges.
+[Decisions and commands](decisions/batches-134-137.md) · [Independent review](reviews/batches-134-137-independent.md)
+
+The ordinary exact fixed-point P47 gate needs 548 centered
+bits on the narrowest passing variant at one common scale.
+Two smaller real feature panels miss both the prescribed
+practical CPU and wire targets against native real CKKS.
+The direct one-word nibble BGV profile first fails the
+weighted product and the wider pilot first fails the
+terminal head gather. The paired-complex CKKS control passes
+all four key blocks with 9.41% lower paired diagnostic CPU
+than its native real control at identical wire. It uses
+known complex packing. A cheaper alternative FHE pipeline
+has not been established.
 
 The B130 four-field fold resolves the signed range, with
 all separate features correct and one bundled CRT error.

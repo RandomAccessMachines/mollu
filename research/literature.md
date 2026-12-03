@@ -655,3 +655,43 @@ degree. The branch carries newly added switch noise. The
 32-lane CKKS baseline records the terminal price a new
 implementation must beat at full occupancy.
 [HERMES Eq. 2 and 5](https://opencryptology.org/2023/1244/versions/20260428T172000Z.pdf#page=18) · [Batched decomposition key switching](https://eprint.iacr.org/2026/1340) · [GHPS field switching](https://sites.cc.gatech.edu/fac/cpeikert/pubs/ring-switching.pdf) · [Results](decisions/batches-130-133.md)
+
+## Batches 134–137 packed arithmetic
+
+Cheon and Lee focus precision at selected embeddings.
+Their §4.1 average-gain bound precludes a uniform scale
+saving from assigning the same focus gain to all occupied
+B132 slots. GCKKS reduces precision-modulus cost by using
+fewer slots and a public correction per product. In the
+§4 `k=8` shape, preserving the B132 pointwise packing at
+degree 32,768 would require two 16-query packets. The
+paper's high-precision single-square timings do not price
+those packets. Mult2 §4 decomposes a value into several
+pieces and drops a bounded low-by-low product. Its two
+relinearizations, enlarged working basis and periodic
+decomposition require pricing at the approximately 34-bit
+scale of this already short CKKS cut. None of these
+asymptotic high-precision gains is an application timing
+result at the B132 packing.
+[Focused encoding §4.1](https://arxiv.org/html/2611.32157v1#S4.SS1) · [GCKKS §§4–5](https://opencryptology.org/2026/2524/versions/20261111T181555Z.pdf#page=24) · [Mult2 §§4 and 6](https://eprint.iacr.org/2023/1788.pdf)
+
+Vectorized Batch PIR §III uses client-issued one-hot
+factors and successive SIMD contractions. Li–Yamana §4
+packs word-wise BFV lookup tables and uses assisted
+selection and factors. Cheon–Choe–Park §III-B uses
+factored tables and a server-side lookup reduction from a
+compact encrypted input. These precede the B136 nibble
+construction. Its cubic and feature grade reuse supplies
+an application mapping, with a distinct exact centered
+field failure measured in the projected fold. The public
+diagonal map uses native Halevi–Shoup BSGS.
+[Vectorized Batch PIR §III](https://eprint.iacr.org/2022/1262.pdf#page=4) · [Li–Yamana §4](https://globals.ieice.org/en_transactions/fundamentals/10.1587/transfun.2023EAP1114/_f) · [Cheon–Choe–Park §III-B](https://eprint.iacr.org/2024/087.pdf#page=8) · [Halevi–Shoup](https://www.shoup.net/papers/matmul.pdf)
+
+Kim and Song's conjugate-invariant ring supplies the real
+CKKS comparator. DuetFHE §II-B and earlier real-channel
+packing precede using the real and imaginary components
+for independent data. In B137 both features multiply by
+the same intended-real gate. One ordinary product suffices
+in this case. The trade is a paired terminal representation
+and an unresolved price for a different nonlinear successor.
+[Kim–Song](https://eprint.iacr.org/2018/952) · [DuetFHE §II-B](https://arxiv.org/html/2611.29350v1#S2.SS2) · [Batches 134–137](decisions/batches-134-137.md)

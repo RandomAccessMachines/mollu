@@ -296,6 +296,12 @@ python3 -m experiments.stories_terminal_packed_attention replay --require-pass \
   | diff - benchmarks/batch-132-terminal-packed-attention-replay.json
 python3 -m experiments.stories_four_lane_screen \
   | diff - benchmarks/batch-133-four-lane-screen.json
+python3 -m experiments.stories_integer_gate_width --verify benchmarks/batch-134-integer-gate-width.json
+lake env lean experiments/ReferenceFeaturePanels.lean
+lake env lean experiments/ReferenceNibbleSelection.lean
+python3 -m experiments.stories_nibble_table_fold --verify benchmarks/batch-136-nibble-table-fold-exact.json
+python3 -m experiments.replay_packed_gate_cycle \
+  | diff - benchmarks/batches-135-137-packed-gate-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

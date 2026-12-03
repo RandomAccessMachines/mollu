@@ -178,7 +178,19 @@ func b220IssueSwitches(t *testing.T, p rlwe.Parameters, sk *rlwe.SecretKey, bits
 func b220Strand(output, shift int) (source, power int) {
 	shift = ((shift % (2 * b220N)) + 2*b220N) % (2 * b220N)
 	source = (output - shift) & (b220Rank - 1)
-	return source, (source + shift - output) / b220Rank
+	return source, (source + shift - output) / b220Rank % (2 * b214N)
+}
+
+func TestBatch220StrandWrap(t *testing.T) {
+	for shift := -b220N; shift < b220N; shift++ {
+		for output := range b220Rank {
+			source, power := b220Strand(output, shift)
+			if source < 0 || source >= b220Rank || power < 0 || power >= 2*b214N ||
+				(source+shift-output-b220Rank*power)%(2*b220N) != 0 {
+				t.Fatalf("invalid strand at output %d shift %d: %d, %d", output, shift, source, power)
+			}
+		}
+	}
 }
 
 func b220Module(p rlwe.Parameters) [b220Rank]*rlwe.Ciphertext {

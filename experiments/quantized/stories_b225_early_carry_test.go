@@ -48,12 +48,17 @@ func b225ConvertLimb(p bgv.Parameters, gain *rlwe.Ciphertext) b225Limb {
 // Two forward q transforms implement the modulus quotient and the affine
 // addition together. The same centered P coefficients can feed the lookup.
 func b225EarlyMap(p bgv.Parameters, gain *rlwe.Ciphertext, words b225Limb, weight int64) *rlwe.Ciphertext {
+	return b225ScaledMap(p, gain, words, 1, weight)
+}
+
+func b225ScaledMap(p bgv.Parameters, gain *rlwe.Ciphertext, words b225Limb, gainScale, weight int64) *rlwe.Ciphertext {
 	q := p.Q()[0]
 	inverseP := ring.ModExp(b214P%q, q-2, q)
 	inverseT := ring.ModExp(p.PlaintextModulus(), q-2, q)
 	rq := p.RingQ()
 	barrett := rq.SubRings[0].BRedConstant
-	remainderFactor := ring.BRed(inverseP, inverseT, q, barrett)
+	weightedQ := ring.BRed(inverseP, fieldJetResidue(gainScale, q), q, barrett)
+	remainderFactor := ring.BRed(weightedQ, inverseT, q, barrett)
 	out := bgv.NewCiphertext(p, 1, 0)
 	out.IsBatched = false
 	scratch := rq.NewPoly()
@@ -68,7 +73,7 @@ func b225EarlyMap(p bgv.Parameters, gain *rlwe.Ciphertext, words b225Limb, weigh
 			scratch.Coeffs[0][j] = (q + first - second) % q
 		}
 		rq.NTT(scratch, scratch)
-		rq.MulScalar(ring.Poly{Coeffs: v.Coeffs[:1]}, inverseP, out.Value[i])
+		rq.MulScalar(ring.Poly{Coeffs: v.Coeffs[:1]}, weightedQ, out.Value[i])
 		rq.Add(out.Value[i], scratch, out.Value[i])
 	}
 	return out

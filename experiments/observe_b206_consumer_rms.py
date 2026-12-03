@@ -26,8 +26,9 @@ SPEC = ROOT / "research/batches/206-paired-consumer-rms-spec.md"
 PROTOCOL = "mollu-batch206-paired-consumer-rms/v1"
 ARGS = ["-test.run=^TestBatch206PairedConsumerRMS$", "-test.v", "-test.count=1", "-test.timeout=5m"]
 ORDERS = [list(ARMS), list(reversed(ARMS))] * 2
+WINDOW_NS = 300_000_000_000
 CONFIG = {"protocol": PROTOCOL, "order": ORDERS, "packets": list(PACKETS),
-          "gomaxprocs": "2", "gogc": "100", "gomemlimit": "4000MiB"}
+          "gomaxprocs": "2", "gogc": "100", "gomemlimit": "4000MiB", "window_ns": WINDOW_NS}
 INPUTS = {"MOLLU_B203_FIXTURE": FIXTURE, "MOLLU_B154_B089": FILES["B089"],
           "MOLLU_B170_FIXTURE": FILES["rms"], "MOLLU_B174_FIXTURE": FILES["layer"]}
 CHECKPOINT = "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696"
@@ -89,6 +90,13 @@ def require_prepared(p, local=False):
         require(workdir==ROOT/"experiments/quantized" and file_sha256(binary)==p["executable_sha256"]
                 and p["source"]==source_identity(ROOT),"executable or current source changed")
         require(all(file_sha256(Path(x["path"]))==x["sha256"] for x in inputs.values()),"input bytes changed")
+
+
+def require_window(reservation, host, start, end):
+    validate_reservation(reservation,host,start,end)
+    require("coordination_end_wall_ns" in reservation
+            and reservation["end_wall_ns"]-reservation["start_wall_ns"]==WINDOW_NS,
+            "missing acknowledged 300-second reservation")
 
 
 def key_limits(arm, canonical, compact):
@@ -209,7 +217,7 @@ def audit(attempt):
     cmd_name=Path(prepared["exe"]).name
     require(all(s["campaign_process"] is None or s["campaign_process"]["program"]==cmd_name for s in obs["samples"]),
             "observed process differs from executable image")
-    validate_reservation(expected["reservation"],expected["host"],obs["samples"][0]["start"]["wall_ns"],obs["exit"]["at"]["wall_ns"])
+    require_window(expected["reservation"],expected["host"],obs["samples"][0]["start"]["wall_ns"],obs["exit"]["at"]["wall_ns"])
     summary=summarize(strict_json((attempt/"campaign.json").read_bytes()),expected,obs)
     eligible=obs["exit"]["code"]==0 and interference==0
     return {"run_uuid":run_id,"eligible":eligible,"observer_checks":obs["checks"],"maximum_gap_ns":gap,
@@ -240,7 +248,7 @@ def run(series, prepared_path, reservation_path):
             require(os.environ.get("FHE_RESEARCH_LEASE_ID")==reservation["reservation_id"]
                     and Path(os.environ["MOLLU_RESEARCH_RESERVATION"]).resolve()==reservation_path.resolve(),"missing exclusive allocator lease")
             now=time.time_ns()
-            validate_reservation(reservation,host,now,now)
+            require_window(reservation,host,now,now)
             obs["host"]=host
             expected=expected_manifest(prepared,attempt,host,reservation)
             atomic_json(attempt/"expected.json",expected)

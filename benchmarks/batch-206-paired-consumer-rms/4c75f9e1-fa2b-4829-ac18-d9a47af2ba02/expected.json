@@ -1,0 +1,130 @@
+{
+  "schema": "mollu/batch-206/launch/v1",
+  "protocol": "mollu-batch206-paired-consumer-rms/v1",
+  "run_uuid": "4c75f9e1-fa2b-4829-ac18-d9a47af2ba02",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "config": {
+    "protocol": "mollu-batch206-paired-consumer-rms/v1",
+    "order": [
+      [
+        "composed_p15",
+        "compact_p8"
+      ],
+      [
+        "compact_p8",
+        "composed_p15"
+      ],
+      [
+        "composed_p15",
+        "compact_p8"
+      ],
+      [
+        "compact_p8",
+        "composed_p15"
+      ]
+    ],
+    "packets": [
+      "warmup",
+      "holdout_b",
+      "fresh"
+    ],
+    "gomaxprocs": "2",
+    "gogc": "100",
+    "gomemlimit": "4000MiB",
+    "window_ns": 300000000000
+  },
+  "prepared": {
+    "schema": "mollu/batch-206/prepared/v1",
+    "exe": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/.check/b206-prepared-final/quantized.test",
+    "workdir": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/experiments/quantized",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-mod=readonly",
+      "-c",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/.check/b206-prepared-final/quantized.test",
+      "."
+    ],
+    "executable_sha256": "6587a1b5bd3ec3e9310e716bb0f844135b626e9b24c6f93ec614277e2277f400",
+    "source": {
+      "source_revision": "bfcfd1fd48c92b07cbbb5e52aa1d73539ed2ad8d",
+      "source_dirty": false,
+      "source_tree_sha256": "ff69fe7436b3fa8b9252207d195ef7eb97aecc2c2fecc094176dca725882e019"
+    },
+    "config_sha256": "8c8d5bdefde01e9e5aefb1ef1792cb888f27630e14ae98dd8e4c3ca7bd085c28",
+    "spec_sha256": "2f109405605ba530d5d1b5d5220f0cd37bd4ef9781f39f803f2ef4c2201f5b9d",
+    "inputs": {
+      "MOLLU_B203_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-203-consumer-rms-fixture.json",
+        "sha256": "06a0c584fce911b54dd3e1970d247ba437414e9b854933c5d1252ac46d14ce33"
+      },
+      "MOLLU_B154_B089": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-089-two-token-lut.json",
+        "sha256": "ee141d28af6e5ed90ccf189c2a3fdeb7988f32cfaa1b3eb0babe30bda4068ece"
+      },
+      "MOLLU_B170_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-170-residual-rms-fixture.json",
+        "sha256": "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
+      },
+      "MOLLU_B174_FIXTURE": {
+        "path": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-174-paired-first-layer-fixture.json",
+        "sha256": "c51dd11653e50e1d40f4f0ff40ce25e292dbe7edab4d639e33edbb4f8d04e137"
+      },
+      "MOLLU_B174_CHECKPOINT": {
+        "path": "/Users/leekt/workspace/prune/prune-fhe/build/session-v2/assets/stories260K.bin",
+        "sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696"
+      }
+    }
+  },
+  "prepared_sha256": "dee7d8d7961bb2ac83fcff0c5fca2d80a3bb68d6b9364efc561590f6f50c17af",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "53d7f4b5-8f70-42d2-8aab-d945d576e018",
+    "host": "leektui-MacBookPro.local",
+    "coordinator": "b206",
+    "evidence": "Prune Herdr wP:p3 acknowledged B206 CPU hold through 1796318222966082000; Mollu and independent review paused; exclusivity via shared resource ledger",
+    "start_wall_ns": 1796317833285183000,
+    "end_wall_ns": 1796318133285183000,
+    "coordination_end_wall_ns": 1796318222966082000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ]
+  },
+  "reservation_sha256": "d6176c3edeafbf402a0780d1833b19faec6be1f16886bb15376e8ced43d76f44",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/.check/b206-prepared-final/quantized.test",
+    "-test.run=^TestBatch206PairedConsumerRMS$",
+    "-test.v",
+    "-test.count=1",
+    "-test.timeout=5m"
+  ],
+  "environment": {
+    "MOLLU_B203_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-203-consumer-rms-fixture.json",
+    "MOLLU_B154_B089": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-089-two-token-lut.json",
+    "MOLLU_B170_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-170-residual-rms-fixture.json",
+    "MOLLU_B174_FIXTURE": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/benchmarks/batch-174-paired-first-layer-fixture.json",
+    "MOLLU_B174_CHECKPOINT": "/Users/leekt/workspace/prune/prune-fhe/build/session-v2/assets/stories260K.bin",
+    "MOLLU_B206_RECEIPT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/.check/b206-attempts/4c75f9e1-fa2b-4829-ac18-d9a47af2ba02/campaign.json",
+    "MOLLU_EXECUTION_UUID": "4c75f9e1-fa2b-4829-ac18-d9a47af2ba02",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b206-paired-consumer-rms/.check/b206-attempts/4c75f9e1-fa2b-4829-ac18-d9a47af2ba02/expected.json",
+    "PATH": "/Users/leekt/.cache/uv/archive-v0/kuaKrlnsLN1IveGK0uJEt/bin:/Users/leekt/.local/share/uv/python/cpython-3.12.0-macos-aarch64-none/bin:/Users/leekt/.pyenv/versions/3.12.10/bin:/opt/homebrew/Cellar/pyenv/2.6.10/libexec:/Users/leekt/.pyenv/plugins/python-build/bin:/Users/leekt/.pyenv/plugins/pyenv-virtualenv/bin:/Users/leekt/.pyenv/plugins/pyenv-update/bin:/Users/leekt/.pyenv/plugins/pyenv-installer/bin:/Users/leekt/.pyenv/plugins/pyenv-doctor/bin:/opt/homebrew/Cellar/pyenv/2.6.10/plugins/python-build/bin:/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0kuD0S6:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin:/Users/leekt/.docker/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T",
+    "LC_ALL": "C",
+    "GOMAXPROCS": "2",
+    "GOGC": "100",
+    "GOMEMLIMIT": "4000MiB"
+  }
+}

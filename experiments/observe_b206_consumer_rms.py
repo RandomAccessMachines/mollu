@@ -315,13 +315,18 @@ def main():
         execute.add_argument(f"--{name}",type=Path,required=True)
     verify=modes.add_parser("audit")
     verify.add_argument("attempt",type=Path)
+    verify.add_argument("--verify-summary",action="store_true")
     args=parser.parse_args()
     if args.mode=="prepare":
         print(prepare(args.output,args.checkpoint))
     elif args.mode=="run":
         return 0 if run(args.series,args.prepared,args.reservation) else 1
     else:
-        print(pack(audit(args.attempt.resolve())),end="")
+        attempt=args.attempt.resolve()
+        result=audit(attempt)
+        if args.verify_summary:
+            require(result==strict_json((attempt/"summary.json").read_bytes()),"archived summary changed")
+        print(pack(result),end="")
     return 0
 
 

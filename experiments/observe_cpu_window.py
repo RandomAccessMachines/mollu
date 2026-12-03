@@ -18,16 +18,16 @@ import uuid
 
 try:
     from .execution_provenance import (
-        GO_TEST_ARGS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
-        file_sha256, require, runtime_environment, sha256, strict_json, validate_prepared,
+        file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
-        GO_TEST_ARGS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
-        file_sha256, require, runtime_environment, sha256, strict_json, validate_prepared,
+        file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
     )
 
@@ -91,11 +91,12 @@ def source_identity(repo):
     return {"source_revision": revision, "source_dirty": dirty, "source_tree_sha256": digest_json(records)}
 
 
-def prepare(output, repo=REPO):
+def prepare(output, repo=REPO, mode="confirmation"):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    binary = output / "ckks.test"
-    workdir = repo / "experiments" / "ckks"
+    module = "quantized" if mode == "classifier-transaction" else "ckks"
+    binary = output / f"{module}.test"
+    workdir = repo / "experiments" / module
     receipt = {
         "schema": PREPARED_SCHEMA, "executable": str(binary), "working_directory": str(workdir),
         "command": ["go", "test", "-c", "-p=2", "-o", str(binary), "."],
@@ -202,7 +203,7 @@ def make_expected(prepared, reservation, mode, attempt, host):
         "configuration": config, "configuration_sha256": digest_json(config),
         "source_revision": prepared["source_revision"], "source_dirty": prepared["source_dirty"],
         "source_tree_sha256": prepared["source_tree_sha256"], "executable_sha256": prepared["executable_sha256"],
-        "working_directory": prepared["working_directory"], "command": [prepared["executable"], *GO_TEST_ARGS],
+        "working_directory": prepared["working_directory"], "command": [prepared["executable"], *go_test_args(mode)],
         "environment": runtime_environment(config, attempt, os.environ.get("PATH", os.defpath), tempfile.gettempdir()),
         "prepared": prepared, "prepared_sha256": digest_json(prepared),
         "reservation": reservation, "reservation_sha256": digest_json(reservation),
@@ -348,6 +349,7 @@ def main():
     subcommands = parser.add_subparsers(dest="action", required=True)
     build = subcommands.add_parser("prepare", help="build before the reserved window")
     build.add_argument("--output", type=Path, required=True)
+    build.add_argument("--mode", choices=PROTOCOLS, default="confirmation")
     run = subcommands.add_parser("run", help="launch the exact prepared binary during a coordinated reservation")
     run.add_argument("--prepared", type=Path, required=True)
     run.add_argument("--reservation", type=Path, required=True)
@@ -356,7 +358,7 @@ def main():
     args = parser.parse_args()
     if args.action == "prepare":
         try:
-            print(prepare(args.output))
+            print(prepare(args.output, mode=args.mode))
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             parser.exit(2, f"{exc}\n")
         return

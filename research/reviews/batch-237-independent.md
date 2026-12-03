@@ -1,0 +1,19 @@
+# Independent review of Batch 237
+
+I reviewed the freeze at `e00709d`, source `4460318ffe29e03d52139f949416541029f60c11`, and native receipt SHA-256 `0b433f783ffa062a498ecb78118ecc4f869f386d9dfcc70bf3a32285e77b930f`. The retained executable hash `891d5ed4dcac92b14c40228d15c1cc46c823886fb59497f1ed50eb56462cf9d9` matches the receipt. I verified both experiment source hashes, the fixture/model pins, all four archived coefficient witnesses and the geometry counters. No encrypted test was repeated.
+
+The pre-drop fork recomputes the same deterministic layer on the same actual hidden values, without the final limb drop. Every actual component of the native lower operation is checked against `q1⁻¹·(a−center_q1(a)) mod q0`. The comparison uses the unscaled component remainders at q1 before multiplying by T. Decrypting those re-embedded remainders in the two-prime basis recovers the integer `ρ=Σ ρ_j s^j`, since the degree-four worst-case coefficient magnitude is at most `(q1−1)/2·Σ_(j=0)^4 4096^j`, or `1267960160761318379930376806400`, less than q0q1/2. The exact integer argument is `u=(center_(q0q1)(Tφ_high)−Tρ)/q1`, followed by `center_q0(u)`. I confirmed this identity for each retained witness term, including its signed phase selection and output centering. The native `q1`-inverse output scale is 114,660 modulo T = 147,457.
+
+The first mismatch is in the new packed centering. Per cohort, all 204,800 component lowerings and 40,960 phase quotients match. All observed off-coset field residues are zero before and after the ordinary drop. Off-coset integer terms can still push a packed sum outside the q0-centered interval. Every larger-layout failure is reproduced by the observed wrap term `−q0·ℓ`; the unwrapped sum decoder gives all original scores. This isolates a cause on the observed ciphertexts. A uniform result would need to control the integer bounds and a correction would also need to obtain the discarded wrap information.
+
+| BGV width | Reply objects | Serialized reply B | Selected wraps extrema / pilot | Wrong scores extrema / pilot |
+|---|---:|---:|---:|---:|
+| 2 | 5 | 678,432 | 0 / 0 | 0 / 0 |
+| 4 | 3 | 407,072 | 3 / 1 | 1,536 / 1,024 |
+| 8 | 2 | 271,392 | 18 / 22 | 4,096 / 4,608 |
+
+For the one-wrap width-four pilot, selected class 0 and small coefficient 160 has an integer sum of 5,245,410,227,061,439. It centers to −3,761,789,027,368,258 by subtracting q0 exactly once. The raw field residue goes from 107,541 to 57,377. After dividing by the existing scale, the injected polynomial coefficient is `−q0·q1 mod T = 68,355`. This gives a single monomial `68355 Y^160`. Every split-ring root is nonzero, so all 512 class-zero values change. Class nine's stored joint sum stays unchanged and subtracts the altered class zero, explaining the other 512 wrong scores. The same amplitude argument accounts for the change at the exact coefficient boundary and its effect on reported scores, distinct from the count of wrong input coefficients.
+
+In both cohorts the width-eight result is bit-identical to the existing B236 packing on the new actual requests and gives the same release. The width-two 678,432 B reply saves 678,400 B against the full ten-column reply and gives a total of 7,625,280 B with the unchanged tight request. This is a one-key, two-cohort diagnostic with exact recovery on those cases. It has not passed the separate two-key, four-cohort admission used for B236 and B238. It is still larger than both of those admitted CKKS packed transactions. No latency, residency, general exactness or matched-security claim follows.
+
+The clean author archive `4f90242fb9b0e978cde090b02dd3149920816fb1` passed `python3.12 -B -m experiments.replay_b237_bgv_packed_phase --verify` independently. The compact replay SHA-256 is `8b3cf7e18941878fd3626acadebf1e8806003b1917aeaa647b1676c9964673da`.

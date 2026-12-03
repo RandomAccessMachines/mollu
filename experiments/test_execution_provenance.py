@@ -339,7 +339,7 @@ Path(e['MOLLU_PIPELINE_REPORT']).write_text(json.dumps(report))
             observer.atomic_json(reservation_path, lease(socket.gethostname(), now - NS, now + 15 * NS))
             # This test uses a mock numerical runner and artificial coordinator
             # receipt. It still observes its actual Popen process and artifacts.
-            with mock.patch.object(observer, "GO_TEST_ARGS", [str(child_code)]), \
+            with mock.patch.object(observer, "go_test_args", return_value=[str(child_code)]), \
                  mock.patch.object(provenance, "GO_TEST_ARGS", [str(child_code)]), \
                  mock.patch.object(observer, "source_identity", return_value=TREE), \
                  mock.patch.object(observer, "competing_processes", return_value=[]):

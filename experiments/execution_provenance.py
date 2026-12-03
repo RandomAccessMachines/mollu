@@ -22,6 +22,7 @@ PROTOCOLS = {
     "mixed-two-p": "mollu-batch016-mixed-two-p/v1",
     "cap-one-p": "mollu-batch017-cap-one-p/v1",
     "cap-one-p-balanced": "mollu-batch018-cap-one-p-balanced/v1",
+    "classifier-transaction": "mollu-batch239-classifier-transaction/v1",
 }
 
 
@@ -72,6 +73,10 @@ def positive_int(value):
 
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
+    if mode == "classifier-transaction":
+        return {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
+                "arm_order": list(("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2),
+                "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100"}
     config = {
         "mode": mode,
         "layout": "indexed",
@@ -93,12 +98,11 @@ def configuration(mode):
 
 
 def runtime_environment(config, attempt_dir, path, tmpdir):
-    return {
+    env = {
         "GOMAXPROCS": str(config["gomaxprocs"]),
         "GOMEMLIMIT": config["gomemlimit"],
         "GOGC": config["gogc"],
         "MOLLU_PIPELINE_MODE": config["mode"],
-        "MOLLU_PIPELINE_LAYOUT": config["layout"],
         "MOLLU_PIPELINE_REPORT": str(attempt_dir / "campaign.json"),
         "MOLLU_EXECUTION_UUID": attempt_dir.name,
         "MOLLU_EXECUTION_MANIFEST": str(attempt_dir / "expected.json"),
@@ -106,6 +110,15 @@ def runtime_environment(config, attempt_dir, path, tmpdir):
         "PATH": path,
         "TMPDIR": tmpdir,
     }
+    if "layout" in config:
+        env["MOLLU_PIPELINE_LAYOUT"] = config["layout"]
+    return env
+
+
+def go_test_args(mode):
+    if mode == "classifier-transaction":
+        return ["-test.run=^TestBatch239ClassifierTransaction$", *GO_TEST_ARGS[1:]]
+    return GO_TEST_ARGS
 
 
 def validate_reservation(reservation, host, start_wall_ns, end_wall_ns):
@@ -148,10 +161,13 @@ def validate_manifest(manifest):
             and manifest["configuration_sha256"] == digest_json(config), "configuration or protocol mismatch")
     prepared = manifest["prepared"]
     binary, workdir = validate_prepared(prepared)
+    if mode == "classifier-transaction":
+        require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong classifier build")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
     for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
         require(manifest[field] == prepared[field], f"manifest {field} differs from prepared receipt")
-    require(manifest["command"] == [str(binary), *GO_TEST_ARGS] and manifest["working_directory"] == str(workdir),
+    require(manifest["command"] == [str(binary), *go_test_args(mode)]
+            and manifest["working_directory"] == str(workdir),
             "manifest does not record the prepared binary command")
     env = manifest["environment"]
     attempt_dir = Path(env["MOLLU_EXECUTION_MANIFEST"]).parent
@@ -260,15 +276,19 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     require(positive_int(started) and positive_int(ended)
             and launch["before"]["wall_ns"] <= started <= ended <= exit_event["at"]["wall_ns"],
             "runner timestamps are outside actual Popen interval")
+    require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
+    require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
+            and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
+    if config["mode"] == "classifier-transaction":
+        from .replay_b239_classifier_transaction import validate_report as validate_classifier
+
+        return validate_classifier(report, config, started, ended)
     for field, key in {
         "mode": "mode", "grouped_trace_layout": "layout", "log_n": "log_n", "log_slots": "log_slots",
         "required_independent_draws": "draws", "required_timed_inputs_per_draw": "timed_inputs",
         "gomaxprocs": "gomaxprocs", "gomemlimit": "gomemlimit",
     }.items():
         require(report[field] == config[key], f"runner configuration mismatch for {field}")
-    require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
-    require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
-            and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
     blocks = report["key_blocks"]
     require(isinstance(blocks, list) and len(blocks) == config["draws"], "missing campaign block")
     count, previous_end = 0, started
@@ -327,6 +347,10 @@ def inspect_execution(observer_path, report_path):
         report = strict_json(report_bytes)
         count = validate_report(report, manifest, observer, manifest_sha, config)
         gap, interference, duration = validate_observations(observer)
+        if config["mode"] == "classifier-transaction":
+            executable_name = Path(manifest["command"][0]).name
+            require(all(sample["campaign_process"] is None or sample["campaign_process"]["program"] == executable_name
+                        for sample in observer["samples"]), "observed classifier process differs from executable image")
         try:
             validate_reservation(manifest["reservation"], manifest["host"],
                                  observer["samples"][0]["start"]["wall_ns"], observer["exit"]["at"]["wall_ns"])

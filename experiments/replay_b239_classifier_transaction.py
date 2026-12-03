@@ -1,0 +1,154 @@
+"""Check the frozen classifier comparison and summarize independent key blocks."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+from statistics import median, quantiles
+
+from .execution_provenance import configuration, inspect_execution, positive_int, require, strict_json
+
+
+MODE = "classifier-transaction"
+MODEL = "ec17a8708505032fce8997bd49545f43a8a368ed646211d7a784197b653328ab"
+FIXTURE = "b466a96d0d6c71b25a56dfe56b90324d768c94065c32c26b4320609d78a50da1"
+ARMS = {
+    "A": ("bgv-n4096-106-drop", [9007199254429697, 9007199254364161], 1356832),
+    "B": ("std-n4096-two-drops", [288230376150876161, 8273921, 33538049], 296992),
+    "C": ("ci-n4096-two-drops", [288230376150876161, 8273921, 33538049], 445472),
+}
+REQUEST_BYTES = 6946848
+STAGES = ("encode", "request_pack", "request_open", "first", "second", "combine",
+          "reply_pack", "reply_open", "release")
+
+
+def finite_error(value):
+    return type(value) in (int, float) and math.isfinite(value) and value >= 0
+
+
+def validate_report(report, config, started, ended):
+    require(report["schema"] == "mollu/batch-239/classifier-transaction/v1"
+            and report["model_sha256"] == MODEL and report["fixture_sha256"] == FIXTURE,
+            "classifier model, fixture or report schema mismatch")
+    for key in ("mode", "gomaxprocs", "gomemlimit", "gogc"):
+        require(report[key] == config[key], f"classifier configuration mismatch for {key}")
+    blocks = report["blocks"]
+    require(len(blocks) == config["draws"], "missing classifier key block")
+    last_end, drawn, admitted = started, 0, True
+    for index, block in enumerate(blocks):
+        order = config["arm_order"][index]
+        require(block["draw"] == index and block["order"] == order
+                and [a["arm"] for a in block["arms"]] == list(order), "classifier arm order mismatch")
+        for row in block["arms"]:
+            name, q, reply_bytes = ARMS[row["arm"]]
+            require(row["profile"] == name and row["q"] == q and row["p"] == [] and row["key_bytes"] == 0
+                    and row["secret"] == {"Type": "Ternary", "P": 2 / 3}
+                    and row["error"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}
+                    and positive_int(row["setup_ns"]), "incompatible classifier exposure or setup")
+            samples = [row["warmup"], *row["samples"]]
+            require([s["input"] for s in samples] == ["extrema", "confirmation0", "confirmation1"],
+                    "missing or reordered classifier input")
+            tolerance = 0 if row["arm"] == "A" else 0.25
+            for sample in samples:
+                t0, t1 = sample["started_wall_ns"], sample["ended_wall_ns"]
+                require(positive_int(t0) and positive_int(t1) and last_end <= t0 < t1 <= ended
+                        and positive_int(sample["complete_ns"]) and positive_int(sample["process_cpu_ns"])
+                        and abs(t1 - t0 - sample["complete_ns"]) <= 1_000_000,
+                        "unbound classifier sample")
+                stage_times = [sample[s + "_ns"] for s in STAGES]
+                require(all(type(v) is int and v >= 0 for v in stage_times)
+                        and sum(stage_times) == sample["complete_ns"]
+                        and positive_int(sample["allocation_bytes"]) and type(sample["gc"]) is int
+                        and sample["gc"] >= 0, "invalid timed classifier accounting")
+                require(sample["query_count"] == config["query_count"] and sample["request_bytes"] == REQUEST_BYTES
+                        and sample["reply_bytes"] == reply_bytes, "classifier wire or query scope mismatch")
+                score = sample["score_gate"]
+                require(finite_error(sample["hidden_error"]) and finite_error(score["max_absolute_error"])
+                        and finite_error(score["max_paired_complex_error"])
+                        and all(type(x) is bool for x in
+                                (sample["passed"], sample["hidden_passed"], score["finite"], score["passed"]))
+                        and type(score["wrong_rounded_scores"]) is int
+                        and 0 <= score["wrong_rounded_scores"] <= 10 * config["query_count"],
+                        "invalid classifier correctness evidence")
+                if score["passed"]:
+                    require(score["finite"] and score["wrong_rounded_scores"] == 0
+                            and max(score["max_absolute_error"], score["max_paired_complex_error"]) <= tolerance,
+                            "reported passing score gate exceeds contract")
+                if sample["hidden_passed"]:
+                    require(sample["hidden_error"] <= tolerance, "reported passing hidden gate exceeds contract")
+                require(sample["passed"] == (sample["hidden_passed"] and score["passed"]),
+                        "classifier sample outcome mismatch")
+                admitted = admitted and sample["passed"]
+                last_end = t1
+            drawn += len(row["samples"])
+    require(report["execution_complete"] and report["accepted"] == admitted
+            and report["numerical_status"] == ("pass" if admitted else "fail"), "campaign verdict mismatch")
+    return drawn
+
+
+def distribution(values):
+    return {"min": min(values), "quartiles": quantiles(values, n=4, method="inclusive"), "max": max(values)}
+
+
+def summarize(report, provenance):
+    profiles, contrasts = {}, {}
+    arms_by_block = [{a["arm"]: a for a in b["arms"]} for b in report["blocks"]]
+    for arm, (name, _, reply_bytes) in ARMS.items():
+        entries = [x[arm] for x in arms_by_block]
+        samples = [s for x in entries for s in x["samples"]]
+        checked = [s for x in entries for s in [x["warmup"], *x["samples"]]]
+        profiles[arm] = {
+            "profile": name, "complete_wire_bytes": REQUEST_BYTES + reply_bytes, "reply_bytes": reply_bytes,
+            "wall_ns": distribution([s["complete_ns"] for s in samples]),
+            "cpu_ns": distribution([s["process_cpu_ns"] for s in samples]),
+            "stages_median_ns": {stage: median(s[stage + "_ns"] for s in samples) for stage in STAGES},
+            "median_setup_ns": median(x["setup_ns"] for x in entries),
+            "median_allocated_bytes": median(s["allocation_bytes"] for s in samples),
+            "gc_cycles": sum(s["gc"] for s in samples), "passing_samples_including_warmup": sum(s["passed"] for s in checked),
+            "max_hidden": max(s["hidden_error"] for s in checked),
+            "max_score": max(s["score_gate"]["max_absolute_error"] for s in checked),
+            "max_paired_complex": max(s["score_gate"]["max_paired_complex_error"] for s in checked),
+        }
+    for candidate, incumbent in (("A", "B"), ("A", "C"), ("C", "B")):
+        rows = []
+        for b, pair in zip(report["blocks"], arms_by_block, strict=True):
+            row = {"draw": b["draw"], "order": b["order"], "first": min((candidate, incumbent), key=b["order"].index)}
+            for label, key in (("wall", "complete_ns"), ("cpu", "process_cpu_ns")):
+                first, second = (sum(s[key] for s in pair[a]["samples"]) for a in (candidate, incumbent))
+                row[label + "_ratio"] = first / second
+                row[label + "_difference_ns"] = first - second
+            rows.append(row)
+        wall = [r["wall_ratio"] for r in rows]
+        eligible = provenance["eligibility"]["timing_eligibility"] == "eligible"
+        speed_target = median(wall) <= 0.95 and all(r < 1 for r in wall)
+        wire_delta = profiles[candidate]["complete_wire_bytes"] - profiles[incumbent]["complete_wire_bytes"]
+        contrasts[candidate + "/" + incumbent] = {
+            "wall_ratios": distribution(wall), "cpu_ratios": distribution([r["cpu_ratio"] for r in rows]),
+            "wall_median_difference_ns": median(r["wall_difference_ns"] for r in rows),
+            "cpu_median_difference_ns": median(r["cpu_difference_ns"] for r in rows),
+            "order_wall_median_ratios": {x: median(r["wall_ratio"] for r in rows if r["first"] == x)
+                                          for x in (candidate, incumbent)},
+            "wire_delta_bytes": wire_delta, "speed_target": speed_target if eligible else None,
+            "joint_target": speed_target and wire_delta < 0 if eligible else None, "blocks": rows,
+        }
+    return {"provenance": provenance, "profiles": profiles, "contrasts": contrasts}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bundle", type=Path)
+    parser.add_argument("--verify-summary", action="store_true")
+    args = parser.parse_args()
+    path = args.bundle / "campaign.json"
+    report = strict_json(path.read_bytes())
+    require(report["mode"] == configuration(MODE)["mode"], "wrong replay campaign")
+    provenance = inspect_execution(args.bundle / "observer.json", path)
+    summary = json.dumps(summarize(report, provenance), indent=2, sort_keys=True, allow_nan=False) + "\n"
+    if args.verify_summary:
+        require((args.bundle / "summary.json").read_text() == summary, "classifier summary mismatch")
+    else:
+        print(summary, end="")
+
+
+if __name__ == "__main__":
+    main()

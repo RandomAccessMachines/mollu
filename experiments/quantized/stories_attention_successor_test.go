@@ -178,10 +178,20 @@ func successorEvaluateAt(t *testing.T, p ckks.Parameters, trace *oddGapTrace, ev
 	shared *sharedWeightedPlan, base int,
 ) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
 	t.Helper()
+	return successorEvaluateWithDot(t, p, trace, eval, gate, inverse, weights, in, shared, base, projectionIngressDot)
+}
+
+type successorDot func(*oddGapTrace, *rlwe.Ciphertext, *rlwe.Ciphertext, *rlwe.Ciphertext) (*rlwe.Ciphertext, error)
+
+func successorEvaluateWithDot(t *testing.T, p ckks.Parameters, trace *oddGapTrace, eval *polynomial.Evaluator,
+	gate polynomial.PolynomialVector, inverse bignum.Polynomial, weights [2]*rlwe.Plaintext, in []*rlwe.Ciphertext,
+	shared *sharedWeightedPlan, base int, dot successorDot,
+) (output map[string]*rlwe.Ciphertext, prefixCPU int64, err error) {
+	t.Helper()
 	start := mvbCPU(t)
 	level := base + successorLevel
 	output = make(map[string]*rlwe.Ciphertext)
-	gap, err := projectionIngressDot(trace, in[0], in[1], in[2])
+	gap, err := dot(trace, in[0], in[1], in[2])
 	if err != nil {
 		return output, 0, fmt.Errorf("gap: %w", err)
 	}

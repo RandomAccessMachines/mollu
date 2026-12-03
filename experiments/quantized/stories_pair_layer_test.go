@@ -318,7 +318,33 @@ func pairLayerChecks(t *testing.T, out *pairLayerPacket, p ckks.Parameters, enc 
 }
 
 func TestBatch174PairLayer(t *testing.T) {
-	mode, receipt := os.Getenv("MOLLU_B174_MODE"), os.Getenv("MOLLU_B174_RECEIPT")
+	runPairLayerCampaign(t, "174")
+}
+
+func TestBatch177DelayedPairLayer(t *testing.T) {
+	runPairLayerCampaign(t, "177")
+}
+
+func pairLayerDelayedDot(trace *oddGapTrace, query, previous, current *rlwe.Ciphertext) (*rlwe.Ciphertext, error) {
+	difference, err := trace.SubNew(previous, current)
+	if err != nil {
+		return nil, err
+	}
+	dot, err := trace.MulRelinNew(query, difference)
+	if err != nil {
+		return nil, err
+	}
+	if err = projectionIngressFold(trace, dot, []int{256, 512, 1024}); err != nil {
+		return nil, err
+	}
+	return dot, trace.Rescale(dot, dot)
+}
+
+func runPairLayerCampaign(t *testing.T, batch string) {
+	t.Helper()
+	prefix := "MOLLU_B" + batch
+	mode, receipt := os.Getenv(prefix+"_MODE"), os.Getenv(prefix+"_RECEIPT")
+	delayed := batch == "177"
 	if mode == "" && receipt == "" {
 		t.Skip("requires the pinned Stories260K checkpoint and paired-layer fixture")
 	}
@@ -403,6 +429,12 @@ func TestBatch174PairLayer(t *testing.T) {
 		return caps
 	}
 	high, low := getCaps(full), getCaps(capped)
+	if delayed {
+		for _, shift := range []int{256, 512, 1024} {
+			id := capped.GaloisElement(shift)
+			low[id] = capped.MaxLevel()
+		}
+	}
 	ids := slices.Sorted(maps.Keys(high))
 	orders := [][]string{{successorComposed, successorShared}, {successorShared, successorComposed},
 		{successorComposed, successorShared}, {successorShared, successorComposed}}
@@ -428,8 +460,12 @@ func TestBatch174PairLayer(t *testing.T) {
 			p, gapScale, caps := full, composed, high
 			var plan *sharedWeightedPlan
 			weighted := arm == successorShared
+			computeDot := projectionIngressDot
 			if weighted {
 				p, gapScale, caps, plan = capped, shared.gapScale, low, &shared
+				if delayed {
+					computeDot = pairLayerDelayedDot
+				}
 			}
 			runtime.GC()
 			start = mvbCPU(t)
@@ -468,7 +504,7 @@ func TestBatch174PairLayer(t *testing.T) {
 				var before, after runtime.MemStats
 				runtime.ReadMemStats(&before)
 				startCPU, startWall := mvbCPU(t), time.Now()
-				stages, projection, err := successorEvaluateAt(t, p, trace, evaluator, gate, inverse, gamma, inputs, plan, pairLayerBase)
+				stages, projection, err := successorEvaluateWithDot(t, p, trace, evaluator, gate, inverse, gamma, inputs, plan, pairLayerBase, computeDot)
 				beforeMLP := mvbCPU(t)
 				var output pairLayerOutput
 				if err == nil {
@@ -506,7 +542,7 @@ func TestBatch174PairLayer(t *testing.T) {
 	checkSignedCKKSError(t, err)
 	w := json.NewEncoder(out)
 	w.SetIndent("", "  ")
-	checkSignedCKKSError(t, w.Encode(map[string]any{"schema": "mollu/batch-174/paired-first-layer/v1", "mode": mode,
+	checkSignedCKKSError(t, w.Encode(map[string]any{"schema": "mollu/batch-" + batch + "/paired-first-layer/v1", "mode": mode,
 		"timing_eligibility": "diagnostic", "q": q, "p": full.P(), "log_n": full.LogN(), "slots": full.MaxSlots(), "runs": runs,
 		"order": orders, "common_key_issuance_cpu_ns": commonKeyTimes, "unchanged_during_execution": unchanged,
 		"prepared_plaintext_bytes": mlp.core.preparedCoeffBytes, "public_prepare_cpu_ns": preparation,
@@ -519,7 +555,7 @@ func TestBatch174PairLayer(t *testing.T) {
 	}
 	for _, run := range runs {
 		if !run.Warmup.Pass || !run.Packet.Pass {
-			t.Error("B174 accuracy gate failed")
+			t.Errorf("B%s accuracy gate failed", batch)
 		}
 	}
 }

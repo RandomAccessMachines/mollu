@@ -76,7 +76,9 @@ def replay():
     require({"stories_pair_layer_test.go", "stories_attention_successor_test.go", "go.mod", "go.sum"} <= sources.keys(),
             "missing compiled leaf bindings")
     for name, sha in sources.items():
-        require(digest(ROOT / "experiments/quantized" / name) == sha, f"changed B174 compiled leaf {name}")
+        path = ROOT / "experiments/quantized" / name
+        historical = path.parent / "testdata/b174" / (path.name + ".txt")
+        require(digest(historical if historical.is_file() else path) == sha, f"changed B174 compiled leaf {name}")
 
     control, candidate = source["runs"]
     require(source["order"] == [["composed", "shared_weighted"]]

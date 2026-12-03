@@ -438,6 +438,10 @@ python3 -m experiments.replay_b253_cold_first_transaction \
   --pilot benchmarks/batch-253-cold-first-transaction-pilot-raw.json --verify-summary
 python3 -m experiments.replay_b253_cold_first_transaction \
   benchmarks/batch-253-cold-first-transaction/572af1a9-9d83-463d-b77b-6119fb9f64bf --verify-summary --require-eligible
+python3 -m experiments.replay_b256_outer_rlwe_cold \
+  --pilot benchmarks/batch-256-outer-rlwe-cold-pilot-raw.json --verify-summary
+python3 -m experiments.replay_b256_outer_rlwe_cold \
+  benchmarks/batch-256-outer-rlwe-cold/5ebb80ca-8bd1-4274-bd83-7384b925a6f8 --verify-summary --require-eligible
 python3 -m experiments.replay_b254_native_four_key_fold --verify
 python3 -m experiments.replay_b255_sparse_outer_rlwe --verify
 lake env lean experiments/ReferenceFoldSupport.lean

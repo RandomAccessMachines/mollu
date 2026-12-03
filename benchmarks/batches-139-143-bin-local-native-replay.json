@@ -1,0 +1,3981 @@
+{
+  "operator_model": {
+    "composed_bgv": {
+      "ct_products": 5,
+      "diagonals": 16,
+      "galois_actions": 20,
+      "relinearizations": 2,
+      "rescales": 2
+    },
+    "direct_bgv": {
+      "ct_products": 5,
+      "diagonals": 16,
+      "galois_actions": 18,
+      "relinearizations": 2,
+      "rescales": 2
+    },
+    "paired_ckks": {
+      "ct_products": 14,
+      "galois_actions": 3,
+      "relinearizations": 12,
+      "rescales": 15
+    }
+  },
+  "paired_campaigns": {
+    "142": {
+      "accuracy_failures": [
+        {
+          "draw": 0,
+          "kind": "packet",
+          "stage": "output"
+        },
+        {
+          "draw": 3,
+          "kind": "warmup",
+          "stage": "output"
+        }
+      ],
+      "additional_phase_draws": [],
+      "artifact_sha256": "964398af2ebe805ad9508c9c15d55db87d584fe11c8dfd6a1b934ab6ab1545da",
+      "bgv_p": [
+        1152921504607338497
+      ],
+      "bgv_q": [
+        576460752306339841,
+        576460752304439297,
+        576460752304832513
+      ],
+      "bgv_qp_bit_length": 238,
+      "blocks": [
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 38706000,
+            "packet": {
+              "alloc_bytes": 17518288,
+              "check_ns": 681000,
+              "first_failure": "output",
+              "gc_cycles": 0,
+              "online_ns": 65337000,
+              "output_gate": false,
+              "peak_error": 1.6883008029753142,
+              "prep_ns": 12900000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 16384,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 65239750
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 13045000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 3000000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 13186000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1421306380713560610054/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7417036262019,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "55273836272889978022825920037526/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 288444527893488696033611,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "95886834615612/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 500382,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "1451855357622030/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7576455,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "36676962377042486194794468/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 191397409891776498,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "36676962377042510339829984/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 191397409891776624,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "22420390122/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 117,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "23953408250/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 125,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "96005260266/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 501,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "114073865312719356/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 595290366,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "139100459070680436/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 725890746,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "418965469923003436/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 2186356246,
+                  "stage": "output",
+                  "sufficient_phase_margin": 3008239715
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 96257136,
+            "key_bytes": 20449150,
+            "key_ns": 38446000,
+            "online_ns": 187412000,
+            "output_gate": true,
+            "peak_error": 0.0002976610948081729,
+            "prep_ns": 10062000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 185369417
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 38609000,
+            "packet": {
+              "alloc_bytes": 17518784,
+              "check_ns": 693000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 65221000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 12995000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 65109917
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 13929000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 3030000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 12531000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1326945935709469265504/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 6924619671344,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "58076966323450593748344470715496/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 303072561309989121007156,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "100744010926914/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 525729,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "1385641430264720/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7230920,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "34292956317610806911075108/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 178956559958491538,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "34292956317610816300811142/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 178956559958491587,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "25294799112/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 132,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "24719917314/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 129,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "93897360340/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 490,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "108158761239629728/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 564422608,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "152109364613753032/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 793777252,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "437411518596508608/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 2282616288,
+                  "stage": "output",
+                  "sufficient_phase_margin": 3008239715
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 104255288,
+            "key_bytes": 20449150,
+            "key_ns": 37744000,
+            "online_ns": 188210000,
+            "output_gate": true,
+            "peak_error": 0.0002980521080531949,
+            "prep_ns": 10423000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 185959500
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 37318000,
+            "packet": {
+              "alloc_bytes": 15025992,
+              "check_ns": 668000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 63665000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 12098000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 63602292
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 12637000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 2763000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 11816000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1413587461968792392074/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7376755361989,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "55684219155898818216351348901852/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 290586096218159362647022,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "96595088990748/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 504078,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "1391616943300398/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7262103,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "27580040737474530218353644/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 143925451284550134,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "27580040737474493617545838/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 143925451284549943,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "23186899186/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 121,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "23378526452/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 122,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "103287096374/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 539,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "119292493763832206/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 622523591,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "156643015270476370/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 817435945,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "501422956509793816/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 2616657676,
+                  "stage": "output",
+                  "sufficient_phase_margin": 3008239715
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 99403440,
+            "key_bytes": 20449150,
+            "key_ns": 38397000,
+            "online_ns": 183090000,
+            "output_gate": true,
+            "peak_error": 0.000297095805688076,
+            "prep_ns": 9803000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 181311000
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 38792000,
+            "packet": {
+              "alloc_bytes": 16863312,
+              "check_ns": 707000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 64297000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 13184000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 64168000
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 13291000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 2911000,
+              "first_failure": "output",
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": false,
+              "peak_error": 1.167585419534875,
+              "prep_ns": 12529000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1490602479788201203504/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7778655464344,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "55142270892751019178384861112964/191561942610011021117578891887644036842981380295065601",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 287757958686062030329154,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+                },
+                {
+                  "measured_over_half_modulus": "95650558196634/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 499149,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "1264381612612580/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 6598130,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "32573962120809991071798590/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 169986050527955615,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "32573962120809992029934920/332306998948495705290653661837131777",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 169986050527955620,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 1734132129967849696768379827
+                },
+                {
+                  "measured_over_half_modulus": "22995271920/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 120,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "23186899186/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 121,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "108652659822/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 567,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "122658911508105186/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 640091121,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "173558280573157634/576460752306339841",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 905707649,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 3008239715
+                },
+                {
+                  "measured_over_half_modulus": "612971025178992958/576460752306339841",
+                  "mismatches": 16384,
+                  "phase_residual_coefficients": 3198767263,
+                  "stage": "output",
+                  "sufficient_phase_margin": 3008239715
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 104255472,
+            "key_bytes": 20449150,
+            "key_ns": 38953000,
+            "online_ns": 185635000,
+            "output_gate": true,
+            "peak_error": 0.00029842543111818776,
+            "prep_ns": 10993000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 183769375
+          }
+        }
+      ],
+      "median_paired_online_cpu_ratio": "2426339/6989730",
+      "output_gate": false,
+      "paired_medians": {
+        "alloc_bytes": {
+          "bgv": 17190800.0,
+          "ckks": 101829364.0
+        },
+        "online_ns": {
+          "bgv": 64759000.0,
+          "ckks": 186523500.0
+        },
+        "prep_ns": {
+          "bgv": 12947500.0,
+          "ckks": 10242500.0
+        },
+        "wall_ns": {
+          "bgv": 64638958.5,
+          "ckks": 184569396.0
+        }
+      },
+      "paired_online_cpu_ratios": [
+        "65337/187412",
+        "2249/6490",
+        "749/2154",
+        "64297/185635"
+      ],
+      "qualified_sampled_speed_gain": false,
+      "wire": {
+        "equal_wire_packet_count": "458691/131231",
+        "first_integer_packet_count_with_ckks_saving": 4,
+        "key_bank_bytes": {
+          "bgv": 16779622,
+          "ckks": 20449150
+        },
+        "last_integer_packet_count_with_bgv_saving": 3,
+        "one_packet_bgv_saving_bytes": 2619680,
+        "one_packet_total_bytes": {
+          "bgv": 20976598,
+          "ckks": 23596278
+        },
+        "recurrent_packet_and_reply_bytes": {
+          "bgv": 4196976,
+          "ckks": 3147128
+        }
+      }
+    },
+    "143": {
+      "accuracy_failures": [],
+      "additional_phase_draws": [
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 29935000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2786000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 10867000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1916595046374143875796/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 10001682361706,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "76046253579626230824244183997208/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 396844640989796466773388,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "131911802487282/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 688377,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1444013011760980/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 7535530,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41522581687073815188872522/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 216684100096036517,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41522581687073835309735452/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 216684100096036622,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22803644654/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 119,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22803644654/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 119,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "167098975952/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 872,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "200472083458566292/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1046156362,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "279696348006253174/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1459585339,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "1006305950456292178/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 5251371433,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13980000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 2795000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 11002000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1586817525428978308012/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8280750221782,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "70894417996329110916418534022276/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 369959972169769989393986,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "122988487218726/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 641811,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1901075084788072/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9920692,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38081139156713485078134894/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 198725055946440759,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38081139156713509606424942/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 198725055946440887,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "21653881058/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 113,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22228762856/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 116,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "164224566962/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 857,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "197758212701812250/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1031994125,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "261788781339944036/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1366135346,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "645969987730530358/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3370971163,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 32793000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2869000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 10948000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1867842379407489401168/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9747268321448,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "74233948812916630467534399692848/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 387387193704034949115928,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "128774672515596/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 672006,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1573898547537578/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8213333,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40404926858192073723532620/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 210851658543164070,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40404926858192047470597178/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 210851658543163933,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "23570153718/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 123,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "23953408250/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 125,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "186070075286/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 971,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "218602823071404350/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1140770975,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "290876912317993392/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1517930712,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "731725063763446370/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3818480945,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13051000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 2891000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 10834000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1910892617712408149136/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9971924442696,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "67222308132196248996863372616770/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 350797198829712724685345,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "116618222015088/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 608568,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1706445211157118/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8905023,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "48329934942711784362897352/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 252208028385228772,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "48329934942711795668906046/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 252208028385228831,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "21270626526/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 111,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "20887371994/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 109,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "176297084720/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 920,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "203213011793652268/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1060459798,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "288581425778524268/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1505951798,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "696772321538762056/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3636081316,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 30481000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2789000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11047000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1943850053482956971412/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 10143911636682,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "73726421195285327608633410597686/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 384738679073390983977371,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "127896828010050/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 667425,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1773392879315942/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9254387,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39744413655920132262721196/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 207404794137803606,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39744413655920170971428928/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 207404794137803808,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "23570153718/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 123,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22228762856/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 116,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "173997557528/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 908,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "208091408716763842/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1085917537,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "303066068610498676/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1581539386,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "696108622994125514/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3632617829,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13927000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 2869000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 10983000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1709974396253947237014/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8923439925579,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "79955977113881652290748603179412/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 417247392726887061524682,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "138695407703682/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 723777,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1800944855994156/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9398166,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41783364647950307198972734/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 218044986604099999,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41783364647950319846372290/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 218044986604100065,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22803644654/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 119,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22803644654/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 119,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "173231048464/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 904,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "193672710384210748/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1010674078,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "265256481759388656/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1384231416,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "762374943353859840/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3978426240,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 30823000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2982000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11023000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1609024620868328374102/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8396637151147,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "61786666883825607039902156709422/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 322431500347271076966167,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "107191885173282/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 559377,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1611904174830624/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8411664,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40376666226991613747754894/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 210704181455010759,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40376666226991621412845534/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 210704181455010799,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "23186899186/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 121,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "24145035516/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 126,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "157134358120/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 820,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "186709579546913180/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 974337230,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "251532315756707834/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1312612349,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "670913619529712994/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3501138609,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13663000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 3146000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 10855000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "2065701103075028546460/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 10779786959310,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "69984710417367138272636351510864/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 365212695866396895067304,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "121411394819546/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 633581,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1942476730489170/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 10136745,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38385988398437746383185540/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 200315900757242690,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38385988398437767078930268/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 200315900757242798,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "24528290048/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 128,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "23186899186/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 121,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "175338948390/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 915,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "208944251996169354/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1090368069,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "266083337123861046/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1388546331,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "597788364317177738/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3119537093,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 29398000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2837000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11649000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1791337948104303714616/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9348032696476,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "72257013950922586482790901908554/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 377070630183298583839269,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "125347610490452/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 654122,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1606679265795868/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8384398,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "37231715378481043644432552/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 194292368490405972,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "37231715378481045177450680/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 194292368490405980,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22420390122/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 117,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22995271920/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 120,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "164224566962/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 857,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "189709898765056608/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 989994288,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "267159229750208908/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1394160838,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "592427390342198438/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3091561043,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13412000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 2921000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 10916000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1770092568469449451020/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9237164446470,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "71957075609571343956045881807806/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 375505412729581728500191,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "124823509917942/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 651387,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1660118553092554/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8663269,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39769437626633205236043442/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 207535380829538137,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39769437626633195463052876/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 207535380829538086,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "23953408250/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 125,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "24528290048/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 128,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "173422675730/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 905,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "215837028990654948/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1126337778,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "253960574505088580/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1325284130,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "760199436561905976/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3967073436,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 29138000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2888000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11838000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1737107675432657244382/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9065033967727,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "66417773951450628721192420541158/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 346598766124704971374963,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "115220109482352/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 601272,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1572531670249200/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8206200,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38621832786815795519272042/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 201546646221085237,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38621832786815844575852138/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 201546646221085493,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "24911544580/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 130,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "25486426378/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 133,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "167482230484/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 874,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "194828278944979686/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1016704371,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "257757093707453314/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1345096129,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "568977433293778810/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 2969188285,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 14781000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 3050000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 11216000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1747421778698878952464/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9118857744904,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "64044167430187501607549428640356/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 334212185807564053058866,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "111098206990692/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 579762,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1422536385924030/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 7423455,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38592289743504274818048706/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 201392476911423841,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "38592289743504312376992842/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 201392476911424037,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "24336662782/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 127,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "25294799112/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 132,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "159625512578/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 833,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "183873459026050842/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 959537037,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "272302472418131890/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1421000665,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "779254409617216048/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 4066511128,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 29782000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2846000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11095000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1937002000033645193070/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 10108175315895,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "71080363969364352851392217210036/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 370930324546634991136346,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "123310804280138/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 643493,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1672504573057730/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8727905,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41912790061162678790862348/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 218720388471036678,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41912790061162673425298900/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 218720388471036650,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "25869680910/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 135,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "24719917314/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 129,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "163074803366/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 851,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "191698891481349150/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1000373775,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "271465688461753508/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1416633938,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "614577760783205030/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3207151955,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 13224000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 3704000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 11056000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1747632919502939936866/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9119959575601,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "61591981864852591004373233866164/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 321415543573285604379354,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "106857303966846/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 557631,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1608417708353020/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 8393470,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39969890492409476738028854/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 208581436904753819,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "39969890492409488044037548/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 208581436904753878,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22803644654/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 119,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "23761780984/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 124,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "178213357380/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 930,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "202630530441537240/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1057420140,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "310216294728955344/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1618852584,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "639834742637514462/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3338954607,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        },
+        {
+          "distinct_galois_keys": 10,
+          "key_bytes": 16779622,
+          "key_ns": 28493000,
+          "packet": {
+            "alloc_bytes": 0,
+            "check_ns": 2872000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.0003124895878987219,
+            "prep_ns": 11002000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "1788284211731812823616/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9332096882976,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "66477977734258032729088007079150/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 346912937401392726278775,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "115320138915204/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 601794,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1845201364704122/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 9629117,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41397409162754861647256804/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 216030891776929394,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "41397409162754837310594022/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 216030891776929267,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22995271920/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 120,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "23186899186/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 121,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "164607821494/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 859,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "189992054392433062/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 991466707,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "263901131425942354/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1377158569,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "730813093507862026/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3813721861,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          },
+          "prepared_public_coefficient_bytes": 6422528,
+          "public_setup_ns": 14584000,
+          "warmup": {
+            "alloc_bytes": 0,
+            "check_ns": 2855000,
+            "first_failure": null,
+            "gc_cycles": 0,
+            "online_ns": 0,
+            "output_gate": true,
+            "peak_error": 0.00022212733569944298,
+            "prep_ns": 11100000,
+            "reply_bytes": 262462,
+            "request_bytes": 3934514,
+            "stages": [
+              {
+                "measured_over_half_modulus": "2111296844395471386832/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 11017726696552,
+                "stage": "low_map",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "70297221153692173130263198082812/766247770435470688461957920154670357184360338665308161",
+                "mismatches": 0,
+                "phase_residual_coefficients": 366843521911397374579582,
+                "stage": "selected_before_rescale",
+                "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+              },
+              {
+                "measured_over_half_modulus": "121943160482696/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 636356,
+                "stage": "selected",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "1493463577515876/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 7793586,
+                "stage": "coefficients",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40763245926362128934842828/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 212721533721417958,
+                "stage": "weighted_raw",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "40763245926362106322825440/1329227995786049243741997406343888897",
+                "mismatches": 0,
+                "phase_residual_coefficients": 212721533721417840,
+                "stage": "weighted_after_relin",
+                "sufficient_phase_margin": 6936528519829997698459035605
+              },
+              {
+                "measured_over_half_modulus": "22420390122/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 117,
+                "stage": "weighted",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "22995271920/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 120,
+                "stage": "head_with_mean",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "168248739548/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 878,
+                "stage": "head_local",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "201113398597143172/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1049503042,
+                "stage": "head_masked",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "273328201242040804/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 1426353394,
+                "stage": "both_rows",
+                "sufficient_phase_margin": 12032958864
+              },
+              {
+                "measured_over_half_modulus": "654614517520437046/2305843009211596801",
+                "mismatches": 0,
+                "phase_residual_coefficients": 3416082331,
+                "stage": "output",
+                "sufficient_phase_margin": 12032958864
+              }
+            ],
+            "wall_ns": 0
+          }
+        }
+      ],
+      "artifact_sha256": "8a20daf62943dc2b9c7c32512ae4e6b7d45ee745f6df3fa0b0b5c37217025cc1",
+      "bgv_p": [
+        2305843009211662337
+      ],
+      "bgv_q": [
+        2305843009211596801,
+        576460752304439297,
+        576460752304832513
+      ],
+      "bgv_qp_bit_length": 241,
+      "blocks": [
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 30203000,
+            "packet": {
+              "alloc_bytes": 17125000,
+              "check_ns": 698000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 64769000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 11012000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 64696375
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 12922000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 2849000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 11045000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1924762634637057142340/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 10044304627490,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "67881359956311807762031086784330/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 354236437085690132228005,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "117756296347862/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 614507,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "1686900763043246/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 8803031,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "40417932354176007081975766/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 210919527256502251,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "40417932354176031227011282/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 210919527256502377,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "27211071772/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 142,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "27402699038/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 143,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "170931521272/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 892,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "198794382912190972/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1037401342,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "292669604745777258/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1527285813,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "729187423021869228/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 3805238358,
+                  "stage": "output",
+                  "sufficient_phase_margin": 12032958864
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 99668712,
+            "key_bytes": 20449150,
+            "key_ns": 38683000,
+            "online_ns": 185322000,
+            "output_gate": true,
+            "peak_error": 0.0002977815058795054,
+            "prep_ns": 9031000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 183542333
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 28889000,
+            "packet": {
+              "alloc_bytes": 17518848,
+              "check_ns": 704000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 64998000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 11937000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 64891917
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 14252000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 3113000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 10807000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1684102266618448711138/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 8788427146993,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "66910403152771957655483808976886/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 349169533905326174488571,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "116068443388934/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 605699,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "1428265849550164/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7453354,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "39037827866120046490354306/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 203717501590405441,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "39037827866120016213246278/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 203717501590405283,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "27402699038/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 143,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "27402699038/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 143,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "174380812060/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 910,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "197140556057122996/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1028770906,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "262478202587377556/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1369733066,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "620303807311931718/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 3237033123,
+                  "stage": "output",
+                  "sufficient_phase_margin": 12032958864
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 99667512,
+            "key_bytes": 20449150,
+            "key_ns": 38789000,
+            "online_ns": 185961000,
+            "output_gate": true,
+            "peak_error": 0.00029768472362302206,
+            "prep_ns": 9085000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 184151166
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 28884000,
+            "packet": {
+              "alloc_bytes": 16208024,
+              "check_ns": 681000,
+              "first_failure": null,
+              "gc_cycles": 1,
+              "online_ns": 65583000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 11142000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 65017917
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 14657000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 2783000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 10835000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1903366666100298657392/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 9932650534712,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "72710148708288826595964050510600/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 379435297627681159924100,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "126132707399254/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 658219,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "1551729764015836/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 8097646,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "44689248645865578678597036/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 233209237801605846,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "44689248645865582319515090/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 233209237801605865,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "24719917314/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 129,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "25294799112/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 132,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "165565957824/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 864,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "194896384999961480/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1017059780,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "294499365551896164/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1536834354,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "604593738774249870/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 3155050695,
+                  "stage": "output",
+                  "sufficient_phase_margin": 12032958864
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 104517800,
+            "key_bytes": 20449150,
+            "key_ns": 38636000,
+            "online_ns": 190499000,
+            "output_gate": true,
+            "peak_error": 0.00029774657240437194,
+            "prep_ns": 9161000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 187498292
+          }
+        },
+        {
+          "bgv": {
+            "distinct_galois_keys": 10,
+            "key_bytes": 16779622,
+            "key_ns": 29412000,
+            "packet": {
+              "alloc_bytes": 15288744,
+              "check_ns": 688000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 64553000,
+              "output_gate": true,
+              "peak_error": 0.0003124895878987219,
+              "prep_ns": 11001000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "mismatches": 0,
+                  "stage": "output"
+                }
+              ],
+              "wall_ns": 64493917
+            },
+            "prepared_public_coefficient_bytes": 6422528,
+            "public_setup_ns": 14521000,
+            "warmup": {
+              "alloc_bytes": 0,
+              "check_ns": 2818000,
+              "first_failure": null,
+              "gc_cycles": 0,
+              "online_ns": 0,
+              "output_gate": true,
+              "peak_error": 0.00022212733569944298,
+              "prep_ns": 11013000,
+              "reply_bytes": 262462,
+              "request_bytes": 3934514,
+              "stages": [
+                {
+                  "measured_over_half_modulus": "1737593047103370698770/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 9067566862345,
+                  "stage": "low_map",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "61968776781234856236189857809328/766247770435470688461957920154670357184360338665308161",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 323381834301361144693208,
+                  "stage": "selected_before_rescale",
+                  "sufficient_phase_margin": 3998636448925126805607913438344783133233035524
+                },
+                {
+                  "measured_over_half_modulus": "107498297171616/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 560976,
+                  "stage": "selected",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "1434482621313736/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 7485796,
+                  "stage": "coefficients",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "44939644864442038986301106/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 234515921468305241,
+                  "stage": "weighted_raw",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "44939644864442026913783348/1329227995786049243741997406343888897",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 234515921468305178,
+                  "stage": "weighted_after_relin",
+                  "sufficient_phase_margin": 6936528519829997698459035605
+                },
+                {
+                  "measured_over_half_modulus": "26636189974/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 139,
+                  "stage": "weighted",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "27211071772/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 142,
+                  "stage": "head_with_mean",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "174955693858/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 913,
+                  "stage": "head_local",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "201131980693127192/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1049600012,
+                  "stage": "head_masked",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "286320884962164702/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 1494155247,
+                  "stage": "both_rows",
+                  "sufficient_phase_margin": 12032958864
+                },
+                {
+                  "measured_over_half_modulus": "651206338637711952/2305843009211596801",
+                  "mismatches": 0,
+                  "phase_residual_coefficients": 3398296872,
+                  "stage": "output",
+                  "sufficient_phase_margin": 12032958864
+                }
+              ],
+              "wall_ns": 0
+            }
+          },
+          "ckks": {
+            "alloc_bytes": 99405200,
+            "key_bytes": 20449150,
+            "key_ns": 38492000,
+            "online_ns": 185153000,
+            "output_gate": true,
+            "peak_error": 0.00029787406491018145,
+            "prep_ns": 8978000,
+            "reply_bytes": 262462,
+            "request_bytes": 2884666,
+            "wall_ns": 183365583
+          }
+        }
+      ],
+      "median_paired_online_cpu_ratio": "23955265723/68625848532",
+      "output_gate": true,
+      "paired_medians": {
+        "alloc_bytes": {
+          "bgv": 16666512.0,
+          "ckks": 99668112.0
+        },
+        "online_ns": {
+          "bgv": 64883500.0,
+          "ckks": 185641500.0
+        },
+        "prep_ns": {
+          "bgv": 11077000.0,
+          "ckks": 9058000.0
+        },
+        "wall_ns": {
+          "bgv": 64794146.0,
+          "ckks": 183846749.5
+        }
+      },
+      "paired_online_cpu_ratios": [
+        "64769/185322",
+        "21666/61987",
+        "65583/190499",
+        "64553/185153"
+      ],
+      "qualified_sampled_speed_gain": true,
+      "wire": {
+        "equal_wire_packet_count": "458691/131231",
+        "first_integer_packet_count_with_ckks_saving": 4,
+        "key_bank_bytes": {
+          "bgv": 16779622,
+          "ckks": 20449150
+        },
+        "last_integer_packet_count_with_bgv_saving": 3,
+        "one_packet_bgv_saving_bytes": 2619680,
+        "one_packet_total_bytes": {
+          "bgv": 20976598,
+          "ckks": 23596278
+        },
+        "recurrent_packet_and_reply_bytes": {
+          "bgv": 4196976,
+          "ckks": 3147128
+        }
+      }
+    }
+  },
+  "pilots": {
+    "139_direct": {
+      "artifact_sha256": "ae690e5e61e5f71370c6fb0e8c9c09ee3b5c28436398961df6045acd2fd8b78f",
+      "distinct_galois_keys": 14,
+      "key_bytes": 29364038,
+      "output_gate": false,
+      "p": [
+        36028797019389953
+      ],
+      "packet": {
+        "first_failure": "head_masked",
+        "output_gate": false,
+        "peak_error": 2.1925912418915448,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "1602238404384925163504/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 8361223524344,
+            "stage": "low_map",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "132769936109509405475436283497618/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 692855139463866303219273,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "14740427864767538/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 76922393,
+            "stage": "selected",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "159168306209641610/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 830614085,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "9103830600108036363031885040/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 47508012769477368440,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "9103830600108036373188130138/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 47508012769477368493,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "1004701755638/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 5243,
+            "stage": "weighted",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1003551992042/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 5237,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "3183120515526/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 16611,
+            "stage": "head_local",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "8650212861041210201700/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 45140824902450,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "10667716393144737247266/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 55669094570001,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "25327576658380546170220/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 132171048447670,
+            "stage": "output",
+            "sufficient_phase_margin": 94007490
+          }
+        ]
+      },
+      "prepared_public_coefficient_bytes": 8519680,
+      "q": [
+        18014398510661633,
+        9007199255560193,
+        9007199255658497
+      ],
+      "qp_bit_length": 216,
+      "warmup": {
+        "first_failure": "head_masked",
+        "output_gate": false,
+        "peak_error": 1.8951813375353084,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "1914743209346988032840/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 9992018616740,
+            "stage": "low_map",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "139636422773957381608024471669110/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 728687653321513137947835,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "15502769418986570/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 80900645,
+            "stage": "selected",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "230550608342437758/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1203120063,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "12139059684432300170273133274/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 63347246651383630189,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "12139059684432300168740115146/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 63347246651383630181,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "1355762906950/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7075,
+            "stage": "weighted",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1355762906950/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7075,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "4552680585628/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 23758,
+            "stage": "head_local",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "11839664549105887017278/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 61784863898783,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "16488209246389313739312/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 86043127319832,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "35702892020679151395858/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 186314258747913,
+            "stage": "output",
+            "sufficient_phase_margin": 94007490
+          }
+        ]
+      }
+    },
+    "140_mask-compact": {
+      "artifact_sha256": "1cad4e242b7ed5ccd9064b501d1d01404fdd24846db517839e154f7ea1386dac",
+      "distinct_galois_keys": 14,
+      "key_bytes": 29364038,
+      "key_ns": 72047000,
+      "output_gate": false,
+      "p": [
+        36028797019389953
+      ],
+      "packet": {
+        "alloc_bytes": 0,
+        "check_ns": 3012000,
+        "first_failure": "head_masked",
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": false,
+        "peak_error": 2.0556773833409148,
+        "prep_ns": 12598000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "1374278421220666856052/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7171622545722,
+            "stage": "low_map",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "85369832968674287414799718284768/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 445499404915969982136048,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "9477953178921228/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 49460358,
+            "stage": "selected",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "99584551757763464/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 519678404,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "5099423613460514561016352024/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 26611158839267239564,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "5099423613460514580370705890/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 26611158839267239665,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "569516234552/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2972,
+            "stage": "weighted",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "568366470956/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2966,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1420341295592/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7412,
+            "stage": "head_local",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1640525468253925806/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 8561023191,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1316874986524427810/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 6872064785,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "4331159526302961524/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 22602000314,
+            "stage": "output",
+            "sufficient_phase_margin": 94007490
+          }
+        ],
+        "wall_ns": 0
+      },
+      "prepared_public_coefficient_bytes": 8519680,
+      "public_setup_ns": 20306000,
+      "q": [
+        18014398510661633,
+        9007199255560193,
+        9007199255658497
+      ],
+      "qp_bit_length": 216,
+      "warmup": {
+        "alloc_bytes": 0,
+        "check_ns": 2936000,
+        "first_failure": "head_masked",
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": false,
+        "peak_error": 1.8765462731718288,
+        "prep_ns": 12107000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "2175574533340050696074/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 11353157505989,
+            "stage": "low_map",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "196982353356564843952400143903120/1461501637708404074686786094724743024404482260993",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1027945330893385724933320,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 7626793765916401868859236841195360082026
+          },
+          {
+            "measured_over_half_modulus": "21869449084850444/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 114124934,
+            "stage": "selected",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "228793237035577544/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1193949284,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "14716846010481707860658164388/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 76799331941007329618,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "14716846010481707845327983108/162259276854596110259566487175169",
+            "mismatches": 0,
+            "phase_residual_coefficients": 76799331941007329538,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 846744204212547238760721
+          },
+          {
+            "measured_over_half_modulus": "1636305224374/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 8539,
+            "stage": "weighted",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "1635921969842/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 8537,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "5552783286882/18014398510661633",
+            "mismatches": 0,
+            "phase_residual_coefficients": 28977,
+            "stage": "head_local",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "6377035342631536382/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 33278329727,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "5941529932784839134/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 31005660399,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 94007490
+          },
+          {
+            "measured_over_half_modulus": "19992927388491536350/18014398510661633",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 104332372975,
+            "stage": "output",
+            "sufficient_phase_margin": 94007490
+          }
+        ],
+        "wall_ns": 0
+      }
+    },
+    "140_mask-headroom": {
+      "artifact_sha256": "94585d168423f499ec3c4ccd0f2cdb773a7d636c62d43ba7737e75e8d0e24bc9",
+      "distinct_galois_keys": 14,
+      "key_bytes": 29364038,
+      "key_ns": 66064000,
+      "output_gate": false,
+      "p": [
+        36028797019389953
+      ],
+      "packet": {
+        "alloc_bytes": 0,
+        "check_ns": 2940000,
+        "first_failure": "head_masked",
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": false,
+        "peak_error": 2.326268069723483,
+        "prep_ns": 13817000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "81505386726678785819570/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 425332931101145,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "7753248011321295959028603833826734/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 40460046073617185348918999,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "13449741577351138/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 70186993,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "138455335148564540/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 722524190,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "8152214503825452917630286176/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 42542038374776233136,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "8152214503825453598865216806/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 42542038374776236691,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "31426871624/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 164,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "30851989826/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 161,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "2620694489816/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 13676,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "2889210533357085652/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 15077241322,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "4231649283958034806/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 22082709691,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "8263604297997179192/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 43123322012,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      },
+      "prepared_public_coefficient_bytes": 8519680,
+      "public_setup_ns": 14497000,
+      "q": [
+        576460752306339841,
+        576460752304439297,
+        576460752304832513
+      ],
+      "qp_bit_length": 233,
+      "warmup": {
+        "alloc_bytes": 0,
+        "check_ns": 2886000,
+        "first_failure": "head_masked",
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": false,
+        "peak_error": 1.890258142888473,
+        "prep_ns": 12630000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "61611514862781897304794/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 321517475820909,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "5290615467537252749041958098943262/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 27608886657795622617931407,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "9177755077941810/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 47893785,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "94486256223217112/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 493073132,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "4751957619762214980703490348/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 24797920040054294678,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "4751957619762214342584694568/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 24797920040054291348,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "26827817240/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 140,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "27211071772/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 142,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "2328846163698/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 12153,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "2850405818640174258/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 14874740313,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "4125633663090249744/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 21529470984,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "8955468928935930786/576460752306339841",
+            "mismatches": 16384,
+            "phase_residual_coefficients": 46733792721,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      }
+    },
+    "141_switch-composed": {
+      "artifact_sha256": "a85fa0499f9721fe0af3efeb25bd7783f55ff710b773b42ef3baf608bddbdbe8",
+      "distinct_galois_keys": 10,
+      "key_bytes": 16779622,
+      "key_ns": 39180000,
+      "output_gate": true,
+      "p": [
+        1152921504607338497
+      ],
+      "packet": {
+        "alloc_bytes": 0,
+        "check_ns": 2788000,
+        "first_failure": null,
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": true,
+        "peak_error": 0.0003124895878987219,
+        "prep_ns": 12192000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "1445929464274475149694/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7545530938559,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "58874320026102255353336581601442/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 307233522948150057901137,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "102135608132606/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 532991,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "1251633800369196/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 6531606,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "31568038828703767409752644/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 164736675983801634,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "31568038828703760894425600/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 164736675983801600,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "21653881058/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 113,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "21270626526/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 111,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "121683313910/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 635,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "151535410866602270/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 790782095,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "156675263073307914/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 817604229,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "409014170952499500/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2134425750,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      },
+      "prepared_public_coefficient_bytes": 6422528,
+      "public_setup_ns": 13246000,
+      "q": [
+        576460752306339841,
+        576460752304439297,
+        576460752304832513
+      ],
+      "qp_bit_length": 238,
+      "warmup": {
+        "alloc_bytes": 0,
+        "check_ns": 3635000,
+        "first_failure": null,
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": true,
+        "peak_error": 0.00022212733569944298,
+        "prep_ns": 12894000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "1471519630334892497558/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7679072300363,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "62166657818245163722968222063294/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 324414469380600377208159,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "107832686750786/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 562721,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "1396479676802414/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 7287479,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "31987894759447706849385246/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 166927679067590031,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "31987894759447689794558572/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 166927679067589942,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "22803644654/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 119,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "22228762856/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 116,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "112676832408/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 588,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "135662616287178542/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 707950487,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "152759318501108458/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 797169013,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "373311822913321780/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1948114330,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      }
+    },
+    "141_switch-direct": {
+      "artifact_sha256": "37f1a1017ff304d9e8d1fa5a100d7a9aa571339728a6e0a35338a9be1db26586",
+      "distinct_galois_keys": 14,
+      "key_bytes": 29364038,
+      "key_ns": 63707000,
+      "output_gate": true,
+      "p": [
+        1152921504607338497
+      ],
+      "packet": {
+        "alloc_bytes": 0,
+        "check_ns": 2817000,
+        "first_failure": null,
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": true,
+        "peak_error": 0.0003124895878987219,
+        "prep_ns": 13858000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "2517960457019015423868/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 13139886142398,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "231022804943052020513497228888724/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1205584203988236311389514,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "400758916240036/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2091346,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "4621059901091110/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 24114835,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "297633225381157872206938922/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1553188288879296917,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "297633225381157847487021608/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1553188288879296788,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "21270626526/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 111,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "21078999260/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 110,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "101562450980/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 530,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "119649786442207260/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 624388110,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "192602487625409294/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1005089159,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "426927977002589598/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2227908303,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      },
+      "prepared_public_coefficient_bytes": 8519680,
+      "public_setup_ns": 14646000,
+      "q": [
+        576460752306339841,
+        576460752304439297,
+        576460752304832513
+      ],
+      "qp_bit_length": 238,
+      "warmup": {
+        "alloc_bytes": 0,
+        "check_ns": 2914000,
+        "first_failure": null,
+        "gc_cycles": 0,
+        "online_ns": 0,
+        "output_gate": true,
+        "peak_error": 0.00022212733569944298,
+        "prep_ns": 12581000,
+        "reply_bytes": 262462,
+        "request_bytes": 3934514,
+        "stages": [
+          {
+            "measured_over_half_modulus": "3427229563462634994604/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 17884874292694,
+            "stage": "low_map",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "376417481410520304749455796968684/191561942610011021117578891887644036842981380295065601",
+            "mismatches": 0,
+            "phase_residual_coefficients": 1964321097241560106323574,
+            "stage": "selected_before_rescale",
+            "sufficient_phase_margin": 999659112237248227074214438187747441133880082
+          },
+          {
+            "measured_over_half_modulus": "652983514430886/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 3407571,
+            "stage": "selected",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "7231201477368490/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 37735765,
+            "stage": "coefficients",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "399750235152799289212567828/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2086082234001080458,
+            "stage": "weighted_raw",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "399750235152799309333430758/332306998948495705290653661837131777",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2086082234001080563,
+            "stage": "weighted_after_relin",
+            "sufficient_phase_margin": 1734132129967849696768379827
+          },
+          {
+            "measured_over_half_modulus": "25678053644/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 134,
+            "stage": "weighted",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "24528290048/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 128,
+            "stage": "head_with_mean",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "98496414724/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 514,
+            "stage": "head_local",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "119824895054623528/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 625301908,
+            "stage": "head_masked",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "180489349677698944/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 941877184,
+            "stage": "both_rows",
+            "sufficient_phase_margin": 3008239715
+          },
+          {
+            "measured_over_half_modulus": "519932337994711988/576460752306339841",
+            "mismatches": 0,
+            "phase_residual_coefficients": 2713248218,
+            "stage": "output",
+            "sufficient_phase_margin": 3008239715
+          }
+        ],
+        "wall_ns": 0
+      }
+    }
+  },
+  "schema": "mollu/batches-139-143/bin-local-native-replay/v1"
+}

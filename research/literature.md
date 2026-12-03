@@ -695,3 +695,30 @@ the same intended-real gate. One ordinary product suffices
 in this case. The trade is a paired terminal representation
 and an unresolved price for a different nonlinear successor.
 [Kim–Song](https://eprint.iacr.org/2018/952) · [DuetFHE §II-B](https://arxiv.org/html/2611.29350v1#S2.SS2) · [Batches 134–137](decisions/batches-134-137.md)
+
+## Batches 139–144 · Native mask, rotation composition and affine bins
+
+Halevi–Shoup give masked packed rotations and sums in
+HElib, and §§4.5 and 6.3 of their later paper give the
+minimal-key iterative-baby and giant Horner strategy.
+The B143 construction instantiates these on the F25
+terminal projection with a degree-eight signed mask and
+chosen per-level switching margins. Geelen uses
+subring structure in a power-of-two slot-to-coefficient
+decomposition. B140 uses the application layout to put
+its public head mask in such a subring. The reported
+mask failures and the guarded pass are native evidence.
+[Algorithms in HElib](https://eprint.iacr.org/2014/106) ·
+[Halevi–Shoup rotation strategy](https://www.shoup.net/papers/matmul.pdf#page=11) ·
+[Geelen](https://eprint.iacr.org/2024/153) ·
+[Native decision trail](decisions/batches-139-143.md)
+
+Integer activation lookup and word-wise private table
+evaluation precede B144. B144 evaluates whether a smaller
+affine stencil inside each nominal half-bin passes the
+full finite projected grid, while modeling the ciphertext
+layout needed for two issued weights. Its evidence covers
+finite model fidelity and centered width.
+[Encrypted integer activations](https://eprint.iacr.org/2023/257.pdf#page=5) ·
+[Word-wise tables](https://globals.ieice.org/en_transactions/fundamentals/10.1587/transfun.2023EAP1114/_f) ·
+[Affine grid](batches/144-bin-local-affine-grid.md)

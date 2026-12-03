@@ -1,21 +1,43 @@
-# Resume Mollu after Batch 138
+# Resume Mollu after Batch 144
 
-**Next experiment.** Run one encrypted full-ring BGV
-pilot at `t=95,813,633` with the F25 bin-local weights,
-including every exact output and stage check from B136.
-Hold the B136 ciphertext basis fixed in the first pilot.
-Start with the direct lookup as a diagnostic control.
-Separate the Q0 additive gathering, the public mask and
-the final broadcast. The previous profile failed before
-the mask, while B138 only measures the model and centered
-range. If the new profile passes, test a bank with composed
-baby and giant steps at offsets 512 and 2,048. This gives
-an exact ideal path to replacing six high-prefix lookup
-keys with two. Price extra switch noise, prepared public
-buffers and full online CPU. Preserve B137's strongest
-control at 182.641 ms diagnostic CPU and 23,596,278 bytes
-including input, reply and reusable bank.
-[B138 construction](batches/138-bin-local-field.md) · [B137 reference comparison](decisions/batches-134-137.md)
+**Next experiment.** Implement the B144 two-term affine
+table at the B143 ciphertext basis and plaintext prime.
+Use grade `2*i+k`, 32 high rows, 16 periodic low columns
+and Q2 composed offsets 256 and 1,024. Add the Q1 4,096
+doubling to complete the high-row fold. Keep the head-fast
+signed mask. Compare every native stage and output against
+the independent half-bin oracle before a paired campaign.
+Charge the actual input and key bytes and retain B143 and
+paired-complex CKKS as measured controls. The projected
+wire delta is only 604 B per packet against CKKS plus a
+smaller bank. The native noise and throughput effect
+remain to be measured.
+[B144 finite profile](batches/144-bin-local-affine-grid.md) ·
+[B143 measured controls](decisions/batches-139-143.md)
+
+The broader bottleneck is encrypted preparation. The B144
+issuer needs reliable nominal half-bin factors and a single
+rounded product of the unary difference and centered gap.
+Define the same inputs from a realistic encrypted upstream
+representation and price those operations explicitly. At
+the 32-query prepared cut B143 saves about 120.8 ms of
+online process CPU, which bounds a possible upstream
+overhead before the existing diagnostic advantage is lost.
+A smaller terminal bank and a sampled test on a prepared
+cut leave end-to-end encrypted inference and comparable
+security open.
+
+B139 converges through the head gather and fails at the
+mask. B140 reduces the actual mask lift over 6,000-fold
+but still wraps. B141's P widening restores both tested
+outputs with the composed bank. B142 misses accuracy in
+two fresh packets after the successful one-key pilot.
+B143's prespecified widening of Q0 and P restores every
+checked slot on 12 fresh BGV keys. Four paired draws
+measured 64.884 vs 185.642 ms online CPU and 20,976,598
+vs 23,596,278 B including one bank and packet. The saving
+in serialized bytes holds through three packets per key.
+[Native decision trail](decisions/batches-139-143.md)
 
 The recentered F25 coefficients and prepared weights
 pass all 16,777,216 finite nominal-address features. A

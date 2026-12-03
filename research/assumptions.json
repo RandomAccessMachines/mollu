@@ -496,6 +496,16 @@
       "scope": "Nominal-bin local polynomial and fixed-point output width",
       "statement": "The B102 table, gap word and rounded unary data follow the pinned finite model. The issuer uses the same nominal signed bin for the selector and the centered powers. The binary64 reference and nearest-even public scale choices are fixed. Integer accumulation and the dyadic-to-binary64 conversion obey the checked bounds.",
       "status": "The 25-bit split passes the complete nominal-address finite domain at the declared gate and the 24-bit split fails 23 features. Uniform precision, robustness to a mismatched address and native encrypted noise are separate obligations."
+    },
+    "NUM-25": {
+      "scope": "Sampled BGV bin-local lookup and guarded all-slot release",
+      "statement": "F25 inputs follow NUM-24. Ciphertexts and native evaluation keys use the recorded field and per-level bases. The issuer supplies encrypted selectors, rounded right operands and mean at the stated scales. Trusted diagnostics check the exact slot oracle on each recorded stage. The output must meet the same scalar numerical gate as the paired CKKS control.",
+      "status": "The B139 and B140 mask failures and both B142 failures are preserved. B143 passes across 12 fresh BGV keys. The measured phase margin applies to the sampled packets. Upstream encrypted factors, failure tails and security equivalence are unresolved."
+    },
+    "NUM-26": {
+      "scope": "Exact finite half-bin affine contraction",
+      "statement": "Bisect the signed B102 bin and translate its cubic to the same half-bin as the nominal selector. Approximate its three powers by the fixed affine corrections. Use nearest-even coefficient bits 12 and 15, right bits 13 and 10, and the same F25 reference, checked accumulation and outward comparison as NUM-24.",
+      "status": "The finite half-bin affine profile passes the full pinned nominal-address grid. Backend noise, a native CPU result and encrypted successor preparation remain open."
     }
   }
 }

@@ -100,3 +100,10 @@ records the signed range and exact witness arithmetic for
 both fixed profiles. The local full scan needs the pinned
 checkpoint in Prune FHE. The lightweight receipt replay
 needs only the archived integer data. [Construction and commands](../research/batches/138-bin-local-field.md)
+
+## Batches 139–144
+
+- [Original F25 pilot](batch-139-bin-local-direct-raw.json), [signed mask](batch-140-bin-local-mask-compact-raw.json), and [wider Q](batch-140-bin-local-mask-headroom-raw.json) separate the exact local head result from the failing public mask.
+- [Wide-switch direct](batch-141-bin-local-switch-direct-raw.json) and [composed](batch-141-bin-local-switch-composed-raw.json) establish the one-key stage checks and actual key footprints. [B142 fresh paired draws](batch-142-bin-local-paired-raw.json) retain both accuracy failures.
+- [B143 guarded broadcast](batch-143-bin-local-broadcast-raw.json) records four qualified diagnostic pairs plus eight independent BGV phase draws. [Replay](batches-139-143-bin-local-native-replay.json) audits key caps, stage digests, paired data and the exact packet-count wire crossing.
+- [B144 finite affine scan](batch-144-bin-local-affine-grid.json) verifies the full nominal grid at the same field with two weights. [Decision and reproduction](../research/decisions/batches-139-143.md) · [Next affine profile](../research/batches/144-bin-local-affine-grid.md) · [Local verification](../research/reviews/batches-139-144-verification.md)

@@ -11,14 +11,15 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test the 27-bit field made possible by B138's passing
-bin-local accuracy and width envelope. Run one BGV pilot
-with stage gates at the weighted accumulation, Q0 head
-gather and mask. Keep the best CKKS control at 182.641 ms
-for 32 queries and 23.596 MB including ciphertext wire
-and reusable bank. An exact BGV pilot must pass before
-pricing the composed lookup bank in a paired campaign.
-[B138 construction](batches/138-bin-local-field.md) · [Current decisions](decisions/batches-134-137.md) · [Continuation](continuation.md)
+Test the exact two-term half-bin lookup at the B143 native
+profile. If its stage and output checks pass, price the
+recurrent packet with only two issued weights. Then test an
+encrypted producer for the bin factors and scaled local
+product. Compare complete work against B143's 64.884 ms
+and paired CKKS's 185.642 ms for the same prepared packet.
+The upstream evaluation and security comparison remain
+separate requirements for a model-level claim.
+[B144 finite grid](batches/144-bin-local-affine-grid.md) · [Current decisions](decisions/batches-139-143.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

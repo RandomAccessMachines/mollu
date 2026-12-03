@@ -18,4 +18,8 @@ For the concrete linear residue price, directly issue B178's binary secret selec
 
 Also screen the depth-two linear correction at 65,536, 131,072 and 262,144 full-circle cells, using `|g''|<1/10`. Report one qualifying residue-fold rotation and one first post-rescale relinearization at their respective caps as separately labeled modeled charges. Grant the seeded form and omit the remaining keys in this rejection screen. A packed bit atlas issued at a different shape or cap requires a separate transport and key calculation.
 
+## Low-cap residue follow-up
+
+After pricing the original schedule, also distribute the value product across the quadratic correction. Keep `y0,V` at Q4, form `p=1/4−y0²` at Q3, `pV` at Q2 and `y0pV` at Q1. In this separate schedule the residue `δ` can enter at Q2 with no public modulus raise. Price the same one seeded residual rotation and first post-rescale relin, all three existing Q0 head rotations, and one ordinary seeded Q4 ring switch as a declared hypothetical coarse-return component. Grant all other conversion costs. A winning prefix subtotal requires an actual compatible gain return with the retained precision budget.
+
 This tests a bounded application of known derivative compensation rather than claiming novelty for Taylor correction. The distinguishing input is the centered B190 affine word and its exact public component residual. [Modulus-switch derivative correction](https://eprint.iacr.org/2026/1533) · [Extended TFHE bootstrapping](https://eprint.iacr.org/2023/402) · [CKKS Fourier extension](https://eprint.iacr.org/2026/367) · [B190](190-affine-address.md) · [B168](168-shared-weighted.md)

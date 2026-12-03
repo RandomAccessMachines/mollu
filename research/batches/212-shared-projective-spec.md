@@ -59,3 +59,18 @@ scale alignment. Use the paid B168 terminal control and B171
 normalized control. Progress requires a passing fixed fit, a
 compatible output interval and a competitive paid schedule
 before constructing a native comparator.
+
+## Layout clarification after the first solver run
+
+B168 uses both quadratures of every complex slot for two independent
+value features. Packing `H+iB` into the same slot is free only when
+the weighted branches are real. It cannot be charged as a 14-product
+matched B168 circuit. A full-throughput schedule without branch
+packing spends three merges each for `L,H,B`, two final branch
+products, six shared weighted babies and powers, and one dot
+product. This gives 18 products at the same ideal depth, without
+the added conjugation. A real-only variant gives the 14-product
+count at half the value capacity per ring. B177 has two physical
+replicas, so a later layout may separate the branches there if it
+pays replica masks and the final replica fold. This clarification
+keeps the fitting and rejection gates unchanged.

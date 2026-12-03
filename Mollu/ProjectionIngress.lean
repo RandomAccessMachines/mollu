@@ -1,4 +1,6 @@
 import Mollu.RawSelectorDepth
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Ring
 
 namespace Mollu.ProjectionIngress
@@ -59,5 +61,42 @@ theorem split_difference_residual (B qH qL k0H k0L k1H k1L : ℤ) :
       B * (qH * ((B * k0H + k0L) - (B * k1H + k1L)) + qL * (k0H - k1H)) =
     qL * (k0L - k1L) := by
   ring
+
+/-- A finite band permits at most one degree-bounded fiber for each possible output. -/
+theorem scalar_image_capacity {F : Type*} [Field F] (inputs outputs : Finset F)
+    (numerator denominator : Polynomial F)
+    (covers : ∀ x ∈ inputs, ∃ y ∈ outputs, numerator.eval x = y * denominator.eval x)
+    (nonidentity : ∀ y ∈ outputs, numerator - Polynomial.C y * denominator ≠ 0) :
+    inputs.card ≤ outputs.card * max numerator.natDegree denominator.natDegree := by
+  classical
+  let fiber (y : F) := inputs.filter (fun x => numerator.eval x = y * denominator.eval x)
+  have covered : inputs ⊆ outputs.biUnion fiber := by
+    intro x hx
+    obtain ⟨y, hy, eq⟩ := covers x hx
+    exact Finset.mem_biUnion.mpr ⟨y, hy, Finset.mem_filter.mpr ⟨hx, eq⟩⟩
+  have bound (y : F) (hy : y ∈ outputs) : (fiber y).card ≤
+      max numerator.natDegree denominator.natDegree := by
+    let difference := numerator - Polynomial.C y * denominator
+    have subset : (fiber y).val ⊆ difference.roots := by
+      intro x hx
+      have h := (Finset.mem_filter.mp (Finset.mem_def.mpr hx)).2
+      exact (Polynomial.mem_roots (nonidentity y hy)).mpr (by simp [h])
+    have mulDegree : (Polynomial.C y * denominator).natDegree ≤ denominator.natDegree := by
+      have aux : (Polynomial.C y * denominator).natDegree ≤
+          (Polynomial.C y).natDegree + denominator.natDegree := Polynomial.natDegree_mul_le
+      simpa using aux
+    exact (Polynomial.card_le_degree_of_subset_roots subset).trans
+      ((Polynomial.natDegree_sub_le _ _).trans
+        (max_le (le_max_left _ _) (mulDegree.trans (le_max_right _ _))))
+  calc
+    inputs.card ≤ (outputs.biUnion fiber).card := Finset.card_le_card covered
+    _ ≤ ∑ y ∈ outputs, (fiber y).card := Finset.card_biUnion_le
+    _ ≤ ∑ _ ∈ outputs, max numerator.natDegree denominator.natDegree := Finset.sum_le_sum bound
+    _ = _ := by simp
+
+/-- A strictly positive difference of no-wrap integer evaluations is at least the input gap. -/
+theorem no_wrap_polynomial_gap (p : Polynomial ℤ) (a b : ℤ) (increases : p.eval a < p.eval b) :
+    b - a ≤ p.eval b - p.eval a :=
+  Int.le_of_dvd (sub_pos.mpr increases) (Polynomial.sub_dvd_eval_sub b a p)
 
 end Mollu.ProjectionIngress

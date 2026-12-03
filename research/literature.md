@@ -4,6 +4,21 @@ Reviewed through 2026-12-03. These are primary papers or public implementation s
 
 ## Construction and compatibility surveys
 
+The shared P47 schedule applies the Paterson–Stockmeyer decomposition
+and lazy CKKS block evaluation to an earlier encrypted value product.
+Its scale-tuned explicit power roster is a workload-specific native
+schedule. The direct F40 negative result concerns a split-field
+gain with a fixed decoded image. High-rank Galois evaluation and
+prime-power digit extraction can change the algebraic contract and
+fall outside that scalar obstruction. The first encrypted RMS
+successor uses the public trained weights and a bounded-range fit at
+the same semantic boundary as Prune, with a distinct slot layout.
+[Paterson–Stockmeyer](https://doi.org/10.1137/0202007) ·
+[Lazy CKKS polynomial evaluation](https://eprint.iacr.org/2020/1549) ·
+[Galois BFV evaluation](https://eprint.iacr.org/2023/1304) ·
+[BGV/BFV digit extraction](https://eprint.iacr.org/2022/1363) ·
+[Polynomial RMS in Transformer analysis](https://arxiv.org/abs/2607.04819)
+
 - [Ciphertext representations, multiplication and AI](literature/ciphertexts-and-ai.md) covers GSW, Mali, Gentry–Lee, Park, Trace-Factored BigSwitch, generalized batched switching, Tricycle and Perseus. It follows the closest matrix-native literature and derives an error interface for direct and trace-factored switching.
 - [Bootstrapping and refresh](literature/refresh.md) covers NeuJeans, Fast and Fused, EvalRound+, General Functional Bootstrapping, SHIP, PaCo, GL refresh and Zheng's repeated-slot construction.
 - [Precision, scheduling and hardware](literature/precision-and-schedules.md) covers ELASM, DaCapo, Orbit, Focal Units, Halevi–Shoup, ARK, efficient keyset design, triple-hoisted BSGS, Lodia and Osiris. It derives an extension to the level-aware contextual dominance criterion.

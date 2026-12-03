@@ -13,10 +13,10 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Find a periodic gain or key representation that avoids the deep expanded bank while retaining encrypted projection ingress. The factored trace with a four-row post-lift correction fails the current storage screen. Require an exact phase check and charge the gain, value product, and next consumer before any full-ring allocation. |
-| Optimization | Can a shared native power schedule retain B167's smaller CKKS bank without the stock split's extra products and latency? Compare against the complete composed B154 control. |
-| Verification | Keep exact projection, parameter exposure, staged numerical error, and independent evidence checks in each track before promotion. |
-| Integration | Match the Prune `attention_mixed` boundary and actual encrypted residual and normalization. Compare the ordinary reference, fitted clear model, and encrypted candidates at the same usable successor levels and layout. |
+| Discovery | Screen a protected coarse coordinate before any wrapped gain experiment. The direct F17 scalar and no-wrap integer proposals fail their scoped B169 tests, and the deep projected return fails its key screen. Price actual conversion and the next encrypted consumer. |
+| Optimization | Compare B168's exact shared-power evaluator and composed CKKS through the same B170 encrypted residual and RMSNorm, with equal output depth, error, and packing. |
+| Verification | Bind paired execution to the actual staged error, key inventory and phase scope. Look for a numerical failure when the high-prefix limbs are shifted, before interpreting timing. |
+| Integration | Use the post-W_O boundary already matched to Prune model semantics. After pairing the two usable RMS outputs, carry the actual cipher into the first MLP without hiding refresh or slot conversion costs. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate

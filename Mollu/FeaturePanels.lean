@@ -3,7 +3,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Algebra.Group.Units.Equiv
 import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Complex.BigOperators
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.Ring
 
 namespace Mollu.FeaturePanels
 
@@ -69,5 +71,21 @@ theorem panel_fold_eq_ideal {R : Type*} [CommSemiring R]
   haveI : NeZero heads := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt start.isLt)⟩
   exact Equiv.sum_comp (Equiv.addLeft start)
     (fun h => gate q h * difference q (layout f) h + mean q (layout f) h)
+
+/-- A Hermitian square sums the energies of both real features carried in each slot. -/
+theorem paired_feature_energy {width : ℕ} (z : Fin width → ℂ) :
+    (∑ f, z f * star (z f)) = ((∑ f, ((z f).re ^ 2 + (z f).im ^ 2) : ℝ) : ℂ) := by
+  rw [Complex.ofReal_sum]
+  apply Finset.sum_congr rfl
+  intro f _
+  apply Complex.ext
+  · simp [Complex.mul_re, pow_two]
+  · simp [Complex.mul_im, pow_two, mul_comm]
+
+/-- Two real weights act independently on the paired components via one conjugate. -/
+theorem paired_feature_weight (a b : ℝ) (z : ℂ) :
+    ((((a + b) / 2 : ℝ) : ℂ) * z + (((a - b) / 2 : ℝ) : ℂ) * star z).re = a * z.re ∧
+    ((((a + b) / 2 : ℝ) : ℂ) * z + (((a - b) / 2 : ℝ) : ℂ) * star z).im = b * z.im := by
+  constructor <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
 
 end Mollu.FeaturePanels

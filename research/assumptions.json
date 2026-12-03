@@ -576,6 +576,21 @@
       "scope": "Joint low-basis sparse switch and dense-target return",
       "statement": "Publish the q-only dense-to-sparse base-2^21 key, the high QP sparse-to-dense key or sixteen residue payload rows, and the used dense relinearization and automorphism keys. Sparse weight is 32 and all sixteen positions are issued regardless of payload.",
       "status": "The exposed bases, realized key storage and model are explicit. The bridge cycle, structured sparse-key attack costs and joint related-key distribution are unresolved."
+    },
+    "ALG-63": {
+      "scope": "Finite-band scalar rational gain and a no-wrap numerator",
+      "statement": "For the finite image model use distinct inputs and output codes over the field, a nonvanishing denominator when interpreting a quotient, and a nonidentity fiber polynomial at each code. For the no-wrap obstruction use integer coefficients and two input words whose compatible output codes increase but by less than the input-word separation.",
+      "status": "Lean checks the exact finite-image degree bound and the integer no-wrap gap. The executable oracle binds the witnessed input counts and bands to the pinned model. Modular wrap at higher gain scale and nonlinear ingress are separate open cases."
+    },
+    "ALG-64": {
+      "scope": "Group-preserving paired complex residual and RMS arithmetic",
+      "statement": "At fixed query and head group, represent real features f and f+32 as the two components of a complex slot. Whole-feature forward rotations add multiples of 256 modulo 8192 and preserve query and head group. Use the conjugate to form a paired energy and apply separate real trained weights to the two components.",
+      "status": "Lean checks exact paired energy, component weights, and the strided rotation identity under the declared layout. It does not account for rounding, evaluation keys, or approximation of the inverse root."
+    },
+    "NUM-34": {
+      "scope": "Projected attention through the actual Stories260K residual and MLP RMS target",
+      "statement": "Use the held B132/B154 pairs, their fixed projected values, the actual current-token embedding and trained gamma, full physical variance checks, and the P15 fit on [1/32,1/4]. Keep the original projection gate and the separate fitted and original-model RMS gates. Apply the pinned Q6 scale repair before native polynomial evaluation.",
+      "status": "B170's initial basis fails at the inverse baby step. The separately tuned basis passes the pilot and three fresh key draws. Finite model range, encrypted checkpoints, and conditional exact identities do not yield uniform precision or concrete security."
     }
   }
 }

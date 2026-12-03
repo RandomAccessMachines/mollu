@@ -352,6 +352,11 @@ Mollu.FeaturePanels.head_rotation (lanes features heads q f h r : ℕ) (hq : q <
   (hh : h < heads) :
   (Mollu.FeaturePanels.slot lanes features q f h + r * (lanes * features)) % (lanes * features * heads) =
     Mollu.FeaturePanels.slot lanes features q f ((h + r) % heads)
+Mollu.FeaturePanels.paired_feature_energy {width : ℕ} (z : Fin width → ℂ) :
+  ∑ f : Fin width, z f * star (z f) = ↑(∑ f : Fin width, ((z f).re ^ 2 + (z f).im ^ 2))
+Mollu.FeaturePanels.paired_feature_weight (a b : ℝ) (z : ℂ) :
+  (↑((a + b) / 2) * z + ↑((a - b) / 2) * star z).re = a * z.re ∧
+    (↑((a + b) / 2) * z + ↑((a - b) / 2) * star z).im = b * z.im
 Mollu.FeaturePanels.panel_fold_eq_ideal.{u_1} {R : Type u_1} [CommSemiring R]
   {lanes features heads panels panelFeatures : ℕ} (layout : Fin panels × Fin panelFeatures ≃ Fin features)
   (gate : Fin lanes → Fin heads → R) (difference mean : Fin lanes → Fin features → Fin heads → R) (q : Fin lanes)
@@ -567,8 +572,15 @@ Mollu.ProjectionIngress.depth_from_flat_interval {p : ℕ} [Fact (Nat.Prime p)]
   (c : Mollu.RawSelectorDepth.Circuit (ZMod p)) (start count : ℕ) (gain : ZMod p) (within_field : start + count ≤ p)
   (flat : ∀ (a : ℕ), start ≤ a → a < start + count → Polynomial.eval (↑a) c.polynomial = gain)
   (different_at_zero : Polynomial.eval 0 c.polynomial ≠ gain) : count ≤ 2 ^ c.depth
+Mollu.ProjectionIngress.no_wrap_polynomial_gap (p : Polynomial ℤ) (a b : ℤ)
+  (increases : Polynomial.eval a p < Polynomial.eval b p) : b - a ≤ Polynomial.eval b p - Polynomial.eval a p
 Mollu.ProjectionIngress.round_even_scale (d h z : ℤ) (positive : 0 < d) :
   Mollu.ProjectionIngress.roundEven (d * z) (d * h) = Mollu.ProjectionIngress.roundEven z h
+Mollu.ProjectionIngress.scalar_image_capacity.{u_1} {F : Type u_1} [Field F] (inputs outputs : Finset F)
+  (numerator denominator : Polynomial F)
+  (covers : ∀ x ∈ inputs, ∃ y ∈ outputs, Polynomial.eval x numerator = y * Polynomial.eval x denominator)
+  (nonidentity : ∀ y ∈ outputs, numerator - Polynomial.C y * denominator ≠ 0) :
+  inputs.card ≤ outputs.card * max numerator.natDegree denominator.natDegree
 Mollu.ProjectionIngress.scaled_remainder_zero_iff (d m z : ℤ) (positive : 0 < d) : d * z % (d * m) = 0 ↔ z % m = 0
 Mollu.ProjectionIngress.split_difference_residual (B qH qL k0H k0L k1H k1L : ℤ) :
   (B * qH + qL) * (B * k0H + k0L - (B * k1H + k1L)) - B * (qH * (B * k0H + k0L - (B * k1H + k1L)) + qL * (k0H - k1H)) =

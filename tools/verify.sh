@@ -331,6 +331,11 @@ python3 -m experiments.p47_value_split > .check/batch-167-p47-value-split-exact.
 diff -u benchmarks/batch-167-p47-value-split-exact.json .check/batch-167-p47-value-split-exact.json
 python3 -m experiments.replay_weighted_projection > .check/batch-167-weighted-projection-replay.json
 diff -u benchmarks/batch-167-weighted-projection-replay.json .check/batch-167-weighted-projection-replay.json
+python3 -m experiments.replay_shared_weighted_projection > .check/batch-168-shared-weighted-replay.json
+diff -u benchmarks/batch-168-shared-weighted-replay.json .check/batch-168-shared-weighted-replay.json
+python3 -m experiments.stories_raw_bgv_gain --verify
+python3 -m experiments.replay_attention_successor > .check/batch-170-projected-residual-rms-replay.json
+diff -u benchmarks/batch-170-projected-residual-rms-replay.json .check/batch-170-projected-residual-rms-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

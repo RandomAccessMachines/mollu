@@ -125,6 +125,16 @@ The deep key model and missing encrypted tail gate further work.
 [Projected return](research/batches/166-projected-return.md) ·
 [Independent review](research/reviews/batches-165-166-independent.md)
 
+The shared-power CKKS projection reduces paired diagnostic
+CPU by **14.20%** and serialized keys by **21.15%** on the
+32-pair workload. Both arms begin at separate encrypted
+Q/K/value projections. A separately provisioned CKKS control
+carries those inputs and an encrypted skip through the model's
+first residual and RMSNorm, with maximum sampled original-model
+component error **6.94e-4**. The successor has its own six-level
+budget. [Shared projection](research/batches/168-shared-weighted.md) ·
+[Encrypted successor](research/batches/170-projected-residual-rms.md)
+
 The 18-prime CKKS schedule with real projection passed sixteen
 encrypted requests for the complete position-zero Stories260K first
 layer. Against the qualified 20-prime schedule, it used **11.11% less

@@ -1,15 +1,38 @@
-# Resume Mollu after Batch 167
+# Resume Mollu after Batches 168–170
 
-**Optimization.** B167 kept the actual per-head `P47` and used
+**Next comparison.** B168's explicit shared powers make the same
+two-token projection both faster and smaller in four diagnostic
+paired blocks. Its Q0 output still has no nonlinear successor
+budget. B170 separately carried projected attention through the
+actual encrypted skip and model RMS weights at six added levels.
+An untuned energy-square prime failed the inverse step. The tuned
+prime succeeds and leaves the result at Q0. Give both projection
+arms that identical Q6 successor and compare full runtime and
+serialized banks without counting the earlier projection-only
+percentage as a combined speedup. Also carry the actual output
+into a gated feed-forward path before any model-level claim.
+[Measured shared projection](batches/168-shared-weighted.md) ·
+[Paid encrypted successor](batches/170-projected-residual-rms.md)
+
+**Alternative representation.** B169 closes the original F17
+scalar-field gain under the modeled key budget and refutes literal
+modular evaluation of the real P47 at the two tested scales. Its
+two-input congruence also closes the no-wrap integer mechanism at
+every degree under the stated single-field output contract. A
+larger gain scale can fit the actual F13 final fold without giving
+a workable polynomial on the reachable input set. Price a protected
+coarse digit before committing to a different wrapped gain scheme.
+[Exact and finite screens](batches/169-raw-bgv-gain.md) ·
+[Proof scope](batches/169-raw-gain-theorems.md)
+
+**Earlier schedule.** B167 kept the actual per-head `P47` and used
 one less level for the complete encrypted projection. It saved
 21.15% of serialized keys and lost 9.03% paired diagnostic CPU
 because two stock polynomial calls increased product and rescale
-counts. Retain the ordinary schedule for latency. Try explicit
-shared baby and giant powers on `L31 + T32*H15`, with equal
-usable output level and full costs. Through the Prune integration
-handoff, use the actual `attention_mixed` output and compare
-encrypted residual and RMS variance, inverse and normalized
-output. Hold the same successor budget across all contenders.
+counts. B168 supersedes its separate stock evaluation where the
+explicit circuit applies. Prune's `attention_mixed` precedes W_O.
+The Mollu comparison uses the post-W_O cut with the same model
+semantics and a different physical layout and polynomial fit.
 [B167 results](batches/167-weighted-value.md) ·
 [Prune interface handoff](handoffs/collaborative-launch.md)
 

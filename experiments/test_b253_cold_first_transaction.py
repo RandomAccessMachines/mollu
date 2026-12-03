@@ -6,11 +6,11 @@ import tempfile
 import unittest
 import uuid
 
-from . import execution_provenance as p
-from . import observe_cpu_window as observer
-from . import replay_b253_cold_first_transaction as b253
-from .b253_classifier_overlay import generate
-from .test_execution_provenance import NOW, NS, clock_point, lease, prepared
+from experiments import execution_provenance as p
+from experiments import observe_cpu_window as observer
+from experiments import replay_b253_cold_first_transaction as b253
+from experiments.b253_classifier_overlay import generate
+from experiments.test_execution_provenance import NOW, NS, clock_point, lease, prepared
 
 
 class ColdPlanTransactions(unittest.TestCase):

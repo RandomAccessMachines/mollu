@@ -2,12 +2,12 @@
 
 import unittest
 
-from . import execution_provenance as p
-from . import observe_cpu_window as observer
-from . import replay_b253_cold_first_transaction as b253
-from . import replay_b256_outer_rlwe_cold as b256
-from . import test_b253_cold_first_transaction as fixture
-from .b256_cold_outer_overlay import generate
+from experiments import execution_provenance as p
+from experiments import observe_cpu_window as observer
+from experiments import replay_b253_cold_first_transaction as b253
+from experiments import replay_b256_outer_rlwe_cold as b256
+from experiments import test_b253_cold_first_transaction as fixture
+from experiments.b256_cold_outer_overlay import generate
 
 
 class OuterColdPlanTests(unittest.TestCase):

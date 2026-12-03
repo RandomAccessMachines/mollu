@@ -6,4 +6,4 @@
 | Verification → Optimization | Two 16-query panels at degree 8,192 in the three fields satisfy the same analytic box. They use 12 tensor calls and 98,304 coefficient positions per limb. The four-field full packet uses eight calls and 131,072 positions. | Keep both native profiles as candidates. Price the different physical dimensions, additional field passes, shared keys and paid conversions. |
 | Optimization → Integration | B214 supplies a prepared native phase baseline. B217 leaves the nonlinear gain producer and selective encrypted output open. | Carry the real encrypted F40 input through gain assembly and a usable next encrypted consumer before an end-to-end comparison against B168. Preserve B215 as the exact CKKS improvement under its own workload. |
 
-[Earlier decisions](batches-214-216.md) · [Continuation](../continuation.md)
+[Earlier decisions](batches-214-216.md) · [Verification](../reviews/batch-217-verification.md) · [Continuation](../continuation.md)

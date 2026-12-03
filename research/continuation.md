@@ -29,6 +29,43 @@ data movement, protected ingress and end-to-end runtime remain open.
 [Exact obstruction and controls](batches/217-small-field-occupancy.md) ·
 [Independent review](reviews/batch-217-independent.md)
 
+**Gain lookup preflight.** The pinned BGV codec accepts both B217
+physical degrees. The transparent coefficient test verifies all
+unsigned outputs for all seven fields. The signed decode only
+fills the backend's small plaintext-ring prefix, so keep the
+unsigned coefficient path for the native fixture.
+[Executable codec preflight](../experiments/quantized/testdata/b217_coefficient_codec.go)
+
+Before funding independent lookups for every field, test an
+unscaled rotation with several paid output maps. The direct
+strided PBSmanyLUT schedule on the existing degree-16,384 state
+has a guard obstruction. At stride \(s\), addresses separated by
+\(16{,}384/s\) give opposite rotated states. A fixed linear readout
+with fixed offset into canonical gain phases forces all paired sums
+to equal the same field constant. In head two at stride two, the high-code sums for
+`(-7798,394)` and `(-7791,401)` are respectively zero and one
+modulo 193. Stride eight has the same conflict in head zero for
+`(246,2294)` and `(-289,1759)`. These are admitted B201 addresses.
+An unscaled shared rotation, a changed address representation or
+a priced side input would escape this restricted test. Include
+the real extraction and gain interpolation before comparing costs.
+[PBSmanyLUT](https://eprint.iacr.org/2024/323.pdf#page=12) ·
+[Multi-value bootstrapping](https://opencryptology.org/2024/1201/versions/20260428T172000Z.pdf#page=8) ·
+[Guarded gain fixture](batches/211-factored-noise-maps.md)
+
+```sh
+python3.12 -B - <<'PY'
+from experiments.factored_noise_maps_screen import frozen_inputs
+support, codes, _ = frozen_inputs()
+for head, stride, a, b, residue in ((2, 2, -7798, 394, 0),
+                                  (2, 2, -7791, 401, 1),
+                                  (0, 8, 246, 2294, 0),
+                                  (0, 8, -289, 1759, 1)):
+    assert {a, b} <= support[head] and stride * (b-a) == 16384
+    assert (codes[a][0] + codes[b][0]) % 193 == residue
+PY
+```
+
 **Prepared receiver and packing.** B214 checks 768 selected native
 field values through one degree-two lowering and relin with separately
 issued QP value. A fresh paired diagnostic has 654 wrong residues

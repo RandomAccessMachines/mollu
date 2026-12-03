@@ -49,3 +49,18 @@ replaces the high-quotient character tree at a usable
 protected cost.
 [Constant division reference](https://doi.org/10.1007/s11265-025-01959-6) ·
 [Batched functional bootstrapping](https://eprint.iacr.org/2024/172)
+
+## Packed coefficient addendum
+
+The primary Euclidean term map works after independent
+sample extraction. Before it, wrapped mask coefficients
+are negated by the negacyclic product. Test the map's oddness.
+If it fails, compare a separately declared symmetric split.
+Use nearest-even rounding in both the component rounding
+and `C=roundEven(v/D)` of the reduced word. Take
+`γ=v−DC`, so the term map `pC+mγ` is odd and its
+remainder sum ranges over `[−110400,110400]`.
+Use the same bias roster with this signed domain and test
+the exact shifted baseline there as well. Require the
+packed coefficient phase to match direct computation
+after signed sample extraction before any extractor price.

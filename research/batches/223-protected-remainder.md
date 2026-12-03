@@ -2,7 +2,7 @@
 
 The two signed taps recovered the six-bit remainder from the actual
 encrypted B220 chart on one fresh key draw. The weighted correction
-then wrapped **431 times** before relinearization and returned 111
+then had a **q-wrap quotient of −431** before relinearization and returned 111
 in field 193, against a canonical control and reference of 58.
 Reject the q-level correction that multiplies this remainder by the
 existing encrypted value. The experiment stopped at the first failed

@@ -249,7 +249,7 @@ def check_results(attempt, report, manifest, observation):
         checked_samples(worker, w0, w1, duration)
         require([p["name"] for p in arm["trusted"]] == list(PACKETS), "trusted validator omitted a worker packet")
         for request, sample, trusted in zip(deployment["requests"], worker["samples"], arm["trusted"], strict=True):
-            require(not sample["failure"] and not trusted["failure"] and request["inputs"] == sample["inputs"]
+            require(not sample.get("failure") and not trusted.get("failure") and request["inputs"] == sample["inputs"]
                     and request["input_levels"] == sample["input_levels"]
                     and [(w["bytes"], w["sha256"]) for w in sample["inputs"]]
                     == [(w["bytes"], w["sha256"]) for w in trusted["inputs"]]

@@ -23,4 +23,5 @@ decisions for their stated interfaces. The exploratory
 coarsening does not supply a protected digit source, a
 measured gain or new security evidence.
 [Exploratory replay](../../benchmarks/batch-188-protected-quotient.json) ·
+[B190 affine follow-up](../batches/190-affine-address.md) ·
 [Resume frontier](../continuation.md)

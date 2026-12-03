@@ -1,23 +1,22 @@
-# Resume Mollu after Batch 189
+# Resume Mollu after Batch 190
 
-**Next discovery gate.** Use B188's no-comparator gain chart.
-The exact permitted lift adds just five cells, which a refit
-absorbs at depth six. The fixed scalar character floor still
-excludes its modeled ordinary schedule. The small carry cannot
-be discarded as well, by the same-mask head-two witness.
-First test whether a protected radix or high-digit gate can
-produce that carry and the high-part character together
-with one small reusable bank. Start on the actual two
-contrasting head-two residues, then price all 256 angles
-and the weighted release against B168 before issuing a
-full bank. An exploratory public rounding envelope permits
-multiples of 16 and reduces the shifted dividend to 221,050
-with divisor 960. Confirm that narrower interface as a
-separate change and charge the protected digit access, the
-character join and the output conversion. The direct
-ordinary block-character tree already exceeds the published
-key budget at its previous cap.
-[B188 relaxed chart and obstructions](batches/188-protected-quotient.md) ·
+**Next discovery gate.** Test a batch-capable protected
+high-bit extractor on B190's 35-bit affine word. Bind the
+two same-secret head-two inputs with retained addresses
+264 and 265 and require their differing lowest address
+bit in the actual wide odd-field key, with the same
+packed lane order. Reject any path that relies only on
+their identically rounded tuples. Price the full 17-bit
+scalar return and 256-lane execution before funding
+another weighted projection. A binary extraction that
+returns through a dyadic ring still needs a paid
+field bridge. B178's existing return decodes field 17
+and checks a half-cell tolerance for that field, so it
+supplies a different output contract. A direct field scalar can use the existing
+six-layer circuit with no character construction. Check
+precision, setup, issued keys, transfers and downstream
+encrypted output against B168.
+[B190 checked interface and rejected routes](batches/190-affine-address.md) ·
 [B168 complete projection](batches/168-shared-weighted.md)
 
 **Closed alternatives.** B185's smaller base and late gather
@@ -25,12 +24,16 @@ lower the gather price and leave dense CtS over budget under
 its surviving whole-modulus case. B186 retains the exact
 prime-aligned character identity and rejects both nominal
 F30 interpolations. They pass all nominal outputs and fail
-all admitted adjacent addresses. Another root-of-unity route
-needs robust readout and a paid initializer. Use the known
+all admitted adjacent addresses. B188 retains a six-layer
+gain without the final comparison and closes both dropping
+the small carry and the specified exact raw scalar route.
+The direct root-of-unity routes still need a paid
+initializer. Use the known
 SPRU and SWIFT constructions as controls for smooth or
 packed harmonic state.
 [Late gathering](batches/185-late-periodic-return.md) ·
 [Prime-aligned control](batches/186-prime-character.md) ·
+[B188 relaxed chart](batches/188-protected-quotient.md) ·
 [SPRU](https://eprint.iacr.org/2025/651) ·
 [SWIFT](https://opencryptology.org/2026/1163)
 

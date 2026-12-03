@@ -13,7 +13,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Use B188's refitted no-comparator chart. Screen protected radix carry and high-character production using the narrower dividend, with all issuer material and weighted return charged against B168. Close the ordinary scalar initializer on its explicit mask envelope. |
+| Discovery | B190 removes the separate quotient and character from public preparation. Test a batch-capable high-bit extractor on the actual alias pair with return under the wide field key. Close the tested component-modulus drop and ordinary bit-network schedule. |
 | Optimization | Retain composed CKKS and fully delayed B177 controls. B183 and B189 close the fixed all-early K16 and mixed two-cap K64 settings. Reopen cap tuning only for a different supported noise mechanism or a priority change. |
 | Verification | Check the separate encrypted and exact-model claims at the same boundary. Reproduce new decisions independently. Use the acknowledged deadline and bound observer for eligible timing. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Obtain same-key ciphertext and measured allocation evidence before promoting serial paired giants. Bind layout and pay conversion through W_O, skip, RMS and SwiGLU in cross-backend comparisons. |

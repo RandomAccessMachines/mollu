@@ -356,6 +356,7 @@ python3 -m experiments.prime_character_return | diff - benchmarks/batch-186-prim
 python3 -m experiments.address_carry_screen | diff - benchmarks/batch-187-address-carry-screen.json
 python3 -m experiments.protected_quotient_screen | diff - benchmarks/batch-188-protected-quotient.json
 python3 -m experiments.replay_b189_mixed_fold | diff - benchmarks/batch-189-mixed-fold-replay.json
+python3 -m experiments.affine_torus_address | diff - benchmarks/batch-190-affine-torus-address.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

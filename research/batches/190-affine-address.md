@@ -4,8 +4,8 @@ The guarded gain admits a public 35-bit torus representation.
 It combines the high quotient and low carry before digit
 extraction and supports a depth-six scalar readout in the
 existing value field. Exact arithmetic verifies the frozen
-clear output. Both inexpensive extraction controls are
-closed under their declared models. The next candidate must
+clear output. The coarse modulus drop and one-rescale-per-layer
+extraction schedule miss their respective gates. The next candidate must
 pay for the high-17 extraction and field return.
 [Frozen protocol](190-affine-address-spec.md) ·
 [Exact replay](../../benchmarks/batch-190-affine-torus-address.json)
@@ -37,6 +37,10 @@ The signed split passes 64 exact coefficient fixtures
 and 3,736 wrapped contributions, with the source
 dimension 1,024 and the B178 receiver's one-of-three
 shape. These are synthetic coefficient checks.
+Both word widths fit the pinned uint64 torus layout.
+The 35-bit embedding multiplies the word by $2^{29}$
+modulo $2^{64}$. The three reduced coefficient pairs
+still use 49,152 coefficient bytes in that layout.
 
 The 43-bit control uses $(k,m,b)=(26,69905,14720)$.
 Here $mD=p−64$. For shifted remainder $B+D/2=Dj+r$,
@@ -90,8 +94,11 @@ eight-layer network, six readout layers and one value
 product in a one-rescale-per-layer, one-P deployment
 already price the first post-rescale relinearization
 and ingress at 66,848,496 B, beyond B168's complete
-64,493,158 B. The cost scope allows different extraction
-interfaces and scheduling. The diagnostic substitution
+64,493,158 B. Waiving the last rescale reduces the first
+relinearization to Q13 and the partial subtotal to
+58,984,176 B, leaving 5,508,982 B for the still-unpriced
+digit bank, field conversion and other consumers. This
+favorable model remains open. The diagnostic substitution
 of B178's serial sign calls would require 4,352 calls
 and about 26.21 s before paid return. That is a work
 estimate from a smaller sign test with a different LUT.

@@ -4746,6 +4746,32 @@
       "outcome": {"class": "F", "scope": "Fixed one-high-fold, two-low-key profile under the original gap contract."},
       "decision": "Keep the fully delayed and composed controls. Close this schedule without a successor or timing campaign.",
       "next": "Revisit a single remaining low-cap fold only if the modeled 20,972,208 B saving is valuable enough for its own declared gate."
+    },
+    {
+      "id": "FHE-119",
+      "title": "Packed affine high-bit preparation for the guarded gain",
+      "origin": "B190 combines the public high quotient and its low carry after B188's relaxed rounding.",
+      "prior_art": ["Granlund and Montgomery invariant division", "Geelen and Vercauteren prime-power digit removal", "Lee and Yoon extended torus bootstrapping"],
+      "novelty": "A sign-compatible same-secret public phase composition and exact finite direct release for the pinned cut. Ordinary reciprocal division is established prior work.",
+      "hypothesis": "One public torus word can prepare the complete guarded address and avoid a separate high-character tree before paid extraction.",
+      "construction": "Apply two odd public rounds, fold the quotient and remainder into one affine mod-2 power word, and decode its canonical high seventeen bits. Refit the finite value chart directly to those addresses.",
+      "specification": "research/batches/190-affine-address-spec.md",
+      "manuscript": "research/batches/190-affine-address.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-74"],
+      "expected_correctness": "The fixed 35-bit selection passes the same 2,112 clear value checks and the signed coefficient model.",
+      "complexity": "The direct address readout needs six arithmetic levels. The one-rescale-per-layer ordinary exact raw-bit control misses the B168 bank budget.",
+      "memory": "The same-secret torus preparation issues no new key in the coefficient model. The full packed extractor and field key bank are unpriced.",
+      "weaknesses": ["A componentwise modulus drop loses a required distinction.", "Extracted addresses must be genuinely delivered to the wide field key."],
+      "counterexamples": ["benchmarks/batch-190-affine-torus-address.json"],
+      "implementation": ["experiments/affine_torus_address.py"],
+      "benchmarks": ["benchmarks/batch-190-affine-torus-address.json"],
+      "review": "research/reviews/batch-190-independent.md",
+      "status": {"public_preparation": "Exact conditional model", "finite_value": "Exact clear pass", "component_drop": "Refuted", "protected_bridge": "Open", "security": "Open"},
+      "outcome": {"class": "B", "scope": "Guarded affine address representation and direct finite scalar release, before paid protected extraction."},
+      "decision": "Retain the 35-bit packed preparation. Close coarse component rounding and the declared ordinary exact-bit network.",
+      "next": "Use the same-secret alias pair and demand a real protected digit return to the odd-field value key with charged packing and relinearization."
     }
   ],
   "batches": [
@@ -4937,6 +4963,7 @@
     "186",
     "187",
     "188",
-    "189"
+    "189",
+    "190"
   ]
 }

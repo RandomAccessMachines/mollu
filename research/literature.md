@@ -1,6 +1,6 @@
 # Literature and novelty registry
 
-Reviewed through 2026-12-03. These are primary papers or public implementation sources. ePrint identifiers refer to the linked revisions. Reported performance from those papers is external evidence.
+Reviewed through 2026-12-04. These are primary papers or public implementation sources. ePrint identifiers refer to the linked revisions. Reported performance from those papers is external evidence.
 
 ## Construction and compatibility surveys
 
@@ -29,6 +29,23 @@ in the complete comparison before choosing a divider.
 [Address correction](batches/187-address-correction.md) ·
 [Modular reduction and bit extraction](https://eprint.iacr.org/2024/1638) ·
 [Discrete integer carry](https://eprint.iacr.org/2025/066)
+
+B188's finite chart absorbs the omitted comparison. B190
+uses invariant integer division by multiplication and a
+shift inside a public same-secret phase translation. The
+sign-compatible term map is needed when preserving shared
+negacyclic masks. Prime-power digit removal supplies a
+dyadic interface, while the value circuit needs a canonical
+scalar under its split odd-field key. Lee and Yoon's
+discretization scheme addresses the precision loss of coarse
+torus addresses. A B190 same-secret collision rules out
+that coarse address interface on this workload. These are
+direct precedents and concrete correspondence conditions.
+[B188](batches/188-protected-quotient.md) ·
+[B190](batches/190-affine-address.md) ·
+[Invariant division](https://doi.org/10.1145/178243.178249) ·
+[Prime-power framework](https://eprint.iacr.org/2022/1363) ·
+[Torus discretization](https://eprint.iacr.org/2023/402)
 
 The B178 residue projection uses a module decomposition before the
 standard rounded switch. Its two sign calls use binary-block PBS and

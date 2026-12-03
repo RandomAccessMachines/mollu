@@ -126,3 +126,90 @@ are exact ideal-word addresses for the fixed chart. The claims
 concern a literal sign with one common table and leave different
 phase encodings and encrypted address error separate.
 [Exact witness source](../../experiments/stories_sign_alias.py)
+
+## Evidence and decision
+
+The switch passed all 1,024 archived gap checks across four fresh
+key draws. The largest error relative to the ideal before dilation
+was 5.920242e−9 turns, or 3.788955e−7 in original gap units. Both
+signed values returned as exact field-17 codes after the paid
+destination switch in each block. The warmups used the same two
+public witnesses with fresh ciphertext randomness. They test
+reissuance independently of the measured sign packets. The maximum
+PBS error was 0.001085429 turns and the additional return error
+was 7.843008e−9 turns. [Two-path raw receipt](../../benchmarks/batch-178-module-sign-raw.json)
+
+| Serialized key purpose | Bytes |
+| --- | ---: |
+| Source relinearization, two traces and low bridge | 3,408,496 |
+| Sixteen projected rows | 525,440 |
+| One stock Fourier BRK | 45,023,272 |
+| Three destination rows | 49,368 |
+| Complete two-witness bank | **49,006,576** |
+
+The two signed replies together occupy 17,020 bytes. The three
+undilated phase replies occupy 50,106 bytes. B168’s full CKKS
+weighted projection uses 64,493,158 bytes of keys and delivers
+256 gains with the actual weighted release. It supplies the
+budget for this component screen. The ordinary shared lease
+gives diagnostic process CPU observations. The two-witness path
+took a median of 28.432 ms across the four measured stage sums.
+The two PBS calls took 12.0455 ms paired within a packet. Repeating
+that pair 128 times would cost 1,541.824 ms for PBS alone against
+206.968 ms for the complete B168 comparator. This is a serial
+repetition model using different output semantics. It rules out
+funding this deployment as the full cut. [Replayed totals](../../benchmarks/batch-178-module-sign-replay.json)
+
+The independent exact screen also rejects reusing the fixed
+lookup chart on the full finite input set even at noiseless
+ideal coordinates. Two head-2 words require −1 at antipodal
+addresses 695 and 183. Lean checks the conflict using
+`Mollu.NegacyclicLookup.signed_read_add_half` and
+`b178_literal_sign_obstruction`. The proof assumes the declared
+signed-table geometry and nearest address rule. For transport,
+`Mollu.LaneProjection.unique_grade_index` checks the carry and
+`Mollu.SparseReturnLowering.lower_integer_phase` checks the
+conditional rounding-quotient identity. Exact fixtures and
+the native receipts connect the code to these small statements.
+Backend refinement and security of both new low-degree exposures
+remain open. [Lean](../../Mollu/NegacyclicLookup.lean) ·
+[Independent review and transcript scope](../reviews/batch-178-independent.md)
+
+Retain the reduced-ring phase transporter. Close the serial
+witness chart as an application gain candidate. The closest
+components are established sample extraction, subring switching,
+and binary-block PBS. Evaluate a different genuinely packed
+nonlinear operation against its complete ingress, key bank,
+weighted release and successor. Published BatchBoot amortizes
+multiple small messages under different precision and hardware
+contracts. Its results motivate a throughput comparison.
+[BatchBoot](https://www.usenix.org/conference/usenixsecurity26/presentation/li-zhihao) ·
+[Relaxed functional bootstrapping](https://eprint.iacr.org/2024/172)
+
+## Reproduce
+
+The archived native run used macOS ARM64 on an M1 Max, Go 1.25.2,
+pinned Lattigo 6.2.0 and tfhe-go `1aaad14d98de`. The raw receipt
+binds the exact compiled sources by 111 SHA-256 hashes and the
+executable by SHA-256. The native run compiled atop `d744081`
+with the new driver in the worktree. The fixtures are deterministic
+and the encrypted key draws use fresh entropy. The build and run
+below use the same thread and memory policy. Use a new output
+directory for another run.
+
+```sh
+mkdir -p .check/b178
+export B178_ROOT="$PWD"
+python3 tools/research_resources.py run --owner mollu-b178-native --kind experiment \
+  --cpu 2 --ram-mib 6144 --scratch-mib 256 -- \
+  env GOMAXPROCS=2 GOGC=100 GOMEMLIMIT=4000MiB bash -eu -c '
+    cd "$B178_ROOT/experiments/quantized"
+    go test -c -p=2 -o "$B178_ROOT/.check/b178/quantized.test"
+    MOLLU_B178_FIXTURE="$B178_ROOT/benchmarks/batch-154-projection-fixture.json" \
+    MOLLU_B178_B173="$B178_ROOT/benchmarks/batch-173-guarded-coordinates.json" \
+    MOLLU_B178_RECEIPT="$B178_ROOT/.check/b178/module-sign-new.json" \
+      "$B178_ROOT/.check/b178/quantized.test" -test.run "^TestBatch178ModuleSignReturn$" -test.count=1 -test.v
+  '
+python3 -B -m experiments.replay_module_sign | diff - benchmarks/batch-178-module-sign-replay.json
+python3 -B -m experiments.stories_sign_alias --verify | diff - benchmarks/batch-178-sign-alias.json
+```

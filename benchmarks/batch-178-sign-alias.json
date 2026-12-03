@@ -1,0 +1,301 @@
+{
+  "schema": "mollu/batch-178/sign-alias/v1",
+  "threshold": {
+    "gap_f40": 4947802324992,
+    "coefficient_q": 2303098641060364289,
+    "phase_multiplier": 32729,
+    "threshold_in_original_gap_units": "9/2",
+    "b154_fixture_sha256": "a32d08f998e35e368405b1afb7ae37aa8bad6ae88768c0f2c64c1db44203f47b",
+    "source_sha256": "496027af9109a6465f661679a8ac5c63af57dac24a47134e866be6f27cd6781b"
+  },
+  "contiguous_alias": [
+    {
+      "gap": -18,
+      "signed_address": -23040,
+      "lower_half_cell": 9728,
+      "base_value_required": -1
+    },
+    {
+      "gap": -2,
+      "signed_address": -6656,
+      "lower_half_cell": 9728,
+      "base_value_required": 1
+    },
+    {
+      "gap": 14,
+      "signed_address": 9728,
+      "lower_half_cell": 9728,
+      "base_value_required": 1
+    }
+  ],
+  "unscaled_small_intervals": [
+    [
+      2277,
+      2309
+    ],
+    [
+      2299,
+      2331
+    ]
+  ],
+  "unscaled_large_intervals": [
+    [
+      4571,
+      4603
+    ],
+    [
+      4613,
+      4646
+    ]
+  ],
+  "scaled_small_intervals": [
+    [
+      -37,
+      -5
+    ],
+    [
+      5,
+      38
+    ]
+  ],
+  "actual_packet_shared_mask_alias": {
+    "q": 2303098641060364289,
+    "mask_sha256": "c54cb2a5d1e4d1c76656dfe4dfd411d9c1fcc2f932f06ea521733b11d87953eb",
+    "body_sha256": "0d3a282114368655f7d160440f0c4e72063c84bb3cf6cbf44ee40967fe27f90d",
+    "lanes": [
+      {
+        "tokens": [
+          455,
+          195
+        ],
+        "lane": 10,
+        "head": 2,
+        "raw_f40": -15055035147536,
+        "coefficient": 13008,
+        "signed_address": -18641,
+        "modulus_address": 14127,
+        "lower_half_cell": 14127,
+        "base_value_required": -1,
+        "rounded_mask_error_numerator": -856897326815802951,
+        "source_error_turns": "12109516799219834214993/10129134943043898760295723565056",
+        "interval": [
+          -18645,
+          -18613
+        ]
+      },
+      {
+        "tokens": [
+          89,
+          413
+        ],
+        "lane": 12,
+        "head": 5,
+        "raw_f40": 2511757640258,
+        "coefficient": 15712,
+        "signed_address": -2257,
+        "modulus_address": 30511,
+        "lower_half_cell": 14127,
+        "base_value_required": 1,
+        "rounded_mask_error_numerator": 845193657388989369,
+        "source_error_turns": "16162657100273123361057/81033079544351190082365788520448",
+        "interval": [
+          -2285,
+          -2253
+        ]
+      }
+    ]
+  },
+  "pinned_waveform_alias": {
+    "checkpoint_sha256": "b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696",
+    "f20_operands": [
+      [
+        [
+          -302255,
+          347138,
+          3924,
+          -43276,
+          -784751,
+          1071441,
+          430333,
+          744598
+        ],
+        [
+          -59491,
+          302652,
+          -1936960,
+          813067,
+          4003343,
+          823387,
+          736191,
+          6926373
+        ],
+        [
+          986543,
+          -3324901,
+          4838538,
+          -5682929,
+          -2645645,
+          7032947,
+          -782586,
+          -13080577
+        ]
+      ],
+      [
+        [
+          -302255,
+          347138,
+          3924,
+          -43276,
+          -784751,
+          1071441,
+          430333,
+          744598
+        ],
+        [
+          -65546,
+          312063,
+          -1986108,
+          870228,
+          4068149,
+          719609,
+          762413,
+          7126752
+        ],
+        [
+          986543,
+          -3324901,
+          4838538,
+          -5682929,
+          -2645645,
+          7032947,
+          -782586,
+          -13080577
+        ]
+      ],
+      [
+        [
+          697571,
+          114453,
+          -1686946,
+          559489,
+          2785846,
+          -10733,
+          -5519650,
+          -585700
+        ],
+        [
+          -56325,
+          320340,
+          -2008420,
+          901207,
+          4065258,
+          687184,
+          760293,
+          7174057
+        ],
+        [
+          -299575,
+          125768,
+          -2088195,
+          695078,
+          4058396,
+          728737,
+          753353,
+          7173770
+        ]
+      ],
+      [
+        [
+          691847,
+          112984,
+          -1656468,
+          558657,
+          2764283,
+          -5883,
+          -5463150,
+          -573152
+        ],
+        [
+          -56325,
+          320340,
+          -2008420,
+          901207,
+          4065258,
+          687184,
+          760293,
+          7174057
+        ],
+        [
+          -272927,
+          122732,
+          -2015449,
+          618511,
+          4027937,
+          822105,
+          738378,
+          6994236
+        ]
+      ]
+    ],
+    "d2_conflict": {
+      "lut_degree": 16384,
+      "dilation": 2,
+      "witnesses": [
+        {
+          "tokens": [
+            144,
+            453
+          ],
+          "head": 2,
+          "raw_f40": 4947460383829,
+          "signed_address": 0,
+          "address": 0,
+          "lower_half_cell": 0,
+          "base_value_required": -1
+        },
+        {
+          "tokens": [
+            212,
+            453
+          ],
+          "head": 2,
+          "raw_f40": 4948328314548,
+          "signed_address": 0,
+          "address": 0,
+          "lower_half_cell": 0,
+          "base_value_required": 1
+        }
+      ]
+    },
+    "d768_conflict": {
+      "lut_degree": 512,
+      "dilation": 768,
+      "witnesses": [
+        {
+          "tokens": [
+            0,
+            103
+          ],
+          "head": 2,
+          "raw_f40": 153792282498,
+          "signed_address": -53577,
+          "address": 695,
+          "lower_half_cell": 183,
+          "base_value_required": 1
+        },
+        {
+          "tokens": [
+            0,
+            126
+          ],
+          "head": 2,
+          "raw_f40": 199638619910,
+          "signed_address": -53065,
+          "address": 183,
+          "lower_half_cell": 183,
+          "base_value_required": -1
+        }
+      ]
+    }
+  }
+}

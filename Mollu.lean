@@ -64,3 +64,4 @@ import Mollu.CharacterContraction
 import Mollu.ProjectionIngress
 import Mollu.AlignedTorus
 import Mollu.PairLayer
+import Mollu.NegacyclicLookup

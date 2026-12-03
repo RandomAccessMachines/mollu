@@ -5,6 +5,10 @@ Discovery and Verification advance from
 the exact mask and price screen. The encrypted return remains an
 open experiment.
 
+The [projected module switch](178-module-sign-return.md) is the
+later paid experiment. It uses an independent reduced-ring receiver
+and a different lookup chart.
+
 Issue one new B165-style packet with B173's head-zero witness
 pairs `(448,361)` and `(0,380)` at coefficients 0 and 432.
 The published B165 packet does not contain the two pairs together.

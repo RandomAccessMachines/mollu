@@ -611,6 +611,16 @@
       "scope": "Guarded prime-power scalar and extension trace",
       "statement": "Use a rank-64 extension over p=3583 and the complete finite public witness set. Require an ordinary scalar arithmetic polynomial with fixed coefficients, the specified divisibility and plaintext quotient, and a single signed output field and uniform gain scale.",
       "status": "Independent finite checks verify the trace and actual context-word witnesses. The mathematical degree and congruence arguments only concern these declared scalar interfaces. The encrypted extension and other protected representations are open."
+    },
+    "ALG-67": {
+      "scope": "Negacyclic signed lookup and reduced-ring phase transport",
+      "statement": "A signed half-table on canonical addresses has the stated antiperiodic read rule. The fixed chart uses nearest ideal-word addresses. The transport uses the declared residue projection, centered component remainders and realized target row phases with error.",
+      "status": "Lean proves the field-17 chart collision, the projection index and the conditional lowering identity. Go tests and a separate exact reference check concrete paths. This does not certify the native address distribution or implementation."
+    },
+    "NUM-37": {
+      "scope": "Sampled B178 projected gap and protected sign",
+      "statement": "Pin the B154 F20 projection fixture and both contrasting B173 words. Bound source and receiver weights by 32 and 229 and row error by 20 in the coefficient-domain analysis. Use the declared checkpoint and phase gates.",
+      "status": "Four fresh encrypted blocks pass. The sign chart does not extend to the finite head-2 domain. Uniform precision and joint security of the new low-degree auxiliary bases remain open."
     }
   }
 }

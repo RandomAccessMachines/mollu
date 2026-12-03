@@ -4471,6 +4471,35 @@
       "outcome": {"class": "D", "scope": "Sampled precision repair and modest serialized key saving on the same first-block contract."},
       "decision": "Retain composed CKKS for latency comparisons and the repaired shared path as a physically smaller serialized control.",
       "next": "Advance the protected alternate representation independently. Test Prune fan-out only against explicit CSE and hoisting."
+    },
+    {
+      "id": "FHE-109",
+      "title": "Degree-reduced projected phase transport and protected sign",
+      "origin": "B178 examines the two actual B173 witness phases within the B168 complete key budget.",
+      "prior_art": ["Projected ring switching", "Sharing the Mask sample extraction", "Block binary TFHE", "Negacyclic lookup tables"],
+      "novelty": "An application-specific transport and chart composition plus an exact frontier counterexample.",
+      "hypothesis": "Projected degree reduction can realize the separated signs and preserve the undilated F40 phase roster at a smaller serialized key budget.",
+      "construction": "Split source mask and secret into sixteen residue classes after a prime switch. Reuse prepared masks to contract each requested class under a reduced-ring key. Recover two protected signs with a stock blind-rotation key and three paid destination rows.",
+      "specification": "research/batches/178-module-sign-return.md",
+      "manuscript": "research/batches/178-module-sign-return.md",
+      "formal": ["Mollu/NegacyclicLookup.lean", "Mollu/LaneProjection.lean", "Mollu/SparseReturnLowering.lean"],
+      "theorems": ["Mollu.NegacyclicLookup.signed_read_add_half", "Mollu.NegacyclicLookup.b178_literal_sign_obstruction",
+        "Mollu.LaneProjection.unique_grade_index", "Mollu.SparseReturnLowering.lower_integer_phase"],
+      "assumptions": ["ALG-67", "NUM-37", "ALG-03"],
+      "expected_correctness": "All 1,024 sampled projected gap phases and both protected signs per draw pass their respective checks.",
+      "complexity": "Diagnostic median 28.432 ms for two signs. Serial repetition of the measured PBS alone exceeds the complete CKKS budget 7.45×.",
+      "memory": "Measured serialized bank 49,006,576 bytes for the projected phases and two signs.",
+      "weaknesses": ["Exact same-head antipodal alias for literal sign over the full finite domain.", "The reduced-ring receiver and separate destination expose new auxiliary bases. Joint security and workload-equivalent gain, value release and runtime are open."],
+      "counterexamples": ["benchmarks/batch-178-sign-alias.json"],
+      "implementation": ["experiments/quantized/stories_module_sign_return_test.go", "experiments/replay_module_sign.py",
+        "experiments/stories_sign_alias.py"],
+      "benchmarks": ["benchmarks/batch-178-module-sign-raw.json", "benchmarks/batch-178-module-sign-replay.json"],
+      "review": "research/reviews/batch-178-independent.md",
+      "status": {"phase_transport": "Sampled pass", "two_witness_sign": "Sampled pass", "fixed_chart_extension": "Refuted",
+        "latency": "Diagnostic and modeled serial budget miss", "security": "Open"},
+      "outcome": {"class": "D", "scope": "Paid projected module transport and two protected signs with a restricted exact alias obstruction."},
+      "decision": "Preserve projected transport. Reject direct chart extension and repetition as an application contender.",
+      "next": "Screen a genuinely batched nonlinear operation with the paid value return at the same end boundary."
     }
   ],
   "batches": [
@@ -4650,6 +4679,7 @@
     "174",
     "175",
     "176",
-    "177"
+    "177",
+    "178"
   ]
 }

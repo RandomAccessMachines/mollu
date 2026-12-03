@@ -344,6 +344,8 @@ python3 -m experiments.replay_pair_layer | diff - benchmarks/batch-174-paired-fi
 python3 -m experiments.replay_rms_retag_screen | diff - benchmarks/batch-175-rms-retag-replay.json
 python3 -m experiments.replay_dot_rounding | diff - benchmarks/batch-176-dot-rounding-replay.json
 python3 -m experiments.replay_delayed_pair_layer | diff - benchmarks/batch-177-delayed-first-layer-replay.json
+python3 -m experiments.replay_module_sign | diff - benchmarks/batch-178-module-sign-replay.json
+python3 -m experiments.stories_sign_alias --verify | diff - benchmarks/batch-178-sign-alias.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

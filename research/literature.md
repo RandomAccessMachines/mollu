@@ -4,6 +4,18 @@ Reviewed through 2026-12-03. These are primary papers or public implementation s
 
 ## Construction and compatibility surveys
 
+The B178 residue projection uses a module decomposition before the
+standard rounded switch. Its two sign calls use binary-block PBS and
+one known negacyclic half-table rule. The fixed chart admits an exact
+same-head antipodal conflict and its serial scaling misses the full
+attention budget. BatchBoot supplies a packed throughput reference
+for independent low-precision messages. An encrypted gain would need
+a comparable accuracy and key contract through the next consumer.
+[Sample extraction](https://opencryptology.org/2025/2112/versions/20260428T172000Z.pdf#page=41) ·
+[Block binary TFHE](https://eprint.iacr.org/2023/958) ·
+[BatchBoot](https://www.usenix.org/conference/usenixsecurity26/presentation/li-zhihao) ·
+[B178](batches/178-module-sign-return.md)
+
 The shared P47 schedule applies the Paterson–Stockmeyer decomposition
 and lazy CKKS block evaluation to an earlier encrypted value product.
 Its scale-tuned explicit power roster is a workload-specific native

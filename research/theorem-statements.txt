@@ -99,6 +99,16 @@ Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [C
       restore (Mollu.BranchProjection.project u p) (label p) =
         Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
   Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
+Mollu.CategoricalRounding.compensated_phase_error.{u_1} {B : Type u_1} (blocks : Finset B) (body roundedBody : ℝ)
+  (original chosen mean : B → ℝ) :
+  roundedBody + ∑ i ∈ blocks, chosen i - (body + ∑ i ∈ blocks, original i) =
+    roundedBody - (body - ∑ i ∈ blocks, mean i) + ∑ i ∈ blocks, (chosen i - original i - mean i)
+Mollu.CategoricalRounding.normalize_zero_choice.{u_1} {B : Type u_1} (blocks : Finset B) (body : ℝ)
+  (chosen zero : B → ℝ) :
+  body + ∑ i ∈ blocks, zero i + ∑ i ∈ blocks, (chosen i - zero i) = body + ∑ i ∈ blocks, chosen i
+Mollu.CategoricalRounding.variance_numerator_flip (sum squares error step : ℤ) :
+  5 * (squares + (error + step) ^ 2 - error ^ 2) - (sum + step) ^ 2 - (5 * squares - sum ^ 2) =
+    step * (2 * (5 * error - sum) + 4 * step)
 Mollu.CertifiedPrecision.abs_sin_sub_self_le (x : ℝ) : |Real.sin x - x| ≤ |x| ^ 3 / 6
 Mollu.CertifiedPrecision.certified_fits_implies_real_bound {U : ℕ} (hU : 0 < U) (req : Mollu.Precision.Request)
   (cm : Mollu.CertifiedPrecision.CertifiedMode U) (hfits : Mollu.Precision.Fits req cm.mode)

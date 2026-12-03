@@ -72,10 +72,13 @@ precision on actual ciphertexts. Four direct small-ring rotations
 with cubic coefficients passed the sampled feature checks and
 used **75% fewer raw key bytes** and about **10% less diagnostic
 CPU** than the single interleaved rotation at the same gadget
-depth. A fresh two-digit test passed all sampled features and
-missed its fixed address window once. A compatible return to
-CKKS and a measured end-to-end advantage remain open.
-[Batches 094–100 decisions](research/decisions/batches-094-100.md) · [Continuation](research/continuation.md)
+depth. Follow-up adaptive rounding lowered address RMS by
+**14.8%** versus fixed mean compensation on four held-out key
+draws. A raised three-digit lookup meets every sampled numeric
+gate. Its actual carries defeat the priced scalar CKKS return
+at the available depth. Matched security and a cheaper
+end-to-end alternative remain open.
+[Batches 101–106 decisions](research/decisions/batches-101-106.md) · [Continuation](research/continuation.md)
 
 ### Batches 014–023
 

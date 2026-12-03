@@ -225,6 +225,18 @@ python3 -m experiments.stories_cubic_joint_noise \
   --verify benchmarks/batch-099-cubic-joint-noise.json
 python3 -m experiments.stories_cubic_fresh_masks \
   --verify benchmarks/batch-100-cubic-fresh-masks.json
+python3 -m experiments.stories_categorical_rounding \
+  --verify benchmarks/batch-101-categorical-rounding.json
+python3 -m experiments.stories_categorical_cubic replay \
+  | diff - benchmarks/batch-102-categorical-cubic-replay.json
+python3 -m experiments.stories_paid_return_screen \
+  --verify benchmarks/batch-103-paid-return-screen.json
+python3 -m experiments.stories_cubic_security_screen \
+  --verify benchmarks/batch-104-cubic-security-screen.json
+python3 -m experiments.stories_odd_gap_gate \
+  --verify benchmarks/batch-105-packed-odd-gap-replay.json
+python3 -m experiments.stories_raised_cubic \
+  | diff - benchmarks/batch-106-raised-cubic-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

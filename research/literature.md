@@ -509,3 +509,26 @@ threshold choice with plain mean compensation under the same
 key. Separate sorted bootstrapping work chooses rounding modes
 to improve divisibility and prune some external products.
 [Mean compensation and late rounding](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Sorted bootstrapping](https://eprint.iacr.org/2025/2214)
+
+## Batches 101–106 categorical thresholds, security, and return
+
+The implemented public cut chooses integer lifts by minimizing
+conditional centered error for each realized set of categorical
+mask coordinates. The circular least-squares problem supplies
+the underlying geometry. The specific TFHE operation keeps
+the stock categorical key and adds the known expectation
+compensation after each public cut. The held-out comparison
+reports phase errors and exact lane budgets with one common
+bank per draw.
+[Intrinsic circular means](https://doi.org/10.1007/s10463-013-0444-7) · [Categorical TFHE](https://eprint.iacr.org/2023/958) · [Mean compensation](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Exact cut](batches/101-categorical-rounding.md)
+
+Published error-width guidelines describe different distributions
+from the measured bank's combined categorical prefix and binary
+tail. The independent ordinary-LWE screen separates those laws
+and the joint exposure. CHIMERA, PEGASUS and pinned OpenFHE use a
+separately paid encrypted phase and modular recovery for a real
+return. These experiments price that geometry against the model
+and expose a restricted degree obstruction on actual sampled
+carries. The tuned CKKS control realizes its previously modeled
+power schedule on genuine encrypted inputs.
+[HE Security Guidelines](https://cic.iacr.org/p/1/4/26/pdf) · [CHIMERA](https://eprint.iacr.org/2018/758) · [PEGASUS](https://eprint.iacr.org/2020/1606) · [Decisions](decisions/batches-101-106.md)

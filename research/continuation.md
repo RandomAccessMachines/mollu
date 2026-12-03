@@ -1,42 +1,39 @@
-# Resume Mollu after Batch 100
+# Resume Mollu after Batch 106
 
-The degree-1,024 direct two-digit bank has a working finite
-precision path with four signed cubic coefficient lookups and
-51.25 MiB of raw key material. The joint full-pair sensitivity
-correctly couples active gap powers to actual output weights.
-Both fresh key draws meet the sampled feature and joint lane
-budgets, and the second exceeds the frozen ten-step address
-condition. This common address miss also occurs at three digits.
-The three-digit bank remains the tighter diagnostic control.
-[Local comparison](batches/097-interleaved-cubic-lookup.md) · [Joint sensitivity](batches/099-cubic-joint-noise.md) · [Fresh-mask decision](batches/100-cubic-fresh-masks.md)
+The exact categorical cut is the current rounding candidate.
+Against fixed mean compensation it reduces observed address RMS
+by 14.8% across the four held-out key draws. It keeps all 376
+packets within ten steps on the small bank, with one fixed output
+lane cap exceedance. At the raised degree-2,048 profile the
+three-digit bank passes every address, output-lane and sampled
+feature check. It uses 118.125 MiB and about 55 ms diagnostic
+CPU per head. Two digits fail output-lane precision. Security of
+the actual related-key transcript remains unresolved.
+[Categorical rounding](batches/101-categorical-rounding.md) · [Held-out gate](batches/102-categorical-cubic-holdout.md) · [Raised profile](batches/106-raised-cubic-parameters.md)
 
-**Next experiment.** Reduce the actual selected-address error
-on the frozen two-digit cubic profile. Use the backend's independent
-blocks with five equally likely choices, including zero. For each
-block let `x_i` be the four mask coordinates in units of the
-coarse modulus step, with `x_0=0`. Compare nearest rounding with
-body mean compensation against choosing each block's public
-threshold to minimize the spread of the five remainders
-`e_i=k_i−x_i`. With `μ_b=mean_i(e_i)`, emit mask exponents
-`k_i−k_0` and the body exponent
-`round(x_body−Σ_b μ_b)+Σ_b k_0`. The same pins and bootstrap bank
-then add centered per-block remainders to one final body
-rounding. Test exact word semantics, conditional variance and
-fresh paired address errors before reusing the returned
-coefficient gate. Compare against known mean compensation and
-charge the actual rounding cost.
-[Mean compensation and late rounding](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Pinned categorical sampler](https://github.com/sp301415/tfhe-go/blob/1aaad14d98de/math/csprng/binary_sampler.go)
+The Q20 packed affine return needs a new rotation whose raw size
+already exceeds the earlier bridge allowance, or a long chain of
+composed rotations. After the paid linear rescale it supplies at
+most degree 32 in the frozen real scalar model. Actual raised-bank
+samples require at least degree 37 and 33 even for separate
+lane-three decoders in the two draws. More nominal tuning of
+that scalar depth cannot remove the witnessed sign changes.
+[Priced return](batches/103-paid-return-screen.md) · [Raised-bank witness](reviews/batch-106-independent.md)
 
-If the address and noise gate qualify, build one paid packed
-partial-decryption and periodic return at compatible level-14
-phase. The model budget for both bridges is 179.75 MiB at two
-digits and 154.125 MiB at three, assuming the three gap-fold
-identities and charged gap powers close their consumers. A uniform
-scalar-only carry decoder at the older six-layer depth is already
-excluded on arbitrary masks. The current stronger packed
-comparator is stock odd degree 47. Qualify its actual scale
-trajectory at T32 before measuring a complete workload.
-[Return obstruction](batches/096-torus-carry-return.md) · [Stronger comparator](batches/095-factored-gap-control.md)
+**Next experiment.** Test a modular-integer attention successor
+for the same hidden token pairs. Use the passing lane encodings
+as residues modulo their native dyadic symbol moduli and count
+the actual signed-word range of the cubic, value product and
+output contraction on the full finite model. Calibrate the
+smallest gap and value quantizations under the same feature
+threshold, then charge any widening, rounding and CRT lanes.
+The resulting comparison should use actual encrypted modular
+packing or key-switching costs. A word count or a clear
+modular calculation cannot establish an FHE speedup. The
+tuned direct odd CKKS gate already passes at Q13 and costs
+2.345 seconds of diagnostic CPU per gate. Match its remaining
+encrypted value and output mapping if the alternative advances.
+[Cubic lane encoding](batches/097-interleaved-cubic-lookup.md) · [Known packing primitive](https://eprint.iacr.org/2023/1244) · [Measured CKKS control](batches/105-packed-odd-gap-gate.md)
 
 The 18-prime CKKS circuit restores both affine joins in the
 complete position-zero Stories260K first layer. Before real

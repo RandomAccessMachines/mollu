@@ -357,6 +357,16 @@
       "statement": "Use arbitrary centered torus body and mask words, plus-sign LWE phase, and a fixed binary source secret with at least 64 active coordinates. The scalar-only decoder is a real polynomial, with strict pointwise normalized error below one quarter on the entire witness roster. Each ciphertext multiplication layer consumes one level of the declared chain.",
       "status": "Exact witnesses and independent review reject the centered shortcut and require degree at least 65 where the six-layer model supplies at most 64. A proportional switch has a different scale. Distributional or structured returns, a new chain and encrypted side information are outside the obstruction."
     },
+    "ALG-48": {
+      "scope": "Public common-threshold rounding for a categorical secret block",
+      "statement": "Each block selects one of the mask coordinates or zero. The choices are independent and uniform for the conditional variance model on a fixed public mask. The output compensates the summed expected mask contribution before rounding the body, using the plus-sign phase.",
+      "status": "The common-cut argument and exact lift oracle support minimum centered mask variance. Lean fixes the score increment, zero-state normalization and compensated phase identities. The held-out encrypted timing and address comparisons are diagnostic. The deterministic phase tail and joint security remain separate."
+    },
+    "SEC-09": {
+      "scope": "Security screening for the direct cubic torus bank",
+      "statement": "The short LWE secret uses independently sampled zero-or-one blocks and is the prefix of the extracted GLWE secret. The blind-rotation bank publishes binary64 Fourier rows carrying related-secret gadget payloads. The recorded attack-cost queries use independent uniform-binary proxies with stated rounded error widths and sample counts.",
+      "status": "The degree-1024 bank misses the published noise-width reference and returns a weak known-row proxy under idealized assumptions. The raised degree-2048 geometry approaches some reference rows. The actual short-to-long joint law, rounding exposure, bridges, and security equivalence are unsupported."
+    },
     "NUM-12": {
       "scope": "Sampled physical-slot output error attribution in the first-layer FFN",
       "statement": "The frozen checkpoint and fits define the clear FFN. Public masks repeat at the 256-slot period, and native rotations act on the complete physical CKKS orbit. Attributed differences use binary64 exact-operation models on decoded stage values. The ideal real-handoff counterfactual preserves later observed residuals.",
@@ -380,7 +390,12 @@
     "NUM-16": {
       "scope": "Direct cubic torus lookup and conditional local coefficient error",
       "statement": "Use the pinned two-token gaps and projection, radius 19, and signed quarter-width bins. Rounding all input words to the coarse modulus preserves the declared stride. Approximation bounds rely on a selected center within the stated distance, local compensated coefficient rounding and the archived sufficient gap and sensitivity bounds.",
-      "status": "Batch 097 finds a sampled old-window miss but the sampled output gate passes. Batch 098 extends the conditional clear bound. Batch 099 preserves the joint relationship between gap and weight, and the two-digit fresh cohort meets its finite feature and residual budgets. One fresh input exceeds the distinct ten-step address gate. A statistical address tail, compatible paid return and matched security remain open."
+      "status": "Batch 099 preserves the joint relation between gap and weight. Batch 102's adaptive batch enters all held-out address windows and exceeds one fixed lane cap. Batch 106's raised three-digit profile meets all held-out gates in two draws. A statistical tail, compatible paid return and matched security remain open."
+    },
+    "NUM-17": {
+      "scope": "Real-slot cubic return with a paid linear phase stage",
+      "statement": "The return target is 32 real values in ordinary degree-32768 CKKS at Q14 and scale 2^34. The modeled partial decryption consumes one level from Q20. A phase-only polynomial on the resulting real scalar consumes at least one level per multiplicative layer and must preserve its signed torus representative to the declared tolerance.",
+      "status": "The exact slot replay prices both supported linear schedules. Actual held-out carry witnesses contradict a local degree-32 phase-only repair on its stated scalar inputs. Other real encodings, auxiliary encrypted information and security-matched alternatives remain open."
     }
   }
 }

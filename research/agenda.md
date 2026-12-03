@@ -11,16 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test whether exact public modulus-switch rounding can reduce
-address jitter under the backend's categorical block-binary key.
-Compare native component rounding, known body mean compensation
-and per-mask block threshold selection on identical real masked
-packets. Retain the two-digit small bank and first test its existing
-ten-step condition on fresh inputs. This addresses the only failed
-condition in Batch 100. Before any whole-layer performance
-claim, charge both bridges, the protected return scale, gap
-powers and the ordinary successor.
-[Fresh-mask decision](batches/100-cubic-fresh-masks.md) · [Mean compensation](https://doi.org/10.46586/tches.v2026.i1.82-104) · [Continuation](continuation.md)
+Test an exact modular-integer successor for the same two-token
+attention output. The raised three-digit lookup qualifies on
+sampled ciphertexts. Its realized carries already defeat the
+real scalar degree available at Q14. Measure the range and error
+of a modular cubic and value contraction before choosing integer
+packing keys and any widening. Charge both conversions, the
+desired output layout, and any exact rounding or CRT lifts.
+Compare against the measured tuned CKKS gate and the same
+encrypted value and output contraction.
+[Raised cubic](batches/106-raised-cubic-parameters.md) · [Paid return obstruction](batches/103-paid-return-screen.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

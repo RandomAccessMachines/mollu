@@ -1,0 +1,70 @@
+{
+  "schema": "mollu/batch-234/weighted-block-donor-replay/v1",
+  "raw_sha256": "68fe8cb12065cdfe50205636a49cd7809c06a3fcc07406361d9d489b7e0f0c90",
+  "source_revision": "f986787374a7a29b403e93c1e82a5e5283729610",
+  "binary_sha256": "3a19465f54e08465d5ec452364784057d2804c677a834bae9b09cb800ebdbe03",
+  "address": 5762,
+  "same_value_output_equality": true,
+  "ordered_donors": {
+    "sequential": {
+      "peak_carrier_error": 541628884333,
+      "selected_chart_error": -196998180001121,
+      "guarded": true,
+      "modeled_limb_transforms": 263808,
+      "gadget_contractions": 21984,
+      "diagnostic_allocated_bytes": 26841048
+    },
+    "fused": {
+      "peak_carrier_error": 705082800050,
+      "selected_chart_error": -141141912461981,
+      "guarded": true,
+      "modeled_limb_transforms": 87936,
+      "gadget_contractions": 21984,
+      "diagnostic_allocated_bytes": 20344192
+    }
+  },
+  "ordered_arms": {
+    "sequential": {
+      "raw_chart_error": -196998180001121,
+      "full_v": 123,
+      "true_carry": 2,
+      "retained_carry_argument_at_zero": 26057,
+      "selected_quotient": -88,
+      "projected_gain_argument_at_zero": -36563,
+      "after_relin_maximum": 642698685,
+      "before_relin_maximum": 642698685,
+      "after_relin_first_residue": 58,
+      "active_and_padded_zero_wrap_each_stage": [
+        64,
+        448
+      ]
+    },
+    "fused": {
+      "raw_chart_error": -141141912461981,
+      "full_v": -192,
+      "true_carry": -3,
+      "retained_carry_argument_at_zero": -3091,
+      "selected_quotient": -83,
+      "projected_gain_argument_at_zero": -51617,
+      "after_relin_maximum": 338437080,
+      "before_relin_maximum": 338436308,
+      "after_relin_first_residue": 58,
+      "active_and_padded_zero_wrap_each_stage": [
+        64,
+        448
+      ]
+    },
+    "prepared_reference": {
+      "after_relin_maximum": 29461257,
+      "before_relin_maximum": 29461257,
+      "after_relin_first_residue": 58,
+      "active_and_padded_zero_wrap_each_stage": [
+        64,
+        448
+      ]
+    }
+  },
+  "paired_carrier_error_difference_peak": 861427797196,
+  "complete_eval_key_wire_bytes": 71738256,
+  "timing_eligible": false
+}

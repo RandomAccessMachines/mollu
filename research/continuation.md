@@ -1,37 +1,51 @@
-# Resume Mollu after Batch 087
+# Resume Mollu after Batch 093
 
-The boosted one-P antiderivative ladder now qualifies the complete
-position-zero first layer. Both arms passed all sixteen requests.
-The boosted profile cuts median weighted antiderivative RMS to
-about 0.249 of the control in each draw. Final physical peak error
-falls from `4.904e-4` to `2.399e-4`. Key and wire geometry stay
-constant and exposed QP grows by 10.000033 bits. This provides the
-next numerical control for whole-layer timing and capping.
-[Qualified ladder](batches/087-antiderivative-scale-ladder.md)
+The 18-prime CKKS circuit restores both affine joins in the
+complete position-zero Stories260K first layer. Before real
+projection it still misses the FFN precision gate for token 128.
+Real projection of the two intended-real FFN operands fixes both
+sampled witnesses without another level. Both arms then pass all
+sixteen qualification requests. The diagnostic CPU comparison
+favored the shorter profile in twelve of twelve pairs over four
+key draws. The paired median CPU ratio was 0.888886. Serialized
+keys fell from 2,301,707,262 to 2,062,624,254 bytes and ciphertext
+round-trip traffic from 11,010,988 to 9,962,380 bytes. The process
+peak covers both arms. No cooperative reservation was held.
+Uniform precision and security equivalence remain open.
+[Failure and repair](decisions/batches-088-093.md) · [Raw timing](../benchmarks/batch-092-projected-commuted-timing.json)
 
-**Next, qualify the repaired commuted layer against that control.**
-The first commuted profile used two fewer Q levels but evaluated its
-public affine branches at scale `2^28` and failed all sixteen
-requests. In the shorter 18-prime chain retain the square primes at
-Q17 and Q11 and the qualified B087 Q1 through Q5. Replace Q12 by
-`1099876728833` and Q6 by `274927845377`. These are distinct
-NTT-compatible primes at degree 32768 near 64 and 16 times their
-earlier values. Use Q13 and Q7 as the two affine plaintext scales
-so both branches rescale to S = `2^34`. Target the inverse roots at
-Q12 and 4·Q6 so the joined residual and FFN gate reach S and 4S,
-respectively. Rebuild the W2 scale from the resulting hidden
-scale. Decode the separate affine and product outputs before
-residual addition and keep all full physical accuracy gates fixed.
+**Next experiment.** Run the Batch 089 shared multi-value table
+under fresh masks at degree 8192, retaining the accumulator in its
+full ring representation. Use the pinned table and the signed
+negacyclic address convention. Test the extremes, both sides of
+used bin boundaries, and held-out addresses. Measure the
+same-accumulator contribution to the two decoded table outputs
+under the stated joint error bound and report lookup input-index
+errors separately. If the accumulator or extraction already
+exhausts the finite feature margin, close that profile before
+implementing a return. Otherwise test a level-14 CKKS return and
+charge both directions, scales, key material, repacking and the
+retained-gap product against the packed CKKS control. Budget at
+most 160 MiB of additional raw bridge material under the current
+one-P cap model. Prove compatibility before applying that budget
+to actual keys. For the full negacyclic secret action, Batch 093
+rules out a smaller unkeyed linear torus-word mask even with
+uniform circular error strictly below a quarter turn. Keyed
+conversion and stochastic contracts have separate scope.
+[Finite table, work and bridge budget](batches/089-two-token-logit-lookup.md) · [Independent error analysis](reviews/batch-089-independent.md) · [Mask obstruction](batches/093-multi-value-mask-compression.md)
 
-The structural predictions are 701.413723 bits of one-P QP,
-2,028,019,902 serialized key bytes and 9,962,380 native wire bytes.
-This would save about 58 modulus bits, 11.89% key bytes and 9.52%
-wire against the qualified longer control. The earlier B083
-deployment realized that byte geometry at different primes and
-failed precision. The redesigned profile still needs encrypted
-qualification and timing. Joint security and uniform decoded
-precision require separate evidence.
-[Earlier commuted failure](batches/083-commuting-rms-affine.md) · [Batches 082–086 decisions](decisions/batches-082-086.md)
+The exact B089 moment witness excludes a common polynomial of
+degree at most 16 on the audited two-token attention outputs.
+Lean checks the conditional separating inequality. The independent
+finite replay establishes its premises for the archived witness.
+Per-head coefficients and presentation in ciphertexts have
+separate requirements. Batch 091 found a degree-nine deferred
+normalization fit on the same token domain. Its unchanged cached
+key comes at depth six, so the delayed score path costs an extra
+level against the matched native score path. Reopen that branch
+only with a compatible depth-four cache whose issuance cost is
+included.
+[Frozen Lean statement](batches/089-moment-certificate.md) · [Deferred-cache result](batches/091-deferred-cache-normalization.md)
 
 Two alternatives to the CKKS layer are closed in their tested form.
 Keyless projection of the selected coefficient table row forces

@@ -1,0 +1,220 @@
+{
+  "schema": "mollu/batch-093/mvb-mask-rank/v1",
+  "b089_receipt_sha256": "ee141d28af6e5ed90ccf189c2a3fdeb7988f32cfaa1b3eb0babe30bda4068ece",
+  "source_sha256": {
+    "stories_mvb_mask_rank.py": "2b968f4460fe156c3cc3443a4bd3cc555e12a431ecedf5f0adf2a2e5db6dea98",
+    "stories_two_token_lut.py": "75d50359be8278f8e446691367fb3f762980a41909c66e4da21c11993c2a9c2a",
+    "stories_terminal_table.py": "cb69f7232a436d42386e50c24341ab3214fffd9887a585c383aa913c664afdf1"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "numpy": "2.3.5",
+    "worker_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "toy": [
+    {
+      "degree": 8,
+      "binary": {
+        "rank_per_mask": [
+          7,
+          6
+        ],
+        "valuations_at_one": [
+          1,
+          2
+        ],
+        "joint_rank": 7
+      },
+      "odd": {
+        "rank_per_mask": [
+          8,
+          8
+        ],
+        "joint_rank": 8
+      },
+      "mask_exponent": 3,
+      "secret_exponent": 5,
+      "zero_mask_correction": [
+        0,
+        0
+      ],
+      "witnesses": {
+        "torus": {
+          "modulus": "18446744073709551616",
+          "mask_word": "9223372036854775808",
+          "naive_projection": [
+            0,
+            0
+          ],
+          "required_correction": [
+            "9223372036854775808",
+            "0"
+          ]
+        },
+        "odd": {
+          "modulus": "65537",
+          "mask_word": "1",
+          "naive_projection": [
+            0,
+            0
+          ],
+          "required_correction": [
+            "65536",
+            "0"
+          ]
+        }
+      },
+      "two_in_principal_ideal": [
+        {
+          "degree": 8,
+          "valuation_at_one": 1,
+          "congruence": "D*E=2 mod 2^64, X^N+1",
+          "witness_sha256_u64le": "4bceb969a21579c6bc5a0fcbb54aa78d88778821db0846e1b49a71df6ed1f0f0"
+        },
+        {
+          "degree": 8,
+          "valuation_at_one": 2,
+          "congruence": "D*E=2 mod 2^64, X^N+1",
+          "witness_sha256_u64le": "8c96d91a35f6c2ff6e17577a48d15d9c1bbc111c5d87f9952753bd1ba335e901"
+        }
+      ]
+    },
+    {
+      "degree": 32,
+      "binary": {
+        "rank_per_mask": [
+          31,
+          30
+        ],
+        "valuations_at_one": [
+          1,
+          2
+        ],
+        "joint_rank": 31
+      },
+      "odd": {
+        "rank_per_mask": [
+          32,
+          32
+        ],
+        "joint_rank": 32
+      },
+      "mask_exponent": 3,
+      "secret_exponent": 29,
+      "zero_mask_correction": [
+        0,
+        0
+      ],
+      "witnesses": {
+        "torus": {
+          "modulus": "18446744073709551616",
+          "mask_word": "9223372036854775808",
+          "naive_projection": [
+            0,
+            0
+          ],
+          "required_correction": [
+            "9223372036854775808",
+            "0"
+          ]
+        },
+        "odd": {
+          "modulus": "65537",
+          "mask_word": "1",
+          "naive_projection": [
+            0,
+            0
+          ],
+          "required_correction": [
+            "65536",
+            "0"
+          ]
+        }
+      },
+      "two_in_principal_ideal": [
+        {
+          "degree": 32,
+          "valuation_at_one": 1,
+          "congruence": "D*E=2 mod 2^64, X^N+1",
+          "witness_sha256_u64le": "6ba64591dc5d5fa6ab9e575602829ad02f0fe517616bda69e4fe87b55b9d9836"
+        },
+        {
+          "degree": 32,
+          "valuation_at_one": 2,
+          "congruence": "D*E=2 mod 2^64, X^N+1",
+          "witness_sha256_u64le": "1c9be8147b501560dd9a922bcdfdc4a72417a1264082b8e307c882ac1a8ff19f"
+        }
+      ]
+    }
+  ],
+  "actual": {
+    "degree": 8192,
+    "folded_cells": 512,
+    "bin_width": 16,
+    "b089_table_sha256": "c1012e5d0d7d5add5e1b657f3b40d3b702210fcc5eef2ee1166f1590fbed6e77",
+    "exact_unique_rounding_bins_checked": 611,
+    "difference_l1": [
+      65536,
+      32758
+    ],
+    "difference_l2_squared": [
+      29435124,
+      8943662
+    ],
+    "signed_difference_sha256_i64le": [
+      "0563dfcc56cf7640921d6f59d095f132a25e06fea80bae82c355afa36012c6d9",
+      "aa0ce281ef7499a9d38fa230161d8a12ac5b5b4461cddab38f2fc349827c9f8b"
+    ],
+    "binary": {
+      "rank_per_mask": [
+        8128,
+        8096
+      ],
+      "valuations_at_one": [
+        64,
+        96
+      ],
+      "joint_rank": 8128
+    },
+    "odd_field_sensitivity": {
+      "prime": 140737488486401,
+      "primitive_2n_root": 354147765949,
+      "unique_cell_roots_checked": 512,
+      "common_zeros_at_cell_roots": 0,
+      "zeros_per_mask_at_cell_roots": [
+        0,
+        0
+      ],
+      "rank_per_mask": [
+        8192,
+        8192
+      ],
+      "joint_rank": 8192
+    },
+    "high_bit_word_lower_bound": 8128,
+    "compact_certificate_embedding_exponent": 16,
+    "compact_two_in_principal_ideal": [
+      {
+        "degree": 512,
+        "valuation_at_one": 4,
+        "congruence": "D*E=2 mod 2^64, X^N+1",
+        "witness_sha256_u64le": "1da5c444cb897ab506e20f8337d063f1e956a773806275078eb88d3bcb9bfc1f"
+      },
+      {
+        "degree": 512,
+        "valuation_at_one": 6,
+        "congruence": "D*E=2 mod 2^64, X^N+1",
+        "witness_sha256_u64le": "055bf4c4f74092244c03fc12fb8a8bef479d4e3670c1afb11d3447259053f029"
+      }
+    ],
+    "exact_torus_word_lower_bound": 8192,
+    "original_mask_bytes": 65536,
+    "maximum_saved_mask_bytes_using_high_bit_test_alone": 512,
+    "maximum_saved_mask_bytes_using_primitive_kernel": 0
+  }
+}

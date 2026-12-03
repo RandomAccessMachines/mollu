@@ -1,0 +1,102 @@
+{
+  "schema": "mollu/batch-088/restored-commuted-layer-replay/v1",
+  "qualification_sha256": "92cd4f2b35e7472a4a47097c9c9a5050241ea9f4be7c83041a25cad5fbaa4b91",
+  "qualification_passed": false,
+  "key_draws": 2,
+  "plaintext_pairs": 16,
+  "encrypted_inputs": 32,
+  "qualification": {
+    "sequential": {
+      "samples": 16,
+      "sampled_passes": 16,
+      "aggregate_original_relative": 0.005740161211287548,
+      "worst_original_relative": 0.03940595756573988,
+      "stage_maxima": {
+        "attention_energy_coordinate": 1.8385248921348843e-05,
+        "attention_normalized": 1.7117825919255085e-05,
+        "attention_residual": 4.418611375145215e-06,
+        "ffn_energy_coordinate": 1.8960646823077207e-05,
+        "ffn_normalized": 1.5903556481358122e-05,
+        "gate": 3.7826157834364483e-06,
+        "ffn": 0.00020201963406468507,
+        "ffn_residual": 0.00020206478620330998
+      }
+    },
+    "commuted": {
+      "samples": 16,
+      "sampled_passes": 14,
+      "aggregate_original_relative": 0.005740668138232053,
+      "worst_original_relative": 0.03941036655581204,
+      "stage_maxima": {
+        "attention_energy_coordinate": 2.0867511994245474e-05,
+        "attention_inverse_root": 2.3112072319504824e-05,
+        "attention_affine": 3.1285319131075544e-06,
+        "attention_product": 1.0804811255046874e-05,
+        "attention_residual": 1.0828203584715899e-05,
+        "ffn_energy_coordinate": 2.1649887419750574e-05,
+        "ffn_inverse_root": 2.254360320610037e-05,
+        "ffn_affine": 3.3726447901534317e-06,
+        "gate": 9.45106072099448e-06,
+        "ffn": 0.0005378071462673875,
+        "ffn_residual": 0.0005380276849162596
+      }
+    }
+  },
+  "local_join_maxima": {
+    "attention": {
+      "maximum": 3.9776663419554504e-06,
+      "rms": 4.534547152564406e-07
+    },
+    "ffn": {
+      "maximum": 7.548070480809026e-07,
+      "rms": 1.136204204606675e-07
+    }
+  },
+  "qualification_violations": [
+    {
+      "draw": 0,
+      "arm": "commuted",
+      "token": 128,
+      "gates": [
+        "ffn",
+        "ffn_residual"
+      ]
+    },
+    {
+      "draw": 1,
+      "arm": "commuted",
+      "token": 128,
+      "gates": [
+        "ffn",
+        "ffn_residual"
+      ]
+    }
+  ],
+  "deployments": {
+    "sequential": {
+      "serialized_key_bytes": 2301707262,
+      "coefficient_key_bytes": 2301624320,
+      "prepared_coefficient_bytes": 436207616,
+      "rns_rows": 250,
+      "request_bytes": 10486382,
+      "roundtrip_bytes": 11010988,
+      "modeled_hidden_log_scale": 37.035619772,
+      "exact_qp_product": "4036902897363194012630937866676599306639264508450633456354709392982329677124588972850617472688690463205017273102904819933578242403137058346154218475270714752463802325470177364584204298900047210956723896613051212465337002813751297",
+      "exposed_qp_log2": 759.412854519
+    },
+    "commuted": {
+      "serialized_key_bytes": 2028019902,
+      "coefficient_key_bytes": 2027945984,
+      "prepared_coefficient_bytes": 452984832,
+      "rns_rows": 236,
+      "request_bytes": 9437774,
+      "roundtrip_bytes": 9962380,
+      "modeled_hidden_log_scale": 37.035619772,
+      "exact_qp_product": "14014249638654981515961576207048343062976025190109130004895851129148381287248907795127119984160282515821017856321229444739003526139568527470735357400278468142843781397974713811511213637944186425665511072438878209",
+      "exposed_qp_log2": 701.413722522
+    }
+  },
+  "key_ratio": 0.8810937583078278,
+  "total_wire_ratio": 0.9047671289806146,
+  "timing_eligible": false
+}

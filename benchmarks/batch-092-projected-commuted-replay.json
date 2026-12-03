@@ -1,0 +1,577 @@
+{
+  "schema": "mollu/batch-092/projected-commuted-replay/v1",
+  "qualification_sha256": "c5f77f362cacc770f1fcd17b308ae532d3009c58af9a54f331ab581cebbeaf8e",
+  "qualification_passed": true,
+  "qualification_violations": [],
+  "qualification_draws": 2,
+  "plaintext_pairs": 16,
+  "encrypted_inputs": 32,
+  "qualification": {
+    "sequential": {
+      "samples": 16,
+      "passes": 16,
+      "aggregate_original_relative": 0.005740204942555333,
+      "worst_original_relative": 0.03940683179642745,
+      "stage_maxima": {
+        "attention_energy_coordinate": 1.8968891561916056e-05,
+        "attention_normalized": 1.801036016388991e-05,
+        "attention_residual": 3.2063687068913867e-06,
+        "ffn_energy_coordinate": 1.929834172951406e-05,
+        "ffn_normalized": 1.4314535682599975e-05,
+        "gate": 2.8718387788155475e-06,
+        "ffn": 0.00023513580815748872,
+        "ffn_residual": 0.00023538859688193613
+      }
+    },
+    "commuted": {
+      "samples": 16,
+      "passes": 16,
+      "aggregate_original_relative": 0.005740211620301066,
+      "worst_original_relative": 0.039403605410901765,
+      "stage_maxima": {
+        "attention_energy_coordinate": 1.9706303785311082e-05,
+        "attention_inverse_root": 2.5742060622663277e-05,
+        "attention_affine": 3.191500245698065e-06,
+        "attention_product": 1.0033545760784144e-05,
+        "attention_residual": 1.0068318138247572e-05,
+        "ffn_energy_coordinate": 2.0747785978801865e-05,
+        "ffn_inverse_root": 1.6556015349410784e-05,
+        "ffn_affine": 1.8003518574569143e-06,
+        "gate": 5.340081611492647e-06,
+        "ffn": 0.0002813014552893453,
+        "ffn_residual": 0.00028284548510238664
+      }
+    }
+  },
+  "witness_pairs": [
+    {
+      "draw": 0,
+      "token": 128,
+      "input_sha256": "4a168c01c49dcd1132914bc21dbd20a277b58f16abff81746cd482a6c156f3cd",
+      "unprojected_passed": true,
+      "unprojected_failed_stages": [],
+      "unprojected_stage_errors": {
+        "gate": 8.179210842957996e-06,
+        "ffn": 0.0004117633304281602,
+        "ffn_residual": 0.0004115308108271005
+      },
+      "projected_passed": true,
+      "projected_stage_errors": {
+        "gate": 3.22374241501442e-06,
+        "ffn": 0.0001981483442104871,
+        "ffn_residual": 0.00019925417180931588
+      }
+    },
+    {
+      "draw": 1,
+      "token": 128,
+      "input_sha256": "1fa645d783e8b070d748e9232edf7defd0c97eefb249b8fd6b5aa4ff9254fd6c",
+      "unprojected_passed": false,
+      "unprojected_failed_stages": [
+        "ffn",
+        "ffn_residual"
+      ],
+      "unprojected_stage_errors": {
+        "gate": 7.237740414202537e-06,
+        "ffn": 0.0006869793339232407,
+        "ffn_residual": 0.0006864933752922072
+      },
+      "projected_passed": true,
+      "projected_stage_errors": {
+        "gate": 3.6219169673305684e-06,
+        "ffn": 0.0002813014552893453,
+        "ffn_residual": 0.00028284548510238664
+      }
+    }
+  ],
+  "qualification_process_peak_rss_bytes": 11380998144,
+  "imaginary_projection": {
+    "ffn_affine_input": {
+      "before_max": 9.531739987579061e-06,
+      "after_max": 1.5679019566170772e-06,
+      "decreased": 16,
+      "samples": 16
+    },
+    "ffn_inverse_root": {
+      "before_max": 1.6906239333045716e-05,
+      "after_max": 9.348854929475029e-08,
+      "decreased": 16,
+      "samples": 16
+    }
+  },
+  "local_join_maxima": {
+    "attention": {
+      "maximum": 3.533736991785929e-06,
+      "rms": 4.536659889739949e-07
+    },
+    "ffn": {
+      "maximum": 7.473023045307502e-07,
+      "rms": 1.1402606607912371e-07
+    }
+  },
+  "timing_eligible": false,
+  "deployments": {
+    "sequential": {
+      "serialized_key_bytes": 2301707262,
+      "coefficient_key_bytes": 2301624320,
+      "prepared_coefficient_bytes": 436207616,
+      "rns_rows": 250,
+      "request_bytes": 10486382,
+      "roundtrip_bytes": 11010988,
+      "exact_qp_product": "4036902897363194012630937866676599306639264508450633456354709392982329677124588972850617472688690463205017273102904819933578242403137058346154218475270714752463802325470177364584204298900047210956723896613051212465337002813751297",
+      "exposed_qp_log2": 759.412854519
+    },
+    "commuted": {
+      "serialized_key_bytes": 2062624254,
+      "coefficient_key_bytes": 2062548992,
+      "prepared_coefficient_bytes": 452984832,
+      "rns_rows": 242,
+      "request_bytes": 9437774,
+      "roundtrip_bytes": 9962380,
+      "exact_qp_product": "14014249638654981515961576207048343062976025190109130004895851129148381287248907795127119984160282515821017856321229444739003526139568527470735357400278468142843781397974713811511213637944186425665511072438878209",
+      "exposed_qp_log2": 701.413722522
+    }
+  },
+  "key_ratio": 0.8961279690310158,
+  "wire_ratio": 0.9047671289806146,
+  "timing_sha256": "2f7f46ebce752067a2e45cea7c17424105c7ff9dffaa6fa9049da8fac41356bb",
+  "sampled_accuracy_passed": true,
+  "accuracy_violations": [],
+  "timing_key_draws": 4,
+  "timed_pairs": 12,
+  "warmup_pairs": 4,
+  "diagnostic": true,
+  "reservation": false,
+  "process_observations": 351,
+  "other_processes": [
+    "Activity Monitor",
+    "Google Chrome He",
+    "IMTransferAgent",
+    "PerfPowerService",
+    "Telegram",
+    "airportd",
+    "aned",
+    "com.docker.backe",
+    "configd",
+    "dasd",
+    "launchd",
+    "locationd",
+    "loginwindow",
+    "mDNSResponder",
+    "mediaanalysisd",
+    "sysmond",
+    "systemstats",
+    "trustd"
+  ],
+  "combined_process_peak_rss_bytes": 8489304064,
+  "timed": {
+    "sequential": {
+      "aggregate_original_relative": 0.0034876713247167894,
+      "worst_original_relative": 0.0056044797614793205,
+      "maximum_complex_error": 0.00020594882864093014,
+      "medians": {
+        "server_wall_ns": 4944648562.5,
+        "server_user_ns": 4916181500.0,
+        "server_system_ns": 29824500.0,
+        "server_allocated_bytes": 383150744.0,
+        "server_allocations": 16723.0,
+        "server_cpu_ns": 4949760500.0,
+        "server_gc_count": 0.0
+      },
+      "median_issue_ns": 4142028187.5
+    },
+    "commuted": {
+      "aggregate_original_relative": 0.0034873443946373804,
+      "worst_original_relative": 0.005604767772695105,
+      "maximum_complex_error": 0.0002705169365152927,
+      "medians": {
+        "server_wall_ns": 4397814833.0,
+        "server_user_ns": 4370234000.0,
+        "server_system_ns": 28317000.0,
+        "server_allocated_bytes": 368458904.0,
+        "server_allocations": 17100.0,
+        "server_cpu_ns": 4402585000.0,
+        "server_gc_count": 0.0
+      },
+      "median_issue_ns": 3803609166.5
+    }
+  },
+  "pairs": [
+    {
+      "draw": 0,
+      "token": 17,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4951391416,
+          "server_user_ns": 4910986000,
+          "server_system_ns": 45634000,
+          "server_allocated_bytes": 383150744,
+          "server_allocations": 16723,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4956620000
+        },
+        "commuted": {
+          "server_wall_ns": 4406490041,
+          "server_user_ns": 4363750000,
+          "server_system_ns": 47017000,
+          "server_allocated_bytes": 368458904,
+          "server_allocations": 17100,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4410767000
+        }
+      },
+      "cpu_ratio": 0.8898739463586073,
+      "wall_ratio": 0.8899498485942361
+    },
+    {
+      "draw": 0,
+      "token": 111,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4377316167,
+          "server_user_ns": 4358920000,
+          "server_system_ns": 23483000,
+          "server_allocated_bytes": 368470120,
+          "server_allocations": 17145,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4382403000
+        },
+        "sequential": {
+          "server_wall_ns": 4913421000,
+          "server_user_ns": 4890244000,
+          "server_system_ns": 29030000,
+          "server_allocated_bytes": 383161768,
+          "server_allocations": 16766,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4919274000
+        }
+      },
+      "cpu_ratio": 0.8908637738007682,
+      "wall_ratio": 0.8908897012895903
+    },
+    {
+      "draw": 0,
+      "token": 239,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4936991000,
+          "server_user_ns": 4908031000,
+          "server_system_ns": 33274000,
+          "server_allocated_bytes": 383150744,
+          "server_allocations": 16723,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4941305000
+        },
+        "commuted": {
+          "server_wall_ns": 4379163834,
+          "server_user_ns": 4354290000,
+          "server_system_ns": 29536000,
+          "server_allocated_bytes": 368458904,
+          "server_allocations": 17100,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4383826000
+        }
+      },
+      "cpu_ratio": 0.8871798037158201,
+      "wall_ratio": 0.8870106982167884
+    },
+    {
+      "draw": 1,
+      "token": 19,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4405824542,
+          "server_user_ns": 4380275000,
+          "server_system_ns": 28379000,
+          "server_allocated_bytes": 368458904,
+          "server_allocations": 17100,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4408654000
+        },
+        "sequential": {
+          "server_wall_ns": 4951558833,
+          "server_user_ns": 4924858000,
+          "server_system_ns": 30680000,
+          "server_allocated_bytes": 383150744,
+          "server_allocations": 16723,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4955538000
+        }
+      },
+      "cpu_ratio": 0.8896418511975894,
+      "wall_ratio": 0.8897853566107472
+    },
+    {
+      "draw": 1,
+      "token": 117,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4947143250,
+          "server_user_ns": 4908539000,
+          "server_system_ns": 43966000,
+          "server_allocated_bytes": 383141224,
+          "server_allocations": 16721,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4952505000
+        },
+        "commuted": {
+          "server_wall_ns": 4396668416,
+          "server_user_ns": 4359416000,
+          "server_system_ns": 41690000,
+          "server_allocated_bytes": 368449384,
+          "server_allocations": 17098,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4401106000
+        }
+      },
+      "cpu_ratio": 0.8886626060952992,
+      "wall_ratio": 0.8887287458272004
+    },
+    {
+      "draw": 1,
+      "token": 241,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4396553125,
+          "server_user_ns": 4358764000,
+          "server_system_ns": 42526000,
+          "server_allocated_bytes": 368457600,
+          "server_allocations": 17136,
+          "server_gc_count": 1,
+          "server_cpu_ns": 4401290000
+        },
+        "sequential": {
+          "server_wall_ns": 4915241750,
+          "server_user_ns": 4903975000,
+          "server_system_ns": 16893000,
+          "server_allocated_bytes": 383161896,
+          "server_allocations": 16767,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4920868000
+        }
+      },
+      "cpu_ratio": 0.8944133433369885,
+      "wall_ratio": 0.8944734254424007
+    },
+    {
+      "draw": 2,
+      "token": 23,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4938311250,
+          "server_user_ns": 4921377000,
+          "server_system_ns": 21679000,
+          "server_allocated_bytes": 383150744,
+          "server_allocations": 16723,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4943056000
+        },
+        "commuted": {
+          "server_wall_ns": 4408701375,
+          "server_user_ns": 4383979000,
+          "server_system_ns": 28255000,
+          "server_allocated_bytes": 368458904,
+          "server_allocations": 17100,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4412234000
+        }
+      },
+      "cpu_ratio": 0.8926125862219647,
+      "wall_ratio": 0.8927548612898792
+    },
+    {
+      "draw": 2,
+      "token": 127,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4403099916,
+          "server_user_ns": 4379548000,
+          "server_system_ns": 28489000,
+          "server_allocated_bytes": 368449448,
+          "server_allocations": 17099,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4408037000
+        },
+        "sequential": {
+          "server_wall_ns": 4960044000,
+          "server_user_ns": 4934198000,
+          "server_system_ns": 30889000,
+          "server_allocated_bytes": 383141224,
+          "server_allocations": 16721,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4965087000
+        }
+      },
+      "cpu_ratio": 0.8878065983536643,
+      "wall_ratio": 0.8877138823768499
+    },
+    {
+      "draw": 2,
+      "token": 251,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4920050333,
+          "server_user_ns": 4908283000,
+          "server_system_ns": 16842000,
+          "server_allocated_bytes": 383161896,
+          "server_allocations": 16767,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4925125000
+        },
+        "commuted": {
+          "server_wall_ns": 4367577083,
+          "server_user_ns": 4357652000,
+          "server_system_ns": 15032000,
+          "server_allocated_bytes": 368469928,
+          "server_allocations": 17143,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4372684000
+        }
+      },
+      "cpu_ratio": 0.887832085480064,
+      "wall_ratio": 0.8877098377847021
+    },
+    {
+      "draw": 3,
+      "token": 29,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4391978000,
+          "server_user_ns": 4381321000,
+          "server_system_ns": 14591000,
+          "server_allocated_bytes": 368470184,
+          "server_allocations": 17144,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4395912000
+        },
+        "sequential": {
+          "server_wall_ns": 4942153875,
+          "server_user_ns": 4930037000,
+          "server_system_ns": 16979000,
+          "server_allocated_bytes": 383153656,
+          "server_allocations": 16727,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4947016000
+        }
+      },
+      "cpu_ratio": 0.8885987027331224,
+      "wall_ratio": 0.8886769030436148
+    },
+    {
+      "draw": 3,
+      "token": 131,
+      "first": "sequential",
+      "arms": {
+        "sequential": {
+          "server_wall_ns": 4947150916,
+          "server_user_ns": 4927177000,
+          "server_system_ns": 25954000,
+          "server_allocated_bytes": 383141224,
+          "server_allocations": 16721,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4953131000
+        },
+        "commuted": {
+          "server_wall_ns": 4398961250,
+          "server_user_ns": 4376718000,
+          "server_system_ns": 27162000,
+          "server_allocated_bytes": 368458904,
+          "server_allocations": 17100,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4403880000
+        }
+      },
+      "cpu_ratio": 0.8891103425287964,
+      "wall_ratio": 0.8891908342179227
+    },
+    {
+      "draw": 3,
+      "token": 257,
+      "first": "commuted",
+      "arms": {
+        "commuted": {
+          "server_wall_ns": 4399539291,
+          "server_user_ns": 4377676000,
+          "server_system_ns": 26991000,
+          "server_allocated_bytes": 368449384,
+          "server_allocations": 17098,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4404667000
+        },
+        "sequential": {
+          "server_wall_ns": 4963374125,
+          "server_user_ns": 4938359000,
+          "server_system_ns": 30619000,
+          "server_allocated_bytes": 383141224,
+          "server_allocations": 16721,
+          "server_gc_count": 0,
+          "server_cpu_ns": 4968978000
+        }
+      },
+      "cpu_ratio": 0.8864331860595881,
+      "wall_ratio": 0.886400899912013
+    }
+  ],
+  "cpu": {
+    "paired_median_ratio": 0.8888864743120478,
+    "minimum_paired_ratio": 0.8864331860595881,
+    "maximum_paired_ratio": 0.8944133433369885,
+    "draw_median_ratios": [
+      0.8898739463586073,
+      0.8896418511975894,
+      0.887832085480064,
+      0.8885987027331224
+    ],
+    "paired_median_difference_ns": -550177500.0,
+    "favorable_draws": 4,
+    "candidate_wins": 12,
+    "first_arm": {
+      "sequential": {
+        "pairs": 6,
+        "median_ratio": 0.8888864743120478
+      },
+      "commuted": {
+        "pairs": 6,
+        "median_ratio": 0.8891202769653559
+      }
+    }
+  },
+  "wall": {
+    "paired_median_ratio": 0.8889597900225615,
+    "minimum_paired_ratio": 0.886400899912013,
+    "maximum_paired_ratio": 0.8944734254424007,
+    "draw_median_ratios": [
+      0.8899498485942361,
+      0.8897853566107472,
+      0.8877138823768499,
+      0.8886769030436148
+    ],
+    "paired_median_difference_ns": -549182770.5,
+    "favorable_draws": 4,
+    "candidate_wins": 12,
+    "first_arm": {
+      "sequential": {
+        "pairs": 6,
+        "median_ratio": 0.8889597900225615
+      },
+      "commuted": {
+        "pairs": 6,
+        "median_ratio": 0.889231129827181
+      }
+    }
+  },
+  "cpu_target": true,
+  "wall_target": true,
+  "storage_target": true,
+  "diagnostic_target_met": true
+}

@@ -1,0 +1,5239 @@
+{
+  "schema": "mollu/batch-092/process/v1",
+  "execution_id": "7ce5402d-a295-4bca-9db9-81e3324b4625",
+  "source_sha256": "4f6dd1b86ec2f5508ade36cbc3e8dfc33737d16f819e29ddaba1c5c5b37a3358",
+  "binary_sha256": "f9640a8297172e59e349956b0e1bf95a85de88511028bd3caccb079baa60edb9",
+  "command": [
+    ".check/b092/quantized.test",
+    "-test.v",
+    "-test.run",
+    "^TestBatch092ProjectedCommuted$"
+  ],
+  "reservation": false,
+  "preflight": {
+    "time": "2026-12-03T01:02:23.239738+00:00",
+    "monotonic_ns": 493597209102958,
+    "tasks": []
+  },
+  "active": [
+    {
+      "time": "2026-12-03T01:02:23.772935+00:00",
+      "monotonic_ns": 493597742042875,
+      "tasks": [
+        {
+          "pid": 751,
+          "cpu_percent": 10.2,
+          "rss_kib": 36320,
+          "command": "syspolicyd"
+        },
+        {
+          "pid": 6745,
+          "cpu_percent": 28.4,
+          "rss_kib": 10224,
+          "command": "XprotectService"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:24.304123+00:00",
+      "monotonic_ns": 493598273228958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 86.2,
+          "rss_kib": 927344,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:24.834832+00:00",
+      "monotonic_ns": 493598803934416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.3,
+          "rss_kib": 1205744,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:25.356587+00:00",
+      "monotonic_ns": 493599325687541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 1476688,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:25.886662+00:00",
+      "monotonic_ns": 493599855757250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 1757856,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:26.420026+00:00",
+      "monotonic_ns": 493600389118708,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 68.7,
+          "rss_kib": 439248,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 2032848,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:26.940963+00:00",
+      "monotonic_ns": 493600910056916,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 70.8,
+          "rss_kib": 439248,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 2302016,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:27.471163+00:00",
+      "monotonic_ns": 493601440251208,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 85.3,
+          "rss_kib": 439248,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 2568768,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:28.001163+00:00",
+      "monotonic_ns": 493601970247833,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 87.9,
+          "rss_kib": 439248,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 2847952,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:28.526605+00:00",
+      "monotonic_ns": 493602495689083,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 84.2,
+          "rss_kib": 439248,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 3123360,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:29.049114+00:00",
+      "monotonic_ns": 493603018194625,
+      "tasks": [
+        {
+          "pid": 962,
+          "cpu_percent": 13.6,
+          "rss_kib": 420640,
+          "command": "mds_stores"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 101.1,
+          "rss_kib": 3200352,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:29.571502+00:00",
+      "monotonic_ns": 493603540581208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 3468576,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:30.102314+00:00",
+      "monotonic_ns": 493604071399791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 3733920,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:30.633099+00:00",
+      "monotonic_ns": 493604602171000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.2,
+          "rss_kib": 4002720,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:31.164106+00:00",
+      "monotonic_ns": 493605133177000,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 24.6,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 844,
+          "cpu_percent": 27.6,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 4278528,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:31.689657+00:00",
+      "monotonic_ns": 493605658725125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.2,
+          "rss_kib": 4551728,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:32.219375+00:00",
+      "monotonic_ns": 493606188440958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.4,
+          "rss_kib": 4824352,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:32.749794+00:00",
+      "monotonic_ns": 493606718855375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 5097808,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:33.281138+00:00",
+      "monotonic_ns": 493607250196250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 5234672,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:33.812984+00:00",
+      "monotonic_ns": 493607782045583,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 14.5,
+          "rss_kib": 42400,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 5331744,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 74626,
+          "cpu_percent": 14.5,
+          "rss_kib": 18608,
+          "command": "Python"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:34.343811+00:00",
+      "monotonic_ns": 493608312863500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 5361488,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:34.865187+00:00",
+      "monotonic_ns": 493608834238000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 5385216,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:35.390358+00:00",
+      "monotonic_ns": 493609359407416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 5471792,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 11.2,
+          "rss_kib": 441744,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:35.914967+00:00",
+      "monotonic_ns": 493609884017541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 5515008,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:36.443630+00:00",
+      "monotonic_ns": 493610412672375,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 18.3,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 5694336,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:36.972999+00:00",
+      "monotonic_ns": 493610942038958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 5694384,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:37.504017+00:00",
+      "monotonic_ns": 493611473058375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 5748368,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:38.032692+00:00",
+      "monotonic_ns": 493612001727083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 5842992,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:38.553859+00:00",
+      "monotonic_ns": 493612522890458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 5958320,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:39.081387+00:00",
+      "monotonic_ns": 493613050417958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.5,
+          "rss_kib": 6049632,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:39.613359+00:00",
+      "monotonic_ns": 493613582385125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 6076080,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:40.146241+00:00",
+      "monotonic_ns": 493614115265833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6162368,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:40.674079+00:00",
+      "monotonic_ns": 493614643102041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6233472,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:41.205469+00:00",
+      "monotonic_ns": 493615174486791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6376944,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:41.730548+00:00",
+      "monotonic_ns": 493615699564916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 6412288,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:42.261490+00:00",
+      "monotonic_ns": 493616230503125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6495072,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:42.791638+00:00",
+      "monotonic_ns": 493616760647750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6638544,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:43.319331+00:00",
+      "monotonic_ns": 493617288340541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 6762096,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:43.844572+00:00",
+      "monotonic_ns": 493617813576916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 6823664,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:44.375615+00:00",
+      "monotonic_ns": 493618344619250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6853008,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:44.906686+00:00",
+      "monotonic_ns": 493618875686708,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6887168,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:45.438499+00:00",
+      "monotonic_ns": 493619407494000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 6961104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:45.969496+00:00",
+      "monotonic_ns": 493619938490875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 7012064,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:46.495909+00:00",
+      "monotonic_ns": 493620464899333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 7106336,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:47.026539+00:00",
+      "monotonic_ns": 493620995530875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7106400,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:47.557372+00:00",
+      "monotonic_ns": 493621526360166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7166400,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:48.088511+00:00",
+      "monotonic_ns": 493622057494875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 7190880,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:48.619908+00:00",
+      "monotonic_ns": 493622588889458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7194784,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:49.148170+00:00",
+      "monotonic_ns": 493623117151000,
+      "tasks": [
+        {
+          "pid": 614,
+          "cpu_percent": 10.6,
+          "rss_kib": 20480,
+          "command": "coreduetd"
+        },
+        {
+          "pid": 685,
+          "cpu_percent": 25.8,
+          "rss_kib": 29792,
+          "command": "analyticsd"
+        },
+        {
+          "pid": 25106,
+          "cpu_percent": 31.4,
+          "rss_kib": 6864,
+          "command": "mmaintenanced"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 101.1,
+          "rss_kib": 7194800,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:49.678350+00:00",
+      "monotonic_ns": 493623647330000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.2,
+          "rss_kib": 7194800,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:50.209613+00:00",
+      "monotonic_ns": 493624178587083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 7198048,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:50.731325+00:00",
+      "monotonic_ns": 493624700295416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7204288,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:51.262022+00:00",
+      "monotonic_ns": 493625230990083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 7205312,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:51.792557+00:00",
+      "monotonic_ns": 493625761521291,
+      "tasks": [
+        {
+          "pid": 22273,
+          "cpu_percent": 12.1,
+          "rss_kib": 279568,
+          "command": "Telegram"
+        },
+        {
+          "pid": 60517,
+          "cpu_percent": 34.0,
+          "rss_kib": 226496,
+          "command": "Google Chrome He"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 7205328,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 77219,
+          "cpu_percent": 10.6,
+          "rss_kib": 697936,
+          "command": "Google Chrome"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:52.318257+00:00",
+      "monotonic_ns": 493626287218250,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 11.0,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 60517,
+          "cpu_percent": 18.9,
+          "rss_kib": 198288,
+          "command": "Google Chrome He"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7205648,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:52.840774+00:00",
+      "monotonic_ns": 493626809735208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7205792,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:53.364904+00:00",
+      "monotonic_ns": 493627333860666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 7206128,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:53.895342+00:00",
+      "monotonic_ns": 493627864299666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7215376,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:54.426281+00:00",
+      "monotonic_ns": 493628395232625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 7215376,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:54.951729+00:00",
+      "monotonic_ns": 493628920677458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7215440,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:55.482620+00:00",
+      "monotonic_ns": 493629451564916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7215456,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:56.013678+00:00",
+      "monotonic_ns": 493629982625875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 7215456,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:56.541650+00:00",
+      "monotonic_ns": 493630510590708,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 7215536,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:57.072491+00:00",
+      "monotonic_ns": 493631041431708,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 7215536,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:57.603410+00:00",
+      "monotonic_ns": 493631572344166,
+      "tasks": [
+        {
+          "pid": 43259,
+          "cpu_percent": 14.0,
+          "rss_kib": 561152,
+          "command": "codex"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7215664,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:58.130392+00:00",
+      "monotonic_ns": 493632099329333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 7215872,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:58.660952+00:00",
+      "monotonic_ns": 493632629880250,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 12.6,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 7215968,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:59.189796+00:00",
+      "monotonic_ns": 493633158722250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7215968,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:02:59.717833+00:00",
+      "monotonic_ns": 493633686757250,
+      "tasks": [
+        {
+          "pid": 36582,
+          "cpu_percent": 19.5,
+          "rss_kib": 856704,
+          "command": "Google Chrome He"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 7216000,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:00.248061+00:00",
+      "monotonic_ns": 493634216983291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7216224,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:00.779728+00:00",
+      "monotonic_ns": 493634748651583,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 13.5,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 7240064,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:01.310655+00:00",
+      "monotonic_ns": 493635279571375,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 11.1,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 656,
+          "cpu_percent": 13.2,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.6,
+          "rss_kib": 7278000,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:01.841300+00:00",
+      "monotonic_ns": 493635810212791,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 11.9,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7372976,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:02.366079+00:00",
+      "monotonic_ns": 493636334988916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 7443488,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:02.890545+00:00",
+      "monotonic_ns": 493636859453166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 7612400,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:03.411365+00:00",
+      "monotonic_ns": 493637380271083,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 12.2,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 7724144,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 19.9,
+          "rss_kib": 444320,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:03.942055+00:00",
+      "monotonic_ns": 493637910958916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7733968,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 86.1,
+          "rss_kib": 444320,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:04.472976+00:00",
+      "monotonic_ns": 493638441876125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7763216,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 22.7,
+          "rss_kib": 434992,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:05.001273+00:00",
+      "monotonic_ns": 493638970171791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 7843584,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:05.530292+00:00",
+      "monotonic_ns": 493639499190083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7870848,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:06.061885+00:00",
+      "monotonic_ns": 493640030775750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 7943712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:06.593107+00:00",
+      "monotonic_ns": 493640561998083,
+      "tasks": [
+        {
+          "pid": 685,
+          "cpu_percent": 26.3,
+          "rss_kib": 29728,
+          "command": "analyticsd"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8006752,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:07.124093+00:00",
+      "monotonic_ns": 493641092978458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 8042080,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:07.653692+00:00",
+      "monotonic_ns": 493641622580083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8097040,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:08.184992+00:00",
+      "monotonic_ns": 493642153872916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8209456,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:08.713503+00:00",
+      "monotonic_ns": 493642682383375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8297840,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:09.241361+00:00",
+      "monotonic_ns": 493643210235958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8315360,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:09.772296+00:00",
+      "monotonic_ns": 493643741168625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 8341584,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:10.293657+00:00",
+      "monotonic_ns": 493644262526041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8425280,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 12.5,
+          "rss_kib": 437424,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:10.824489+00:00",
+      "monotonic_ns": 493644793355916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 8550800,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:11.351541+00:00",
+      "monotonic_ns": 493645320406166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8550848,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:11.881814+00:00",
+      "monotonic_ns": 493645850675208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 8645984,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:12.410530+00:00",
+      "monotonic_ns": 493646379390500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8721616,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:12.937123+00:00",
+      "monotonic_ns": 493646905978875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 8885184,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:13.468184+00:00",
+      "monotonic_ns": 493647437041041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 8996800,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:13.999544+00:00",
+      "monotonic_ns": 493647968394458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 9006608,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:14.524374+00:00",
+      "monotonic_ns": 493648493225250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 9035904,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:15.055584+00:00",
+      "monotonic_ns": 493649024428958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 9116304,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:15.586483+00:00",
+      "monotonic_ns": 493649555325041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 9143552,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:16.117198+00:00",
+      "monotonic_ns": 493650086039041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.7,
+          "rss_kib": 9218416,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:16.647613+00:00",
+      "monotonic_ns": 493650616450250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 9279504,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:17.174863+00:00",
+      "monotonic_ns": 493651143698083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 9314912,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:17.702279+00:00",
+      "monotonic_ns": 493651671110375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 9391872,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:18.233524+00:00",
+      "monotonic_ns": 493652202352208,
+      "tasks": [
+        {
+          "pid": 723,
+          "cpu_percent": 16.5,
+          "rss_kib": 18096,
+          "command": "airportd"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 97.7,
+          "rss_kib": 9482192,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:18.764398+00:00",
+      "monotonic_ns": 493652733225833,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 32.5,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.5,
+          "rss_kib": 9570704,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:19.295240+00:00",
+      "monotonic_ns": 493653264071875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 9596912,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:19.819133+00:00",
+      "monotonic_ns": 493653787960333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 9678048,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:20.346304+00:00",
+      "monotonic_ns": 493654315127541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 9702208,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:20.877218+00:00",
+      "monotonic_ns": 493654846031958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 9823616,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:21.407190+00:00",
+      "monotonic_ns": 493655376007625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 9823680,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:21.928126+00:00",
+      "monotonic_ns": 493655896935791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 9918976,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:22.459056+00:00",
+      "monotonic_ns": 493656427863416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 9999184,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:22.990041+00:00",
+      "monotonic_ns": 493656958858958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10158256,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:23.520513+00:00",
+      "monotonic_ns": 493657489315333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.7,
+          "rss_kib": 10269920,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:24.051613+00:00",
+      "monotonic_ns": 493658020411208,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 15.0,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 10289472,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:24.578174+00:00",
+      "monotonic_ns": 493658546970416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 10309024,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:25.101353+00:00",
+      "monotonic_ns": 493659070147250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10389392,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 74950,
+          "cpu_percent": 10.1,
+          "rss_kib": 45312,
+          "command": "gh"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:25.633044+00:00",
+      "monotonic_ns": 493659601837166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10416672,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:26.164134+00:00",
+      "monotonic_ns": 493660132923958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 10499200,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:26.691256+00:00",
+      "monotonic_ns": 493660660043916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10552608,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:27.221950+00:00",
+      "monotonic_ns": 493661190732250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10588016,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:27.753432+00:00",
+      "monotonic_ns": 493661722215500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 10670624,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:28.276401+00:00",
+      "monotonic_ns": 493662245177416,
+      "tasks": [
+        {
+          "pid": 43259,
+          "cpu_percent": 10.9,
+          "rss_kib": 561152,
+          "command": "codex"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10755296,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:28.800114+00:00",
+      "monotonic_ns": 493662768888375,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 11.9,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10843728,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:29.331881+00:00",
+      "monotonic_ns": 493663300655458,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 21.6,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 15.0,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10869952,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:29.862978+00:00",
+      "monotonic_ns": 493663831749375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10951040,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:30.394025+00:00",
+      "monotonic_ns": 493664362793875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 10975232,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:30.925381+00:00",
+      "monotonic_ns": 493664894148041,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 21.1,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097136,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:31.455939+00:00",
+      "monotonic_ns": 493665424700333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11097136,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:31.987256+00:00",
+      "monotonic_ns": 493665956014541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11097472,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:32.518553+00:00",
+      "monotonic_ns": 493666487310791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11097536,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:33.049655+00:00",
+      "monotonic_ns": 493667018407166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097744,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:33.570947+00:00",
+      "monotonic_ns": 493667539696458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097904,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:34.102048+00:00",
+      "monotonic_ns": 493668070795541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097904,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:34.624457+00:00",
+      "monotonic_ns": 493668593201500,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 26.5,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 18.2,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097952,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:35.146803+00:00",
+      "monotonic_ns": 493669115546875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11097952,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:35.668706+00:00",
+      "monotonic_ns": 493669637448458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11097984,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:36.199139+00:00",
+      "monotonic_ns": 493670167874125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11097984,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:36.732694+00:00",
+      "monotonic_ns": 493670701437041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11098256,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75330,
+          "cpu_percent": 70.5,
+          "rss_kib": 345120,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:37.266854+00:00",
+      "monotonic_ns": 493671235588041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098272,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75330,
+          "cpu_percent": 94.7,
+          "rss_kib": 345648,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:37.799012+00:00",
+      "monotonic_ns": 493671767741875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098320,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75330,
+          "cpu_percent": 98.7,
+          "rss_kib": 345648,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:38.327853+00:00",
+      "monotonic_ns": 493672296583250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098368,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:38.858830+00:00",
+      "monotonic_ns": 493672827552666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 11098368,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:39.387683+00:00",
+      "monotonic_ns": 493673356404166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11098368,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:39.915518+00:00",
+      "monotonic_ns": 493673884235250,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 13.1,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098416,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:40.437478+00:00",
+      "monotonic_ns": 493674406194625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098416,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:40.963358+00:00",
+      "monotonic_ns": 493674932070166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098480,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:41.493777+00:00",
+      "monotonic_ns": 493675462486833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 11098480,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:42.024790+00:00",
+      "monotonic_ns": 493675993495916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098512,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:42.549321+00:00",
+      "monotonic_ns": 493676518027083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11098528,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:43.080395+00:00",
+      "monotonic_ns": 493677049098291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 11098576,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:43.605458+00:00",
+      "monotonic_ns": 493677574157541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11098576,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:44.127216+00:00",
+      "monotonic_ns": 493678095911750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098576,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:44.658435+00:00",
+      "monotonic_ns": 493678627130125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098608,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:45.184549+00:00",
+      "monotonic_ns": 493679153239333,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 10.5,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098608,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:45.706516+00:00",
+      "monotonic_ns": 493679675207875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11098640,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:46.227544+00:00",
+      "monotonic_ns": 493680196229041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098656,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:46.758529+00:00",
+      "monotonic_ns": 493680727211833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 11098720,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:47.285222+00:00",
+      "monotonic_ns": 493681253900833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.6,
+          "rss_kib": 11098800,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:47.808987+00:00",
+      "monotonic_ns": 493681777662083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098880,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:48.334033+00:00",
+      "monotonic_ns": 493682302707041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 11098880,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:48.864983+00:00",
+      "monotonic_ns": 493682833658416,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 10.6,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098880,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:49.395313+00:00",
+      "monotonic_ns": 493683363981458,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11098880,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:49.926057+00:00",
+      "monotonic_ns": 493683894723291,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 17.0,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11098928,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:50.452641+00:00",
+      "monotonic_ns": 493684421306375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098944,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:50.981985+00:00",
+      "monotonic_ns": 493684950648375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11098976,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:51.511438+00:00",
+      "monotonic_ns": 493685480099250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11098976,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:52.036450+00:00",
+      "monotonic_ns": 493686005105583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 97.8,
+          "rss_kib": 11099008,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:52.566217+00:00",
+      "monotonic_ns": 493686534871791,
+      "tasks": [
+        {
+          "pid": 43259,
+          "cpu_percent": 10.9,
+          "rss_kib": 561184,
+          "command": "codex"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099056,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:53.094393+00:00",
+      "monotonic_ns": 493687063043333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11099088,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:53.625222+00:00",
+      "monotonic_ns": 493687593871583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:54.147633+00:00",
+      "monotonic_ns": 493688116281125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11099104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:54.671206+00:00",
+      "monotonic_ns": 493688639848791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11099136,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:55.201857+00:00",
+      "monotonic_ns": 493689170494916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099168,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:55.732476+00:00",
+      "monotonic_ns": 493689701110625,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 10.5,
+          "rss_kib": 42464,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099184,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:56.263515+00:00",
+      "monotonic_ns": 493690232148625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099200,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:56.794478+00:00",
+      "monotonic_ns": 493690763107416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099264,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:57.315788+00:00",
+      "monotonic_ns": 493691284415833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 11099408,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:57.846377+00:00",
+      "monotonic_ns": 493691815005208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11099456,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:58.367936+00:00",
+      "monotonic_ns": 493692336556875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.3,
+          "rss_kib": 11105184,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:58.898491+00:00",
+      "monotonic_ns": 493692867110625,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 10.3,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 101.2,
+          "rss_kib": 11105328,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:59.421511+00:00",
+      "monotonic_ns": 493693390128833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11105488,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 91099,
+          "cpu_percent": 13.8,
+          "rss_kib": 443936,
+          "command": "Google Chrome He"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:03:59.951851+00:00",
+      "monotonic_ns": 493693920465166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 11105536,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:00.472951+00:00",
+      "monotonic_ns": 493694441562750,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 10.7,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 844,
+          "cpu_percent": 22.0,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 19.6,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.2,
+          "rss_kib": 11105632,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:01.001279+00:00",
+      "monotonic_ns": 493694969890166,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 48.1,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 656,
+          "cpu_percent": 14.4,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.7,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:01.525168+00:00",
+      "monotonic_ns": 493695493773125,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 12.4,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 97.5,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:02.055725+00:00",
+      "monotonic_ns": 493696024329750,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 13.4,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.4,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:02.584807+00:00",
+      "monotonic_ns": 493696553408291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:03.112911+00:00",
+      "monotonic_ns": 493697081509250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:03.641467+00:00",
+      "monotonic_ns": 493697610062541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.2,
+          "rss_kib": 11105712,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 20.7,
+          "rss_kib": 122896,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:04.164584+00:00",
+      "monotonic_ns": 493698133177333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 11105728,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 87.7,
+          "rss_kib": 190752,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:04.690193+00:00",
+      "monotonic_ns": 493698658783125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.4,
+          "rss_kib": 11105728,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 203488,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:05.216315+00:00",
+      "monotonic_ns": 493699184903750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 96.2,
+          "rss_kib": 11105728,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 224592,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:05.744028+00:00",
+      "monotonic_ns": 493699712615041,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 17.3,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11105760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 257968,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:06.273006+00:00",
+      "monotonic_ns": 493700241591791,
+      "tasks": [
+        {
+          "pid": 17205,
+          "cpu_percent": 32.7,
+          "rss_kib": 33600,
+          "command": "PerfPowerService"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.4,
+          "rss_kib": 11105760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.7,
+          "rss_kib": 292736,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:06.806729+00:00",
+      "monotonic_ns": 493700775313791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 101.1,
+          "rss_kib": 11105760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 293248,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:07.329805+00:00",
+      "monotonic_ns": 493701298385416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 101.5,
+          "rss_kib": 11105760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 293248,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:07.862764+00:00",
+      "monotonic_ns": 493701831338416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.3,
+          "rss_kib": 11105760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.3,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:08.395497+00:00",
+      "monotonic_ns": 493702364071833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11105888,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:08.925722+00:00",
+      "monotonic_ns": 493702894301541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11106080,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:09.458593+00:00",
+      "monotonic_ns": 493703427162416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 11106096,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:09.991731+00:00",
+      "monotonic_ns": 493703960302416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11106480,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:10.523902+00:00",
+      "monotonic_ns": 493704492468250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11106656,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:11.057713+00:00",
+      "monotonic_ns": 493705026273500,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 11.5,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107040,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:11.590917+00:00",
+      "monotonic_ns": 493705559473958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.4,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:12.121880+00:00",
+      "monotonic_ns": 493706090435166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.4,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.1,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:12.654962+00:00",
+      "monotonic_ns": 493706623514041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:13.184331+00:00",
+      "monotonic_ns": 493707152879833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:13.717242+00:00",
+      "monotonic_ns": 493707685789583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.3,
+          "rss_kib": 294288,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:14.240989+00:00",
+      "monotonic_ns": 493708209532666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 99.4,
+          "rss_kib": 297424,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:14.772456+00:00",
+      "monotonic_ns": 493708740996666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 298416,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:15.303740+00:00",
+      "monotonic_ns": 493709272275208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 11107072,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75623,
+          "cpu_percent": 100.0,
+          "rss_kib": 298832,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:15.835204+00:00",
+      "monotonic_ns": 493709803740875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 74.6,
+          "rss_kib": 183664,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:16.363238+00:00",
+      "monotonic_ns": 493710331770958,
+      "tasks": [
+        {
+          "pid": 36582,
+          "cpu_percent": 16.7,
+          "rss_kib": 860928,
+          "command": "Google Chrome He"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 96.6,
+          "rss_kib": 193824,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:16.889677+00:00",
+      "monotonic_ns": 493710858208250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 217552,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:17.418897+00:00",
+      "monotonic_ns": 493711387422666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 211424,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:17.951466+00:00",
+      "monotonic_ns": 493711919988583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 288080,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:18.479200+00:00",
+      "monotonic_ns": 493712447719916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 289664,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:19.012043+00:00",
+      "monotonic_ns": 493712980567833,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 10.0,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 289664,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:19.545419+00:00",
+      "monotonic_ns": 493713513937083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 289664,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:20.077921+00:00",
+      "monotonic_ns": 493714046434000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 290704,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:20.602067+00:00",
+      "monotonic_ns": 493714570578291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 290704,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:21.125092+00:00",
+      "monotonic_ns": 493715093599041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:21.651891+00:00",
+      "monotonic_ns": 493715620404291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 97.9,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:22.179012+00:00",
+      "monotonic_ns": 493716147524958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:22.712058+00:00",
+      "monotonic_ns": 493716680558333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:23.245502+00:00",
+      "monotonic_ns": 493717214000375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 99.3,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:23.778727+00:00",
+      "monotonic_ns": 493717747223958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.6,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 99.9,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        },
+        {
+          "pid": 75700,
+          "cpu_percent": 14.9,
+          "rss_kib": 19872,
+          "command": "mdworker_shared"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:24.301681+00:00",
+      "monotonic_ns": 493718270174083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:24.835424+00:00",
+      "monotonic_ns": 493718803915083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:25.367754+00:00",
+      "monotonic_ns": 493719336241041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 99.4,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:25.901385+00:00",
+      "monotonic_ns": 493719869869333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 99.4,
+          "rss_kib": 293776,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:26.432709+00:00",
+      "monotonic_ns": 493720401189166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 100.0,
+          "rss_kib": 297216,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:26.964122+00:00",
+      "monotonic_ns": 493720932599208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75677,
+          "cpu_percent": 99.1,
+          "rss_kib": 298208,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:27.490035+00:00",
+      "monotonic_ns": 493721458509541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:28.015755+00:00",
+      "monotonic_ns": 493721984227125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:28.546798+00:00",
+      "monotonic_ns": 493722515266833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107104,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:29.070370+00:00",
+      "monotonic_ns": 493723038835208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107152,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:29.601065+00:00",
+      "monotonic_ns": 493723569528208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107168,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:30.122576+00:00",
+      "monotonic_ns": 493724091042416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107184,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:30.653339+00:00",
+      "monotonic_ns": 493724621797666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 11107296,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:31.177083+00:00",
+      "monotonic_ns": 493725145538750,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 31.9,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107520,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:31.703250+00:00",
+      "monotonic_ns": 493725671701500,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 36.8,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107664,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:32.228185+00:00",
+      "monotonic_ns": 493726196634916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 101.0,
+          "rss_kib": 11107712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:32.752300+00:00",
+      "monotonic_ns": 493726720748875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.3,
+          "rss_kib": 11107712,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:33.283016+00:00",
+      "monotonic_ns": 493727251460291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.3,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:33.811365+00:00",
+      "monotonic_ns": 493727779806041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:34.342505+00:00",
+      "monotonic_ns": 493728310945166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:34.870400+00:00",
+      "monotonic_ns": 493728838836166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:35.394456+00:00",
+      "monotonic_ns": 493729362890333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:35.921736+00:00",
+      "monotonic_ns": 493729890165083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:36.448925+00:00",
+      "monotonic_ns": 493730417354833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:36.979764+00:00",
+      "monotonic_ns": 493730948188500,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 32.3,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:37.510628+00:00",
+      "monotonic_ns": 493731479050750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:38.041330+00:00",
+      "monotonic_ns": 493732009749041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:38.571274+00:00",
+      "monotonic_ns": 493732539694750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:39.103582+00:00",
+      "monotonic_ns": 493733072001875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.3,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:39.628310+00:00",
+      "monotonic_ns": 493733596727083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:40.158362+00:00",
+      "monotonic_ns": 493734126769875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:40.687748+00:00",
+      "monotonic_ns": 493734656153125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:41.217326+00:00",
+      "monotonic_ns": 493735185729541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:41.742810+00:00",
+      "monotonic_ns": 493735711210916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:42.265633+00:00",
+      "monotonic_ns": 493736234029666,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 31.9,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 16.9,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:42.791854+00:00",
+      "monotonic_ns": 493736760250583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:43.316474+00:00",
+      "monotonic_ns": 493737284870875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:43.843872+00:00",
+      "monotonic_ns": 493737812264500,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 11.4,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:44.374745+00:00",
+      "monotonic_ns": 493738343131041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:44.903068+00:00",
+      "monotonic_ns": 493738871453583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:45.425632+00:00",
+      "monotonic_ns": 493739394015666,
+      "tasks": [
+        {
+          "pid": 43259,
+          "cpu_percent": 10.3,
+          "rss_kib": 561184,
+          "command": "codex"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:45.956331+00:00",
+      "monotonic_ns": 493739924709000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:46.480800+00:00",
+      "monotonic_ns": 493740449175541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:47.011100+00:00",
+      "monotonic_ns": 493740979474125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75789,
+          "cpu_percent": 27.1,
+          "rss_kib": 20096,
+          "command": "mdworker_shared"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:47.541273+00:00",
+      "monotonic_ns": 493741509643416,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 33.3,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 12.7,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:48.068933+00:00",
+      "monotonic_ns": 493742037300083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:48.599757+00:00",
+      "monotonic_ns": 493742568121333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:49.121569+00:00",
+      "monotonic_ns": 493743089930750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:49.650120+00:00",
+      "monotonic_ns": 493743618483958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:50.181299+00:00",
+      "monotonic_ns": 493744149655250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:50.702679+00:00",
+      "monotonic_ns": 493744671045666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11107760,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:51.233793+00:00",
+      "monotonic_ns": 493745202151625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:51.754476+00:00",
+      "monotonic_ns": 493745722824875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:52.276639+00:00",
+      "monotonic_ns": 493746244985166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:52.798860+00:00",
+      "monotonic_ns": 493746767206500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:53.329298+00:00",
+      "monotonic_ns": 493747297636250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.6,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:53.861535+00:00",
+      "monotonic_ns": 493747829879416,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 11.7,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:54.393124+00:00",
+      "monotonic_ns": 493748361458833,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.7,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:54.918855+00:00",
+      "monotonic_ns": 493748887191000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:55.444244+00:00",
+      "monotonic_ns": 493749412574333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:55.975482+00:00",
+      "monotonic_ns": 493749943813208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:56.505823+00:00",
+      "monotonic_ns": 493750474146541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:57.036816+00:00",
+      "monotonic_ns": 493751005141333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:57.565863+00:00",
+      "monotonic_ns": 493751534181791,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:58.096902+00:00",
+      "monotonic_ns": 493752065221166,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 20.7,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:58.621975+00:00",
+      "monotonic_ns": 493752590289916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:59.153878+00:00",
+      "monotonic_ns": 493753122197333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75912,
+          "cpu_percent": 86.2,
+          "rss_kib": 343744,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:04:59.687673+00:00",
+      "monotonic_ns": 493753655987500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75912,
+          "cpu_percent": 98.5,
+          "rss_kib": 343744,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:00.222079+00:00",
+      "monotonic_ns": 493754190388208,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 10.2,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75912,
+          "cpu_percent": 100.0,
+          "rss_kib": 343744,
+          "command": "python3.12"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:00.753758+00:00",
+      "monotonic_ns": 493754722063208,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 14.4,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:01.285007+00:00",
+      "monotonic_ns": 493755253306208,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 18.5,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 656,
+          "cpu_percent": 14.3,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.6,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 75927,
+          "cpu_percent": 13.0,
+          "rss_kib": 45296,
+          "command": "gh"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:01.810226+00:00",
+      "monotonic_ns": 493755778523333,
+      "tasks": [
+        {
+          "pid": 656,
+          "cpu_percent": 12.2,
+          "rss_kib": 77744,
+          "command": "loginwindow"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:02.340162+00:00",
+      "monotonic_ns": 493756308459416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:02.866029+00:00",
+      "monotonic_ns": 493756834322375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:03.396583+00:00",
+      "monotonic_ns": 493757364874208,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 35.5,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:03.927293+00:00",
+      "monotonic_ns": 493757895580750,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 11.0,
+          "rss_kib": 42464,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 98.9,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:04.458452+00:00",
+      "monotonic_ns": 493758426740000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:04.989454+00:00",
+      "monotonic_ns": 493758957736666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:05.520595+00:00",
+      "monotonic_ns": 493759488874291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:06.045594+00:00",
+      "monotonic_ns": 493760013870416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:06.574728+00:00",
+      "monotonic_ns": 493760543008916,
+      "tasks": [
+        {
+          "pid": 17205,
+          "cpu_percent": 12.1,
+          "rss_kib": 33504,
+          "command": "PerfPowerService"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:07.104897+00:00",
+      "monotonic_ns": 493761073170250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:07.630693+00:00",
+      "monotonic_ns": 493761598962666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:08.161492+00:00",
+      "monotonic_ns": 493762129760958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:08.689600+00:00",
+      "monotonic_ns": 493762657861333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:09.216861+00:00",
+      "monotonic_ns": 493763185119333,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 12.3,
+          "rss_kib": 42464,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:09.742323+00:00",
+      "monotonic_ns": 493763710580125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:10.273204+00:00",
+      "monotonic_ns": 493764241456958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107776,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:10.797683+00:00",
+      "monotonic_ns": 493764765935291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11107792,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:11.325363+00:00",
+      "monotonic_ns": 493765293612416,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11108224,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:11.856207+00:00",
+      "monotonic_ns": 493765824454333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11108256,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:12.387174+00:00",
+      "monotonic_ns": 493766355418125,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 11108272,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:12.915451+00:00",
+      "monotonic_ns": 493766883689750,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11109808,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:13.445940+00:00",
+      "monotonic_ns": 493767414177541,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:13.972049+00:00",
+      "monotonic_ns": 493767940289833,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 21.3,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 18.8,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:14.500131+00:00",
+      "monotonic_ns": 493768468370291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:15.031152+00:00",
+      "monotonic_ns": 493768999381083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:15.551854+00:00",
+      "monotonic_ns": 493769520084083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:16.074510+00:00",
+      "monotonic_ns": 493770042738958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:16.605258+00:00",
+      "monotonic_ns": 493770573479875,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.7,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:17.133039+00:00",
+      "monotonic_ns": 493771101257083,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:17.663003+00:00",
+      "monotonic_ns": 493771631220666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:18.186622+00:00",
+      "monotonic_ns": 493772154839375,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114160,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:18.717574+00:00",
+      "monotonic_ns": 493772685782666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:19.248490+00:00",
+      "monotonic_ns": 493773216696666,
+      "tasks": [
+        {
+          "pid": 59372,
+          "cpu_percent": 19.5,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:19.777177+00:00",
+      "monotonic_ns": 493773745387291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:20.299420+00:00",
+      "monotonic_ns": 493774267624250,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:20.822101+00:00",
+      "monotonic_ns": 493774790303333,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:21.352119+00:00",
+      "monotonic_ns": 493775320316666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:21.883136+00:00",
+      "monotonic_ns": 493775851330708,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:22.411494+00:00",
+      "monotonic_ns": 493776379685666,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:22.939602+00:00",
+      "monotonic_ns": 493776907789583,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:23.464145+00:00",
+      "monotonic_ns": 493777432340041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76088,
+          "cpu_percent": 47.8,
+          "rss_kib": 332112,
+          "command": "lake"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:23.996162+00:00",
+      "monotonic_ns": 493777964348625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76088,
+          "cpu_percent": 35.2,
+          "rss_kib": 616976,
+          "command": "lake"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 12.6,
+          "rss_kib": 65424,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:24.525344+00:00",
+      "monotonic_ns": 493778493524875,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 34.3,
+          "rss_kib": 3552,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 14.7,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 99.0,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 48.7,
+          "rss_kib": 210960,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:25.048743+00:00",
+      "monotonic_ns": 493779016923916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.8,
+          "rss_kib": 11114176,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 47.8,
+          "rss_kib": 313024,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:25.580717+00:00",
+      "monotonic_ns": 493779548892916,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.0,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 37.5,
+          "rss_kib": 883984,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:26.105044+00:00",
+      "monotonic_ns": 493780073216500,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.2,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 20.9,
+          "rss_kib": 1240208,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:26.627151+00:00",
+      "monotonic_ns": 493780595320958,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 98.8,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 47.7,
+          "rss_kib": 1460016,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:27.158616+00:00",
+      "monotonic_ns": 493781126784208,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        },
+        {
+          "pid": 76115,
+          "cpu_percent": 81.9,
+          "rss_kib": 1623664,
+          "command": "lean"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:27.689208+00:00",
+      "monotonic_ns": 493781657372000,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.9,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:28.220204+00:00",
+      "monotonic_ns": 493782188366041,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.5,
+          "rss_kib": 11114192,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:28.747158+00:00",
+      "monotonic_ns": 493782715316625,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 99.4,
+          "rss_kib": 11114208,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:29.271709+00:00",
+      "monotonic_ns": 493783239865166,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114208,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:29.802797+00:00",
+      "monotonic_ns": 493783770951458,
+      "tasks": [
+        {
+          "pid": 844,
+          "cpu_percent": 28.1,
+          "rss_kib": 3600,
+          "command": "sysmond"
+        },
+        {
+          "pid": 59372,
+          "cpu_percent": 21.0,
+          "rss_kib": 42416,
+          "command": "Activity Monitor"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114208,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:30.324585+00:00",
+      "monotonic_ns": 493784292737291,
+      "tasks": [
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114208,
+          "command": "quantized.test"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-03T01:05:30.854956+00:00",
+      "monotonic_ns": 493784823107666,
+      "tasks": [
+        {
+          "pid": 1,
+          "cpu_percent": 24.8,
+          "rss_kib": 27136,
+          "command": "launchd"
+        },
+        {
+          "pid": 74594,
+          "cpu_percent": 100.1,
+          "rss_kib": 11114224,
+          "command": "quantized.test"
+        }
+      ]
+    }
+  ],
+  "launch": {
+    "time": "2026-12-03T01:02:23.240198+00:00",
+    "monotonic_ns": 493597209298583
+  },
+  "pid": 74594,
+  "exit_code": 0,
+  "finish": {
+    "time": "2026-12-03T01:05:31.358886+00:00",
+    "monotonic_ns": 493785327045291
+  },
+  "postflight": {
+    "time": "2026-12-03T01:05:31.378679+00:00",
+    "monotonic_ns": 493785346819708,
+    "tasks": [
+      {
+        "pid": 1,
+        "cpu_percent": 12.9,
+        "rss_kib": 27136,
+        "command": "launchd"
+      }
+    ]
+  },
+  "artifact_sha256": "c5f77f362cacc770f1fcd17b308ae532d3009c58af9a54f331ab581cebbeaf8e"
+}

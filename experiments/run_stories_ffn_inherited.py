@@ -11,7 +11,7 @@ import uuid
 
 from experiments.stories_ffn_inherited_replay import (
     ADJUSTED_LAYER_SOURCES, ATTRIBUTION_LAYER_SOURCES, BASIS_LAYER_SOURCES, COMMUTED_LAYER_SOURCES,
-    LADDER_LAYER_SOURCES, LAYER_SOURCES, ODD_SOURCES, SOURCES, source_digest,
+    LADDER_LAYER_SOURCES, LAYER_SOURCES, ODD_SOURCES, PROJECTED_LAYER_SOURCES, RESTORED_LAYER_SOURCES, SOURCES, source_digest,
 )
 from experiments.stories_ffn_single_query_replay import ROOT, digest, require
 
@@ -40,7 +40,10 @@ def main():
                 "082": ("FIRST_LAYER", "TestBatch082FirstLayerBasis", BASIS_LAYER_SOURCES),
                 "083": ("FIRST_LAYER", "TestBatch083CommutedLayer", COMMUTED_LAYER_SOURCES),
                 "085": ("FIRST_LAYER", "TestBatch085LayerAttribution", ATTRIBUTION_LAYER_SOURCES),
-                "087": ("FIRST_LAYER", "TestBatch087ActivationLadder", LADDER_LAYER_SOURCES)}
+                "087": ("FIRST_LAYER", "TestBatch087ActivationLadder", LADDER_LAYER_SOURCES),
+                "088": ("FIRST_LAYER", "TestBatch088RestoredCommutedLayer", RESTORED_LAYER_SOURCES),
+                "090": ("FIRST_LAYER", "TestBatch090RestoredCommutedCPU", RESTORED_LAYER_SOURCES),
+                "092": ("FIRST_LAYER", "TestBatch092ProjectedCommuted", PROJECTED_LAYER_SOURCES)}
     p.add_argument("batch", choices=profiles)
     p.add_argument("mode", choices=("qualification", "timing"))
     p.add_argument("--fixture", type=Path)
@@ -49,7 +52,8 @@ def main():
     a = p.parse_args()
     batch, mode = a.batch, a.mode
     require((batch == "083") == (a.basis is not None), "Batch 083 requires an explicit special basis")
-    require(batch not in {"083", "085", "087"} or mode == "qualification", "this profile covers the untimed screen")
+    require(batch not in {"083", "085", "087", "088"} or mode == "qualification", "this profile covers the untimed screen")
+    require(batch != "090" or mode == "timing", "Batch 090 times the qualified Batch 088 executable")
     folder = ROOT / ".check" / f"b{batch}"
     binary = folder / "quantized.test"
     execution = str(uuid.uuid4())
@@ -73,6 +77,10 @@ def main():
         require(qualification["mode"] == "qualification" and qualification["completed"] is True
                 and qualification["source_sha256"] == source_sha and qualification["binary_sha256"] == binary_sha
                 and qualification["source_revision"] == env[f"{prefix}_SOURCE_REVISION"], "qualification does not bind the executable")
+        if batch == "090":
+            require(qualification["schema"] == "mollu/batch-088/restored-commuted-layer/v1", "expected both-arm Batch 088 qualification")
+        if batch == "092":
+            require(qualification["schema"] == "mollu/batch-092/projected-commuted-layer/v1", "expected both-arm Batch 092 qualification")
         if a.basis is not None:
             require(a.basis == qualification["selected_basis"], "special basis differs from qualification")
         env[f"{prefix}_QUALIFICATION_SHA256"] = digest(raw)

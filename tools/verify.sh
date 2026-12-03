@@ -183,6 +183,30 @@ python3 -m experiments.stories_layer_attribution_replay --check-current-sources 
 python3 -c 'from experiments.stories_two_token_rank import packing_check; packing_check()'
 python3 -m experiments.stories_activation_ladder_replay --check-current-sources \
   | diff - benchmarks/batch-087-activation-ladder-replay.json
+python3 -m experiments.stories_restored_commuted_replay --failure --check-current-sources \
+  | diff - benchmarks/batch-088-restored-commuted-replay.json
+python3 -m experiments.stories_projected_commuted_replay --check-current-sources \
+  --timing benchmarks/batch-092-projected-commuted-timing.json \
+  --timing-process benchmarks/batch-092-projected-commuted-timing-process.json \
+  | diff - benchmarks/batch-092-projected-commuted-replay.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 - <<'PY'
+import json
+from pathlib import Path
+
+from experiments.stories_deferred_cache_norm import exact_fixture
+from experiments.stories_two_token_lut import shared_mvb
+
+b089 = json.loads(Path("benchmarks/batch-089-two-token-lut.json").read_bytes())
+table = b089["selected_table"]
+assert shared_mvb(table, b089["max_sum_abs_output_head_sensitivity"],
+                  b089["B036_lwe_dimension"], b089["selected_ckks"]) == table["shared_mvb"]
+b091 = json.loads(Path("benchmarks/batch-091-deferred-cache-normalization.json").read_bytes())
+assert exact_fixture() == b091["exact_fixture"]
+PY
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  python3 -m experiments.stories_mvb_mask_rank \
+  --b089 benchmarks/batch-089-two-token-lut.json \
+  --verify benchmarks/batch-093-mvb-mask-rank.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -57,12 +57,21 @@ Every batch links its frozen claims, proofs, measurements, and independent revie
 
 ### Current CPU results
 
-The boosted first-layer CKKS profile passed sixteen encrypted
-Stories260K requests. Its antiderivative RMS error fell about
-75% in both key draws, with unchanged serialized sizes and a larger
-exposed modulus. Separate tests rejected the first two-prime and
-short-depth precision profiles and two narrow continuation routes.
-[Batch 087](research/batches/087-antiderivative-scale-ladder.md) · [Batches 082–086](research/decisions/batches-082-086.md) · [Continuation](research/continuation.md)
+The 18-prime CKKS schedule with real projection passed sixteen
+encrypted requests for the complete position-zero Stories260K first
+layer. Against the qualified 20-prime schedule, it used **11.11% less
+paired median CPU time**, **10.39% fewer serialized key bytes**, and
+**9.52% fewer ciphertext round-trip bytes**. All twelve timed pairs
+favored the shorter circuit across four key draws. The CPU window
+lacked a cooperative reservation, so the timings are diagnostic.
+Uniform precision and security equivalence remain open.
+[Batch 092](research/batches/092-real-projected-commuted.md) · [Independent review](research/reviews/batch-092-independent.md)
+
+The two-private-token attention study found a separate multi-value
+lookup candidate. Its finite reference passes the fitted output gate
+and its modeled work is lower before encrypted conversions.
+The full encrypted round trip and its cost remain open.
+[Batch 089](research/batches/089-two-token-logit-lookup.md) · [Batches 088–093 decisions](research/decisions/batches-088-093.md) · [Continuation](research/continuation.md)
 
 ### Batches 014–023
 

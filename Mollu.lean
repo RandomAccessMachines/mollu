@@ -49,3 +49,4 @@ import Mollu.StripedAffine
 import Mollu.ResidueFold
 import Mollu.QuotientDestination
 import Mollu.CommutedRMS
+import Mollu.MomentCertificate

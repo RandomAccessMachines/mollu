@@ -442,3 +442,35 @@ fixed public sigmoid matrix over their vocabulary. Truncating
 per-head gate SVD misses the all-pair maximum error gate. The
 matched complex CKKS product can use the same unary factors.
 [Performer](https://arxiv.org/abs/2009.14794) · [THOR](https://eprint.iacr.org/2024/1881) · [Batch 086](batches/086-two-private-token-rank.md)
+
+## Batches 088–093 scale placement and narrow nonlinear switching
+
+EVA and ELASM explain rescale placement and scale choices in native
+CKKS. The commuted-layer test joins affine outputs and inverse RMS
+at an application-specific scale, and the real projection uses
+the established conjugation identity. The demonstrated contribution
+is the two-level smaller composed schedule and measured first-layer
+tradeoff under the stated contract. Moving query normalization
+through the score dot must additionally account for the prefix of
+the normalized cache key.
+[EVA](https://doi.org/10.1145/3385412.3386023) · [ELASM](https://www.usenix.org/conference/usenixsecurity23/presentation/lee-yongwoo) · [Projected layer](batches/092-real-projected-commuted.md) · [Cache depth](batches/091-deferred-cache-normalization.md)
+
+Guimarães, Borin and Aranha describe Carpov shared blind rotation
+in their multi-value bootstrap and specialize it to a sigmoid.
+Batch 089 models those established operations on two coupled
+coefficients needed at eight actual attention gaps. The finite
+output-observable certificate separates this application from a
+single low-degree polynomial on all heads. Both affine outputs
+share an index and error source. OpenFHE's pinned round-trip
+examples supply a direct backend reference at other precision
+contracts. The modeled gains precede the required switches.
+[Guimarães, Borin and Aranha](https://antonioguimaraes.org/publications/functional-bootstrap-tfhe/) · [OpenFHE scheme switching](https://github.com/openfheorg/openfhe-development/blob/v1.4.2/src/pke/examples/scheme-switching.cpp) · [Batch 089](batches/089-two-token-logit-lookup.md)
+
+Batch 093 rules out a shorter unkeyed word-linear sketch when
+the multi-value correction must support full negacyclic source
+secret action. GHPS changes rings through key-dependent material.
+HERMES charges MLWE-based packing, and functional key switching
+performs a keyed linear map. Those algorithms have a different
+interface. The bound prices the sketch alone and leaves the
+cost of a keyed return open.
+[GHPS](https://web.eecs.umich.edu/~cpeikert/pubs/ring-switching.pdf) · [HERMES](https://eprint.iacr.org/2023/1244) · [Functional key switching](https://doi.org/10.1515/jmc-2019-0026) · [Batch 093](batches/093-multi-value-mask-compression.md)

@@ -26,6 +26,9 @@ COMMUTED_LAYER_SOURCES = ("stories_commuted_layer_campaign_test.go", "stories_co
 ATTRIBUTION_LAYER_SOURCES = ("stories_layer_attribution_test.go", *BASIS_LAYER_SOURCES)
 LADDER_LAYER_SOURCES = ("stories_activation_ladder_test.go", "stories_commuted_layer_campaign_test.go",
                         "stories_layer_attribution_test.go", "stories_commuted_rms_test.go", *BASIS_LAYER_SOURCES)
+RESTORED_LAYER_SOURCES = ("stories_restored_commuted_layer_test.go", "stories_restored_commuted_rms_test.go",
+                          "stories_restored_cpu_test.go", *LADDER_LAYER_SOURCES)
+PROJECTED_LAYER_SOURCES = ("stories_projected_commuted_test.go", *RESTORED_LAYER_SOURCES)
 PARTS = ("projections_ns", "activation_ns", "down_ns", "real_output_ns",
          "response_codec_ns", "decrypt_ns", "decode_ns")
 

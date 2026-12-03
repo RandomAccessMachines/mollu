@@ -340,12 +340,17 @@
     "ALG-44": {
       "scope": "Commuting an inverse-RMS scalar with a public linear row",
       "statement": "The exact row lives over a normed field with finitely many input coordinates. Both operation orders refer to the same weights, features, and inverse-root slot values. The public map is linear and includes the learned per-channel weights. The ordering difference vanishes when the inverse root equals a common value on the contributing inputs and output slot.",
-      "status": "Lean proves the row difference, its weighted norm bound, and invariance under a common offset in the scalar. The bound excludes independent backend errors between the schedules. The tested two-level reduction fails the fixed physical output contract."
+      "status": "Lean proves the row difference, its weighted norm bound, and invariance under a common offset in the scalar. The bound excludes independent backend errors between the schedules. The earlier short profiles failed the physical output contract. The Batch 092 short profile adds real projection on the two relevant operands and passes sampled qualification."
     },
     "ALG-45": {
       "scope": "Keyless negacyclic grade projection for exact first-layer table words",
       "statement": "The input phase is one monomial times a nonzero field scalar. The public multiplication is by a single fixed table. The retained payload is grade zero in a declared fixed coefficient layout. The ternary secret lies entirely in the base ring. The separate four-grade calculation assumes independent uniform mask grades and bounded fresh integer error.",
       "status": "The base-linear projector implies one orbit per grade under signed coordinate permutation and nonzero scalar. Exact finite signatures reject degree greater than 64 for the hashed integer tables at N=32768. The conditional small-secret arithmetic count leaves full-degree switched alternatives and joint security open."
+    },
+    "ALG-46": {
+      "scope": "Public linear compression of a multi-value negacyclic mask over the 64-bit torus word ring",
+      "statement": "The source mask has all N free coordinates, the public sketch is linear over Z/(2^64) and has k output words, and the decoder must work with every monomial basis secret using only the sketch and that secret. The same scope covers a set of secret actions that spans those probes. The deterministic approximation claim demands error strictly below one quarter of the torus for every mask and permitted secret.",
+      "status": "The exact integer replay checks both extraction polynomials in the selected lookup. The algebra requires all N words for either derivative mask with nonzero reduction modulo two. Keyed preprocessing, other mask distributions, bit-packed nonlinear sketches and probabilistic error have separate scope."
     },
     "NUM-12": {
       "scope": "Sampled physical-slot output error attribution in the first-layer FFN",
@@ -356,6 +361,16 @@
       "scope": "Finite two-token attention factorization and ideal fixed-point sizing",
       "statement": "The public checkpoint is fixed at the first layer and positions zero and one. Each hidden token supplies unary public features under a compatible encryption basis. The two-key softmax is a sigmoid of the actual RoPE logit difference. The exact fixed-point model assumes nearest-even bounded operands and no intermediate rounding in the direct signed CRT continuation.",
       "status": "Every frozen SVD rank through 128 misses the finite output gate. Exact arithmetic sizes the separate quantization-only diagnostic and witness; no encrypted run, general rank lower bound, uniform backend certificate, or alternative scheme advantage follows."
+    },
+    "NUM-14": {
+      "scope": "Finite moment-annihilation certificates and conditional two-token lookup error",
+      "statement": "Moment columns include the actual output weights and value contraction on each frozen row. One shared polynomial supplies the same coefficient across heads. The real witness annihilates every declared column, and an outward target enclosure supplies the strict separation. The lookup uses shared affine-coefficient indices, declared half-bin input displacement, and bounded accumulator error.",
+      "status": "Lean proves the separating implication. The independent exact rational and Decimal experiment verifies the degree-at-most-sixteen finite witness. Conditional lookup arithmetic passes the finite output gate. Real blind rotation, both bridge directions, correlated error and concrete security remain open."
+    },
+    "NUM-15": {
+      "scope": "Deferred query normalization with a persistent normalized CKKS key cache",
+      "statement": "The finite workload uses the actual RoPE and GQA weights and two independent private token IDs in a fixed public-model fixture. The shared normalized cached K is produced in the same chain at its declared depth. Native and deferred schedules charge identical score demultiplexing, interpret the same real attention target, and retain ordinary cache updates.",
+      "status": "The degree-nine reciprocal fits the finite attention contract. The same-chain cached key arrives too low to make the tested delayed join save a level. Even an optimistic anchor-mask fusion reaches only a tie against the existing masked baseline. A refreshed or separately provisioned cache requires a separate measured comparison."
     }
   }
 }

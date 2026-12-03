@@ -11,16 +11,25 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-The boosted sequential one-P layer qualifies all sixteen encrypted
-requests. Antiderivative RMS falls by about 75% in each draw at
-unchanged key and wire widths with 10 extra exposed modulus bits.
-Spend some of the shorter schedule's recovered Q budget on
-both affine/product joins. Test the repaired 18-prime commuted
-schedule against this qualified 20-prime control. Keep both
-affine branches at nominal scale, retain the stronger antiderivative
-ladder, and check intermediate and full physical output gates
-before reserving a CPU timing window.
-[Batch 087](batches/087-antiderivative-scale-ladder.md) · [Exact next profile](continuation.md)
+Test the encrypted boundary of the Batch 089 shared multi-value
+lookup on two-token Stories260K attention. Use a full-mask degree-8192
+accumulator and measure phase error after the blind rotation and
+both public extraction differences. Then test a charged return that
+continues in the level-14 CKKS consumer representation. The public
+table and selected packed CKKS comparator already have finite
+accuracy and work references. Freeze both key and conversion costs
+before comparing complete execution.
+The unkeyed smaller mask fails under full secret action. Price
+any smaller keyed representation as a separate conversion.
+[Batch 089](batches/089-two-token-logit-lookup.md) · [Batch 093](batches/093-multi-value-mask-compression.md) · [Continuation](continuation.md)
+
+The position-zero implementation control now includes the 18-prime
+real-projected CKKS first layer. Its numerical gate covers all
+physical slots. Across four key draws, diagnostic
+CPU time fell by 11.11% paired median with smaller serialized key
+and round-trip payloads. A longer-context comparison needs a new
+accuracy and workload contract.
+[Batch 092](batches/092-real-projected-commuted.md)
 
 Odd-stride CKKS reduces paired diagnostic server time by 22.03%
 and serialized evaluation keys by 40.04% on the pretrained

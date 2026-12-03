@@ -351,6 +351,16 @@ Mollu.MaskReuse.round_bounded_digit (d E t e : ℤ) (gap : 4 * E < d) (he : -2 *
   (d * t + e + d / 2) / d = t
 Mollu.MaskReuse.unique_bounded_digit (d E z t u e f : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E)
   (hf : -2 * E ≤ f ∧ f ≤ 2 * E) (ht : d * t + e = z) (hu : d * u + f = z) : t = u
+Mollu.MomentCertificate.certificate_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} (samples : Finset I)
+  (columns : Finset J) (weight target : I → ℝ) (moment : I → J → ℝ) (coeff : J → ℝ) (budget : ℝ)
+  (annihilates : ∀ j ∈ columns, ∑ i ∈ samples, weight i * moment i j = 0)
+  (uniform : ∀ i ∈ samples, |target i - ∑ j ∈ columns, coeff j * moment i j| ≤ budget) :
+  |∑ i ∈ samples, weight i * target i| ≤ (∑ i ∈ samples, |weight i|) * budget
+Mollu.MomentCertificate.refutes_uniform_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} (samples : Finset I)
+  (columns : Finset J) (weight target : I → ℝ) (moment : I → J → ℝ) (coeff : J → ℝ) (budget : ℝ)
+  (annihilates : ∀ j ∈ columns, ∑ i ∈ samples, weight i * moment i j = 0)
+  (separates : (∑ i ∈ samples, |weight i|) * budget < |∑ i ∈ samples, weight i * target i|) :
+  ∃ i ∈ samples, budget < |target i - ∑ j ∈ columns, coeff j * moment i j|
 Mollu.NativeKeyPrefix.prefix_accumulator_and_switch.{u_1, u_2} {used cap full : ℕ} (useFits : used ≤ cap)
   (capFits : cap ≤ full) {P : Type u_1} {Q : Fin full → Type u_2} [Semiring P] [(q : Fin full) → Ring (Q q)]
   (key : Mollu.NativeKeyPrefix.Bank P Q)

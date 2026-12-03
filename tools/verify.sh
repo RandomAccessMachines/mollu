@@ -448,6 +448,7 @@ python3 -m experiments.stories_b257_unit_drop_scale --verify
 python3 -m experiments.review_b257_unit_drop_scale
 python3 -m experiments.stories_b258_late_bgv_square --verify
 python3 -m experiments.stories_b259_high_fold_drop --verify
+python3 -m experiments.review_b259_masked_drop
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

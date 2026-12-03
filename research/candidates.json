@@ -5987,7 +5987,7 @@
       "memory": "Every native first-packet forecast exceeds B254. The split four-key tight forecast saves 632,970 B up front and adds 267,894 B per subsequent packet, with unimplemented codec and compatible shared-bank assumptions.",
       "weaknesses": ["Canonical clean phases omit real masks, the high producer and switching errors. Joint and matched security are open. Tight modeled packet sizes are separate from actual serialization."],
       "counterexamples": ["research/reviews/batch-259-independent.md"],
-      "implementation": ["experiments/stories_b259_high_fold_drop.py"],
+      "implementation": ["experiments/stories_b259_high_fold_drop.py", "experiments/review_b259_masked_drop.py"],
       "benchmarks": ["benchmarks/batch-259-high-fold-drop.json"],
       "review": "research/reviews/batch-259-independent.md",
       "status": {"exact_arithmetic": "Transparent phase exact", "native": "Unexecuted", "runtime": "No campaign admitted", "object_size_forecast": "Loses first native wire", "security": "Open"},

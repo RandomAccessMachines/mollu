@@ -245,6 +245,23 @@ python3 -m experiments.stories_modular_value replay \
   --verify benchmarks/batch-109-modular-value-replay.json
 python3 -m experiments.stories_packed_attention \
   --verify benchmarks/batch-110-packed-attention-replay.json
+python3 -m experiments.stories_guarded_lift --verify
+python3 -m experiments.stories_digit_lookup \
+  | diff - benchmarks/batch-111-digit-lookup-replay.json
+python3 -m experiments.stories_digit_product --batch 112 \
+  | diff - benchmarks/batch-112-digit-product-replay.json
+python3 -m experiments.stories_coordinate_product \
+  --verify benchmarks/batch-113-coordinate-product-replay.json
+python3 -m experiments.stories_digit_product --batch 114 \
+  | diff - benchmarks/batch-114-asymmetric-digit-product-replay.json
+python3 -m experiments.stories_paired_horner \
+  | diff - benchmarks/batch-115-paired-horner-replay.json
+python3 -m experiments.stories_prepared_cubic \
+  | diff - benchmarks/batch-116-prepared-cubic-replay.json
+python3 -m experiments.stories_noisy_gap_projection \
+  | diff - benchmarks/batch-116-noisy-gap-projection.json
+python3 -m experiments.stories_guarded_cubic \
+  | diff - benchmarks/batch-117-guarded-cubic-replay.json
 lake env lean experiments/ReferenceQuotientDestination.lean
 lake env lean experiments/ReferenceKeyGraphSecurity.lean
 python3 -m experiments.lattice_security_audit --check

@@ -1,0 +1,242 @@
+{
+  "asymmetric_operand": {
+    "conditional_envelopes": [
+      {
+        "digit_envelopes": [
+          {
+            "a3": 851,
+            "gap": -1568,
+            "magnitude": 1334368,
+            "signed_digit": -1568,
+            "table_bin": -11
+          },
+          {
+            "magnitude": 0
+          }
+        ],
+        "radix": 32768
+      },
+      {
+        "digit_envelopes": [
+          {
+            "a3": -2335,
+            "gap": -416,
+            "magnitude": 971360,
+            "signed_digit": -416,
+            "table_bin": -2
+          },
+          {
+            "a3": -1784,
+            "gap": -544,
+            "magnitude": 1784,
+            "signed_digit": -1,
+            "table_bin": -3
+          }
+        ],
+        "radix": 1024
+      }
+    ],
+    "guarded_cubic": {
+      "exact_noiseless_guard_envelope": "1/128",
+      "one_less_plane_witnesses": [
+        {
+          "address": 579,
+          "cutoffs": [
+            4,
+            4
+          ],
+          "digit_residuals": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "-8",
+            "0"
+          ],
+          "fixture": "model:259:421:2",
+          "gap_integer": 9228,
+          "residue_difference": -8796093022208
+        },
+        {
+          "address": -118,
+          "cutoffs": [
+            5,
+            3
+          ],
+          "digit_residuals": [
+            "0",
+            "0",
+            "0",
+            "-509090297/536870912",
+            "-581040569/536870912",
+            "-10854027/1073741824"
+          ],
+          "fixture": "model:416:457:1",
+          "gap_integer": -1869,
+          "residue_difference": -1100585369600
+        }
+      ],
+      "ordinary_value_product_witness": {
+        "actual_coefficient_zero": 506200431352,
+        "address": 1,
+        "desired_coefficient_zero": 0,
+        "fixture": "witness:5:113:0",
+        "gap_integer": 59,
+        "nonzero_even_coefficients": 1024,
+        "value_monomial_degree": 2
+      },
+      "scope": "even coefficients over all folded table rows at the six frozen gaps"
+    },
+    "held_out_2_plane_witness": {
+      "a3": -2335,
+      "draw": 1,
+      "gap": -315,
+      "head": 3,
+      "omitted_digit_error": "-735525/1048576",
+      "radix": 1024,
+      "residue_difference": -1048576,
+      "retained_planes": 2,
+      "tokens": [
+        490,
+        505
+      ]
+    },
+    "lookup_sha256": "659b885385c5c111d34a11eaca64d10b38052bbf3135494ec5551a68270b4efd"
+  },
+  "coordinate_products_checked": 512,
+  "fixture_sha256": "1928c21aceb7790dd398f164137c02568e3f4d49a95a177c5e641cdd91977394",
+  "held_out_row": {
+    "a3": -2648,
+    "draw": 1,
+    "gap": 59,
+    "head": 0,
+    "tokens": [
+      59,
+      218
+    ]
+  },
+  "plaintext_modulus": "576460752303423488",
+  "ring_degree": 2048,
+  "rows": [
+    {
+      "constant_phase_m": [
+        "-2648",
+        "0",
+        "331/134217728",
+        "0"
+      ],
+      "constant_phase_n": [
+        "229435",
+        "-7",
+        "-59/1073741824",
+        "0"
+      ],
+      "nonconstant_decoded_coefficients": 0,
+      "nonzero_quadratic_mask": true,
+      "planes": 2,
+      "product_constant_error": [
+        "0",
+        "0",
+        "37981257/67108864",
+        "-2317/134217728"
+      ],
+      "radix": 32768,
+      "residue_difference": 1073741824,
+      "secret_weight": 14
+    },
+    {
+      "constant_phase_m": [
+        "-2648",
+        "0",
+        "0",
+        "331/4398046511104"
+      ],
+      "constant_phase_n": [
+        "229435",
+        "-7",
+        "0",
+        "-59/35184372088832"
+      ],
+      "nonconstant_decoded_coefficients": 0,
+      "nonzero_quadratic_mask": true,
+      "planes": 3,
+      "product_constant_error": [
+        "0",
+        "0",
+        "0",
+        "37981257/2199023255552"
+      ],
+      "radix": 32768,
+      "residue_difference": 0,
+      "secret_weight": 14
+    },
+    {
+      "constant_phase_m": [
+        "424",
+        "-3",
+        "0",
+        "331/134217728",
+        "0",
+        "0"
+      ],
+      "constant_phase_n": [
+        "207931",
+        "-203",
+        "0",
+        "-59/1073741824",
+        "0",
+        "0"
+      ],
+      "nonconstant_decoded_coefficients": 20,
+      "nonzero_quadratic_mask": true,
+      "planes": 3,
+      "product_constant_error": [
+        "0",
+        "0",
+        "0",
+        "34411017/67108864",
+        "-537367/1073741824",
+        "0"
+      ],
+      "radix": 1024,
+      "residue_difference": 1073741824,
+      "secret_weight": 406
+    },
+    {
+      "constant_phase_m": [
+        "424",
+        "-3",
+        "0",
+        "0",
+        "331/137438953472",
+        "0"
+      ],
+      "constant_phase_n": [
+        "207931",
+        "-203",
+        "0",
+        "0",
+        "-59/1099511627776",
+        "0"
+      ],
+      "nonconstant_decoded_coefficients": 0,
+      "nonzero_quadratic_mask": true,
+      "planes": 4,
+      "product_constant_error": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "34411017/68719476736",
+        "-537367/1099511627776"
+      ],
+      "radix": 1024,
+      "residue_difference": 0,
+      "secret_weight": 406
+    }
+  ],
+  "scalar_coordinate_shifts_checked": 512,
+  "schema": "mollu/batch-111/guarded-lift-exact/v1",
+  "torus_modulus": "18446744073709551616",
+  "zero_low_plane_injections_checked": 672
+}

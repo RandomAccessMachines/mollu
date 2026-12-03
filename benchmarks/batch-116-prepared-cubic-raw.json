@@ -1,0 +1,2105 @@
+{
+  "arch": "arm64",
+  "base_bits": 10,
+  "binary_sha256": "c165cee5535434a5ccd56632a11c4f86577fe9bb48ad57878b6f938fe75942da",
+  "draws": [
+    {
+      "draw": 0,
+      "key_sha256": "395d555bd6b007f338f6ba4a717e5fc50e47c1a882b36888a15078b93f626747",
+      "serialized_key_bytes": 123863080,
+      "probes": [
+        {
+          "label": "witness:5:113:0",
+          "input_sha256": "bc063fa9d520604b0884ff8801c3666a9bfc669a89f053a76ef378d06f0d3ebd",
+          "gap_word": 126909080447,
+          "gap_integer": 59,
+          "coarse_address": 1,
+          "address_displacement": -2,
+          "first_arm": 0,
+          "prepared_powers": [
+            {
+              "word": 59,
+              "balanced_digits": [
+                59,
+                0
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "a58451c19d07fbc1e7badd8b42522128a46ede639550036ac797e87aaa441d7f",
+              "issue_wall_ns": 1957250,
+              "issue_process_cpu_ns": 1966000
+            },
+            {
+              "word": 3481,
+              "balanced_digits": [
+                409,
+                3,
+                0
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "77d8a454e0595e7dac27c877466ded78c7408f6a6d38f5a8d9943a0327da29e7",
+              "issue_wall_ns": 2907584,
+              "issue_process_cpu_ns": 2912000
+            },
+            {
+              "word": 205379,
+              "balanced_digits": [
+                -445,
+                201,
+                0,
+                0,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "e7edbd765a9510ab155dde078c4e53c9ff3f6301eaa3cc107229353abb41fc4a",
+              "issue_wall_ns": 4845791,
+              "issue_process_cpu_ns": 4847000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                0,
+                131231000320,
+                -527116001280,
+                357046437888,
+                -106395490816,
+                100730734592
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1656467943639488",
+                "coefficient_zero_peak_cell_numerator": "539898016311040"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                259032690688,
+                548559511552,
+                516049756160,
+                -495197462528,
+                178119897088,
+                16384
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1661198806286336",
+                "coefficient_zero_peak_cell_numerator": "561465907138560"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 303807917,
+          "lookup_process_cpu_ns": 304014000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -156232,
+                  "selected_torus_phases": [
+                    7926353719799394304,
+                    -2748456277964267520,
+                    -2658429191659520,
+                    -7345206435840,
+                    2455593308160,
+                    -4513579008
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -156232,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "97840511226052608",
+                    "coefficient_zero_peak_cell_numerator": "26224785704919040"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 8579668328,
+                  "selected_torus_phases": [
+                    6486269296618369024,
+                    3861777401209365504,
+                    -174862670169927680,
+                    143663177122405312,
+                    285324763389952,
+                    -3414140094464
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 8579668328,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "5774053167549382656",
+                    "coefficient_zero_peak_cell_numerator": "1546289081880206336"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506200431352,
+                  "selected_torus_phases": [
+                    -4691739007222808576,
+                    6483937277892241152,
+                    8129846399159640064,
+                    8476127306646120448,
+                    16835219753641472,
+                    -201992165292032
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 505131933436,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9322,
+                    "coefficient_zero_cells_at_or_beyond_half": 4,
+                    "peak_cell_numerator": "340668169580898680832",
+                    "coefficient_zero_peak_cell_numerator": "91230918587119163648"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2579541,
+              "product_process_cpu_ns": 2626000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 506744274944,
+                  "selected_torus_phases": [
+                    0,
+                    -5447380162816,
+                    -1062865242644209664,
+                    8501783858451138560,
+                    8281868347975168,
+                    8338058586112
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506744274944,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "98746554266504448",
+                    "coefficient_zero_peak_cell_numerator": "26333505701732352"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506744274944,
+                  "selected_torus_phases": [
+                    106280038957056,
+                    210521864218368,
+                    -1062656383173025792,
+                    8501579884555651072,
+                    8346205002049024,
+                    9283841763328
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506744274944,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "684014279626474752",
+                    "coefficient_zero_peak_cell_numerator": "215468108920651776"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506200431352,
+                  "selected_torus_phases": [
+                    -4755831578054492160,
+                    6462754930842216192,
+                    8040755710380695552,
+                    8492572990437115904,
+                    8305692399019520,
+                    24837694957568
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506200431352,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "866271389324024832",
+                    "coefficient_zero_peak_cell_numerator": "235758298754842624"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3353542,
+              "product_process_cpu_ns": 3361000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "model:273:426:5",
+          "input_sha256": "09df6538b12c49e7535dbe9a1d8bdf776cc968ad89fd3803239fc02818652681",
+          "gap_word": -2933941529329,
+          "gap_integer": -1366,
+          "coarse_address": -87,
+          "address_displacement": -1,
+          "first_arm": 1,
+          "prepared_powers": [
+            {
+              "word": -1366,
+              "balanced_digits": [
+                -342,
+                -1
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "bede4630729d9005fbc553131548fd8fbdae6be51a091612b43bfc54293c75a0",
+              "issue_wall_ns": 1972375,
+              "issue_process_cpu_ns": 1977000
+            },
+            {
+              "word": 1865956,
+              "balanced_digits": [
+                228,
+                -226,
+                2
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "5e2aff370344f3ef836cd1bafa5708a8539e0caa2cd4427617b3064e7e3d8f05",
+              "issue_wall_ns": 2916584,
+              "issue_process_cpu_ns": 2921000
+            },
+            {
+              "word": -2548895896,
+              "balanced_digits": [
+                -152,
+                188,
+                -383,
+                -2,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "ea5aac2347cea4454b26267e97ee6f0bc890231e40839efc2b2fedd5b62b5ba4",
+              "issue_wall_ns": 4868417,
+              "issue_process_cpu_ns": 4868000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": 679141703680,
+              "selected_torus_phases": [
+                0,
+                -317860392960,
+                9223371720289865728,
+                -7052636483348554240,
+                11127173714780160,
+                21366013163520
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 679141703680,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1618763823857664",
+                "coefficient_zero_peak_cell_numerator": "546224934825984"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 5264896,
+              "selected_torus_phases": [
+                -9223371935584004864,
+                387309013715210752,
+                90450536570847232,
+                88419783475200,
+                -528464692736,
+                0
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 5264896,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1847902239484416",
+                "coefficient_zero_peak_cell_numerator": "629567628836864"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 302967666,
+          "lookup_process_cpu_ns": 303377000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 4102430,
+                  "selected_torus_phases": [
+                    5152135702525334784,
+                    -1615974147042815488,
+                    70498001780359168,
+                    111301567348736,
+                    -18776070047232,
+                    -98556182528
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4102430,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "638768229620209664",
+                    "coefficient_zero_peak_cell_numerator": "297304359491250944"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 6100810220,
+                  "selected_torus_phases": [
+                    8857030082105180160,
+                    3332074962185223168,
+                    -5876052210439174144,
+                    87812166944609280,
+                    6500529593400832,
+                    93928377168896
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 5027062252,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 8925,
+                    "coefficient_zero_cells_at_or_beyond_half": 2,
+                    "peak_cell_numerator": "218523686976499557376",
+                    "coefficient_zero_peak_cell_numerator": "101693642809251463168"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": -7654565056840,
+                  "selected_torus_phases": [
+                    -3838259429863325696,
+                    -4728532482608705536,
+                    4806047532141694976,
+                    5685146976183524864,
+                    -2299868330596392960,
+                    -45088662026192896
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -1266298886822101,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12153,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9448004948223188637696",
+                    "coefficient_zero_peak_cell_numerator": "5097361437205115252736"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2601833,
+              "product_process_cpu_ns": 2587000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -15309518929920,
+                  "selected_torus_phases": [
+                    0,
+                    -1060188237824,
+                    -1855517864803446784,
+                    1403409198241619456,
+                    -250939461285404672,
+                    -311385452709888
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -15309518929920,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "553933385079889920",
+                    "coefficient_zero_peak_cell_numerator": "111000522562280960"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -5485454649344,
+                  "selected_torus_phases": [
+                    27917249150976,
+                    -3927291966676840448,
+                    5022333952338219008,
+                    203120278587645440,
+                    -90146797674061824,
+                    285972832057344
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -5485454649344,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "740344670636172288",
+                    "coefficient_zero_peak_cell_numerator": "279720728279195136"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -7654565056840,
+                  "selected_torus_phases": [
+                    -5908686967053254656,
+                    -1807243619985240064,
+                    2412184101551329280,
+                    705309528515468800,
+                    -125695485420593152,
+                    331754064443392
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -7654565056840,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1006950788254964736",
+                    "coefficient_zero_peak_cell_numerator": "401754223616208896"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3344667,
+              "product_process_cpu_ns": 3355000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "edge:272:-1",
+          "input_sha256": "17c37f03ddec06830c9e669a02c7f0646316b64673dd2be7a86e6266164ff4ee",
+          "gap_word": 1167157362688,
+          "gap_integer": 544,
+          "coarse_address": 35,
+          "address_displacement": 2,
+          "first_arm": 0,
+          "prepared_powers": [
+            {
+              "word": 544,
+              "balanced_digits": [
+                -480,
+                1
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "42911f29a0764642bcbe534b6ac2e057b7aaee0580580a284e61081c7fe7631a",
+              "issue_wall_ns": 1947875,
+              "issue_process_cpu_ns": 1951000
+            },
+            {
+              "word": 295936,
+              "balanced_digits": [
+                0,
+                289,
+                0
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "aad7efce91b8d0c35f303ca27cb8cf1fd46baff74449ccf5df6054737d195638",
+              "issue_wall_ns": 2903917,
+              "issue_process_cpu_ns": 2905000
+            },
+            {
+              "word": 160989184,
+              "balanced_digits": [
+                0,
+                -480,
+                154,
+                0,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "4f7862e1463b223602db6a692c6e4bbe5e59a8ef95e67c625124c959127f8348",
+              "issue_wall_ns": 4828958,
+              "issue_process_cpu_ns": 4830000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": -123211874304,
+              "selected_torus_phases": [
+                0,
+                -447454834688,
+                4611684992369611776,
+                -2067152146572103264,
+                -2018243275904000,
+                -3981652727808
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -123211874304,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1584367922500352",
+                "coefficient_zero_peak_cell_numerator": "1050235707920384"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": -2321920,
+              "selected_torus_phases": [
+                9223371227045641216,
+                -3954160916058427392,
+                -39889809961653248,
+                -38616321912832,
+                287436066816,
+                -20348928
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -2321920,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1613818406699008",
+                "coefficient_zero_peak_cell_numerator": "829244553822208"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 301965000,
+          "lookup_process_cpu_ns": 302400000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -2571616,
+                  "selected_torus_phases": [
+                    -6340830970950140928,
+                    -8346676424335872000,
+                    -44255185141421056,
+                    -279294159581184,
+                    -373406211618304,
+                    1550573993984
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -2571616,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "763559732725036576",
+                    "coefficient_zero_peak_cell_numerator": "382088666537562112"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 8089867264,
+                  "selected_torus_phases": [
+                    -113897387952963584,
+                    1732060965373628416,
+                    -8554819389405344512,
+                    248993167964974496,
+                    179119292742105088,
+                    -1468967291724800
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 11009650687994,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9404,
+                    "coefficient_zero_cells_at_or_beyond_half": 5,
+                    "peak_cell_numerator": "366658987951356367616",
+                    "coefficient_zero_peak_cell_numerator": "183169162599950635616"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": 4277675917312,
+                  "selected_torus_phases": [
+                    -669478051469328384,
+                    -1399683226485157888,
+                    -966869947932421120,
+                    -1011489709390220896,
+                    6503432154817506304,
+                    1063329441418176512
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 33047960809818075,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12228,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9448339698409286533120",
+                    "coefficient_zero_peak_cell_numerator": "6586739039947678469728"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2543791,
+              "product_process_cpu_ns": 2550000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 5038709669888,
+                  "selected_torus_phases": [
+                    0,
+                    395378798170112,
+                    -6196585913867971584,
+                    -7698112947087920736,
+                    82218460535270400,
+                    583597827581952
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 5038709669888,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "761334935034295200",
+                    "coefficient_zero_peak_cell_numerator": "404867889326194688"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 4351569952768,
+                  "selected_torus_phases": [
+                    9812803584,
+                    -9223208764371169280,
+                    -5250951007727381504,
+                    -779524396115086944,
+                    71066476396178432,
+                    747446398904320
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4351569952768,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "947299321335810048",
+                    "coefficient_zero_peak_cell_numerator": "311626079842833408"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 4277675917312,
+                  "selected_torus_phases": [
+                    8349859840,
+                    -6340666910364545024,
+                    -1915365452208663552,
+                    -2019394713155260000,
+                    69643290413886464,
+                    148577955276800
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4277675917312,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1209712472374449664",
+                    "coefficient_zero_peak_cell_numerator": "452852197863207328"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3367125,
+              "product_process_cpu_ns": 3375000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "limit:-4864",
+          "input_sha256": "e7b0a03dbf947cc7455e9f662944be8a077384e6c7126b9bd490cb88b1250c74",
+          "gap_word": -20890720927744,
+          "gap_integer": -9728,
+          "coarse_address": -606,
+          "address_displacement": 2,
+          "first_arm": 1,
+          "prepared_powers": [
+            {
+              "word": -9728,
+              "balanced_digits": [
+                -512,
+                -9
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "0039c59a375b3bb13b9bc16cea9fc10f9454a97db6157987094fdcf2e6b32542",
+              "issue_wall_ns": 1980917,
+              "issue_process_cpu_ns": 1985000
+            },
+            {
+              "word": 94633984,
+              "balanced_digits": [
+                0,
+                256,
+                90
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "e74b32fd539d2ffae2647020ba0f03b132704834bb0ff9a4b9b0c145916b0ac1",
+              "issue_wall_ns": 2913000,
+              "issue_process_cpu_ns": 2914000
+            },
+            {
+              "word": -920599396352,
+              "balanced_digits": [
+                0,
+                0,
+                -384,
+                167,
+                -1
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "79f03dc71c3a6e4f80350d74bbab4ea2ea77c157fdb7d94bc53c3b61a319039d",
+              "issue_wall_ns": 4856375,
+              "issue_process_cpu_ns": 4857000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": -8796093022208,
+              "selected_torus_phases": [
+                0,
+                -675554758656,
+                391938456576,
+                152207151104,
+                -144115742450174976,
+                -280459565591552
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -8796093022208,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1882878844600320",
+                "coefficient_zero_peak_cell_numerator": "691768072863744"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                823635611264,
+                -56299589120,
+                -113812285952,
+                -451242104832,
+                133219562496,
+                0
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1723722471577600",
+                "coefficient_zero_peak_cell_numerator": "843402865934336"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 303148583,
+          "lookup_process_cpu_ns": 303565000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 0,
+                  "selected_torus_phases": [
+                    -149801488740736,
+                    -216007575141888,
+                    25816639952384,
+                    -143980355524608,
+                    37170207536128,
+                    1423650586624
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 0,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "880541469315532800",
+                    "coefficient_zero_peak_cell_numerator": "221041955456552576"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 0,
+                  "selected_torus_phases": [
+                    76690938741129216,
+                    111939475267365888,
+                    -11265413781878272,
+                    73494949470141824,
+                    -17747011951441408,
+                    -1386526951492608
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -1095217702908,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9798,
+                    "coefficient_zero_cells_at_or_beyond_half": 5,
+                    "peak_cell_numerator": "449270047289635155968",
+                    "coefficient_zero_peak_cell_numerator": "114549331735041540096"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    -2372256813380534272,
+                    -2662992306306125824,
+                    4760438094322613248,
+                    -634540622966632448,
+                    8280903699183907840,
+                    1029073261064623104
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 32030935436078972,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12272,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9444372083401028796416",
+                    "coefficient_zero_peak_cell_numerator": "8627853881176964673536"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2552333,
+              "product_process_cpu_ns": 2560000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    0,
+                    408327490105856,
+                    -58404444554240,
+                    314542878543872,
+                    -143823218203347968,
+                    -755251845262336
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "953019480376606720",
+                    "coefficient_zero_peak_cell_numerator": "418127349868396544"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    1024458752,
+                    622194482082304,
+                    4135926053888,
+                    279866881069056,
+                    -143953699365571584,
+                    -771361211608064
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1196777856996343808",
+                    "coefficient_zero_peak_cell_numerator": "637127148627820544"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    -12007243776,
+                    622180482839040,
+                    -108828377375744,
+                    169016947494912,
+                    -143862159577697280,
+                    -1007611005496320
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1196766808632590336",
+                    "coefficient_zero_peak_cell_numerator": "637112826434420736"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3350167,
+              "product_process_cpu_ns": 3360000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "draw": 1,
+      "key_sha256": "a96b73caaa47b112ee94474892f784e0e87cdff1949ced5e99e7b7f0e4c213f2",
+      "serialized_key_bytes": 123863080,
+      "probes": [
+        {
+          "label": "witness:5:113:0",
+          "input_sha256": "87c538cfc62e943193e007141951709f14fbaf878a036e24502a112dba764066",
+          "gap_word": 126909080447,
+          "gap_integer": 59,
+          "coarse_address": 6,
+          "address_displacement": 3,
+          "first_arm": 1,
+          "prepared_powers": [
+            {
+              "word": 59,
+              "balanced_digits": [
+                59,
+                0
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "f90b141417a43952e3bc09513cbb648c8a52adcb828669f4548dbbc17bcb98e0",
+              "issue_wall_ns": 1981417,
+              "issue_process_cpu_ns": 1985000
+            },
+            {
+              "word": 3481,
+              "balanced_digits": [
+                409,
+                3,
+                0
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "b1175679160c58f4792e7b28053f4f48a26e8451efa535e8ccdc052825b299ea",
+              "issue_wall_ns": 2920458,
+              "issue_process_cpu_ns": 2920000
+            },
+            {
+              "word": 205379,
+              "balanced_digits": [
+                -445,
+                201,
+                0,
+                0,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "442858d45ed032236e7d70ce92064aadfdd7f01bc54e6f9cccef331cebae8169",
+              "issue_wall_ns": 4868042,
+              "issue_process_cpu_ns": 4869000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                0,
+                -199528689664,
+                312831119360,
+                -302860018688,
+                240968536064,
+                -58221917184
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1772270396195584",
+                "coefficient_zero_peak_cell_numerator": "320538594914304"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                -42611312640,
+                796213155840,
+                -16458894336,
+                32127518720,
+                -816017924096,
+                1458176
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1985802645084160",
+                "coefficient_zero_peak_cell_numerator": "835634481793024"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 304729166,
+          "lookup_process_cpu_ns": 305133000,
+          "lookup_allocated_bytes": 456,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -156232,
+                  "selected_torus_phases": [
+                    7926332401949800448,
+                    -2748436516218873856,
+                    -2705352764832768,
+                    12699696908288,
+                    -17787364663296,
+                    7886336000
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -156232,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "119022440255254528",
+                    "coefficient_zero_peak_cell_numerator": "26518267484768256"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 8579668328,
+                  "selected_torus_phases": [
+                    6485011022165835776,
+                    3862942217750335744,
+                    -177631499470011392,
+                    144845655589756928,
+                    -908292666927360,
+                    -2830089714176
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 8579668328,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "7020828622560056320",
+                    "coefficient_zero_peak_cell_numerator": "1564588180333920256"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506200431352,
+                  "selected_torus_phases": [
+                    -4765978773550989312,
+                    6552663672462233600,
+                    7966485750188806144,
+                    8545892316583418880,
+                    -53587153762988032,
+                    -167317283337216
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -2789117415689,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9457,
+                    "coefficient_zero_cells_at_or_beyond_half": 5,
+                    "peak_cell_numerator": "414229846618121956608",
+                    "coefficient_zero_peak_cell_numerator": "92312456913149165568"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2543125,
+              "product_process_cpu_ns": 2550000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 506744274944,
+                  "selected_torus_phases": [
+                    0,
+                    29687744679936,
+                    -1062835262135709696,
+                    8501738233237789696,
+                    8331124203196416,
+                    19479605185536
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506744274944,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "105123047750110208",
+                    "coefficient_zero_peak_cell_numerator": "30400250552254464"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506744274944,
+                  "selected_torus_phases": [
+                    -16684178735104,
+                    351906306117632,
+                    -1062843424719024128,
+                    8501747819987721216,
+                    7984255114317824,
+                    14391826353152
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506744274944,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "814788312380494848",
+                    "coefficient_zero_peak_cell_numerator": "360368741643190272"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 506200431352,
+                  "selected_torus_phases": [
+                    -4755795903385567232,
+                    6462677490113908736,
+                    8040984886397652992,
+                    8492435802808130560,
+                    8155470293241856,
+                    -101336546112512
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 506200431352,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "947648508626492672",
+                    "coefficient_zero_peak_cell_numerator": "257989306622734336"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3353750,
+              "product_process_cpu_ns": 3359000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "model:273:426:5",
+          "input_sha256": "eec713352c2ef597cb8b5d065a782546d9ad6f035e38538113388f37e868969c",
+          "gap_word": -2933941529329,
+          "gap_integer": -1366,
+          "coarse_address": -86,
+          "address_displacement": 0,
+          "first_arm": 0,
+          "prepared_powers": [
+            {
+              "word": -1366,
+              "balanced_digits": [
+                -342,
+                -1
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "d558420f1c513daf89468dfe2280f9a11be437a1cd79f74303d9f2acabfb17aa",
+              "issue_wall_ns": 1954375,
+              "issue_process_cpu_ns": 1956000
+            },
+            {
+              "word": 1865956,
+              "balanced_digits": [
+                228,
+                -226,
+                2
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "6a688b22dd36a2516a7aa85d19eac489bc0fa5311d2001a250de5277f0697912",
+              "issue_wall_ns": 2944459,
+              "issue_process_cpu_ns": 2946000
+            },
+            {
+              "word": -2548895896,
+              "balanced_digits": [
+                -152,
+                188,
+                -383,
+                -2,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "350c8a75e374034ebf933b7f079f34689d629f717678ed04bc398313285a9e0a",
+              "issue_wall_ns": 4869291,
+              "issue_process_cpu_ns": 4871000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": 679141703680,
+              "selected_torus_phases": [
+                0,
+                896945520640,
+                9223371489462063616,
+                -7052637713016082432,
+                11126753272782848,
+                21923775952704
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 679141703680,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1792848711562240",
+                "coefficient_zero_peak_cell_numerator": "918472213135360"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 5264896,
+              "selected_torus_phases": [
+                9223371369661030400,
+                387309832551251968,
+                90449901745532928,
+                88116798132224,
+                -173292322048,
+                25149440
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 5264896,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1910356496306176",
+                "coefficient_zero_peak_cell_numerator": "683206395297792"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 304742084,
+          "lookup_process_cpu_ns": 305212000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 4102430,
+                  "selected_torus_phases": [
+                    5152230407290707968,
+                    -1616243347032522752,
+                    70728648694755328,
+                    -8755187445760,
+                    56162211922688,
+                    341708226560
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4102430,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "661037992392647072",
+                    "coefficient_zero_peak_cell_numerator": "255403315623772160"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 6100810220,
+                  "selected_torus_phases": [
+                    8824622210158428160,
+                    3424045971921560576,
+                    -5954661212216182272,
+                    128640806809753600,
+                    -19007603610731008,
+                    -192991398434816
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -1092342318614,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 8871,
+                    "coefficient_zero_cells_at_or_beyond_half": 4,
+                    "peak_cell_numerator": "226211326834826580992",
+                    "coefficient_zero_peak_cell_numerator": "87358559251978380288"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": -7654565056840,
+                  "selected_torus_phases": [
+                    7245248661940502528,
+                    743275661968695296,
+                    -5295136930894573056,
+                    -8199640119435284480,
+                    6383076000193306624,
+                    104033768461350720
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 3767537487619474,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12158,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9448036133008859676672",
+                    "coefficient_zero_peak_cell_numerator": "9110559364245509247488"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2562208,
+              "product_process_cpu_ns": 2569000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -15309518929920,
+                  "selected_torus_phases": [
+                    0,
+                    -280392722382848,
+                    -1855201645695659520,
+                    1403272295203418112,
+                    -250715542178242560,
+                    -408666236733632
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -15309518929920,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "609296799367366656",
+                    "coefficient_zero_peak_cell_numerator": "288434792450850816"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -5485454649344,
+                  "selected_torus_phases": [
+                    -157168185999360,
+                    -3927196412546875392,
+                    5022315328731156992,
+                    203055789511815168,
+                    -89771051904131072,
+                    24348824090432
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -5485454649344,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "767315424981880320",
+                    "coefficient_zero_peak_cell_numerator": "160940222463344640"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -7654565056840,
+                  "selected_torus_phases": [
+                    -5908829613860683776,
+                    -1807320656936927232,
+                    2412524123872760320,
+                    704761802573033472,
+                    -124961930439876608,
+                    -279181369587904
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -7654565056840,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1002972299412814336",
+                    "coefficient_zero_peak_cell_numerator": "461429942960181248"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3334125,
+              "product_process_cpu_ns": 3340000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "edge:272:-1",
+          "input_sha256": "27528427cae78b8d024acdf29839238b19596c9a884feac741727c60354d6486",
+          "gap_word": 1167157362688,
+          "gap_integer": 544,
+          "coarse_address": 38,
+          "address_displacement": 5,
+          "first_arm": 1,
+          "prepared_powers": [
+            {
+              "word": 544,
+              "balanced_digits": [
+                -480,
+                1
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "02b18f8c283c2772fbf70c43c9d45a2a667b17f3b08179d478e6e70dcdf17272",
+              "issue_wall_ns": 1957083,
+              "issue_process_cpu_ns": 1958000
+            },
+            {
+              "word": 295936,
+              "balanced_digits": [
+                0,
+                289,
+                0
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "2c4c75129c889f134b4578811203cca09d9f985012622e89ea06ea6f663b95cf",
+              "issue_wall_ns": 2913375,
+              "issue_process_cpu_ns": 2918000
+            },
+            {
+              "word": 160989184,
+              "balanced_digits": [
+                0,
+                -480,
+                154,
+                0,
+                0
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "76d0c3176dbae721f7d1a18f2e49f0b8872cf6894a1c6b0829b92cc63c8b56f2",
+              "issue_wall_ns": 4898042,
+              "issue_process_cpu_ns": 4904000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": -123211874304,
+              "selected_torus_phases": [
+                0,
+                598267385344,
+                4611685807865686528,
+                -2067152114927545600,
+                -2018921167375872,
+                -4119307495424
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -123211874304,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1537555797475328",
+                "coefficient_zero_peak_cell_numerator": "612625802592256"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": -2321920,
+              "selected_torus_phases": [
+                9223371776972223488,
+                -3954160164397848320,
+                -39890017211070976,
+                -38380788959232,
+                277604626432,
+                5750784
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -2321920,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1944328980685824",
+                "coefficient_zero_peak_cell_numerator": "588089316817408"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 307690125,
+          "lookup_process_cpu_ns": 308160000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -2571616,
+                  "selected_torus_phases": [
+                    -6341137597232319488,
+                    -8346990450306823936,
+                    -44429968515480064,
+                    -478674591762432,
+                    263004190175232,
+                    -1091124084736
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -2571616,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "928274364598185216",
+                    "coefficient_zero_peak_cell_numerator": "445732813449250304"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 8089867264,
+                  "selected_torus_phases": [
+                    33273968186621952,
+                    1882501154615513600,
+                    -8471256933299000832,
+                    344524401752263680,
+                    -126561621005171392,
+                    1081873804392064
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -7675599282174,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9588,
+                    "coefficient_zero_cells_at_or_beyond_half": 5,
+                    "peak_cell_numerator": "445799299854351292416",
+                    "coefficient_zero_peak_cell_numerator": "213690291737940596224"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": 4277675917312,
+                  "selected_torus_phases": [
+                    2475253635577937920,
+                    323178911224550912,
+                    -4032926030548145664,
+                    8557318268915569408,
+                    5751872625651692032,
+                    -772429178572253184
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -24418543948773239,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12239,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9443773621838769291264",
+                    "coefficient_zero_peak_cell_numerator": "8056703761823019854336"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2553542,
+              "product_process_cpu_ns": 2558000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 5038709669888,
+                  "selected_torus_phases": [
+                    0,
+                    -411710199179776,
+                    -6197044195800684032,
+                    -7698138758973238528,
+                    82737360578490880,
+                    177211061475328
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 5038709669888,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "754614200652535808",
+                    "coefficient_zero_peak_cell_numerator": "421591243960090624"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 4351569952768,
+                  "selected_torus_phases": [
+                    -3945070592,
+                    9222880863957865984,
+                    -5251207599294486016,
+                    -779612894201392384,
+                    71657379610581504,
+                    344802261833728
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4351569952768,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "947771054985582592",
+                    "coefficient_zero_peak_cell_numerator": "502961042490589184"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 4277675917312,
+                  "selected_torus_phases": [
+                    -7336689664,
+                    -6341628510774581760,
+                    -1915838900334253568,
+                    -2019557247742471424,
+                    70090466978322944,
+                    1146198901364736
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 4277675917312,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1057195878252976128",
+                    "coefficient_zero_peak_cell_numerator": "573681080072863744"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3358542,
+              "product_process_cpu_ns": 3368000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        },
+        {
+          "label": "limit:-4864",
+          "input_sha256": "f9ce917e371d41eb7f584af84847e3f1eb7379b041a7f3d703a198b7e3a633b9",
+          "gap_word": -20890720927744,
+          "gap_integer": -9728,
+          "coarse_address": -608,
+          "address_displacement": 0,
+          "first_arm": 0,
+          "prepared_powers": [
+            {
+              "word": -9728,
+              "balanced_digits": [
+                -512,
+                -9
+              ],
+              "serialized_bytes": 393280,
+              "sha256": "9bcff67d4ae6e1db42b082220748fbc23944582319101388f5ba7f9e16973e3d",
+              "issue_wall_ns": 1949292,
+              "issue_process_cpu_ns": 1953000
+            },
+            {
+              "word": 94633984,
+              "balanced_digits": [
+                0,
+                256,
+                90
+              ],
+              "serialized_bytes": 589920,
+              "sha256": "f35918243e5dd0a868cedbd78db0790bca43d154a24e286944e6aa274a3cb192",
+              "issue_wall_ns": 2904583,
+              "issue_process_cpu_ns": 2906000
+            },
+            {
+              "word": -920599396352,
+              "balanced_digits": [
+                0,
+                0,
+                -384,
+                167,
+                -1
+              ],
+              "serialized_bytes": 983200,
+              "sha256": "ddc33048f77681b2a173b12eefe4f64149f0de0d8ca6cd952059f8b8fb409045",
+              "issue_wall_ns": 4871458,
+              "issue_process_cpu_ns": 4879000
+            }
+          ],
+          "tiles": [
+            {
+              "expected_at_zero": -8796093022208,
+              "selected_torus_phases": [
+                0,
+                -742583796864,
+                309391710208,
+                179284306944,
+                -144114484703668224,
+                -281838445296464
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": -8796093022208,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1779767519346688",
+                "coefficient_zero_peak_cell_numerator": "760405807988736"
+              },
+              "even_coefficient_mismatches": 0
+            },
+            {
+              "expected_at_zero": 0,
+              "selected_torus_phases": [
+                -224786873856,
+                -215685251072,
+                965653233664,
+                389081553728,
+                -185578752000,
+                -16384
+              ],
+              "lift_residual": {
+                "planes": 6,
+                "rotations": 6,
+                "decoded_word_at_zero": 0,
+                "wrong_ring_coefficients": 0,
+                "digit_cells_at_or_beyond_half": 0,
+                "coefficient_zero_cells_at_or_beyond_half": 0,
+                "peak_cell_numerator": "1691121684322304",
+                "coefficient_zero_peak_cell_numerator": "989044596523008"
+              },
+              "even_coefficient_mismatches": 0
+            }
+          ],
+          "lookup_rotations": 11,
+          "lookup_wall_ns": 304313167,
+          "lookup_process_cpu_ns": 304930000,
+          "lookup_allocated_bytes": 120,
+          "arms": [
+            {
+              "name": "horner",
+              "external_products": [
+                11,
+                11,
+                11
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": 0,
+                  "selected_torus_phases": [
+                    -148654050737664,
+                    -46815314821120,
+                    -264796355887104,
+                    -29576263541952,
+                    -50121551448064,
+                    -1756135440384
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 0,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "866626348051187200",
+                    "coefficient_zero_peak_cell_numerator": "271104653113573376"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": 0,
+                  "selected_torus_phases": [
+                    76108193324859392,
+                    25309747156668928,
+                    135995250992635776,
+                    17534014376845312,
+                    25928863205832704,
+                    1830540591115440
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": 1100593759236,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 9686,
+                    "coefficient_zero_cells_at_or_beyond_half": 5,
+                    "peak_cell_numerator": "440196577796450912256",
+                    "coefficient_zero_peak_cell_numerator": "139233827269302365696"
+                  },
+                  "even_coefficient_mismatches": 1024
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    -2073895531024875520,
+                    4803179729775819648,
+                    3929622177141938176,
+                    8245374651017260032,
+                    4869249741687871488,
+                    -1404231555748920144
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -43612737298486387,
+                    "wrong_ring_coefficients": 2048,
+                    "digit_cells_at_or_beyond_half": 12276,
+                    "coefficient_zero_cells_at_or_beyond_half": 6,
+                    "peak_cell_numerator": "9445614864618976786048",
+                    "coefficient_zero_peak_cell_numerator": "8439334020464532334592"
+                  },
+                  "even_coefficient_mismatches": 1024
+                }
+              ],
+              "product_wall_ns": 2549208,
+              "product_process_cpu_ns": 2572000,
+              "product_allocated_bytes": 1050112
+            },
+            {
+              "name": "prepared_powers",
+              "external_products": [
+                9,
+                15,
+                20
+              ],
+              "stages": [
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    0,
+                    381880278088576,
+                    182958361073664,
+                    -338671617348608,
+                    -144123787546798080,
+                    -452362671586128
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "906881331110215680",
+                    "coefficient_zero_peak_cell_numerator": "391045404762701824"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    9293004800,
+                    324708991925120,
+                    102922412972032,
+                    -116752971633664,
+                    -143939398282749952,
+                    -486127529458512
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "940061318956781696",
+                    "coefficient_zero_peak_cell_numerator": "332501998438318080"
+                  },
+                  "even_coefficient_mismatches": 0
+                },
+                {
+                  "expected_at_zero": -8796093022208,
+                  "selected_torus_phases": [
+                    11017256960,
+                    324707034495872,
+                    -8389921056768,
+                    -101311721083904,
+                    -144124071938385920,
+                    -351408517200720
+                  ],
+                  "lift_residual": {
+                    "planes": 6,
+                    "rotations": 6,
+                    "decoded_word_at_zero": -8796093022208,
+                    "wrong_ring_coefficients": 0,
+                    "digit_cells_at_or_beyond_half": 0,
+                    "coefficient_zero_cells_at_or_beyond_half": 0,
+                    "peak_cell_numerator": "1418571899874930560",
+                    "coefficient_zero_peak_cell_numerator": "332499992306515968"
+                  },
+                  "even_coefficient_mismatches": 0
+                }
+              ],
+              "product_wall_ns": 3345791,
+              "product_process_cpu_ns": 3355000,
+              "product_allocated_bytes": 1017296
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fixture_sha256": "659b885385c5c111d34a11eaca64d10b38052bbf3135494ec5551a68270b4efd",
+  "go": "go1.25.2",
+  "gogc": "100",
+  "gomaxprocs": 2,
+  "gomemlimit": "2000MiB",
+  "os": "darwin",
+  "schema": "mollu/batch-116/prepared-cubic/v1",
+  "source_degree": 2048,
+  "source_profile": "b106/d3",
+  "sources_sha256": {
+    "go.sum": "4a883b36096db8b4e011de0c2e0ea87800befd61243c32a3de1dc9ee89ac1350",
+    "stories_asymmetric_digit_product_test.go": "6daa67d1355c8bcecaaf80e5a40ed577bb0dc266d0f96381089fcbb46dddb39c",
+    "stories_categorical_cubic_test.go": "2f7f96b7cb9bbfe4c33d46e5b7ba7cc305e5fc6d5499ffa96b6853e467d5988a",
+    "stories_digit_lookup_test.go": "5fdca57bcde78035d17ac8012b10064230468e39369878260c13bbd3e550b8ba",
+    "stories_interleaved_cubic_test.go": "e9eea128f0d2927de938904997e385861571f7810bdb7a418e421bb4ce72c98b",
+    "stories_masked_multivalue_test.go": "1f86309f464df6033833211bf405755d414b4949d2d8c41339246042c6fd05b8",
+    "stories_prepared_cubic_test.go": "9113f88d67ed11b624e69dfc5fe8e158f093c36c45b4e7f47ef1612ba70e5483",
+    "stories_raised_cubic_test.go": "47c08cbfbd1c4ce402664ccc5d20338b3d60aad9c93e888f51c92fec75fbdf51"
+  },
+  "target_modulus_bits": 59
+}

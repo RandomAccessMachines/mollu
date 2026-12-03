@@ -561,3 +561,26 @@ one encrypted product. Boneh and Kim give a separate large
 integer baseline via nested RNS. The measured three-field
 suffix uses ordinary BGV and shared compatible key objects.
 [dBFV and dGSW, 2026-08-14 revision](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf) · [Nested RNS](https://eprint.iacr.org/2025/346) · [Measured suffix](batches/109-modular-value.md) · [Batch decisions](decisions/batches-107-110.md)
+
+## Batches 111–117 guarded digit products and paired coefficients
+
+Peikert, Zarchy and Zyskind's §4.4 bounds multiplication
+using the lifted phases. Our actual lookup operands show
+why a correct terminal digit decode gives little evidence
+for an ordinary bilinear product. The asymmetric experiments
+specialize the known dGSW external product to prepared small
+balanced digits in the same lattice coordinates. The paired
+layout gives different model coefficients consistent even and
+odd roles across the digit planes, then uses a monomial and
+an even successor to select the wanted action. Shared-torus
+multi-output lookup and leveled external products predate
+this composition. [dBFV and dGSW, August 2026](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf#page=26) · [Aligned multi-output lookup](https://eprint.iacr.org/2024/323.pdf#page=12) · [Matched paired run](batches/115-paired-horner-step.md)
+
+Circuit bootstrapping prepares a ring gadget ciphertext from
+an encrypted LWE operand. Classical functional key switching
+and the newer multi-value methods are the direct controls
+for a server-side producer of the measured prepared powers.
+TUTTI is a later parallel small-message CKKS refresh reference
+with different representation and output contracts. It gives
+no measured comparison against the current packed attention
+cut. [Circuit bootstrapping](https://eprint.iacr.org/2017/430) · [Faster and Smaller](https://eprint.iacr.org/2024/323) · [TUTTI](https://arxiv.org/abs/2611.12854) · [Guarded prepared cubic](batches/117-even-guarded-cubic.md)

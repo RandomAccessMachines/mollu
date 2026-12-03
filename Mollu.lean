@@ -52,3 +52,5 @@ import Mollu.CommutedRMS
 import Mollu.MomentCertificate
 import Mollu.CategoricalRounding
 import Mollu.TorusResidue
+import Mollu.DigitCoordinateProduct
+import Mollu.PairedDigitHorner

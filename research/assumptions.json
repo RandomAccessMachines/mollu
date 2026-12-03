@@ -411,6 +411,26 @@
       "scope": "Joint exposure of the modular attention arms",
       "statement": "The source short and ring keys are related as in B106. The field transport publishes a bridge to an independent target and its Galois keys. The prepared modular suffix uses a common realized target key, relinearization and Galois rows across the CRT fields.",
       "status": "Joint security across the torus source, bridge and three-field suffix is unproved. Conventional numeric modulus screens do not compare these transcripts to CKKS."
+    },
+    "ALG-50": {
+      "scope": "Digit-coordinate integer product and controlled rounding",
+      "statement": "Use a power-of-two radix b, the integral dBFV carry lattice with top radix t dividing b, centered input-representative limbs, the exact truncated negacyclic convolution, and the same final centered rounding. The clipped reduced-precision input lies in the prescribed signed interval.",
+      "status": "Lean proves the top-plane identity, signed word-rounding congruence and clipping bound. Separate exact and Go checks establish fixed-profile arithmetic correspondence, leaving RLWE noise and the total circuit outside these claims."
+    },
+    "ALG-51": {
+      "scope": "Paired semantic coefficient tiles and their even continuation",
+      "statement": "The plaintext module uses basis (1,X) with Y=X² an invertible element of the even ring. A compound multiplier has pair coordinates (S,G/Y); the later plaintext action is even. Both compared paths operate on the same underlying table coefficients and signed gap.",
+      "status": "Lean proves the even projection formula. Recorded masked experiments check decoded exact phase outputs; an odd later action, ciphertext precision and issuance are distinct obligations."
+    },
+    "NUM-19": {
+      "scope": "Sampled lifted product accuracy in the wide modular attention cut",
+      "statement": "Use the archived lookup and balanced gap parameters and the evaluated fixed active planes. In the prepared external-product model the quantized gap digits are GGSW ciphertexts supplied to the evaluator. Uniform residual bounds and accuracy under repeated nonlinear operations require separate evidence.",
+      "status": "Guarded and full clean inputs fail under the ordinary bilinear product on tested lookups. The asymmetric GGSW and paired first Horner step pass in the declared prepared inputs at radix 2^10."
+    },
+    "SEC-11": {
+      "scope": "Wide modular prepared external-product transcript",
+      "statement": "The B106 short key is related to the long binary GLWE target. Request-dependent GGSWs encrypt signed gap digits under that long key. Joint security requires a transcript model for any server-side GGSW producer, recurrence, or conversion. The offline benchmark prepares already-quantized gap inputs with the secret in the issuer role.",
+      "status": "Reference estimates do not establish security equivalence with CKKS or joint related-key security."
     }
   }
 }

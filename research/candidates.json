@@ -3015,6 +3015,241 @@
       },
       "decision": "Retain both executable comparators and charge the missing bridge before any whole-workload claim.",
       "next": "Qualify one directly emitted wide modular product at actual digit and error costs."
+    },
+    {
+      "id": "FHE-062",
+      "title": "Guarded torus coordinate output for wide dBFV",
+      "origin": "Batches 111 and 112 evaluate whether the existing small blind-rotation bank can issue enough guarded wide coordinates to multiply actual lookup inputs.",
+      "prior_art": [
+        "Peikert–Zarchy–Zyskind §4 and Appendix A",
+        "TFHE aligned PBSmanyLUT"
+      ],
+      "novelty": "Explicit reachable tail and lift witnesses for the chosen wide modular attention representation.",
+      "hypothesis": "A short shared-bank lattice-coordinate output should be sufficient for the first exact masked coefficient-times-gap product.",
+      "construction": "Issue clean GLWE coordinate planes using the same physical rotation bank. Compare scalar-only interleaving, exact signed guard cases, and an actual RNS degree-two product on masked lookup inputs.",
+      "specification": "research/batches/111-digit-lookup.md",
+      "manuscript": "research/batches/112-digit-product.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": [
+        "ALG-50",
+        "NUM-19",
+        "SEC-11"
+      ],
+      "expected_correctness": "Scalar terminal decoding and a selected zero-noise guard are insufficient for arbitrary short-lift multiplication. No masked ordinary bilinear product passed the reached test cases.",
+      "complexity": "The shared bank keeps fixed storage while a full clean word pays four or six rotations; the tested full products retain secret degree two.",
+      "memory": "123863080 serialized source key bytes for the rotated lookup profiles.",
+      "weaknesses": [
+        "Actual unrelated clean control passes; failure applies to this lookup noise and lifting configuration.",
+        "Secure generation of suitable target plaintext reps is unresolved."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-111-guarded-lift-exact.json",
+        "benchmarks/batch-112-digit-product-raw.json"
+      ],
+      "implementation": [
+        "experiments/stories_guarded_lift.py",
+        "experiments/quantized/stories_digit_lookup_test.go",
+        "experiments/quantized/stories_digit_product_test.go",
+        "experiments/stories_digit_lookup.py",
+        "experiments/stories_digit_product.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-111-digit-lookup-replay.json",
+        "benchmarks/batch-112-digit-product-replay.json"
+      ],
+      "review": "research/reviews/batches-111-112-independent.md",
+      "status": {
+        "terminal": "Sampled clean lookup pass at larger widths",
+        "guard": "Restricted counterexamples and exact checks",
+        "bilinear": "Measured failure on actual lookup"
+      },
+      "outcome": {
+        "class": "C",
+        "scope": "Restricts using clean terminal coordinates as an ordinary bilinear operand."
+      },
+      "decision": "Reject the present affine–affine continuation on native lookup noise.",
+      "next": "Use the prepared GGSW digit operator and account for issuance and subsequent operations."
+    },
+    {
+      "id": "FHE-063",
+      "title": "Fused radix-lattice coordinate product",
+      "origin": "Batch 113 computes the same rounded ciphertext output through shorter unweighted convolution residues.",
+      "prior_art": [
+        "Peikert–Zarchy–Zyskind digit lattices and small lifts",
+        "Standard NTT and centered CRT"
+      ],
+      "novelty": "Implementation specialization to a fixed bidiagonal basis and torus word output; generic decryption and multiplication follow established dBFV.",
+      "hypothesis": "Resolve carry weighting after unweighted convolution to reduce CRT work with bit-identical product words.",
+      "construction": "Separate top endpoint products, reconstruct unweighted streams in signed modular form, and apply exact late weighting and one rounded word return.",
+      "specification": "research/batches/113-coordinate-product.md",
+      "manuscript": "research/batches/113-coordinate-product.md",
+      "formal": [
+        "Mollu/DigitCoordinateProduct.lean"
+      ],
+      "theorems": [
+        "Mollu.DigitCoordinateProduct.integral_top_reconstruction",
+        "Mollu.DigitCoordinateProduct.rounded_word_congruence",
+        "Mollu.DigitCoordinateProduct.clipped_word_bounds"
+      ],
+      "assumptions": [
+        "ALG-50",
+        "NUM-19"
+      ],
+      "expected_correctness": "Both fixed-precision compact products match an independent wide bigint reference and each other on actual lookup ciphertexts. Both fail the same product accuracy gate.",
+      "complexity": "At radix 2^15 and 48-bit coordinates reduce three NTT primes to two and preserve rounded arrays. The sampled paired median CPU ratio is 0.515.",
+      "memory": "Temporary allocation drops in the three-to-two-prime case. The native output storage stays 64 bits per coordinate.",
+      "weaknesses": [
+        "The measured bit-identical kernel does not repair input-noise growth.",
+        "No relinearization in either timed arm."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-113-coordinate-product-lookup.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_digit_coordinate_test.go",
+        "experiments/stories_coordinate_product.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-113-coordinate-product-timing.json",
+        "benchmarks/batch-113-coordinate-product-replay.json"
+      ],
+      "review": "research/reviews/batches-111-112-independent.md",
+      "status": {
+        "conditional_arithmetic": "Proved and differentially tested",
+        "runtime": "Paired diagnostic",
+        "application_accuracy": "Rejected for these lookup inputs"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Faster exact coordinate kernel at matched representatives."
+      },
+      "decision": "Retain the arithmetic optimization and stop trying to qualify the noisy bilinear lookup with it.",
+      "next": "Apply this kernel only to a later input profile with separately validated convolution noise."
+    },
+    {
+      "id": "FHE-064",
+      "title": "Paired wide-digit lookup and prepared asymmetric Horner step",
+      "origin": "Batches 114–115 replace the noisy ordinary product and interleave different model coefficients at each shared digit plane.",
+      "prior_art": [
+        "Peikert–Zarchy–Zyskind Appendix B",
+        "TFHE GGSW external product",
+        "PBSmanyLUT"
+      ],
+      "novelty": "Application-specific composition of paired coefficient lookups and an even-only Horner continuation. Shared-key interleaving and external products have direct precedents.",
+      "hypothesis": "Small prepared encrypted gap digits avoid lifted-mask product error, and a stable paired coefficient layout saves one rotation per active plane.",
+      "construction": "Embed the two model coefficients in even and odd positions of the same wide radix accumulator. Apply a prepared balanced GGSW scalar, a public inverse-monomial move, and the public scale term.",
+      "specification": "research/batches/115-paired-horner-step.md",
+      "manuscript": "research/batches/115-paired-horner-step.md",
+      "formal": [
+        "Mollu/PairedDigitHorner.lean"
+      ],
+      "theorems": [
+        "Mollu.PairedDigitHorner.paired_horner_even"
+      ],
+      "assumptions": [
+        "ALG-51",
+        "NUM-19",
+        "SEC-11"
+      ],
+      "expected_correctness": "The prepared base-1024 operator and paired first Horner step pass the observed clear and all-even checks.",
+      "complexity": "The paired first step halves blind rotations and approximately halves observed local diagnostic CPU on the matched comparison.",
+      "memory": "Both arms use one shared 123863080-byte rotation bank and the same 393280-byte prepared gap ciphertexts per head.",
+      "weaknesses": [
+        "The server-side producer, value folding, output consumer and joint security are unresolved.",
+        "Odd output terms are real and need an even-aware continuation."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-114-asymmetric-digit-product-raw.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_asymmetric_digit_product_test.go",
+        "experiments/quantized/stories_paired_horner_test.go",
+        "experiments/stories_paired_horner.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-114-asymmetric-digit-product-replay.json",
+        "benchmarks/batch-115-paired-horner-replay.json"
+      ],
+      "review": "research/reviews/batches-111-112-independent.md",
+      "status": {
+        "graded_identity": "Proved",
+        "ready_input_component": "Sampled encrypted pass",
+        "runtime": "Paired diagnostic",
+        "server_issuance": "Open"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Measured paired nonlinear-term improvement conditional on prepared encrypted operands."
+      },
+      "decision": "Advance the semantic pairing and asymmetric operation to the full cubic gate.",
+      "next": "Measure repeated Horner and the fan-out circuit on matched encrypted lookup and compare the additional prepared power budget."
+    },
+    {
+      "id": "FHE-065",
+      "title": "Prepared-power tiled exact attention cubic",
+      "origin": "Batches 116–117 complete the exact nonlinear gate over actual lookup ciphertexts with client-prepared G, G² and G³ digits and test reduced active planes.",
+      "prior_art": [
+        "Peikert–Zarchy–Zyskind dGSW",
+        "TFHE circuit bootstrapping",
+        "Aligned multi-output bootstrapping",
+        "Independent powers instead of Horner"
+      ],
+      "novelty": "Workload-specific composition of semantic digit tiles, lookup retabling and an external-product fan-out; prepared powers and operator ingredients have established precedents.",
+      "hypothesis": "Prepared powers avoid repeated external-product noise. Guarded plane windows may reduce blind rotations while preserving all useful even outputs.",
+      "construction": "Look up two scaled semantic pairs, apply balanced digits of G, square and cube, then combine by monomial shift and addition. Retain five low-tile and four high-tile planes for the even-only continuation.",
+      "specification": "research/batches/116-prepared-cubic.md",
+      "manuscript": "research/batches/116-prepared-cubic.md",
+      "formal": [
+        "Mollu/PairedDigitHorner.lean"
+      ],
+      "theorems": [
+        "Mollu.PairedDigitHorner.paired_horner_even"
+      ],
+      "assumptions": [
+        "ALG-51",
+        "NUM-19",
+        "SEC-11"
+      ],
+      "expected_correctness": "All eight full cubic evaluations match every ring coefficient. Repeated Horner fails the final check on all eight. The guarded variant preserves every useful even coefficient in twelve paired packets, with mismatch witnesses on odd coefficients.",
+      "complexity": "The guarded variant reduces 11 to 8 lookup rotations and 44 to 37 external products per head. Paired median local CPU ratio 0.729; server-side generation of ten gap digits remains unpriced.",
+      "memory": "123863080 serialized one-time bank bytes plus 1966400 request-specific GGSW bytes per head.",
+      "weaknesses": [
+        "Server generation of encrypted gap powers, actual value contraction and output layout remain unpaid.",
+        "The other even coefficients contain different lookup rows and cannot be treated as a broadcast of the selected scalar.",
+        "The noisy B106 gap gives 67 exact words out of 188; optimistic projected replay still has one failure.",
+        "Residual gate is sampled; joint security equivalence to CKKS is open."
+      ],
+      "counterexamples": [
+        "benchmarks/batch-116-prepared-cubic-raw.json",
+        "benchmarks/batch-116-noisy-gap-projection.json",
+        "benchmarks/batch-117-guarded-cubic-raw.json"
+      ],
+      "implementation": [
+        "experiments/quantized/stories_prepared_cubic_test.go",
+        "experiments/stories_prepared_cubic.py",
+        "experiments/stories_noisy_gap_projection.py",
+        "experiments/quantized/stories_guarded_cubic_test.go",
+        "experiments/stories_guarded_cubic.py"
+      ],
+      "benchmarks": [
+        "benchmarks/batch-116-prepared-cubic-replay.json",
+        "benchmarks/batch-117-guarded-cubic-replay.json"
+      ],
+      "review": "research/reviews/batches-111-112-independent.md",
+      "status": {
+        "ready_cubic": "Sampled exact encrypted pass",
+        "repeated_horner": "Sampled final rejection",
+        "server_preparation": "Open",
+        "whole_attention": "Open",
+        "guarded_even_gate": "Sampled encrypted pass at lower cost"
+      },
+      "outcome": {
+        "class": "D",
+        "scope": "Executable prepared wide-integer cubic under a paid local component budget."
+      },
+      "decision": "Retain the guarded prepared-power gate for an even consumer. Test an actual higher-precision server-side gap digit before deploying the layout.",
+      "next": "Test the reusable encrypted gap-digit route and retain separated output layout costs."
     }
   ],
   "batches": [
@@ -3127,6 +3362,13 @@
     "107",
     "108",
     "109",
-    "110"
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117"
   ]
 }

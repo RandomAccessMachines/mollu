@@ -1,4 +1,51 @@
-# Resume Mollu after Batch 110
+# Resume Mollu after Batch 117
+
+Prepared balanced GGSW powers let the paired wide-integer
+lookup evaluate the complete 59-bit cubic. The full-power
+path passed all eight encrypted output checks. The same
+prepared `G` reused in Horner failed the final check on all
+eight. Bypass the ordinary affine–affine lookup product: it
+amplified the observed lookup error even at full width. The
+conditional first paired step is about twice as fast as its
+separate lookup control. The guarded full cubic reduces the
+per-head median to 225.024 ms from 308.755 ms. It preserves
+all 1,024 relevant even coefficients in each of twelve
+paired packets. Keep the complete even-grade contract in
+any continuation, since some odd coefficients change.
+[Current decisions](decisions/batches-111-117.md) · [Guarded cubic evidence](batches/117-even-guarded-cubic.md)
+
+**Next experiment.** Produce one actual signed gap digit
+GGSW from a higher-precision encrypted gap at the intended
+single-pair boundary. Use circuit bootstrapping or a priced
+private functional switch as the direct control. Record the
+digit decoding errors near a balanced carry and the final
+external-product equation, online material, fresh cost and
+operator precision. Compare with measured client-prepared
+issuance and the full CKKS packed cut. The noisy short LWE
+that suffices for selecting a lookup bin uses a noise width
+of one quantized gap step. Trusted nearest decoding recovers
+67 of 188 exact gap words. An optimistic replay that reuses
+the actual chosen coefficient rows and makes all subsequent
+integer operations exact still misses one of eighteen model
+outputs. Start with the balanced low radix-1024 digit. For
+the archived gap encoding, undo the public address offset
+and multiply the torus phase by 32 to obtain the low-digit
+phase modulo one. This preserves the relative noise and still
+requires the conversion into GGSW. Coarse address zero alone
+aliases gap words 0 and 15. Their exact cubic outputs differ
+by `16103044155/2199023255552` on that row, above twice the
+declared output tolerance for unit head sensitivity. Qualify this one digit and
+one encrypted consumer before pricing the ten-digit fan-out.
+The other even coefficients contain different
+table addresses, so preserving parity alone cannot turn
+the selected coefficient into a value multiplier. A ten-step
+Trace sum on the even subring can isolate the constant with
+a factor of `2^10`. Retaining 59 bits after an exact division
+would require starting that path at 69 plaintext bits. Price
+those switches and the resulting layout before claiming a
+complete value fold. [Noisy gap replay](../benchmarks/batch-116-noisy-gap-projection.json) · [Circuit bootstrapping control](https://eprint.iacr.org/2024/323) · [CKKS baseline](batches/110-packed-attention-control.md)
+
+## Earlier results
 
 The finite modular projected attention uses 59 signed bits at
 denominator `2^57` and reaches `4.622e-4` against the binary64
@@ -20,42 +67,6 @@ median diagnostic CPU on the same token roster. The field
 continuation requires an actual low-error lookup handoff and a
 valued successor before these data determine whole-workload cost.
 [Packed modular suffix](batches/109-modular-value.md) · [CKKS control](batches/110-packed-attention-control.md)
-
-**Next experiment.** On one unique decode pair, test one actual coefficient-times-gap
-product in a target-native decomposed BFV representation of
-the 59-bit fixed numerator. Use the August 2026 dBFV/dGSW
-construction as baseline. Compare a full lattice-coordinate
-output with sparse public LUT planes at bases `2^15` and
-`2^10`, using the same gap and held-out cubic rows. For radix
-`b`, use carry-lattice columns `b e_j−e_(j+1)` with top digit
-modulus `2^59/b^(d−1)`. Use an independent small exact model
-of taking representatives, multiplying and decoding, then one
-real masked product before expanding to the cubic schedule.
-The dense dGSW bank's 64-bit-per-plane geometry projects
-472.5 or 708.75 MiB for four or six planes. An ordinary shared
-bank can act independently on rational lattice coordinates,
-but needs more blind rotations and adds correlated errors.
-For the actual unshifted cubic words, narrow terminal windows
-use as few as three or four interleaved rotations. Their omitted
-fractional tails survive into multiplication. For example,
-one-plane base-`2^15` transport of the quadratic coefficient
-may omit a residual as large as `0.325` before another product.
-The independent preflight already refutes the one-plane
-noiseless product. For tokens `(5,113)`, head 0 and address −7,
-the cubic coefficient is `−2648` and the gap word is `59`.
-One plane represents each word `m` by `m(1−B/b)`. Their
-unwrapped product and per-digit integer decoding give `171448`
-instead of `−156232` at base `2^15`. A trailing guard changes
-the chosen-representative error `−2mn/b` to `−2mn/b²`, which
-has magnitude below `0.047` over the observed cubic-lane and
-gap magnitudes. Actual short ciphertext lifts may include
-lattice terms. Test those representatives, switching error and
-wrap before adopting a guarded window. Price digit-dependent
-relinearization and slot layout against the prepared CRT BGV
-suffix and Batch 110 CKKS cut.
-[Wide exact arithmetic and coordinate representation](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf#page=42) · [Decomposed GSW](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf#page=44) · [Latest decisions](decisions/batches-107-110.md)
-
-## Earlier results
 
 The exact categorical cut is the current rounding candidate.
 Against fixed mean compensation it reduces observed address RMS

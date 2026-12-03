@@ -1,0 +1,657 @@
+{
+  "arch": "arm64",
+  "binary_sha256": "982174f35cbb94298d23e801d882df5f98877922667e4006a6530108eda9e080",
+  "go": "go1.25.2",
+  "gogc": "100",
+  "gomaxprocs": 2,
+  "gomemlimit": "1500MiB",
+  "n": 2048,
+  "os": "darwin",
+  "profiles": [
+    {
+      "base_bits": 10,
+      "direct_primes": [
+        2305843009213616129,
+        2305843009213554689
+      ],
+      "fused_primes": [
+        2305843009213616129,
+        2305843009213554689
+      ],
+      "samples": [
+        {
+          "pair": 0,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6786000,
+              "wall_ns": 6530584,
+              "allocated_bytes": 1674640,
+              "output_sha256": "2a6ae354d810f79785b1eef80540827385af559be3b10a13b66686aa83d4d2ec"
+            },
+            {
+              "cpu_ns": 6083000,
+              "wall_ns": 5882708,
+              "allocated_bytes": 1805840,
+              "output_sha256": "2a6ae354d810f79785b1eef80540827385af559be3b10a13b66686aa83d4d2ec"
+            }
+          ]
+        },
+        {
+          "pair": 1,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 5785000,
+              "wall_ns": 5735084,
+              "allocated_bytes": 1674624,
+              "output_sha256": "3bf20e1ab905a7eb58ad790e142b4ab983d73ca7f7947234f1913906809bca8e"
+            },
+            {
+              "cpu_ns": 4410000,
+              "wall_ns": 4213583,
+              "allocated_bytes": 1805840,
+              "output_sha256": "3bf20e1ab905a7eb58ad790e142b4ab983d73ca7f7947234f1913906809bca8e"
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 5355000,
+              "wall_ns": 5094333,
+              "allocated_bytes": 1674624,
+              "output_sha256": "7abd315cdb42304d4e664e597967230e506dca0e03c9eb2b6865001530c3d4c1"
+            },
+            {
+              "cpu_ns": 4262000,
+              "wall_ns": 4139750,
+              "allocated_bytes": 1805840,
+              "output_sha256": "7abd315cdb42304d4e664e597967230e506dca0e03c9eb2b6865001530c3d4c1"
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 5112000,
+              "wall_ns": 4923083,
+              "allocated_bytes": 1674640,
+              "output_sha256": "68721bfc4676967383a8ad7933e79e81803f5eb0efc67ad0f5c23a47614a3413"
+            },
+            {
+              "cpu_ns": 3449000,
+              "wall_ns": 3443709,
+              "allocated_bytes": 1805840,
+              "output_sha256": "68721bfc4676967383a8ad7933e79e81803f5eb0efc67ad0f5c23a47614a3413"
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4267000,
+              "wall_ns": 4116375,
+              "allocated_bytes": 1674624,
+              "output_sha256": "cb3b3a6968f3e97bfe6968eb45863849b6d358f60b0c076172f331fe43497b02"
+            },
+            {
+              "cpu_ns": 3298000,
+              "wall_ns": 3291750,
+              "allocated_bytes": 1805840,
+              "output_sha256": "cb3b3a6968f3e97bfe6968eb45863849b6d358f60b0c076172f331fe43497b02"
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4031000,
+              "wall_ns": 3997584,
+              "allocated_bytes": 1674624,
+              "output_sha256": "7f7829d08d2fa3e7acfbb2fafe4c6c2c628895de0987de9c155c0c7c04e5c135"
+            },
+            {
+              "cpu_ns": 3296000,
+              "wall_ns": 3215583,
+              "allocated_bytes": 1805936,
+              "output_sha256": "7f7829d08d2fa3e7acfbb2fafe4c6c2c628895de0987de9c155c0c7c04e5c135"
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4204000,
+              "wall_ns": 4082459,
+              "allocated_bytes": 1674624,
+              "output_sha256": "ee22df7beac3a1fbd98028fa40f48af2e74a4f8344fe0314ef97f8cee5a79ce5"
+            },
+            {
+              "cpu_ns": 3101000,
+              "wall_ns": 3066084,
+              "allocated_bytes": 1805840,
+              "output_sha256": "ee22df7beac3a1fbd98028fa40f48af2e74a4f8344fe0314ef97f8cee5a79ce5"
+            }
+          ]
+        },
+        {
+          "pair": 7,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4157000,
+              "wall_ns": 4044709,
+              "allocated_bytes": 1674720,
+              "output_sha256": "f1c36a2a5de61305ef30b42d15a02328196f0760b73eaea3fe6fc6152d8e70b9"
+            },
+            {
+              "cpu_ns": 3228000,
+              "wall_ns": 3175458,
+              "allocated_bytes": 1805840,
+              "output_sha256": "f1c36a2a5de61305ef30b42d15a02328196f0760b73eaea3fe6fc6152d8e70b9"
+            }
+          ]
+        }
+      ],
+      "word_bits": 48
+    },
+    {
+      "base_bits": 10,
+      "direct_primes": [
+        2305843009213616129,
+        2305843009213554689,
+        2305843009213501441
+      ],
+      "fused_primes": [
+        2305843009213616129,
+        2305843009213554689,
+        2305843009213501441
+      ],
+      "samples": [
+        {
+          "pair": 0,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6731000,
+              "wall_ns": 6699209,
+              "allocated_bytes": 2364096,
+              "output_sha256": "9963841c0314e0c21a5d0f59706a5816a665537e22479d2a59188ef43dac2921"
+            },
+            {
+              "cpu_ns": 5827000,
+              "wall_ns": 5724458,
+              "allocated_bytes": 2544656,
+              "output_sha256": "9963841c0314e0c21a5d0f59706a5816a665537e22479d2a59188ef43dac2921"
+            }
+          ]
+        },
+        {
+          "pair": 1,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6908000,
+              "wall_ns": 6820250,
+              "allocated_bytes": 2364096,
+              "output_sha256": "ac99e013b68ce1f88abd1a963b2340279fb4fc520c27055c11461648f8943626"
+            },
+            {
+              "cpu_ns": 5652000,
+              "wall_ns": 5608875,
+              "allocated_bytes": 2544560,
+              "output_sha256": "ac99e013b68ce1f88abd1a963b2340279fb4fc520c27055c11461648f8943626"
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6754000,
+              "wall_ns": 6717750,
+              "allocated_bytes": 2364096,
+              "output_sha256": "a62e6caa4a8babd012ed2280c764ac9882b23d07d9f152db9c59be50d1ccd5c2"
+            },
+            {
+              "cpu_ns": 5780000,
+              "wall_ns": 5643625,
+              "allocated_bytes": 2544560,
+              "output_sha256": "a62e6caa4a8babd012ed2280c764ac9882b23d07d9f152db9c59be50d1ccd5c2"
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6948000,
+              "wall_ns": 6863750,
+              "allocated_bytes": 2364096,
+              "output_sha256": "d8543c43d5401916ca07b3226be9fcbc8adc837e9cf4072c0f8033aeacc2f4d0"
+            },
+            {
+              "cpu_ns": 5597000,
+              "wall_ns": 5593250,
+              "allocated_bytes": 2544560,
+              "output_sha256": "d8543c43d5401916ca07b3226be9fcbc8adc837e9cf4072c0f8033aeacc2f4d0"
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6758000,
+              "wall_ns": 6721166,
+              "allocated_bytes": 2364096,
+              "output_sha256": "202da0536774ce36e8dd3f3b8dddf4b756b338dd10754a19886e4c9127a81b53"
+            },
+            {
+              "cpu_ns": 5793000,
+              "wall_ns": 5708042,
+              "allocated_bytes": 2544560,
+              "output_sha256": "202da0536774ce36e8dd3f3b8dddf4b756b338dd10754a19886e4c9127a81b53"
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6967000,
+              "wall_ns": 6861000,
+              "allocated_bytes": 2364096,
+              "output_sha256": "c892da06a54b2edc1fbbdf66ccf014822f655c295b8bbb4cfef58f3c493e25d4"
+            },
+            {
+              "cpu_ns": 5598000,
+              "wall_ns": 5563625,
+              "allocated_bytes": 2544560,
+              "output_sha256": "c892da06a54b2edc1fbbdf66ccf014822f655c295b8bbb4cfef58f3c493e25d4"
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6782000,
+              "wall_ns": 6747917,
+              "allocated_bytes": 2364096,
+              "output_sha256": "b7c8f643de7c03ec1ec6cfbd83c849f72045bc96531dca058a32d8437996f3d4"
+            },
+            {
+              "cpu_ns": 5785000,
+              "wall_ns": 5686917,
+              "allocated_bytes": 2544560,
+              "output_sha256": "b7c8f643de7c03ec1ec6cfbd83c849f72045bc96531dca058a32d8437996f3d4"
+            }
+          ]
+        },
+        {
+          "pair": 7,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 6947000,
+              "wall_ns": 6866958,
+              "allocated_bytes": 2364096,
+              "output_sha256": "ef81f390b36a563b1685cd9b8202966eeb20648d4b8a878833f3620c2c8718d4"
+            },
+            {
+              "cpu_ns": 5591000,
+              "wall_ns": 5585209,
+              "allocated_bytes": 2544560,
+              "output_sha256": "ef81f390b36a563b1685cd9b8202966eeb20648d4b8a878833f3620c2c8718d4"
+            }
+          ]
+        }
+      ],
+      "word_bits": 64
+    },
+    {
+      "base_bits": 15,
+      "direct_primes": [
+        2305843009213616129,
+        2305843009213554689,
+        2305843009213501441
+      ],
+      "fused_primes": [
+        2305843009213616129,
+        2305843009213554689
+      ],
+      "samples": [
+        {
+          "pair": 0,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 3970000,
+              "wall_ns": 3964292,
+              "allocated_bytes": 1576064,
+              "output_sha256": "bf6e5542e3d1696d8a29aadcee482aca55e4f1313f86a74f4363c21a37a337c3"
+            },
+            {
+              "cpu_ns": 2078000,
+              "wall_ns": 2074041,
+              "allocated_bytes": 1247632,
+              "output_sha256": "bf6e5542e3d1696d8a29aadcee482aca55e4f1313f86a74f4363c21a37a337c3"
+            }
+          ]
+        },
+        {
+          "pair": 1,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4175000,
+              "wall_ns": 4106416,
+              "allocated_bytes": 1576064,
+              "output_sha256": "1623ffda55355086a53b003aae7b1419a096c943762f10c0dc09ff7074fcded3"
+            },
+            {
+              "cpu_ns": 2113000,
+              "wall_ns": 2073000,
+              "allocated_bytes": 1247632,
+              "output_sha256": "1623ffda55355086a53b003aae7b1419a096c943762f10c0dc09ff7074fcded3"
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4205000,
+              "wall_ns": 4120625,
+              "allocated_bytes": 1576064,
+              "output_sha256": "e36ee54ff5d03f7c8ece34582bbf211b3ad97fb6e5561af3042d0fa8f8c0f79a"
+            },
+            {
+              "cpu_ns": 2072000,
+              "wall_ns": 2067083,
+              "allocated_bytes": 1247632,
+              "output_sha256": "e36ee54ff5d03f7c8ece34582bbf211b3ad97fb6e5561af3042d0fa8f8c0f79a"
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4133000,
+              "wall_ns": 4027542,
+              "allocated_bytes": 1576064,
+              "output_sha256": "666d0f94c3fdac45b676d544c5ae390dca088d861fa2de207b59b3636c915def"
+            },
+            {
+              "cpu_ns": 2272000,
+              "wall_ns": 2164709,
+              "allocated_bytes": 1247632,
+              "output_sha256": "666d0f94c3fdac45b676d544c5ae390dca088d861fa2de207b59b3636c915def"
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4137000,
+              "wall_ns": 4070000,
+              "allocated_bytes": 1576064,
+              "output_sha256": "6167c0902478f2b5bb2b7746d7428a6f0ef223f40d2edadaf3eb114b9c753fbd"
+            },
+            {
+              "cpu_ns": 2091000,
+              "wall_ns": 2087500,
+              "allocated_bytes": 1247632,
+              "output_sha256": "6167c0902478f2b5bb2b7746d7428a6f0ef223f40d2edadaf3eb114b9c753fbd"
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 3970000,
+              "wall_ns": 3965042,
+              "allocated_bytes": 1576064,
+              "output_sha256": "1cbd1861530ec1b223c3f60e8fea1ded6dc384e0ded64e0e9cc303d97c3e79da"
+            },
+            {
+              "cpu_ns": 2312000,
+              "wall_ns": 2192708,
+              "allocated_bytes": 1247632,
+              "output_sha256": "1cbd1861530ec1b223c3f60e8fea1ded6dc384e0ded64e0e9cc303d97c3e79da"
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 3935000,
+              "wall_ns": 3929916,
+              "allocated_bytes": 1576064,
+              "output_sha256": "5350368b82e6e24525ec11ecfb8efefa567978e342b961c3eafaedd98751764f"
+            },
+            {
+              "cpu_ns": 2255000,
+              "wall_ns": 2164083,
+              "allocated_bytes": 1247632,
+              "output_sha256": "5350368b82e6e24525ec11ecfb8efefa567978e342b961c3eafaedd98751764f"
+            }
+          ]
+        },
+        {
+          "pair": 7,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4161000,
+              "wall_ns": 4059667,
+              "allocated_bytes": 1576064,
+              "output_sha256": "e69b0a033971da1e7b08ad86b888895f24ee777cef98b8c5fb32f828ae1ae058"
+            },
+            {
+              "cpu_ns": 2053000,
+              "wall_ns": 2048750,
+              "allocated_bytes": 1247632,
+              "output_sha256": "e69b0a033971da1e7b08ad86b888895f24ee777cef98b8c5fb32f828ae1ae058"
+            }
+          ]
+        }
+      ],
+      "word_bits": 48
+    },
+    {
+      "base_bits": 15,
+      "direct_primes": [
+        2305843009213616129,
+        2305843009213554689,
+        2305843009213501441
+      ],
+      "fused_primes": [
+        2305843009213616129,
+        2305843009213554689,
+        2305843009213501441
+      ],
+      "samples": [
+        {
+          "pair": 0,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4584000,
+              "wall_ns": 4462166,
+              "allocated_bytes": 1576064,
+              "output_sha256": "1f017d48c3ab8465c9b10002371d40232e4a42b5ea4614fc351761f8a830f14f"
+            },
+            {
+              "cpu_ns": 3852000,
+              "wall_ns": 3848042,
+              "allocated_bytes": 1756528,
+              "output_sha256": "1f017d48c3ab8465c9b10002371d40232e4a42b5ea4614fc351761f8a830f14f"
+            }
+          ]
+        },
+        {
+          "pair": 1,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4541000,
+              "wall_ns": 4454041,
+              "allocated_bytes": 1576064,
+              "output_sha256": "6e646dd15e53e72fbdcb79e0677b4dd81496db6a5d1e61f09ac9ef1e1905f788"
+            },
+            {
+              "cpu_ns": 3971000,
+              "wall_ns": 3916584,
+              "allocated_bytes": 1756528,
+              "output_sha256": "6e646dd15e53e72fbdcb79e0677b4dd81496db6a5d1e61f09ac9ef1e1905f788"
+            }
+          ]
+        },
+        {
+          "pair": 2,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4323000,
+              "wall_ns": 4318791,
+              "allocated_bytes": 1576064,
+              "output_sha256": "cd36765870680579b204cb84462404dea27e284ba125b06ecac3461165a7eea8"
+            },
+            {
+              "cpu_ns": 4116000,
+              "wall_ns": 4009125,
+              "allocated_bytes": 1756528,
+              "output_sha256": "cd36765870680579b204cb84462404dea27e284ba125b06ecac3461165a7eea8"
+            }
+          ]
+        },
+        {
+          "pair": 3,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4580000,
+              "wall_ns": 4441416,
+              "allocated_bytes": 1576064,
+              "output_sha256": "1ff92d59acbab293b6f4f75e415f202d02e00d407ef4bff444175d91e2ad4236"
+            },
+            {
+              "cpu_ns": 4014000,
+              "wall_ns": 3923375,
+              "allocated_bytes": 1756528,
+              "output_sha256": "1ff92d59acbab293b6f4f75e415f202d02e00d407ef4bff444175d91e2ad4236"
+            }
+          ]
+        },
+        {
+          "pair": 4,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4334000,
+              "wall_ns": 4329292,
+              "allocated_bytes": 1576064,
+              "output_sha256": "1c9355cb1a4d9a3c3cc03097605163c9006bd2112862a4406e59de5e909759fd"
+            },
+            {
+              "cpu_ns": 4091000,
+              "wall_ns": 3981792,
+              "allocated_bytes": 1756528,
+              "output_sha256": "1c9355cb1a4d9a3c3cc03097605163c9006bd2112862a4406e59de5e909759fd"
+            }
+          ]
+        },
+        {
+          "pair": 5,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4359000,
+              "wall_ns": 4327875,
+              "allocated_bytes": 1576064,
+              "output_sha256": "b5e7e8808c483b4696a2966a1655981cb7b60dc24b6cd18a900e54cf4a694742"
+            },
+            {
+              "cpu_ns": 3992000,
+              "wall_ns": 3903458,
+              "allocated_bytes": 1756528,
+              "output_sha256": "b5e7e8808c483b4696a2966a1655981cb7b60dc24b6cd18a900e54cf4a694742"
+            }
+          ]
+        },
+        {
+          "pair": 6,
+          "first_arm": 1,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4545000,
+              "wall_ns": 4475625,
+              "allocated_bytes": 1576064,
+              "output_sha256": "d6202fd28a8cf290848e56c06d52e0ff268b80a9ca3d91bd9d1fb81796079ad5"
+            },
+            {
+              "cpu_ns": 4003000,
+              "wall_ns": 3916458,
+              "allocated_bytes": 1756528,
+              "output_sha256": "d6202fd28a8cf290848e56c06d52e0ff268b80a9ca3d91bd9d1fb81796079ad5"
+            }
+          ]
+        },
+        {
+          "pair": 7,
+          "first_arm": 0,
+          "timings_direct_then_fused": [
+            {
+              "cpu_ns": 4555000,
+              "wall_ns": 4490500,
+              "allocated_bytes": 1576064,
+              "output_sha256": "502d7c2b0ad9519b68732aa39a518d7aedd2e20ee551395380bcb157ee0d0151"
+            },
+            {
+              "cpu_ns": 4014000,
+              "wall_ns": 3922833,
+              "allocated_bytes": 1756528,
+              "output_sha256": "502d7c2b0ad9519b68732aa39a518d7aedd2e20ee551395380bcb157ee0d0151"
+            }
+          ]
+        }
+      ],
+      "word_bits": 64
+    }
+  ],
+  "schema": "mollu/batch-113/coordinate-product/v1",
+  "seed": 20261203,
+  "sources_sha256": {
+    "go.sum": "4a883b36096db8b4e011de0c2e0ea87800befd61243c32a3de1dc9ee89ac1350",
+    "stories_digit_coordinate_test.go": "ee4631169a1b615feb1758270265052bc1158ecad5fb00a3431ed6f242bd1817",
+    "stories_digit_product_test.go": "662985033b5240c1869261ef635bc5f140e2cb2c4503de69430aee370b8be024",
+    "stories_masked_multivalue_test.go": "1f86309f464df6033833211bf405755d414b4949d2d8c41339246042c6fd05b8"
+  }
+}

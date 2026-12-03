@@ -86,6 +86,19 @@ product and head fold. Matched security and a cheaper
 end-to-end alternative remain open.
 [Batches 101–106](research/decisions/batches-101-106.md) · [Batches 107–110](research/decisions/batches-107-110.md) · [Continuation](research/continuation.md)
 
+The wide-integer path now evaluates the complete two-token
+cubic on masked lookup ciphertexts given prepared encrypted
+gap powers. All eight measured outputs were exact, while
+repeated Horner failed the final check on all eight. Paired
+coefficient tiles roughly halved CPU time versus separate
+lookup at the first Horner step on its matched diagnostic.
+The guarded full cubic then reduced rotations from 11 to 8
+and paired diagnostic CPU time by 27.1%, with exact even
+coefficients in all 12 paired packets. Server-side gap
+preparation, encrypted value folding and joint security
+remain open.
+[Wide integer decisions](research/decisions/batches-111-117.md)
+
 ### Batches 014–023
 
 | Batch | Summary | Evidence |

@@ -279,6 +279,15 @@ Mollu.Diagonal.same_periodic_row_iff.{u_1, u_2, u_3} {G : Type u_1} {H : Type u_
   {j j' : H} (same : π j = π j') :
   (∀ (x : G → R), Mollu.Diagonal.apply a (x ∘ ⇑π) j = Mollu.Diagonal.apply a (x ∘ ⇑π) j') ↔
     ∀ (u : G), Mollu.Diagonal.foldOffsets π a u j = Mollu.Diagonal.foldOffsets π a u j'
+Mollu.DigitCoordinateProduct.clipped_word_bounds (x step half : ℤ) (hs : 0 < step) (hh : 0 < half)
+  (lo : -(half * step) ≤ x) (hi : x < half * step) :
+  have y := Mollu.DigitCoordinateProduct.clippedWord x step half;
+  -half ≤ y ∧ y < half ∧ -step < x - step * y ∧ x - step * y < step
+Mollu.DigitCoordinateProduct.integral_top_reconstruction (b top ratio middle endpoints previous : ℤ)
+  (radix_ratio : top * ratio = b) :
+  top * (b * ratio * middle + b * endpoints - ratio * previous) = b * b * middle + b * top * endpoints - b * previous
+Mollu.DigitCoordinateProduct.rounded_word_congruence (x q carry : ℤ) (hq : 0 < q) :
+  Mollu.TorusResidue.nearestWord (x + carry * (q * q)) q ≡ Mollu.TorusResidue.nearestWord x q [ZMOD q]
 Mollu.FeatureClosure.card_le_dimension.{u_1, u_2, u_3} {F : Type u_1} {C : Type u_2} {K : Type u_3} [Field F]
   [AddCommGroup C] [Module F C] [Fintype K] [Module.Finite F C] (ev : C →ₗ[F] K → F) (one : 1 ∈ ev.range)
   (closed : ∀ (p q : K → F), p ∈ ev.range → q ∈ ev.range → p * q ∈ ev.range)
@@ -396,6 +405,9 @@ Mollu.PackedTransport.field_after_word_split (R M D a v tail : ℕ) (hR : 0 < R)
   (ha : a < R) (hv : v < D) (hWord : D ∣ M / R * M) :
   have x := a + R * (v + D * tail);
   (x % M / R + M / R * (x / M % M)) % D = v
+Mollu.PairedDigitHorner.paired_horner_even.{u_1} {R : Type u_1} [CommRing R] (y : Rˣ) (a₂ a₃ scale gap weight : R) :
+  (Mollu.Parity.mulPair ↑y (weight, 0) (Mollu.Parity.mulPair ↑y (a₂, a₃) (scale, gap * ↑y⁻¹))).1 =
+    weight * (scale * a₂ + gap * a₃)
 Mollu.Parity.even_phase.{u_1} {R : Type u_1} [CommRing R] (y : R) (b a s : R × R) :
   Mollu.Parity.modulePhase (Mollu.Parity.coordinates s) (Mollu.Parity.evenProjection y b a) =
     (b + Mollu.Parity.mulPair y a s).1

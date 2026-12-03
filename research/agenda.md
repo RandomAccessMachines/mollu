@@ -11,16 +11,16 @@ on wire and shows no clear total time advantage.
 
 ## Highest-value discriminating experiment
 
-Test a first encrypted wide-integer product using a target-native
-decomposed BFV lookup. The three-field BGV continuation passes
-from freshly prepared leaves, while the shared dyadic lookup
-transport supplies only one usable field and insufficient residual
-headroom. Use the 59-bit exact-output target to test full and
-sparse public lattice-coordinate outputs under a shared rotation
-bank. Charge the added digits, error, relinearization, and layout
-before implementing the whole cubic. Keep the stock CKKS packed
-through encrypted value mixing and head folding as the comparator.
-[Decisions](decisions/batches-107-110.md) · [Continuation](continuation.md)
+Test server-side preparation of a wide-integer gap digit for
+the working paired cubic. The asymmetric external product and
+prepared powers pass the encrypted 59-bit cubic output gate.
+The inputs are currently freshly issued GGSWs, and the
+ordinary affine product from lookup phases fails. Charge the
+precision, private functional switching, and published key
+material needed to produce one true digit from the encrypted
+gap. Keep the stock CKKS cut through value mixing and head
+folding as the full comparator.
+[Current decisions](decisions/batches-111-117.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime
 real-projected CKKS first layer. Its numerical gate covers all

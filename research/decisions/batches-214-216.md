@@ -12,4 +12,5 @@ advantage, an exact CKKS work reduction and a finite packing limit.
 Uniform decoded precision, protected gain assembly, joint key
 security and the complete AI pipeline comparison remain open.
 [Independent review](../reviews/batches-214-216-independent.md) ·
+[Verification](../reviews/batches-214-216-verification.md) ·
 [Continuation](../continuation.md)

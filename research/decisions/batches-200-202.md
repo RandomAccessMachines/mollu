@@ -13,4 +13,4 @@ Optimization ran separate fixed contract tests.
 
 The [continuation](../continuation.md) records the acceptance
 boundary for each successor. B168 and B177 remain the
-paid application comparisons.
+paid application comparisons. [Verification record](../reviews/batches-200-202-verification.md)

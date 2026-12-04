@@ -1047,6 +1047,16 @@
       "statement": "Use carry zero and the exact B282 paid amplitude with energies −1 and −8191/8192. Encode the constant input at 2^24, shift by −233017 and use the B291 first centered divisor 86867969. The candidate deterministic decoder receives only the common signed stored word and states derived from it.",
       "status": "Lean proves the collision on the given encoded words and complex error obstruction. The encoded coefficients and word agree in keyless Go. The separate midpoint model admits additive phase errors; it does not assert their realization. Fresh masks, independent input features, altered scales and other decoding domains require new analysis."
     },
+    "ALG-149": {
+      "scope": "Fixed-branch real pre-angle bypass with a polynomial weight of stored T2",
+      "statement": "Use B295 scalar words on a frozen roster in all 33 carry sectors. The cosine output is a(w)+b(w)t for w the stored T2 and t the encoded input. Keep each output in the same monotone T8 branch as its ideal angle and the T8 image in the F40 chart. Apply the unchanged ideal F40 polynomial and the 5e-4 error gate.",
+      "status": "Exact finite collisions and directed derivative bounds show that b must have three distinct sign crossings. A real polynomial weight of degree at most two fails this model. Cubic feasibility, other branch maps, costs and ciphertext execution remain open."
+    },
+    "ALG-150": {
+      "scope": "Finite infeasibility of the cubic fixed-branch T1 bypass",
+      "statement": "Use the B296 mapping with A of degree at most 14 and B of degree at most three in the stored T2 word. Resolve each of the frozen public energies from its original monotone branch and unchanged exact F40 polynomial. All coefficients are arbitrary real numbers. The certificate uses twenty outward dyadic endpoints for necessary branch inequalities.",
+      "status": "The exact checked weights are positive, annihilate all 19 columns and have a strictly negative upper bound. The candidate fails even under ideal evaluation. Different degrees, branches, positions and encrypted costs are outside the claim."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

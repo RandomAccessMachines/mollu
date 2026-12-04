@@ -1,18 +1,37 @@
-# Resume Mollu after the stored first-power collision
+# Resume Mollu after the exact cubic bypass certificate
 
-**Next experiment.** Check a linear bypass from the
-retained T1 to the cosine output, with the original QP
-and factor output scale. First derive the multiplier range
-that can separate the B295 pair after encoding and scale
-alignment. Then check the same carry sectors, chart and
-5e-4 gate on a frozen held-out roster. Account for the
-conversion and rescale even if no new encrypted product
-or key is needed. If the exact pair and chart are both
-infeasible, close that bypass before changing the modulus
-chain or issuing keys. Keep B265 as the measured transport
-control.
+**Next experiment.** Move the T1 bypass after the three
+double angles, where all inputs use one monotone F40 chart.
+Test signed corrections on the B295 pair and on high absolute
+carries with the original QP and scale endpoints. Freeze a
+ceiling of one additional ciphertext product and require the
+same 5e-4 gate. Price the projection, scale alignment and
+consumed modulus. Start with directed output inequalities.
+If none can meet the chart, close that placement before
+considering a new basis or encrypted bank. Keep B265 as the
+measured transport control.
 [B295 required distinguishing feature](batches/295-power-collision.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B297 rejects the minimum-degree cubic coefficient together
+with any even path of degree at most 14. An exact positive
+combination of twenty necessary inequalities cancels all
+19 variable columns and has a negative right-hand side.
+The constraints grant ideal arithmetic, arbitrary real
+coefficients, the fixed branches and the original F40 gate.
+The ideal failure ends this candidate before encryption.
+[B297 exact certificate and review](batches/297-cubic-dual.md)
+
+B296 examines a bypass entering before the three double
+angles. Four collisions in increasing T2 order force the
+coefficient of T1 to alternate positive, negative, positive
+and negative when each input retains its original branch.
+An exact derivative enclosure verifies the fixed F40 map
+is decreasing. The intermediate value theorem then requires
+degree at least three in T2. This excludes the global
+linear bypass and allows a scoped feasibility test of a
+cubic or a separate intervention that changes branch use.
+[B296 exact constraints and review](batches/296-preangle-bypass.md)
 
 B295 finds distinct constant inputs that have the same
 stored F24 T2 on the paid RMS chart. Their clear gap exceeds

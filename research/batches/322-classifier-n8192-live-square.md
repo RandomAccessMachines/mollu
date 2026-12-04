@@ -41,8 +41,8 @@ both nonlinear layers, the encrypted contrast and its live square,
 and client decryption and integer recovery. Each arm produces ten
 original scores and one separate square at all 4,096 logical queries.
 A encodes the copied second row and releases only the required first
-row on the clock. Its redundant row inspection, all special phase
-checks and receipt hashing occur after the online span. B pays for
+row on the clock. Redundant rows, intermediate correctness
+checks and receipt hashing are inspected after the online span. B pays for
 embedding and its trusted root averages. Public preparation occurs
 once outside the clock and took 12.285, 21.317 and 7.434 ms for A,
 B and C in this process.

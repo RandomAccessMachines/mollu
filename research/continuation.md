@@ -1,14 +1,16 @@
 # Resume Mollu after retaining the live classifier square
 
-**Next experiment.** Qualify a strong CI-CKKS comparator with higher
-hidden and contrast precision and enough retained basis for the
-unrescaled degree-eight square. Preserve the ten score outputs,
-the one-client 4,096-query packet, exact integer release, and
-the existing half-unit square gate. If it qualifies, compare the
-complete transactions against retained BGV, including all three
-frames, in a bound CPU window. For a release-only graph the strong
+**Next experiment.** Compare the complete preloaded B309 BGV and
+B312 H47 CI-CKKS transactions in a bound CPU window. H47's wider
+retained basis and higher precision pass all six sampled runs. The
+three frames total 17,443,936 B and the worst square error is
+0.032752. The comparison preserves the ten score outputs, the same
+4,096 queries and the same half-unit square gate. It charges all
+three frames and fresh-client execution. For a release-only graph the strong
 control obtains the square from the scores on the trusted client.
 This experiment requires the server to compute the encrypted square.
+[B312 native CI](batches/312-native-h47.md) ·
+[Frozen complete comparison](batches/313-keyless-continued-client-spec.md)
 
 B307's transparent Q0 square passed and every masked square slot
 failed. Exact replay traced the change to nonzero off-coset wraps.

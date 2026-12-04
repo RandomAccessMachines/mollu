@@ -18,14 +18,16 @@ import uuid
 
 try:
     from .execution_provenance import (
-        CLASSIFIER_TESTS, COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
+        QUANTIZED_TESTS, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
-        CLASSIFIER_TESTS, COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PREPARED_SCHEMA,
+        COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
+        QUANTIZED_TESTS, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
         validate_reservation,
@@ -94,7 +96,7 @@ def source_identity(repo):
 def prepare(output, repo=REPO, mode="confirmation"):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    module = "quantized" if mode in CLASSIFIER_TESTS else "ckks"
+    module = "quantized" if mode in QUANTIZED_TESTS else "ckks"
     binary = output / f"{module}.test"
     workdir = repo / "experiments" / module
     receipt = {
@@ -105,6 +107,13 @@ def prepare(output, repo=REPO, mode="confirmation"):
     build_env = {key: os.environ[key] for key in ("PATH", "HOME", "TMPDIR") if key in os.environ}
     build_env.update(LC_ALL="C", GOENV="off")
     try:
+        if mode == PAIRED_RMS:
+            from experiments.stories_b219_small_field_receiver import fixture_bytes
+
+            fixture = fixture_bytes()
+            receipt["paired_fixture_sha256"] = sha256(fixture)
+            require(receipt["paired_fixture_sha256"] == RMS_FIXTURE_SHA256, "B265 prepared fixture changed")
+            (output / "paired-fixture.json").write_bytes(fixture)
         if mode in COLD_OVERLAYS:
             if mode == COLD_CLASSIFIER:
                 if __package__:
@@ -278,6 +287,10 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                 names = ("definition", "replacement") if mode == COLD_CLASSIFIER else ("definition", "replacement", "driver")
                 require(not prepared["source_dirty"] and all(file_sha256(Path(overlay[name])) == overlay[name+"_sha256"]
                         for name in names), "prepared classifier overlays or committed source changed")
+            if mode == PAIRED_RMS:
+                require(prepared["paired_fixture_sha256"] == RMS_FIXTURE_SHA256
+                        and file_sha256(binary.parent / "paired-fixture.json") == RMS_FIXTURE_SHA256,
+                        "B265 prepared fixture changed before launch")
             require(file_sha256(binary) == prepared["executable_sha256"], "prepared executable hash mismatch")
             require(all(prepared[key] == value for key, value in source_identity(workdir.parent.parent).items()),
                     "launch source differs from prepared build")

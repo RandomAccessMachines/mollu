@@ -1,0 +1,143 @@
+{
+  "schema": "mollu-cpu-observer/v1",
+  "protocol": "mollu-batch265-rms-paired-transport/v1",
+  "run_uuid": "fca7d1a7-42b2-462e-bd26-7162bf22ae14",
+  "clock_origin": {
+    "wall_ns": 1796345599466955000,
+    "monotonic_ns": 579453004971374
+  },
+  "sample_interval_ns": 2000000000,
+  "maximum_gap_ns": 5000000000,
+  "launch": {
+    "pid": 24461,
+    "parent_pid": 24455,
+    "before": {
+      "wall_ns": 1796345599668605000,
+      "monotonic_ns": 579453206620874
+    },
+    "after": {
+      "wall_ns": 1796345599670127000,
+      "monotonic_ns": 579453208143208
+    }
+  },
+  "exit": {
+    "at": {
+      "wall_ns": 1796345602368090000,
+      "monotonic_ns": 579455906089666
+    },
+    "code": 0
+  },
+  "completion": {
+    "at": {
+      "wall_ns": 1796345602413251000,
+      "monotonic_ns": 579455951250291
+    },
+    "expected_manifest_sha256": "9555822ffbd53ad014ffb3f06f14e94f9f6921ba11f33c15d28865dc0c843b26",
+    "campaign_sha256": "4db7d16ba9acc76fd2b377898a690a4dc4b1754f9ef3e960dfbe00853ee6a81b",
+    "stdout_sha256": "aba819c0112fd50f3f18f18c1a716189aa29a3cd2ca586a64029a5305f4e6a7d",
+    "executable_sha256_after": "4b099a7496a88fe67f96dbd0271f8f4dcf3a4b83a0593757f43107a93024405b",
+    "observations_sha256": "0ae5cd92cb18152776dd9158d683493198147c775d72dfe0066686fce97a64df"
+  },
+  "observer_error": null,
+  "samples": [
+    {
+      "phase": "before_launch",
+      "index": 0,
+      "start": {
+        "wall_ns": 1796345599623859000,
+        "monotonic_ns": 579453161874687
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 950,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796345599668390000,
+        "monotonic_ns": 579453206405479
+      }
+    },
+    {
+      "phase": "running",
+      "index": 1,
+      "start": {
+        "wall_ns": 1796345599670751000,
+        "monotonic_ns": 579453208766333
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 24461,
+        "ppid": 24455,
+        "cpu_percent": 0.0,
+        "program": "quantized.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 952,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796345599717519000,
+        "monotonic_ns": 579453255534478
+      }
+    },
+    {
+      "phase": "running",
+      "index": 2,
+      "start": {
+        "wall_ns": 1796345601725931000,
+        "monotonic_ns": 579455263933916
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 24461,
+        "ppid": 24455,
+        "cpu_percent": 100.0,
+        "program": "quantized.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 951,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796345601772181000,
+        "monotonic_ns": 579455310183770
+      }
+    },
+    {
+      "phase": "after_exit",
+      "index": 3,
+      "start": {
+        "wall_ns": 1796345602368105000,
+        "monotonic_ns": 579455906104166
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 946,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796345602413084000,
+        "monotonic_ns": 579455951083187
+      }
+    }
+  ],
+  "checks": 4,
+  "observed_maximum_gap_ns": 2101417437,
+  "statuses": {
+    "execution_completeness": "complete",
+    "numerical_and_metadata_correctness": "pass",
+    "provenance_validation": "pass",
+    "reservation": "covers_execution",
+    "observed_interference": "none_sampled",
+    "timing_eligibility": "eligible",
+    "latency_target": "not_evaluated",
+    "memory_target": "not_evaluated"
+  },
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "expected_manifest_sha256": "9555822ffbd53ad014ffb3f06f14e94f9f6921ba11f33c15d28865dc0c843b26",
+  "eligibility_failure": null
+}

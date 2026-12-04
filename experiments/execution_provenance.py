@@ -19,6 +19,9 @@ COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verifi
 FRESH_CLASSIFIER = "classifier-fresh-client"
 COLD_CLASSIFIER = "classifier-cold-plan"
 OUTER_COLD_CLASSIFIER = "classifier-cold-outer-rlwe"
+PAIRED_RMS = "rms-paired-transport"
+RMS_FIXTURE_SHA256 = "17729e06b0fc164037f0d033f07269fa5da5287dc998b679e1f3f917b68b8dc0"
+RMS_B170_SHA256 = "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
 COLD_OVERLAYS = {COLD_CLASSIFIER: "b253_overlay", OUTER_COLD_CLASSIFIER: "b256_overlay"}
 COLD_JOINT_SHA256 = "4327155670129975488ec7ec14388b421956bbc744898b64b5b0dd696c76bda6"
 COLD_ORDERS = ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
@@ -33,6 +36,7 @@ PROTOCOLS = {
     FRESH_CLASSIFIER: "mollu-batch243-classifier-fresh-client/v1",
     COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
     OUTER_COLD_CLASSIFIER: "mollu-batch256-classifier-cold-outer-rlwe/v1",
+    PAIRED_RMS: "mollu-batch265-rms-paired-transport/v1",
 }
 CLASSIFIER_TESTS = {
     "classifier-transaction": "TestBatch239ClassifierTransaction",
@@ -41,6 +45,7 @@ CLASSIFIER_TESTS = {
     COLD_CLASSIFIER: "TestBatch253ColdPlanFirstTransaction",
     OUTER_COLD_CLASSIFIER: "TestBatch256ColdOuterFirstTransaction",
 }
+QUANTIZED_TESTS = {**CLASSIFIER_TESTS, PAIRED_RMS: "TestBatch265PairedTransport"}
 
 
 def require(condition, message):
@@ -90,6 +95,11 @@ def positive_int(value):
 
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
+    if mode == PAIRED_RMS:
+        return {"mode": mode, "log_n": 13, "query_count": 32, "features": 64,
+                "draws": 12, "timed_inputs": 2, "warmups": 1, "arm_order": list(COLD_ORDERS),
+                "gomaxprocs": 1, "gomemlimit": "3000MiB", "gogc": "100",
+                "fixture_sha256": RMS_FIXTURE_SHA256, "b170_sha256": RMS_B170_SHA256}
     if mode in CLASSIFIER_TESTS:
         order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
         config = {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
@@ -139,8 +149,8 @@ def runtime_environment(config, attempt_dir, path, tmpdir):
 
 
 def go_test_args(mode):
-    if mode in CLASSIFIER_TESTS:
-        return [f"-test.run=^{CLASSIFIER_TESTS[mode]}$", *GO_TEST_ARGS[1:]]
+    if mode in QUANTIZED_TESTS:
+        return [f"-test.run=^{QUANTIZED_TESTS[mode]}$", *GO_TEST_ARGS[1:]]
     return GO_TEST_ARGS
 
 
@@ -214,8 +224,11 @@ def validate_manifest(manifest):
     require(set(prepared) & set(COLD_OVERLAYS.values()) == overlays, "classifier mode and compiled overlay differ")
     if overlays:
         require(not prepared["source_dirty"], "cold classifier confirmation requires the committed source revision")
-    if mode in CLASSIFIER_TESTS:
-        require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong classifier build")
+    if mode in QUANTIZED_TESTS:
+        require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong quantized build")
+    if mode == PAIRED_RMS:
+        require(not prepared["source_dirty"] and prepared["paired_fixture_sha256"] == RMS_FIXTURE_SHA256,
+                "B265 requires a clean prepared build and bound fixture")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
     for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
         require(manifest[field] == prepared[field], f"manifest {field} differs from prepared receipt")
@@ -332,6 +345,10 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
     require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
             and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
+    if config["mode"] == PAIRED_RMS:
+        from experiments.replay_b265_paired_transport import validate_report as validate_paired_rms
+
+        return validate_paired_rms(report, config, started, ended)
     if config["mode"] == OUTER_COLD_CLASSIFIER:
         if __package__:
             from .replay_b256_outer_rlwe_cold import validate_report as validate_outer_cold_classifier
@@ -420,10 +437,10 @@ def inspect_execution(observer_path, report_path):
         report = strict_json(report_bytes)
         count = validate_report(report, manifest, observer, manifest_sha, config)
         gap, interference, duration = validate_observations(observer)
-        if config["mode"] in CLASSIFIER_TESTS:
+        if config["mode"] in QUANTIZED_TESTS:
             executable_name = Path(manifest["command"][0]).name
             require(all(sample["campaign_process"] is None or sample["campaign_process"]["program"] == executable_name
-                        for sample in observer["samples"]), "observed classifier process differs from executable image")
+                        for sample in observer["samples"]), "observed quantized process differs from executable image")
         try:
             validate_reservation(manifest["reservation"], manifest["host"],
                                  observer["samples"][0]["start"]["wall_ns"], observer["exit"]["at"]["wall_ns"])

@@ -11,6 +11,7 @@ import (
 
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
 	"github.com/tuneinsight/lattigo/v6/ring"
+	"github.com/tuneinsight/lattigo/v6/schemes/bgv"
 )
 
 const (
@@ -22,12 +23,34 @@ const (
 	b321SpecSHA = "c3f905247a6dde97854c647b641c1d431b9856a495824687925d0791f7fd2acd"
 )
 
+func b321PrepareCodec(t *testing.T, profile columnProfile) b242CodecLayout {
+	t.Helper()
+	fullProfile := profile
+	fullProfile.sparse = false
+	layout := b242PrepareCodec(t, fullProfile, 13)
+	if !profile.sparse {
+		return layout
+	}
+	ambient := *layout.exact
+	message, err := bgv.NewParametersFromLiteral(bgv.ParametersLiteral{LogN: 12, Q: ambient.Q(), PlaintextModulus: columnT})
+	checkSignedCKKSError(t, err)
+	layout.exact = &message
+	layout.projection = newColumnRootProjection(t, ambient.RingQ(), message.RingQ())
+	layout.base.slotCount = message.MaxSlots()
+	layout.base.newPlain = func(level int) *rlwe.Plaintext {
+		plain := bgv.NewPlaintext(ambient, level)
+		plain.LogDimensions = message.LogMaxDimensions()
+		return plain
+	}
+	return layout
+}
+
 func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int, sparse bool) b313Prepared {
 	t.Helper()
 	profile := b242Profiles(t)[1]
 	profile.sparse = sparse
 	profile.q = []uint64{1125899906826241, keep, 33538049, 33292289}
-	input := b242PrepareCodecWithMessage(t, profile, 13, 12)
+	input := b321PrepareCodec(t, profile)
 	p := input.base.p
 	wantSlots := b315N
 	if sparse {
@@ -45,7 +68,7 @@ func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int, s
 	}
 	retained := profile
 	retained.q = p.Q()[:2]
-	w := b304Prepared{profile: profile, input: input, output: b242PrepareCodecWithMessage(t, retained, 13, 12), centers: joint.Envelope.Centers}
+	w := b304Prepared{profile: profile, input: input, output: b321PrepareCodec(t, retained), centers: joint.Envelope.Centers}
 	first, second := model.Model.First, joint.Head
 	w.first = prepareColumnLayer(input.base, first, first.Edge, first.Centers, 3, 1, 1, input.base.inputScale, true)
 	w.second = prepareColumnLayer(input.base, second, second.Square, w.centers, 2, 2, 1, w.first.finalScale, false)

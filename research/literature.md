@@ -1382,3 +1382,25 @@ cosine intervals of a composite decoder. The obstruction
 applies to the fixed application chart and degree limits.
 [B296 branch constraints](batches/296-preangle-bypass.md) ·
 [B297 exact contradictory inequalities](batches/297-cubic-dual.md)
+
+B298 uses the same exact inequality method after the fold.
+Public upscale and reassignment of modulus widths are
+established scale-planning tools. B299 tests their specific
+impact on both the first stored word and the two-factor
+consumer. B300 supplies the complementary single-word
+capacity bound with a matched scalar gate.
+[ELASM scale planning](https://www.usenix.org/conference/usenixsecurity23/presentation/lee-yongwoo) ·
+[Grafting, Appendix D](https://opencryptology.org/2024/1014/versions/20260428T172000Z.pdf#page=19) ·
+[B299 exact width replay](batches/299-first-power-width.md) ·
+[B300 capacity proof](batches/300-offset-capacity.md)
+
+B301 uses standard CRT SIMD encoding for independently
+filled slots and carries the same trained head through the
+two early prime drops. The equal-capacity comparison must
+allow real-slot batching or a charged complex dual-lane
+square. A projected packet cost leaves accuracy and wall
+time for those competitors open.
+[Smart–Vercauteren SIMD](https://eprint.iacr.org/2011/133) ·
+[Conjugate-invariant CKKS](https://eprint.iacr.org/2018/952) ·
+[DuetFHE, §III](https://arxiv.org/html/2611.29350v2#S3.SS1) ·
+[B301 same-client phase](batches/301-full-occupancy-bgv.md)

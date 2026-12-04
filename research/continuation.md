@@ -1,16 +1,39 @@
-# Resume Mollu after the exact cubic bypass certificate
+# Resume Mollu after the full-occupancy BGV phase check
 
-**Next experiment.** Move the T1 bypass after the three
-double angles, where all inputs use one monotone F40 chart.
-Test signed corrections on the B295 pair and on high absolute
-carries with the original QP and scale endpoints. Freeze a
-ceiling of one additional ciphertext product and require the
-same 5e-4 gate. Price the projection, scale alignment and
-consumed modulus. Start with directed output inequalities.
-If none can meet the chart, close that placement before
-considering a new basis or encrypted bank. Keep B265 as the
-measured transport control.
-[B295 required distinguishing feature](batches/295-power-collision.md) ·
+**Next experiment.** Check both physical early drops with
+fresh native masks at N4096 and require all 4,096 hidden
+paths and ten score planes to agree on the unchanged
+classifier. Use the same 1,536 archived and 2,560 synthetic
+queries in the packed-real CI-CKKS control at its actual
+scales. Comparable timings require both accuracy contracts
+and exact frame accounting on one ready public plan.
+No batching across unrelated client keys is in this contract.
+[B301 transparent evidence and next gate](batches/301-full-occupancy-bgv.md)
+
+B301 verifies the dense zero-mask phase through both
+early drops. The narrow estimated 7.09% frame saving
+against equal occupancy comes from the archived widths.
+The larger gain against eight sparse packets is SIMD
+occupancy. It is shared by a qualified equal-capacity
+competitor. Preserve B243 as measured evidence and
+B256's negative cold-plan result.
+[B243 measured baseline](batches/243-fresh-client-transaction.md) ·
+[B256 cold boundary](batches/256-outer-rlwe-cold.md)
+
+**Scalar CKKS disposition.** B298 rules out the one-product
+post-fold correction using the unshifted T1 and an affine
+combination of the stock powers. B299 separates constant
+first-word collisions with higher gains or paired prime
+widths, but all nine terminal rows miss even after granting
+ideal later evaluation. B300 proves that moving the public
+offset within [0,1] while using at most a fourfold gain
+provides at most 58 first words for 64 separated targets.
+Reopen with a jointly redesigned power and factor geometry
+or a second usable input state. Keep B265 as the measured
+transport control.
+[B298 post-fold certificate](batches/298-postfold-bypass.md) ·
+[B299 width replay](batches/299-first-power-width.md) ·
+[B300 capacity proof](batches/300-offset-capacity.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
 
 B297 rejects the minimum-degree cubic coefficient together

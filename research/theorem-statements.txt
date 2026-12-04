@@ -401,6 +401,15 @@ Mollu.FeaturePanels.panel_fold_eq_ideal.{u_1} {R : Type u_1} [CommSemiring R]
   (f : Fin panels × Fin panelFeatures) (start : Fin heads) :
   Mollu.FeaturePanels.panelFold layout gate difference mean q f start =
     Mollu.FeaturePanels.idealFold gate difference mean q (layout f)
+Mollu.FirstDropCapacity.rounded_square_diameter (gain divisor bias H D x y : ℤ) (hd : 0 < divisor) (hg : 0 ≤ gain)
+  (hx : |x| ≤ H) (hy : |y| ≤ H) (hxy : |x - y| ≤ D) :
+  |Mollu.FirstDropCapacity.roundedSquare gain divisor bias x -
+        Mollu.FirstDropCapacity.roundedSquare gain divisor bias y| ≤
+    4 * gain * H * D / divisor + 1
+Mollu.FirstDropCapacity.separated_decoder_capacity {n : ℕ} (word : Fin n → ℤ) (target : Fin n → ℂ) (decode : ℤ → ℂ)
+  (span : ℕ) (tolerance : ℝ) (separated : ∀ (i j : Fin n), i ≠ j → 2 * tolerance < ‖target i - target j‖)
+  (diameter : ∀ (i j : Fin n), |word i - word j| ≤ ↑span) (tooSmall : span + 1 < n) :
+  ∃ (i : Fin n), tolerance < ‖decode (word i) - target i‖
 Mollu.FirstPowerCollision.first_power_decoder_misses (decode : ℤ → ℂ) :
   1 / 2000 < ‖decode (Mollu.FirstPowerCollision.storedPower (-101945)) - ↑√32‖ ∨
     1 / 2000 < ‖decode (Mollu.FirstPowerCollision.storedPower (-101932)) - ↑√(524288 / 16391)‖

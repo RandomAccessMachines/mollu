@@ -75,6 +75,7 @@ import Mollu.SharedStochasticMask
 import Mollu.ScaleCapacity
 import Mollu.ScalarScaleBounds
 import Mollu.RepeatedDrop
+import Mollu.FirstDropCapacity
 import Mollu.FirstPowerCollision
 import Mollu.CoefficientHeadFold
 import Mollu.ShiftedSquare

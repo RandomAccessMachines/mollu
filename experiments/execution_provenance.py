@@ -17,6 +17,7 @@ MAX_GAP_NS = 5_000_000_000
 GO_TEST_ARGS = ["-test.run=^TestMinimalPipelineCampaign$", "-test.v", "-test.timeout=10m", "-test.count=1"]
 COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verification"}
 FRESH_CLASSIFIER = "classifier-fresh-client"
+DENSE_CLASSIFIER = "classifier-dense-fresh-client"
 COLD_CLASSIFIER = "classifier-cold-plan"
 OUTER_COLD_CLASSIFIER = "classifier-cold-outer-rlwe"
 PAIRED_RMS = "rms-paired-transport"
@@ -34,6 +35,7 @@ PROTOCOLS = {
     "classifier-transaction": "mollu-batch239-classifier-transaction/v1",
     "classifier-early-bgv": "mollu-batch241-classifier-early-bgv/v1",
     FRESH_CLASSIFIER: "mollu-batch243-classifier-fresh-client/v1",
+    DENSE_CLASSIFIER: "mollu-batch304-classifier-dense-fresh-client/v1",
     COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
     OUTER_COLD_CLASSIFIER: "mollu-batch256-classifier-cold-outer-rlwe/v1",
     PAIRED_RMS: "mollu-batch265-rms-paired-transport/v1",
@@ -42,6 +44,7 @@ CLASSIFIER_TESTS = {
     "classifier-transaction": "TestBatch239ClassifierTransaction",
     "classifier-early-bgv": "TestBatch241ClassifierTransaction",
     FRESH_CLASSIFIER: "TestBatch243FreshClientTransaction",
+    DENSE_CLASSIFIER: "TestBatch304DenseFreshClient",
     COLD_CLASSIFIER: "TestBatch253ColdPlanFirstTransaction",
     OUTER_COLD_CLASSIFIER: "TestBatch256ColdOuterFirstTransaction",
 }
@@ -100,6 +103,13 @@ def configuration(mode):
                 "draws": 12, "timed_inputs": 2, "warmups": 1, "arm_order": list(COLD_ORDERS),
                 "gomaxprocs": 1, "gomemlimit": "3000MiB", "gogc": "100",
                 "fixture_sha256": RMS_FIXTURE_SHA256, "b170_sha256": RMS_B170_SHA256}
+    if mode == DENSE_CLASSIFIER:
+        return {"mode": mode, "log_n": 12, "query_count": 4096, "draws": 12,
+                "timed_inputs": 1, "warmups": 1, "arm_order": ["AB", "BA"] * 6,
+                "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100",
+                "spec_sha256": "90f757c3a046faa3190bef4965ef2669d90117bd77c6253429cd7c5c568e0a2f",
+                "holdout_sha256": "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619",
+                "calibration_sha256": "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854"}
     if mode in CLASSIFIER_TESTS:
         order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
         config = {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
@@ -222,8 +232,8 @@ def validate_manifest(manifest):
     binary, workdir = validate_prepared(prepared)
     overlays = {COLD_OVERLAYS[mode]} if mode in COLD_OVERLAYS else set()
     require(set(prepared) & set(COLD_OVERLAYS.values()) == overlays, "classifier mode and compiled overlay differ")
-    if overlays:
-        require(not prepared["source_dirty"], "cold classifier confirmation requires the committed source revision")
+    if overlays or mode == DENSE_CLASSIFIER:
+        require(not prepared["source_dirty"], "classifier confirmation requires the committed source revision")
     if mode in QUANTIZED_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong quantized build")
     if mode == PAIRED_RMS:
@@ -366,6 +376,12 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
         require(report["overlay_sha256"] == manifest["prepared"]["b253_overlay"]["replacement_sha256"],
                 "B253 runner overlay differs from prepared material")
         return validate_cold_classifier(report, config, started, ended)
+    if config["mode"] == DENSE_CLASSIFIER:
+        if __package__:
+            from .replay_b304_dense_fresh_client import validate_report as validate_dense_classifier
+        else:
+            from experiments.replay_b304_dense_fresh_client import validate_report as validate_dense_classifier
+        return validate_dense_classifier(report, config, started, ended)
     if config["mode"] in CLASSIFIER_TESTS:
         if __package__:
             from .replay_b239_classifier_transaction import validate_report as validate_classifier

@@ -31,12 +31,12 @@ The recorded zero-mask invariant excludes input encryption
 noise in these traces. Neither arm changes the fitted
 polynomial or nominal fixture.
 
-The stock public encoder creates sixteen diagonals in both
-profiles. All 1,024 observed nonzero centered Q0 coefficients
-remain present. The greatest signed coefficient difference
+The stock public encoder creates sixteen diagonals and 1,024
+nonzero centered Q0 coefficients in each profile. The
+greatest signed coefficient difference
 between matching stored diagonals is one. After undoing
 Montgomery encoding and the BSGS ordering, the maximum
-scale-normalized slot reconstruction residuals are 5.8652
+scale-weighted slot reconstruction residuals are 5.8652
 and 6.0718 respectively, against a scaled maximum magnitude
 of about 59.65 million. This checks the public proposal and
 leaves the actual encrypted CtS multiplication open.

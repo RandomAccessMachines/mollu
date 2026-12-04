@@ -580,6 +580,8 @@ python3 -m experiments.review_b340_prefix_slabs
 lake env lean experiments/ReferenceSlabGather.lean
 python3 -m experiments.replay_b343_prune_dispatch --verify
 python3 -m experiments.review_b343_descriptor_intervals
+python3 -m experiments.replay_b344_prune_reserved_batch --verify
+python3 -m experiments.review_b344_reserved_batches
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

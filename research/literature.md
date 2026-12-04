@@ -1410,3 +1410,13 @@ require separate comparisons.
 [B301 same-client phase](batches/301-full-occupancy-bgv.md) ·
 [B302 native drops](batches/302-dense-native.md) ·
 [B303 scale qualification](batches/303-ci-scale.md)
+
+B344 serves ordered public gadget groups using charged temporary
+key slabs and prices each contiguous upload separately from
+arithmetic dispatch. File-bundle caching counts a miss for an
+entire request. Block-aware caching prices retrieval or eviction
+by a fixed page block. These neighboring models motivate explicit
+units for the workload-specific Prune replay.
+[File-bundle caching](https://arxiv.org/abs/2011.03212) ·
+[Block-aware caching](https://arxiv.org/abs/2205.12249) ·
+[B344 trade-off](batches/344-prune-reserved-batch.md)

@@ -173,6 +173,12 @@ the held loss worsens by 6.91% versus the strong score-only readout.
 [Decision and next execution gate](decisions/batches-340-343.md) ·
 [FHE application evidence](batches/341-hidden-cross-classifier.md)
 
+B344's separately charged 32 active slots preserve the 768 MiB
+key cap. The stock model trades 5.52% more key uploads than B340
+for 96.68% fewer arithmetic calls. B345 checks a native descriptor
+consumer with additive accumulation and one final lowering.
+[Protected batch result](batches/344-prune-reserved-batch.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

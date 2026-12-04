@@ -1,0 +1,23 @@
+# B344 · Charged batch slots clear both modeled gates
+
+Reserving 32 of B340's 192 slab slots for synchronous miss batches reduces stock arithmetic calls from 1,823,114 to **60,599**, a **96.68%** reduction. Stock key uploads rise **5.52%** against B340's most upload-efficient fixed order and remain **25.28% below** B337. All three traces clear the upload and payload gates. This is a candidate for a reduced-ring implementation differential. [Frozen profile](344-prune-reserved-batch-spec.md) · [Exact replay receipt](../../benchmarks/batch-344-prune-reserved-batch.json)
+
+| Trace | B344 modeled key upload bytes | B344 arithmetic calls | B344 upload plus arithmetic calls | B340 / B343 upload plus arithmetic calls |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 5,459,712,933,888 | 60,599 | 1,422,895 | 3,056,691 / 3,596,401 |
+| Hoisted CSE | 5,457,821,302,784 | 60,585 | 1,422,416 | 3,055,802 / 3,594,768 |
+| Serial paired giants | 5,456,655,286,272 | 60,583 | 1,422,134 | 3,055,544 / 3,593,678 |
+
+The model preserves the ordered gadgets and each gadget's exact set of B340 slab identities. Inside a gadget, resident hits are consumed first in deck order. The nearest-next-gadget selection retains up to 160 candidates from the old persistent pages and current demand set. Old unselected pages are released after consumption. Each incoming batch uses distinct batch-owned slots, finishes its arithmetic and then promotes selected pages by swapping slot ownership with empty persistent slots. The stock model executes 16,988 hit batches and 43,611 miss batches, with 47,565 ownership swaps. All 192 physical slots are charged once and all traces reach the 768 MiB live key payload cap. One final centered P lowering sees the completed accumulator. [B340 source and same-key scope](340-prune-cross-prefix.md) · [B343 fixed-order obstruction](343-prune-dispatch-coalescing.md)
+
+The stock call count includes 1,301,697 separate contiguous key uploads, 60,599 descriptor uploads and 60,599 arithmetic calls. Compared with B340 and B343 that is 53.45% and 60.44% fewer modeled invocations in this subgraph. Key traffic, host gathers and calls measure different costs. There are two source runs per slab gather, with 5,459,712,933,888 B each of source reads and staging writes. The model reuses one 4 MiB host gather buffer after each completed upload. Descriptor uploads add 29,169,824 B and require 512 B of table storage on each side. The common gadget lowering and other existing work remain outside the call comparison. [Separate byte and invocation accounting](../../benchmarks/batch-344-prune-reserved-batch.json)
+
+After promotions, the physical slots belonging to the batch can be noncontiguous. Each `Upload` still receives a single contiguous slab view, one at a time. The pinned `GadgetPrefix` accepts one whole-key backing view, so the arithmetic-call forecast assumes a new descriptor consumer able to address the charged slot locations. It also requires each batch to finish before reusing those locations or the descriptor table. These capabilities and the performance impact of 1.3 million uploads remain open. [Pinned contiguous device ABI](https://github.com/RandomAccessMachines/prune-fhe/blob/92f74869e20f9c9b07b7cb6cd7938004769234ed/backends/rnsckks/device.go#L22-L84)
+
+The tiny independent model uses two key families, two active Q widths, three persistent and two batch slots. The implementation reaches the exhaustive minimum of 34 misses and exercises seven persistent evictions and ten ownership swaps. Resident-first consumption really changes the term order. Every one of the 248 QP accumulator words and 136 lowered words still agrees with the immediate signed-negacyclic reference. This checks the ownership schedule and conditional arithmetic on that fixture. It does not establish a general optimum for the full trace or describe device allocation overhead. [Tiny model](../../experiments/replay_b344_prune_reserved_batch.py) · [Arithmetic and eviction receipt](../../benchmarks/batch-344-prune-reserved-batch.json)
+
+The byte-identical replay passed on macOS ARM64 with Python 3.12.10 under cooperative lease `f246a9c8-cbf1-4ace-98d8-1dad9ae323b8`. No native timings, device implementation or Prune changes were made. The next check is the reduced-ring descriptor consumer under the same realized key and digits, with a forced full miss batch, a partial final batch and a swap that leaves physically noncontiguous slots. Compare the complete two-component accumulation and final lowering before measuring anything.
+
+```sh
+python3.12 -B -S -m experiments.replay_b344_prune_reserved_batch --verify
+```

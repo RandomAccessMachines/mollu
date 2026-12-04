@@ -260,9 +260,9 @@ func TestBatch265PairedTransport(t *testing.T) {
 		seenKeys[keyHash] = true
 		order := b265Orders[i%len(b265Orders)]
 		samples := make([]map[string]any, 0, 3*inputs)
-		warmups := make([]string, 0, 3)
+		warmups := make([]map[string]any, 0, 3)
 		blocks = append(blocks, map[string]any{"draw": i, "order": order, "key_sha256": keyHash,
-			"union_keys": keyWires, "samples": &samples, "warmup_order": &warmups})
+			"union_keys": keyWires, "samples": &samples, "warmups": &warmups})
 		arms := make(map[byte]b265Arm, 3)
 		for _, label := range []byte(order) {
 			a := b265Arm{label: label, prepared: compactLayout, p: p, codec: codec,
@@ -275,9 +275,10 @@ func TestBatch265PairedTransport(t *testing.T) {
 			}
 			arms[label] = a
 			if measure {
-				_, pass := a.run(t, false, -1)
+				warmup, pass := a.run(t, false, -1)
 				allPassed = allPassed && pass
-				warmups = append(warmups, string(label))
+				delete(warmup, "decoded_le")
+				warmups = append(warmups, warmup)
 			}
 		}
 		for _, label := range []byte(order) {

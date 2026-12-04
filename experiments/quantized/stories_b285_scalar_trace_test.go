@@ -2,7 +2,6 @@ package quantized
 
 import (
 	"encoding/json"
-	"math"
 	"math/big"
 	"math/cmplx"
 	"os"
@@ -10,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/tuneinsight/lattigo/v6/circuits/ckks/dft"
-	"github.com/tuneinsight/lattigo/v6/circuits/ckks/lintrans"
 	"github.com/tuneinsight/lattigo/v6/circuits/ckks/mod1"
 	"github.com/tuneinsight/lattigo/v6/circuits/ckks/polynomial"
+	"github.com/tuneinsight/lattigo/v6/circuits/common/lintrans"
 	commonpoly "github.com/tuneinsight/lattigo/v6/circuits/common/polynomial"
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
 	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
@@ -41,7 +40,7 @@ func b285PublicCtS(t *testing.T, p ckks.Parameters, inputScale uint64, control m
 	if len(ideal) != 1 || len(matrix.Matrices) != 1 {
 		t.Fatal("B285 expects one CtS factor")
 	}
-	mat := matrix.Matrices[0]
+	mat := lintrans.LinearTransformation(matrix.Matrices[0])
 	if len(mat.Vec) != 16 || !mat.Scale.Equal(rlwe.NewScale(p.Q()[14])) {
 		t.Fatal("unexpected public CtS shape or scale")
 	}

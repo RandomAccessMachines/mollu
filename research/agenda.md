@@ -86,8 +86,11 @@ bounds how much the stock schedule can increase the critical
 post-drop scale. The tested additive splits fail. Two real
 factors improve sampled scalar precision and still miss the
 inverse gate. B290 isolates their earlier rescale errors.
-Screen a separately priced high auxiliary prime before
-further native qualification.
+The smaller high auxiliary seed admits more scale and fails
+the transparent inverse. The reconstructed powers alone
+explain a sufficient discrepancy on that seed. Test phase
+preservation through the first two squares before further
+parameter search or native qualification.
 [Earlier decisions](decisions/batches-267-276.md) ·
 [B279–283 decisions](decisions/batches-279-283.md) ·
 [B284–287 decisions](decisions/batches-284-285.md) ·
@@ -107,7 +110,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262, B266 and B280 counterexamples. Reopen modular evaluation with a paid representation that passes a new exact phase check, recovers both outputs and competes on wire costs. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Use B290's attributed errors to screen a changed high auxiliary basis before another native scalar. Keep early BGV for the qualified reusable-plan classifier. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the selected B291 compact high basis. Screen a precision-preserving change to the shared powers before another native scalar. Keep early BGV for the qualified reusable-plan classifier. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283–B287 to their stated guard and phase models. Review any smaller high auxiliary exposure separately from the fixed low bridge. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 

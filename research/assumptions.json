@@ -1027,6 +1027,11 @@
       "statement": "Use the actual B289 factor polynomials, stock baby/giant lowering, and the B286 degree-64 integer model with exact zero-mask support. Hold the integer powers fixed when attributing coefficient quantization and the four propagated rescale errors.",
       "status": "Directed replay matches both archived factors. Coefficient rounding alone does not explain either. This localizes arithmetic error in the trusted transparent model. Nonzero masks and a revised precision schedule require their own checks."
     },
+    "ALG-145": {
+      "scope": "Separately priced compact high auxiliary basis and its first transparent factor seed",
+      "statement": "Keep the B281/B284 low endpoints and CtS gain, F24, Q1 output scale 2^33, B289 factor polynomials, the original selected 20 points and the published width cap. The upper auxiliary modulus only defines the candidate's parameter product. No actual key is generated. The transparent model retains exact integer powers and uses ideal evaluation of the unchanged F40 suffix.",
+      "status": "The one exact selected seed fits the size and scale gates. A directed output witness rejects this seed and a fixed-power comparison localizes sufficient error upstream of the factors. Related-key security, nonzero phases and actual performance remain open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

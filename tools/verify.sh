@@ -499,6 +499,7 @@ python3 experiments/stories_b287_upper_giant.py --verify
 PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b288_even_giant.py --verify > .check/b288-even-giant.json
 python3 experiments/replay_b289_factor_product.py --verify
 python3 -m experiments.stories_b290_factor_attribution --verify
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b291_compact_factor.py --verify > .check/b291-compact-factor.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

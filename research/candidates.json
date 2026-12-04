@@ -6721,7 +6721,33 @@
       "status": {"coefficient_only_explanation": "Refuted at the declared threshold", "transparent_correspondence": "Directed numerical agreement", "backend_refinement": "Open", "security": "Open"},
       "outcome": {"class": "C", "scope": "Separates early branch lowering error from final multiplication and coefficient-only error."},
       "decision": "Require a new early-scale witness before testing any faster packed factor implementation.",
-      "next": "Screen one smaller high auxiliary basis for a repriced factor schedule with strict guards, unchanged public inputs and an exact transparent inverse gate."
+      "next": "B291 screens one compact high auxiliary basis and isolates a different first precision bottleneck."
+    },
+    {
+      "id": "FHE-195",
+      "title": "Compact high-basis candidate for the factored cosine",
+      "origin": "B291 tests if separately pricing the high auxiliary basis buys the branch rescale precision identified in B290.",
+      "prior_art": ["Modulus and scale co-design", "B284 exact basis search", "B289 factored cosine"],
+      "novelty": "A selected exact parameter witness and directed power-error diagnostic for the existing factored evaluator.",
+      "hypothesis": "A high auxiliary prime about four bits narrower can admit sufficient transparent factor pipeline precision under the same QP screen and output contract.",
+      "construction": "Use a frozen finite search, retain the same formal output and public chart, and replay the complete transparent factored cosine and angles followed by ideal F40.",
+      "specification": "research/batches/291-compact-factor-spec.md",
+      "manuscript": "research/batches/291-compact-factor.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-138", "ALG-143", "ALG-145"],
+      "expected_correctness": "The exact selected widths preserve all guards. The terminal error is approximately 0.027391 and remains over 5e-4. The reconstructed powers with ideal later arithmetic already fail.",
+      "complexity": "A finite exact public prime search and subring replay. No new evaluation or timing.",
+      "memory": "No key bank is allocated. A narrower modulus does not imply lower resident bytes in the native object format.",
+      "weaknesses": ["Only the selected transparent seed was scored. Ideal suffix failure is a stop-loss criterion and not a universal lower bound on native precision."],
+      "counterexamples": ["benchmarks/batch-291-compact-factor.json"],
+      "implementation": ["experiments/stories_b291_compact_factor.py"],
+      "benchmarks": ["benchmarks/batch-291-compact-factor.json"],
+      "review": "research/reviews/batch-291-independent.md",
+      "status": {"scale_geometry": "Exact finite pass", "transparent_gate": "Rejected", "runtime": "Unmeasured", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Reject the selected compact high-basis profile and identify the power arithmetic as an independently sufficient source of its failure."},
+      "decision": "Issue no evaluation keys for this seed.",
+      "next": "Test one separately defined first-power schedule with a preserved phase contract before changing factors or attempting native execution."
     }
   ],
   "batches": [
@@ -7014,6 +7040,7 @@
     "287",
     "288",
     "289",
-    "290"
+    "290",
+    "291"
   ]
 }

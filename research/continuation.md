@@ -1,20 +1,29 @@
-# Resume Mollu after the factored cosine precision failure
+# Resume Mollu after the compact-basis power failure
 
-**Next experiment.** Screen a high-only auxiliary prime
-about four bits smaller than the current P0 for the B289
-factor schedule. Keep the B281 low bridge, energy
-producer and its key distribution fixed. Reallocate the
-freed width to raise both leading and upper factor rescale
-scales. Preserve the declared QP size screen, public gain,
-output scale and untouched chart. Check exact splitting
-primes, scalar guards, multiplier rounding, key phase
-normalization and the transparent terminal gate before
-issuing a bank. If that profile qualifies, issue its
-high-basis keys separately and recheck the bridge and fresh
-precision. Use B265 as the transport control once a common
-encrypted normalized output is available.
-[B290 factor rescale diagnosis](batches/290-factor-attribution.md) ·
+**Next experiment.** Test a power schedule that retains
+the first centered rescale remainder through the second
+Chebyshev square. Freeze the exact zero-mask phase relation
+and an explicit nonzero-mask model first. Count the cross
+products and active limbs required to rebuild the intended
+phase at the original output scale. Hold the B289 factors,
+shifted inputs and ideal suffix fixed, and compare the exact
+subring terminal error with the B291 seed and the ideal-power
+control. The simple omission of a rescale raises later scales
+and needs its own guard check. Separate saved rounding from
+the cost of any extra representation or basis step before
+issuing keys. Use B265 as the transport control once a
+common encrypted normalized output is available.
+[B291 power counterfactual](batches/291-compact-factor.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B291's selected smaller high auxiliary basis satisfies the
+exact guards and public width screen. Its transparent
+terminal error is 0.027391 even with an ideal F40 consumer.
+Ideal powers on the same shifted input give 0.000408,
+while reconstructed powers with ideal later arithmetic give
+0.027015. This changes the immediate intervention from the
+factor rescales to the power recurrence. No smaller-basis
+key bank was issued. [Independent review](reviews/batch-291-independent.md)
 
 B288's five additive schedules at T12 and T14 fail their
 structural or transparent precision gates. B289's two

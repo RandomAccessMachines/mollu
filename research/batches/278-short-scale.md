@@ -73,11 +73,14 @@ scale budget, or other approximation circuits.
 [Stock CtS gain initialization](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/evaluator.go#L167-L198) ·
 [Stock diagonal encoding](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/dft/dft.go#L163-L216)
 
-The isolated Go preflight source and output are available at
-`.check/b278-cts-public/{main.go,receipt.json,run.log}` in
-the canonical Mollu workspace. Its raw JSON SHA-256 is
+The original public preflight's raw JSON SHA-256 is
 `15e56514a75332b46ef1d9d6e41fc065c31857f472779b93a0790c3011ab3111`.
-It generated no encrypted operands or keys.
+The tracked Go regression independently reproduces the word
+inventory and all zero/nonzero decisions. Both Go executions
+generated no encrypted operands or keys.
+[Original preflight](../../benchmarks/batch-278-public-cts-raw.json) ·
+[Registered Go source](../../experiments/quantized/stories_b278_public_cts_test.go) ·
+[Separate public run](../../benchmarks/batch-278-public-cts.log)
 
 ## Reproduction and decision
 
@@ -90,6 +93,7 @@ Lattigo v6.2.0. There is no performance measurement.
 ```sh
 python3.12 -B experiments/stories_b278_short_scale.py \
   --check benchmarks/batch-278-short-scale.json
+go -C experiments/quantized test -count=1 -v -run '^TestBatch278PublicCtSQuantization$'
 ```
 
 The next seed is a different energy-specific modulus geometry.
@@ -101,7 +105,7 @@ stock CtS gain at F = 2²⁰. The ideal largest public diagonal
 times the CtS encoding scale is approximately 6.036e7.
 With the original B271 source q₂, an energy scale-up by 23034
 gives a residual scale near 4.71736e7. A strict chart scale
-of 2²⁰ and doubling in ModUp give an ideal principal amplitude
+of 2²⁰ and doubling in ScaleDown give an ideal principal amplitude
 about 0.10937199, compared with 0.109375 for the original
 chart. These are unvalidated normalization and sizing
 checks. First verify the prepared producer's residual and

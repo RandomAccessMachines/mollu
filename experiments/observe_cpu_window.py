@@ -19,18 +19,18 @@ import uuid
 try:
     from .execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
+        LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        b306_prepared_qualification, b313_prepared_qualification, validate_reservation,
+        b306_prepared_qualification, b313_prepared_qualification, b322_prepared_qualification, validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
+        LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        b306_prepared_qualification, b313_prepared_qualification, validate_reservation,
+        b306_prepared_qualification, b313_prepared_qualification, b322_prepared_qualification, validate_reservation,
     )
 
 
@@ -134,6 +134,9 @@ def prepare(output, repo=REPO, mode="confirmation"):
         if mode == LIVE_SQUARE_CLASSIFIER:
             require(not receipt["source_dirty"], "B313 requires a clean prepared source revision")
             receipt.update(b313_prepared_qualification(repo))
+        elif mode == N8192_LIVE_SQUARE_CLASSIFIER:
+            require(not receipt["source_dirty"], "B322 requires a clean prepared source revision")
+            receipt.update(b322_prepared_qualification(repo))
         receipt["go_version"] = subprocess.check_output(
             ["go", "version"], cwd=workdir, env=build_env, text=True, timeout=20).strip()
         with (output / "build.log").open("wb") as log:
@@ -251,6 +254,8 @@ def check_budget(series, attempt, protocol):
                 "eligible execution already closed this confirmation series")
         require(receipt["statuses"]["numerical_and_metadata_correctness"] != "fail",
                 "numerical failure closed this confirmation series")
+        require(receipt["statuses"]["numerical_and_metadata_correctness"] != "requires_diagnosis",
+                "an aborted transaction requires diagnosis before another timing attempt")
     limit = 1 if protocol == PROTOCOLS["cap-one-p"] else 3
     require(starts < limit, f"{limit} started attempts exhausted this confirmation series")
 
@@ -304,8 +309,12 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                 qualification = b313_prepared_qualification(workdir.parent.parent)
                 require(not prepared["source_dirty"] and prepared.get("qualifications") == qualification["qualifications"],
                         "B313 requires a clean prepared build bound to both native qualifications")
+            elif mode == N8192_LIVE_SQUARE_CLASSIFIER:
+                qualification = b322_prepared_qualification(workdir.parent.parent)
+                require(not prepared["source_dirty"] and prepared.get("qualifications") == qualification["qualifications"],
+                        "B322 requires a clean prepared build bound to all three native qualifications")
             else:
-                require("qualifications" not in prepared, "launch mode differs from the prepared B313 mode")
+                require("qualifications" not in prepared, "launch mode differs from the prepared native qualifications")
             require(file_sha256(binary) == prepared["executable_sha256"], "prepared executable hash mismatch")
             require(all(prepared[key] == value for key, value in source_identity(workdir.parent.parent).items()),
                     "launch source differs from prepared build")
@@ -376,6 +385,8 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                             statuses["execution_completeness"] = "complete"
                         if report.get("numerical_status") in ("pass", "fail"):
                             statuses["numerical_and_metadata_correctness"] = report["numerical_status"]
+                        elif mode == N8192_LIVE_SQUARE_CLASSIFIER and report.get("first_failure") == "transaction_aborted":
+                            statuses["numerical_and_metadata_correctness"] = "requires_diagnosis"
                 except (AttributeError, OSError, ValueError) as exc:
                     error = error or f"cannot read completion evidence: {exc}"
             observer["observer_error"] = error

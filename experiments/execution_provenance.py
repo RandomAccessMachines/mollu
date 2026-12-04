@@ -2,6 +2,7 @@
 
 import gzip
 import hashlib
+from itertools import permutations
 import json
 import math
 from pathlib import Path
@@ -21,6 +22,24 @@ FRESH_CLASSIFIER = "classifier-fresh-client"
 DENSE_CLASSIFIER = "classifier-dense-fresh-client"
 RECENTERED_CLASSIFIER = "classifier-recentered-dense-client"
 LIVE_SQUARE_CLASSIFIER = "classifier-live-square"
+N8192_LIVE_SQUARE_CLASSIFIER = "classifier-n8192-live-square"
+B322_SPEC = "research/batches/322-classifier-n8192-live-square-spec.md"
+B322_SPEC_SHA256 = "08037fecdae51fa729d8ce29f7265186db43c805ebd75b898818588d0c1d9ea7"
+B322_ARM_ORDER = tuple(permutations(("bgv_repeated", "bgv_sparse", "ci"))) * 2
+B322_QUALIFICATION_FILES = {
+    "bgv_repeated": ("benchmarks/batch-316-bgv-sized-keep-raw.json.gz",
+                     "448a5f698d6c79c86f78f8990acf4fa279752b8dfeba8f3c49f5d671ad625c71"),
+    "bgv_repeated_review": ("research/reviews/batch-316-independent.md",
+                            "50e89f3f6b6bb3d5bdf638f74c976b16af474db0bdffe3c132203a2aa1588d8e"),
+    "bgv_sparse": ("benchmarks/batch-321-bgv-native-sparse-raw.json.gz",
+                   "4480c9d3303a782bc1ba9f40925ac5e155c3888d8ec4f313e93e43b5f560170f"),
+    "bgv_sparse_review": ("research/reviews/batches-320-321-independent.md",
+                          "47be262fbcd9abcbeaae32e2c8d66c243b93a7ce5b283605c30598dba500436b"),
+    "ci": ("benchmarks/batch-319-ci-n8192-native-raw.json.gz",
+           "429ec29bcc476634f0848470d563eb8afb0a6f50e9436e49c3bb406ce0c0e088"),
+    "ci_review": ("research/reviews/batches-317-319-independent.md",
+                  "f0c57260d427a8a87e32ca9656c81bbf3be5d39390b348f761188531b2cb5675"),
+}
 B313_SPEC = "research/batches/313-keyless-continued-client-spec.md"
 B313_SPEC_SHA256 = "a743f358cce2c5d20977587e1cb5beaf4416ecdb9e24b21a3eda5a2d256390e6"
 B313_QUALIFICATION_FILES = {
@@ -61,6 +80,7 @@ PROTOCOLS = {
     DENSE_CLASSIFIER: "mollu-batch304-classifier-dense-fresh-client/v1",
     RECENTERED_CLASSIFIER: "mollu-batch306-classifier-recentered-dense-client/v1",
     LIVE_SQUARE_CLASSIFIER: "mollu-batch313-classifier-live-square/v1",
+    N8192_LIVE_SQUARE_CLASSIFIER: "mollu-batch322-classifier-n8192-live-square/v1",
     COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
     OUTER_COLD_CLASSIFIER: "mollu-batch256-classifier-cold-outer-rlwe/v1",
     PAIRED_RMS: "mollu-batch265-rms-paired-transport/v1",
@@ -72,6 +92,7 @@ CLASSIFIER_TESTS = {
     DENSE_CLASSIFIER: "TestBatch304DenseFreshClient",
     RECENTERED_CLASSIFIER: "TestBatch306RecenteredDenseClient",
     LIVE_SQUARE_CLASSIFIER: "TestBatch313LiveSquareClient",
+    N8192_LIVE_SQUARE_CLASSIFIER: "TestBatch322N8192LiveSquareClient",
     COLD_CLASSIFIER: "TestBatch253ColdPlanFirstTransaction",
     OUTER_COLD_CLASSIFIER: "TestBatch256ColdOuterFirstTransaction",
 }
@@ -130,7 +151,7 @@ def configuration(mode):
                 "draws": 12, "timed_inputs": 2, "warmups": 1, "arm_order": list(COLD_ORDERS),
                 "gomaxprocs": 1, "gomemlimit": "3000MiB", "gogc": "100",
                 "fixture_sha256": RMS_FIXTURE_SHA256, "b170_sha256": RMS_B170_SHA256}
-    if mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER, LIVE_SQUARE_CLASSIFIER):
+    if mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER, LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER):
         config = {"mode": mode, "log_n": 12, "query_count": 4096, "draws": 12,
                 "timed_inputs": 1, "warmups": 1, "arm_order": ["AB", "BA"] * 6,
                 "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100",
@@ -145,6 +166,10 @@ def configuration(mode):
         elif mode == LIVE_SQUARE_CLASSIFIER:
             config.update(spec_sha256=B313_SPEC_SHA256,
                           qualifications={name: entry[1] for name, entry in B313_QUALIFICATION_FILES.items()})
+        elif mode == N8192_LIVE_SQUARE_CLASSIFIER:
+            config.update(log_n=13, arm_order=[list(order) for order in B322_ARM_ORDER], gomemlimit="3000MiB",
+                          spec_sha256=B322_SPEC_SHA256,
+                          qualifications={name: entry[1] for name, entry in B322_QUALIFICATION_FILES.items()})
         return config
     if mode in CLASSIFIER_TESTS:
         order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
@@ -233,6 +258,24 @@ def b313_prepared_qualification(repo):
             require(sha256(data) == B312_UNCOMPRESSED_SHA256, "B313 native CI qualification payload differs")
         if name in ("bgv", "ci"):
             validate_native_qualification(name, strict_json(data))
+        digests[name] = frozen_digest
+    return {"qualifications": digests}
+
+
+def b322_prepared_qualification(repo):
+    if __package__:
+        from .replay_b322_n8192_live_square import validate_native_qualification
+    else:
+        from experiments.replay_b322_n8192_live_square import validate_native_qualification
+
+    require(file_sha256(repo / B322_SPEC) == B322_SPEC_SHA256, "B322 frozen specification differs")
+    digests = {}
+    for name, (relative, frozen_digest) in B322_QUALIFICATION_FILES.items():
+        data = (repo / relative).read_bytes()
+        require(is_digest(frozen_digest) and sha256(data) == frozen_digest,
+                f"B322 requires the pinned {name} qualification artifact")
+        if not name.endswith("_review"):
+            validate_native_qualification(name, strict_json(gzip.decompress(data)))
         digests[name] = frozen_digest
     return {"qualifications": digests}
 
@@ -329,7 +372,7 @@ def validate_manifest(manifest):
     binary, workdir = validate_prepared(prepared)
     overlays = {COLD_OVERLAYS[mode]} if mode in COLD_OVERLAYS else set()
     require(set(prepared) & set(COLD_OVERLAYS.values()) == overlays, "classifier mode and compiled overlay differ")
-    if overlays or mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER, LIVE_SQUARE_CLASSIFIER):
+    if overlays or mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER, LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER):
         require(not prepared["source_dirty"], "classifier confirmation requires the committed source revision")
     if mode in QUANTIZED_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong quantized build")
@@ -339,10 +382,10 @@ def validate_manifest(manifest):
     for field in ("qualification_sha256", "qualification_review_sha256"):
         require(prepared.get("b306_" + field) == config.get(field), "bound prepared qualification differs from campaign mode")
     require(prepared.get("qualifications") == config.get("qualifications"),
-            "B313 prepared qualification differs from the bound campaign")
-    if mode == LIVE_SQUARE_CLASSIFIER:
+            "prepared qualification differs from the bound campaign")
+    if mode in (LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER):
         require(all(is_digest(value) for value in config["qualifications"].values()),
-                "B313 native qualification or independent review is unpinned")
+                "native qualification or independent review is unpinned")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
     for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
         require(manifest[field] == prepared[field], f"manifest {field} differs from prepared receipt")
@@ -492,6 +535,12 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
         else:
             from experiments.replay_b313_live_square import validate_report as validate_live_square
         return validate_live_square(report, config, started, ended)
+    if config["mode"] == N8192_LIVE_SQUARE_CLASSIFIER:
+        if __package__:
+            from .replay_b322_n8192_live_square import validate_report as validate_n8192_live_square
+        else:
+            from replay_b322_n8192_live_square import validate_report as validate_n8192_live_square
+        return validate_n8192_live_square(report, config, started, ended)
     if config["mode"] in CLASSIFIER_TESTS:
         if __package__:
             from .replay_b239_classifier_transaction import validate_report as validate_classifier

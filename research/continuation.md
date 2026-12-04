@@ -1,14 +1,28 @@
-# Resume Mollu with the qualified N8192 classifier controls
+# Resume Mollu with an anchored Stories260K residual-energy test
 
-**Next experiment.** Compare the complete B316 and B321 BGV
-transactions with B319 CI-CKKS in a balanced N8192 CPU campaign.
-Keep one fresh client in each arm at the same 4,096 independent
-queries, charge the actual three frames, and preserve the live
-encrypted square and strict half-unit CI release. This separates
-the benefit of the smaller BGV message codec from the BGV/CI
-whole-transaction comparison. Use an explicit ordinary-LWE
-reference screen and preserve the separate security obligations.
-Keep B313 timing at its original N4096.
+**Next experiment.** Put a frozen public per-feature anchor before
+the Stories260K residual square and keep the linear and quadratic
+energy addends as separate encrypted quantities through the first
+nonlinear consumer. Replay the held-out B265 inputs with the
+original accuracy contract, exact field widths and charged key,
+frame and join costs. Reject a path that loses to the B265
+CKKS control once the next encrypted consumer needs both
+quantities. B266's one-word range bound still applies if the
+path recombines into the original fixed-unit representation.
+[Next decision gate](decisions/batch-322.md)
+
+B322 closes the N8192 classifier question. Smaller-message BGV
+uses 41.49% less paired median wall time and 30.10% fewer actual
+serialized bytes than the qualified B319 CI-CKKS arm. It saves
+9.13% of paired wall against B316's repeated-row arm with the
+same BGV parameters and frames. Every contrast wins all 12
+eligible blocks. Both exact BGV controls and the qualified CI path
+remain callable. The ordinary-LWE geometry applies only as a
+screen. Matched security, general precision and broader model
+continuation remain open. B313's 44.97% result remains scoped to
+its original N4096 profiles.
+[B322 result](batches/322-classifier-n8192-live-square.md) ·
+[Independent review](reviews/batch-322-independent.md)
 
 B320 closes a decoder-only salvage of B315. Even-coordinate
 wraps leave all 4,096 projected squares wrong in each archived
@@ -42,8 +56,8 @@ wraps the masked square. B316 enlarges only that prime to a
 53-bit value sized from the B315 phases. Four fresh draws, one
 using a disjoint synthetic panel, recover every field and integer
 square with zero wraps. Three tight frames total 23,563,360 B.
-Larger-ring timing and a concrete native CI security estimate
-remain open.
+B322 subsequently times the larger-ring comparator. A concrete
+native CI security estimate remains open.
 [Security and geometry](batches/314-security-fairness-scout.md) ·
 [Larger-ring counterexample](batches/315-bgv-ring-lift.md) ·
 [Larger-prime sample](batches/316-bgv-sized-keep.md)

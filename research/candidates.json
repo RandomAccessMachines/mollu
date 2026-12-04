@@ -6971,17 +6971,17 @@
       "theorems": ["Mollu.CanonicalFieldSquare.square_injective_on_half"],
       "assumptions": ["ALG-156", "ALG-158"],
       "expected_correctness": "The unchanged wider-ring profile preserves the original scores and contrast but fails the masked field square with off-coset wraps. B316's larger retained prime passes all four fresh draws on the prescribed public inputs, including a disjoint synthetic panel.",
-      "complexity": "The B315–316 N8192 geometry carries the same 4096 independent queries twice in the actual ambient ring. Both retain the same operation graph and empty key bank. Capped transmission and native wall time at a common security floor are open.",
+      "complexity": "B315 and B316 carry the same 4096 independent queries twice in the actual N8192 ring with an empty key bank. B322 compares the qualified B316 at the same basis as B321 and against the separately qualified B319 sparse CI basis.",
       "memory": "The actual request and two replies use 22861920 bytes with the original failed keep prime and 23563360 bytes with the qualified B316 prime. No key or RSS difference has been measured at a common security floor.",
-      "weaknesses": ["The sizing multiplier is an observed-phase rule. A uniform mask/noise bound at N8192, a qualified CI comparator and matched concrete security remain open."],
+      "weaknesses": ["The sizing multiplier is an observed-phase rule. A uniform mask/noise bound at N8192 and matched concrete security with B319 remain open."],
       "counterexamples": ["benchmarks/batch-315-bgv-ring-lift-replay.json"],
       "implementation": ["experiments/stories_b314_security_fairness.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go", "experiments/replay_b315_bgv_ring_lift.py"],
-      "benchmarks": ["benchmarks/batch-314-security-fairness-scout.json", "benchmarks/batch-315-bgv-ring-lift-replay.json", "benchmarks/batch-316-bgv-sized-keep-replay.json"],
+      "benchmarks": ["benchmarks/batch-314-security-fairness-scout.json", "benchmarks/batch-315-bgv-ring-lift-replay.json", "benchmarks/batch-316-bgv-sized-keep-replay.json", "benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/summary.json"],
       "review": "research/reviews/batch-316-independent.md",
-      "status": {"smaller_basis": "Refuted on three fresh masked draws at N8192", "wider_basis": "Sampled encrypted correctness on four fresh draws", "security": "Ordinary reference screen only", "latency": "Unmeasured at N8192"},
+      "status": {"smaller_basis": "Refuted on three fresh masked draws at N8192", "wider_basis": "Sampled encrypted correctness on four fresh draws", "security": "Ordinary reference screen only", "latency": "B322 records 35.22% lower paired wall against B319 CI and a same-basis loss to smaller-message BGV"},
       "outcome": {"class": "D", "scope": "A sampled ring-retuning result and an explicit counterexample to inheriting the old phase radius at the larger ring."},
       "decision": "Keep B316 as the qualified BGV control at N8192. Retain B315 as a reproducible false square under the same original primes.",
-      "next": "Qualify the strongest compatible CKKS comparator before a fresh full-pipeline timing under a clearly stated common security model."
+      "next": "Retain the repeated-row path as a callable same-basis control for the smaller-message codec."
     },
     {
       "id": "FHE-205",
@@ -6997,24 +6997,24 @@
       "theorems": [],
       "assumptions": ["ALG-157", "ALG-159"],
       "expected_correctness": "B317 fails the unchanged public square guard by a small margin. B318 changes only the third retained prime and meets the same directed guard. B319 passes both realized clear checks, one transparent sample and six fresh masked samples at the original integer release gates.",
-      "complexity": "The picture retains two rounded drops and the keyless degree-eight square, now at CI N8192. The exact full modulus is below the ordinary 2^214 reference. A complete common-dimension timing has not been collected.",
+      "complexity": "The pipeline retains two rounded drops and the keyless degree-eight square at CI N8192. The exact full modulus is below the ordinary 2^214 reference. B322 records the complete comparison with the two BGV client layouts.",
       "memory": "Actual three-frame total 33708128 bytes with zero evaluation-key bytes. B316 standard BGV at the same ambient polynomial dimension has 23563360 actual frame bytes on its separately qualified native layout. Heap, RSS and network timing are open.",
       "weaknesses": ["Input precision is a separate empirical gate. A clear headroom guard and the ordinary table comparison do not certify native CI precision or security. The selected coefficient basis and error correlations differ between the schemes."],
       "counterexamples": ["benchmarks/batch-317-ci-preserved-scales-scout.json"],
       "implementation": ["experiments/stories_b317_ci_preserved_scales.py", "experiments/stories_b318_ci_sized_square_prime.py", "experiments/quantized/two_stage_b319_ci_native_test.go"],
-      "benchmarks": ["benchmarks/batch-318-ci-sized-square-prime-scout.json", "benchmarks/batch-319-ci-n8192-native-replay.json"],
+      "benchmarks": ["benchmarks/batch-318-ci-sized-square-prime-scout.json", "benchmarks/batch-319-ci-n8192-native-replay.json", "benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/summary.json"],
       "review": "research/reviews/batches-317-319-independent.md",
-      "status": {"public_capacity": "B318 verified for the frozen panels and checked by native encoding", "native_precision": "Sampled pass at N8192", "latency": "Unmeasured at N8192", "security": "Ordinary reference screen only"},
+      "status": {"public_capacity": "B318 verified for the frozen panels and checked by native encoding", "native_precision": "Sampled pass at N8192", "latency": "B322 eligible baseline median 269.332 ms, passing all 12 timed inputs and all 12 warmups", "security": "Ordinary reference screen only"},
       "outcome": {"class": "D", "scope": "A qualified, narrower CI comparator for the complete fixed integer release at N8192."},
-      "decision": "Use the actual B319 basis for the next CPU comparison and preserve B317's scoped guard refusal.",
-      "next": "Freeze the paired N8192 whole transaction after checking whether the standard BGV small-message packing path yields a stronger baseline."
+      "decision": "Keep the measured B319 comparator and preserve B317’s scoped guard refusal.",
+      "next": "Reopen a CI profile only for a concrete precision, security or wire hypothesis under the same output contract."
     },
     {
       "id": "FHE-206",
       "title": "Smaller client BGV message transforms at the retained N8192 degree",
       "origin": "B320 separates B316's repeated inversion-fiber layout from a genuine degree-4096 X^2 chart on the same ambient BGV ring.",
       "prior_art": ["CRT/SIMD packing", "Coefficient-subring embeddings", "B242 small-message ingress and trusted projection"],
-      "novelty": "An application-specific reuse of the existing small-message codec as a stronger complete-workload control. The subring embedding and root averaging are established algebra.",
+      "novelty": "Application-specific reuse and measured benefit of the small-message codec in the complete learned classifier transaction. The subring embedding and root averaging are established algebra.",
       "hypothesis": "The B316-classifier square can preserve its output contract when the logical message uses a smaller transform, while leaving the exposed ciphertext ring and serialized material fixed.",
       "construction": "Encode the 4096 model queries in the smaller split plaintext ring. Use the X^2 embedding and full N8192 encryption, both original early drops, and the same degree-eight square. After full decryption, project onto the smaller ring using the paired CRT roots before integer release.",
       "specification": "research/batches/321-bgv-native-sparse-spec.md",
@@ -7023,17 +7023,17 @@
       "theorems": [],
       "assumptions": ["ALG-156", "ALG-158", "ALG-160"],
       "expected_correctness": "Decoder-only projection leaves 4096 wrong smaller-ring field positions on each failed B315 masked draw. B321's actual re-encoded larger-basis path passes one transparent and four fresh masked draws.",
-      "complexity": "Modeled client transform lengths halve, with charged replication and averaging and the same full ciphertext tensor work. Complete and partial latency remain open.",
-      "memory": "The same three full-ring frames total 23563360 actual bytes and expose zero evaluation-key bytes. Live memory, upload and allocations require fresh measurements.",
+      "complexity": "Client transform lengths halve with charged replication and averaging and the same full ciphertext tensor work. In B322 the effect survives complete timing at 9.13% lower paired wall against B316 and 41.49% lower against B319 CI.",
+      "memory": "The same three full-ring frames total 23563360 actual bytes and expose zero evaluation-key bytes. B322 measures nearly equal cumulative allocations within BGV and 30.10% lower actual frames against B319. Peak RSS and network transit remain open.",
       "weaknesses": ["Discarding odd input terms before forming a square changes the even output. Trusted projection is a release operation. A generic live encrypted conversion or uniform phase guarantee does not follow."],
       "counterexamples": ["benchmarks/batch-320-bgv-even-chart-scout.json"],
-      "implementation": ["experiments/stories_b320_bgv_even_chart.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go"],
-      "benchmarks": ["benchmarks/batch-321-bgv-native-sparse-replay.json"],
-      "review": "research/reviews/batches-320-321-independent.md",
-      "status": {"small_message_release": "Sampled exact on five native draws", "old_basis_decoder_only": "Refuted on all three masked B315 draws", "latency": "Unmeasured", "security": "Scoped keyless transcript and ordinary screen"},
-      "outcome": {"class": "D", "scope": "A tested alternative client codec and separate exact evidence against decoder-only salvage of the small retained radius."},
-      "decision": "Keep both B316 and B321 as complete standard BGV controls. Retain B319 as the matching output CI control.",
-      "next": "Run a balanced bound comparison at the same 4096 logical inputs and physical rank 8192, charging fresh client bindings and all frames."
+      "implementation": ["experiments/stories_b320_bgv_even_chart.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go", "experiments/quantized/two_stage_b322_n8192_live_square_test.go", "experiments/replay_b322_n8192_live_square.py"],
+      "benchmarks": ["benchmarks/batch-321-bgv-native-sparse-replay.json", "benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/summary.json"],
+      "review": "research/reviews/batch-322-independent.md",
+      "status": {"small_message_release": "Sampled exact on five native draws and all 24 B322 sparse transactions", "old_basis_decoder_only": "Refuted on all three masked B315 draws", "latency": "Eligible on all twelve B322 blocks with a same-basis speedup", "security": "Scoped keyless transcript and ordinary screen"},
+      "outcome": {"class": "D", "scope": "A measured client codec improvement and exact evidence against decoder-only salvage of the smaller retained radius."},
+      "decision": "Select B321 for the fixed N8192 classifier contract. Keep B316 as the callable same-basis control and B319 as the qualified CI comparator.",
+      "next": "Test a public anchor and separate residual energy channels on the pinned B265 Transformer cut before authorizing an encrypted performance campaign."
     }
   ],
   "batches": [
@@ -7357,6 +7357,7 @@
     "318",
     "319",
     "320",
-    "321"
+    "321",
+    "322"
   ]
 }

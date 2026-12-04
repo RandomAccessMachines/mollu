@@ -57,8 +57,18 @@ Every batch links its frozen claims, proofs, measurements, and independent revie
 
 ### Current CPU results
 
+At N8192, smaller-message BGV uses **41.49% less paired median
+wall time** and **30.10% fewer serialized bytes** than the qualified
+sparse CI-CKKS control on the complete classifier with a live encrypted
+square. It also uses **9.13% less paired wall time** than repeated-row
+BGV with the same basis and frame sizes. All three arms passed 12
+eligible blocks. The measured gain in the BGV comparison comes
+mainly from client encoding. Concrete matched security and
+full Transformer performance remain open.
+[N8192 classifier comparison](research/batches/322-classifier-n8192-live-square.md)
+
 On the fixed 4,096-query trained classifier with a live encrypted
-score-contrast square, retained BGV uses **44.97% less paired
+score-contrast square at N4096, retained BGV uses **44.97% less paired
 median wall time** and **34.47% fewer tight-frame bytes** than
 qualified H47 CI-CKKS. Both plans pass every accuracy gate across
 12 eligible pairs with fresh keys. The profiles have different ring

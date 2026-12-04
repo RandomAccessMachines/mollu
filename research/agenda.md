@@ -81,11 +81,13 @@ F24 chain with a smaller CtS prime qualifies the public
 diagonals and repairs the large T16 error. The native cosine
 still fails its precision requirement. The exact B286
 transparent replay identifies integer scalar quantization
-and the upper giant rescale as separate mechanisms. Screen
-whether the same width budget can repair both.
+and the upper giant rescale as separate mechanisms. B287
+bounds how much the stock schedule can increase the critical
+post-drop scale. Evaluate two changed Chebyshev splits under
+the same priced workload.
 [Earlier decisions](decisions/batches-267-276.md) ·
 [B279–283 decisions](decisions/batches-279-283.md) ·
-[B284–286 decisions](decisions/batches-284-285.md)
+[B284–287 decisions](decisions/batches-284-285.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -101,7 +103,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262, B266 and B280 counterexamples. Reopen modular evaluation with a paid representation that passes a new exact phase check, recovers both outputs and competes on wire costs. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Use the exact B286 subring to screen width reallocation before another native scalar. Keep early BGV for the qualified reusable-plan classifier. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Use the exact B286 subring to screen degree-12 and degree-14 Chebyshev splits before another native scalar. Keep early BGV for the qualified reusable-plan classifier. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283 and B284 to the strict scale model and B286 to the declared zero-mask phase. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 

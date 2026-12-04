@@ -1,19 +1,26 @@
-# Resume Mollu after the cosine rescale diagnosis
+# Resume Mollu after the stock cosine scale ceiling
 
-**Next experiment.** Screen a bounded reallocation of the
-twelve scalar prime widths at F24 for the upper giant's
-post-rescale scale. Keep the QP limit, public transform gain,
-Q1 output scale, chart, and ideal function fixed. The critical
-scales obey `S16·S_upper = T·q9`, where T is the cosine
-output scale. Track both scale factors and the integer baby
-multiplier resolution. Test promising orders through the exact
-transparent subring before issuing a native or CtS bank.
-Reconsider the evaluation schedule if a small width search
-cannot preserve power and coefficient precision at the same
-time. Use B265 as the transport control once a common
+**Next experiment.** Screen exact even Chebyshev factorizations
+`P=A+T_m B` for m = 12 and 14, keeping the fixed ideal degree-28
+polynomial. Compare each changed power basis and branch output
+with B286's priced stock schedule under the current QP
+budget, transform gain, Q1 output and complete chart. Check
+guard inequalities, integer multiplier and lowering precision,
+multiplication and switching costs in the transparent subring
+before issuing a native bank. The new factorization needs its
+own arithmetic checks and does not inherit the stock scale
+conditions. Use B265 as the transport control once a common
 encrypted normalized output is available.
-[B286 exact replay](batches/286-cosine-rounding.md) ·
+[B287 scale ceiling](batches/287-upper-giant.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B287's Lean implication and checked prime floors bound
+the log₂ stock upper-giant post-drop scale below 13 for all
+allowed F ≥ 2²⁴, even as the CtS endpoint and scalar widths
+change. This closes reaching a larger scale through prime
+reallocation within that model and motivates the factorization
+change. The minimum scale necessary for decoded precision
+remains open. [Independent derivation](reviews/batch-287-independent.md)
 
 B286 reproduces the seven archived zero-mask checkpoints
 through the cosine with directed decoded-slot discrepancies
@@ -34,7 +41,7 @@ The selected inverse fails the frozen gate. Moving the
 CtS prime further cannot admit F25 if the same guard
 inequalities, output cap and public product are retained.
 [Exact moving-endpoint bound](batches/284-prime-scout.md) ·
-[B284–286 decisions](decisions/batches-284-285.md)
+[B284–287 decisions](decisions/batches-284-285.md)
 
 B279's small energy prime fails both model charts under the
 ideal fold. B281's wider prime and paid multiplier pass both

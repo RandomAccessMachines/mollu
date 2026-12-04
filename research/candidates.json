@@ -6617,7 +6617,33 @@
       "status": {"coefficient_only_explanation": "Refuted for the frozen comparator and gate", "integer_model": "Exact on the declared transparent model with directed agreement at archived slots", "backend_refinement": "Open", "security": "Open"},
       "outcome": {"class": "C", "scope": "Separates native cosine coefficient quantization and giant rescale roundoff on the qualified transparent input contract."},
       "decision": "Price every critical giant lowering against the power basis. A local rescale move is incompatible with the existing T16 operand.",
-      "next": "Screen whether reallocating the same modulus budget can raise the upper-giant intermediate scale while keeping the frozen chart, power accuracy and public CtS contract."
+      "next": "B287 bounds the room for width reallocation and shifts the next search toward a different polynomial evaluation schedule."
+    },
+    {
+      "id": "FHE-191",
+      "title": "Upper-giant scale ceiling for the priced stock scalar schedule",
+      "origin": "B287 tests the headroom of width reallocation after B286 isolates the critical Q10 rescale.",
+      "prior_art": ["Paterson–Stockmeyer polynomial evaluation", "ELASM scale management", "B283 log-affine stock scale guards"],
+      "novelty": "A scope-specific capacity bound for one physical scale on a realized evaluator, with independent exact premises and a conditional Lean theorem.",
+      "hypothesis": "At F24 or higher, reallocating twelve distinct scalar primes can provide post-drop scale at least 2^13 while preserving the declared stock guards, output scale, public gain and size budget.",
+      "construction": "Combine a relaxed inverse guard, the total scalar width and six lower bounds on distinct splitting prime subsets. Bind the constants using exact integer powers.",
+      "specification": "research/batches/287-upper-giant-spec.md",
+      "manuscript": "research/batches/287-upper-giant.md",
+      "formal": ["Mollu/ScalarScaleBounds.lean"],
+      "theorems": ["Mollu.ScalarScaleBounds.upper_giant_log_bound"],
+      "assumptions": ["ALG-137", "ALG-140", "ALG-141"],
+      "expected_correctness": "Conditional on the precise log inequalities, Lean gives a decreasing upper bound with value 101059/8192 at f=24. It is strictly below 13 over the stated range.",
+      "complexity": "A linear implication and one exact offline validation of its weights, stock evaluator guard and prime floors.",
+      "memory": "The stated width budget denotes parameter exposure, with no measured process residency.",
+      "weaknesses": ["The scale 2^13 is a headroom threshold. There is no proven necessary minimum scale for precision or performance ranking."],
+      "counterexamples": ["benchmarks/batch-287-upper-giant.json"],
+      "implementation": ["experiments/stories_b287_upper_giant.py"],
+      "benchmarks": ["benchmarks/batch-287-upper-giant.json"],
+      "review": "research/reviews/batch-287-independent.md",
+      "status": {"lean_implication": "Formally proved", "scale_premises": "Exact checked model", "native_precision": "Outside scope", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Conditional upper scale capacity for the specific unchanged stock schedule."},
+      "decision": "Close reallocation as a way to reach a post-drop scale of 2^13 in this family.",
+      "next": "Compare even Chebyshev split schedules at 12 and 14 under exact function equivalence, physical scale guards and transparent ring accuracy."
     }
   ],
   "batches": [
@@ -6906,6 +6932,7 @@
     "283",
     "284",
     "285",
-    "286"
+    "286",
+    "287"
   ]
 }

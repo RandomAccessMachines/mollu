@@ -4,7 +4,7 @@ import argparse
 from fractions import Fraction as F
 from hashlib import sha256
 import json
-from math import ceil, factorial, floor, isqrt, prod, sqrt
+from math import ceil, factorial, floor, isclose, isqrt, prod, sqrt
 from pathlib import Path
 
 from experiments import certified_precision as iv
@@ -129,12 +129,11 @@ def coefficient_replay(poly, babies, integers, power, accum, root, observed):
     stages = {k: [tuple(map(F, z)) for z in v["values"]] for k, v in observed.items()}
     maxima = [F(0)] * 4
     terms = [dict.fromkeys(row, F(0)) for row in integers]
-    ideal_error, rounded_error = F(0), F(0)
+    ideal_error, rounded_error, rounded_error_lower = F(0), F(0), F(0)
 
-    def rounded_difference2(before_root_normalization, target):
-        differences = [between(*sorted(x/t-y for t in root))
-                       for x, y in zip(before_root_normalization, target, strict=True)]
-        return norm_upper2(differences)
+    def difference(before_root_normalization, target):
+        return [between(*sorted(x/t-y for t in root))
+                for x, y in zip(before_root_normalization, target, strict=True)]
 
     for i, x in enumerate(stages["shift"]):
         ideal = [(F(1), F(0)), x]
@@ -155,23 +154,32 @@ def coefficient_replay(poly, babies, integers, power, accum, root, observed):
             exact = cmul(w, csum(cscale(powers[j], coeff[j]) for j in multiplicity))
             quantized = cmul(w, csum(cscale(powers[j], entry["integer"]*power[j]/a)
                                       for j, entry in multiplicity.items()))
-            maxima[index] = max(maxima[index], rounded_difference2(quantized, exact))
+            maxima[index] = max(maxima[index], norm_upper2(difference(quantized, exact)))
             for j, entry in multiplicity.items():
                 phase = cmul(w, powers[j])
-                term_error = rounded_difference2(cscale(phase, entry["integer"]*power[j]/a), cscale(phase, coeff[j]))
+                term_error = norm_upper2(difference(cscale(phase, entry["integer"]*power[j]/a),
+                                                    cscale(phase, coeff[j])))
                 terms[index][j] = max(terms[index][j], term_error)
             unrounded.append(exact)
             rounded.append(quantized)
         actual = stages["cosine"][i]
         ideal_error = max(ideal_error, norm2(cadd(csum(unrounded), cscale(actual, -1))))
-        rounded_error = max(rounded_error, rounded_difference2(csum(rounded), actual))
-    explained = rounded_error <= COEFFICIENT_GATE**2 and rounded_error <= ideal_error/100
+        residual = difference(csum(rounded), actual)
+        rounded_error = max(rounded_error, norm_upper2(residual))
+        rounded_error_lower = max(rounded_error_lower, norm_lower2(residual))
+    threshold2 = min(COEFFICIENT_GATE**2, ideal_error/100)
+    if rounded_error <= threshold2:
+        disposition = "accepted"
+    elif rounded_error_lower > threshold2:
+        disposition = "rejected"
+    else:
+        disposition = "inconclusive"
     return {"exact_factorization_reproduced": True,
             "unrounded_to_archive_max_complex_summary": sqrt(ideal_error),
             "rounded_to_archive_max_complex_summary": sqrt(rounded_error),
             "quantization_max_complex_by_baby_summary": list(map(sqrt, maxima)),
             "quantization_max_complex_by_term_summary": [{str(k): sqrt(v) for k, v in row.items()} for row in terms],
-            "coefficient_rounding_explains_gate": explained}
+            "coefficient_rounding_gate": disposition}
 
 
 def cosine_table():
@@ -229,6 +237,11 @@ def decoded(values, scale, cos, slots):
 
 def norm_upper2(real_imag):
     return sum(iv.magnitude(x)**2 for x in real_imag)
+
+
+def norm_lower2(real_imag):
+    distances = (max(0, low, -high) for low, high in real_imag)
+    return F(sum(x*x for x in distances), iv.FIXED_UNIT**2)
 
 
 def ring_replay(q, f, power_scales, babies, multipliers, accum, root, input_data, observed):
@@ -372,6 +385,19 @@ def replay(raw_path, input_path):
             "coefficient_only": rounding, "transparent_subring": phase}
 
 
+def matches_receipt(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(matches_receipt(v, expected[k]) for k, v in actual.items())
+    if isinstance(actual, list):
+        return len(actual) == len(expected) and all(matches_receipt(a, b) for a, b in zip(actual, expected))
+    if isinstance(actual, float):
+        # Binary64 fields are descriptive summaries of exact intervals and decisions.
+        return isclose(actual, expected, rel_tol=2e-15, abs_tol=0)
+    return actual == expected
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path, nargs="?", default=BENCH/"batch-285-scalar-trace-raw.json")
@@ -379,6 +405,6 @@ if __name__ == "__main__":
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     value = replay(args.raw, args.inputs)
-    if args.verify and value != json.loads(RECEIPT.read_text()):
+    if args.verify and not matches_receipt(value, json.loads(RECEIPT.read_text())):
         raise ValueError("B286 receipt changed")
     print(json.dumps(value, indent=2, allow_nan=False))

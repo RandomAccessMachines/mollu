@@ -529,6 +529,7 @@ python3 -m experiments.replay_b312_native_h47 --verify
 python3 -m experiments.replay_b313_live_square benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8 --require-eligible --verify-summary
 python3 -m experiments.stories_b314_security_fairness --verify
 python3 -m experiments.replay_b315_bgv_ring_lift --verify
+python3 -m experiments.replay_b316_bgv_sized_keep --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

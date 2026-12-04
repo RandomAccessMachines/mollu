@@ -6977,7 +6977,7 @@
       "counterexamples": ["benchmarks/batch-315-bgv-ring-lift-replay.json"],
       "implementation": ["experiments/stories_b314_security_fairness.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go", "experiments/replay_b315_bgv_ring_lift.py"],
       "benchmarks": ["benchmarks/batch-314-security-fairness-scout.json", "benchmarks/batch-315-bgv-ring-lift-replay.json", "benchmarks/batch-316-bgv-sized-keep-replay.json"],
-      "review": "research/reviews/batch-315-independent.md",
+      "review": "research/reviews/batch-316-independent.md",
       "status": {"smaller_basis": "Refuted on three fresh masked draws at N8192", "wider_basis": "Sampled encrypted correctness on four fresh draws", "security": "Ordinary reference screen only", "latency": "Unmeasured at N8192"},
       "outcome": {"class": "D", "scope": "A sampled ring-retuning result and an explicit counterexample to inheriting the old phase radius at the larger ring."},
       "decision": "Keep B316 as the qualified BGV control at N8192. Retain B315 as a reproducible false square under the same original primes.",

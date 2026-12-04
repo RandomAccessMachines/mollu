@@ -19,18 +19,18 @@ import uuid
 try:
     from .execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
+        LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        b306_prepared_qualification, validate_reservation,
+        b306_prepared_qualification, b313_prepared_qualification, validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
+        LIVE_SQUARE_CLASSIFIER, QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        b306_prepared_qualification, validate_reservation,
+        b306_prepared_qualification, b313_prepared_qualification, validate_reservation,
     )
 
 
@@ -131,6 +131,9 @@ def prepare(output, repo=REPO, mode="confirmation"):
         if mode == RECENTERED_CLASSIFIER:
             receipt.update(b306_prepared_qualification(repo))
         receipt.update(source_identity(repo))
+        if mode == LIVE_SQUARE_CLASSIFIER:
+            require(not receipt["source_dirty"], "B313 requires a clean prepared source revision")
+            receipt.update(b313_prepared_qualification(repo))
         receipt["go_version"] = subprocess.check_output(
             ["go", "version"], cwd=workdir, env=build_env, text=True, timeout=20).strip()
         with (output / "build.log").open("wb") as log:
@@ -297,6 +300,12 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                 qualification = b306_prepared_qualification(workdir.parent.parent)
                 require(not prepared["source_dirty"] and all(prepared.get(k) == v for k, v in qualification.items()),
                         "B306 requires a clean prepared build with B305 qualification")
+            if mode == LIVE_SQUARE_CLASSIFIER:
+                qualification = b313_prepared_qualification(workdir.parent.parent)
+                require(not prepared["source_dirty"] and prepared.get("qualifications") == qualification["qualifications"],
+                        "B313 requires a clean prepared build bound to both native qualifications")
+            else:
+                require("qualifications" not in prepared, "launch mode differs from the prepared B313 mode")
             require(file_sha256(binary) == prepared["executable_sha256"], "prepared executable hash mismatch")
             require(all(prepared[key] == value for key, value in source_identity(workdir.parent.parent).items()),
                     "launch source differs from prepared build")

@@ -59,13 +59,13 @@ def packet_sizes(q):
     return 32 + N // 8 * 64 * 2 * sum(widths), 32 + N // 8 * 10 * 5 * widths[0]
 
 
-def validate_errors(groups, references, bounds, endpoint, tolerance):
+def validate_errors(groups, references, bounds, endpoint, tolerance, *, columns=10):
     require(len(groups) == len(bounds) - 1, "missing B304 cohort gate")
     passed = True
     for i, row in enumerate(groups):
         low, high = bounds[i:i+2]
         counters = [row[k] for k in ("outside_gate", "nonfinite", "wrong_rounded")]
-        require(all(type(n) is int and 0 <= n <= 10 * (high - low) for n in counters), "invalid B304 error counts")
+        require(all(type(n) is int and 0 <= n <= columns * (high - low) for n in counters), "invalid B304 error counts")
         peak = row["max_complex_error"]
         require(type(peak) in (int, float) and 0 <= peak and isfinite(peak)
                 and (peak > tolerance) == bool(row["outside_gate"]), "invalid B304 complex peak or gate count")
@@ -74,7 +74,7 @@ def validate_errors(groups, references, bounds, endpoint, tolerance):
                 "invalid B304 peak witness")
         if peak:
             slot, column = row["worst_slot"], row["worst_column"]
-            require(type(slot) is int and type(column) is int and low <= slot < high and 0 <= column < 10,
+            require(type(slot) is int and type(column) is int and low <= slot < high and 0 <= column < columns,
                     "B304 peak witness lies outside its cohort")
             expected = references[slot][endpoint][column]
             error = hypot(observed[0] - expected, observed[1])
@@ -84,7 +84,7 @@ def validate_errors(groups, references, bounds, endpoint, tolerance):
     return passed
 
 
-def validate_trial(row, name, q, tolerance, limit_window, ordinal, frame_digests, config):
+def validate_trial_boundary(row, name, limit_window, ordinal, config, stages_expected=STAGES):
     t0, t1 = row["started_wall_ns"], row["ended_wall_ns"]
     lo, hi = limit_window
     require(type(t0) is int and type(t1) is int and lo <= t0 < t1 <= hi
@@ -92,13 +92,18 @@ def validate_trial(row, name, q, tolerance, limit_window, ordinal, frame_digests
             and abs(t1 - t0 - row["complete_ns"]) <= 1_000_000,
             "B304 transaction clock is invalid or outside the execution")
     stages = row["stages_ns"]
-    require(set(stages) == set(STAGES) and all(positive_int(duration) for duration in stages.values())
+    require(set(stages) == set(stages_expected) and all(positive_int(duration) for duration in stages.values())
             and sum(stages.values()) == row["complete_ns"] and positive_int(row["allocation_bytes"])
             and type(row["gc"]) is int and row["gc"] >= 0, "B304 stage, allocation or GC ledger is invalid")
     expected, reference, bounds = fixtures()[name]
     require(row["input"] == name and row["input_sha256"] == expected == config[name + "_sha256"]
             and row["query_count"] == N and type(row["client_ordinal"]) is int and row["client_ordinal"] == ordinal,
             "B304 client order or fixture does not match the bound protocol")
+    return t1, reference, bounds
+
+
+def validate_trial(row, name, q, tolerance, limit_window, ordinal, frame_digests, config):
+    t1, reference, bounds = validate_trial_boundary(row, name, limit_window, ordinal, config)
     require((row["request_bytes"], row["reply_bytes"]) == packet_sizes(q), "B304 packet sizes differ")
     for field, hashes in zip(("request_sha256", "reply_sha256"), frame_digests, strict=True):
         actual = row[field]
@@ -113,17 +118,7 @@ def validate_trial(row, name, q, tolerance, limit_window, ordinal, frame_digests
     return t1, row["passed"]
 
 
-def validate_report(report, config, started, ended):
-    profiles = profile_contracts(config["mode"])
-    recentered = config["mode"] == RECENTERED_CLASSIFIER
-    require(report["schema"] == SCHEMAS[config["mode"]]
-            and report["model_sha256"] == MODEL_HASH and report["fixture_sha256"] == FIXTURE_HASH,
-            "B304 report or trained data differs")
-    for key in ("mode", "gomaxprocs", "gomemlimit", "gogc", "spec_sha256", "holdout_sha256", "calibration_sha256"):
-        require(report[key] == config[key], f"B304 manifest mismatch for {key}")
-    require(report.get("qualification_sha256") == config.get("qualification_sha256"),
-            "quantized numerical qualification does not match the bound workload")
-    plans = report["public_plans"]
+def validate_public_plans(plans, profiles):
     require(set(plans) == set(profiles), "dense classifier does not contain both public plans")
     same_material = True
     for row in plans.values():
@@ -134,6 +129,20 @@ def validate_report(report, config, started, ended):
         same_material = same_material and before == after
     require(plans["A"]["material_sha256_before"] != plans["B"]["material_sha256_before"],
             "B304 two incompatible profile descriptions have the same digest")
+    return same_material
+
+
+def validate_report(report, config, started, ended):
+    profiles = profile_contracts(config["mode"])
+    recentered = config["mode"] == RECENTERED_CLASSIFIER
+    require(report["schema"] == SCHEMAS[config["mode"]]
+            and report["model_sha256"] == MODEL_HASH and report["fixture_sha256"] == FIXTURE_HASH,
+            "B304 report or trained data differs")
+    for key in ("mode", "gomaxprocs", "gomemlimit", "gogc", "spec_sha256", "holdout_sha256", "calibration_sha256"):
+        require(report[key] == config[key], f"B304 manifest mismatch for {key}")
+    require(report.get("qualification_sha256") == config.get("qualification_sha256"),
+            "quantized numerical qualification does not match the bound workload")
+    same_material = validate_public_plans(report["public_plans"], profiles)
 
     blocks = report["blocks"]
     require(isinstance(blocks, list) and 1 <= len(blocks) <= config["draws"], "invalid B304 pair count")
@@ -215,6 +224,13 @@ def summarize(report, provenance):
                                for key in ("hidden_by_group", "release_by_group")},
             "public_preparation": report["public_plans"][arm],
         }
+    delta = sum(packet_sizes(Q)) - sum(packet_sizes(CKKS_Q))
+    eligible = provenance["eligibility"]["timing_eligibility"] == "eligible"
+    summary["contrast"] = paired_contrasts(report, paired, delta, eligible)
+    return summary
+
+
+def paired_contrasts(report, paired, wire_delta, eligible):
     blocks = []
     for row, pair in zip(report["blocks"], paired, strict=True):
         blocks.append({"draw": row["draw"], "order": row["order"],
@@ -223,10 +239,8 @@ def summarize(report, provenance):
                        "cpu_ratio": pair["A"]["process_cpu_ns"] / pair["B"]["process_cpu_ns"],
                        "cpu_difference_ns": pair["A"]["process_cpu_ns"] - pair["B"]["process_cpu_ns"]})
     wall = [row["wall_ratio"] for row in blocks]
-    wire_delta = sum(packet_sizes(Q)) - sum(packet_sizes(CKKS_Q))
-    eligible = provenance["eligibility"]["timing_eligibility"] == "eligible"
     speed_target = median(wall) <= 0.95 and max(wall) < 1
-    summary["contrast"] = {
+    return {
         "wall_ratios": distribution(wall), "cpu_ratios": distribution([r["cpu_ratio"] for r in blocks]),
         "wall_median_ratio": median(wall), "wall_median_difference_ns": median(r["wall_difference_ns"] for r in blocks),
         "cpu_median_difference_ns": median(r["cpu_difference_ns"] for r in blocks),
@@ -236,7 +250,6 @@ def summarize(report, provenance):
         "speed_target": speed_target if eligible else None,
         "joint_target": speed_target and wire_delta < 0 if eligible else None, "blocks": blocks,
     }
-    return summary
 
 
 def main():

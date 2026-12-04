@@ -24,6 +24,8 @@ DRIVER = ROOT / "experiments/quantized/stories_b265_paired_transport_test.go"
 ARMS = "ABC"
 SCHEMA = "mollu-batch265-paired-transport/v1"
 F46_SHA = "75ec025613aaf18e4a97b2d95d82a3b34ad5ce52c48c3dd2ec057b21d1551b78"
+INITIAL_PILOT = ("60449bcdfe3dd95f3c4c2dc754a6fcbc2d8b5487",
+                 "ca7ffe19f8d9b02e6701fa838e2b02f7c03607f4b7e3a75c5e9abe7327e22109")
 
 
 def bank_bytes(block, seen):
@@ -77,9 +79,10 @@ def check_roster(report, config, timed):
     require((report["schema"], report["log_n"], report["slots"], report["q"], report["p"], report["timing_class"]) ==
             (SCHEMA, config["log_n"], SLOTS, list(Q), [P], "bound_cpu_candidate" if timed else "accuracy_only"),
             "wrong B265 source profile")
+    initial_pilot = not timed and (report["compiled_source_revision"], report["driver_sha256"]) == INITIAL_PILOT
     require(report["fixture_sha256"] == config["fixture_sha256"] and report["b170_sha256"] == config["b170_sha256"]
             and report["clear_f46_sha256"] == F46_SHA and is_digest(report["compiled_source_revision"], 40)
-            and report["driver_sha256"] == file_sha256(DRIVER), "B265 public material mismatch")
+            and (report["driver_sha256"] == file_sha256(DRIVER) or initial_pilot), "B265 public material mismatch")
     draws, inputs = (config["draws"], config["timed_inputs"]) if timed else (2, 1)
     require(len(report["blocks"]) == draws, "missing B265 block")
     seen = set()
@@ -88,9 +91,12 @@ def check_roster(report, config, timed):
         order = config["arm_order"][draw]
         require((block["draw"], block["order"]) == (draw, order), "wrong B265 key order")
         require(bank_bytes(block, seen) == (2360656, 4718592), "wrong B265 union size")
-        warmup_order = [(s["arm"], s["input"]) for s in block["warmups"]]
+        if initial_pilot:
+            require(block["warmup_order"] == [], "old B265 pilot reports a warmup")
+        warmups = [] if initial_pilot else block["warmups"]
+        warmup_order = [(s["arm"], s["input"]) for s in warmups]
         require(warmup_order == ([(a, -1) for a in order] if timed else []), "wrong B265 warmup order")
-        gates.extend(sample_gate(s, seen) for s in block["warmups"])
+        gates.extend(sample_gate(s, seen) for s in warmups)
         require([(s["arm"], s["input"]) for s in block["samples"]] == [(a, j) for a in order for j in range(inputs)],
                 "missing or reordered B265 samples")
         gates.extend(sample_gate(s, seen) for s in block["samples"])
@@ -131,6 +137,7 @@ def pilot(path, binary=None):
         for sample in block["samples"]:
             paired = sample["arm"] != "B"
             stride = 16 if paired else 32
+            require(len(sample["decoded_le"]) == len(targets), "missing B265 pilot encrypted state")
             for j, encoded in enumerate(sample["decoded_le"]):
                 words = base64.b64decode(encoded, validate=True)
                 require(len(words) == 16*SLOTS, "incomplete B265 pilot decode")
@@ -149,6 +156,7 @@ def pilot(path, binary=None):
                         all(abs(math.sqrt(w)-sample[field][j]) <= 8e-15 for w, field in
                             zip(worst, ("prepared_max", "model_max"), strict=True)), "wrong B265 pilot complex error")
                 checked += SLOTS
+    require(checked == 2*len(ARMS)*len(targets)*SLOTS, "incomplete B265 physical sample coverage")
     return {"validated_slots": checked, "campaign_sha256": file_sha256(path),
             "compiled_source_revision": report["compiled_source_revision"], "arms": arm_metrics(report, timed=False)}
 

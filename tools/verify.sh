@@ -492,6 +492,8 @@ python3 -m experiments.coefficient_address_rms --verify > .check/b280-coefficien
 python3 -m experiments.replay_b281_wide_energy | diff - benchmarks/batch-281-wide-energy-replay.json
 python3 -m experiments.replay_b282_fresh_scalar | diff - benchmarks/batch-282-fresh-scalar-replay.json
 python3 experiments/stories_b283_scale_budget.py --verify
+python3 experiments/stories_b284_prime_scout.py --verify
+python3 -m experiments.replay_b285_scalar_trace
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

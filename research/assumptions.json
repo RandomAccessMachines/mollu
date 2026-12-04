@@ -992,6 +992,16 @@
       "statement": "Fix the B281 q0, q1, q14 and P, allow any twelve distinct splitting scalar primes, and retain Q1. Use the B282 strict evaluator ordering with input scale at least 2^24 and inverse output scale at most 2^33. The ordinary modulus size screen and three-bit product-scale margin are model conditions. The special equality branch is outside the family.",
       "status": "An exact nonnegative guard certificate and directed rearrangement bound exclude this fixed-endpoint family. Its result does not bound actual precision, matched security, alternate prime endpoints or separate equality-scale promotions."
     },
+    "ALG-138": {
+      "scope": "CtS gain-preserving prime selection on the B281 coefficient chart",
+      "statement": "Keep B281 q0, q1 and P0, the two archived polynomials, the strict native one-prime scale guards, inverse scale at most 2^33, exact QP at most 2^430 and the B281 public F-times-q14 floor. The enumeration is confined to four specified arrangements and least admissible primes for their dependent coordinates.",
+      "status": "Exact arithmetic qualifies all four rows at F=2^24 and selects the least product inside the roster. The width bound extends to any legal prime order under the same guard model and ideal product floor. It excludes F=2^25 in that class."
+    },
+    "ALG-139": {
+      "scope": "Native staged scalar on the least-product B284 basis",
+      "statement": "Use exactly the B282 public chart, retained polynomial coefficients and zero-mask degree-one representation. Trace the stock shift, Chebyshev powers T2 through T16, cosine, three double angles and inverse. Use a real reloaded Q13/P0 key per arm and require a bitwise stock EvalMod check. The CtS comparison uses actual encoded public diagonals and a separate Q0 readout.",
+      "status": "Both public matrices qualify and the candidate fails the native sampled scalar gate despite better power accuracy. This excludes the measured profile without attributing the Q8 error to a single operation. Joint security and actual encrypted CtS remain open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

@@ -6358,6 +6358,32 @@
       "outcome": {"class": "D", "scope": "A genuine H32 continuation and conditional arithmetic correspondence on the short chart; no whole-operation comparison."},
       "decision": "Retain sparse ModUp as a candidate ingredient at the qualified phase boundary. Reprice its exact transcript and modulus before functional evaluation.",
       "next": "Test the functional polynomial at a compact high-P and compatible Q basis, then compare a qualifying separate control under the same normalized output contract."
+    },
+    {
+      "id": "FHE-181",
+      "title": "Scale-feasible truncated periodic inverse RMS",
+      "origin": "B277 tests the compact high basis from the B276 parameter screen, then bounds a shorter scalar route after a native rejection.",
+      "prior_art": ["Han–Ki discrete cosine", "Paterson–Stockmeyer polynomial evaluation", "Chebyshev truncation", "Functional CKKS"],
+      "novelty": "A reproducible scale obstruction in the chosen compact CKKS chain and a lower-depth application-specific scalar endpoint. Polynomial truncation and the evaluator mechanisms are established.",
+      "hypothesis": "The compact Q/P profile can execute the native stock sine and F40 inverse with enough remaining levels and useful output precision.",
+      "construction": "First freeze a native scalar-only N16384 profile at F=2^23 with the original cosine. Reject its scale violation. Screen a known degree-28 truncation using an exact absolute Chebyshev tail and the existing guarded F40 composition.",
+      "specification": "research/batches/277-compact-scalar-spec.md",
+      "manuscript": "research/batches/277-compact-scalar.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-128", "ALG-130", "ALG-131"],
+      "expected_correctness": "Baby step 2 rejects the stock profile on the native API before any sine output. The shorter polynomial has ideal real composed error at most 0.000177025 on the frozen chart.",
+      "complexity": "The shorter reference removes one modeled level. With one CtS level and thirteen minimum new limbs above Q1, the original P0 fits the optimistic under-422-bit ordinary size screen.",
+      "memory": "The single realized Q14 relinearization object has 62,919,136 B uncompressed binary size. No full evaluation bank, residency or latency was measured.",
+      "weaknesses": ["The initial negative is scale-specific. The shorter route has no native or matched-security witness. Cheapest primes need not satisfy any later arithmetic or application gate."],
+      "counterexamples": ["benchmarks/batch-277-compact-scalar.json"],
+      "implementation": ["experiments/quantized/stories_b277_compact_scalar_test.go", "experiments/replay_b277_compact_scalar.py"],
+      "benchmarks": ["benchmarks/batch-277-compact-scalar.json"],
+      "review": "research/reviews/batch-277-independent.md",
+      "status": {"stock_native_profile": "API scale rejection", "shortened_real_model": "Exact tail bound passes", "shortened_native": "Unexecuted", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Exact and native evidence for a particular evaluator scale obstruction and a scalar shortening direction."},
+      "decision": "Close F=2^23 for the frozen compact stock chain and advance only a fully costed scale-compatible shorter profile.",
+      "next": "Replay every power and baby-step accumulator for degree 28 plus the F40 inverse before another key draw."
     }
   ],
   "batches": [
@@ -6636,6 +6662,7 @@
     "273",
     "274",
     "275",
-    "276"
+    "276",
+    "277"
   ]
 }

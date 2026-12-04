@@ -1,20 +1,20 @@
-# Resume Mollu after the short coefficient continuation
+# Resume Mollu after the compact scale exclusion
 
-**Next experiment.** Test native periodic inverse RMS at a
-compact high auxiliary basis while retaining the B276 carry
-contract and Q1 handoff. First freeze one compatible N16384
-chain and a strong qualifying separate inverse and RMS control.
-Check public diagonal accuracy and the realized level and scale
-schedule before issuing the full bank. Even with the cheapest
-fourteen ring-compatible primes and the producer's Q2 left
-behind, retaining P0 exceeds the ordinary 430-bit guideline.
-The optimistic ceiling is `522451131083` for the entire high
-auxiliary basis. A compact basis passing a table screen still
-needs independent cryptographic analysis. Run a discriminating
-same-input functional check with both packed halves visible
-to the actual evaluator, then test the encrypted residual join
-only if it passes. [B276 modulus screen](batches/276-sparse-midpoint.md#modulus-feasibility-for-the-next-functional-step) ·
-[B272 polynomial and baseline](batches/272-fused-inverse.md) · [B265 measured transport](batches/265-paired-transport.md)
+**Next experiment.** Replay every native power scale and
+baby-step guard for the B277 degree-28 cosine and the F40
+inverse before issuing another key. The exact truncated real
+model costs one fewer level and has error at most `0.000177025`.
+On the 13-smallest-prime N16384 geometry, the original P0
+fits the ordinary modulus size screen. The negative control
+is the actual F=2²³ compact-P stock run, which failed at
+baby step 2 before any sine output. Freeze one full feasible
+scale schedule and a separately tuned qualifying comparator.
+Then run one native scalar qualification with the B276 carry
+domain and explicit two-half representation, followed by an
+encrypted residual handoff if the accuracy gate passes.
+Charge the actual key closure and complete cost before any
+performance decision. [B277 scale guard and truncated scalar](batches/277-compact-scalar.md) ·
+[B276 modulus screen](batches/276-sparse-midpoint.md#modulus-feasibility-for-the-next-functional-step) · [B265 measured transport](batches/265-paired-transport.md)
 
 **Retained and rejected shapes.** The full-period B268 refresh
 first loses substantial precision at CtS. B273 confirms that

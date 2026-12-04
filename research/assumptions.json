@@ -957,6 +957,11 @@
       "statement": "Use the exact integer relation z=r+qk with q positive, secret weight w positive, twice the lifted magnitude at most (w+1)(q−1)+2 and twice the principal representative magnitude at most q−1. Stock odd-q sparse ModUp admits the extra two units for the body midpoint and an ordinary centered mask.",
       "status": "Lean proves the carry bound from these exact premises. The application concerns the phase after the low dense-to-sparse switch and before the high sparse-to-dense switch and Trace. It gives no switch error bound, Go refinement, or joint sparse-target security result."
     },
+    "ALG-131": {
+      "scope": "Compact-P scale guards and exact Chebyshev truncation on the B272 chart",
+      "statement": "Use the exact B277 N16384 ordered prime chain and modulus-specific Paterson–Stockmeyer scale schedule. The truncation model uses the original B268 Chebyshev array, its normalization and double-angle constants, and ideal real arithmetic on the whole B272 chart.",
+      "status": "One archived native evaluator run fails before the first sine output. Independent exact replay identifies the failing scale ratio. The degree-28 array has an exact scalar error enclosure and an optimistic modulus floor only. Its encrypted accuracy, all executable guards, and concrete security are open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

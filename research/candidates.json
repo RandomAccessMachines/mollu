@@ -7234,6 +7234,31 @@
       "outcome": {"class": "C", "scope": "Sampled rejection of the fixed native producer substitution and baseline failure localization."},
       "decision": "Close the fixed ordinary and invariant arms. Require valid producer phases before comparing second tensor alternatives.",
       "next": "Test the same occupancy with different query halves resident in the two BGV batching rows so head contraction needs no row exchange."
+    },
+    {
+      "id": "FHE-215",
+      "title": "Row-local head folds for the shared-F13 BGV chart",
+      "origin": "B331 removes the row operation where the B330 ordinary native probe first loses accuracy.",
+      "prior_art": ["BGV CRT batching", "Lattigo BGV row and column semantics", "B266 paired rows", "B328 centered/literal producer comparison", "B330 native row-fold failure"],
+      "novelty": "An exact workload-specific comparison of row-local and replicated query packing. Batching and within-row rotations are standard.",
+      "hypothesis": "Eliminating row exchange at equal occupancy and two head products can preserve the complete F40 cross-energy phase.",
+      "construction": "Assign disjoint 16-query halves to the two rows, with four head panels per row and two aligned ciphertext products. Run only row-local head and feature rotations and charge the union of keys at their maximum cap.",
+      "specification": "research/batches/331-row-local-heads-spec.md",
+      "manuscript": "research/batches/331-row-local-heads.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-169"],
+      "expected_correctness": "The zero-mask literal producer checks agree on all 8192 lanes. Both exact literal layouts fail at the high cross tensor in every lane. The high fold and drop pass only under the ideal centered producer assumption.",
+      "complexity": "Both layouts use twelve rotations. Their directly planned key cap counts and modeled recurrent payloads match.",
+      "memory": "Only coefficient and modeled key bytes are recorded. Real residency and timing remain outside this experiment.",
+      "counterexamples": ["benchmarks/batch-331-row-local-heads.json"],
+      "implementation": ["experiments/stories_b331_row_local_heads.py"],
+      "benchmarks": ["benchmarks/batch-331-row-local-heads.json"],
+      "review": "research/reviews/batch-331-independent.md",
+      "status": {"layout": "Exact finite agreement", "literal_phase": "Refuted at the cross tensor", "cost": "Tied inside the tested key and packet model", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Layout-only phase and structural-cost refusal for the revised F24 boundary."},
+      "decision": "Close the fixed row-local intervention before native timing.",
+      "next": "Screen one actual ciphertext modulus drop after the producers under the same recurring byte budget, with the actual lower tags."
     }
   ],
   "batches": [
@@ -7566,6 +7591,7 @@
     "327",
     "328",
     "329",
-    "330"
+    "330",
+    "331"
   ]
 }

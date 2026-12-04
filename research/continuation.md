@@ -1,13 +1,22 @@
-# Resume Mollu at the BGV row fold
+# Resume Mollu at an actual inter-tensor modulus drop
 
-**Next experiment.** At N8192 store different 16-query halves
-in the two BGV batching rows. Use four head panels per row,
-two product vectors, and row-local folds at shifts 1024 and
-2048. This removes the combined row rotation and addition.
-Keep the explicit F24 release, shared F13 differences and the
-original F40 chart. Compare the exact raw phases, complete
-query outputs and actual key needs with the old layout before
-ordering another native run. [Decisions](decisions/batches-326-330.md)
+**Next experiment.** Test one physical modulus drop after the
+N8192 F24 producers, before the F40 cross tensor. Keep the
+common F13 differences, both physical accuracy gates, and the
+complete chart, then check both fold orders. The equal compact
+CKKS grant is 997,376 B. With three compact input frames and a
+Q1 residual plus a Q0 energy, the candidate has a strict cap
+`5*b0+4*b1+3*b2 < 487`. Reallocate within this cap and verify
+real tags and literal phases. Skip native timing if no
+candidate crosses both gates. [Decisions](decisions/batches-326-331.md)
+
+B331 removes row exchange by placing different 16-query halves
+in the two BGV rows. Both zero-mask layouts recover every
+producer lane. Both fail the dependent high tensor in all
+8,192 lanes. Both pass high fold and drop only under the ideal
+centered producer grant. Direct rotations, key-cap counts and
+modeled recurrent payload tie. [Row-local comparison](batches/331-row-local-heads.md) ·
+[Independent review](reviews/batch-331-independent.md)
 
 B330 ran three paired choices of tensor modes under two fresh
 native keys. Ordinary BGV passed its first tensors, relins and

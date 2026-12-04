@@ -555,6 +555,7 @@ python3 -m experiments.review_b328_owner_phase
 python3 -m experiments.stories_b329_release_anchor --verify
 python3 -m experiments.review_b329_release_anchor
 python3 -m experiments.replay_b330_native_tensor
+python3 -m experiments.stories_b331_row_local_heads --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

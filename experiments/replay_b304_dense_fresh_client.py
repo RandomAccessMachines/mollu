@@ -8,7 +8,9 @@ from math import hypot, isfinite, ulp
 from pathlib import Path
 from statistics import median
 
-from experiments.execution_provenance import DENSE_CLASSIFIER, inspect_execution, is_digest, positive_int, require, strict_json
+from experiments.execution_provenance import (
+    B306_SCALES, DENSE_CLASSIFIER, RECENTERED_CLASSIFIER, inspect_execution, is_digest, positive_int, require, strict_json,
+)
 from experiments.replay_b239_classifier_transaction import distribution
 from experiments.stories_b301_full_occupancy_bgv import CKKS_Q, COHORTS, JOINT, MODEL, N, Q, cohort_inputs, digest, pinned, point_layer
 
@@ -18,8 +20,19 @@ PROFILES = {
     "B": ("ci-n4096-two-drops", "ConjugateInvariant", CKKS_Q,
           ("0x1.8p+28", "0x1.202403f06c0b893b219f9661fc745d8ep+32", "0x1.48cfe2f6ced5db3845f96daa66e5c88cp+41")),
 }
+SCHEMAS = {
+    DENSE_CLASSIFIER: "mollu/batch-304/classifier-dense-fresh-client/v1",
+    RECENTERED_CLASSIFIER: "mollu/batch-306/classifier-recentered-dense-client/v1",
+}
 STAGES = ("client_setup", "encode", "request_pack", "request_open", "first", "second", "reply_pack", "reply_open", "release")
 MODEL_HASH, FIXTURE_HASH = MODEL[1], COHORTS[1]
+
+
+def profile_contracts(mode):
+    require(mode in SCHEMAS, "unsupported dense classifier protocol")
+    if mode == RECENTERED_CLASSIFIER:
+        return PROFILES | {"B": (*PROFILES["B"][:3], B306_SCALES)}
+    return PROFILES
 
 
 @cache
@@ -101,13 +114,17 @@ def validate_trial(row, name, q, tolerance, limit_window, ordinal, frame_digests
 
 
 def validate_report(report, config, started, ended):
-    require(report["schema"] == "mollu/batch-304/classifier-dense-fresh-client/v1"
+    profiles = profile_contracts(config["mode"])
+    recentered = config["mode"] == RECENTERED_CLASSIFIER
+    require(report["schema"] == SCHEMAS[config["mode"]]
             and report["model_sha256"] == MODEL_HASH and report["fixture_sha256"] == FIXTURE_HASH,
             "B304 report or trained data differs")
     for key in ("mode", "gomaxprocs", "gomemlimit", "gogc", "spec_sha256", "holdout_sha256", "calibration_sha256"):
         require(report[key] == config[key], f"B304 manifest mismatch for {key}")
+    require(report.get("qualification_sha256") == config.get("qualification_sha256"),
+            "quantized numerical qualification does not match the bound workload")
     plans = report["public_plans"]
-    require(set(plans) == set(PROFILES), "B304 does not contain both public plans")
+    require(set(plans) == set(profiles), "dense classifier does not contain both public plans")
     same_material = True
     for row in plans.values():
         before, after = row["material_sha256_before"], row["material_sha256_after"]
@@ -131,13 +148,20 @@ def validate_report(report, config, started, ended):
         for row in arms:
             require(passed, "B304 collected a new arm after the failed transaction")
             arm = row["arm"]
-            name, ring, q, scales = PROFILES[arm]
+            name, ring, q, scales = profiles[arm]
             require((row["profile"], row["ring"], row["q"], row["scales_hex"]) ==
                     (name, ring, list(q), list(scales))
                     and row["p"] == [] and row["evaluation_key_bytes"] == 0 and row["release_decoder_q"] == [q[0]]
                     and row["secret"] == {"Type": "Ternary", "P": 2 / 3}
                     and row["error"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2},
-                    "B304 realized profile or exposed material differs")
+                    "dense classifier realized profile or exposed material differs")
+            if recentered:
+                if arm == "B":
+                    expected_centers, expected_frame = config["ci_centers"], config["ci_frame_contract_sha256"]
+                else:
+                    expected_centers, expected_frame = pinned(JOINT)["envelope"]["centers"], MODEL_HASH
+                require(row["centers"] == expected_centers and row["frame_contract_sha256"] == expected_frame,
+                        "dense classifier score centers or frame binding differs")
             tolerance = 0 if arm == "A" else 0.25
             last_end, passed = validate_trial(row["warmup"], "calibration", q, tolerance,
                                               (last_end, ended), ordinal, frame_digests, config)
@@ -160,9 +184,10 @@ def validate_report(report, config, started, ended):
 
 
 def summarize(report, provenance):
+    profiles = profile_contracts(report["mode"])
     paired = [{row["arm"]: row["sample"] for row in block["arms"] if "sample" in row}
               for block in report["blocks"]]
-    summary = {"provenance": provenance, "completed_pairs": sum(set(pair) == set(PROFILES) for pair in paired),
+    summary = {"provenance": provenance, "completed_pairs": sum(set(pair) == set(profiles) for pair in paired),
                "profiles": {}, "contrast": None}
     if report["numerical_status"] != "pass":
         for block in report["blocks"]:
@@ -175,7 +200,7 @@ def summarize(report, provenance):
         summary["refusal_reason"] = "public plan material changed"
         return summary
 
-    for arm, (name, _, q, _) in PROFILES.items():
+    for arm, (name, _, q, _) in profiles.items():
         samples = [pair[arm] for pair in paired]
         request, reply = packet_sizes(q)
         summary["profiles"][arm] = {
@@ -222,7 +247,7 @@ def main():
     args = parser.parse_args()
     path = args.bundle / "campaign.json"
     report = strict_json(path.read_bytes())
-    require(report["mode"] == DENSE_CLASSIFIER, "wrong replay command for this campaign")
+    profile_contracts(report["mode"])
     provenance = inspect_execution(args.bundle / "observer.json", path)
     if args.require_eligible:
         require(provenance["eligibility"]["timing_eligibility"] == "eligible", provenance["eligibility_failure"])

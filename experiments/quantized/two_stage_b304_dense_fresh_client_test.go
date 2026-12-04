@@ -16,11 +16,33 @@ import (
 )
 
 const (
-	b304Mode = "classifier-dense-fresh-client"
-	b304Spec = "90f757c3a046faa3190bef4965ef2669d90117bd77c6253429cd7c5c568e0a2f"
 	b304Warm = "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854"
 	b304Held = "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619"
 )
+
+type denseClientProtocol struct {
+	mode, preparedProtocol, schema, specFile, specHash string
+	ciMultiplier                                       int
+	ciCenters                                          []int64
+	ciScales                                           []string
+	ciFrame, qualificationSHA                          string
+}
+
+var b304Protocol = denseClientProtocol{
+	mode: "classifier-dense-fresh-client", preparedProtocol: "mollu-batch304-classifier-dense-fresh-client/v1",
+	schema: "mollu/batch-304/classifier-dense-fresh-client/v1", specFile: "304-dense-fresh-client-spec.md",
+	specHash: "90f757c3a046faa3190bef4965ef2669d90117bd77c6253429cd7c5c568e0a2f", ciMultiplier: 96,
+}
+
+var b306Protocol = denseClientProtocol{
+	mode: "classifier-recentered-dense-client", preparedProtocol: "mollu-batch306-classifier-recentered-dense-client/v1",
+	schema: "mollu/batch-306/classifier-recentered-dense-client/v1", specFile: "306-recentered-dense-client-spec.md",
+	specHash: "610ed279f5a56a6cb129e8a8aafb253717de53da485a6d32511134b6756e943b", ciMultiplier: 166,
+	ciCenters:        []int64{518, 312, 259, 203, 1209, 201, 322, 410, 352, 589},
+	ciScales:         []string{"0x1.4cp+29", "0x1.aec5d7e399873f1b1fc46afd7d7a3088p+33", "0x1.6f74b2a5a364f23985a0d2df0efa9158p+44"},
+	ciFrame:          "cfc0a0b87877d8145e900553936b4690d4a0fac064889fcbe836ada6fca228c6",
+	qualificationSHA: "c3a3cbdb13e40f4665b15340ac189459c9d08d3badf2b02f7eff370dc1f13494",
+}
 
 type b304Prepared struct {
 	profile       columnProfile
@@ -28,6 +50,7 @@ type b304Prepared struct {
 	first, second *columnLayer
 	centers       []int64
 	frames        *columnTransport
+	frameBinding  [32]byte
 }
 
 // Construct only the public descriptor here. Private encoder bindings are made in the clock.
@@ -49,11 +72,11 @@ func b304Codec(t *testing.T, profile columnProfile) b242CodecLayout {
 	}
 }
 
-func b304Prepare(t *testing.T, model twoStageModel, profile columnProfile) b304Prepared {
+func b304Prepare(t *testing.T, model twoStageModel, profile columnProfile, protocol denseClientProtocol) b304Prepared {
 	t.Helper()
 	profile.sparse = false
 	if !profile.exact {
-		profile.inputMultiplier = 96
+		profile.inputMultiplier = protocol.ciMultiplier
 	}
 	base := b304Codec(t, profile)
 	p := base.base.p
@@ -67,7 +90,20 @@ func b304Prepare(t *testing.T, model twoStageModel, profile columnProfile) b304P
 		p.RingType() != wantRing || !slices.Equal(p.Q(), wantQ) || profile.hiddenDrop != 1 || profile.lastDrop != 1 {
 		t.Fatal("B304 dense timing geometry changed")
 	}
-	w := b304Prepared{profile: profile, input: base, centers: model.OutputEnvelope.Centers}
+	w := b304Prepared{profile: profile, input: base, centers: model.OutputEnvelope.Centers, frameBinding: model.sourceHash}
+	if !profile.exact && len(protocol.ciCenters) != 0 {
+		w.centers = slices.Clone(protocol.ciCenters)
+		material, err := json.Marshal(struct {
+			Model      string  `json:"model_sha256"`
+			Centers    []int64 `json:"centers"`
+			Multiplier int     `json:"multiplier"`
+		}{fmt.Sprintf("%x", model.sourceHash), w.centers, profile.inputMultiplier})
+		checkSignedCKKSError(t, err)
+		w.frameBinding = sha256.Sum256(material)
+		if fmt.Sprintf("%x", w.frameBinding) != protocol.ciFrame {
+			t.Fatal("recentered CI frame differs from B305 qualification")
+		}
+	}
 	release := profile
 	release.q = p.Q()[:1]
 	w.output = b304Codec(t, release)
@@ -90,7 +126,10 @@ func b304Prepare(t *testing.T, model twoStageModel, profile columnProfile) b304P
 	w.first = prepareColumnLayer(base.base, first, first.Edge, first.Centers, 2, 1, 1, base.base.inputScale, true)
 	w.second = prepareColumnLayer(base.base, second, second.Square, w.centers, 1, 2, 1, w.first.finalScale, false)
 	public := columnPlan{profile: profile, codec: base.base, second: w.second}
-	w.frames = newColumnTransport(t, &public, b302Width, columnWireTight, model.sourceHash)
+	w.frames = newColumnTransport(t, &public, b302Width, columnWireTight, w.frameBinding)
+	if !profile.exact && len(protocol.ciScales) != 0 && !slices.Equal(w.scales(), protocol.ciScales) {
+		t.Fatal("recentered CI scales differ from B305 qualification")
+	}
 	return w
 }
 
@@ -237,10 +276,10 @@ func (w *b304Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen 
 	return result
 }
 
-func b304Workload(t *testing.T) (twoStageModel, [32]byte, string, b304Inputs, b304Inputs) {
+func b304Workload(t *testing.T, protocol denseClientProtocol) (twoStageModel, [32]byte, string, b304Inputs, b304Inputs) {
 	t.Helper()
 	if runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" || os.Getenv("GOMEMLIMIT") != "2200MiB" ||
-		complexPanelFileHash(t, "../../research/batches/304-dense-fresh-client-spec.md") != b304Spec {
+		complexPanelFileHash(t, "../../research/batches/"+protocol.specFile) != protocol.specHash {
 		t.Fatal("B304 frozen specification or runtime differs")
 	}
 	model, modelHash := loadTwoStageModel(t)
@@ -261,10 +300,10 @@ func TestBatch304DenseClientSmoke(t *testing.T) {
 	if os.Getenv("MOLLU_B304_SMOKE") != "1" {
 		t.Skip("requires B304 correctness-only smoke")
 	}
-	model, _, _, _, holdout := b304Workload(t)
+	model, _, _, _, holdout := b304Workload(t, b304Protocol)
 	seen := make(map[[sha256.Size]byte]bool)
 	for i, profile := range b304Profiles(t) {
-		w := b304Prepare(t, model, profile)
+		w := b304Prepare(t, model, profile, b304Protocol)
 		s := w.trial(t, holdout, i, seen)
 		t.Logf("B304 %s gate=%t packet=%d+%d hidden=%v release=%v", profile.name, s.Passed,
 			s.RequestBytes, s.ReplyBytes, s.Hidden, s.Release)
@@ -274,10 +313,11 @@ func TestBatch304DenseClientSmoke(t *testing.T) {
 	}
 }
 
-func TestBatch304DenseFreshClient(t *testing.T) {
+func denseClientCampaign(t *testing.T, protocol denseClientProtocol) {
+	t.Helper()
 	path := os.Getenv("MOLLU_PIPELINE_REPORT")
-	if os.Getenv("MOLLU_PIPELINE_MODE") != b304Mode || path == "" {
-		t.Skip("requires a B304 bound timing campaign")
+	if os.Getenv("MOLLU_PIPELINE_MODE") != protocol.mode || path == "" {
+		t.Skip("requires a bound dense client timing campaign")
 	}
 	started := time.Now().UnixNano()
 	manifest := os.Getenv("MOLLU_EXECUTION_MANIFEST")
@@ -287,25 +327,28 @@ func TestBatch304DenseFreshClient(t *testing.T) {
 		SourceRevision string `json:"source_revision"`
 		Protocol       string `json:"protocol"`
 		SourceDirty    bool   `json:"source_dirty"`
+		Prepared       struct {
+			QualificationSHA string `json:"b306_qualification_sha256"`
+		} `json:"prepared"`
 	}
 	raw, err := os.ReadFile(manifest)
 	checkSignedCKKSError(t, err)
 	checkSignedCKKSError(t, json.Unmarshal(raw, &launch))
 	if runID == "" || launch.RunUUID != runID || len(launch.SourceRevision) != 40 || launch.SourceDirty ||
-		launch.Protocol != "mollu-batch304-classifier-dense-fresh-client/v1" {
+		launch.Protocol != protocol.preparedProtocol || launch.Prepared.QualificationSHA != protocol.qualificationSHA {
 		t.Fatal("B304 manifest does not bind a clean source and the frozen protocol")
 	}
 	executable, err := os.Executable()
 	checkSignedCKKSError(t, err)
 	exeHash := complexPanelFileHash(t, executable)
-	model, modelHash, fixtureHash, warm, holdout := b304Workload(t)
+	model, modelHash, fixtureHash, warm, holdout := b304Workload(t, protocol)
 	var workers [2]b304Prepared
 	plans := make(map[string]map[string]any, len(workers))
 	for i, profile := range b304Profiles(t) {
 		var before, after runtime.MemStats
 		runtime.ReadMemStats(&before)
 		prep := time.Now()
-		workers[i] = b304Prepare(t, model, profile)
+		workers[i] = b304Prepare(t, model, profile, protocol)
 		elapsed := time.Since(prep).Nanoseconds()
 		runtime.ReadMemStats(&after)
 		plans[string('A'+byte(i))] = map[string]any{
@@ -328,6 +371,9 @@ func TestBatch304DenseFreshClient(t *testing.T) {
 			row := map[string]any{"arm": string(arm), "profile": w.profile.name, "ring": p.RingType().String(),
 				"q": p.Q(), "p": p.P(), "secret": p.Xs(), "error": p.Xe(), "scales_hex": w.scales(),
 				"release_decoder_q": w.output.base.p.Q(), "evaluation_key_bytes": 0, "warmup": primed}
+			if protocol.qualificationSHA != "" {
+				row["centers"], row["frame_contract_sha256"] = w.centers, fmt.Sprintf("%x", w.frameBinding)
+			}
 			accepted = primed.Passed
 			if accepted {
 				measured := w.trial(t, holdout, ordinal, seen)
@@ -354,8 +400,8 @@ func TestBatch304DenseFreshClient(t *testing.T) {
 	if !accepted {
 		numerical = "fail"
 	}
-	coefficientDigitsReceipt(t, path, map[string]any{
-		"schema": "mollu/batch-304/classifier-dense-fresh-client/v1", "mode": b304Mode, "spec_sha256": b304Spec,
+	report := map[string]any{
+		"schema": protocol.schema, "mode": protocol.mode, "spec_sha256": protocol.specHash,
 		"compiled_source_revision": launch.SourceRevision, "fixture_sha256": fixtureHash,
 		"model_sha256": fmt.Sprintf("%x", modelHash), "go": runtime.Version(), "platform": runtime.GOOS + "/" + runtime.GOARCH,
 		"gomaxprocs": runtime.GOMAXPROCS(0), "gogc": os.Getenv("GOGC"), "gomemlimit": os.Getenv("GOMEMLIMIT"),
@@ -365,8 +411,28 @@ func TestBatch304DenseFreshClient(t *testing.T) {
 		"execution": map[string]any{"run_uuid": runID, "expected_manifest_sha256": fmt.Sprintf("%x", sha256.Sum256(raw)),
 			"executable_sha256": exeHash, "runner_pid": os.Getpid(), "runner_ppid": os.Getppid(),
 			"started_wall_ns": started, "ended_wall_ns": time.Now().UnixNano()},
-	})
+	}
+	if protocol.qualificationSHA != "" {
+		report["qualification_sha256"] = launch.Prepared.QualificationSHA
+	}
+	coefficientDigitsReceipt(t, path, report)
 	if !accepted {
-		t.Error("B304 numerical or public-material gate failed; raw campaign retained")
+		t.Error("dense client numerical or public-material gate failed; raw campaign retained")
+	}
+}
+
+func TestBatch304DenseFreshClient(t *testing.T) { denseClientCampaign(t, b304Protocol) }
+
+func TestBatch306RecenteredDenseClient(t *testing.T) { denseClientCampaign(t, b306Protocol) }
+
+func TestBatch306PublicPlan(t *testing.T) {
+	model, _ := loadTwoStageModel(t)
+	requests := [2]int{6553632, 6946848}
+	replies := [2]int{1280032, 1484832}
+	for i, profile := range b304Profiles(t) {
+		w := b304Prepare(t, model, profile, b306Protocol)
+		if w.frames.request.length != requests[i] || w.frames.reply.length != replies[i] {
+			t.Fatal("B306 public plan changed the frozen wire geometry")
+		}
 	}
 }

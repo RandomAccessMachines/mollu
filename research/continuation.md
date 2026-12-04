@@ -1,21 +1,57 @@
-# Resume Mollu after Batch 266
+# Resume Mollu after the short coefficient continuation
 
-**Next experiment.** Screen the exact EvalMod polynomial and
-inverse correction for the ratio-eight refresh of the actual B265
-Q0 energy. The preflight verifies `ScaleDown` on both real producers.
-It observes default-ratio rejection and validates the ratio-eight
-entry with the exact `2^51` input tag. An independent ideal-sine
-counterexample exceeds the packed control's `5e-4` gate. Retain
-ciphertext lineage from the original request through normalized residual.
-Give the shared-head control a lane-aware consumer where it
-qualifies. Charge the key bank, any layout conversion, refresh,
-levels and final multiplication. Require the common sampled
-normalized output before comparing speed. This is the first
-downstream check of the eligible 21.58% transport win.
-[B265 timed boundary](batches/265-paired-transport.md) ·
-[B264 output layouts](batches/264-matched-paired-chunk.md) ·
-[B267 admission and polynomial blocker](handoffs/b265-normalization-ingress.md) ·
-[DuetFHE nonlinear continuation](https://arxiv.org/html/2611.29350v2#S3.SS2)
+**Next experiment.** Test native periodic inverse RMS at a
+compact high auxiliary basis while retaining the B276 carry
+contract and Q1 handoff. First freeze one compatible N16384
+chain and a strong qualifying separate inverse and RMS control.
+Check public diagonal accuracy and the realized level and scale
+schedule before issuing the full bank. Even with the cheapest
+fourteen ring-compatible primes and the producer's Q2 left
+behind, retaining P0 exceeds the ordinary 430-bit guideline.
+The optimistic ceiling is `522451131083` for the entire high
+auxiliary basis. A compact basis passing a table screen still
+needs independent cryptographic analysis. Run a discriminating
+same-input functional check with both packed halves visible
+to the actual evaluator, then test the encrypted residual join
+only if it passes. [B276 modulus screen](batches/276-sparse-midpoint.md#modulus-feasibility-for-the-next-functional-step) ·
+[B272 polynomial and baseline](batches/272-fused-inverse.md) · [B265 measured transport](batches/265-paired-transport.md)
+
+**Retained and rejected shapes.** The full-period B268 refresh
+first loses substantial precision at CtS. B273 confirms that
+encoding the public diagonals dominates the observed error and
+its two higher-precision repairs still fail under an ideal
+suffix. B269's exact mean-coordinate and centered-lift
+counterexamples rule out direct coefficientwise inverse RMS on
+the old layout and omitting the raised trace on a low-phase
+periodicity argument. B270's no-added-prime producer fails
+before the transform. B271's separately priced producer
+qualifies both archived residual and physical chart outputs.
+[B268 diagnosis](reviews/batch-268-independent.md) ·
+[B273 public attribution](batches/273-public-cts-diagonals.md) ·
+[B269 witnesses](batches/269-periodic-rms.md) ·
+[B271 paid transform](batches/271-paid-scale-rms.md)
+
+B274's dense lift faithfully exposes the chart and exceeds the
+carry box on 28 of 64 observed coordinates. B276's two actual
+bridge keys add 917,840 B of seeded serialized material to
+that stage and put every measured carry in `[-3,3]`. The Lean
+bound of ±16 holds for the ideal H32 lift under the asymmetric
+midpoint rules. The native output uses LogSlots4 metadata with
+both physical halves present. Future functional evaluation must
+declare and check its own compatible interpretation of those
+halves. [Dense phase](batches/274-sparse-raised-phase.md) ·
+[H32 stage](batches/276-sparse-bridge-native.md) · [Formal scope](reviews/batch-276-independent.md)
+
+The B272 degree-15 polynomial has a uniform ideal real scalar
+bound for the defined carry and chart. It uses four modeled
+levels after the stock sine. B275 bounds the ideal normalized
+join on actual B271 input readouts and leaves measurable headroom.
+Neither result qualifies native EvalMod, a whole normalization
+or a speed claim. Keep the certified refresh catalog empty and
+do not apply an output or security guarantee beyond its evidence.
+[B272 enclosure](batches/272-fused-inverse.md) ·
+[B275 reference join](batches/275-rms-reference-join.md) ·
+[Current decisions](decisions/batches-267-276.md)
 
 **Small-ring ordinary BGV decision.** B266 recovers both states
 by exact CRT, with a minimum F22 residual in the tested roster.

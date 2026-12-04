@@ -1227,3 +1227,35 @@ does not cover it.
 [Lee–Hanrot–Jeon, Algorithm 5 and Appendix A.2](https://opencryptology.org/2026/3066) ·
 [High-precision dBFV](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf) ·
 [B266 exact comparison](batches/266-bgv-row-pair.md)
+
+## Batches 267–275 · Sparse coefficient intake and functional normalization
+
+Original CKKS bootstrapping restores a low basis ciphertext
+through modulus raising, coefficient extraction and periodic
+reduction. Han and Ki's discrete cosine construction approximates
+the periodic function near the actual integer sectors. B268
+binds this established family to the executed coefficient arrays
+and B273 round-trips its actual public DFT diagonals. The audited
+failure is specific to the priced full-period transform. The
+published ternary modulus guide is used only as an ordinary
+parameter screen. [CKKS bootstrapping](https://eprint.iacr.org/2018/153) ·
+[Han–Ki](https://eprint.iacr.org/2019/688) ·
+[Published ternary guide, Table 5.2](https://cic.iacr.org/p/1/4/26/pdf#page=12) ·
+[B273 public diagnosis](batches/273-public-cts-diagonals.md)
+
+Alexandru, Kim and Polyakov already use coefficient input and
+periodic functional approximation. EvalRound+ and PaCo offer
+other representation and precision decompositions. B269 uses
+an exact mean-coordinate collision to reject a direct replacement
+on the original B265 slot representation. Its supported change
+moves the public chart transform into the prepared producer,
+with an actual paid extra rescale in B271. B272's single RMS
+composition concerns the exact stock sine and B269 chart. A
+functional-bootstrapping algorithm or a general depth advantage
+is outside the result. Both coefficient-first controls can omit
+high StC. The strength of the comparison still depends on a
+qualifying tuned separate inverse and on costed compatible
+native carry and complex-coordinate stages. [Functional CKKS, §3.1](https://eprint.iacr.org/2024/1623) ·
+[EvalRound+](https://eprint.iacr.org/2024/1379) · [PaCo](https://eprint.iacr.org/2025/886) ·
+[B269 layout and obstruction](batches/269-periodic-rms.md) ·
+[B271 intake](batches/271-paid-scale-rms.md) · [B272 enclosure](batches/272-fused-inverse.md)

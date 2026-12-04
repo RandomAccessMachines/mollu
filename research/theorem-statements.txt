@@ -53,6 +53,8 @@ Mollu.AlignedTorus.fuse_trace4.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Semirin
 Mollu.AlignedTorus.projected_three_sum_kernel.{u_1, u_2} {F : Type u_1} {V : Type u_2} [Field F] [AddCommGroup V]
   [Module F V] (a : V →ₗ[F] V) (v : V) (scale : F) (cycle : (⇑a)^[16] v = scale • v) (nontrivial : scale ^ 3 ≠ 1)
   (kernel : v + a v + a (a v) = 0) : v = 0
+Mollu.AlignedTorus.sparse_raise_carry (q w z r k : ℤ) (hq : 0 < q) (hw : 0 < w) (phase : z = r + q * k)
+  (liftBound : 2 * |z| ≤ (w + 1) * (q - 1) + 2) (residueBound : 2 * |r| ≤ q - 1) : 2 * |k| ≤ w + 1
 Mollu.AlignedTorus.tagged_product_carry (t : ℕ) (q m stride j d u k : ℤ) (s : (ZMod t)ˣ)
   (alignment : m * stride + 1 = ↑t) (tag : ↑s = -↑q * ↑m) :
   ↑s⁻¹ * ↑((↑t * u - q * (m * j)) * d - q * k) = ↑(j * d - stride * k)

@@ -61,6 +61,18 @@ after exact width and clean late-drop checks.
 [B264](batches/264-matched-paired-chunk.md) · [B265](batches/265-paired-transport.md) ·
 [B266](batches/266-bgv-row-pair.md)
 
+The ratio-eight stock refresh of B265's energy fails its live
+precision gate. Public diagonal replay locates the dominant
+error and both full-period repairs miss. A paid coefficient
+ingress passes both layouts and a short native CtS reproduces
+the coordinates. The dense lift exceeds the four-level real
+scalar inverse's carry domain. The separately priced H32 lift
+fits on both layouts of the frozen draw. The ideal join on
+actual producer readouts clears both gates with the declared
+real inverse allowance. Test a native functional polynomial and
+join at a separately justified compact high auxiliary basis
+before timing. [Decisions](decisions/batches-267-276.md)
+
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
 lifts and the joint score basis, BGV uses one prime under the
@@ -75,14 +87,14 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262 and B266 counterexamples. Reopen modular evaluation only with a different energy representation that survives an exact phase check and independently recovers both outputs at a competitive wire price. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Retain B265 shards as the measured prepared CKKS reference. The next cost question is how to feed both retained encrypted states into inverse RMS and produce the normalized residual. Keep early BGV for the qualified reusable-plan classifier. |
-| Verification | Check the actual level-zero input scale, refresh compatibility and layout error of the next encrypted inverse-RMS stage before adding timings. Preserve separate security and release-transcript obligations. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline. Retain the paid producer and H32 short transform as stage controls. Price a compact high auxiliary basis, the real polynomial, lane handling, join and exposed keys before selecting a deployment. Keep early BGV for the qualified reusable-plan classifier. |
+| Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Keep the B272 scalar interval and B275 observed join outside the uniform native precision catalog. Preserve joint security and release obligations. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions](decisions/batches-264-266.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
+[Current decisions](decisions/batches-267-276.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

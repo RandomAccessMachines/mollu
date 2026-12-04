@@ -109,6 +109,25 @@ theorem centered_raise_carry (q w z r k : ℤ) (hq : 0 < q) (hw : 0 ≤ w)
   have hi := lt_of_mul_lt_mul_right strict (le_of_lt hq)
   omega
 
+/-- The same carry bound permits the extra unit of magnitude at the sparse lift's body midpoint. -/
+theorem sparse_raise_carry (q w z r k : ℤ) (hq : 0 < q) (hw : 0 < w)
+    (phase : z = r + q * k)
+    (liftBound : 2 * |z| ≤ (w + 1) * (q - 1) + 2)
+    (residueBound : 2 * |r| ≤ q - 1) :
+    2 * |k| ≤ w + 1 := by
+  have gap : q * k = z - r := by omega
+  have bound : 2 * |z - r| ≤ (w + 2) * q - w := calc
+    _ ≤ 2 * |z| + 2 * |r| := by have triangle := abs_sub z r; omega
+    _ ≤ (w + 1) * (q - 1) + 2 + (q - 1) := add_le_add liftBound residueBound
+    _ = (w + 2) * q - w := by ring
+  have strict : (2 * |k|) * q < (w + 2) * q := calc
+    _ = 2 * |q * k| := by rw [abs_mul, abs_of_pos hq]; ring
+    _ = 2 * |z - r| := by rw [gap]
+    _ ≤ (w + 2) * q - w := bound
+    _ < _ := by omega
+  have hi := lt_of_mul_lt_mul_right strict (le_of_lt hq)
+  omega
+
 /-- The second modulus reads the carry via the inverse of the base prime. -/
 theorem carry_second_limb (q p z r k i : ℤ) (phase : z = r + q * k)
     (inverse : i * q ≡ 1 [ZMOD p]) : i * (z - r) ≡ k [ZMOD p] := calc

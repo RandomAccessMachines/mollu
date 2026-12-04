@@ -471,6 +471,20 @@ python3 -m experiments.preflight_b267_rms_ingress "$b265_campaign/campaign.json"
   benchmarks/batch-170-residual-rms-fixture.json | diff - benchmarks/batch-267-rms-ingress-preflight.json
 python3 -m experiments.review_b267_sine_counterexample benchmarks/batch-170-residual-rms-fixture.json \
   | diff - benchmarks/batch-267-sine-counterexample.json
+python3 -m experiments.replay_b268_refresh_screen > .check/b268-stock-refresh-screen.json
+python3 -m experiments.replay_b268_live_normalization --verify
+python3 -m experiments.review_b268_live_cts benchmarks/batch-268-live-attribution-raw.json \
+  > .check/b268-independent-cts.json
+python3 -m experiments.stories_b269_periodic_rms --verify
+python3 -m experiments.replay_b270_low_diagonal | diff - benchmarks/batch-270-low-diagonal-rms-replay.json
+python3 -m experiments.replay_b271_paid_scale | diff - benchmarks/batch-271-paid-scale-rms-replay.json
+python3 -m experiments.stories_b272_fused_inverse --verify
+python3 -m experiments.replay_b272_independent . > .check/b272-independent.txt
+python3 -m experiments.replay_b274_sparse_raised_phase | diff - benchmarks/batch-274-sparse-raised-phase-replay.json
+python3 -m experiments.review_b274_sparse_phase benchmarks/batch-274-sparse-raised-phase-raw.json > .check/b274-independent.json
+python3 -m experiments.replay_b275_rms_reference --verify
+python3 -m experiments.replay_b275_independent
+python3 -m experiments.replay_b276_sparse_bridge | diff - benchmarks/batch-276-sparse-bridge-replay.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

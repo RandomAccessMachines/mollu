@@ -1,0 +1,207 @@
+{
+  "contract": "resident hits first; 191 persistent slots plus one charged scratch; nearest next gadget at exit",
+  "exact_permuted_gadget": {
+    "lowered_output_sha256": "c19795f34e9189b39aa2b5e3ebeb9f7b97ad83176d80278f687e482ec35591d4",
+    "ordinary": [
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        41
+      ],
+      [
+        0,
+        97
+      ],
+      [
+        0,
+        113
+      ],
+      [
+        0,
+        193
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        1,
+        41
+      ],
+      [
+        1,
+        97
+      ],
+      [
+        1,
+        113
+      ],
+      [
+        1,
+        193
+      ]
+    ],
+    "resident_first": [
+      [
+        0,
+        193
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        1,
+        113
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        41
+      ],
+      [
+        0,
+        97
+      ],
+      [
+        0,
+        113
+      ],
+      [
+        1,
+        41
+      ],
+      [
+        1,
+        97
+      ],
+      [
+        1,
+        193
+      ]
+    ]
+  },
+  "held_and_active_cap_bytes": 805306368,
+  "primary_material_upload_gate_passed": false,
+  "primary_max_upload_bytes_at_five_percent_gain": 6941611917312,
+  "prune_public_revision": "92f74869e20f9c9b07b7cb6cd7938004769234ed",
+  "schema": "mollu/batch-339/prune-batch-slabs/v1",
+  "slab_bytes": 4194304,
+  "source_sha256": {
+    "benchmarks/batch-338-prune-key-slabs.json": "decc8970e7184f52e27329536683a9b263a525edcb5b322a8219d24f23a236f0",
+    "experiments/replay_b339_prune_batch_slabs.py": "3b51ddacd3c4f6c320c6604f13497a1d5b49c3434fad7388c2497ba10a428f1c",
+    "research/batches/339-prune-batch-slabs-spec.md": "8df485261c9c32059fc699b22ad56f1ad4b06e668666d233ba111526a19a523d"
+  },
+  "tiny_exhaustive_batch": {
+    "cap": 4,
+    "exact_batch_misses": 19,
+    "fixed_order_misses": 18,
+    "nearest_group_misses": 19,
+    "ops": [
+      "A",
+      "B",
+      "C",
+      "B",
+      "A",
+      "A",
+      "A",
+      "B",
+      "A",
+      "C"
+    ],
+    "sizes": {
+      "A": 3,
+      "B": 4,
+      "C": 2
+    }
+  },
+  "trace_results": {
+    "archived_stock": {
+      "end_slots": 191,
+      "evicted_old_residents": 148374,
+      "fixed_slab_b338_upload_bytes": 6958425833472,
+      "hits": 163701,
+      "logical_dispatches_if_one_per_slab": 1823114,
+      "misses": 1659413,
+      "modeled_upload_bytes": 6960082583552,
+      "one_use_uploaded_slabs": 1510848,
+      "outside_key_payload_cap": {
+        "logical_dispatches_if_one_slab_per_kernel": 1823114,
+        "maximum_p_centered_lowering_scratch_bytes": 33554432,
+        "maximum_pinned_decomposition_source_scratch_bytes": 33554432,
+        "maximum_pinned_full_digit_bytes": 671088640,
+        "maximum_q_limbs": 64,
+        "maximum_qp_accumulator_bytes": 335544320,
+        "possible_one_slab_host_staging_bytes": 4194304,
+        "raw_active_shape_key_bytes_if_all_distinct_views_materialized": 183635017728
+      },
+      "peak_live_key_bytes": 805306368,
+      "peak_slots_including_active": 192,
+      "persistent_slots": 191,
+      "saved_vs_fixed_slab_bytes": -1656750080,
+      "saved_vs_whole_key_bytes": 346877329408,
+      "slab_occurrences": 1823114,
+      "whole_key_b337_upload_bytes": 7306959912960
+    },
+    "hoisted_cse_greedy": {
+      "end_slots": 191,
+      "evicted_old_residents": 148374,
+      "fixed_slab_b338_upload_bytes": 6956865552384,
+      "hits": 163623,
+      "logical_dispatches_if_one_per_slab": 1822664,
+      "misses": 1659041,
+      "modeled_upload_bytes": 6958522302464,
+      "one_use_uploaded_slabs": 1510476,
+      "outside_key_payload_cap": {
+        "logical_dispatches_if_one_slab_per_kernel": 1822664,
+        "maximum_p_centered_lowering_scratch_bytes": 33554432,
+        "maximum_pinned_decomposition_source_scratch_bytes": 33554432,
+        "maximum_pinned_full_digit_bytes": 671088640,
+        "maximum_q_limbs": 64,
+        "maximum_qp_accumulator_bytes": 335544320,
+        "possible_one_slab_host_staging_bytes": 4194304,
+        "raw_active_shape_key_bytes_if_all_distinct_views_materialized": 183635017728
+      },
+      "peak_live_key_bytes": 805306368,
+      "peak_slots_including_active": 192,
+      "persistent_slots": 191,
+      "saved_vs_fixed_slab_bytes": -1656750080,
+      "saved_vs_whole_key_bytes": 346910883840,
+      "slab_occurrences": 1822664,
+      "whole_key_b337_upload_bytes": 7305433186304
+    },
+    "hoisted_serial_paired_giants": {
+      "end_slots": 191,
+      "evicted_old_residents": 148518,
+      "fixed_slab_b338_upload_bytes": 6955582095360,
+      "hits": 163930,
+      "logical_dispatches_if_one_per_slab": 1822664,
+      "misses": 1658734,
+      "modeled_upload_bytes": 6957234651136,
+      "one_use_uploaded_slabs": 1510025,
+      "outside_key_payload_cap": {
+        "logical_dispatches_if_one_slab_per_kernel": 1822664,
+        "maximum_p_centered_lowering_scratch_bytes": 33554432,
+        "maximum_pinned_decomposition_source_scratch_bytes": 33554432,
+        "maximum_pinned_full_digit_bytes": 671088640,
+        "maximum_q_limbs": 64,
+        "maximum_qp_accumulator_bytes": 335544320,
+        "possible_one_slab_host_staging_bytes": 4194304,
+        "raw_active_shape_key_bytes_if_all_distinct_views_materialized": 183635017728
+      },
+      "peak_live_key_bytes": 805306368,
+      "peak_slots_including_active": 192,
+      "persistent_slots": 191,
+      "saved_vs_fixed_slab_bytes": -1652555776,
+      "saved_vs_whole_key_bytes": 346831192064,
+      "slab_occurrences": 1822664,
+      "whole_key_b337_upload_bytes": 7304065843200
+    }
+  }
+}

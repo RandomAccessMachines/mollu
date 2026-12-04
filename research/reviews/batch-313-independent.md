@@ -119,7 +119,7 @@ H48 and the modeled lower-degree CI route with fresh relinearization
 keys remain distinct unqualified comparisons.
 
 ```sh
-bundle=benchmarks/batch-313-keyless-continued-client/75e18104-5dbd-4cad-855c-d44b91488cf8
+bundle=benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8
 python3.12 -B -S -m experiments.replay_b313_live_square "$bundle" --verify-summary --require-eligible
 python3.12 -B -S -m unittest experiments.test_b313_live_square experiments.test_b304_dense_fresh_client
 ```
@@ -131,6 +131,6 @@ This review used independent fixture arithmetic, exact paired
 statistics and the archived bound execution.
 
 [Frozen protocol](../batches/313-keyless-continued-client-spec.md) ·
-[Bound campaign](../../benchmarks/batch-313-keyless-continued-client/75e18104-5dbd-4cad-855c-d44b91488cf8/) ·
+[Bound campaign](../../benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8/) ·
 [BGV scope](batch-308-309-independent.md) ·
 [CI scope](batch-312-independent.md)

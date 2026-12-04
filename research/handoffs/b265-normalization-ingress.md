@@ -54,6 +54,12 @@ Freeze the next candidate after exporting its actual EvalMod
 polynomial, inverse correction, transform constants and full Q/P
 exposure. Verify the strict ratio-eight energy refresh at the
 realized prefix before producing new refresh keys at scale.
+For negacyclic NTT basis compatibility, the archived q0, q1 and
+P0 are all one modulo `2·16,384`. At `N=32,768`, q1 is 32,769
+modulo `2N`, so the original two-level prefix cannot be reused
+unchanged. At `N=65,536` all three fail the root condition.
+Either price a compatible smaller bootstrap ring against its
+actual exposure or freeze a new chain and requalify the producer.
 Retain the original Q1 residual and multiply by the encrypted
 inverse RMS. The control needs explicitly costed separation or
 its own lane-wise polynomial and product. A usual complex
@@ -70,6 +76,14 @@ python3.12 -B -m experiments.preflight_b267_rms_ingress "$b265/campaign.json" "$
   benchmarks/batch-170-residual-rms-fixture.json | diff - benchmarks/batch-267-rms-ingress-preflight.json
 python3.12 -B -m experiments.review_b267_sine_counterexample benchmarks/batch-170-residual-rms-fixture.json \
   | diff - benchmarks/batch-267-sine-counterexample.json
+python3.12 -B - <<'PY'
+import json
+from pathlib import Path
+
+data = json.loads(Path('benchmarks/batch-267-scaledown-scout-raw.json').read_text())
+for degree in (8192, 16384, 32768, 65536):
+    print(degree, [prime % (2*degree) for prime in data['q'] + data['p']])
+PY
 
 # Create a new isolated checkout for a fresh native draw.
 root="$PWD"

@@ -1,14 +1,20 @@
-# Resume Mollu at the oversized evaluation-key transfers
+# Resume Mollu at the within-gadget slab schedule
 
-**Next experiment.** On Prune's pinned public 768 MiB retained-key
-trace, test processing a fixed active Q/P block at a time instead
-of materializing and resending the whole oversized key. Start
-with exact same-key accumulator and lowering equivalence under
-the actual key geometry. Derive source blocks, prefix and P
-addressing, scratch, recurrence of block requests and total
-bytes. Compare against native active next-use at the same cap.
-Require a priced gain and tested arithmetic before modifying any
-runtime. [Current decisions](decisions/batches-336-337.md)
+**Next experiment.** Read each gadget's resident slabs first and
+use one charged active scratch slot for misses. Hold the same
+4 MiB identities, arithmetic and 768 MiB cap. Compare the
+public reuse schedule against B337 and B338, and check tiny
+traces with an exhaustive cache-state oracle. Retain the 5%
+upload gate and price buffers and dispatch separately before
+proposing a runtime change. [Current decisions](decisions/batches-336-338.md)
+
+B338's fixed visitation and equal-page next use fit within the
+modeled key cap and avoid oversized whole-key transfers. The
+4.76989% upload reduction misses the gate by at least 4,009
+slab misses. The fixed-stream minimum-miss result motivates a
+change in within-gadget visitation. Exact small-ring accumulator
+and centered lowering checks agree. Resident digit scratch and
+actual device execution remain open. [Slab evidence](batches/338-prune-key-slabs.md)
 
 B337's full-session replay leaves the 768 MiB cache policy
 unchanged. Active next-use saves 0.361%, the prefix-compatible

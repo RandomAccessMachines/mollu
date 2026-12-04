@@ -570,6 +570,7 @@ else
   printf '%s\n' 'B336 Optdigits replay skipped. Set MOLLU_OPTDIGITS_ARCHIVE to the pinned archive.'
 fi
 python3 -m experiments.replay_b337_prune_key_cache --verify
+python3 -m experiments.replay_b338_prune_key_slabs --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

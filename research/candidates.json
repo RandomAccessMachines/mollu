@@ -7409,6 +7409,31 @@
       "outcome": {"class": "D", "scope": "Applied key-cache model result with an unchanged pinned runtime default."},
       "decision": "Retain the tight-cache default and B182's separate scheduling conclusion. Preserve the moderate-budget modeled policy opportunity.",
       "next": "Test whether an exact streamed partition of the actual active key can avoid the oversized-object bypass cost at 768 MiB."
+    },
+    {
+      "id": "FHE-222",
+      "title": "Fixed-order evaluation-key slab streaming under the tight Prune cap",
+      "origin": "B338 replaces oversized whole-key transfers in the B337 public replay with fixed-size active-shape slabs.",
+      "prior_art": ["Bélády minimum-miss paging", "Full RNS CKKS", "B337 public next-use replay"],
+      "novelty": "A trace-specific capacity and traffic result, with prior art for demand paging and modular accumulation.",
+      "hypothesis": "Processing one complete digit-row/prime slab at a time fits the modeled live key cap and lowers uploads by at least 5 percent against B337 active next-use.",
+      "construction": "Visit all active-shape row/prime slabs in the fixed source order, load each paired-component slab with compulsory admission and accumulate products before centered P lowering.",
+      "specification": "research/batches/338-prune-key-slabs-spec.md",
+      "manuscript": "research/batches/338-prune-key-slabs.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-175"],
+      "expected_correctness": "The exact N8 reference and independent rerun agree on the full QP accumulator and final Q coefficients. A rounding witness rules out substituting individual row lowering for final lowering.",
+      "complexity": "The frozen stock stream lowers modeled upload bytes by 4.76989 percent and misses the primary gate by at least 4009 slab misses. Equal-size fixed-stream next-use is already optimal in its paging model.",
+      "memory": "The exact modeled peak key coefficient payload includes the active slab at 768 MiB. Full digit and accumulator scratch are charged separately. Backend allocations remain unmeasured.",
+      "counterexamples": ["benchmarks/batch-338-prune-key-slabs.json"],
+      "implementation": ["experiments/replay_b338_prune_key_slabs.py"],
+      "benchmarks": ["benchmarks/batch-338-prune-key-slabs.json"],
+      "review": "research/reviews/batch-338-independent.md",
+      "status": {"cap": "Exact within the synchronous key-only replay", "traffic_gate": "Missed", "arithmetic": "Exact small-ring correspondence with fixed digits", "native": "Unexecuted", "security": "Open for deployments"},
+      "outcome": {"class": "D", "scope": "Workload-specific streaming capacity result and fixed-traversal traffic refusal."},
+      "decision": "Keep the capacity result. Close fixed-order streaming at the frozen upload gate before integration.",
+      "next": "Check within-gadget reordering and persistent slab choice at the same cap with active scratch charged."
     }
   ],
   "batches": [
@@ -7748,6 +7773,7 @@
     "334",
     "335",
     "336",
-    "337"
+    "337",
+    "338"
   ]
 }

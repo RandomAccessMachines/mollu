@@ -153,9 +153,14 @@ observes exact signed-field output collisions. B337 rejects a
 change of eviction rule at 768 MiB while finding a secondary
 moderate-memory modeled gain at 32 GiB. At the tight cap the
 forced oversized bypasses account for 4.581 TB of uploads.
-Test a streamed representation of those active key slabs.
+B338 caps the modeled active key payload at 768 MiB, with
+4.77% lower uploads against B337's strongest fixed-trace
+active-level policy. The frozen 5% gate needs 4,009 fewer slab
+misses. Test a different within-gadget visitation before
+proposing a backend change.
 [Classifier consumer](batches/336-live-score-calibration.md) ·
-[Full-session cache replay](batches/337-prune-key-next-use.md)
+[Full-session cache replay](batches/337-prune-key-next-use.md) ·
+[Slab capacity and arithmetic](batches/338-prune-key-slabs.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

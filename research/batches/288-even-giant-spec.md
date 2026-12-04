@@ -52,3 +52,17 @@ Chebyshev long division and lazy BSGS as prior art. The preflight
 changes no mathematical approximation and issues no cryptographic
 material. [Chen, Chillotti, and Song, §4.3](https://yongsoosong.github.io/files/papers/improved_boot.pdf#page=14)
 · [Lee et al., §5.2](https://opencryptology.org/2020/1549.pdf#page=17)
+
+## Transparent test after the scale screen
+
+The only structurally admitted row is the even `(8,6)` T14, with
+five shared powers. Before replaying its phase, fix the B282 twenty
+points and the B286 coefficient-ring encoder and zero-mask rules.
+Evaluate each integerized stock branch, its realized centered
+rescale sequence, the last outer multiply, q9 rescale, and the
+three unchanged double angles. Apply the pinned F40 inverse using
+ideal arithmetic to the resulting sine and retain the same absolute
+complex final gate of `5e-4`. This diagnostic gives the candidate
+an error-free inverse evaluator. Native inverse arithmetic would
+give a different result and still requires its own test. A witnessed
+miss here stops this fixed schedule before native implementation.

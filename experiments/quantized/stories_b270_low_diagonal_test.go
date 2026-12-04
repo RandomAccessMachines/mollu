@@ -52,22 +52,15 @@ type b270Arm struct {
 }
 
 func b270Input(t *testing.T, p ckks.Parameters, enc *rlwe.Encryptor, codec *ckks.Encoder,
-	prepared [5][]complex128, paired bool, arm *b270Arm) (inputs [5]*rlwe.Ciphertext) {
+	prepared [5][]complex128, level int, logScales [5]int, arm *b270Arm) (inputs [5]*rlwe.Ciphertext) {
 	t.Helper()
 	for i, vector := range prepared {
-		logScale := uint(20)
-		if i == 4 {
-			logScale = 40
-		}
-		if paired && (i == 0 || i == 2 || i == 4) {
-			logScale--
-		}
-		pt := ckks.NewPlaintext(p, 1)
-		pt.Scale = p.NewScale(uint64(1) << logScale)
+		pt := ckks.NewPlaintext(p, level)
+		pt.Scale = p.NewScale(uint64(1) << logScales[i])
 		checkSignedCKKSError(t, codec.Encode(vector, pt))
 		ct, err := enc.EncryptNew(pt)
 		checkSignedCKKSError(t, err)
-		loaded, frame := b263Transfer(t, p, fmt.Sprintf("request_%d", i), ct, 1, pt.Scale)
+		loaded, frame := b263Transfer(t, p, fmt.Sprintf("request_%d", i), ct, level, pt.Scale)
 		inputs[i] = loaded
 		arm.Request = append(arm.Request, frame)
 		arm.InputScales = append(arm.InputScales, loaded.Scale.Value.Text('x', -1))
@@ -108,7 +101,7 @@ func b270Residual(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, in [5]*rl
 	return z
 }
 
-func b270Square(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, res *rlwe.Ciphertext, paired bool) *rlwe.Ciphertext {
+func b270Square(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, res *rlwe.Ciphertext, scale rlwe.Scale, paired bool) *rlwe.Ciphertext {
 	t.Helper()
 	a, b := res, res
 	constant := complex(successorEpsilon-successorCenter, 0)
@@ -134,7 +127,6 @@ func b270Square(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, res *rlwe.C
 	}
 	energy, err := ev.MulRelinNew(a, b)
 	checkSignedCKKSError(t, err)
-	scale := p.NewScale(uint64(1) << 41)
 	b263Metadata(t, p, energy, 1, scale.Mul(scale))
 	checkSignedCKKSError(t, ev.Add(energy, constant, energy))
 	return energy
@@ -221,10 +213,8 @@ func b270Centered(value, q uint64) int64 {
 }
 
 func b270Analyze(t *testing.T, p ckks.Parameters, dec *rlwe.Decryptor, ev *ckks.Evaluator, energy *rlwe.Ciphertext,
-	ref [2][]float64, paired bool, arm *b270Arm) {
+	want rlwe.Scale, ref [2][]float64, paired bool, arm *b270Arm) {
 	t.Helper()
-	two := p.NewScale(uint64(1) << 41)
-	want := two.Mul(two).Mul(p.NewScale(1 << 19)).Div(p.NewScale(b249Q1)).Mul(p.NewScale(7))
 	chart := &b270Chart{MinimumChart: math.MaxFloat64, MaximumChart: -math.MaxFloat64}
 	arm.Chart = chart
 	chart.Metadata = b263Metadata(t, p, energy, 0, want)
@@ -312,32 +302,10 @@ func b270Analyze(t *testing.T, p ckks.Parameters, dec *rlwe.Decryptor, ev *ckks.
 	arm.Qualified = true
 }
 
-func b270Run(t *testing.T, p ckks.Parameters, bank *rlwe.MemEvaluationKeySet, kgen *rlwe.KeyGenerator, sk *rlwe.SecretKey,
-	plan b247Packing, resRef, energyRef [2][]float64, label string, arm *b270Arm) {
+func b270MapFold(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, energy *rlwe.Ciphertext,
+	matrix lintrans.LinearTransformation, stride int) *rlwe.Ciphertext {
 	t.Helper()
-	paired := label == "C"
-	arm.Arm = label
-	stride, gain := 32, uint64(1)<<10
-	if paired {
-		stride, gain = 16, uint64(1)<<11
-	}
-	codec, enc, dec := ckks.NewEncoder(p), rlwe.NewEncryptor(p, sk), rlwe.NewDecryptor(p, sk)
-	ev := ckks.NewEvaluator(p, bank)
-	in := b270Input(t, p, enc, codec, b264Layout(plan, !paired), paired, arm)
-	internal := b270Residual(t, p, ev, in, paired)
-	b263Metadata(t, p, internal, 1, p.NewScale((uint64(1)<<51)/gain))
-	reply, err := ev.ScaleUpNew(internal, p.NewScale(gain))
-	checkSignedCKKSError(t, err)
-	arm.Residual = b264Read(t, p, codec, dec, reply, "restored_residual", resRef, stride, 0, 1, paired)
-	if arm.Residual.Read.Failure != "" {
-		arm.FirstFailure = "residual"
-		return
-	}
-	energy := b270Square(t, p, ev, internal, paired)
-	matrix, matrixBytes := b270Matrix(t, p, codec, stride)
-	arm.MatrixBytes = matrixBytes
-	ev = ckks.NewEvaluator(p, b270MatrixBank(t, p, bank, kgen, sk, matrix, arm))
-	energy, err = lintrans.NewEvaluator(ev).EvaluateNew(energy, matrix)
+	energy, err := lintrans.NewEvaluator(ev).EvaluateNew(energy, matrix)
 	checkSignedCKKSError(t, err)
 	checkSignedCKKSError(t, ev.Rescale(energy, energy))
 	for _, composition := range b264FeatureUnits {
@@ -349,7 +317,40 @@ func b270Run(t *testing.T, p ckks.Parameters, bank *rlwe.MemEvaluationKeySet, kg
 		checkSignedCKKSError(t, ev.Add(energy, rotated, energy))
 	}
 	energy.Scale = energy.Scale.Mul(p.NewScale(7))
-	b270Analyze(t, p, dec, ev, energy, energyRef, paired, arm)
+	return energy
+}
+
+func b270Run(t *testing.T, p ckks.Parameters, bank *rlwe.MemEvaluationKeySet, kgen *rlwe.KeyGenerator, sk *rlwe.SecretKey,
+	plan b247Packing, resRef, energyRef [2][]float64, label string, arm *b270Arm) {
+	t.Helper()
+	paired := label == "C"
+	arm.Arm = label
+	stride, gain := 32, uint64(1)<<10
+	scales := [5]int{20, 20, 20, 20, 40}
+	if paired {
+		stride, gain = 16, uint64(1)<<11
+		scales = [5]int{19, 20, 19, 20, 39}
+	}
+	codec, enc, dec := ckks.NewEncoder(p), rlwe.NewEncryptor(p, sk), rlwe.NewDecryptor(p, sk)
+	ev := ckks.NewEvaluator(p, bank)
+	in := b270Input(t, p, enc, codec, b264Layout(plan, !paired), 1, scales, arm)
+	internal := b270Residual(t, p, ev, in, paired)
+	b263Metadata(t, p, internal, 1, p.NewScale((uint64(1)<<51)/gain))
+	reply, err := ev.ScaleUpNew(internal, p.NewScale(gain))
+	checkSignedCKKSError(t, err)
+	arm.Residual = b264Read(t, p, codec, dec, reply, "restored_residual", resRef, stride, 0, 1, paired)
+	if arm.Residual.Read.Failure != "" {
+		arm.FirstFailure = "residual"
+		return
+	}
+	scale := p.NewScale(uint64(1) << 41)
+	energy := b270Square(t, p, ev, internal, scale, paired)
+	matrix, matrixBytes := b270Matrix(t, p, codec, stride)
+	arm.MatrixBytes = matrixBytes
+	ev = ckks.NewEvaluator(p, b270MatrixBank(t, p, bank, kgen, sk, matrix, arm))
+	energy = b270MapFold(t, p, ev, energy, matrix, stride)
+	want := scale.Mul(scale).Mul(p.NewScale(1 << 19)).Div(p.NewScale(b249Q1)).Mul(p.NewScale(7))
+	b270Analyze(t, p, dec, ev, energy, want, energyRef, paired, arm)
 }
 
 func TestBatch270LowDiagonalRMS(t *testing.T) {

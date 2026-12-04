@@ -57,3 +57,34 @@ ordinary-LWE instance. That screen gives no concrete matched-security
 result. No new mathematical identity or general FHE construction is
 claimed for the codec comparison. [Security Guidelines §5.1, Table 5.2](https://cic.iacr.org/p/1/4/26/pdf#page=12) ·
 [Earlier native transcript audit](batch-314-security-source-audit.md)
+
+## Driver review
+
+The dedicated B322 driver reuses the corresponding prepared layer,
+contrast and square operations from the three qualified paths. The
+repeated arm materializes each logical feature vector once and writes
+both native rows during ingress. It opens all three real frames and
+uses the full-ring decoder to release the first 4,096 logical values.
+The 94,208 duplicate-row validation values are outside the online
+sample. B321 charges its embedding and root averaging. The CI arm
+checks both live and projected scores and compares all 819,200 retained
+score words with the live ciphertext outside the online sample. It
+uses the original input, retained-score and square scales and the
+same final strict half-unit gate on both fixtures. The code squares
+the ciphertext contrast under evaluation before any trusted release.
+[Go driver](../../experiments/quantized/two_stage_b322_n8192_live_square_test.go)
+
+The timer includes fresh private key and two codec bindings, input
+materialization, actual encryption, all frame serialization and
+opening, both layers, the live square and normal output decryption and
+integer delivery. Hashing, rechecking exact frame equality, hidden and
+contrast decoding, CI live-score and duplicate-row inspections are
+after the timer. HMAC tags with an unpublished, random campaign key
+check duplicate realized secret material within one campaign. They are
+freshness attestations rather than a proof of a distribution. Public
+fingerprints cover layer weights, inverse T, frame descriptors and the
+smaller BGV codecs' gap, inverse gap and root maps. The frame headers
+constrain compatibility and the equality replay checks intact frames.
+This boundary collects cumulative heap allocation and GC activity
+under the shared prepared process. It measures neither peak RSS nor
+physical transfer. [Frame format](../../experiments/quantized/two_stage_transport_test.go)

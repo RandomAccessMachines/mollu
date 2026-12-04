@@ -27,6 +27,10 @@ type b242CodecLayout struct {
 }
 
 func b242PrepareCodec(t *testing.T, profile columnProfile, logN int) b242CodecLayout {
+	return b242PrepareCodecWithMessage(t, profile, logN, 9)
+}
+
+func b242PrepareCodecWithMessage(t *testing.T, profile columnProfile, logN, logMessage int) b242CodecLayout {
 	t.Helper()
 	if !profile.exact {
 		p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
@@ -54,7 +58,7 @@ func b242PrepareCodec(t *testing.T, profile columnProfile, logN int) b242CodecLa
 	msg := p
 	var projection *columnRootProjection
 	if profile.sparse {
-		msg, err = bgv.NewParametersFromLiteral(bgv.ParametersLiteral{LogN: 9, Q: p.Q(), PlaintextModulus: columnT})
+		msg, err = bgv.NewParametersFromLiteral(bgv.ParametersLiteral{LogN: logMessage, Q: p.Q(), PlaintextModulus: columnT})
 		checkSignedCKKSError(t, err)
 		projection = newColumnRootProjection(t, p.RingQ(), msg.RingQ())
 	}

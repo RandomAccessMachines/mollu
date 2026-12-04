@@ -19,18 +19,23 @@ const (
 	b316SpecSHA = "66c4b45c16bdc07d9f2124880f8d5202661f387ef55510586434edc563e910a9"
 	b316Keep    = uint64(4773235761119233)
 	b316Domain  = "mollu/b316/fresh/v1"
+	b321SpecSHA = "c3f905247a6dde97854c647b641c1d431b9856a495824687925d0791f7fd2acd"
 )
 
-func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int) b313Prepared {
+func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int, sparse bool) b313Prepared {
 	t.Helper()
 	profile := b242Profiles(t)[1]
-	profile.sparse = false
+	profile.sparse = sparse
 	profile.q = []uint64{1125899906826241, keep, 33538049, 33292289}
-	input := b242PrepareCodec(t, profile, 13)
+	input := b242PrepareCodecWithMessage(t, profile, 13, 12)
 	p := input.base.p
-	if p.N() != b315N || p.NthRoot() != 2*b315N || input.exact.RingT().N() != b315N ||
+	wantSlots := b315N
+	if sparse {
+		wantSlots = b315N / 2
+	}
+	if p.N() != b315N || p.NthRoot() != 2*b315N || input.exact.RingT().N() != wantSlots ||
 		input.exact.PlaintextModulus() != columnT || p.PCount() != 0 || !slices.Equal(p.Q(), profile.q) ||
-		input.base.slotCount != b315N || p.RingType() != ring.Standard {
+		input.base.slotCount != wantSlots || p.RingType() != ring.Standard {
 		t.Fatal("B315 realized larger standard ring, minimal root or split modulus differs from the frozen profile")
 	}
 	var joint columnJointReceipt
@@ -40,7 +45,7 @@ func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int) b
 	}
 	retained := profile
 	retained.q = p.Q()[:2]
-	w := b304Prepared{profile: profile, input: input, output: b242PrepareCodec(t, retained, 13), centers: joint.Envelope.Centers}
+	w := b304Prepared{profile: profile, input: input, output: b242PrepareCodecWithMessage(t, retained, 13, 12), centers: joint.Envelope.Centers}
 	first, second := model.Model.First, joint.Head
 	w.first = prepareColumnLayer(input.base, first, first.Edge, first.Centers, 3, 1, 1, input.base.inputScale, true)
 	w.second = prepareColumnLayer(input.base, second, second.Square, w.centers, 2, 2, 1, w.first.finalScale, false)
@@ -78,7 +83,11 @@ func b315CenteredPhase(client *columnPlan, ct *rlwe.Ciphertext) []string {
 
 func b315Draw(t *testing.T, w *b313Prepared, points []twoStageCase, zero bool, seen map[[32]byte]bool) map[string]any {
 	t.Helper()
-	all := append(slices.Clone(points), points...)
+	all := points
+	if !w.dense.profile.sparse {
+		all = append(slices.Clone(points), points...)
+	}
+	width := len(all)
 	input, _ := w.dense.input.bind()
 	output, _ := w.dense.output.bind()
 	p := input.p
@@ -108,11 +117,11 @@ func b315Draw(t *testing.T, w *b313Prepared, points []twoStageCase, zero bool, s
 	scores, contrast, square := w.successors(live)
 	original, scoreReply := b240RoundTrip(t, w.dense.frames.reply, scores)
 	returned, squareReply := b240RoundTrip(t, w.square, []*rlwe.Ciphertext{square})
-	h := client.decodeColumns(t, hidden, b315N, 2, 2, w.dense.first.finalScale)
-	y := release.decodeColumns(t, original, b315N, 0, 4, w.dense.second.finalScale)
-	d := release.decodeColumns(t, []*rlwe.Ciphertext{contrast}, b315N, 1, 4, w.dense.second.finalScale)[0]
-	field := release.decodeColumns(t, returned, b315N, 1, 8, w.square.meta.Scale)[0]
-	raw, recovered := make([]int64, b315N), w.releaseSquare(field)
+	h := client.decodeColumns(t, hidden, width, 2, 2, w.dense.first.finalScale)
+	y := release.decodeColumns(t, original, width, 0, 4, w.dense.second.finalScale)
+	d := release.decodeColumns(t, []*rlwe.Ciphertext{contrast}, width, 1, 4, w.dense.second.finalScale)[0]
+	field := release.decodeColumns(t, returned, width, 1, 8, w.square.meta.Scale)[0]
+	raw, recovered := make([]int64, width), w.releaseSquare(field)
 	var hiddenGate, scoresGate, contrastGate, fieldGate, squareGate b302Gate
 	for i, point := range all {
 		var known complex128
@@ -135,7 +144,7 @@ func b315Draw(t *testing.T, w *b313Prepared, points []twoStageCase, zero bool, s
 		}
 		raw[i] = int64(real(field[i]))
 	}
-	return map[string]any{"zero_mask": zero, "unique_queries": len(points), "physical_slots": len(all),
+	return map[string]any{"zero_mask": zero, "unique_queries": len(points), "physical_slots": p.N(), "checked_slots": len(all),
 		"request": b310PacketReceipt(request), "original_reply": b310PacketReceipt(scoreReply), "square_reply": b310PacketReceipt(squareReply),
 		"hidden": hiddenGate, "scores": scoresGate, "contrast": contrastGate, "field_square": fieldGate, "integer_square": squareGate,
 		"contrast_t_phase": b315CenteredPhase(&client, contrast), "square_t_phase": b315CenteredPhase(&client, returned[0]),
@@ -147,7 +156,7 @@ type b315Protocol struct {
 	envPrefix, schema, specFile, specSHA string
 	keep                                 uint64
 	sizes                                [3]int
-	wider                                bool
+	wider, sparse                        bool
 }
 
 func b315Experiment(t *testing.T, protocol b315Protocol) {
@@ -177,12 +186,13 @@ func b315Experiment(t *testing.T, protocol b315Protocol) {
 	model, modelHash := loadTwoStageModel(t)
 	mixed, fixture := b302Inputs(t, model, b304Held)
 	warm, warmDigest := b303Calibration(t, model)
-	prepared := b315Prepare(t, model, protocol.keep, protocol.sizes)
+	prepared := b315Prepare(t, model, protocol.keep, protocol.sizes, protocol.sparse)
 	p := prepared.dense.input.base.p
 	rt := prepared.dense.input.exact.RingT().SubRings[0]
 	record["model_sha256"], record["fixture_sha256"], record["mixed_sha256"], record["synthetic_sha256"] = fmt.Sprintf("%x", modelHash), fixture, b304Held, warmDigest
 	record["q"], record["p"], record["t"], record["ring"], record["ring_degree"] = p.Q(), p.P(), columnT, p.RingType().String(), p.N()
 	record["ntt_order"], record["t_order"], record["decoding_root"] = p.NthRoot(), rt.NthRoot, ring.ModExp(rt.PrimitiveRoot, (rt.Modulus-1)/rt.NthRoot, rt.Modulus)
+	record["message_degree"] = prepared.dense.input.base.slotCount
 	record["secret"], record["error"], record["evaluation_key_bytes"] = p.Xs(), p.Xe(), 0
 	record["margin_tag"], record["square_tag"] = prepared.dense.second.finalScale.Uint64(), prepared.square.meta.Scale.Uint64()
 	var draws []map[string]any
@@ -198,7 +208,8 @@ func b315Experiment(t *testing.T, protocol b315Protocol) {
 		fresh := b305Synthetic(model, b316Domain)
 		record["fresh_sha256"], record["fresh_domain"] = b305FeatureHash(t, fresh), b316Domain
 		roster = append(roster, b315Cases{"fresh", fresh, false})
-	} else {
+	}
+	if !protocol.wider || protocol.sparse {
 		roster = append([]b315Cases{{"transparent_mixed", mixed, true}}, roster...)
 	}
 	for _, trial := range roster {
@@ -220,5 +231,11 @@ func TestBatch315BGVRingLift(t *testing.T) {
 func TestBatch316BGVSizedKeep(t *testing.T) {
 	b315Experiment(t, b315Protocol{envPrefix: "MOLLU_B316", schema: "mollu/b316-bgv-sized-keep/v1",
 		specFile: "316-bgv-sized-keep-spec.md", specSHA: b316SpecSHA, keep: b316Keep, wider: true,
+		sizes: [3]int{20054048, 2560032, 949280}})
+}
+
+func TestBatch321BGVNativeSparse(t *testing.T) {
+	b315Experiment(t, b315Protocol{envPrefix: "MOLLU_B321", schema: "mollu/b321-bgv-native-sparse/v1",
+		specFile: "321-bgv-native-sparse-spec.md", specSHA: b321SpecSHA, keep: b316Keep, wider: true, sparse: true,
 		sizes: [3]int{20054048, 2560032, 949280}})
 }

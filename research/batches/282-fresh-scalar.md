@@ -71,8 +71,7 @@ Lattigo v6.2.0 and macOS arm64. The recorded arithmetic
 and serialized sizes reproduced using Python 3.12.12.
 
 ```sh
-python3.12 -B -m experiments.replay_b282_fresh_scalar \
-  | diff - benchmarks/batch-282-fresh-scalar-replay.json
+python3.12 -B -m experiments.replay_b282_fresh_scalar --verify
 
 out=$(mktemp -d "${TMPDIR:-/tmp}/mollu-b282.XXXXXXXX")
 python3.12 tools/research_resources.py run --owner mollu-b282 --kind verification \

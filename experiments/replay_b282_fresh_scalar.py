@@ -11,6 +11,7 @@ from experiments.execution_provenance import is_digest, strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "benchmarks/batch-282-fresh-scalar-raw.json"
+SUMMARY = ROOT / "benchmarks/batch-282-fresh-scalar-replay.json"
 SOURCE = "f3581829ae7e1b1ae35c8f8b6e2fbe1c3dbebbea"
 
 
@@ -33,6 +34,18 @@ def peak(observed, expected):
 
 def close(a, b):
     return isclose(a, b, rel_tol=2e-11, abs_tol=8e-13)
+
+
+def same_summary(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(same_summary(value, expected[key])
+                                                         for key, value in actual.items())
+    if isinstance(actual, float):
+        # Only the descriptive errors vary with floating-point evaluation.
+        return isfinite(actual) and isfinite(expected) and close(actual, expected)
+    return actual == expected
 
 
 def scalar_target(cos, inverse, z):
@@ -148,8 +161,14 @@ def replay(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("raw", type=Path, nargs="?", default=RAW)
+    parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(replay(args.raw), indent=2, sort_keys=True, allow_nan=False))
+    result = replay(args.raw)
+    if args.verify:
+        if not same_summary(result, strict_json(SUMMARY.read_bytes())):
+            parser.exit(1, "B282 replay differs from the archived summary\n")
+    else:
+        print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
 
 
 if __name__ == "__main__":

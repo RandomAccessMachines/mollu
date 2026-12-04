@@ -86,11 +86,15 @@ transaction under the same requester with setup removed.
 | Eight sparse early-BGV requests | 512 + 16 | 54,477,312 |
 | One dense early-BGV request | 64 + 10 | 7,833,664 |
 | Eight sparse standard CKKS requests | 512 + 16 | 57,950,720 |
-| Two dense ordinary-real standard CKKS requests | 128 + 20 | 16,863,360 |
+| Two dense ordinary-real standard CKKS requests with unpacked replies | 128 + 20 | 16,863,360 |
 | One dense CI-CKKS or ideal dual-lane standard request | 64 + 10 | 8,431,680 |
 
 The large gain over sparse transactions is an occupancy
-benefit. At equal occupancy the candidate uses 598,016
+benefit. Pairing the ten real score planes into five
+complex replies per ordinary CKKS request would reduce
+that two-request model to 15,378,560 bytes. Its packed
+release needs a separate accuracy check. At equal
+occupancy the BGV candidate uses 598,016
 fewer modeled bytes than the projected CKKS geometry
 with the archived widths, about 7.09%. The dual-lane row
 grants the shared square without charging any Galois key

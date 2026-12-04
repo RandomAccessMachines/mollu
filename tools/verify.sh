@@ -507,6 +507,10 @@ PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b294_fi
 python3 -m experiments.stories_b295_power_collision --verify
 python3 -m experiments.stories_b296_preangle_bypass --verify
 python3 -m experiments.stories_b297_cubic_dual
+python3 -m experiments.stories_b298_postfold_bypass --verify
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b299_first_power_width.py --verify
+python3 -m experiments.stories_b300_offset_capacity --verify
+python3 -m experiments.stories_b301_full_occupancy_bgv --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

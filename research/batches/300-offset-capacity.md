@@ -1,7 +1,7 @@
 # Batch 300 · Public offsets cannot buy enough first-drop states
 
-At the B291 first divisor, every public offset in one
-complete period leaves a collision that defeats the
+At the B291 first divisor, every public offset in the
+unit interval leaves a collision that defeats the
 RMS accuracy gate, even with a fourfold public gain
 before dropping. The proof counts possible stored
 words for an adversarial band of 64 admissible energies.
@@ -16,7 +16,7 @@ cannot serve this larger band.
 
 Take the equally spaced positive targets in the frozen
 contract. Their exact energies are obtained by inverting
-(8/\sqrt{9+7e}), and a rational check confirms they lie
+$8/\sqrt{9+7e}$, and a rational check confirms they lie
 inside the paid chart. The gap of 0.001001 is greater
 than twice 0.0005. A decoder meeting the gate must
 therefore output 64 different states on the roster,
@@ -35,7 +35,7 @@ and the rounded output inside their original Q prefixes.
 
 For any two shifted integers x and y in the band, the
 unrounded numerators differ by
-(2m(x−y)(x+y)), of magnitude at most (4mHD). Adding
+2m(x−y)(x+y), of magnitude at most 4mHD. Adding
 the same nearest rounding offset and dividing by d
 bounds the integer output diameter by
 `floor(4·m·H·D/d)+1`. For m≤4 and d=86,867,969 this is at

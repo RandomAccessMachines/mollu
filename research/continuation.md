@@ -1,10 +1,12 @@
 # Resume Mollu after Batch 266
 
-**Next experiment.** Run the first encrypted inverse-RMS consumer
-on the actual B265 residual and energy ciphertexts. Check the
-admissible level-zero bootstrap input for the energy at
-`7·2^102/q1` before scheduling a large run. Retain ciphertext
-lineage from the original request through normalized residual.
+**Next experiment.** Screen the exact EvalMod polynomial and
+inverse correction for the ratio-eight refresh of the actual B265
+Q0 energy. The preflight verifies `ScaleDown` on both real producers.
+It observes default-ratio rejection and validates the ratio-eight
+entry with the exact `2^51` input tag. An independent ideal-sine
+counterexample exceeds the packed control's `5e-4` gate. Retain
+ciphertext lineage from the original request through normalized residual.
 Give the shared-head control a lane-aware consumer where it
 qualifies. Charge the key bank, any layout conversion, refresh,
 levels and final multiplication. Require the common sampled
@@ -12,6 +14,7 @@ normalized output before comparing speed. This is the first
 downstream check of the eligible 21.58% transport win.
 [B265 timed boundary](batches/265-paired-transport.md) ·
 [B264 output layouts](batches/264-matched-paired-chunk.md) ·
+[B267 admission and polynomial blocker](handoffs/b265-normalization-ingress.md) ·
 [DuetFHE nonlinear continuation](https://arxiv.org/html/2611.29350v2#S3.SS2)
 
 **Small-ring ordinary BGV decision.** B266 recovers both states

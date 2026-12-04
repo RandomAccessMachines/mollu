@@ -1,0 +1,189 @@
+package quantized
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"runtime"
+	"strings"
+	"testing"
+
+	"github.com/tuneinsight/lattigo/v6/circuits/ckks/bootstrapping"
+	"github.com/tuneinsight/lattigo/v6/circuits/ckks/mod1"
+	"github.com/tuneinsight/lattigo/v6/core/rlwe"
+	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
+)
+
+type b267Probe struct {
+	Label       string   `json:"probe"`
+	Ratio       int      `json:"message_ratio"`
+	K           uint64   `json:"expected_integer_multiplier"`
+	Error       string   `json:"error,omitempty"`
+	InputScale  string   `json:"input_scale_hex"`
+	OutputScale string   `json:"output_scale_hex,omitempty"`
+	ScaleError  string   `json:"error_scale_hex,omitempty"`
+	WordCount   int      `json:"compared_ntt_words"`
+	PhaseCount  int      `json:"compared_phase_coefficients"`
+	SignedPeak  int64    `json:"maximum_absolute_centered_phase"`
+	PhaseRadius float64  `json:"maximum_normalized_centered_phase"`
+	InputHash   string   `json:"probe_input_sha256"`
+	OutputHash  string   `json:"probe_output_sha256,omitempty"`
+	Metadata    b254Meta `json:"output_metadata"`
+}
+
+func b267Phase(t *testing.T, p ckks.Parameters, dec *rlwe.Decryptor, ct *rlwe.Ciphertext) []uint64 {
+	t.Helper()
+	pt := dec.DecryptNew(ct)
+	if !pt.IsNTT || pt.IsMontgomery || pt.Level() != 0 {
+		t.Fatal("unexpected admission phase plaintext format")
+	}
+	rq := p.RingQ().AtLevel(0)
+	coeff := rq.NewPoly()
+	rq.INTT(pt.Value, coeff)
+	return coeff.Coeffs[0]
+}
+
+func b267Call(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, dec *rlwe.Decryptor, energy *rlwe.Ciphertext,
+	phase []uint64, label string, logR int, tag rlwe.Scale, k uint64, obs *b267Probe) {
+	t.Helper()
+	ratio := 1 << logR
+	obs.Label, obs.Ratio, obs.K, obs.InputScale = label, ratio, k, tag.Value.Text('x', -1)
+	clone := energy.CopyNew()
+	clone.Scale = tag
+	obs.InputHash = terminalAttentionWireRecord(t, label, clone).SHA
+	s := bootstrapping.Evaluator{
+		Parameters:     bootstrapping.Parameters{ResidualParameters: p, BootstrappingParameters: p},
+		Evaluator:      ev,
+		Mod1Parameters: mod1.Parameters{LogMessageRatio: logR},
+	}
+	out, errScale, err := s.ScaleDown(clone)
+	if k == 0 {
+		if err == nil || !strings.Contains(err.Error(), "initial Q/Scale") || out != nil || errScale != nil ||
+			obs.InputHash != terminalAttentionWireRecord(t, label, clone).SHA {
+			t.Fatal("R256 did not fail on the original input without mutation")
+		}
+		obs.Error = err.Error()
+		return
+	}
+	checkSignedCKKSError(t, err)
+	want := tag.Mul(p.NewScale(k))
+	q := p.Q()[0]
+	errWant := want.Div(p.NewScale(q).Div(p.NewScale(ratio)))
+	if errScale == nil || !errScale.Equal(errWant) {
+		t.Fatal("admission scale error differs from the exact metadata ratio")
+	}
+	obs.Metadata = b263Metadata(t, p, out, 0, want)
+	obs.OutputScale, obs.ScaleError = out.Scale.Value.Text('x', -1), errScale.Value.Text('x', -1)
+	for j, poly := range out.Value {
+		for l, value := range poly.Coeffs[0] {
+			if value != (energy.Value[j].Coeffs[0][l]*k)%q {
+				t.Fatalf("admission NTT coefficient mismatch in component %d coordinate %d", j, l)
+			}
+			obs.WordCount++
+		}
+	}
+	for j, value := range b267Phase(t, p, dec, out) {
+		if value != (k*phase[j])%q {
+			t.Fatalf("trusted phase differs at coefficient %d", j)
+		}
+		centered := int64(value)
+		if value > q/2 {
+			centered = int64(q) - centered
+		}
+		obs.SignedPeak = max(obs.SignedPeak, centered)
+		obs.PhaseCount++
+	}
+	obs.PhaseRadius = float64(obs.SignedPeak) / float64(q)
+	if uint64(ratio)*uint64(obs.SignedPeak) >= q {
+		t.Fatal("actual incoming phase leaves the configured principal window")
+	}
+	obs.OutputHash = terminalAttentionWireRecord(t, label, out).SHA
+}
+
+func TestBatch267ScaleDownAdmission(t *testing.T) {
+	path := os.Getenv("MOLLU_B267_RECEIPT")
+	if path == "" {
+		t.Skip("requires a fresh B267 admission receipt")
+	}
+	const source = "57ff0d9b452b6f2fa077ad48575719e8ca60e0cd"
+	const spec = "d2048bc9ffc80f36704e609c101f6557288b7ed9f5d6e956422614641cba0e32"
+	if runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" || os.Getenv("GOMEMLIMIT") != "2500MiB" ||
+		os.Getenv("MOLLU_B267_SOURCE") != source || complexPanelFileHash(t, os.Getenv("MOLLU_B267_SPEC")) != spec {
+		t.Fatal("B267 source or frozen process policy changed")
+	}
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+	checkSignedCKKSError(t, err)
+	binary, err := os.Executable()
+	checkSignedCKKSError(t, err)
+	q, basis := []uint64{b249Q0, b249Q1}, []uint64{b249P}
+	report := map[string]any{"schema": "mollu/b267/native-scaledown-admission/v1", "status": "incomplete", "q": q, "p": basis,
+		"source_revision": source, "spec_sha256": spec, "binary_sha256": complexPanelFileHash(t, binary),
+		"overlay_sha256":  complexPanelFileHash(t, os.Getenv("MOLLU_B267_OVERLAY_SOURCE")),
+		"producer_sha256": complexPanelFileHash(t, "stories_b265_paired_transport_test.go"),
+		"go_version":      runtime.Version(), "platform": runtime.GOOS + "/" + runtime.GOARCH}
+	t.Cleanup(func() {
+		encoder := json.NewEncoder(file)
+		encoder.SetIndent("", "  ")
+		checkSignedCKKSError(t, encoder.Encode(report))
+		checkSignedCKKSError(t, file.Close())
+	})
+	var f b219Fixture
+	var norm b249ModelReferences
+	if oddGapLoad(t, os.Getenv("MOLLU_B267_FIXTURE"), &f) != b219FixtureSHA || len(f.Rows) != 32 ||
+		oddGapLoad(t, os.Getenv("MOLLU_B267_B170"), &norm) != successorSHA || len(norm.Pairs) != 32 {
+		t.Fatal("B267 fixture binding changed")
+	}
+	report["fixture_sha256"], report["b170_sha256"] = b219FixtureSHA, successorSHA
+	p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{LogN: 13, Q: q, P: basis, LogDefaultScale: 25})
+	checkSignedCKKSError(t, err)
+	if p.N() != 8192 || p.MaxSlots() != 4096 || p.Xs() != rlwe.DefaultXs || p.Xe() != rlwe.DefaultXe {
+		t.Fatal("B267 does not share the ordinary B265 sampler and dimensions")
+	}
+	plan := b247Pack(t, f.Rows)
+	resRef, energyRef := b254References(t, plan, f, norm)
+	kgen := rlwe.NewKeyGenerator(p)
+	sk := kgen.GenSecretKeyNew()
+	bank, objects := b264Issue(t, p, kgen, sk)
+	report["shared_relin_sha256"] = objects[0].Wire.SHA256
+	codec, enc, dec, eval := ckks.NewEncoder(p), rlwe.NewEncryptor(p, sk), rlwe.NewDecryptor(p, sk), ckks.NewEvaluator(p, bank)
+	mono := p.RingQ().NewMonomialXi(p.N() / 4)
+	p.RingQ().NTT(mono, mono)
+	p.RingQ().MForm(mono, mono)
+	for _, label := range []byte{'B', 'C'} {
+		shards := label == 'B'
+		inputs := b264Encrypt(t, enc, b265Encode(t, p, codec, b264Layout(plan, shards), label))
+		for i, x := range inputs {
+			inputs[i], _ = b265Transfer(t, x)
+		}
+		var res, energy *rlwe.Ciphertext
+		stride := 32
+		if shards {
+			res, energy = b264Shards(t, p, eval, inputs)
+		} else {
+			stride = 16
+			res, energy = b265Combined(t, p, eval, mono, inputs)
+		}
+		res, _ = b265Transfer(t, res)
+		energy, _ = b265Transfer(t, energy)
+		original := b264Read(t, p, codec, dec, energy, "original_energy", energyRef, stride, 0, 0, !shards)
+		residual := b264Read(t, p, codec, dec, res, "original_residual", resRef, stride, 0, 1, !shards)
+		if original.Read.Failure != "" || residual.Read.Failure != "" {
+			t.Fatal("the actual B265 producer failed before admission")
+		}
+		probes := make([]b267Probe, 4)
+		report[fmt.Sprintf("arm_%c", label)] = map[string]any{"original_energy_sha256": original.Frame.SHA256,
+			"original_residual_sha256": residual.Frame.SHA256, "model_residual_error": residual.Read.WorstModel,
+			"model_energy_error": original.Read.WorstModel, "probes": &probes}
+		phase := b267Phase(t, p, dec, energy)
+		b267Call(t, p, eval, dec, energy, phase, "raw_r256", 8, energy.Scale, 0, &probes[0])
+		b267Call(t, p, eval, dec, energy, phase, "raw_r8", 3, energy.Scale, 1, &probes[1])
+		b267Call(t, p, eval, dec, energy, phase, "raw_r16", 4, energy.Scale, 1, &probes[2])
+		b267Call(t, p, eval, dec, energy, phase, "strict_tag_r8", 3, p.NewScale(1<<51), 2, &probes[3])
+		if terminalAttentionWireRecord(t, "original_energy", energy).SHA != original.Frame.SHA256 ||
+			terminalAttentionWireRecord(t, "original_residual", res).SHA != residual.Frame.SHA256 {
+			t.Fatal("B267 mutated the actual producer output")
+		}
+		t.Logf("arm %c raw radius %.8g, strict-tag radius %.8g", label, probes[1].PhaseRadius, probes[3].PhaseRadius)
+	}
+	report["status"] = "complete"
+}

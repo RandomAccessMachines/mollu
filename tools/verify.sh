@@ -467,6 +467,10 @@ python3 -m experiments.stories_b266_bgv_row_pair --verify
 python3 -m experiments.stories_b219_small_field_receiver --fixture > .check/b266-prepared.json
 python3 -m experiments.review_b266_row_pair .check/b266-prepared.json benchmarks/batch-170-residual-rms-fixture.json \
   | diff - benchmarks/batch-266-bgv-row-pair-independent.json
+python3 -m experiments.preflight_b267_rms_ingress "$b265_campaign/campaign.json" "$b265_campaign/summary.json" \
+  benchmarks/batch-170-residual-rms-fixture.json | diff - benchmarks/batch-267-rms-ingress-preflight.json
+python3 -m experiments.review_b267_sine_counterexample benchmarks/batch-170-residual-rms-fixture.json \
+  | diff - benchmarks/batch-267-sine-counterexample.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

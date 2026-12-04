@@ -162,6 +162,30 @@ class BoundExecutionTests(unittest.TestCase):
         self.write_bundle()
         self.assert_rejected("balanced campaign arm order")
 
+    def test_n8192_classifier_rejects_changed_roster_or_qualification(self):
+        mode = provenance.N8192_LIVE_SQUARE_CLASSIFIER
+        config = provenance.configuration(mode)
+        quantized = self.attempt.parent / "quantized"
+        quantized.mkdir()
+        binary = quantized / "quantized.test"
+        binary.write_bytes(b"synthetic N8192 executable")
+        receipt = prepared(binary, quantized)
+        receipt.update(source_dirty=False, qualifications=copy.deepcopy(config["qualifications"]))
+        expected = observer.make_expected(receipt, self.manifest["reservation"], mode, self.attempt, self.host)
+        self.assertEqual(provenance.validate_manifest(expected), config)
+
+        changed = copy.deepcopy(expected)
+        changed["configuration"]["arm_order"][0].reverse()
+        changed["configuration_sha256"] = provenance.digest_json(changed["configuration"])
+        with self.assertRaisesRegex(ValueError, "configuration or protocol mismatch"):
+            provenance.validate_manifest(changed)
+
+        changed = copy.deepcopy(expected)
+        del changed["prepared"]["qualifications"]["bgv_sparse"]
+        changed["prepared_sha256"] = provenance.digest_json(changed["prepared"])
+        with self.assertRaisesRegex(ValueError, "prepared native qualification differs"):
+            provenance.validate_manifest(changed)
+
     def test_legacy_stale_2020_window(self):
         observer.atomic_json(self.obs, {"start": "2020-06-05T12:30:00+00:00",
                                         "end": "2020-06-05T12:40:00+00:00", "checks": 1, "exit": 0,

@@ -7209,6 +7209,31 @@
       "outcome": {"class": "C", "scope": "A different anchor moves the exact failure to feature folding and fails the favorable byte bound."},
       "decision": "Close both standard A/B combinations at their declared scope.",
       "next": "Require new producer arithmetic and a justified output contract before reopening the factored energy."
+    },
+    {
+      "id": "FHE-214",
+      "title": "Stock scale-invariant tensor at the shared-F13 F24 boundary",
+      "origin": "B330 tests a physical producer-phase intervention after B328's clean-parent diagnostic and B327's F24 layout forecast.",
+      "prior_art": ["Brakerski–Gentry–Vaikuntanathan BGV", "FV and scale-invariant integer tensoring", "B226 stock Lattigo mul variant", "B327 and B328 prepared controls"],
+      "novelty": "Reproducible native stage failures for the fixed workload and basis. The tensor algorithms are stock implementations.",
+      "hypothesis": "Stock BFV-style multiplication at the producer boundary can avoid the ordinary BGV downstream phase failure at the shared-input compact geometry.",
+      "construction": "Compare ordinary and invariant first tensors using the same realized gains, differences, secret and bank. Issue offsets at the valid arm-specific tags, retain U at F24 and evaluate the actual F40 cross and both fold orders.",
+      "specification": "research/batches/330-native-tensor-spec.md",
+      "manuscript": "research/batches/330-native-tensor.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-168"],
+      "expected_correctness": "All inputs passed. Ordinary tensoring first failed the combined row rotation and addition. Invariant first tensors failed before any key switch. The affected arms had no valid final energy.",
+      "complexity": "The native probe records two multiplication-extension primes and one diagnostic shared bank. It performs no timing or mapped complete-schedule comparison.",
+      "memory": "A shared diagnostic key bank has a recorded binary size. No resident-memory measurement or candidate deployment ranking was made.",
+      "counterexamples": ["benchmarks/batch-330-native-tensor.json"],
+      "implementation": ["experiments/quantized/stories_b330_native_tensor_test.go", "experiments/replay_b330_native_tensor.py"],
+      "benchmarks": ["benchmarks/batch-330-native-tensor.json"],
+      "review": "research/reviews/batch-330-independent.md",
+      "status": {"ordinary": "Sampled row-fold failure in two draws", "invariant": "Sampled first-tensor failure in two draws", "archive": "Independently replayed", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Sampled rejection of the fixed native producer substitution and baseline failure localization."},
+      "decision": "Close the fixed ordinary and invariant arms. Require valid producer phases before comparing second tensor alternatives.",
+      "next": "Test the same occupancy with different query halves resident in the two BGV batching rows so head contraction needs no row exchange."
     }
   ],
   "batches": [
@@ -7540,6 +7565,7 @@
     "326",
     "327",
     "328",
-    "329"
+    "329",
+    "330"
   ]
 }

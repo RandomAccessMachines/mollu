@@ -20,5 +20,9 @@ Native source 52c63a2b3ef5efb5ceddf6117e2cd606eb500f08 was compiled and run on m
 mkdir -p .check
 python3.12 -B -S -m experiments.stories_b219_small_field_receiver --fixture > .check/b330-fixture.json
 MOLLU_B330_SOURCE=$(git rev-parse HEAD) MOLLU_B330_FIXTURE="$PWD/.check/b330-fixture.json" MOLLU_B330_OUT="$PWD/.check/b330-reproduced.json" GOMAXPROCS=2 python3.12 -B tools/research_resources.py run --owner mollu-b330-reproduction --kind verification --cpu 2 --ram-mib 1536 --wait-seconds 90 -- go -C experiments/quantized test -count=1 -run '^TestStoriesB330NativeTensor$' -v
-python3.12 -B -S -m experiments.replay_b330_native_tensor
+python3.12 -B -S -m experiments.replay_b330_native_tensor --receipt .check/b330-reproduced.json
 ```
+
+Run the replay without `--receipt` to check the frozen archive and its
+recorded first failures. The fresh mode checks the new receipt and reports
+which complete schedules, if any, meet every stage gate in both draws.

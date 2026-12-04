@@ -1,14 +1,22 @@
-# Resume Mollu at the dependent energy tensor
+# Resume Mollu at the BGV row fold
 
-**Next experiment.** At N8192 try stock scale-invariant producer
-tensoring on the shared-F13, explicitly changed F24 release
-boundary. Keep the original physical error, F40 chart and
-continuation semantics. Bind the actual Q-multiplication basis
-and modular-scale tags. Compare unchanged ordinary tensoring to
-invariant first tensoring on identical gain and difference data.
-The experiment stops at the first phase failure in each arm.
-An executable encrypted continuation and charged routing are
-prerequisites for a latency comparison. [Decisions](decisions/batches-326-329.md)
+**Next experiment.** At N8192 store different 16-query halves
+in the two BGV batching rows. Use four head panels per row,
+two product vectors, and row-local folds at shifts 1024 and
+2048. This removes the combined row rotation and addition.
+Keep the explicit F24 release, shared F13 differences and the
+original F40 chart. Compare the exact raw phases, complete
+query outputs and actual key needs with the old layout before
+ordering another native run. [Decisions](decisions/batches-326-330.md)
+
+B330 ran three paired choices of tensor modes under two fresh
+native keys. Ordinary BGV passed its first tensors, relins and
+panel fold, then failed at the row rotation and addition.
+Both invariant arms lost the first tensor before any switch.
+Every final energy failed. The first ordinary failure does not
+identify the relative contribution of the rotation and addition.
+[Native probe](batches/330-native-tensor.md) ·
+[Independent review](reviews/batch-330-independent.md)
 
 The B326 cross statistic keeps all clear outputs within their
 gates. Its literal high tensor on the priced basis wraps one

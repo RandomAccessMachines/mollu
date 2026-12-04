@@ -34,13 +34,18 @@ centers and qualifies multiplier 166 on the same basis with the
 same physical packets. All four draws pass with maximum complex
 score error 0.0922203. An exact constant-packet witness excludes
 uniform precision on arbitrary client packets at this scale.
-Compare B302 BGV and B305 CI-CKKS on the fixed dense workload
-in a separate bound campaign.
+B306 completes the new bound comparison against the recentered
+CI control. Dense BGV wins 12/12 pairs, cuts paired-median wall
+time by 20.06%, uses 7.09% fewer tight-frame bytes, and returns
+all scores exactly. This establishes a dense CPU win for preloaded
+plans on the fixed classifier. Test whether it survives one
+encrypted nonlinear consumer after the current degree-four output.
 [B301 phase model](batches/301-full-occupancy-bgv.md) ·
 [B302 native BGV](batches/302-dense-native.md) ·
 [B303 sampled CI-CKKS qualification](batches/303-ci-scale.md) ·
 [B304 terminal refusal](batches/304-dense-fresh-client.md) ·
-[B305 recentered control](batches/305-ci-recenter.md)
+[B305 recentered control](batches/305-ci-recenter.md) ·
+[B306 measured dense comparison](batches/306-recentered-dense-client.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

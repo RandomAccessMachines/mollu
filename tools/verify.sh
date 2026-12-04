@@ -516,6 +516,7 @@ python3 -m experiments.replay_b303_ci_scale --verify
 python3 -m experiments.replay_b304_dense_fresh_client benchmarks/batch-304-dense-fresh-client/123e2e5a-a299-4584-a006-334fdda8f2e9 --verify-summary
 python3 -m experiments.replay_b305_ci_recenter --verify
 lake env lean experiments/ReferenceCIDenseHeadroom.lean
+python3 -m experiments.replay_b304_dense_fresh_client benchmarks/batch-306-recentered-dense-client/31ac7aef-22a7-40a1-aef9-8de370a6f63d --require-eligible --verify-summary
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

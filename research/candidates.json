@@ -6919,17 +6919,17 @@
       "theorems": [],
       "assumptions": ["ALG-154", "ALG-155"],
       "expected_correctness": "All fixed archived and synthetic values recover exactly in the transparent replay and in two fresh-key BGV draws. Both prime drops retain their centered representatives in the sampled native runs. Recentered CI scale 166 passes all four draws across two B305 fixtures with the same score contract.",
-      "complexity": "One full-width evaluator circuit in place of eight sparse requests. B304 had a reserved and bound window and stopped with zero pairs at the CI warmup precision gate.",
-      "memory": "Observed tight serialized frame totals of 7833664 bytes for BGV and 8431680 bytes for CI-CKKS at 4096 rows. Both have empty evaluation-key banks. Peak memory is open.",
+      "complexity": "One full-width evaluator circuit in place of eight sparse requests. B306 measures a 0.799402 paired median wall ratio against recentered CI on preloaded plans. All twelve key blocks favor BGV.",
+      "memory": "Observed tight serialized frame totals of 7833664 bytes for BGV and 8431680 bytes for CI-CKKS at 4096 rows. Both have empty evaluation-key banks. B306 reports per-arm cumulative allocation medians of 45.23 MB and 58.99 MB. Peak live memory is open.",
       "weaknesses": ["The original centers at CI scale 96 fail on B304's warmup and one B305 synthetic draw. CI scale 166 passes the four B305 draws with recentered output, with an exact ideal obstruction for an arbitrary constant packet. Independent clients, batching delay, cold setup and matched security remain open."],
       "counterexamples": ["benchmarks/batch-302-dense-native-raw.json", "benchmarks/batch-304-dense-fresh-client/123e2e5a-a299-4584-a006-334fdda8f2e9/campaign.json", "experiments/ReferenceCIDenseHeadroom.lean"],
       "implementation": ["experiments/stories_b301_full_occupancy_bgv.py", "experiments/quantized/two_stage_b302_dense_native_test.go", "experiments/quantized/two_stage_b303_ci_scale_test.go", "experiments/quantized/two_stage_b304_dense_fresh_client_test.go", "experiments/quantized/two_stage_b305_ci_recenter_test.go"],
-      "benchmarks": ["benchmarks/batch-301-full-occupancy-bgv.json", "benchmarks/batch-302-dense-native-raw.json", "benchmarks/batch-303-ci-scale-raw.json", "benchmarks/batch-304-dense-fresh-client/123e2e5a-a299-4584-a006-334fdda8f2e9/campaign.json", "benchmarks/batch-305-ci-recenter-raw.json"],
-      "review": "research/reviews/batch-305-independent.md",
-      "status": {"zero_mask_phase": "Exact modeled pass", "native_correctness": "Sampled BGV exact; recentered CI qualifies four draws", "cost": "Physical frame sizes observed, zero eligible dense pairs", "security": "Open"},
-      "outcome": {"class": "D", "scope": "Achieve narrower frames on exact BGV, qualify a stronger equal-occupancy CI control, and delimit the CI headroom failure for arbitrary packets."},
-      "decision": "Close B304 as a precision refusal and advance the sampled m166 recentered CI control under the fixed workload.",
-      "next": "Compare the complete dense first requests at equal occupancy in a separate observer-bound campaign."
+      "benchmarks": ["benchmarks/batch-301-full-occupancy-bgv.json", "benchmarks/batch-302-dense-native-raw.json", "benchmarks/batch-303-ci-scale-raw.json", "benchmarks/batch-304-dense-fresh-client/123e2e5a-a299-4584-a006-334fdda8f2e9/campaign.json", "benchmarks/batch-305-ci-recenter-raw.json", "benchmarks/batch-306-recentered-dense-client/31ac7aef-22a7-40a1-aef9-8de370a6f63d/campaign.json"],
+      "review": "research/reviews/batch-306-independent.md",
+      "status": {"zero_mask_phase": "Exact modeled pass", "native_correctness": "Sampled BGV exact; recentered CI passes the frozen gates", "cost": "Eligible lower paired CPU latency and narrower tight frames on fixed preloaded workload", "security": "Open"},
+      "outcome": {"class": "D", "scope": "A measured complete dense classifier advantage against the qualified CI control, with exact BGV release and a scoped CI headroom limit."},
+      "decision": "Retain B306 as an application-specific CPU and frame win. Keep both exact BGV and recentered CI baselines and the B304 precision refusal.",
+      "next": "Determine the minimum additional representation and modulus cost for one encrypted quadratic consumer after the classifier, then compare both complete graphs."
     }
   ],
   "batches": [
@@ -7237,6 +7237,7 @@
     "302",
     "303",
     "304",
-    "305"
+    "305",
+    "306"
   ]
 }

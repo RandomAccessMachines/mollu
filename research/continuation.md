@@ -1,12 +1,23 @@
-# Resume Mollu after qualifying the recentered dense CI-CKKS control
+# Resume Mollu after the dense BGV classifier win
 
-**Next experiment.** Compare dense BGV with B305's recentered
-CI-CKKS at multiplier 166 in a new observer-bound campaign.
-Both send the same 64 input and ten output ciphertext columns
-as in B304. Keep the original trained scores, exact BGV values,
-0.25 CI complex gate and 4,096 queries. Restrict the measured
-contract to the prepared workload packets. Carry the sampled
-headroom and matched-security limitations into the comparison.
+**Next experiment.** Add one encrypted quadratic on a public
+score contrast to the fixed dense classifier. Use the margin
+between two fixed output columns on the existing packets. Keep
+all ten original scores and a separately checked next score, with
+one encryption and no decryption inside the graph. Both B306
+plans reach degree four at Q0. Use an exact or directed oracle
+first to decide which reductions can be delayed and which
+modulus, precision or representation cost the extra square
+requires. Compare the cheapest admissible BGV and recentered
+CI plans through the successor, including any new key or frame.
+
+B306 processes 4,096 queries on each preloaded plan. Exact
+dense BGV wins all twelve fresh-client pairs against recentered
+CI at multiplier 166. The paired-median wall ratio is 0.799402,
+and the physical tight-frame total is 7,833,664 B versus
+8,431,680 B. The profiles use separate native modulus chains.
+Their measured comparison and the sampled CI precision remain
+specific to the fixed input packets.
 
 B304 stopped with zero pairs at the first scale-96 CI warmup.
 B305's disjoint public calibration raised the selected scale to
@@ -20,7 +31,8 @@ error. The Lean example is conditional on the ideal mean law.
 [B303 scale gate and native CI control](batches/303-ci-scale.md) ·
 [B304 terminal refusal](batches/304-dense-fresh-client.md) ·
 [B305 recentered control](batches/305-ci-recenter.md) ·
-[Ideal capacity check](../experiments/ReferenceCIDenseHeadroom.lean)
+[Ideal capacity check](../experiments/ReferenceCIDenseHeadroom.lean) ·
+[B306 measured dense comparison](batches/306-recentered-dense-client.md)
 
 B301 verifies the dense zero-mask phase through both early drops.
 The physical 7.09% tight-frame saving against equal occupancy is

@@ -51,7 +51,7 @@ is below 0.000177025. The passes reported here establish
 scale feasibility for the simulated polynomial schedule.
 Plaintext coefficient quantization, backend scale rounding,
 encryption noise, and complex CKKS accuracy are untested.
-[B277 real scalar truncation bound](277-compact-scalar.md#shorter-cosine-witness)
+[B277 real scalar truncation bound](277-compact-scalar.md#a-shorter-scalar-shape-survived-an-exact-screen)
 
 ## Public CtS obstruction
 
@@ -82,7 +82,7 @@ It generated no encrypted operands or keys.
 ## Reproduction and decision
 
 Freeze `4ede03adc6c4b10397efb52ce4d7b2f30c4ea415`.
-Independent source revision for the scale replay `4ef49d6`.
+Scale replay source revision `4ef49d6`.
 The archived exact replay was checked on macOS arm64 with
 Python 3.12.12 and 3.9.6. The public Go probe used pinned
 Lattigo v6.2.0. There is no performance measurement.
@@ -92,10 +92,20 @@ python3.12 -B experiments/stories_b278_short_scale.py \
   --check benchmarks/batch-278-short-scale.json
 ```
 
-Before issuing a full bank, test an independently priced
-normalization boundary that lets the CtS diagonal use meaningful
-integer words while preserving both the scaled coefficient
-coordinate and a qualifying F for the scalar schedule. A retag
-requires a proof that it preserves the encoded value entering
-the stock evaluator. If it needs an additional rescale, charge
-its limb and actual key implications.
+The next seed is a different energy-specific modulus geometry.
+Use q₀ = 16580609, the current q₁/P₀, the first twelve of the
+current appended primes, and a CtS-only q₁₄ = 549755486209.
+The exact product has log₂(QP) about 408.1467813. This leaves
+the scalar rescale primes unchanged and enables a larger
+stock CtS gain at F = 2²⁰. The ideal largest public diagonal
+times the CtS encoding scale is approximately 6.036e7.
+With the original B271 source q₂, an energy scale-up by 23034
+gives a residual scale near 4.71736e7. A strict chart scale
+of 2²⁰ and doubling in ModUp give an ideal principal amplitude
+about 0.10937199, compared with 0.109375 for the original
+chart. These are unvalidated normalization and sizing
+checks. First verify the prepared producer's residual and
+energy arithmetic with the reduced energy q₀, then inspect
+the actual public CtS words. Preserve the original residual
+and output contract. Charge any new basis transfer or extra
+rescale before a native full-bank experiment.

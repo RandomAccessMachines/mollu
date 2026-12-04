@@ -1,0 +1,7 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b274-sparse-phase", "pid": 54396, "ram_mib": 2700, "reservation_id": "9ac46b22-9046-4ff1-a378-39a49d41a3ec", "scratch_mib": 180, "started_wall_ns": 1796349828017280000, "vram_mib": 0}
+=== RUN   TestBatch274SparseRaisedPhase
+    stories_b274_sparse_raised_phase_test.go:334: B274 B trace/on 3.92189059e-12 trace/off 2.97084579e-12 CtS/trace 3.5339938e-08 CtS/ideal 3.53436932e-08 outside=12 failure=
+    stories_b274_sparse_raised_phase_test.go:334: B274 C trace/on 2.399414e-12 trace/off 4.67831329e-12 CtS/trace 3.79227637e-08 CtS/ideal 3.79212076e-08 outside=16 failure=
+--- PASS: TestBatch274SparseRaisedPhase (0.42s)
+PASS
+ok  	mollu/experiments/quantized	0.907s

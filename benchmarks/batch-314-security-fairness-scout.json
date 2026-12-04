@@ -1,0 +1,752 @@
+{
+  "b313_active_configuration_sha256": "91b3f4a6197c4ab6957144f850158d15990fbd38c58886442f4877040fa56120",
+  "b313_bundle": "benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8",
+  "b313_sha256": {
+    "campaign.json": "696c275203609f39712272bc3be5a3a1ae287a57d6936ff0e38ab0a82ac7aac0",
+    "expected.json": "b01800b95e23071b835cca87fc98333a58d4693002ea354a9b0945d698b58470",
+    "observer.json": "cddafe9c5fedf9243ee83c3d72e323d0c1a21be20fec5271e32bb1d896d76850",
+    "process.log": "40c78b7c8bcce5f2aef65d25867b37918ee04f9ef9f8bd0e4bc9d9ef209943b4",
+    "summary.json": "32bcfe6bf49e0bd85e8058e54d77ed118ba85f4b53b37b90881b3d562a710a5d"
+  },
+  "b313_source_revision": "f6db6d68a1747d3ba73bf4fe690b1725c89bb4d6",
+  "b313_temporal_eligibility": "eligible",
+  "bgv_qualification_sha256": "54f18d1d1deb927eb7d37bfd38fb876ac7e045ba673ab4a79b20e7b18019d50f",
+  "coefficient_projection_fixture": {
+    "a": [
+      13,
+      -3,
+      7,
+      -10,
+      4,
+      6,
+      -1,
+      17
+    ],
+    "ci_doubled_nonconstant_mask": [
+      13,
+      -6,
+      14,
+      -20,
+      8,
+      12,
+      -2,
+      34
+    ],
+    "ci_product_constant": 9,
+    "s": [
+      1,
+      0,
+      -1,
+      1,
+      1,
+      -1,
+      0,
+      1
+    ],
+    "standard_product_constant": -5,
+    "standard_signed_mask": [
+      13,
+      -17,
+      1,
+      -6,
+      -4,
+      10,
+      -7,
+      3
+    ]
+  },
+  "executed_only_exact_screen": true,
+  "profiles": {
+    "A": {
+      "constant_coefficient_lwe_rows_per_fresh_secret_if_message_known": 64,
+      "degree_one_ciphertexts_per_fresh_secret": 64,
+      "error": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "evaluation_key_bytes": 0,
+      "expanded_dependent_rows_per_fresh_secret": 262144,
+      "first_roster_dimension_meeting_geometry_and_table_screen": 8192,
+      "independent_ring_masks_per_fresh_secret": 64,
+      "larger_candidates": [
+        {
+          "advisory_generated_prime_4n": {
+            "candidate_delta": [
+              1196032,
+              0,
+              -409600,
+              0
+            ],
+            "changed_indices": [
+              0,
+              2
+            ],
+            "minimum_assignments": [
+              [
+                1125899908022273,
+                33128449
+              ]
+            ],
+            "minimum_total_prime_displacement": 1605632,
+            "nth_root_order": 32768,
+            "original_root_capacity": [
+              16384,
+              32768,
+              16384,
+              262144
+            ],
+            "primitive_root_witnesses": [
+              1078670787672037,
+              88900266776713,
+              18933581,
+              29286878
+            ],
+            "q": [
+              1125899908022273,
+              194723964682241,
+              33128449,
+              33292289
+            ],
+            "unchanged_literal": false
+          },
+          "candidate_delta": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "changed_indices": [],
+          "exact_geometry_admits_same_codec_family": true,
+          "floor_log2_qp": 147,
+          "frames_bytes_projected": {
+            "original_scores": 2560032,
+            "request": 19398688,
+            "square": 903200,
+            "total": 22861920
+          },
+          "minimum_assignments": [
+            []
+          ],
+          "minimum_total_prime_displacement": 0,
+          "n": 8192,
+          "nth_root_order": 16384,
+          "ordinary_category_128_ceiling_log2": 214,
+          "original_root_capacity": [
+            16384,
+            32768,
+            16384,
+            262144
+          ],
+          "packing": {
+            "ambient_coefficient_degree": 8192,
+            "dense_mask_coefficient_count": 8192,
+            "independent_queries": 4096,
+            "root_fiber_size_in_splitting_extension": 2,
+            "root_fibers": 4096,
+            "sparse_subring_embedding_gap": 2,
+            "unused_slots_if_padded": 4096
+          },
+          "plaintext_splitting": {
+            "ambient_factor_count": 8192,
+            "ambient_factor_degree": 1,
+            "native_full_scalar_codec_supported": true,
+            "stock_bgv_message_ring_degree": 8192,
+            "t": 147457
+          },
+          "primitive_root_witnesses": [
+            971709613313032,
+            37193034220597,
+            19693880,
+            29548133
+          ],
+          "q": [
+            1125899906826241,
+            194723964682241,
+            33538049,
+            33292289
+          ],
+          "qp": 244793925947725789080552505319946367591383041,
+          "scales": [
+            "1",
+            "17931",
+            "118303",
+            "13568"
+          ],
+          "score_frame_q": [
+            1125899906826241
+          ],
+          "square_frame_q": [
+            1125899906826241,
+            194723964682241
+          ],
+          "tensor_work_modeled": {
+            "first": {
+              "active_ciphertext_squares": 24,
+              "coefficient_products": 2359296,
+              "pointwise_limb_products": 288,
+              "preparation_coefficient_scalar_products": 1572864,
+              "q_limbs": 4
+            },
+            "second": {
+              "active_ciphertext_squares": 10,
+              "coefficient_products": 1474560,
+              "pointwise_limb_products": 180,
+              "preparation_coefficient_scalar_products": 737280,
+              "q_limbs": 3
+            },
+            "successor": {
+              "active_ciphertext_squares": 1,
+              "coefficient_products": 245760,
+              "pointwise_limb_products": 30,
+              "preparation_coefficient_scalar_products": 81920,
+              "q_limbs": 2
+            }
+          },
+          "unchanged_literal": true,
+          "within_table_ceiling": true
+        },
+        {
+          "advisory_generated_prime_4n": {
+            "candidate_delta": [
+              1196032,
+              229376,
+              -638976,
+              0
+            ],
+            "changed_indices": [
+              0,
+              1,
+              2
+            ],
+            "minimum_assignments": [
+              [
+                1125899908022273,
+                194723964911617,
+                32899073
+              ]
+            ],
+            "minimum_total_prime_displacement": 2064384,
+            "nth_root_order": 65536,
+            "original_root_capacity": [
+              16384,
+              32768,
+              16384,
+              262144
+            ],
+            "primitive_root_witnesses": [
+              453883536709434,
+              98504144346076,
+              9411150,
+              12862893
+            ],
+            "q": [
+              1125899908022273,
+              194723964911617,
+              32899073,
+              33292289
+            ],
+            "unchanged_literal": false
+          },
+          "candidate_delta": [
+            1196032,
+            0,
+            -409600,
+            0
+          ],
+          "changed_indices": [
+            0,
+            2
+          ],
+          "exact_geometry_admits_same_codec_family": false,
+          "floor_log2_qp": 147,
+          "frames_bytes_projected": {
+            "original_scores": 5222432,
+            "request": 39059488,
+            "square": 1824800,
+            "total": 46106720
+          },
+          "minimum_assignments": [
+            [
+              1125899908022273,
+              33128449
+            ]
+          ],
+          "minimum_total_prime_displacement": 1605632,
+          "n": 16384,
+          "nth_root_order": 32768,
+          "ordinary_category_128_ceiling_log2": 430,
+          "original_root_capacity": [
+            16384,
+            32768,
+            16384,
+            262144
+          ],
+          "packing": {
+            "ambient_coefficient_degree": 16384,
+            "dense_mask_coefficient_count": 16384,
+            "independent_queries": 4096,
+            "root_fiber_size_in_splitting_extension": 4,
+            "root_fibers": 4096,
+            "sparse_subring_embedding_gap": 4,
+            "unused_slots_if_padded": 12288
+          },
+          "plaintext_splitting": {
+            "ambient_factor_count": 8192,
+            "ambient_factor_degree": 2,
+            "native_full_scalar_codec_supported": false,
+            "nearest_full_split_t_diagnostic_only": {
+              "delta": 16384,
+              "root_witness": 243,
+              "t": 163841
+            },
+            "stock_bgv_message_ring_degree": 8192,
+            "t": 147457
+          },
+          "primitive_root_witnesses": [
+            1078670787672037,
+            88900266776713,
+            18933581,
+            29286878
+          ],
+          "q": [
+            1125899908022273,
+            194723964682241,
+            33128449,
+            33292289
+          ],
+          "qp": 241804259391588392688155335875109828749033473,
+          "scales": [
+            "1",
+            "17931",
+            "19270",
+            "36174"
+          ],
+          "score_frame_q": [
+            1125899908022273
+          ],
+          "square_frame_q": [
+            1125899908022273,
+            194723964682241
+          ],
+          "tensor_work_modeled": {
+            "first": {
+              "active_ciphertext_squares": 24,
+              "coefficient_products": 4718592,
+              "pointwise_limb_products": 288,
+              "preparation_coefficient_scalar_products": 3145728,
+              "q_limbs": 4
+            },
+            "second": {
+              "active_ciphertext_squares": 10,
+              "coefficient_products": 2949120,
+              "pointwise_limb_products": 180,
+              "preparation_coefficient_scalar_products": 1474560,
+              "q_limbs": 3
+            },
+            "successor": {
+              "active_ciphertext_squares": 1,
+              "coefficient_products": 491520,
+              "pointwise_limb_products": 30,
+              "preparation_coefficient_scalar_products": 163840,
+              "q_limbs": 2
+            }
+          },
+          "unchanged_literal": false,
+          "within_table_ceiling": true
+        }
+      ],
+      "profile": "bgv-retained-live-square",
+      "public_key_count": 0,
+      "realized_frames_bytes": {
+        "original_scores": 1280032,
+        "request": 9699360,
+        "square": 451616,
+        "total": 11431008
+      },
+      "realized_geometry_tensor_work_modeled": {
+        "first": {
+          "active_ciphertext_squares": 24,
+          "coefficient_products": 1179648,
+          "pointwise_limb_products": 288,
+          "preparation_coefficient_scalar_products": 786432,
+          "q_limbs": 4
+        },
+        "second": {
+          "active_ciphertext_squares": 10,
+          "coefficient_products": 737280,
+          "pointwise_limb_products": 180,
+          "preparation_coefficient_scalar_products": 368640,
+          "q_limbs": 3
+        },
+        "successor": {
+          "active_ciphertext_squares": 1,
+          "coefficient_products": 122880,
+          "pointwise_limb_products": 30,
+          "preparation_coefficient_scalar_products": 40960,
+          "q_limbs": 2
+        }
+      },
+      "realized_n": 4096,
+      "realized_ordinary_table_screen": {
+        "floor_log2_qp": 147,
+        "ordinary_category_128_ceiling_log2": 106,
+        "qp": 244793925947725789080552505319946367591383041,
+        "within_table_ceiling": false
+      },
+      "realized_p": [],
+      "realized_q": [
+        1125899906826241,
+        194723964682241,
+        33538049,
+        33292289
+      ],
+      "realized_scales_hex": [
+        "0x1p+00",
+        "0x1.182cp+14",
+        "0x1.ce1fp+16",
+        "0x1.a8p+13"
+      ],
+      "realized_score_frame_q": [
+        1125899906826241
+      ],
+      "realized_square_frame_q": [
+        1125899906826241,
+        194723964682241
+      ],
+      "realized_t": 147457,
+      "ring": "Standard",
+      "secret": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "separate_warmup_fresh_secrets": 12,
+      "timed_fresh_secrets": 12
+    },
+    "B": {
+      "constant_coefficient_lwe_rows_per_fresh_secret_if_message_known": 64,
+      "degree_one_ciphertexts_per_fresh_secret": 64,
+      "error": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "evaluation_key_bytes": 0,
+      "expanded_dependent_rows_per_fresh_secret": 262144,
+      "first_roster_dimension_meeting_geometry_and_table_screen": 16384,
+      "independent_ring_masks_per_fresh_secret": 64,
+      "larger_candidates": [
+        {
+          "candidate_delta": [
+            -245760,
+            0,
+            -147456,
+            737280,
+            245760
+          ],
+          "changed_indices": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "exact_geometry_admits_same_codec_family": true,
+          "floor_log2_qp": 224,
+          "frames_bytes_projected": {
+            "original_scores": 3993632,
+            "request": 29884448,
+            "square": 1271840,
+            "total": 35149920
+          },
+          "minimum_assignments": [
+            [
+              288230376150630401,
+              709314416096772097,
+              17592186175489,
+              17592186273793
+            ],
+            [
+              288230376150630401,
+              709314416096772097,
+              17592186273793,
+              17592186175489
+            ],
+            [
+              288230376150630401,
+              709314416097067009,
+              17592186175489,
+              17592186273793
+            ],
+            [
+              288230376150630401,
+              709314416097067009,
+              17592186273793,
+              17592186175489
+            ]
+          ],
+          "minimum_total_prime_displacement": 1376256,
+          "n": 8192,
+          "nth_root_order": 32768,
+          "ordinary_category_128_ceiling_log2": 214,
+          "original_root_capacity": [
+            16384,
+            32768,
+            16384,
+            16384,
+            16384
+          ],
+          "packing": {
+            "ambient_coefficient_degree": 8192,
+            "dense_mask_coefficient_count": 8192,
+            "independent_queries": 4096,
+            "root_fiber_size_in_splitting_extension": 2,
+            "root_fibers": 4096,
+            "sparse_subring_embedding_gap": 2,
+            "unused_slots_if_padded": 4096
+          },
+          "primitive_root_witnesses": [
+            66699357285972707,
+            459996,
+            548874092414633651,
+            14007499357814,
+            11495300394098
+          ],
+          "q": [
+            288230376150630401,
+            557057,
+            709314416096772097,
+            17592186175489,
+            17592186273793
+          ],
+          "qp": 35246646132270693702756883368448448386422507569773870327492419551233,
+          "scales": [
+            "140737488355328",
+            "340282362484142077700950933262610819243/302231454903657293676544",
+            "340282355512025291522122565378887038611/4722366482869645213696",
+            "170141172051556251048214709189986775849/32768"
+          ],
+          "score_frame_q": [
+            288230376150630401,
+            557057
+          ],
+          "square_frame_q": [
+            288230376150630401,
+            557057,
+            709314416096772097
+          ],
+          "tensor_work_modeled": {
+            "first": {
+              "active_ciphertext_squares": 24,
+              "coefficient_products": 2949120,
+              "pointwise_limb_products": 360,
+              "preparation_coefficient_scalar_products": 1966080,
+              "q_limbs": 5
+            },
+            "second": {
+              "active_ciphertext_squares": 10,
+              "coefficient_products": 1966080,
+              "pointwise_limb_products": 240,
+              "preparation_coefficient_scalar_products": 983040,
+              "q_limbs": 4
+            },
+            "successor": {
+              "active_ciphertext_squares": 1,
+              "coefficient_products": 368640,
+              "pointwise_limb_products": 45,
+              "preparation_coefficient_scalar_products": 122880,
+              "q_limbs": 3
+            }
+          },
+          "unchanged_literal": false,
+          "within_table_ceiling": false
+        },
+        {
+          "candidate_delta": [
+            -3293184,
+            229376,
+            -147456,
+            737280,
+            344064
+          ],
+          "changed_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "exact_geometry_admits_same_codec_family": true,
+          "floor_log2_qp": 224,
+          "frames_bytes_projected": {
+            "original_scores": 7987232,
+            "request": 59768864,
+            "square": 2543648,
+            "total": 70299744
+          },
+          "minimum_assignments": [
+            [
+              288230376147582977,
+              786433,
+              709314416096772097,
+              17592186175489,
+              17592186372097
+            ],
+            [
+              288230376147582977,
+              786433,
+              709314416096772097,
+              17592186372097,
+              17592186175489
+            ]
+          ],
+          "minimum_total_prime_displacement": 4751360,
+          "n": 16384,
+          "nth_root_order": 65536,
+          "ordinary_category_128_ceiling_log2": 430,
+          "original_root_capacity": [
+            16384,
+            32768,
+            16384,
+            16384,
+            16384
+          ],
+          "packing": {
+            "ambient_coefficient_degree": 16384,
+            "dense_mask_coefficient_count": 16384,
+            "independent_queries": 4096,
+            "root_fiber_size_in_splitting_extension": 4,
+            "root_fibers": 4096,
+            "sparse_subring_embedding_gap": 4,
+            "unused_slots_if_padded": 12288
+          },
+          "primitive_root_witnesses": [
+            27615588097727800,
+            346395,
+            429122870695182260,
+            8520782327653,
+            12106822443054
+          ],
+          "q": [
+            288230376147582977,
+            786433,
+            709314416096772097,
+            17592186175489,
+            17592186372097
+          ],
+          "qp": 49759945234221364071539966118617509424676209569757239489670742999041,
+          "scales": [
+            "140737488355328",
+            "340282360582666237568994215619130823155/302231454903657293676544",
+            "85070587927268424950752145749567890453/1180591620717411303424",
+            "170141168248604808084281224479514870311/32768"
+          ],
+          "score_frame_q": [
+            288230376147582977,
+            786433
+          ],
+          "square_frame_q": [
+            288230376147582977,
+            786433,
+            709314416096772097
+          ],
+          "tensor_work_modeled": {
+            "first": {
+              "active_ciphertext_squares": 24,
+              "coefficient_products": 5898240,
+              "pointwise_limb_products": 360,
+              "preparation_coefficient_scalar_products": 3932160,
+              "q_limbs": 5
+            },
+            "second": {
+              "active_ciphertext_squares": 10,
+              "coefficient_products": 3932160,
+              "pointwise_limb_products": 240,
+              "preparation_coefficient_scalar_products": 1966080,
+              "q_limbs": 4
+            },
+            "successor": {
+              "active_ciphertext_squares": 1,
+              "coefficient_products": 737280,
+              "pointwise_limb_products": 45,
+              "preparation_coefficient_scalar_products": 245760,
+              "q_limbs": 3
+            }
+          },
+          "unchanged_literal": false,
+          "within_table_ceiling": true
+        }
+      ],
+      "profile": "ci-h47-retained-live-square",
+      "public_key_count": 0,
+      "realized_frames_bytes": {
+        "original_scores": 1996832,
+        "request": 14811168,
+        "square": 635936,
+        "total": 17443936
+      },
+      "realized_geometry_tensor_work_modeled": {
+        "first": {
+          "active_ciphertext_squares": 24,
+          "coefficient_products": 1474560,
+          "pointwise_limb_products": 360,
+          "preparation_coefficient_scalar_products": 983040,
+          "q_limbs": 5
+        },
+        "second": {
+          "active_ciphertext_squares": 10,
+          "coefficient_products": 983040,
+          "pointwise_limb_products": 240,
+          "preparation_coefficient_scalar_products": 491520,
+          "q_limbs": 4
+        },
+        "successor": {
+          "active_ciphertext_squares": 1,
+          "coefficient_products": 184320,
+          "pointwise_limb_products": 45,
+          "preparation_coefficient_scalar_products": 61440,
+          "q_limbs": 3
+        }
+      },
+      "realized_n": 4096,
+      "realized_ordinary_table_screen": {
+        "floor_log2_qp": 224,
+        "ordinary_category_128_ceiling_log2": 106,
+        "qp": 35246644162748278770040918602106747914440572623365299668676154720257,
+        "within_table_ceiling": false
+      },
+      "realized_p": [],
+      "realized_q": [
+        288230376150876161,
+        557057,
+        709314416096919553,
+        17592185438209,
+        17592186028033
+      ],
+      "realized_scales_hex": [
+        "0x1p+47",
+        "0x1.00000003fff0000fff80013ffd000dp+50",
+        "0x1.0000009bffd05a5fd9344663e03b537ap+56",
+        "0x1.00000137ffa113cf7856ba76b42285aep+112"
+      ],
+      "realized_score_frame_q": [
+        288230376150876161,
+        557057
+      ],
+      "realized_square_frame_q": [
+        288230376150876161,
+        557057,
+        709314416096919553
+      ],
+      "realized_t": null,
+      "ring": "ConjugateInvariant",
+      "secret": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "separate_warmup_fresh_secrets": 12,
+      "timed_fresh_secrets": 12
+    }
+  },
+  "schema": "mollu/b314-security-fairness-scout/v1",
+  "spec_sha256": "80b155aca517b781efaeb26c805c2b7eedb5f197385dcc6e738afe2f9e76253c"
+}

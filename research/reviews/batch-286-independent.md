@@ -75,6 +75,15 @@ T3 and T6. The added upper summaries are approximately
 coefficient rounding plus rescale. The extended receipt
 replayed, and its earlier fields match the authored receipt.
 
+Revision `f255996534c2064945c7993629abac3969820e09` also uses
+the point of minimum modulus in each component interval to
+certify a lower squared norm. The coefficient-only lower
+witness exceeds `0.00583` in complex norm against the
+absolute gate of `0.0001`, so the rejection is directed.
+The `2e-15` relative replay tolerance applies only to
+binary64 summaries. The intervals, gate and discrete
+receipt fields retain their exact comparisons.
+
 ```sh
 python3.12 -B -m experiments.stories_b286_cosine_rounding \
   benchmarks/batch-285-scalar-trace-raw.json \

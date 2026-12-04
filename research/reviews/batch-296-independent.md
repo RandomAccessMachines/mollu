@@ -1,0 +1,15 @@
+# Independent review · B296 pre-angle linear bypass
+
+The four collision pairs require alternating signs of the public slope in increasing stored T2 order. A degree-at-most-two real polynomial cannot satisfy these necessary conditions. I reviewed `1d317c3f0a119baf67210863075a1091f00ebef6` against the preflight frozen at `25326aa64f3cb9ce927cac0bb5ef2f1a2caf1204`. The conclusion preserves the declared branch and chart conditions. [Frozen preflight](../batches/296-preangle-bypass-spec.md) · [Exact receipt](../../benchmarks/batch-296-preangle-bypass.json)
+
+I independently enumerated the first exact collision at each carry using quotient and remainder arithmetic. The four carries in signed stored-word order are `0, 1, −1, 2`. Their first energy-index pairs are `(0,1), (0,1), (1,2), (6,7)` and the signed words are `−3237679, −3232053, −3203302, −3186419`. Each pair's ideal and encoded shifted arguments fold into the same open branch interval. For the entire energy roster \(9+7e\) is at most \(519/256<21/10\), and its square root is less than \(3/2\). The decrease of \(8/\sqrt{9+7e}\) across any two distinct roster energies therefore exceeds \((80/9)/8192=5/4608>0.001\). This gives an independent strict separation test without relying on the archived target enclosures. [Collision and branch calculation](../../experiments/stories_b296_preangle_bypass.py)
+
+For the principal cosine parameter \(u\in(0,1)\), \(T_8'(\cos(\pi u))=8\sin(8\pi u)/\sin(\pi u)\). It has sign \((-1)^j\) on \(j/8<u<(j+1)/8\). The real F40 inverse is strictly decreasing on its complete specified chart. I converted its exact derivative to Bernstein form on 32 equal rational subintervals. The largest Bernstein coefficient on those cells is `−1149894302681443852112490750204499201621096861/1395190371483072110292328374432563116717899776`, approximately `−0.82418`. This independently verifies the sign established by the archived directed Horner calculation. [Exact F40 coefficients](../../benchmarks/batch-272-fused-inverse.json)
+
+For either member of a collision the intercept \(g(w)\) is the same. As the encoded T1 increases, the decoder's output must strictly decrease to satisfy both error gates. Within one allowed T8 branch, followed by the decreasing F40 map, this forces \(b(w)\) to have sign \((-1)^j\). The four signs `+, −, +, −` force a distinct real zero between each consecutive pair of stored words. Degree three is a necessary sign bound and makes no claim of feasible magnitudes or full coverage. Reassigning branches, inserting the bypass after folding, nonlinear dependence on T1, additional inputs and encrypted approximation all remain separate cases.
+
+The Python replay passed on macOS arm64 with Python 3.12.12. Receipt SHA-256 is `4b3d3abe63934ab17c8144ded34f8abb5c19f2dfb55e23e8f2d37604c21f9faa`. This review used exact public arithmetic. [Archived replay](../../experiments/stories_b296_preangle_bypass.py)
+
+```sh
+python3.12 -B -m experiments.stories_b296_preangle_bypass --verify
+```

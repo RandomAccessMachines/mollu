@@ -424,3 +424,15 @@ func denseClientCampaign(t *testing.T, protocol denseClientProtocol) {
 func TestBatch304DenseFreshClient(t *testing.T) { denseClientCampaign(t, b304Protocol) }
 
 func TestBatch306RecenteredDenseClient(t *testing.T) { denseClientCampaign(t, b306Protocol) }
+
+func TestBatch306PublicPlan(t *testing.T) {
+	model, _ := loadTwoStageModel(t)
+	requests := [2]int{6553632, 6946848}
+	replies := [2]int{1280032, 1484832}
+	for i, profile := range b304Profiles(t) {
+		w := b304Prepare(t, model, profile, b306Protocol)
+		if w.frames.request.length != requests[i] || w.frames.reply.length != replies[i] {
+			t.Fatal("B306 public plan changed the frozen wire geometry")
+		}
+	}
+}

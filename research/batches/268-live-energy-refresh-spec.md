@@ -82,3 +82,16 @@ gate. Include stage CPU and full allocated key/DFT sizes as local
 diagnostics, with generation, guard readout and online intervals
 distinguished. Archive the joint recorded exposures and identify
 the measured ring and exact build. [Lattigo v6.2.0 bootstrap](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/evaluator.go)
+
+### Native selection after the public screen
+
+The least measured finite scalar error comes from nominal degree
+64, three double angles and a degree-seven inverse. Of the Q7
+profiles using those coefficients, the one-group transforms give
+the lowest expanded key coefficient storage. Their F44 and F48
+geometries tie on storage. Use F48 for the live diagnostic to
+reduce polynomial arithmetic error at that same key size. Its
+realized QP exceeds the N16384 ordinary ternary guideline. Freeze
+this configuration for the two-draw accuracy gate. The choice
+was recorded before native key generation and cannot determine
+a security or latency winner.

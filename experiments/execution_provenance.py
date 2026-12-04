@@ -382,7 +382,7 @@ def validate_manifest(manifest):
     for field in ("qualification_sha256", "qualification_review_sha256"):
         require(prepared.get("b306_" + field) == config.get(field), "bound prepared qualification differs from campaign mode")
     require(prepared.get("qualifications") == config.get("qualifications"),
-            "prepared native qualification differs from the bound campaign")
+            "prepared qualification differs from the bound campaign")
     if mode in (LIVE_SQUARE_CLASSIFIER, N8192_LIVE_SQUARE_CLASSIFIER):
         require(all(is_digest(value) for value in config["qualifications"].values()),
                 "native qualification or independent review is unpinned")

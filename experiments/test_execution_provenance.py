@@ -183,7 +183,7 @@ class BoundExecutionTests(unittest.TestCase):
         changed = copy.deepcopy(expected)
         del changed["prepared"]["qualifications"]["bgv_sparse"]
         changed["prepared_sha256"] = provenance.digest_json(changed["prepared"])
-        with self.assertRaisesRegex(ValueError, "prepared native qualification differs"):
+        with self.assertRaisesRegex(ValueError, "prepared qualification differs"):
             provenance.validate_manifest(changed)
 
     def test_legacy_stale_2020_window(self):

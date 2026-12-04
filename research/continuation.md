@@ -1,15 +1,22 @@
-# Resume Mollu with an anchored Stories260K residual-energy test
+# Resume Mollu with a dual-precision Stories260K ingress screen
 
-**Next experiment.** Put a frozen public per-feature anchor before
-the Stories260K residual square and keep the linear and quadratic
-energy addends as separate encrypted quantities through the first
-nonlinear consumer. Replay the held-out B265 inputs with the
-original accuracy contract, exact field widths and charged key,
-frame and join costs. Reject a path that loses to the B265
-CKKS control once the next encrypted consumer needs both
-quantities. B266's one-word range bound still applies if the
-path recombines into the original fixed-unit representation.
-[Next decision gate](decisions/batch-322.md)
+**Next experiment.** Compare independently quantized owner
+operands for the Stories260K residual and its normalization
+against the shared quantizer. Keep the F22 residual contract
+and use the F24 ideal result as the continuation control.
+Freeze both precision gates and held-out fixtures. Price the
+loss of head multiplexing, keys, frames and any encrypted
+layout join. Stop before native timing if either ideal gate
+or the cost screen misses. [Next decision gate](decisions/batch-323.md)
+
+B323 rejects the public anchor at fixed F44 on 24 held-out
+rows and on the full 32-row audit. Both channel spans exceed
+direct energy, even before the real cost of the join. The
+independent consumer check rules out every common scalar on
+the fixed F22 residual for two held-out fitted normalization
+inputs. The B265 measured boundary remains the residual and
+energy transport. [Anchored result](batches/323-anchored-energy.md) ·
+[Exact normalized bands](reviews/batch-323-independent.md)
 
 B322 closes the N8192 classifier question. Smaller-message BGV
 uses 41.49% less paired median wall time and 30.10% fewer actual

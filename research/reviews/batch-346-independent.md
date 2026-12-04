@@ -39,8 +39,8 @@ The independently recomputed campaign and expected manifest hashes are `4e37720b
 
 The online allocation deltas were identical across samples within each arm. Native recorded 18,615 allocations totaling 1,063,104 B per chain. Protected recorded 18,243 totaling 973,280 B. Both recorded zero online collections. Those counters compare snapshots surrounding the online reset and chain, with issuance, preparation, logical planning, hashing and qualification outside the timer. The protected arm held an additional 8,284,200 B across named arena, scratch, descriptor and request-slice backing, plus separate plan-selection metadata. Both arms retained the same expanded source bank. The 158,760,960 B (151.40625 MiB) process high-water mark includes both arms and preparation and qualification activity. The raw receipt cannot resolve a per-arm peak. The result closes this copied-slab CPU comparison against raw-key execution; the device dispatch crossover remains a separate model.
 
-The retained four-file run bundle can be audited without re-executing the encrypted experiment. Set `B346_BUNDLE` to the directory named by the run UUID.
+All five archival artifact hashes verify, and replay from the archive reproduced the published summary byte for byte. [Archival bundle](../../benchmarks/batch-346-cpu-switch-chain/) · [Batch report](../batches/346-cpu-switch-chain.md)
 
 ```sh
-python3.12 -B -S -m experiments.replay_b346_cpu_switch_chain "$B346_BUNDLE"
+python3.12 -B -S -m experiments.replay_b346_cpu_switch_chain benchmarks/batch-346-cpu-switch-chain
 ```

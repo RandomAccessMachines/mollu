@@ -69,3 +69,45 @@ security arguments are required for the two key directions and
 the sparse distribution. This review made no encrypted run,
 timing comparison, kernel replay or independent axiom check.
 The change sharpens the statement for the existing sparse lift.
+
+## Native receipt replay
+
+The [native scout](../../experiments/quantized/stories_b276_sparse_bridge_test.go)
+at `644a6c29f7873c1c2d2a3620c6f3e9f5176c709a` applies the low
+bridge to the actual paid producer output after ScaleDown.
+Its independently centered lift supplies the integer reference.
+The other two copies use stock ModUp with the same realized
+keys. The copy with full target slots skips Trace and isolates
+the actual Q2 return. The declared operation uses four log
+slots and retains normalized Trace. The comparison after Trace
+keeps the coefficients at multiples of 256 and compares all
+other coefficients to zero.
+
+The decompressed [raw receipt](../../benchmarks/batch-276-sparse-bridge-raw.json.gz)
+has SHA-256 `091b286c0752d02bad6559a0a5a3213abe03beae24451a6a50704d6f98d754e7`.
+An independent integer replay of all 16,384 untraced coefficients
+gave exact division by Q0 and carries in `[-6,6]` in each arm.
+The 32 supported coefficients in each arm had carries in
+`[-3,3]`. The largest low-switch, high-return and Trace-only
+residuals in Q0 units were `3.839e-14`, `6.054e-14` and
+`3.201e-12`, respectively. Reconstructing the bit-reversed
+order in each half and reading all 8,192 complex words across
+both arms gave maximum ideal CtS errors `3.466e-9` and `3.783e-9`
+in normalized phase units. The two bridge objects account for
+917,840 seeded serialized bytes and 1,835,008 expanded coefficient
+bytes. These values describe the bridge pair's representation.
+
+The archived replay passed on local Python 3.12 and reproduced
+the stored summary byte for byte.
+
+```sh
+set -o pipefail
+python3.12 -B -m experiments.replay_b276_sparse_bridge \
+  | diff -u benchmarks/batch-276-sparse-bridge-replay.json -
+```
+
+The resulting ciphertext has nominal scale `2^52`, level Q1
+and four log slots. The trusted full-slot view reads the two
+physical halves. The scout admits this one paired block at
+the sparse CtS boundary. Native periodic evaluation and the
+encrypted join need their own layout, precision and level checks.

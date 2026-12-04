@@ -1,16 +1,28 @@
-# Resume Mollu after Batch 263
+# Resume Mollu after Batch 266
 
-**Next experiment.** At N=8,192 and B254's ordered Q/P basis,
-qualify two paired-head shards and a strong control made from
-two independently encrypted compact 16-query cuts. Use the same
-realized secret and exposed key union per draw. Give the control
-packed complex offsets and outputs where they retain both logical
-states. Charge splits or repacking when a real encrypted consumer
-requires them. First pass the sampled 32-query residual and energy
-contract. Time only a common endpoint that passes. The different
-security tiers in B263 supply no comparison at matched security.
-[B263 layout](batches/263-sharded-ckks-rms.md) ·
-[Independent review](reviews/batch-263-independent.md)
+**Next experiment.** Run the first encrypted inverse-RMS consumer
+on the actual B265 residual and energy ciphertexts. Check the
+admissible level-zero bootstrap input for the energy at
+`7·2^102/q1` before scheduling a large run. Retain ciphertext
+lineage from the original request through normalized residual.
+Give the shared-head control a lane-aware consumer where it
+qualifies. Charge the key bank, any layout conversion, refresh,
+levels and final multiplication. Require the common sampled
+normalized output before comparing speed. This is the first
+downstream check of the eligible 21.58% transport win.
+[B265 timed boundary](batches/265-paired-transport.md) ·
+[B264 output layouts](batches/264-matched-paired-chunk.md) ·
+[DuetFHE nonlinear continuation](https://arxiv.org/html/2611.29350v2#S3.SS2)
+
+**Small-ring ordinary BGV decision.** B266 recovers both states
+by exact CRT, with a minimum F22 residual in the tested roster.
+The selected F44 energy interval has more than 142 trillion
+integers even after a public translation. All selected clean
+late-drop profiles corrupt the energy under the priced basis.
+Reopen modular work only with independent recovery, a different
+paid representation and a surviving exact phase at the new
+basis. The result does not bound other exact arithmetic.
+[B266 exact screen](batches/266-bgv-row-pair.md)
 
 **Priced BGV receiver and affine rounding closed.** B262's two
 fresh native draws first fail at the audited folded residual.

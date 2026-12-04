@@ -1199,3 +1199,31 @@ sampled profile.
 [HERMES, module geometry](https://opencryptology.org/2023/1244) ·
 [Conjugate-invariant CKKS](https://eprint.iacr.org/2018/952) ·
 [Decisions](decisions/batches-234-241.md)
+
+## Batches 262–266 · Compact prepared residual and energy
+
+nGraph-HE2 uses both complex channels for efficient neural network
+inference. DuetFHE Equation 2 multiplies the imaginary numerator by
+the public cyclotomic phase `X^(N/4)` before one product to compute
+both lane squares. B264 implements this prior-art control using two
+ready real states and the equivalent monomial `X^(3N/4)`. B265's
+stronger control instead uses the original `X^(N/4)` on the imaginary
+numerator, shares the head fold, and aligns scales by one bit. The
+measured contraction uses two paired-head shards and fewer high-level
+operations. DuetFHE's lane-aware polynomial and refresh schedule is
+a relevant control for the encrypted successor.
+[nGraph-HE2](https://arxiv.org/abs/1908.04172) ·
+[DuetFHE §III-A–B](https://arxiv.org/html/2611.29350v2#S3.SS1) ·
+[B265 CPU campaign](batches/265-paired-transport.md)
+
+Lee, Hanrot and Jeon give a delayed cyclic-algebra BSGS matrix-vector
+algorithm directly in CKKS slots, with a rectangular extension.
+Use this as a strong baseline for a future full encrypted decode
+projection. B265 starts from already prepared head factors. B266's
+ordinary BGV paired-row result concerns a tested fixed-point family.
+Decomposed BFV reduces wide-message noise growth with a multi-piece
+representation, so the B266 canonical late-drop counterexample
+does not cover it.
+[Lee–Hanrot–Jeon, Algorithm 5 and Appendix A.2](https://opencryptology.org/2026/3066) ·
+[High-precision dBFV](https://web.eecs.umich.edu/~cpeikert/pubs/bfv-hp.pdf) ·
+[B266 exact comparison](batches/266-bgv-row-pair.md)

@@ -456,6 +456,17 @@ python3 -m experiments.replay_b263_paired_head \
   --raw benchmarks/batch-263-paired-head-raw.json \
   --control benchmarks/batch-263-paired-head-b254-control.json \
   | diff - benchmarks/batch-263-paired-head-replay.json
+python3 -m experiments.replay_b264_paired_chunk benchmarks/batch-264-paired-chunk-raw.json \
+  | diff - benchmarks/batch-264-paired-chunk-replay.json
+python3 -m experiments.replay_b265_paired_transport --pilot benchmarks/batch-265-paired-transport-pilot.json \
+  | diff - benchmarks/batch-265-paired-transport-pilot-replay.json
+b265_campaign=benchmarks/batch-265-paired-transport/fca7d1a7-42b2-462e-bd26-7162bf22ae14
+python3 -m experiments.replay_b265_paired_transport "$b265_campaign" --require-eligible \
+  | diff - "$b265_campaign/summary.json"
+python3 -m experiments.stories_b266_bgv_row_pair --verify
+python3 -m experiments.stories_b219_small_field_receiver --fixture > .check/b266-prepared.json
+python3 -m experiments.review_b266_row_pair .check/b266-prepared.json benchmarks/batch-170-residual-rms-fixture.json \
+  | diff - benchmarks/batch-266-bgv-row-pair-independent.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

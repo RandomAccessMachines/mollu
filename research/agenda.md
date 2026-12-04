@@ -44,6 +44,11 @@ and centered rounding introduces nonzero mixed mask carries even
 with zero high mixed differences. B263 qualifies a smaller-ring
 ordinary-slot CKKS control for both encrypted states. It shrinks the
 sampled packet while changing the output layout and security profile.
+B264 fixes the exposed key bank at N8,192. B265 measures 21.58%
+lower paired median time and 16.10% lower cumulative allocations
+against the faster of two matched compact CKKS controls, with equal
+native packets. B266 rejects priced ordinary BGV row-pair profiles
+after exact width and clean late-drop checks.
 [B246](batches/246-native-stories-parity.md) ·
 [B247](batches/247-direct-prepared-ckks.md) ·
 [B249](batches/249-ckks-rms-energy.md) ·
@@ -52,7 +57,9 @@ sampled packet while changing the output layout and security profile.
 [B254](batches/254-native-four-key-fold.md) ·
 [B258](batches/258-late-bgv-square.md) · [B259](batches/259-high-fold-drop.md) ·
 [B260](batches/260-coefficient-projection.md) · [B261](batches/261-projected-square-obstruction.md) ·
-[B262](batches/262-native-rounded-mask.md) · [B263](batches/263-sharded-ckks-rms.md)
+[B262](batches/262-native-rounded-mask.md) · [B263](batches/263-sharded-ckks-rms.md) ·
+[B264](batches/264-matched-paired-chunk.md) · [B265](batches/265-paired-transport.md) ·
+[B266](batches/266-bgv-row-pair.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -67,15 +74,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Screen a distinct ordinary-slot integer layout and quantify its message and noise margins before reopening native BGV. Preserve the B261 universal affine and B262 centered-drop obstructions. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep early BGV for the qualified reusable-plan classifier and packed CKKS for the lowest first-transaction latency at the measured endpoint. Compare the two head shards and strong compact two-cut controls at equal degree, basis, realized keys and a common packed release or ready encrypted consumer. |
-| Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
-| Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |
+| Discovery | Preserve the B261, B262 and B266 counterexamples. Reopen modular evaluation only with a different energy representation that survives an exact phase check and independently recovers both outputs at a competitive wire price. The protected selector track still requires a distinct-mask, two-lane preflight. |
+| Optimization | Retain B265 shards as the measured prepared CKKS reference. The next cost question is how to feed both retained encrypted states into inverse RMS and produce the normalized residual. Keep early BGV for the qualified reusable-plan classifier. |
+| Verification | Check the actual level-zero input scale, refresh compatibility and layout error of the next encrypted inverse-RMS stage before adding timings. Preserve separate security and release-transcript obligations. |
+| Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions](decisions/batches-262-263.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
+[Current decisions](decisions/batches-264-266.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

@@ -7559,6 +7559,31 @@
       "outcome": {"class": "C", "scope": "A restricted lower bound and negative cost decision for the fixed physical page schedule."},
       "decision": "Close same-victim descriptor batching. A different residency schedule must price every protected page and its transfer consequences.",
       "next": "Reserve bounded transient key storage for live references and test its joint dispatch and upload effect within the same cap."
+    },
+    {
+      "id": "FHE-228",
+      "title": "Charged persistent and active slab pools with post-consumption ownership swaps",
+      "origin": "B344 separates persistent reuse from temporary arithmetic references after B343's fixed-victim overwrite bound.",
+      "prior_art": ["Bélády unit paging", "Qin–Etesami file-bundle caching", "Coester et al. block-aware caching", "B339 fixed scratch interval optimum"],
+      "novelty": "A fixed-workload cache and dispatch trade-off with independent per-slab upload and per-batch arithmetic accounting.",
+      "hypothesis": "At most 160 persistent and 32 active key slots jointly clear the frozen stock upload and dispatch targets at 768 MiB.",
+      "construction": "Consume resident pages first. Choose the nearest-next-gadget persistent exit set, stream misses in 32-slot batches, and promote selected pages by changing ownership after synchronous consumption. Accumulate all terms before the final lowering.",
+      "specification": "research/batches/344-prune-reserved-batch-spec.md",
+      "manuscript": "research/batches/344-prune-reserved-batch.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-181"],
+      "expected_correctness": "The tiny fragmented-slot oracle matches direct signed accumulation and final lowering. Independent full-trace interval selection reproduces the modeled upload minima at 160 persistent slots.",
+      "complexity": "Stock key uploads fall 25.28 percent against B337 and rise 5.52 percent against B340. Arithmetic calls fall 96.68 percent against immediate B340, with separate descriptor and contiguous upload calls charged.",
+      "memory": "The public trace peaks at exactly 192 key slots. The reported host gather, descriptor table and outside-cap native scratch remain separate from application memory.",
+      "counterexamples": [],
+      "implementation": ["experiments/replay_b344_prune_reserved_batch.py", "experiments/review_b344_reserved_batches.py"],
+      "benchmarks": ["benchmarks/batch-344-prune-reserved-batch.json"],
+      "review": "research/reviews/batch-344-independent.md",
+      "status": {"traffic_and_dispatch": "Modeled gates passed on the declared traces", "arithmetic": "Exact conditional toy tests", "native": "Descriptor follow-up B345", "performance": "Unmeasured"},
+      "outcome": {"class": "D", "scope": "A source-bound public execution model with an explicit upload versus dispatch trade-off."},
+      "decision": "Advance to an actual CPU descriptor differential with the same metadata, ownership and single-lowering contract.",
+      "next": "Verify complete native gadget and rotation outputs in B345 before comparing latency and scratch with strong whole-prefix and active controls."
     }
   ],
   "batches": [
@@ -7904,6 +7929,7 @@
     "340",
     "341",
     "342",
-    "343"
+    "343",
+    "344"
   ]
 }

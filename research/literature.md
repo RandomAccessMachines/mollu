@@ -1398,9 +1398,15 @@ B301 uses standard CRT SIMD encoding for independently
 filled slots and carries the same trained head through the
 two early prime drops. The equal-capacity comparison must
 allow real-slot batching or a charged complex dual-lane
-square. A projected packet cost leaves accuracy and wall
-time for those competitors open.
+square. B302 executes dense BGV with fresh masks. B303 qualifies
+an equal-width CI-CKKS control by varying the input scale while
+retaining its existing modulus chain and scoring circuit.
+These experiments apply established packing and scale techniques
+to the same classifier. Practical latency and matched security
+require separate comparisons.
 [Smart–Vercauteren SIMD](https://eprint.iacr.org/2011/133) ·
 [Conjugate-invariant CKKS](https://eprint.iacr.org/2018/952) ·
 [DuetFHE, §III](https://arxiv.org/html/2611.29350v2#S3.SS1) ·
-[B301 same-client phase](batches/301-full-occupancy-bgv.md)
+[B301 same-client phase](batches/301-full-occupancy-bgv.md) ·
+[B302 native drops](batches/302-dense-native.md) ·
+[B303 scale qualification](batches/303-ci-scale.md)

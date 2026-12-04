@@ -21,12 +21,18 @@ cold-plan tuning branch and retain B243 for reusable public plans.
 [Batch 255](batches/255-sparse-outer-rlwe.md) ·
 [Batch 256](batches/256-outer-rlwe-cold.md)
 
-B301 fills all 4,096 BGV message slots within the existing
-single-client plan. Exact transparent evaluation preserves
-both phase drops and all original scores. Qualify the same
-inputs under fresh native masks and an equal-capacity CKKS
-control before attributing any speed or residency gain.
-[B301 phase and packet model](batches/301-full-occupancy-bgv.md)
+B302's dense BGV evaluator preserves both early drops and all
+original scores on two fresh-key draws at 4,096 queries. The
+original CI-CKKS scale failed the synthetic score gate. B303
+qualifies CI-CKKS at multiplier 96 with the same chain and
+output contract after a disjoint public headroom screen. The
+measured tight frames total 7,833,664 B for BGV and 8,431,680 B
+for CI-CKKS. The next comparison measures complete fresh-client
+latency on equally occupied preloaded plans and keeps preparation
+and matched security separate.
+[B301 phase model](batches/301-full-occupancy-bgv.md) ·
+[B302 native BGV](batches/302-dense-native.md) ·
+[B303 qualified CI-CKKS](batches/303-ci-scale.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

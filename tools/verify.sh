@@ -511,6 +511,8 @@ python3 -m experiments.stories_b298_postfold_bypass --verify
 PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b299_first_power_width.py --verify
 python3 -m experiments.stories_b300_offset_capacity --verify
 python3 -m experiments.stories_b301_full_occupancy_bgv --verify
+python3 -m experiments.replay_b302_dense_native --verify
+python3 -m experiments.replay_b303_ci_scale --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

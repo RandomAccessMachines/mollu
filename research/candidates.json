@@ -6912,24 +6912,24 @@
       "prior_art": ["Smart–Vercauteren CRT SIMD", "Batch 243 early-drop BGV", "Conjugate-invariant CKKS", "DuetFHE"],
       "novelty": "Application-specific occupancy and quotient checks. Batching is established prior art.",
       "hypothesis": "The full plaintext ring preserves the two early drops and the original score release with lower end-to-end cost than an equally occupied CKKS classifier.",
-      "construction": "Use one preloaded plan and same-client 4096-query packet. Recompute all trained values independently, perform the exact negacyclic coefficient circuit with zero masks, and price the ten dense output planes.",
+      "construction": "Use one preloaded plan and a same-client 4096-query packet. Compare exact coefficient replay with the same native BGV circuit and tight frames. Qualify a same-width CI-CKKS control from the existing chain using a disjoint public scale screen.",
       "specification": "research/batches/301-full-occupancy-bgv-spec.md",
       "manuscript": "research/batches/301-full-occupancy-bgv.md",
       "formal": [],
       "theorems": [],
       "assumptions": ["ALG-154"],
-      "expected_correctness": "All archived and synthetic values recover exactly in the transparent replay. Both prime drops retain centered representatives.",
-      "complexity": "One full-width evaluator circuit in place of eight sparse requests. Native encoder, encryption and decoding costs await measurement.",
-      "memory": "The matched projected byte model is 7833664 for BGV and 8431680 for CI-CKKS or an ideal dual-lane standard layout at archived widths.",
-      "weaknesses": ["Zero-mask model. The CKKS row is a price model with unqualified dense accuracy and security. Independent clients and batching delay are outside scope."],
-      "counterexamples": [],
-      "implementation": ["experiments/stories_b301_full_occupancy_bgv.py"],
-      "benchmarks": ["benchmarks/batch-301-full-occupancy-bgv.json"],
-      "review": "research/reviews/batch-301-independent.md",
-      "status": {"zero_mask_phase": "Exact modeled pass", "native_correctness": "Open", "cost": "Modeled serialization only", "security": "Open"},
-      "outcome": {"class": "D", "scope": "Advance a full-occupancy algorithmic configuration to a fresh-mask and fair-control check."},
-      "decision": "Keep the candidate and the equal-capacity incumbent for native qualification.",
-      "next": "Test fresh encrypted BGV and CI-CKKS over identical dense inputs before considering comparative timing."
+      "expected_correctness": "All archived and synthetic values recover exactly in the transparent replay and in two fresh-key BGV draws. Both prime drops retain their centered representatives in the sampled native runs. Two native CI draws at public multiplier 96 pass the same score contract.",
+      "complexity": "One full-width evaluator circuit in place of eight sparse requests. Comparative fresh-client latency awaits an eligible timing window.",
+      "memory": "Observed tight serialized frame totals of 7833664 bytes for BGV and 8431680 bytes for CI-CKKS at 4096 rows. Both have empty evaluation-key banks. Peak memory is open.",
+      "weaknesses": ["Sampled precision at the realized chains. Independent clients, batching delay, cold setup and matched security remain outside the result."],
+      "counterexamples": ["benchmarks/batch-302-dense-native-raw.json"],
+      "implementation": ["experiments/stories_b301_full_occupancy_bgv.py", "experiments/quantized/two_stage_b302_dense_native_test.go", "experiments/quantized/two_stage_b303_ci_scale_test.go"],
+      "benchmarks": ["benchmarks/batch-301-full-occupancy-bgv.json", "benchmarks/batch-302-dense-native-raw.json", "benchmarks/batch-303-ci-scale-raw.json"],
+      "review": "research/reviews/batch-303-independent.md",
+      "status": {"zero_mask_phase": "Exact modeled pass", "native_correctness": "Sampled BGV and CI pass at selected profiles", "cost": "Physical frame size observed, timing open", "security": "Open"},
+      "outcome": {"class": "D", "scope": "Achieve narrower frames on exact BGV and qualify an equal-capacity CKKS comparator on the complete classifier."},
+      "decision": "Keep the candidate and the scale-96 CI comparator for paired timing. Preserve the synthetic score failure at the prior CI scale.",
+      "next": "Compare the complete first request at equal occupancy under an exclusive observer-bound CPU window."
     }
   ],
   "batches": [
@@ -7233,6 +7233,8 @@
     "298",
     "299",
     "300",
-    "301"
+    "301",
+    "302",
+    "303"
   ]
 }

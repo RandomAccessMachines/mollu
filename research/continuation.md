@@ -1,22 +1,24 @@
-# Resume Mollu after the full-occupancy BGV phase check
+# Resume Mollu after dense BGV and CI-CKKS qualification
 
-**Next experiment.** Check both physical early drops with
-fresh native masks at N4096 and require all 4,096 hidden
-paths and ten score planes to agree on the unchanged
-classifier. Use the same 1,536 archived and 2,560 synthetic
-queries in the packed-real CI-CKKS control at its actual
-scales. Comparable timings require both accuracy contracts
-and exact frame accounting on one ready public plan.
-No batching across unrelated client keys is in this contract.
-[B301 transparent evidence and next gate](batches/301-full-occupancy-bgv.md)
+**Next experiment.** Time one complete fresh-client classifier
+transaction under each preloaded public plan in the same eligible
+CPU window. Keep B302's exact dense BGV and B303's CI-CKKS at
+input scale `96·2²²`, with all 4,096 positions and original score
+dimensions in both arms. Use the same 1,536 archived and 2,560
+synthetic inputs per paired block, pay for tight frames and score
+delivery, and repeat the numerical and coefficient gates on fresh
+keys. Report unused evaluation-key banks and all physical frame
+bytes. A separate observation is required for cold plans, network,
+arbitrary batching arrivals and matched-security claims.
+[B302 exact native path](batches/302-dense-native.md) ·
+[B303 scale gate and native CI control](batches/303-ci-scale.md)
 
-B301 verifies the dense zero-mask phase through both
-early drops. The narrow estimated 7.09% frame saving
-against equal occupancy comes from the archived widths.
-The larger gain against eight sparse packets is SIMD
-occupancy. It is shared by a qualified equal-capacity
-competitor. Preserve B243 as measured evidence and
-B256's negative cold-plan result.
+B301 verifies the dense zero-mask phase through both early drops.
+The physical 7.09% tight-frame saving against equal occupancy is
+codec- and chain-specific. The larger gain against eight sparse
+packets is SIMD occupancy and is available to the qualified CI
+control. Preserve B243 as measured evidence at its own contract
+and B256's negative cold-plan result.
 [B243 measured baseline](batches/243-fresh-client-transaction.md) ·
 [B256 cold boundary](batches/256-outer-rlwe-cold.md)
 

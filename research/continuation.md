@@ -1,13 +1,31 @@
-# Resume Mollu with a dual-precision Stories260K ingress screen
+# Resume Mollu with a shared-stream factored energy
 
-**Next experiment.** Compare independently quantized owner
-operands for the Stories260K residual and its normalization
-against the shared quantizer. Keep the F22 residual contract
-and use the F24 ideal result as the continuation control.
-Freeze both precision gates and held-out fixtures. Price the
-loss of head multiplexing, keys, frames and any encrypted
-layout join. Stop before native timing if either ideal gate
-or the cost screen misses. [Next decision gate](decisions/batch-323.md)
+**Next experiment.** Test the exact BGV phase of the factored
+cross energy `v·(2u−v)` with a 24-bit numerator residual,
+17-bit low residual and a shared difference family. Keep the
+32 prepared rows and charge the same 22-bit release, scale and
+output gates. Compare late lowering before and after feature
+folding at the paid basis. End the fixed branch on a phase or
+cost failure. A clean pass still owes realized operand routing,
+masked phase, the encrypted inverse and a similarly optimized
+CKKS control. [Decision and next gate](decisions/batches-324-325.md)
+
+B324 reproduces 13 finite squared-energy passes. Its best common
+field compact forecast costs 1,437,696 B at N8192, against 997,376 B
+for the same ideal compact routing grant to CKKS. Both raw dots need
+32,768 split-field sketch coordinates under the declared model of
+freely chosen factors and a shared linear right sketch. The joined
+energy can have different requirements. [Transport price](batches/324-dual-quantizer-price.md) ·
+[Standalone Lean result](batches/324-split-dot-capacity.md) ·
+[Factored energy screen](reviews/batch-324-independent.md#separately-frozen-factored-cross-screen)
+
+B325's gain-only refinement calibrated on eight rows reaches
+0.000640775731 on held fitted outputs, above the 0.0005 gate.
+Reissuing only two heads of fine differences passes retrospectively
+with about 7.03e-6 headroom and remains above the equal-grant compact
+CKKS forecast. Keep the original B265 measured transport boundary.
+[Headwise screen](batches/325-refined-heads.md) ·
+[Independent check](reviews/batch-325-independent.md)
 
 B323 rejects the public anchor at fixed F44 on 24 held-out
 rows and on the full 32-row audit. Both channel spans exceed

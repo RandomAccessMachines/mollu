@@ -539,6 +539,13 @@ python3 -m experiments.replay_b322_n8192_live_square benchmarks/batch-322-n8192-
 python3 -m experiments.stories_b323_anchored_energy --verify
 python3 -m experiments.replay_b323_rms_scalar --verify
 lake env lean experiments/ReferenceStoriesRmsScalar.lean
+python3 -m experiments.stories_b324_dual_precision --verify
+python3 -m experiments.stories_b324_dual_quantizer_price --verify
+python3 -m experiments.review_b324_energy_bands --verify --precision-receipt benchmarks/batch-324-dual-precision.json
+python3 -m experiments.review_b324_cross_energy --verify
+lake env lean experiments/ReferenceSplitDotCapacity.lean
+python3 -m experiments.stories_b325_refined_heads --verify
+python3 -m experiments.review_b325_refined_heads
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

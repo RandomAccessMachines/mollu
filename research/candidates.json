@@ -7059,6 +7059,56 @@
       "outcome": {"class": "C", "scope": "Finite counterexamples to the frozen anchor and to common-scalar fitted normalization of the fixed F22 residual."},
       "decision": "Close both scoped paths. Keep B265 for prepared transport and its original timing boundary.",
       "next": "Screen two owner-side quantizers with charged head layouts and separate transport and fitted output gates."
+    },
+    {
+      "id": "FHE-208",
+      "title": "Separately quantized residual and energy in Stories260K normalization",
+      "origin": "B324 separates fixed residual release from the precision needed by its fitted nonlinear successor after B323's common-scalar obstruction.",
+      "prior_art": ["B266 paired BGV rows", "B265 paired-head CKKS", "B275 ideal normalization", "DuetFHE", "Rank of a linear sketch"],
+      "novelty": "Scoped finite accuracy and transport results and a conditional split-field dimension bound. No new encryption scheme or rank theorem is asserted.",
+      "hypothesis": "An independent low-width energy and high-precision numerator can meet the original transport and fitted normalization gates and reduce the cost of the encrypted continuation.",
+      "construction": "Quantize owner gains, differences and offsets independently for the F22 release, high numerator and energy. Reuse semantically identical operands and charge packed field material, with exact raw-dot capacity checked under the frozen linear-sketch premise.",
+      "specification": "research/batches/324-dual-precision-spec.md",
+      "manuscript": "research/batches/324-dual-precision.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-162"],
+      "expected_correctness": "Thirteen tuples survive the declared exact gates on the finite panel. The minimum-width calibration nominee misses a held chart. The standalone Lean proof lower bounds the dimension of a shared right sketch for two freely queryable raw dots.",
+      "complexity": "With equal optimistic compact input routing the modeled CKKS comparison is smaller. Split fields owe a feasible basis and any encrypted join.",
+      "memory": "Prices cover structural coefficient and frame floors. Physical residency and online cost are open.",
+      "counterexamples": ["benchmarks/batch-324-dual-precision.json"],
+      "implementation": ["experiments/stories_b324_dual_precision.py", "experiments/ReferenceSplitDotCapacity.lean", "experiments/review_b324_energy_bands.py", "experiments/stories_b324_dual_quantizer_price.py", "experiments/review_b324_cross_energy.py"],
+      "benchmarks": ["benchmarks/batch-324-dual-precision.json", "benchmarks/batch-324-energy-bands-independent.json", "benchmarks/batch-324-dual-quantizer-price.json", "benchmarks/batch-324-cross-energy-exploratory.json"],
+      "review": "research/reviews/batch-324-independent.md",
+      "status": {"finite_accuracy": "Exact and independently reproduced", "shared_sketch_capacity": "Conditionally proved in standalone Lean", "cost": "Modeled refusal for the equal compact grant", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Finite tradeoffs and a restricted shared-dot capacity result."},
+      "decision": "Close the frozen separate squared-energy pipelines before native timing. Test shared differences with a factored cross energy separately.",
+      "next": "Check the paid clean phase of the narrow factored cross estimator."
+    },
+    {
+      "id": "FHE-209",
+      "title": "Selected-head refinement of a shared exact residual",
+      "origin": "B325 tests whether changing a few owner operands can preserve B266 release and energy while improving its fitted normalization numerator.",
+      "prior_art": ["Mixed-precision quantization", "B324 dual-precision screen", "B265 paired-head CKKS"],
+      "novelty": "Finite calibration counterexample on this fixed prepared Stories260K fixture. Selective precision is established.",
+      "hypothesis": "Refining only selected contraction gains can satisfy the held fitted gate without reissuing any higher-resolution differences.",
+      "construction": "Scale the old F22 residual and replace selected head contributions with exact new minus old products. Keep the offset and original F22 energy and use only two finite panels for calibration and audit.",
+      "specification": "research/batches/325-refined-heads-spec.md",
+      "manuscript": "research/batches/325-refined-heads.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-163"],
+      "expected_correctness": "Exact finite checks reject the gain-only nominee on held inputs. A retrospective two-head difference profile passes all checked ideal outputs.",
+      "complexity": "The two-head profile reduces new fine difference words by 75 percent relative to full F24 expansion. Its optimistic compact coefficient price exceeds CKKS under the same free ingress grant.",
+      "memory": "Expanded and free-compact coefficient forecasts are recorded. Native allocations are unmeasured.",
+      "counterexamples": ["benchmarks/batch-325-refined-heads.json"],
+      "implementation": ["experiments/stories_b325_refined_heads.py", "experiments/review_b325_refined_heads.py"],
+      "benchmarks": ["benchmarks/batch-325-refined-heads.json"],
+      "review": "research/reviews/batch-325-independent.md",
+      "status": {"held_gain_only": "Finite refusal", "two_head_right_refinement": "Retrospective exact pass", "native": "Unqualified", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Bounded held failure of gain-only residual precision scheduling."},
+      "decision": "Close this fixed gain-only roster. Retain the retrospective layout only as a diagnostic.",
+      "next": "Require a new shared stream or a paid compact operand layout before a runtime experiment."
     }
   ],
   "batches": [
@@ -7384,6 +7434,8 @@
     "320",
     "321",
     "322",
-    "323"
+    "323",
+    "324",
+    "325"
   ]
 }

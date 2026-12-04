@@ -95,6 +95,20 @@ operands for the continuation, charging both layouts and keys.
 [B323 exact screen](batches/323-anchored-energy.md) ·
 [Decision and next gate](decisions/batch-323.md)
 
+B324's independent exact replay finds high-numerator and low-energy
+combinations that meet the ideal fitted and transport gates. Ordinary
+squared-energy variants lose to the equivalently compact CKKS grant.
+The standalone split-field proof bounds capacity only when both raw
+dots must be separately recoverable. B325's gain-only calibration
+misses on held data. Two-head difference refinement survives only
+as a retrospective fixture result. Test the clean late-drop phase
+of a narrower factored energy that shares one existing difference
+stream. Prune's pinned B182 public cache replay preserves the default.
+[Precision and capacity](batches/324-dual-precision.md) ·
+[Equal-grant prices](batches/324-dual-quantizer-price.md) ·
+[Held-out correction check](batches/325-refined-heads.md) ·
+[Decisions and handoffs](decisions/batches-324-325.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

@@ -11,6 +11,19 @@ modulus, precision or representation cost the extra square
 requires. Compare the cheapest admissible BGV and recentered
 CI plans through the successor, including any new key or frame.
 
+The exact scout on B301's 4,096-query packet tested the contrast of
+score columns 0 and 1. After the existing Q0 drop, the zero-mask
+BGV square retains all 4,096 field residues. The deferred-drop
+variant yields one exact slot. The canonical field root recovers
+all integer squares at trusted release under the observed margin
+bound. The next discriminator uses the masked difference of the
+two actual score ciphertexts before and after the square. For a
+release-only contract the strong control squares the already
+released scores on the client. The exact CI capacity check
+rejects simple squaring and drop deferral at the realized tags.
+Draft source and replay live on the local branch
+`research/b307-score-contrast-scout` at `1716e12fe240ffb232e4d50d89f148eef40593f2`.
+
 B306 processes 4,096 queries on each preloaded plan. Exact
 dense BGV wins all twelve fresh-client pairs against recentered
 CI at multiplier 166. The paired-median wall ratio is 0.799402,

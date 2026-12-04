@@ -1,0 +1,136 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "31ac7aef-22a7-40a1-aef9-8de370a6f63d",
+  "protocol": "mollu-batch306-classifier-recentered-dense-client/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "classifier-recentered-dense-client",
+    "log_n": 12,
+    "query_count": 4096,
+    "draws": 12,
+    "timed_inputs": 1,
+    "warmups": 1,
+    "arm_order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "gomaxprocs": 1,
+    "gomemlimit": "2200MiB",
+    "gogc": "100",
+    "spec_sha256": "610ed279f5a56a6cb129e8a8aafb253717de53da485a6d32511134b6756e943b",
+    "holdout_sha256": "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619",
+    "calibration_sha256": "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854",
+    "qualification_sha256": "c3a3cbdb13e40f4665b15340ac189459c9d08d3badf2b02f7eff370dc1f13494",
+    "qualification_review_sha256": "2158752852d3b97e5fe6d55e5f6bb5496cfc0e853f01a92a970a8faf3d830e67",
+    "ci_multiplier": 166,
+    "ci_centers": [
+      518,
+      312,
+      259,
+      203,
+      1209,
+      201,
+      322,
+      410,
+      352,
+      589
+    ],
+    "ci_scales": [
+      "0x1.4cp+29",
+      "0x1.aec5d7e399873f1b1fc46afd7d7a3088p+33",
+      "0x1.6f74b2a5a364f23985a0d2df0efa9158p+44"
+    ],
+    "ci_frame_contract_sha256": "cfc0a0b87877d8145e900553936b4690d4a0fac064889fcbe836ada6fca228c6"
+  },
+  "configuration_sha256": "c1c0f0c817e5461520a116b4d2cfdf91180143dfa2d3ac141354fabefeb5c251",
+  "source_revision": "0af935d8fc096bf052d84b448da8e5ade8ad6641",
+  "source_dirty": false,
+  "source_tree_sha256": "df4599c1526caebf2e62c99188732769e8ac58c62da76077aaa895ef85d158bf",
+  "executable_sha256": "f7f7e6ae19b3149fb242327f86eb4479777b6347377e6aaf649c5eee32e4f4e1",
+  "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/experiments/quantized",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-prepared/bound-v1/quantized.test",
+    "-test.run=^TestBatch306RecenteredDenseClient$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "2200MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "classifier-recentered-dense-client",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-campaign/series/31ac7aef-22a7-40a1-aef9-8de370a6f63d/campaign.json",
+    "MOLLU_EXECUTION_UUID": "31ac7aef-22a7-40a1-aef9-8de370a6f63d",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-campaign/series/31ac7aef-22a7-40a1-aef9-8de370a6f63d/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0BSsCxQ:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0IggpOM:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin:/Users/leekt/.docker/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-prepared/bound-v1/quantized.test",
+    "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/experiments/quantized",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-prepared/bound-v1/quantized.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796365685321844000,
+      "monotonic_ns": 599538747601791
+    },
+    "exit": 0,
+    "b306_qualification_sha256": "c3a3cbdb13e40f4665b15340ac189459c9d08d3badf2b02f7eff370dc1f13494",
+    "b306_qualification_review_sha256": "2158752852d3b97e5fe6d55e5f6bb5496cfc0e853f01a92a970a8faf3d830e67",
+    "source_revision": "0af935d8fc096bf052d84b448da8e5ade8ad6641",
+    "source_dirty": false,
+    "source_tree_sha256": "df4599c1526caebf2e62c99188732769e8ac58c62da76077aaa895ef85d158bf",
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "f7f7e6ae19b3149fb242327f86eb4479777b6347377e6aaf649c5eee32e4f4e1",
+    "ended": {
+      "wall_ns": 1796365690303871000,
+      "monotonic_ns": 599543729601458
+    }
+  },
+  "prepared_sha256": "543bca2d6deb5f460a90fda5cb3fc0ed58a7edd6ac30688aacf979f887f4652f",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "0e05c587-eb83-4dd9-840c-c4cd0af5cabe",
+    "host": "leektui-MacBookPro.local",
+    "coordinator": "mollu-b306",
+    "evidence": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b306-recentered-dense-client/.check/b306-campaign/prune-hold.json",
+    "start_wall_ns": 1796365902215823000,
+    "end_wall_ns": 1796365962215823000,
+    "coordination_end_wall_ns": 1796366008213499000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ]
+  },
+  "reservation_sha256": "4ed8024ea4e9c55ce34fd5c153c3598dccf814f356aa8766feb5356b1a0a491a"
+}

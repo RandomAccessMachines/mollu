@@ -1,7 +1,10 @@
 # B306 handoff · Recentered dense classifier
 
-State **evidence ready for preparation**. Discovery supplied the B305
-CI scale and new centers. B306 Optimization froze the comparison at
+State **evidence**. The first eligible campaign passed the frozen
+comparison. [Measured result](../batches/306-recentered-dense-client.md)
+
+Discovery supplied the B305 CI scale and new centers. B306 Optimization
+froze the comparison at
 `0b6df06d55e567ef4945b5af8213b22a86c6aa84` from
 `d76f929a43202db9224411759f14033b835c633f`.
 The Research Director owns the cooperative Prune hold, exclusive CPU

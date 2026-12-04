@@ -95,3 +95,13 @@ realized QP exceeds the N16384 ordinary ternary guideline. Freeze
 this configuration for the two-draw accuracy gate. The choice
 was recorded before native key generation and cannot determine
 a security or latency winner.
+
+The first live receipt reaches EvalMod in both arms. Its
+degree-64 coefficient evaluator consumes six levels, whereas
+the stock configuration reserves seven for that evaluator.
+Together with three double angles and the three-level inverse,
+the actual output is Q9 and the reserved StC input is Q8.
+Validate the actual level from the executed depths and perform
+an explicit Q9→Q8 drop before StC. Preserve the failed Q8
+assertion and leave the coefficient polynomial, prime chain,
+key bank, transform and numerical gates unchanged.

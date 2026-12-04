@@ -404,7 +404,12 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	if err != nil {
 		return fmt.Errorf("evalmod: %w", err)
 	}
-	if err := b268Observe(t, result, "evalmod", removed, start, p14.N(), ev.SlotsToCoeffsParameters.LevelQ, 12, p14.DefaultScale()); err != nil {
+	executedLevel := m.LevelQ - m.Mod1Poly.Depth() - m.DoubleAngle - m.Mod1InvPoly.Depth()
+	stcLevel := ev.SlotsToCoeffsParameters.LevelQ
+	if stcLevel != executedLevel-1 {
+		return fmt.Errorf("unexpected reserved EvalMod surplus: executed Q%d and StC Q%d", executedLevel, stcLevel)
+	}
+	if err := b268Observe(t, result, "evalmod", removed, start, p14.N(), executedLevel, 12, p14.DefaultScale()); err != nil {
 		return err
 	}
 	polyRead, err := b268Decode(p14, d14, removed, true)
@@ -420,6 +425,11 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	result.Checks["evalmod_native_vs_scalar"], _ = b268Error(polyRead, func(i int) complex128 {
 		return complex(rmsRefreshPolyValue(real(coeff[i]), m, cos, inv), 0)
 	})
+	start = mvbCPU(t)
+	removed.Resize(1, stcLevel)
+	if err := b268Observe(t, result, "evalmod_drop_unused_level", removed, start, p14.N(), stcLevel, 12, p14.DefaultScale()); err != nil {
+		return err
+	}
 	start = mvbCPU(t)
 	refreshed, err := ev.SlotsToCoeffs(removed, nil)
 	if err != nil {

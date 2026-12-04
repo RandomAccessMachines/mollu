@@ -128,7 +128,7 @@ func (a *reservedSlabArena) consume(persistent bool) error {
 	}
 	for _, d := range a.descriptors {
 		slot := &a.slots[d.slot]
-		if d.id.material == nil || slot.id != d.id || slot.epoch != d.epoch || slot.persistent != persistent || d.sub.Modulus != d.id.prime {
+		if d.id.material == nil || slot.id != d.id || slot.epoch != d.epoch || slot.persistent != persistent || d.sub == nil || d.sub.Modulus != d.id.prime {
 			return fmt.Errorf("stale or incompatible slab descriptor at slot %d epoch %d", d.slot, d.epoch)
 		}
 	}
@@ -328,7 +328,7 @@ func TestNativeReservedSlabSwitch(t *testing.T) {
 		t.Fatal(err)
 	}
 	keygen := rlwe.NewKeyGenerator(p)
-	calls := []struct{ rotation, q int }{{1, 15}, {1, 17}, {1, 33}, {3, 20}, {1, 64}, {1, 15}, {3, 20}, {1, 49}}
+	calls := []struct{ rotation, q int }{{1, 15}, {1, 17}, {1, 33}, {3, 20}, {1, 64}, {1, 15}, {3, 20}, {1, 49}, {3, 64}, {3, 64}}
 	for draw := 0; draw < 2; draw++ {
 		secret := keygen.GenSecretKeyNew()
 		original, err := rlwe.NewEncryptor(p, secret).EncryptNew(pt)
@@ -459,8 +459,9 @@ func TestNativeReservedSlabSwitch(t *testing.T) {
 			t.Logf("draw=%d gadget=%d q=%d slabs=%d hit=%d miss=%d hit_batches=%d miss_batches=%d peak_slots=%d", draw+1, gadget+1, call.q,
 				len(decks[gadget]), result.hits, result.misses, result.hitBatches, result.missBatches, result.peak)
 		}
-		if total.hits+total.misses != 999 || total.hitBatches == 0 || total.missBatches == 0 || total.evictions == 0 || total.crossQ == 0 || total.crossP == 0 ||
-			total.swaps != total.evictions+len(arena.held) || total.peak > 192 || cap(arena.backing)*8 != 3145728 || phaseWords != 739328 {
+		// B344's independent list-based replay predicts this public schedule.
+		if total.hits != 608 || total.misses != 1031 || total.hitBatches != 22 || total.missBatches != 36 || total.evictions != 147 || total.crossQ == 0 || total.crossP == 0 ||
+			total.swaps != 307 || total.swaps != total.evictions+len(arena.held) || total.peak != 192 || cap(arena.backing)*8 != 3145728 || phaseWords != 1067008 {
 			t.Fatalf("ownership or differential coverage changed: %+v, phase words %d", total, phaseWords)
 		}
 		t.Logf("draw=%d hits=%d misses=%d hit_batches=%d miss_batches=%d cross_q=%d cross_p=%d peak_slots=%d evictions=%d swaps=%d phase_words=%d",
@@ -476,21 +477,25 @@ func TestNativeReservedSlabRejectsStaleDescriptor(t *testing.T) {
 		t.Fatal(err)
 	}
 	a := newReservedSlabArena(16)
-	at := a.active[0]
-	slot := &a.slots[at]
-	slot.id = slabCoordinate{material: &rlwe.GadgetCiphertext{}, prime: 97}
-	slot.epoch = 7
 	destination := [2][]uint64{make([]uint64, 16), make([]uint64, 16)}
 	digit := make([]uint64, 16)
 	for i := range digit {
-		slot.words[0][i], slot.words[1][i], digit[i] = 1, 2, 3
+		digit[i] = 3
 	}
-	a.descriptors = append(a.descriptors, reservedDescriptor{
-		key: slot.words, destination: destination, digit: digit, sub: r.SubRings[0],
-		id: slot.id, slot: at, epoch: slot.epoch,
-	})
+	for row, at := range a.active[:2] {
+		slot := &a.slots[at]
+		slot.id = slabCoordinate{material: &rlwe.GadgetCiphertext{}, row: row, prime: 97}
+		slot.epoch = 7
+		for i := range digit {
+			slot.words[0][i], slot.words[1][i] = 1, 2
+		}
+		a.descriptors = append(a.descriptors, reservedDescriptor{
+			key: slot.words, destination: destination, digit: digit, sub: r.SubRings[0],
+			id: slot.id, slot: at, epoch: slot.epoch,
+		})
+	}
 	// A later same-address upload changed the epoch while preserving the ID.
-	slot.epoch++
+	a.slots[a.active[1]].epoch++
 	if err := a.consume(false); err == nil {
 		t.Fatal("stale descriptor was accepted")
 	}
@@ -501,6 +506,8 @@ func TestNativeReservedSlabRejectsStaleDescriptor(t *testing.T) {
 			}
 		}
 	}
-	slot.id = slabCoordinate{}
+	for _, at := range a.active[:2] {
+		a.slots[at].id = slabCoordinate{}
+	}
 	a.checkExit(t, nil)
 }

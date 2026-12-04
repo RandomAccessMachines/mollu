@@ -1315,3 +1315,18 @@ about the new arithmetic schedule and its cost.
 [Pinned scalar multiplication and rounding](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/scaling.go#L10-L43) ·
 [Finite-precision polynomial approximation](https://arxiv.org/abs/cs/0307009) ·
 [B284–287 decisions](decisions/batches-284-285.md)
+
+## Batches 288–290 · Additive splits and products of factors
+
+Chen, Chillotti and Song establish the Chebyshev variant of
+Paterson–Stockmeyer evaluation. Lee and coauthors combine
+lazy relinearization and rescaling with polynomial
+approximation for modular reduction. B288 compares a bounded
+set of different split points. B289 shares the native power
+basis across two real factors, and B290 measures its remaining
+rounding structure in a transparent model. The local profile
+comparisons leave any new polynomial evaluator and
+deployment benefit open.
+[Chen–Chillotti–Song, §4.3](https://eprint.iacr.org/2018/1043.pdf#page=14) ·
+[Lee et al., lazy BSGS](https://opencryptology.org/2020/1549) ·
+[B288–290 decisions](decisions/batches-288-290.md)

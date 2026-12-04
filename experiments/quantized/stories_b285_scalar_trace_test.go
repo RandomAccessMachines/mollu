@@ -6,6 +6,7 @@ import (
 	"math/cmplx"
 	"os"
 	"runtime"
+	"slices"
 	"testing"
 
 	"github.com/tuneinsight/lattigo/v6/circuits/ckks/dft"
@@ -133,8 +134,18 @@ func b285Cosine(cosine bignum.Polynomial, x complex128) complex128 {
 	return x*b1 - b2 + cosine.Coeffs[0].Complex128()
 }
 
+type b285StageRead func(string, *rlwe.Ciphertext, int, []complex128, []complex128) []complex128
+type b285CosineEval func(commonpoly.PowerBasis, rlwe.Scale, []complex128, []complex128, b285StageRead) (*rlwe.Ciphertext, []complex128)
+
 func b285Trace(t *testing.T, p ckks.Parameters, enc *ckks.Encoder, dec *rlwe.Decryptor, stock *mod1.Evaluator,
 	ct *rlwe.Ciphertext, inverse bignum.Polynomial, output uint64, inputs, targets []complex128, transparent bool) map[string]any {
+	t.Helper()
+	return b285TraceCosine(t, p, enc, dec, stock, ct, inverse, output, inputs, targets, transparent, 16, nil)
+}
+
+func b285TraceCosine(t *testing.T, p ckks.Parameters, enc *ckks.Encoder, dec *rlwe.Decryptor, stock *mod1.Evaluator,
+	ct *rlwe.Ciphertext, inverse bignum.Polynomial, output uint64, inputs, targets []complex128, transparent bool,
+	maxPower int, override b285CosineEval) map[string]any {
 	t.Helper()
 	const n = 20
 	eval, poly, parameters := stock.Evaluator, stock.PolynomialEvaluator, stock.Parameters
@@ -184,18 +195,37 @@ func b285Trace(t *testing.T, p ckks.Parameters, enc *ckks.Encoder, dec *rlwe.Dec
 		targetScale.Value.Sqrt(&targetScale.Value)
 	}
 	powers := commonpoly.NewPowerBasis(v, cosine.Basis)
-	checkSignedCKKSError(t, powers.GenPower(16, false, eval))
+	checkSignedCKKSError(t, powers.GenPower(maxPower, false, eval))
 	double := func(x complex128) complex128 { return 2*x*x - 1 }
 	lastPower, nominalPower := actual, nominal
 	for i, name := range []string{"T2", "T4", "T8", "T16"} {
+		if 2<<i > maxPower {
+			break
+		}
 		nominalPower = b285Map(nominalPower, double)
 		lastPower = stage(name, powers.Value[2<<i], 12-i, b285Map(lastPower, double), nominalPower)
 	}
 	clearCosine := func(x complex128) complex128 { return b285Cosine(cosine, x) }
-	v, err := poly.EvaluateFromPowerBasis(powers, cosine, rlwe.NewScale(targetScale))
-	checkSignedCKKSError(t, err)
+	var err error
+	stockLocal := b285Map(actual, clearCosine)
+	local := stockLocal
+	if override == nil {
+		v, err = poly.EvaluateFromPowerBasis(powers, cosine, rlwe.NewScale(targetScale))
+		checkSignedCKKSError(t, err)
+	} else {
+		v, local = override(powers, targetScale, actual, nominal, stage)
+	}
 	nominal = b285Map(nominal, clearCosine)
-	actual = stage("cosine", v, 8, b285Map(actual, clearCosine), nominal)
+	actual = stage("cosine", v, 8, local, nominal)
+	if override != nil {
+		report["cosine_error_against_stock_clear"] = b282MaxError(actual, stockLocal)
+		exponents := make([]int, 0, len(powers.Value))
+		for exponent := range powers.Value {
+			exponents = append(exponents, exponent)
+		}
+		slices.Sort(exponents)
+		report["shared_power_degrees"] = exponents
+	}
 	for i, name := range []string{"angle1", "angle2", "angle3"} {
 		checkSignedCKKSError(t, eval.MulRelin(v, v, v))
 		checkSignedCKKSError(t, eval.Add(v, v, v))
@@ -207,11 +237,13 @@ func b285Trace(t *testing.T, p ckks.Parameters, enc *ckks.Encoder, dec *rlwe.Dec
 		nominal = b285Map(nominal, double)
 		actual = stage(name, v, 7-i, b285Map(actual, double), nominal)
 	}
-	stockOut, err := stock.EvaluateAndScaleNew(ct, 1)
-	checkSignedCKKSError(t, err)
-	report["stock_output_matches"] = v.Equal(stockOut)
-	if !v.Equal(stockOut) {
-		t.Fatal("scalar trace changed the actual stock EvalMod output")
+	if override == nil {
+		stockOut, err := stock.EvaluateAndScaleNew(ct, 1)
+		checkSignedCKKSError(t, err)
+		report["stock_output_matches"] = v.Equal(stockOut)
+		if !v.Equal(stockOut) {
+			t.Fatal("scalar trace changed the actual stock EvalMod output")
+		}
 	}
 	wantScale := rlwe.NewScale(output)
 	final, err := poly.Evaluate(v, inverse, wantScale)

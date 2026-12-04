@@ -1,18 +1,31 @@
-# Resume Mollu after the stock cosine scale ceiling
+# Resume Mollu after the factored cosine precision failure
 
-**Next experiment.** Screen exact even Chebyshev factorizations
-`P=A+T_m B` for m = 12 and 14, keeping the fixed ideal degree-28
-polynomial. Compare each changed power basis and branch output
-with B286's priced stock schedule under the current QP
-budget, transform gain, Q1 output and complete chart. Check
-guard inequalities, integer multiplier and lowering precision,
-multiplication and switching costs in the transparent subring
-before issuing a native bank. The new factorization needs its
-own arithmetic checks and does not inherit the stock scale
-conditions. Use B265 as the transport control once a common
+**Next experiment.** Screen a high-only auxiliary prime
+about four bits smaller than the current P0 for the B289
+factor schedule. Keep the B281 low bridge, energy
+producer and its key distribution fixed. Reallocate the
+freed width to raise both leading and upper factor rescale
+scales. Preserve the declared QP size screen, public gain,
+output scale and untouched chart. Check exact splitting
+primes, scalar guards, multiplier rounding, key phase
+normalization and the transparent terminal gate before
+issuing a bank. If that profile qualifies, issue its
+high-basis keys separately and recheck the bridge and fresh
+precision. Use B265 as the transport control once a common
 encrypted normalized output is available.
-[B287 scale ceiling](batches/287-upper-giant.md) ·
+[B290 factor rescale diagnosis](batches/290-factor-attribution.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B288's five additive schedules at T12 and T14 fail their
+structural or transparent precision gates. B289's two
+real factors reduce native cosine error from 0.01021 to
+0.00116 at the same transparent input and key. The inverse
+still gives 0.34507 error at the 5e-4 gate, with an extra
+modeled ciphertext product. B290 traces the remaining
+failure mainly to earlier drops inside each factor. The
+comparison leaves timing, nonzero masks and full encrypted
+normalization open.
+[B288–290 decisions](decisions/batches-288-290.md)
 
 B287's Lean implication and checked prime floors bound
 the log₂ stock upper-giant post-drop scale below 13 for all

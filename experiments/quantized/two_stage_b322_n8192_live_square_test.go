@@ -427,6 +427,31 @@ func b322PublicGuard(t *testing.T, ci *b312Prepared, model twoStageModel) ([]map
 	return result, admitted
 }
 
+func b322FinishPlans(t *testing.T, workers map[string]b322Prepared, plans map[string]map[string]any) bool {
+	t.Helper()
+	unchanged := true
+	for _, arm := range b322Arms {
+		w := workers[arm]
+		plan := plans[arm]
+		after := w.fingerprint(t)
+		plan["material_sha256_after"] = after
+		unchanged = unchanged && plan["material_sha256_before"] == after
+	}
+	return unchanged
+}
+
+func (w *b322Prepared) runBoundTrial(t *testing.T, report map[string]any, inputs b304Inputs,
+	ordinal, block, position int, arm string, keys *b322Keys) b322Trial {
+	t.Helper()
+	// The existing evaluator checks can abort via testing.Fatal. Preserve
+	// a launched trial identity with the process log when they do so.
+	report["pending_trial"] = map[string]any{"draw": block, "arm": arm, "position": position,
+		"input": inputs.name, "input_sha256": inputs.digest, "client_ordinal": ordinal}
+	result := w.run(t, inputs, ordinal, keys)
+	delete(report, "pending_trial")
+	return result
+}
+
 func TestBatch322N8192LiveSquareSmoke(t *testing.T) {
 	if os.Getenv("MOLLU_B322_SMOKE") != "1" {
 		t.Skip("requires B322 correctness-only smoke")
@@ -473,6 +498,9 @@ func TestBatch322N8192LiveSquareClient(t *testing.T) {
 		"client_context_count": 0, "execution_complete": false, "accepted": false, "numerical_status": "incomplete"}
 	t.Cleanup(func() {
 		execution["ended_wall_ns"] = time.Now().UnixNano()
+		if _, startedTrial := report["pending_trial"]; startedTrial {
+			report["first_failure"] = "transaction_aborted"
+		}
 		writer := json.NewEncoder(file)
 		writer.SetIndent("", "  ")
 		checkSignedCKKSError(t, writer.Encode(report))
@@ -500,6 +528,7 @@ func TestBatch322N8192LiveSquareClient(t *testing.T) {
 	report["qualifications"] = launch.Configuration.Qualifications
 
 	workers := make(map[string]b322Prepared, len(b322Arms))
+	var ciProfile *b312Prepared
 	for _, arm := range b322Arms {
 		var before, after runtime.MemStats
 		runtime.ReadMemStats(&before)
@@ -511,13 +540,18 @@ func TestBatch322N8192LiveSquareClient(t *testing.T) {
 		plans[arm] = map[string]any{"prepare_ns": elapsed, "allocation_bytes": after.TotalAlloc - before.TotalAlloc,
 			"material_sha256_before": w.fingerprint(t), "server_workspace_count": 1}
 		if ci != nil {
-			rows, admitted := b322PublicGuard(t, ci, model)
-			report["ci_public_guard"] = rows
-			if !admitted {
-				report["numerical_status"], report["first_failure"] = "fail", "ci_public_guard"
-				t.Fatal("B322 CI public guard refused a frozen input panel")
-			}
+			ciProfile = ci
 		}
+	}
+	if ciProfile == nil {
+		t.Fatal("B322 public CI plan was not prepared")
+	}
+	rows, admitted := b322PublicGuard(t, ciProfile, model)
+	report["ci_public_guard"] = rows
+	if !admitted {
+		b322FinishPlans(t, workers, plans)
+		report["numerical_status"], report["first_failure"] = "fail", "ci_public_guard"
+		t.Fatal("B322 CI public guard refused a frozen input panel")
 	}
 	keys := b322NewKeys(t)
 	ordinal, accepted := 0, true
@@ -533,12 +567,12 @@ func TestBatch322N8192LiveSquareClient(t *testing.T) {
 			row["arm"], row["position"] = arm, position
 			arms = append(arms, row)
 			blockRow["arms"] = arms
-			primed := w.run(t, warm, ordinal, keys)
+			primed := w.runBoundTrial(t, report, warm, ordinal, block, position, arm, keys)
 			ordinal++
 			report["client_context_count"] = ordinal
 			row["warmup"], accepted = primed, primed.Passed
 			if accepted {
-				measured := w.run(t, holdout, ordinal, keys)
+				measured := w.runBoundTrial(t, report, holdout, ordinal, block, position, arm, keys)
 				ordinal++
 				report["client_context_count"] = ordinal
 				row["sample"], accepted = measured, measured.Passed
@@ -551,13 +585,7 @@ func TestBatch322N8192LiveSquareClient(t *testing.T) {
 			break
 		}
 	}
-	for _, arm := range b322Arms {
-		w := workers[arm]
-		plan := plans[arm]
-		after := w.fingerprint(t)
-		plan["material_sha256_after"] = after
-		accepted = accepted && plan["material_sha256_before"] == after
-	}
+	accepted = b322FinishPlans(t, workers, plans) && accepted
 	complete := ordinal == 2*len(b322Arms)*b322Blocks
 	report["execution_complete"], report["accepted"] = complete, complete && accepted
 	report["numerical_status"] = "fail"

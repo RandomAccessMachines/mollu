@@ -27,12 +27,15 @@ original CI-CKKS scale failed the synthetic score gate. B303
 qualifies CI-CKKS at multiplier 96 with the same chain and
 output contract after a disjoint public headroom screen. The
 measured tight frames total 7,833,664 B for BGV and 8,431,680 B
-for CI-CKKS. The next comparison measures complete fresh-client
-latency on equally occupied preloaded plans and keeps preparation
-and matched security separate.
+for CI-CKKS. B304 stops the complete fresh-client comparison
+at its first CI warmup, with two scores above 0.25 and zero
+complete paired blocks. Use a separate public final-score
+centering experiment to free coefficient headroom on the same
+CI basis and test whether a larger input scale clears the gate.
 [B301 phase model](batches/301-full-occupancy-bgv.md) ·
 [B302 native BGV](batches/302-dense-native.md) ·
-[B303 qualified CI-CKKS](batches/303-ci-scale.md)
+[B303 sampled CI-CKKS qualification](batches/303-ci-scale.md) ·
+[B304 terminal refusal](batches/304-dense-fresh-client.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

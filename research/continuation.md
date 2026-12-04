@@ -1,17 +1,21 @@
-# Resume Mollu after dense BGV and CI-CKKS qualification
+# Resume Mollu after the dense CI-CKKS warmup refusal
 
-**Next experiment.** Time one complete fresh-client classifier
-transaction under each preloaded public plan in the same eligible
-CPU window. Keep B302's exact dense BGV and B303's CI-CKKS at
-input scale `96·2²²`, with all 4,096 positions and original score
-dimensions in both arms. Use the same 1,536 archived and 2,560
-synthetic inputs per paired block, pay for tight frames and score
-delivery, and repeat the numerical and coefficient gates on fresh
-keys. Report unused evaluation-key banks and all physical frame
-bytes. A separate observation is required for cold plans, network,
-arbitrary batching arrivals and matched-security claims.
+**Next experiment.** Check whether alternative public final-score
+centers give CI-CKKS enough coefficient headroom for a larger input
+scale on the same Q, empty P, and model. Fold the center into the
+existing public bias, restore it at the original client release, and
+compare both center policies under the same public scale roster and
+headroom threshold. Keep the 4,096-row classifier and 0.25 complex
+gate. Use a disjoint public calibration set for selection and fresh
+encrypted stress inputs for qualification.
+B304's observer records a covered CPU window and no sampled
+interference. The first CI warmup failed at 0.2830333 with zero
+rounded score mistakes. BGV passed the preceding warmup and request
+exactly. B304 closed with zero paired observations. The archived two
+B303 qualifying draws and the new refusal cover different inputs.
 [B302 exact native path](batches/302-dense-native.md) ·
-[B303 scale gate and native CI control](batches/303-ci-scale.md)
+[B303 scale gate and native CI control](batches/303-ci-scale.md) ·
+[B304 terminal refusal](batches/304-dense-fresh-client.md)
 
 B301 verifies the dense zero-mask phase through both early drops.
 The physical 7.09% tight-frame saving against equal occupancy is

@@ -1,0 +1,20 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b263-paired-head", "pid": 9942, "ram_mib": 3072, "reservation_id": "426886fe-aa3f-4665-b2af-a63d127d1edf", "scratch_mib": 128, "started_wall_ns": 1796343797850101000, "vram_mib": 0}
+=== RUN   TestBatch254NativeFourKeyFold
+    stories_b254_native_four_key_fold_test.go:403: B254 draw 0 direct 0.00017711512, compact 0.00017711507, paired complex difference 2.950185e-10
+    stories_b254_native_four_key_fold_test.go:403: B254 draw 1 direct 0.0001868099, compact 0.00018680999, paired complex difference 2.2969147e-10
+--- PASS: TestBatch254NativeFourKeyFold (0.35s)
+=== RUN   TestBatch263SmallRingPairedHeads
+=== RUN   TestBatch263SmallRingPairedHeads/no_p_radix16
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00030291259 and energy 0.00018785795
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00030905711 and energy 0.00018507895
+=== RUN   TestBatch263SmallRingPairedHeads/small_p_radix28
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00031026089 and energy 0.00018504456
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00030893572 and energy 0.0001851299
+=== RUN   TestBatch263SmallRingPairedHeads/small_p_singleton
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00031186856 and energy 0.00018293081
+    stories_b263_small_ring_paired_heads_test.go:337: B263 model residual 0.00030431512 and energy 0.00018957628
+--- PASS: TestBatch263SmallRingPairedHeads (0.17s)
+    --- PASS: TestBatch263SmallRingPairedHeads/no_p_radix16 (0.06s)
+    --- PASS: TestBatch263SmallRingPairedHeads/small_p_radix28 (0.06s)
+    --- PASS: TestBatch263SmallRingPairedHeads/small_p_singleton (0.04s)
+PASS

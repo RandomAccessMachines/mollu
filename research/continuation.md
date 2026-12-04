@@ -1,16 +1,23 @@
 # Resume Mollu after retaining the live classifier square
 
-**Next experiment.** Compare the complete preloaded B309 BGV and
-B312 H47 CI-CKKS transactions in a bound CPU window. H47's wider
-retained basis and higher precision pass all six sampled runs. The
-three frames total 17,443,936 B and the worst square error is
-0.032752. The comparison preserves the ten score outputs, the same
-4,096 queries and the same half-unit square gate. It charges all
-three frames and fresh-client execution. For a release-only graph the strong
-control obtains the square from the scores on the trusted client.
-This experiment requires the server to compute the encrypted square.
+**Next experiment.** Repeat the B313 4,096-query whole transaction
+after declaring a common security floor and screening the actual
+emitted keyless profiles. Both native profiles have the same sampled
+output contract and distinct ciphertext moduli and ring structures.
+Enumerate the realized encryption exposure and verify root order if
+changing either ring. Preserve the live server-side square, all ten
+scores, exact integer release and the same half-unit CI gate. Keep
+the original B313 claims tied to its pinned N4096 profiles.
+
+B313 wins all twelve eligible pairs against H47 CI-CKKS. The BGV
+paired-median wall ratio is 0.550305 and all three tight frames
+total 11,431,008 B versus 17,443,936 B. Both plans meet every
+gate in the timed and warmup runs. The strong release-only control
+squares the already released scores on the trusted client. The
+measured contract requires that the evaluator produce the square.
 [B312 native CI](batches/312-native-h47.md) ·
-[Frozen complete comparison](batches/313-keyless-continued-client-spec.md)
+[B313 bound result](batches/313-keyless-continued-client.md) ·
+[Decisions](decisions/batches-307-313.md)
 
 B307's transparent Q0 square passed and every masked square slot
 failed. Exact replay traced the change to nonzero off-coset wraps.

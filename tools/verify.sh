@@ -526,6 +526,7 @@ python3 -m experiments.replay_b311_ci_square_rescale --verify
 lake env lean experiments/ReferenceCISquareHeadroom.lean
 python3 -m experiments.stories_b312_ci_precision_headroom --verify
 python3 -m experiments.replay_b312_native_h47 --verify
+python3 -m experiments.replay_b313_live_square benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8 --require-eligible --verify-summary
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

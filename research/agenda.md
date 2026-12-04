@@ -51,15 +51,17 @@ The live classifier square fails on the original BGV basis.
 B309 retains one extra prime through the two classifier drops,
 then squares the actual encrypted contrast at the wider prefix.
 All four fresh draws give exact field squares and original scores.
-The complete three frames occupy 11,431,008 B. The studied CI
-schedule B310 fails at its square output. B311 separates an exact
-mixed-packet mean-capacity miss, inherited contrast error, and
-the much larger additional componentwise rescale residual. Price
-the same complete workload against a CI control with adequate
-contrast precision and a sufficiently wide unscaled square.
+The studied CI schedule B310 fails at its square output. B311
+separates a mixed-packet capacity miss, inherited contrast error,
+and the additional componentwise rescale residual. B312 qualifies
+H47 with a wider unscaled square. B313 measures a 44.97% paired
+wall saving and 34.47% fewer tight-frame bytes for retained BGV
+against H47 across twelve eligible blocks. Establish comparable
+concrete security on actual profiles before the next full run.
 [B307 masked failure](batches/307-masked-score-square.md) ·
 [B309 retained BGV](batches/309-retained-bgv-square.md) ·
-[B311 precision and phase diagnosis](batches/311-ci-square-rescale.md)
+[B311 precision and phase diagnosis](batches/311-ci-square-rescale.md) ·
+[B313 eligible comparison](batches/313-keyless-continued-client.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

@@ -8,10 +8,12 @@
 | B310 | Close the first retuned CI profile. | All predecessor gates pass across six fresh draws. Every square output fails the strict half-unit gate. [Native CI](../batches/310-retuned-ci-square.md) |
 | B311 | Close removal of the last rescale alone. | The unchanged mixed request exceeds ideal constant-coefficient capacity. The sampled synthetic high square inherits contrast error. Native componentwise rounding adds a much larger residual in all three masked runs. [Split and conditional proof](../batches/311-ci-square-rescale.md) · [Independent review](../reviews/batch-310-311-independent.md) |
 | B312 | Qualify H47 as the keyless CI control for a CPU test. | The exact headroom scout retains three primes for the square and a two-prime original-score reply. Six native draws pass the same strict integer release with worst square error 0.032752 at 17,443,936 B. [Exact scout](../batches/312-ci-precision-headroom-scout.md) · [Native CI](../batches/312-native-h47.md) · [Independent review](../reviews/batch-312-independent.md) |
+| B313 | Retain the scoped complete CPU and wire win. | BGV wins all twelve eligible pairs, takes 44.97% less paired wall time, and sends 34.47% fewer bytes with the live server-side square and every accuracy gate. [Complete paired evidence](../batches/313-keyless-continued-client.md) |
 
 The two qualifying native designs expose distinct modulus products
 and ring structures. Both avoid evaluation keys. Preserve the
-separate primitive evidence and security obligations. The next
-joint decision requires the full transaction with the live square,
-every accuracy gate, and the prepared-plan CPU boundary.
+separate primitive evidence and security obligations. The result
+repairs the original BGV narrow-square failure while retaining a
+qualified native CI comparator. Establish a declared common
+security floor on actual profiles before the next full comparison.
 [Frozen comparison](../batches/313-keyless-continued-client-spec.md)

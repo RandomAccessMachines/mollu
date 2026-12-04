@@ -6945,17 +6945,17 @@
       "theorems": ["Mollu.CanonicalFieldSquare.square_injective_on_half"],
       "assumptions": ["ALG-154", "ALG-156", "ALG-157"],
       "expected_correctness": "B307 fails all native square slots at Q0. B309 recovers the original ten scores, live field squares and trusted integer squares exactly on four fresh draws, with no observed centered phase wrap. B310 and B311 miss the square gate. The conditional B311 capacity example applies to the frozen mixed packet, and its componentwise phase quotient equality is checked on the archived native data. B312 H47's additional retained capacity and increased contrast scale meet the absolute complex gates on six new draws.",
-      "complexity": "The qualified path has one additional retained prime, a degree-eight tensor and ordinary output projection. This round measures actual framed bytes and samples encrypted correctness.",
-      "memory": "The B309 tight request and two replies total 11431008 bytes. Qualified B312 H47 uses 17443936 bytes. Both have zero evaluation-key bytes. Peak live memory remains open.",
+      "complexity": "The qualified path has one additional retained prime, a degree-eight tensor and ordinary output projection. B313 measures 0.550305 of H47 paired median wall latency with all twelve key blocks faster on the fixed full-occupancy transaction.",
+      "memory": "The B313 BGV tight request and two replies total 11431008 bytes. CI uses 17443936 bytes. Both have zero evaluation-key bytes. Median cumulative allocation is 65306448 versus 133304360 bytes. Peak live memory remains open.",
       "weaknesses": ["Integer square recovery is terminal and conditional on the canonical magnitude domain. A subsequent live consumer must accept the field image or pay for a conversion. The original scores would permit a client-side square under a different release-only workload. Uniform phase/noise and matched-security rankings remain open."],
       "counterexamples": ["benchmarks/batch-307-masked-score-square-raw.json", "benchmarks/batch-308-retained-contrast-scout.json", "benchmarks/batch-310-retuned-ci-square-replay.json", "benchmarks/batch-311-ci-square-rescale-replay.json", "experiments/ReferenceCISquareHeadroom.lean"],
       "implementation": ["experiments/quantized/two_stage_b307_native_contrast_test.go", "experiments/quantized/two_stage_b309_retained_bgv_test.go", "experiments/quantized/two_stage_b311_ci_rescale_test.go", "experiments/replay_b309_retained_bgv.py"],
-      "benchmarks": ["benchmarks/batch-309-retained-bgv-square-raw.json", "benchmarks/batch-309-retained-bgv-square-replay.json", "benchmarks/batch-311-ci-square-rescale-raw.json.gz", "benchmarks/batch-312-native-h47-raw.json.gz"],
-      "review": "research/reviews/batch-308-309-independent.md",
-      "status": {"field_magnitude_uniqueness": "Formally proved for strict half interval", "native_retained_phase": "Sampled exact on four draws", "ci_precision": "B310 and B311 refuted, B312 H47 sampled pass", "latency": "Unmeasured", "security": "Open"},
-      "outcome": {"class": "D", "scope": "A sampled live encrypted successor and independently localized failures on the studied cheaper BGV and CI schedules."},
-      "decision": "Keep retained BGV as the exact full-square control. Close the original-chain square and same-profile CI release variants.",
-      "next": "Compare the qualified B309 and H47 complete fresh-client transactions under the bound CPU observer."
+      "benchmarks": ["benchmarks/batch-309-retained-bgv-square-raw.json", "benchmarks/batch-309-retained-bgv-square-replay.json", "benchmarks/batch-311-ci-square-rescale-raw.json.gz", "benchmarks/batch-312-native-h47-raw.json.gz", "benchmarks/batch-313-live-square-client/75e18104-5dbd-4cad-855c-d44b91488cf8/summary.json"],
+      "review": "research/reviews/batch-313-independent.md",
+      "status": {"field_magnitude_uniqueness": "Formally proved for strict half interval", "native_retained_phase": "Sampled exact on four draws", "ci_precision": "B310 and B311 refuted, B312 H47 sampled pass", "latency": "Eligible 12-block paired win over qualified H47", "security": "Open"},
+      "outcome": {"class": "D", "scope": "A complete sampled CPU and wire win with a live encrypted quadratic after the fixed classifier, with separate narrow-chain negative results."},
+      "decision": "Keep retained BGV as the exact full-square control with its scoped comparative win. Close the original-chain square and same-profile CI release variants.",
+      "next": "Screen the actual native transcripts at a declared common security floor and rerun this fixed 4096-query complete workload."
     }
   ],
   "batches": [
@@ -7270,6 +7270,7 @@
     "309",
     "310",
     "311",
-    "312"
+    "312",
+    "313"
   ]
 }

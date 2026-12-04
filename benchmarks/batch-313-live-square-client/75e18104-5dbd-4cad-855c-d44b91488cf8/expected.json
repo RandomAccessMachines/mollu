@@ -1,0 +1,125 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "75e18104-5dbd-4cad-855c-d44b91488cf8",
+  "protocol": "mollu-batch313-classifier-live-square/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "classifier-live-square",
+    "log_n": 12,
+    "query_count": 4096,
+    "draws": 12,
+    "timed_inputs": 1,
+    "warmups": 1,
+    "arm_order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "gomaxprocs": 1,
+    "gomemlimit": "2200MiB",
+    "gogc": "100",
+    "spec_sha256": "a743f358cce2c5d20977587e1cb5beaf4416ecdb9e24b21a3eda5a2d256390e6",
+    "holdout_sha256": "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619",
+    "calibration_sha256": "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854",
+    "qualifications": {
+      "bgv": "54f18d1d1deb927eb7d37bfd38fb876ac7e045ba673ab4a79b20e7b18019d50f",
+      "bgv_review": "4ca7c72bacc407c65fcb4f5fbc9be93f0dbd84e0dd2eaab5a44bae50213bc10f",
+      "ci": "df3960dbcbd3de48cb2341c53f3b89d94cda0a5de3f3c1297885e0a8e812dc86",
+      "ci_review": "aa2d4215027eb4e06111754dd33474cd227fbe9e379c32d21daef77191e130f8"
+    }
+  },
+  "configuration_sha256": "91b3f4a6197c4ab6957144f850158d15990fbd38c58886442f4877040fa56120",
+  "source_revision": "f6db6d68a1747d3ba73bf4fe690b1725c89bb4d6",
+  "source_dirty": false,
+  "source_tree_sha256": "2bdf792f6f3ab1c5a59ddbf7a5b46b32d9a280dd3ca68e1ef1a16494f49a0ca8",
+  "executable_sha256": "9fc3ff20f202fad20973730e25fcbfe248c5287e7cac5cae59d5e5d815abe5e5",
+  "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/experiments/quantized",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/.check/b313-campaign/prepared-v1/quantized.test",
+    "-test.run=^TestBatch313LiveSquareClient$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "2200MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "classifier-live-square",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/.check/b313-campaign/series/75e18104-5dbd-4cad-855c-d44b91488cf8/campaign.json",
+    "MOLLU_EXECUTION_UUID": "75e18104-5dbd-4cad-855c-d44b91488cf8",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/.check/b313-campaign/series/75e18104-5dbd-4cad-855c-d44b91488cf8/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0BSsCxQ:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0IggpOM:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin:/Users/leekt/.docker/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/.check/b313-campaign/prepared-v1/quantized.test",
+    "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/experiments/quantized",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/worktrees/b313-keyless-live-square/.check/b313-campaign/prepared-v1/quantized.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796369421514543000,
+      "monotonic_ns": 603274928531312
+    },
+    "exit": 0,
+    "source_revision": "f6db6d68a1747d3ba73bf4fe690b1725c89bb4d6",
+    "source_dirty": false,
+    "source_tree_sha256": "2bdf792f6f3ab1c5a59ddbf7a5b46b32d9a280dd3ca68e1ef1a16494f49a0ca8",
+    "qualifications": {
+      "bgv": "54f18d1d1deb927eb7d37bfd38fb876ac7e045ba673ab4a79b20e7b18019d50f",
+      "bgv_review": "4ca7c72bacc407c65fcb4f5fbc9be93f0dbd84e0dd2eaab5a44bae50213bc10f",
+      "ci": "df3960dbcbd3de48cb2341c53f3b89d94cda0a5de3f3c1297885e0a8e812dc86",
+      "ci_review": "aa2d4215027eb4e06111754dd33474cd227fbe9e379c32d21daef77191e130f8"
+    },
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "9fc3ff20f202fad20973730e25fcbfe248c5287e7cac5cae59d5e5d815abe5e5",
+    "ended": {
+      "wall_ns": 1796369423726044000,
+      "monotonic_ns": 603277140022166
+    }
+  },
+  "prepared_sha256": "a3685db2b9bfee4650bd72493d26cf846d225732909cb46b842ab65962aae878",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "24e5515e-d347-477a-8225-94a3a25a9081",
+    "host": "leektui-MacBookPro.local",
+    "coordinator": "mollu-b313",
+    "evidence": "Prune Herdr pane wP:p3 acknowledged B313; prune-hold.json SHA-256 7465d7334d9138350d6303b5db8e213fa79cffb4b7ba57a19ae27f1dc80670e8",
+    "start_wall_ns": 1796369470548794000,
+    "end_wall_ns": 1796369530548794000,
+    "coordination_end_wall_ns": 1796369685410252000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ]
+  },
+  "reservation_sha256": "7ec1aa9c3e4248b0c3a4f3d6f210f491cc399d949b01602b309535348f8d1a17"
+}

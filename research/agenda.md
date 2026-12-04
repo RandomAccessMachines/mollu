@@ -77,6 +77,15 @@ screen. [B314 exposure](batches/314-security-fairness-scout.md) ·
 [B316 native correctness](batches/316-bgv-sized-keep.md) ·
 [B319 native CI](batches/319-ci-n8192-native.md)
 
+B321 passes full masked square correctness with the smaller BGV
+message codec at the same ambient degree, Q and actual frame
+lengths as B316. B320 exposes why a decoder-only projection
+cannot rescue the failed B315 basis. Compare B316, B321 and the
+qualified B319 CI control with actual fresh client costs, one
+bound timing window and the same 4,096-query output contract.
+[B320 parity result](batches/320-bgv-even-chart-scout.md) ·
+[B321 native packing](batches/321-bgv-native-sparse.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

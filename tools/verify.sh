@@ -533,6 +533,7 @@ python3 -m experiments.replay_b316_bgv_sized_keep --verify
 python3 -m experiments.stories_b317_ci_preserved_scales --verify
 python3 -m experiments.stories_b318_ci_sized_square_prime --verify
 python3 -m experiments.replay_b319_ci_n8192 --verify
+python3 -m experiments.stories_b320_bgv_even_chart --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

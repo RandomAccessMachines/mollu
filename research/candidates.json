@@ -7008,6 +7008,32 @@
       "outcome": {"class": "D", "scope": "A qualified, narrower CI comparator for the complete fixed integer release at N8192."},
       "decision": "Use the actual B319 basis for the next CPU comparison and preserve B317's scoped guard refusal.",
       "next": "Freeze the paired N8192 whole transaction after checking whether the standard BGV small-message packing path yields a stronger baseline."
+    },
+    {
+      "id": "FHE-206",
+      "title": "Smaller client BGV message transforms at the retained N8192 degree",
+      "origin": "B320 separates B316's repeated inversion-fiber layout from a genuine degree-4096 X^2 chart on the same ambient BGV ring.",
+      "prior_art": ["CRT/SIMD packing", "Coefficient-subring embeddings", "B242 small-message ingress and trusted projection"],
+      "novelty": "An application-specific reuse of the existing small-message codec as a stronger complete-workload control. The subring embedding and root averaging are established algebra.",
+      "hypothesis": "The B316-classifier square can preserve its output contract when the logical message uses a smaller transform, while leaving the exposed ciphertext ring and serialized material fixed.",
+      "construction": "Encode the 4096 model queries in the smaller split plaintext ring. Use the X^2 embedding and full N8192 encryption, both original early drops, and the same degree-eight square. After full decryption, project onto the smaller ring using the paired CRT roots before integer release.",
+      "specification": "research/batches/321-bgv-native-sparse-spec.md",
+      "manuscript": "research/batches/321-bgv-native-sparse.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-156", "ALG-158", "ALG-160"],
+      "expected_correctness": "Decoder-only projection leaves 4096 wrong smaller-ring field positions on each failed B315 masked draw. B321's actual re-encoded larger-basis path passes one transparent and four fresh masked draws.",
+      "complexity": "Modeled client transform lengths halve, with charged replication and averaging and the same full ciphertext tensor work. Complete and partial latency remain open.",
+      "memory": "The same three full-ring frames total 23563360 actual bytes and expose zero evaluation-key bytes. Live memory, upload and allocations require fresh measurements.",
+      "weaknesses": ["Discarding odd input terms before forming a square changes the even output. Trusted projection is a release operation. A generic live encrypted conversion or uniform phase guarantee does not follow."],
+      "counterexamples": ["benchmarks/batch-320-bgv-even-chart-scout.json"],
+      "implementation": ["experiments/stories_b320_bgv_even_chart.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go"],
+      "benchmarks": ["benchmarks/batch-321-bgv-native-sparse-replay.json"],
+      "review": "research/reviews/batches-320-321-independent.md",
+      "status": {"small_message_release": "Sampled exact on five native draws", "old_basis_decoder_only": "Refuted on all three masked B315 draws", "latency": "Unmeasured", "security": "Scoped keyless transcript and ordinary screen"},
+      "outcome": {"class": "D", "scope": "A tested alternative client codec and separate exact evidence against decoder-only salvage of the small retained radius."},
+      "decision": "Keep both B316 and B321 as complete standard BGV controls. Retain B319 as the matching output CI control.",
+      "next": "Run a balanced bound comparison at the same 4096 logical inputs and physical rank 8192, charging fresh client bindings and all frames."
     }
   ],
   "batches": [
@@ -7329,6 +7355,8 @@
     "316",
     "317",
     "318",
-    "319"
+    "319",
+    "320",
+    "321"
   ]
 }

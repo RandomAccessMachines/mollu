@@ -1,12 +1,25 @@
-# Resume Mollu after retaining the live classifier square
+# Resume Mollu with the qualified N8192 classifier controls
 
-**Next experiment.** Compare the complete B316 standard BGV and
-B319 CI-CKKS transactions at N8192 in one bound CPU window. Check
-the exact BGV smaller-message packing hypothesis before freezing
-its arm. Preserve the 4,096 independent queries, actual server-side
-square, ten original scores and strict half-unit CI gate. Use an
-explicit ordinary-LWE reference screen and preserve the separate
-native security obligations. Keep B313 timing at its original N4096.
+**Next experiment.** Compare the complete B316 and B321 BGV
+transactions with B319 CI-CKKS in a balanced N8192 CPU campaign.
+Keep one fresh client in each arm at the same 4,096 independent
+queries, charge the actual three frames, and preserve the live
+encrypted square and strict half-unit CI release. This separates
+the benefit of the smaller BGV message codec from the BGV/CI
+whole-transaction comparison. Use an explicit ordinary-LWE
+reference screen and preserve the separate security obligations.
+Keep B313 timing at its original N4096.
+
+B320 closes a decoder-only salvage of B315. Even-coordinate
+wraps leave all 4,096 projected squares wrong in each archived
+masked square. B321 qualifies true X² ingress and trusted root
+averaging at B316's wider basis. It preserves the ambient secret,
+full ciphertext arrays, and all 23,563,360 B of tight frames.
+The possible gain lies in client transforms. Hold the original
+repeated-row BGV control in the next comparison because root
+replication and projection incur their own work.
+[B320 exact parity checks](batches/320-bgv-even-chart-scout.md) ·
+[B321 native codec](batches/321-bgv-native-sparse.md)
 
 B319 qualifies the smaller-input-scale CI plan, using two
 retained limbs for the original scores and three for the square.

@@ -1,0 +1,9 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b271-paid-scale", "pid": 46757, "ram_mib": 2600, "reservation_id": "eb9d5888-f509-4d47-8e99-e0bc78ad1ecb", "scratch_mib": 160, "started_wall_ns": 1796348866940276000, "vram_mib": 0}
+=== RUN   TestBatch271PaidScaleRMS
+    stories_b271_paid_scale_test.go:265: B271 B draw 0 residual 2.6756849e-05 / 0.00031057268, chart true, qualified true, first failure 
+    stories_b271_paid_scale_test.go:265: B271 C draw 0 residual 2.5970587e-05 / 0.00031267056, chart true, qualified true, first failure 
+    stories_b271_paid_scale_test.go:265: B271 B draw 1 residual 2.5783311e-05 / 0.00030588359, chart true, qualified true, first failure 
+    stories_b271_paid_scale_test.go:265: B271 C draw 1 residual 2.8482391e-05 / 0.00031906709, chart true, qualified true, first failure 
+--- PASS: TestBatch271PaidScaleRMS (0.38s)
+PASS
+ok  	mollu/experiments/quantized	0.875s

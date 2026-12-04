@@ -1,13 +1,21 @@
-# Resume Mollu at charged multi-slab CPU dispatch
+# Resume Mollu at protected slab batches
 
-**Next experiment.** Build one fused CPU slab path with bounded
-staging at realistic modulus depth. Bind the actual source
-identity and count every staged byte, destination allocation,
-scratch buffer and dispatch. Compare the complete switch with the
-prepared native path on paired ciphertexts, with both components
-and the same final lowering. Use the pinned session to check if the
-batch geometry preserves B340's traffic gain before changing a
-runtime default. [Current decisions](decisions/batches-340-342.md)
+**Next experiment.** Reserve a bounded pool of active slabs for
+pending arithmetic inside the 768 MiB key cap. Keep the same
+source identity and public gadget contracts. Replay the extra
+misses, dispatches, gathered bytes and scratch lifetimes against
+B340 and B343. Only after the joint gate passes, compare one
+CPU batch implementation with native whole-prefix and active
+backing on paired ciphertexts. [Current decisions](decisions/batches-340-343.md)
+
+B343 rules out changing only the descriptor batch size with
+the same uploads and victims. The 32-reference schedule saves
+35.20% modeled arithmetic calls against a 90% gate. Its fixed
+physical overwrites leave at most 36.06% savings even with
+unlimited descriptors. Separate descriptor transfers raise the
+combined call count. The current Prune API uses contiguous spans
+and a single key backing, so a multi-slab consumer needs an
+explicit ownership contract. [Dispatch bound](batches/343-prune-dispatch-coalescing.md)
 
 B340 shares immutable source coordinates across active Q shapes.
 It cuts modeled stock uploads by 29.19% against B337 and 25.64%

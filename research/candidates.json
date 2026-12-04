@@ -7534,6 +7534,31 @@
       "outcome": {"class": "D", "scope": "Sampled CPU switch correspondence and machine-checked address arithmetic."},
       "decision": "Keep the reduced-ring correspondence. Require a charged multi-slab dispatch and buffer-lifetime measurement before rollout.",
       "next": "Test a bounded fused CPU slab batch against active native switching with equal inputs and material."
+    },
+    {
+      "id": "FHE-227",
+      "title": "Guarded descriptor batching under fixed physical slab evictions",
+      "origin": "B343 tests whether B340's exact page admissions can support longer contiguous groups of arithmetic references.",
+      "prior_art": ["Slab key reuse in B340", "Bounded dispatch batching", "Generation-checked buffer ownership"],
+      "novelty": "A reproducible dispatch lower bound for the fixed slab trace and immediate upload contract.",
+      "hypothesis": "A 32-reference guarded batch reduces modeled arithmetic calls by at least 90 percent with unchanged B340 traffic and live key bytes.",
+      "construction": "Defer accumulation until the next miss would overwrite a pending slot, the descriptor limit is reached, or the gadget ends. Preserve the physical slot generation and single final lowering.",
+      "specification": "research/batches/343-prune-dispatch-coalescing-spec.md",
+      "manuscript": "research/batches/343-prune-dispatch-coalescing.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-180"],
+      "expected_correctness": "The fixed page and victim stream reproduces, exact toy accumulator words agree, and the generation guard rejects the first stale key reference before arithmetic.",
+      "complexity": "Stock arithmetic calls fall from 1823114 to 1181412, a 35.20 percent drop. Adjacent overwritten-page pairs impose at least 1165692 calls even with unlimited descriptors. Separate descriptor uploads increase the modeled total transfer and arithmetic calls.",
+      "memory": "The B340 page cap remains exact in the replay. One gather buffer and both descriptor tables are charged separately. No physical latency or memory peak follows from the counts.",
+      "counterexamples": ["benchmarks/batch-343-prune-dispatch-coalescing.json"],
+      "implementation": ["experiments/replay_b343_prune_dispatch.py", "experiments/review_b343_descriptor_intervals.py"],
+      "benchmarks": ["benchmarks/batch-343-prune-dispatch-coalescing.json"],
+      "review": "research/reviews/batch-343-independent.md",
+      "status": {"dispatch_gate": "Missed", "cap_and_slab_uploads": "Exact B340 match", "toy": "Exact conditional lowering and stale-reference counterexample", "native": "Unexecuted"},
+      "outcome": {"class": "C", "scope": "A restricted lower bound and negative cost decision for the fixed physical page schedule."},
+      "decision": "Close same-victim descriptor batching. A different residency schedule must price every protected page and its transfer consequences.",
+      "next": "Reserve bounded transient key storage for live references and test its joint dispatch and upload effect within the same cap."
     }
   ],
   "batches": [
@@ -7878,6 +7903,7 @@
     "339",
     "340",
     "341",
-    "342"
+    "342",
+    "343"
   ]
 }

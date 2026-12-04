@@ -1,5 +1,7 @@
 # B340 · Same-key cross-prefix slabs clear the modeled upload gate
 
+The archived traces and exact receipt are available in Mollu. Access to the pinned Prune source now requires an authorized checkout. That checkout is needed for the optional source-bound rerun, while the archived trace replay is self-contained.
+
 Sharing identical key slabs across active Q prefixes reduces stock modeled uploads to **5,173,996,945,408 B** under the same 768 MiB cap. That is **29.19% below** B337's active-prefix whole-key reference and **25.64% below** B338's fixed-order slab reference. Both other traces improve against both references. Key requests, slab traversal and the active transfer budget stay fixed. This qualifies the identity rule for a small implementation differential. [Frozen comparison](340-prune-cross-prefix-spec.md) · [Exact trace receipt](../../benchmarks/batch-340-prune-cross-prefix.json)
 
 | Public trace | B337 whole-key upload bytes | B338 separate-shape slab bytes | B340 same-source slab bytes | B340 misses |

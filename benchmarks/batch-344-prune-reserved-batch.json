@@ -1,0 +1,395 @@
+{
+  "bound_receipts": {
+    "B340": "c164ef7dba9d11f59d8c0914937dc093c99069e29713b9b679daf446b1135929",
+    "B343": "bfb1e2764b761d9719798a4e0f0449c61baef0833f47d63c56a5bdd9d4c067ab"
+  },
+  "fixed_capacity": {
+    "batch_slots": 32,
+    "full_slabs": 192,
+    "persistent_slots": 160,
+    "total_key_slot_allocation_bytes": 805306368
+  },
+  "fixed_trace_model": {
+    "candidate_meets_all_modeled_gates": true,
+    "gates": {
+      "other_trace_key_bytes": true,
+      "physical_payload": true,
+      "stock_five_percent_key_bytes": true,
+      "stock_ninety_percent_arithmetic": true
+    },
+    "traces": {
+      "archived_stock": {
+        "b337_key_upload_bytes": 7306959912960,
+        "b340_immediate_arithmetic_calls": 1823114,
+        "b340_key_upload_bytes": 5173996945408,
+        "b340_transfer_plus_arithmetic_calls": 3056691,
+        "b343_fixed_arithmetic_calls": 1181412,
+        "b343_fixed_arithmetic_lower_bound": 1165692,
+        "b343_transfer_plus_arithmetic_calls": 3596401,
+        "descriptor_storage_on_each_host_and_device": 512,
+        "descriptor_upload_bytes": 29169824,
+        "host_gather_read_bytes": 5459712933888,
+        "host_gather_source_runs": 2603394,
+        "host_gather_write_bytes": 5459712933888,
+        "key_upload_bytes": 5459712933888,
+        "peak_live_key_bytes": 805306368,
+        "replay": {
+          "arithmetic_calls": 60599,
+          "arithmetic_calls_by_batch_kind": {
+            "hit": 16988,
+            "miss": 43611
+          },
+          "batch_length_histogram": {
+            "1": 2,
+            "2": 164,
+            "3": 16,
+            "4": 501,
+            "5": 43,
+            "6": 94,
+            "7": 32,
+            "8": 755,
+            "9": 8,
+            "10": 65,
+            "11": 205,
+            "12": 351,
+            "13": 17,
+            "14": 111,
+            "15": 8,
+            "16": 444,
+            "17": 288,
+            "18": 56,
+            "19": 78,
+            "20": 1066,
+            "21": 282,
+            "22": 328,
+            "23": 848,
+            "24": 662,
+            "25": 159,
+            "26": 1011,
+            "27": 51,
+            "28": 858,
+            "29": 555,
+            "30": 193,
+            "31": 418,
+            "32": 50930
+          },
+          "batch_releases": 1254132,
+          "demands": 1823114,
+          "descriptor_upload_calls": 60599,
+          "end_persistent_slots": 160,
+          "first_promotion": {
+            "filled_batch_slot": 160,
+            "gadget": 0,
+            "page": 0,
+            "uploaded_and_consumed_before_swap": true,
+            "vacant_persistent_slot": 0
+          },
+          "gadgets": 10547,
+          "hits": 521417,
+          "key_upload_calls": 1301697,
+          "misses": 1301697,
+          "ownership_swaps": 47565,
+          "peak_live_slots": 192,
+          "persistent_evictions": 47405,
+          "transfer_plus_arithmetic_calls": 1422895
+        },
+        "single_host_gather_storage_bytes": 4194304
+      },
+      "hoisted_cse_greedy": {
+        "b337_key_upload_bytes": 7305433186304,
+        "b340_immediate_arithmetic_calls": 1822664,
+        "b340_key_upload_bytes": 5172155645952,
+        "b340_transfer_plus_arithmetic_calls": 3055802,
+        "b343_fixed_arithmetic_calls": 1180815,
+        "b343_fixed_arithmetic_lower_bound": 1165099,
+        "b343_transfer_plus_arithmetic_calls": 3594768,
+        "descriptor_storage_on_each_host_and_device": 512,
+        "descriptor_upload_bytes": 29162624,
+        "host_gather_read_bytes": 5457821302784,
+        "host_gather_source_runs": 2602492,
+        "host_gather_write_bytes": 5457821302784,
+        "key_upload_bytes": 5457821302784,
+        "peak_live_key_bytes": 805306368,
+        "replay": {
+          "arithmetic_calls": 60585,
+          "arithmetic_calls_by_batch_kind": {
+            "hit": 16989,
+            "miss": 43596
+          },
+          "batch_length_histogram": {
+            "1": 1,
+            "2": 166,
+            "3": 16,
+            "4": 502,
+            "5": 43,
+            "6": 93,
+            "7": 32,
+            "8": 755,
+            "9": 8,
+            "10": 64,
+            "11": 205,
+            "12": 352,
+            "13": 17,
+            "14": 112,
+            "15": 8,
+            "16": 443,
+            "17": 288,
+            "18": 56,
+            "19": 78,
+            "20": 1067,
+            "21": 281,
+            "22": 328,
+            "23": 848,
+            "24": 662,
+            "25": 159,
+            "26": 1011,
+            "27": 51,
+            "28": 858,
+            "29": 555,
+            "30": 178,
+            "31": 418,
+            "32": 50930
+          },
+          "batch_releases": 1253543,
+          "demands": 1822664,
+          "descriptor_upload_calls": 60585,
+          "end_persistent_slots": 160,
+          "first_promotion": {
+            "filled_batch_slot": 160,
+            "gadget": 0,
+            "page": 0,
+            "uploaded_and_consumed_before_swap": true,
+            "vacant_persistent_slot": 0
+          },
+          "gadgets": 10532,
+          "hits": 521418,
+          "key_upload_calls": 1301246,
+          "misses": 1301246,
+          "ownership_swaps": 47703,
+          "peak_live_slots": 192,
+          "persistent_evictions": 47543,
+          "transfer_plus_arithmetic_calls": 1422416
+        },
+        "single_host_gather_storage_bytes": 4194304
+      },
+      "hoisted_serial_paired_giants": {
+        "b337_key_upload_bytes": 7304065843200,
+        "b340_immediate_arithmetic_calls": 1822664,
+        "b340_key_upload_bytes": 5171073515520,
+        "b340_transfer_plus_arithmetic_calls": 3055544,
+        "b343_fixed_arithmetic_calls": 1180399,
+        "b343_fixed_arithmetic_lower_bound": 1164680,
+        "b343_transfer_plus_arithmetic_calls": 3593678,
+        "descriptor_storage_on_each_host_and_device": 512,
+        "descriptor_upload_bytes": 29162624,
+        "host_gather_read_bytes": 5456655286272,
+        "host_gather_source_runs": 2601936,
+        "host_gather_write_bytes": 5456655286272,
+        "key_upload_bytes": 5456655286272,
+        "peak_live_key_bytes": 805306368,
+        "replay": {
+          "arithmetic_calls": 60583,
+          "arithmetic_calls_by_batch_kind": {
+            "hit": 16996,
+            "miss": 43587
+          },
+          "batch_length_histogram": {
+            "1": 1,
+            "2": 164,
+            "3": 16,
+            "4": 501,
+            "5": 43,
+            "6": 94,
+            "7": 32,
+            "8": 756,
+            "9": 8,
+            "10": 64,
+            "11": 205,
+            "12": 351,
+            "13": 17,
+            "14": 112,
+            "15": 8,
+            "16": 444,
+            "17": 288,
+            "18": 56,
+            "19": 78,
+            "20": 1065,
+            "21": 281,
+            "22": 328,
+            "23": 848,
+            "24": 662,
+            "25": 159,
+            "26": 1011,
+            "27": 51,
+            "28": 858,
+            "29": 555,
+            "30": 179,
+            "31": 418,
+            "32": 50930
+          },
+          "batch_releases": 1253038,
+          "demands": 1822664,
+          "descriptor_upload_calls": 60583,
+          "end_persistent_slots": 160,
+          "first_promotion": {
+            "filled_batch_slot": 160,
+            "gadget": 0,
+            "page": 0,
+            "uploaded_and_consumed_before_swap": true,
+            "vacant_persistent_slot": 0
+          },
+          "gadgets": 10532,
+          "hits": 521696,
+          "key_upload_calls": 1300968,
+          "misses": 1300968,
+          "ownership_swaps": 47930,
+          "peak_live_slots": 192,
+          "persistent_evictions": 47770,
+          "transfer_plus_arithmetic_calls": 1422134
+        },
+        "single_host_gather_storage_bytes": 4194304
+      }
+    }
+  },
+  "independent_tiny": {
+    "batch_slots": 2,
+    "exact_lowered_words": 136,
+    "exhaustive_minimum_misses": 34,
+    "key_family_and_active_q_limbs": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "outcome": {
+      "arithmetic_calls": 27,
+      "arithmetic_calls_by_batch_kind": {
+        "hit": 8,
+        "miss": 19
+      },
+      "batch_length_histogram": {
+        "1": 8,
+        "2": 19
+      },
+      "batch_releases": 24,
+      "demands": 46,
+      "descriptor_upload_calls": 27,
+      "end_persistent_slots": 3,
+      "first_promotion": {
+        "filled_batch_slot": 3,
+        "gadget": 0,
+        "page": 0,
+        "uploaded_and_consumed_before_swap": true,
+        "vacant_persistent_slot": 0
+      },
+      "gadgets": 7,
+      "hits": 12,
+      "key_upload_calls": 34,
+      "misses": 34,
+      "ownership_swaps": 10,
+      "peak_live_slots": 5,
+      "persistent_evictions": 7,
+      "transfer_plus_arithmetic_calls": 88
+    },
+    "persistent_slots": 3,
+    "primes_p": [
+      73,
+      97
+    ],
+    "primes_q": [
+      17,
+      41,
+      89
+    ],
+    "q_p_accumulator_words": 248,
+    "resident_first_pages_by_gadget": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        0,
+        1,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        10,
+        11,
+        13,
+        14
+      ],
+      [
+        10,
+        11,
+        13,
+        14
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        0,
+        1,
+        3,
+        4
+      ]
+    ]
+  },
+  "native_execution": false,
+  "schema": "mollu/batch-344/prune-reserved-batch/v1",
+  "spec_sha256": "ffeca6a081f0ce4e2aea71d372f69ee6cf31bd18ceba1fad886d9b98b83fbaba"
+}

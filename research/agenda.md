@@ -76,11 +76,14 @@ wider-energy profile restores the encrypted chart and nonzero
 public diagonals, then fails the native scalar on both fresh
 and zero-mask inputs at F = 2²⁰. Raising F to at least 2²⁴
 requires changing a fixed endpoint or the stock schedule under
-the current modulus and output-scale screens. Check exact
-parameters and public encoding before tracing transparent
-native scalar steps on a new geometry.
+the current modulus and output-scale screens. The selected
+F24 chain with a smaller CtS prime qualifies the public
+diagonals and repairs the large T16 error. The native cosine
+still fails its precision requirement. Replay the realized
+scalar coefficient rounding before reinvesting in this curve.
 [Earlier decisions](decisions/batches-267-276.md) ·
-[B279–283 decisions](decisions/batches-279-283.md)
+[B279–283 decisions](decisions/batches-279-283.md) ·
+[B284–285 decisions](decisions/batches-284-285.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -96,14 +99,14 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262, B266 and B280 counterexamples. Reopen modular evaluation with a paid representation that passes a new exact phase check, recovers both outputs and competes on wire costs. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Screen smaller CtS primes against scalar width and public encoding, then isolate native scalar error. Keep early BGV for the qualified reusable-plan classifier. |
-| Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Keep the exact B283 scale certificate scoped to its native guard model. The B272 scalar interval and B275 observed join remain outside the uniform native precision catalog. Joint security and release obligations remain open. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the selected B285 scalar and trace the publicly quantized coefficients before opening a revised evaluator. Keep early BGV for the qualified reusable-plan classifier. |
+| Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283 and B284 to the strict scale model. Audit any B285 quantization attribution against the native stage readouts. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions](decisions/batches-279-283.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
+[Current decisions](decisions/batches-284-285.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

@@ -1,20 +1,29 @@
-# Resume Mollu after the wider-energy scalar precision failure
+# Resume Mollu after the native cosine precision failure
 
-**Next experiment.** Keep B281's sampled wider-energy producer,
-the retained Q1 residual and the two-half chart. Screen a small
-roster of scalar input scales with a smaller CtS-only top
-prime. Below the stock gain cap, the ideal diagonal encoding
-resolution is proportional to the product of the input scale
-and that prime at fixed q0. Check each candidate's exact
-splitting primes, total modulus, stock scale guards and public
-CtS diagonal round-trip. A survivor earns a zero-mask native
-scalar trace of the shortened cosine output and each double
-angle at the frozen chart points. Require the same precision
-contract before issuing keys for the encrypted CtS. Use B265
-as the prepared transport control and charge the complete
-normalizer once a common encrypted output is available.
-[Fixed-endpoint certificate](batches/283-scale-budget.md) ·
+**Next experiment.** Replay the stock cosine baby-step
+multiplier rounding in the B285 F24 trace. Each scalar is
+rounded after multiplication by the ratio of accumulator
+scale to encrypted power scale. Check whether those realized
+weights explain the observed Q8 error against the actual
+decoded inputs. A convincing replay earns a bounded search
+for jointly rounded coefficients at those fixed scales.
+Otherwise trace the first relevant unobserved power or
+giant rescale. Keep the complete chart and final gate.
+Use B265 as the transport control once a common encrypted
+normalized output is available.
+[B285 traced failure](batches/285-scalar-trace.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+The B284 selected chain passes the strict guards at F24
+by reducing the transform prime while holding the ideal
+gain-times-prime product. The public Q0 diagonals move by at
+most one integer in B285. The native T16 local error drops
+below 7e-9 while the cosine introduces 0.0102134 error.
+The selected inverse fails the frozen gate. Moving the
+CtS prime further cannot admit F25 if the same guard
+inequalities, output cap and public product are retained.
+[Exact moving-endpoint bound](batches/284-prime-scout.md) ·
+[B284–285 decisions](decisions/batches-284-285.md)
 
 B279's small energy prime fails both model charts under the
 ideal fold. B281's wider prime and paid multiplier pass both

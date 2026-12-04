@@ -52,15 +52,15 @@ targets. All 32,768 margin and square slots agree.
 | B316 fresh synthetic | 397406972548047505485547837842 | 6.762 |
 
 The radius is `2687092849351912988997507096576`. Every wrap quotient
-is zero. The eightfold sizing rule covered B315's observed peak at
-its old basis. B316's measured minimum radius-to-peak ratio is about
-3.016. This qualifies the four sampled draws and leaves uniform
-phase and accuracy bounds open.
+is zero. The new radius was chosen to cover eight times the peak
+recorded with B315's old basis. B316's sampled minimum radius-to-peak
+ratio is about 3.016. This qualifies the four sampled draws and
+leaves uniform phase and accuracy bounds open.
 
 ## Packet and exposure scope
 
-The request has 128 full-Q polynomials, the ten score replies have 50
-Q0 polynomials, and the square has nine two-limb polynomials. With
+The request has 128 full-Q polynomials, the original-score frame has
+50 Q0 polynomials, and the square has nine two-limb polynomials. With
 widths 50+53+25+25, 8192 coefficients per polynomial and 32 bytes per
 frame, their actual tight frame lengths are 20,054,048, 2,560,032,
 and 949,280 bytes. Widening the keep limb adds

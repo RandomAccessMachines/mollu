@@ -490,10 +490,12 @@ python3 experiments/stories_b278_short_scale.py --check benchmarks/batch-278-sho
 python3 -m experiments.replay_b279_reduced_energy | diff - benchmarks/batch-279-reduced-energy-replay.json
 python3 -m experiments.coefficient_address_rms --verify > .check/b280-coefficient-address.json
 python3 -m experiments.replay_b281_wide_energy | diff - benchmarks/batch-281-wide-energy-replay.json
-python3 -m experiments.replay_b282_fresh_scalar | diff - benchmarks/batch-282-fresh-scalar-replay.json
+python3 -m experiments.replay_b282_fresh_scalar --verify
 python3 experiments/stories_b283_scale_budget.py --verify
 python3 experiments/stories_b284_prime_scout.py --verify
 python3 -m experiments.replay_b285_scalar_trace
+python3 -m experiments.stories_b286_cosine_rounding --verify > .check/b286-cosine-rounding.json
+python3 experiments/stories_b287_upper_giant.py --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

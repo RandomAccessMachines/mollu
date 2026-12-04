@@ -1,18 +1,36 @@
-# Resume Mollu after the native cosine precision failure
+# Resume Mollu after the stock cosine scale ceiling
 
-**Next experiment.** Replay the stock cosine baby-step
-multiplier rounding in the B285 F24 trace. Each scalar is
-rounded after multiplication by the ratio of accumulator
-scale to encrypted power scale. Check whether those realized
-weights explain the observed Q8 error against the actual
-decoded inputs. A convincing replay earns a bounded search
-for jointly rounded coefficients at those fixed scales.
-Otherwise trace the first relevant unobserved power or
-giant rescale. Keep the complete chart and final gate.
-Use B265 as the transport control once a common encrypted
-normalized output is available.
-[B285 traced failure](batches/285-scalar-trace.md) ·
+**Next experiment.** Screen exact even Chebyshev factorizations
+`P=A+T_m B` for m = 12 and 14, keeping the fixed ideal degree-28
+polynomial. Compare each changed power basis and branch output
+with B286's priced stock schedule under the current QP
+budget, transform gain, Q1 output and complete chart. Check
+guard inequalities, integer multiplier and lowering precision,
+multiplication and switching costs in the transparent subring
+before issuing a native bank. The new factorization needs its
+own arithmetic checks and does not inherit the stock scale
+conditions. Use B265 as the transport control once a common
+encrypted normalized output is available.
+[B287 scale ceiling](batches/287-upper-giant.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B287's Lean implication and checked prime floors bound
+the log₂ stock upper-giant post-drop scale below 13 for all
+allowed F ≥ 2²⁴, even as the CtS endpoint and scalar widths
+change. This closes reaching a larger scale through prime
+reallocation within that model and motivates the factorization
+change. The minimum scale necessary for decoded precision
+remains open. [Independent derivation](reviews/batch-287-independent.md)
+
+B286 reproduces the seven archived zero-mask checkpoints
+through the cosine with directed decoded-slot discrepancies
+under `5.06e-16`. Coefficient rounding alone misses the
+attribution gate. The upper Q10 drop lowers the scale to
+about 434, and the four modeled rescale errors together
+exceed 0.0054 at an observed point. Delaying that Q10 drop
+past the realized T16 multiply would require the missing
+Q10 limb. This rules out a direct reorder on the existing
+power representation. [Independent review](reviews/batch-286-independent.md)
 
 The B284 selected chain passes the strict guards at F24
 by reducing the transform prime while holding the ideal
@@ -23,7 +41,7 @@ The selected inverse fails the frozen gate. Moving the
 CtS prime further cannot admit F25 if the same guard
 inequalities, output cap and public product are retained.
 [Exact moving-endpoint bound](batches/284-prime-scout.md) ·
-[B284–285 decisions](decisions/batches-284-285.md)
+[B284–287 decisions](decisions/batches-284-285.md)
 
 B279's small energy prime fails both model charts under the
 ideal fold. B281's wider prime and paid multiplier pass both

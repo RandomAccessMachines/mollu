@@ -8,6 +8,9 @@ from math import prod
 from pathlib import Path
 import unittest
 
+from experiments import execution_provenance as provenance
+from experiments import observe_cpu_window as observer
+from experiments import test_execution_provenance as execution_fixtures
 from experiments.replay_b322_n8192_live_square import (
     ARMS, ARM_ORDERS, CI_Q, CONTRASTS, DUPLICATE_COLUMNS, ERROR, FIXTURE_HASH, FRAME_FIELDS, KEY_METHOD,
     MODE, MODEL_HASH, PROFILES, PROJECTED_WORDS, RING_DEGREE, SAMPLER, SCHEMA, SLOTS, STAGES, T,
@@ -191,6 +194,49 @@ class N8192ReplayTests(unittest.TestCase):
         self.assertEqual(self.validate(), 0)
         result = summarize(self.report, {"eligibility": {"timing_eligibility": "ineligible"}})
         self.assertEqual(result["refusal_reason"], "ci_public_guard")
+
+
+class N8192ObserverTests(unittest.TestCase):
+    def test_observer_dispatches_all_three_arms_and_rechecks_rehashed_report(self):
+        fixture = execution_fixtures.BoundExecutionTests()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        temp = fixture.attempt.parent
+        binary = temp / "quantized.test"
+        binary.write_bytes(b"synthetic prepared N8192 three-arm executable")
+        workdir = temp / "quantized"
+        workdir.mkdir()
+        config = provenance.configuration(MODE)
+        prepared = execution_fixtures.prepared(binary, workdir)
+        prepared.update(source_dirty=False, qualifications=deepcopy(config["qualifications"]))
+        fixture.manifest = observer.make_expected(prepared, fixture.manifest["reservation"], MODE,
+                                                  fixture.attempt, fixture.host)
+        fixture.window["protocol"] = fixture.manifest["protocol"]
+        for sample in fixture.window["samples"]:
+            if sample["campaign_process"] is not None:
+                sample["campaign_process"]["program"] = binary.name
+
+        previous = fixture.report
+        fixture.report, _ = campaign_fixture()
+        fixture.report.update(execution=previous["execution"], compiled_source_revision=previous["compiled_source_revision"],
+                              spec_sha256=config["spec_sha256"], qualifications=config["qualifications"])
+        fixture.report["execution"]["executable_sha256"] = prepared["executable_sha256"]
+        started = fixture.report["execution"]["started_wall_ns"]
+        for block in fixture.report["blocks"]:
+            for row in block["arms"]:
+                for phase in ("warmup", "sample"):
+                    row[phase]["started_wall_ns"] += started
+                    row[phase]["ended_wall_ns"] += started
+        fixture.write_bundle()
+        decision = provenance.audit_execution(fixture.obs, fixture.report_path)
+        self.assertEqual(decision["samples_bound_to_execution"], 36)
+        self.assertEqual(decision["eligibility"]["timing_eligibility"], "eligible")
+        self.assertIn("-test.run=^TestBatch322N8192LiveSquareClient$", fixture.manifest["command"])
+
+        trial = fixture.report["blocks"][0]["arms"][2]["sample"]
+        trial["square_reply_bytes"] = trial["reply_bytes"]
+        fixture.write_bundle()
+        fixture.assert_rejected("B322 actual frame width")
 
 
 if __name__ == "__main__":

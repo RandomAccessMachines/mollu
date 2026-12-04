@@ -1,19 +1,30 @@
-# Resume Mollu after Batch 261
+# Resume Mollu after Batch 263
 
-**Next experiment.** Determine the public mask span at the
-projected energy after the actual ordinary tensor and
-relinearization. In the linear-dictionary model, price the
-quadratic forms needed by the next square. Try two admissible
-coefficient perturbations at a fixed secret and input, checking
-their separate and combined effects through the actual basis.
-Only a full span of the resulting quadratic forms would rule
-out shrinking the reusable linear quadratic dictionary under
-those conditions. A proposed restricted mask family needs an
-explicit issuance rule and its own security and cost account.
-Keep the Q1 residual, the energy gate and the strongest CKKS control.
-[B261 obstruction](batches/261-projected-square-obstruction.md) ·
-[Rounded-mask witness and paired fixture](handoffs/projected-mask-span.md) ·
-[ModHE baseline §4.6](https://eprint.iacr.org/2023/895.pdf#page=21)
+**Next experiment.** At N=8,192 and B254's ordered Q/P basis,
+qualify two paired-head shards and a strong control made from
+two independently encrypted compact 16-query cuts. Use the same
+realized secret and exposed key union per draw. Give the control
+packed complex offsets and outputs where they retain both logical
+states. Charge splits or repacking when a real encrypted consumer
+requires them. First pass the sampled 32-query residual and energy
+contract. Time only a common endpoint that passes. The different
+security tiers in B263 supply no comparison at matched security.
+[B263 layout](batches/263-sharded-ckks-rms.md) ·
+[Independent review](reviews/batch-263-independent.md)
+
+**Priced BGV receiver and affine rounding closed.** B262's two
+fresh native draws first fail at the audited folded residual.
+The earlier product and merge agree with the exact fixture. A
+separate same-mask test verifies all 524,288 component quotients
+and finds 21,854 nonzero low mixed carries across 65,536 mask
+coordinates with zero high mixed differences. The Lean theorem
+gives the signed carry equation conditionally. This observes
+affine failure across rounding without identifying a quadratic
+span or the cause of the earlier residual failure. A different
+integer layout needs its own admissible field, width, key and
+output budgets before native qualification.
+[B262 native and formal result](batches/262-native-rounded-mask.md) ·
+[Independent review](reviews/batch-262-independent.md)
 
 **Closed direct projected conversion.** B260's full normalized
 trace removes feature switches in the exact model but leaves

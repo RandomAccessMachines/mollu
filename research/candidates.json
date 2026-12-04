@@ -6046,6 +6046,58 @@
       "outcome": {"class": "C", "scope": "A conditional algebraic obstruction for exact projected squaring."},
       "decision": "Reject complete reuse of only ambient square strands under the stated universal contract.",
       "next": "Check whether the actual public masks support a smaller quadratic dictionary than arbitrary module masks, with explicit issuance and security conditions."
+    },
+    {
+      "id": "FHE-169",
+      "title": "Centered modulus drop on a realized BGV affine mask rectangle",
+      "origin": "B262 tests the public-mask family proposed after B261 and the native priced receiver from B259–B260.",
+      "prior_art": ["BGV centered modulus switching", "B259 masked-lowering counterexample", "B260 relative module projection"],
+      "novelty": "A narrow native and formal counterexample to affine mask inheritance across the centered drop. The construction and rounding are stock BGV.",
+      "hypothesis": "The priced two-field receiver passes the prepared residual and energy gates and the same-mask body rectangle stays affine through dropping the large prime.",
+      "construction": "Use four public dyadic body variants of a common encrypted ingress and the same realized keys within each draw. Inspect centered component quotients after the high square, normalized feature sum and one standard modulus drop.",
+      "specification": "research/batches/262-native-rounded-mask-spec.md",
+      "manuscript": "research/batches/262-native-rounded-mask.md",
+      "formal": ["Mollu/RoundedRectangle.lean"],
+      "theorems": ["Mollu.RoundedRectangle.centered_drop_mixed_carry"],
+      "assumptions": ["ALG-121"],
+      "expected_correctness": "The backend should satisfy the sampled split CRT output contract and the four high masks should have zero mixed difference. The separate signed-carry theorem applies only to exact centered decompositions and the high modular identity.",
+      "complexity": "Tests one fixed basis and reuse of four realized high keys across the two fields. No online timing.",
+      "memory": "The shared four-key bank uses 3,146,416 native seeded bytes and 6,292,336 expanded object bytes. No residency measurement.",
+      "weaknesses": ["The folded residual already fails before the square. The run does not identify the first failing individual automorphism. Nonzero mixed carries neither explain that earlier failure nor determine a quadratic mask span."],
+      "counterexamples": ["benchmarks/batch-262-native-rounded-mask-raw.json", "benchmarks/batch-262-native-rounded-mask.json"],
+      "implementation": ["experiments/quantized/stories_b262_rounded_mask_test.go", "experiments/stories_b262_rounded_masks.py"],
+      "benchmarks": ["benchmarks/batch-262-native-rounded-mask-raw.json", "benchmarks/batch-262-native-rounded-mask.json"],
+      "review": "research/reviews/batch-262-independent.md",
+      "status": {"priced_profile": "Rejected on both native draws", "affine_inheritance": "Refuted on realized rectangles", "signed_carry": "Formally proved under centered decomposition", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Native and conditional algebraic obstruction for carrying an affine mask dictionary through component rounding."},
+      "decision": "Close the tested split receiver and preserve the distinct carry witnesses. Do not infer a larger mask-rank bound from one family.",
+      "next": "Keep prepared CKKS as the executable control and screen a different compact integer representation before another native BGV campaign."
+    },
+    {
+      "id": "FHE-170",
+      "title": "Lazy paired-head contraction for compact ordinary-slot CKKS",
+      "origin": "B263 replaces unused replicated head panels in B254 with separately encrypted complex input shards in the smaller ring.",
+      "prior_art": ["CKKS complex slots", "nGraph-HE2 paired complex packing", "B045 direct coefficient contraction", "B254 four-key fold"],
+      "novelty": "A prepared-workload release layout and measured wire comparison using known packing and relinearization. No new encryption construction.",
+      "hypothesis": "Four complex paired-head products summed before relinearization yield both ordinary encrypted outputs while reducing actual serialized objects against B254.",
+      "construction": "Encode 32×64 features into 2,048 ordinary slots. Add four degree-two products under one key before relinearization. Add the offset once, project to real, and apply the two-level CKKS square and composed feature fold.",
+      "specification": "research/batches/263-sharded-ckks-rms-spec.md",
+      "manuscript": "research/batches/263-sharded-ckks-rms.md",
+      "formal": ["Mollu/CorrectionBasis.lean", "Mollu/FeaturePanels.lean"],
+      "theorems": ["Mollu.CorrectionBasis.multiply_phase"],
+      "assumptions": ["ALG-122"],
+      "expected_correctness": "Exact dyadic lane reconstruction and ring phase composition. Both actual ordinary outputs meet the existing complex 5e-4 sample gate at the recorded scales and levels.",
+      "complexity": "One shared head relinearization, one real extraction, one energy square and rescale, and the existing six-switch feature fold with four rotation identities.",
+      "memory": "The smallest observed profile ships 2,036,058 first-use and 1,379,914 recurrent native object bytes, versus 6,556,390 and 2,360,950 for B254. Ring and exposure differ. No peak residency was measured.",
+      "weaknesses": ["Prepared owner ingress, unmatched security, and no measured timing or nonlinear downstream consumer. A consumer requiring the former ring needs a separate paid conversion."],
+      "counterexamples": [],
+      "implementation": ["experiments/quantized/stories_b263_small_ring_paired_heads_test.go", "experiments/replay_b263_paired_head.py"],
+      "benchmarks": ["benchmarks/batch-263-paired-head-raw.json", "benchmarks/batch-263-paired-head-b254-control.json", "benchmarks/batch-263-paired-head-replay.json"],
+      "review": "research/reviews/batch-263-independent.md",
+      "status": {"phase": "Exact on the specified layout", "native_accuracy": "Sampled pass across all three small-ring profiles", "packet": "Observed smaller serialized objects", "runtime": "Unmeasured", "security_matching": "Open"},
+      "outcome": {"class": "D", "scope": "A compact prepared-workload CKKS reference with measured native object size and ordinary output slots."},
+      "decision": "Retain this reference under its scope. Compare the contraction and prepared compact controls at equal degree, ordered basis and realized exposed key union.",
+      "next": "Compare two head shards and two compact half-cuts at N8192 and include any layout conversions required by the next encrypted operation."
     }
   ],
   "batches": [
@@ -6309,6 +6361,8 @@
     "258",
     "259",
     "260",
-    "261"
+    "261",
+    "262",
+    "263"
   ]
 }

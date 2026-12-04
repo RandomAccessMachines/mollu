@@ -907,6 +907,16 @@
       "statement": "Use a field S with 2 nonzero, a commutative S-algebra R, a linear map pi, and witnesses with pi(1)=1, pi(x)=0 and x² the image of a nonzero scalar z. The maps and constant are fixed for the chosen public mask and must agree on the full secret domain.",
       "status": "Lean refutes the specified universal identity. A small ring and both priced split ciphertext limbs independently check the concrete five witnesses. Other secret domains, bases and native security remain open."
     },
+    "ALG-121": {
+      "scope": "Mixed difference of four centered BGV mask quotients at a fixed pair of ciphertext primes",
+      "statement": "Assume four exact integer decompositions at positive divisor d with centered remainders bounded by (d−1)/2 and zero high mixed difference modulo q*d. The native correspondence uses the coefficient arrays, canonical limbs, coprime CRT and odd coefficient primes recorded for the B262 draws.",
+      "status": "Lean proves that the low mixed difference equals the signed mixed-remainder carry modulo q and that the carry lies in {−1,0,1}. Independent runs check realized quotients and nonzero carries. No distribution, mask-rank bound or security result follows."
+    },
+    "ALG-122": {
+      "scope": "Prepared paired-head CKKS residual and energy in ordinary slots",
+      "statement": "Use matched secret, ring and scale inside each arm. Pair eight real head contributions into four complex products with opposite signs on the two imaginary factors, sum before relinearization, add the public-model prepared encrypted offset once, and use the recorded encoded and rescaled feature-fold layout. The modulus exposure and ring degree differ across the B263 arms.",
+      "status": "Exact lane values and negacyclic phase examples, sampled native complex accuracy and serialized object geometry have independent evidence. Small-ring nonlinear continuation, timing, uniform precision and matched security remain open."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

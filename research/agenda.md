@@ -39,6 +39,11 @@ risk at the same high phase. Direct projection removes these keys
 in the model and leaves a nonlinear successor open. B261 rules out
 using only the ambient secret and its square as that successor's
 exact affine basis on the full secret domain.
+B262's priced native BGV receiver fails the folded residual gate,
+and centered rounding introduces nonzero mixed mask carries even
+with zero high mixed differences. B263 qualifies a smaller-ring
+ordinary-slot CKKS control for both encrypted states. It shrinks the
+sampled packet while changing the output layout and security profile.
 [B246](batches/246-native-stories-parity.md) ·
 [B247](batches/247-direct-prepared-ckks.md) ·
 [B249](batches/249-ckks-rms-energy.md) ·
@@ -46,7 +51,8 @@ exact affine basis on the full secret domain.
 [B252](batches/252-feature-fold-frontier.md) ·
 [B254](batches/254-native-four-key-fold.md) ·
 [B258](batches/258-late-bgv-square.md) · [B259](batches/259-high-fold-drop.md) ·
-[B260](batches/260-coefficient-projection.md) · [B261](batches/261-projected-square-obstruction.md)
+[B260](batches/260-coefficient-projection.md) · [B261](batches/261-projected-square-obstruction.md) ·
+[B262](batches/262-native-rounded-mask.md) · [B263](batches/263-sharded-ckks-rms.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -61,15 +67,15 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Check the public mask span at the B260 module boundary and price a quadratic dictionary for the real successor. B261 rejects universal affine reuse of the ambient square strands. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep early BGV for the qualified reusable-plan classifier and packed CKKS for the lowest first-transaction latency at the measured endpoint. Keep the B254 smaller-bank option with deployment timing and residency open. |
+| Discovery | Screen a distinct ordinary-slot integer layout and quantify its message and noise margins before reopening native BGV. Preserve the B261 universal affine and B262 centered-drop obstructions. The protected selector track still requires a distinct-mask, two-lane preflight. |
+| Optimization | Keep early BGV for the qualified reusable-plan classifier and packed CKKS for the lowest first-transaction latency at the measured endpoint. Compare the two head shards and strong compact two-cut controls at equal degree, basis, realized keys and a common packed release or ready encrypted consumer. |
 | Verification | Preserve exact coefficient and modeled error counterexamples from B237, B244 and B245. Verify the next continuation's layout, primitive phase conditions and trusted release boundary. Keep attack and release-transcript analysis separate. |
 | Integration | Keep the Prune default after B182's small full-session modeled gain. Require same-key ciphertext and measured allocation evidence before promoting serial paired giants. In Mollu bind the prepared CKKS successor layout and charge evaluation keys and conversion before a cross-backend comparison. |
 
 Keep CKKS first-class. Preserve B145 and B153 as prepared
 controls. Generation quality and security equivalence are separate
 requirements from the current measurements. [Research operations](operations.md) ·
-[Current decisions](decisions/batches-234-241.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
+[Current decisions](decisions/batches-262-263.md) · [Technical handoffs](handoffs/guarded-carry.md) ·
 [Prune boundary](handoffs/compact-attention-and-ckks.md) · [Continuation](continuation.md)
 
 The position-zero implementation control now includes the 18-prime

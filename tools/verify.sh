@@ -451,6 +451,11 @@ python3 -m experiments.stories_b259_high_fold_drop --verify
 python3 -m experiments.review_b259_masked_drop
 python3 -m experiments.stories_b260_coefficient_projection --verify
 python3 -m experiments.projected_square_obstruction
+python3 -m experiments.stories_b262_rounded_masks --verify
+python3 -m experiments.replay_b263_paired_head \
+  --raw benchmarks/batch-263-paired-head-raw.json \
+  --control benchmarks/batch-263-paired-head-b254-control.json \
+  | diff - benchmarks/batch-263-paired-head-replay.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

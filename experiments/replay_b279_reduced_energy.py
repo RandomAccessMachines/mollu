@@ -2,6 +2,7 @@
 import argparse
 import base64
 from collections import Counter
+from dataclasses import dataclass
 from fractions import Fraction as F
 from hashlib import sha256
 import json
@@ -20,26 +21,40 @@ from experiments.stories_b219_small_field_receiver import fixture_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "benchmarks/batch-279-reduced-energy-raw.json"
-SOURCE = "9f617e461afd23f065bb425336d4c8c71c98118d"
-Q = (16580609, 9007199253921793, Q2)
 P = 9007199252840449
-K = 23034
 
 
-def phase(field):
+@dataclass(frozen=True)
+class Policy:
+    source: str
+    schema: str
+    spec: str
+    q0: int
+    k: int
+    tag_log: int
+    phase_bytes: int
+    accepted: bool
+    draws: int
+
+
+B279 = Policy("9f617e461afd23f065bb425336d4c8c71c98118d", "mollu/b279/reduced-energy/v1",
+              "279-reduced-energy-spec.md", 16580609, 23034, 20, 4, False, 1)
+
+
+def phase(field, policy):
     data = base64.b64decode(field, validate=True)
-    assert len(data) == 4*N
-    words = [c for (c,) in struct.iter_unpack("<i", data)]
-    assert all(abs(c) <= Q[0]//2 for c in words)
+    assert len(data) == policy.phase_bytes*N
+    fmt = "<i" if policy.phase_bytes == 4 else "<q"
+    words = [c for (c,) in struct.iter_unpack(fmt, data)]
+    assert all(abs(c) <= policy.q0//2 for c in words)
     return words
 
 
-def center(value):
-    q = Q[0]
+def center(value, q):
     return (value+q//2) % q-q//2
 
 
-def direct_fold(words, stride):
+def direct_fold(words, stride, q):
     coefficients = [0]*N
     for rotation in range(64):
         galois = pow(5, stride*rotation, 2*N)
@@ -49,7 +64,7 @@ def direct_fold(words, stride):
                 coefficients[j-N] -= coefficient
             else:
                 coefficients[j] += coefficient
-    return list(map(center, coefficients))
+    return [center(c, q) for c in coefficients]
 
 
 def lane_error(words, scale, ref, paired):
@@ -67,7 +82,7 @@ def scope_errors(coefficients, scale, target, paired):
                                                    if j % 256)/scale)}
 
 
-def validate_keys(objects, seen):
+def validate_keys(objects, seen, q):
     demand = {g: max(cap, requirements("C")[0].get(g, 0))
               for g, cap in requirements("B")[0].items()}
     for g, cap in requirements("C")[0].items():
@@ -78,7 +93,7 @@ def validate_keys(objects, seen):
     for obj in objects:
         g, cap = obj["galois_element"], obj["q_level"]
         rows = cap+1
-        moduli = Q[:rows]+(P,)
+        moduli = q[:rows]+(P,)
         name = f"rotate_{g}_q{cap}" if g else "relinearize_q2"
         assert obj["p_level"] == 0 and obj["rows"] == rows
         header = 16+8*rows+(16 if g else 0)
@@ -93,32 +108,52 @@ def validate_keys(objects, seen):
     return seeded, expanded
 
 
-def replay(path):
+def replay(path, policy=B279):
+    q = (policy.q0, 9007199253921793, Q2)
     serialized = path.read_bytes()
     observed = strict_json(serialized)
-    assert observed["schema"] == "mollu/b279/reduced-energy/v1" and observed["source_revision"] == SOURCE
-    assert observed["status"] == "complete" and observed["accepted"] is False
-    assert observed["q"] == list(Q) and observed["p"] == [P]
-    assert observed["paid_integer"] == K and observed["strict_input_scale"] == 2**20
-    assert all(q % (2*N) == 1 and prime64(q) for q in Q+(P,))
-    spec = ROOT/"research/batches/279-reduced-energy-spec.md"
+    assert observed["schema"] == policy.schema and observed["source_revision"] == policy.source
+    assert observed["status"] == "complete" and observed["accepted"] is policy.accepted
+    assert observed["q"] == list(q) and observed["p"] == [P]
+    assert observed["paid_integer"] == policy.k and observed["strict_input_scale"] == 2**policy.tag_log
+    assert all(prime % (2*N) == 1 and prime64(prime) for prime in q+(P,))
+    spec = ROOT/"research/batches"/policy.spec
     norm = (ROOT/"benchmarks/batch-170-residual-rms-fixture.json").read_bytes()
     fixture = fixture_bytes()
     for label, data in (("spec", spec.read_bytes()), ("b170", norm), ("fixture", fixture)):
         assert sha256(data).hexdigest() == observed[f"{label}_sha256"]
     digest, residual, energy = exact_fixture(strict_json(fixture), strict_json(norm))
     assert digest == observed["clear_f46_sha256"]
-    d = F(2**51*K, Q2)
-    scale = 7*d**2*2**19/Q[1]
+    d = F(2**51*policy.k, Q2)
+    scale = 7*d**2*2**19/q[1]
     expect = [r[:32] for r in energy]
-    block, = observed["blocks"]
-    assert block["draw"] == 0
+    assert len(observed["blocks"]) == policy.draws
     seen = set()
-    seeded, expanded = validate_keys(block["key_union"], seen)
-    assert (seeded, expanded) == (7736576, 15466496)
+    draws = []
+    for draw, block in enumerate(observed["blocks"]):
+        assert block["draw"] == draw and len(block["arms"]) == 2
+        seeded, expanded = validate_keys(block["key_union"], seen, q)
+        assert (seeded, expanded) == (7736576, 15466496)
+        draws.append(replay_arms(block, seen, q, policy, d, scale, residual, expect))
+    receipt = {"source_revision": policy.source, "raw_sha256": sha256(serialized).hexdigest(),
+               "native_seeded_key_union_bytes": seeded, "expanded_key_union_coefficient_bytes": expanded}
+    if policy.accepted:
+        receipt["decision"] = "both_draws_pass_residual_chart_and_strict_entry"
+        receipt["draws"] = draws
+    else:
+        receipt["decision"] = "both_charts_fail_despite_passing_residual_and_strict_entry_gates"
+        receipt["arms"] = draws[0]
+    return receipt
+
+
+def replay_arms(block, seen, q, policy, d, scale, residual, expect):
     result = {}
     for label, arm in zip("BC", block["arms"], strict=True):
-        assert label == arm["arm"] and arm["first_failure"] == "coefficient_chart" and not arm["qualified"]
+        assert label == arm["arm"] and arm["qualified"] is policy.accepted
+        if policy.accepted:
+            assert "first_failure" not in arm
+        else:
+            assert arm["first_failure"] == "coefficient_chart"
         assert arm["q1_residual_retained_words"] == 4*N and arm["integer_scale_up_verified_ntt_words"] == 6*N
         reduced = parse_hex(arm["energy_reduced_input_scale_hex"])
         assert abs(reduced*(2 if label == "C" else 1)-d) < d/2**126
@@ -127,11 +162,11 @@ def replay(path):
         assert [(w["galois_element"], w["minimum_q_level"]) for w in arm["key_demands"]] == sorted(need.items())
         assert arm["new_required_galois_elements"] == diagonals
         stride = 16 if label == "C" else 32
-        requests = [wire(f, f"request_{i}", Q, 2, 350, seen) for i, f in enumerate(arm["request"])]
+        requests = [wire(f, f"request_{i}", q, 2, 350, seen) for i, f in enumerate(arm["request"])]
         assert requests == [393566]*5
         state = arm["residual"]
         validate_meta(state["metadata"], 1, F(2**51))
-        residual_frame = wire(state["frame"], "retained_q1_residual", Q[:2], 2, 334, seen)
+        residual_frame = wire(state["frame"], "retained_q1_residual", q[:2], 2, 334, seen)
         row = state["decoded"]
         assert "failure" not in row and row["slots"] == N//2 and row["level"] == 1 and row["log2_scale"] == 51
         words = base64.b64decode(row["slot_components_le"], validate=True)
@@ -150,32 +185,34 @@ def replay(path):
         chart = arm["reduced_modulus_energy"]
         measured = validate_meta(chart["metadata"], 0, scale)
         assert abs(parse_hex(chart["pre_fold_scale_hex"])*7-scale) < scale/2**126
-        energy_frame = wire(chart["frame"], "coefficient_energy", Q[:1], 2, 318, seen)
-        prefold = phase(chart["pre_fold_centered_i32_le"])
-        after = phase(chart["centered_coefficients_le"])
-        ideal = direct_fold(prefold, stride)
-        delta = [center(a-b) for a, b in zip(after, ideal, strict=True)]
+        energy_frame = wire(chart["frame"], "coefficient_energy", q[:1], 2, 318, seen)
+        prefold = phase(chart[f"pre_fold_centered_i{policy.phase_bytes * 8}_le"], policy)
+        after = phase(chart["centered_coefficients_le"], policy)
+        ideal = direct_fold(prefold, stride, policy.q0)
+        delta = [center(a-b, policy.q0) for a, b in zip(after, ideal, strict=True)]
         assert max(map(abs, delta)) == chart["fold_vs_ideal_add_automorphism_peak_words"]
         assert sum(map(abs, delta)) == chart["fold_vs_ideal_add_automorphism_l1_words"]
-        strict_peak = max(abs(center(v*2)) for v in after)
-        assert 8*strict_peak < Q[0] and chart["strict_tag_centered_phase_peak"] == strict_peak
-        assert chart["strict_tag_input_scale_hex"] == "0x1p+20" and chart["strict_tag_output_scale_hex"] == "0x1p+21"
+        strict_peak = max(abs(center(v*2, policy.q0)) for v in after)
+        assert 8*strict_peak < policy.q0 and chart["strict_tag_centered_phase_peak"] == strict_peak
+        assert chart["strict_tag_input_scale_hex"] == f"0x1p+{policy.tag_log}"
+        assert chart["strict_tag_output_scale_hex"] == f"0x1p+{policy.tag_log+1}"
         assert chart["strict_tag_verified_ntt_words"] == 2*N and "strict_tag_failure" not in chart
         actual_error = scope_errors(after, measured, expect, label == "C")
-        assert min(actual_error.values()) > 5e-4
+        if policy.accepted:
+            assert max(actual_error.values()) <= 5e-4
+        else:
+            assert min(actual_error.values()) > 5e-4
         assert all(abs(chart[k]-v) < 2e-14 for k, v in actual_error.items())
         result[label] = {"native_output_errors": actual_error, "residual_prepared_model_max": residual_error,
                          "ideal_fold_errors_from_actual_prefold": scope_errors(ideal, measured, expect, label == "C"),
                          "fold_local_supported_peak_words": max(map(abs, delta[::256])),
-                         "fold_local_peak_words": max(map(abs, delta)), "strict_principal_radius": strict_peak/Q[0],
+                         "fold_local_peak_words": max(map(abs, delta)), "strict_principal_radius": strict_peak/policy.q0,
                          "native_packet_bytes": sum(requests)+residual_frame+energy_frame,
                          "coefficient_modeled_bitpacked_packet_with_native_headers_bytes":
                              sum(w["tight_with_native_headers_bytes"] for w in arm["request"])
                              +state["frame"]["tight_with_native_headers_bytes"]
                              +chart["frame"]["tight_with_native_headers_bytes"]}
-    return {"source_revision": SOURCE, "raw_sha256": sha256(serialized).hexdigest(),
-            "native_seeded_key_union_bytes": seeded, "expanded_key_union_coefficient_bytes": expanded,
-            "decision": "both_charts_fail_despite_passing_residual_and_strict_entry_gates", "arms": result}
+    return result
 
 
 def main():

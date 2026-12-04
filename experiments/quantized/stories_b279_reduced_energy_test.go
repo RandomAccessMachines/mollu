@@ -30,7 +30,8 @@ type b279EnergyRead struct {
 	b270Chart
 	SquareDiagnostic   float64 `json:"square_vs_decoded_input_maximum_complex_error"`
 	DiagonalDiagnostic float64 `json:"diagonal_vs_decoded_square_maximum_complex_error"`
-	PreFoldPhase       []byte  `json:"pre_fold_centered_i32_le"`
+	PreFoldPhase       []byte  `json:"pre_fold_centered_i32_le,omitempty"`
+	WidePreFoldPhase   []byte  `json:"pre_fold_centered_i64_le,omitempty"`
 	FoldSwitchPeak     int64   `json:"fold_vs_ideal_add_automorphism_peak_words"`
 	FoldSwitchL1       int64   `json:"fold_vs_ideal_add_automorphism_l1_words"`
 	PreFoldScale       string  `json:"pre_fold_scale_hex"`
@@ -39,6 +40,32 @@ type b279EnergyRead struct {
 type b279Arm struct {
 	b271Arm
 	Energy *b279EnergyRead `json:"reduced_modulus_energy,omitempty"`
+}
+
+type b279Policy struct {
+	Q0, Paid, StrictTag        uint64
+	Env, Schema, Spec, SpecSHA string
+}
+
+var b279Original = b279Policy{
+	Q0: b279Q0, Paid: b279K, StrictTag: b279Tag,
+	Env: "MOLLU_B279", Schema: "mollu/b279/reduced-energy/v1",
+	Spec: "279-reduced-energy-spec.md", SpecSHA: b279SpecSHA,
+}
+
+func (p b279Policy) phaseEncoding() string {
+	if p.Q0 >= 1<<32 {
+		return "centered signed int64 little-endian"
+	}
+	return "centered signed int32 little-endian"
+}
+
+func (p b279Policy) appendPhase(out []byte, word uint64) []byte {
+	centered := b270Centered(word, p.Q0)
+	if p.Q0 >= 1<<32 {
+		return binary.LittleEndian.AppendUint64(out, uint64(centered))
+	}
+	return binary.LittleEndian.AppendUint32(out, uint32(int32(centered)))
 }
 
 func b279Decode(t *testing.T, p ckks.Parameters, codec *ckks.Encoder, dec *rlwe.Decryptor, ct *rlwe.Ciphertext) []complex128 {
@@ -89,16 +116,16 @@ func b279IdealFold(p ckks.Parameters, phase []uint64, stride int) []uint64 {
 	return expected
 }
 
-func b279Paid(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, internal *rlwe.Ciphertext, arm *b279Arm) *rlwe.Ciphertext {
+func b279Paid(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, internal *rlwe.Ciphertext, k uint64, arm *b279Arm) *rlwe.Ciphertext {
 	t.Helper()
-	paid, err := ev.ScaleUpNew(internal, p.NewScale(b279K))
+	paid, err := ev.ScaleUpNew(internal, p.NewScale(k))
 	checkSignedCKKSError(t, err)
 	for j, poly := range internal.Value {
 		for limb, values := range poly.Coeffs {
-			for k, word := range values {
-				hi, lo := bits.Mul64(word, b279K)
+			for index, word := range values {
+				hi, lo := bits.Mul64(word, k)
 				_, want := bits.Div64(hi, lo, p.Q()[limb])
-				if paid.Value[j].Coeffs[limb][k] != want {
+				if paid.Value[j].Coeffs[limb][index] != want {
 					t.Fatal("B279 paid scaling disagrees with exact modular multiplication")
 				}
 				arm.ScaleUpWords++
@@ -106,17 +133,17 @@ func b279Paid(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, internal *rlw
 		}
 	}
 	checkSignedCKKSError(t, ev.Rescale(paid, paid))
-	inputScale := internal.Scale.Mul(p.NewScale(b279K)).Div(p.NewScale(b271Q2))
+	inputScale := internal.Scale.Mul(p.NewScale(k)).Div(p.NewScale(b271Q2))
 	b263Metadata(t, p, paid, 1, inputScale)
 	arm.ReducedInput = inputScale.Value.Text('x', -1)
 	return paid
 }
 
 func b279Strict(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, dec *rlwe.Decryptor, energy *rlwe.Ciphertext,
-	phase []uint64, out *b279EnergyRead) bool {
+	phase []uint64, tag uint64, out *b279EnergyRead) bool {
 	t.Helper()
 	clone := energy.CopyNew()
-	clone.Scale = p.NewScale(b279Tag)
+	clone.Scale = p.NewScale(tag)
 	clone.LogDimensions = ring.Dimensions{Cols: 4}
 	out.StrictTag = clone.Scale.Value.Text('x', -1)
 	boot := bootstrapping.Evaluator{
@@ -130,7 +157,7 @@ func b279Strict(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, dec *rlwe.D
 		return false
 	}
 	q := p.Q()[0]
-	target := p.NewScale(2 * b279Tag)
+	target := p.NewScale(2 * tag)
 	if strict.Level() != 0 || strict.Degree() != 1 || strict.N() != p.N() ||
 		strict.LogDimensions != (ring.Dimensions{Cols: 4}) || !strict.IsBatched ||
 		!strict.IsNTT || strict.IsMontgomery || !strict.Scale.Equal(target) ||
@@ -162,7 +189,7 @@ func b279Strict(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, dec *rlwe.D
 }
 
 func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ckks.Encoder, dec *rlwe.Decryptor,
-	internal *rlwe.Ciphertext, matrix lintrans.LinearTransformation, ref [2][]float64, arm *b279Arm) {
+	internal *rlwe.Ciphertext, matrix lintrans.LinearTransformation, ref [2][]float64, policy b279Policy, arm *b279Arm) {
 	t.Helper()
 	paired := arm.Arm == "C"
 	stride := 32
@@ -171,8 +198,8 @@ func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ck
 	}
 	out := &b279EnergyRead{b270Chart: b270Chart{MinimumChart: math.MaxFloat64, MaximumChart: -math.MaxFloat64}}
 	arm.Energy = out
-	paid := b279Paid(t, p, ev, internal, arm)
-	effective := p.NewScale(uint64(1) << 51).Mul(p.NewScale(b279K)).Div(p.NewScale(b271Q2))
+	paid := b279Paid(t, p, ev, internal, policy.Paid, arm)
+	effective := p.NewScale(uint64(1) << 51).Mul(p.NewScale(policy.Paid)).Div(p.NewScale(b271Q2))
 	arm.Effective = effective.Value.Text('x', -1)
 	paidValues := b279Decode(t, p, codec, dec, paid)
 	square := b270Square(t, p, ev, paid, effective, paired)
@@ -197,8 +224,14 @@ func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ck
 	}
 	q := p.Q()[0]
 	prefold := b270Phase(t, p, dec, mapped)
+	var preFoldFrame []byte
 	for _, word := range prefold {
-		out.PreFoldPhase = binary.LittleEndian.AppendUint32(out.PreFoldPhase, uint32(int32(b270Centered(word, q))))
+		preFoldFrame = policy.appendPhase(preFoldFrame, word)
+	}
+	if policy.Q0 >= 1<<32 {
+		out.WidePreFoldPhase = preFoldFrame
+	} else {
+		out.PreFoldPhase = preFoldFrame
 	}
 	ideal := b279IdealFold(p, prefold, stride)
 
@@ -222,7 +255,7 @@ func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ck
 		out.FoldSwitchPeak = max(out.FoldSwitchPeak, delta, -delta)
 		out.FoldSwitchL1 += max(delta, -delta)
 		centered := b270Centered(word, q)
-		out.Phase = binary.LittleEndian.AppendUint32(out.Phase, uint32(int32(centered)))
+		out.Phase = policy.appendPhase(out.Phase, word)
 		value := float64(centered) / wantScale.Float64()
 		if i%256 != 0 {
 			out.OffSupportMax = max(out.OffSupportMax, math.Abs(value))
@@ -244,7 +277,7 @@ func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ck
 		out.PreparedError = max(out.PreparedError, errors[0])
 		out.ModelError = max(out.ModelError, errors[1])
 	}
-	strict := b279Strict(t, p, ev, dec, energy, phase, out)
+	strict := b279Strict(t, p, ev, dec, energy, phase, policy.StrictTag, out)
 	if out.PreparedError > b247Gate || out.ModelError > b247Gate || out.OffSupportMax > b247Gate ||
 		out.MinimumChart <= -1 || out.MaximumChart >= 1 {
 		arm.FirstFailure = "coefficient_chart"
@@ -256,15 +289,20 @@ func b279Diagnose(t *testing.T, p ckks.Parameters, ev *ckks.Evaluator, codec *ck
 }
 
 func TestBatch279ReducedEnergy(t *testing.T) {
-	path := os.Getenv("MOLLU_B279_RECEIPT")
+	b279Scout(t, b279Original)
+}
+
+func b279Scout(t *testing.T, policy b279Policy) {
+	t.Helper()
+	path := os.Getenv(policy.Env + "_RECEIPT")
 	if path == "" {
 		t.Skip("requires a B279 scout receipt path")
 	}
 	if runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" || os.Getenv("GOMEMLIMIT") != "2500MiB" ||
-		complexPanelFileHash(t, "../../research/batches/279-reduced-energy-spec.md") != b279SpecSHA {
+		complexPanelFileHash(t, "../../research/batches/"+policy.Spec) != policy.SpecSHA {
 		t.Fatal("B279 frozen process policy or specification changed")
 	}
-	rev := os.Getenv("MOLLU_B279_SOURCE")
+	rev := os.Getenv(policy.Env + "_SOURCE")
 	if len(rev) != 40 {
 		t.Fatal("B279 needs the full compiled source revision")
 	}
@@ -272,12 +310,12 @@ func TestBatch279ReducedEnergy(t *testing.T) {
 	checkSignedCKKSError(t, err)
 	bin, err := os.Executable()
 	checkSignedCKKSError(t, err)
-	q, basis := []uint64{b279Q0, b249Q1, b271Q2}, []uint64{b249P}
+	q, basis := []uint64{policy.Q0, b249Q1, b271Q2}, []uint64{b249P}
 	var blocks []map[string]any
-	report := map[string]any{"schema": "mollu/b279/reduced-energy/v1", "status": "incomplete", "q": q, "p": basis,
-		"blocks": &blocks, "binary_sha256": complexPanelFileHash(t, bin), "spec_sha256": b279SpecSHA,
+	report := map[string]any{"schema": policy.Schema, "status": "incomplete", "q": q, "p": basis,
+		"blocks": &blocks, "binary_sha256": complexPanelFileHash(t, bin), "spec_sha256": policy.SpecSHA,
 		"source_revision": rev, "go_version": runtime.Version(), "platform": runtime.GOOS + "/" + runtime.GOARCH,
-		"paid_integer": b279K, "strict_input_scale": b279Tag, "phase_encoding": "centered signed int32 little-endian"}
+		"paid_integer": policy.Paid, "strict_input_scale": policy.StrictTag, "phase_encoding": policy.phaseEncoding()}
 	t.Cleanup(func() {
 		encoder := json.NewEncoder(file)
 		encoder.SetIndent("", "  ")
@@ -286,7 +324,7 @@ func TestBatch279ReducedEnergy(t *testing.T) {
 	})
 	var fixture b219Fixture
 	var norm b249ModelReferences
-	if oddGapLoad(t, os.Getenv("MOLLU_B279_FIXTURE"), &fixture) != b219FixtureSHA || len(fixture.Rows) != 32 ||
+	if oddGapLoad(t, os.Getenv(policy.Env+"_FIXTURE"), &fixture) != b219FixtureSHA || len(fixture.Rows) != 32 ||
 		oddGapLoad(t, "../../benchmarks/batch-170-residual-rms-fixture.json", &norm) != successorSHA || len(norm.Pairs) != 32 {
 		t.Fatal("B279 input fixture changed")
 	}
@@ -343,7 +381,7 @@ func TestBatch279ReducedEnergy(t *testing.T) {
 		ev = ckks.NewEvaluator(p, bank)
 		for i, arm := range arms {
 			if arm.FirstFailure == "" {
-				b279Diagnose(t, p, ev, codec, dec, pending[i], matrices[i], energyRef, arm)
+				b279Diagnose(t, p, ev, codec, dec, pending[i], matrices[i], energyRef, policy, arm)
 			}
 			t.Logf("B279 %s draw %d residual %.8g / %.8g, qualified %t, first failure %s",
 				arm.Arm, draw, arm.Residual.Read.WorstPrepared, arm.Residual.Read.WorstModel, arm.Qualified, arm.FirstFailure)

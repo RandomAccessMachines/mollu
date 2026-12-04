@@ -7334,6 +7334,31 @@
       "outcome": {"class": "C", "scope": "Final-only correctness cannot rescue either order within the tested chart and prime roster."},
       "decision": "Close the ordinary row-local factored path at the fixed scope. Preserve the measured prepared CKKS comparator.",
       "next": "Quantify the ordinary-LWE screening scope of the separate measured B322 learned classifier win."
+    },
+    {
+      "id": "FHE-219",
+      "title": "Ordinary-LWE screening at the realized N8192 classifier profiles",
+      "origin": "B335 evaluates the concrete parameter comparison behind the measured B322 classifier advantage.",
+      "prior_art": ["Lattice Estimator MATZOV model", "HE Security Guidelines Table 5.2", "Kim and Song CI-CKKS", "B241 estimator baseline", "B314 ordinary coefficient projection"],
+      "novelty": "An ordinary-LWE sensitivity screen bound to the actual admitted benchmark profiles. No new attack or reduction is claimed.",
+      "hypothesis": "The realized benchmark can be compared under the same explicitly stated ordinary-LWE model, with independent sample counts kept separate from an expanded surrogate.",
+      "construction": "Recompute the realized public transcript and use the existing pinned Sage estimator at two fixed sample caps for uSVP and direct dual. Preserve finite and unavailable estimates as separate outcomes.",
+      "specification": "research/batches/335-n8192-ordinary-lwe-spec.md",
+      "manuscript": "research/batches/335-n8192-ordinary-lwe.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["SEC-18"],
+      "expected_correctness": "Public profile binding reproduces the exact moduli, 72 independent request contexts across arms, 64 fresh ring masks per context and empty evaluation banks. No finite attack cost is returned for the independent 64-row model.",
+      "complexity": "The expanded IID sensitivity surrogate has minima 186.573 b for BGV and 128.507 b for CI under the two selected estimators. These express log2 modeled attack operations.",
+      "memory": "No new deployment bytes were measured. Use the recorded B322 actual frame lengths separately.",
+      "counterexamples": [],
+      "implementation": ["experiments/b335_lwe_screen.py"],
+      "benchmarks": ["benchmarks/batch-335-n8192-ordinary-lwe.json"],
+      "review": "research/reviews/batch-335-independent.md",
+      "status": {"transcript": "Bound to realized public implementation", "iid_sensitivity": "Pinned external estimates executed", "independent_m64": "No finite estimate from either configured estimator", "security": "Ring and matched security remain open"},
+      "outcome": {"class": "E", "scope": "Audited estimator baseline under declared ordinary-LWE hypotheses."},
+      "decision": "Retain the B322 workload-specific comparison and its separate security qualification.",
+      "next": "Test a fixed public calibration readout that consumes both live score states within an evaluator, before client release."
     }
   ],
   "batches": [
@@ -7670,6 +7695,7 @@
     "331",
     "332",
     "333",
-    "334"
+    "334",
+    "335"
   ]
 }

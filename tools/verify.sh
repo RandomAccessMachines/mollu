@@ -561,6 +561,7 @@ python3 -m experiments.review_b332_inter_tensor_drop
 python3 -m experiments.stories_b333_value_gram_reuse --verify
 python3 -m experiments.stories_b334_final_projection --verify
 lake env lean experiments/ReferenceFeatureFoldConstant.lean
+python3 -m experiments.b335_lwe_screen --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

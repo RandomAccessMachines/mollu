@@ -1,13 +1,24 @@
-# Resume Mollu with the measured classifier evidence
+# Resume Mollu with a jointly consumed classifier state
 
-**Next experiment.** Bind B322's faster and smaller BGV classifier
-and the qualified B319 CI-CKKS control to their actual public
-parameters, dense ternary and error samplers, 64 symmetric inputs
-per fresh key and empty evaluation banks. Run bounded ordinary-LWE
-screening with the existing pinned estimator and distinguish one
-independent coefficient per mask from the expanded correlated-row
-surrogate. Keep ring-aware security and full-model scope open.
-[Current decisions](decisions/batches-332-334.md)
+**Next experiment.** Bind a fixed public calibration readout to
+B322's trained classifier, consuming its scores and live squared
+contrast before client decryption. Start with the exact joint
+output reference and the lowest common live prefix that each
+qualified profile can supply. Charge any extra modulus, retag,
+relinearization, frame and evaluator work. Compare the strongest
+ordinary CI-CKKS implementation on the same output and apply a
+frozen numerical gate before timing.
+[Decisions](decisions/batches-332-335.md)
+
+B335 confirmed the actual profiles and ran the pinned ordinary
+estimator. The expanded IID sensitivity minima are 186.573 for
+BGV and 128.507 for CI in log2 modeled operations. All four calls
+using only the 64 independent coefficient rows returned no
+finite cost. This screen leaves ring-level security and matched
+security open. B322 measures the complete bounded classifier's
+41.49% wall and 30.10% serialized-byte savings on the tested
+profiles. [Ordinary sensitivity](batches/335-n8192-ordinary-lwe.md) ·
+[Measured classifier](batches/322-classifier-n8192-live-square.md)
 
 B332's physical predecessor drop recovers the original F24
 release and both dependent parents in 7,543 chosen prime

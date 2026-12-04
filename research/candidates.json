@@ -5993,7 +5993,59 @@
       "status": {"exact_arithmetic": "Transparent phase exact", "native": "Unexecuted", "runtime": "No campaign admitted", "object_size_forecast": "Loses first native wire", "security": "Open"},
       "outcome": {"class": "D", "scope": "A scoped prepared-energy placement candidate and native-format cost blocker."},
       "decision": "Retain the exact placement result and conditional tight short-use sizing. Keep the measured CKKS control and close this candidate for native timing.",
-      "next": "Price direct projected energy transport with full mask cosets, a usable encrypted consumer and an explicit target-secret model."
+      "next": "See FHE-167 for the direct coefficient projection with full mask strands and receiver costs."
+    },
+    {
+      "id": "FHE-167",
+      "title": "Direct projection of the degree-two energy into a relative module",
+      "origin": "B260 tests removal of the high feature key cost isolated by B259.",
+      "prior_art": ["Alperin-Sheriff–Peikert ring trace", "Gentry–Halevi–Peikert–Smart ring switching", "HERMES relative MLWE extraction", "B254 native compact CKKS comparator"],
+      "novelty": "Application-specific phase, layout and consumer pricing for a known relative projection. The full trace and small-ring target are established techniques.",
+      "hypothesis": "Direct complementary-strand projection avoids the high feature-key bank and produces a cheaper usable encrypted energy state.",
+      "construction": "Project the relative degree-two phase to the X^256 subring and retain both complementary mask vectors or relinearize once first. Price the unchanged module endpoint and direct switches to rank-one small or ambient-size targets.",
+      "specification": "research/batches/260-coefficient-projection-spec.md",
+      "manuscript": "research/batches/260-coefficient-projection.md",
+      "formal": ["Mollu/KeylessColumns.lean", "Mollu/BGVDecode.lean"],
+      "theorems": ["Mollu.KeylessColumns.normalized_lower_phase", "Mollu.BGVDecode.centered_decode_exact_iff"],
+      "assumptions": ["ALG-118", "ALG-119"],
+      "expected_correctness": "Exact two-mask projection agrees with dense products and the full normalized trace. The original six folds agree only on the ideal subring locus. The mask remainder can change the release at identical high phase.",
+      "complexity": "The standalone module supports public linear evaluation. A regular nonlinear successor needs a new representation or bridge. Direct large-target switching loses to compact CKKS even with favorable pricing.",
+      "memory": "The degree-one module uses rank 256. The priced single-field word-object endpoint ties its analogous CKKS module. Lower first tight forecasts depend on auxiliary width and are conditional.",
+      "weaknesses": ["Degree-64 rank-one exposure lacks a security case. No native execution, compatible nonlinear consumer, or matched-security ranking was established."],
+      "counterexamples": ["benchmarks/batch-260-coefficient-projection.json"],
+      "implementation": ["experiments/stories_b260_coefficient_projection.py"],
+      "benchmarks": ["benchmarks/batch-260-coefficient-projection.json"],
+      "review": "research/reviews/batch-260-independent.md",
+      "status": {"ideal_projection": "Exact with independent replay", "large_target": "Rejected by direct cost", "small_target": "Unsupported security", "nonlinear_successor": "Open", "native": "Unexecuted"},
+      "outcome": {"class": "C", "scope": "Restricted conversion cost obstruction and full versus partial trace distinction."},
+      "decision": "Close the priced direct per-strand conversion. Keep the exact module as a linear-consumer reference.",
+      "next": "See FHE-168 for a test of the ambient square strands as the nonlinear continuation basis."
+    },
+    {
+      "id": "FHE-168",
+      "title": "Affine reuse of ambient square strands after coefficient projection",
+      "origin": "B261 challenges the cheapest nonlinear continuation of the unchanged B260 module state.",
+      "prior_art": ["HERMES relative module transport", "ModHE quadratic relinearization keys", "B260 full projection"],
+      "novelty": "A restricted obstruction to reusing exactly the ambient square strands after projection. It leaves alternative quadratic and switching representations open.",
+      "hypothesis": "A fixed public mask can square its projected phase using a constant and S-linear combinations of the old ambient secret and its ambient square on the universal phase domain.",
+      "construction": "Use the zero-strand projection, an even relative rank, and exact input witnesses 0, ±1, ±x with x² a nonzero scalar. Any candidate can choose arbitrary linear maps on s and s².",
+      "specification": "research/batches/261-projected-square-obstruction-spec.md",
+      "manuscript": "research/batches/261-projected-square-obstruction.md",
+      "formal": ["Mollu/ModuleSquareProjection.lean"],
+      "theorems": ["Mollu.ModuleSquareProjection.no_affine_ambient_square_projection"],
+      "assumptions": ["ALG-120"],
+      "expected_correctness": "Lean proves the contradiction under the specified field, algebra and projection hypotheses. Exact witnesses check rank four and the two split coefficient limbs at rank 256.",
+      "complexity": "The proof rejects a particular basis reuse, without a bound for all nonlinear continuation.",
+      "memory": "No new bank is constructed. The ordinary full quadratic basis is a prior-art control for a later price check.",
+      "weaknesses": ["The theorem uses a universal secret domain that contains all five witnesses. Fixed-support domains, nonlinear evaluation, and extra payloads remain outside its scope."],
+      "counterexamples": ["experiments/projected_square_obstruction.py"],
+      "implementation": ["experiments/projected_square_obstruction.py"],
+      "benchmarks": [],
+      "review": "research/reviews/batch-261-independent.md",
+      "status": {"universal_affine_reuse": "Refuted in Lean", "exact_specializations": "Independently checked", "other_secret_domains": "Open", "native": "Unexecuted"},
+      "outcome": {"class": "C", "scope": "A conditional algebraic obstruction for exact projected squaring."},
+      "decision": "Reject complete reuse of only ambient square strands under the stated universal contract.",
+      "next": "Check whether the actual public masks support a smaller quadratic dictionary than arbitrary module masks, with explicit issuance and security conditions."
     }
   ],
   "batches": [
@@ -6255,6 +6307,8 @@
     "256",
     "257",
     "258",
-    "259"
+    "259",
+    "260",
+    "261"
   ]
 }

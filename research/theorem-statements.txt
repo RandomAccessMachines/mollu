@@ -501,6 +501,10 @@ Mollu.MaskReuse.round_bounded_digit (d E t e : ℤ) (gap : 4 * E < d) (he : -2 *
   (d * t + e + d / 2) / d = t
 Mollu.MaskReuse.unique_bounded_digit (d E z t u e f : ℤ) (gap : 4 * E < d) (he : -2 * E ≤ e ∧ e ≤ 2 * E)
   (hf : -2 * E ≤ f ∧ f ≤ 2 * E) (ht : d * t + e = z) (hu : d * u + f = z) : t = u
+Mollu.ModuleSquareProjection.no_affine_ambient_square_projection.{u_1, u_2} {S : Type u_1} {R : Type u_2} [Field S]
+  [CommRing R] [Algebra S R] (π : R →ₗ[S] S) (x : R) (z : S) (two_ne : 2 ≠ 0) (z_ne : z ≠ 0) (at_one : π 1 = 1)
+  (at_x : π x = 0) (square : x ^ 2 = (algebraMap S R) z) :
+  ¬∃ (c : S) (a : R →ₗ[S] S) (b : R →ₗ[S] S), ∀ (s : R), π s ^ 2 = c + a s + b (s ^ 2)
 Mollu.MomentCertificate.certificate_bound.{u_1, u_2} {I : Type u_1} {J : Type u_2} (samples : Finset I)
   (columns : Finset J) (weight target : I → ℝ) (moment : I → J → ℝ) (coeff : J → ℝ) (budget : ℝ)
   (annihilates : ∀ j ∈ columns, ∑ i ∈ samples, weight i * moment i j = 0)

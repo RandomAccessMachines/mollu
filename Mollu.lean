@@ -60,6 +60,7 @@ import Mollu.LaneProjection
 import Mollu.FeaturePanels
 import Mollu.FoldSupport
 import Mollu.BGVSquareScale
+import Mollu.ModuleSquareProjection
 import Mollu.NibbleSelection
 import Mollu.RawSelectorDepth
 import Mollu.CharacterContraction

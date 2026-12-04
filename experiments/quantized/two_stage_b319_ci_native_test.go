@@ -24,6 +24,10 @@ func (w *b312Prepared) b319Clear(t *testing.T, cases []twoStageCase) map[string]
 	centers := w.server.centers
 	var peaks [2]big.Int
 	words := make([]int64, b302Width)
+	values := make([]*big.Int, p.N())
+	for i := range values {
+		values[i] = new(big.Int)
+	}
 	pt.Scale = w.server.second.finalScale
 	for i := 0; i <= len(centers); i++ {
 		part := 0
@@ -41,7 +45,6 @@ func (w *b312Prepared) b319Clear(t *testing.T, cases []twoStageCase) map[string]
 		}
 		checkSignedCKKSError(t, codec.encode(words, pt))
 		r.INTT(pt.Value, coeff)
-		values := make([]*big.Int, p.N())
 		r.PolyToBigintCentered(coeff, 1, values)
 		for _, c := range values {
 			c.Abs(c)

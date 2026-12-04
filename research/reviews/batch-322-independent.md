@@ -88,3 +88,80 @@ constrain compatibility and the equality replay checks intact frames.
 This boundary collects cumulative heap allocation and GC activity
 under the shared prepared process. It measures neither peak RSS nor
 physical transfer. [Frame format](../../experiments/quantized/two_stage_transport_test.go)
+
+The prospective public-guard receipt gap is closed in `25b8895`. A guard
+refusal records both fingerprints for every plan and no transactions.
+A `testing.Fatal` inside a launched transaction preserves the pending
+arm, fixture, position and process log. The integrated observer stalls
+further confirmation for diagnosis on that status. I reran the six
+focused Python validator tests at `6ee4bd9` with Python 3.12.12, including
+wrong input and frame identity, nonfinite output, duplicate-row refusal
+and public-guard refusal. [Validator tests](../../experiments/test_b322_n8192_live_square.py)
+
+## Bound campaign and independent reduction
+
+The first started campaign, `f6cdb371-b9bb-47ae-a60f-7e8264fdc934`,
+completed on Apple M1 Max Darwin ARM64 with Go 1.25.2 at clean compiled
+source `1995caf47455bc49ba340f18aafca9d852f0dc23`. I matched the actual
+runner, parent process, executable (`09b6c77780d8d20da8da2472f3e0eff72be8b85c2916a42a2b19881aedba0eec`),
+launch manifest, raw result and process log. The cooperative reservation
+with the Prune hold covered the 17.949 s launch-to-exit interval. Eleven
+process observations parsed successfully and saw no competing work. The
+maximum gap from one snapshot's start to the next snapshot's end was
+2.121 s. This sampled observer cannot resolve all intervening activity.
+[Launch manifest](../../benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/expected.json) ·
+[Observer](../../benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/observer.json)
+
+I used a standalone standard-library reduction of the native receipts
+and separately reproduced the official eligible replay. All 36 timed
+transactions and 36 warmups passed, with 72 distinct within-campaign
+client receipts, 216 distinct complete frame receipts and nine stable
+frame header identities. The two BGV arms reported exact output and
+field checks. The CI recorded maxima for the timed square and warmup
+were 0.180727959 and 0.131101482. My replay squared the recorded
+binary64 real and imaginary deviations exactly at the maximum-error
+witnesses and checked them against the gate. This checks archived
+witnesses and counters. The full-slot comparisons ran in Go.
+[Raw observations](../../benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/campaign.json) ·
+[Replayed summary](../../benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/summary.json)
+
+| Contrast | Paired median wall ratio | IQR | Median paired difference | Faster blocks |
+| --- | ---: | ---: | ---: | ---: |
+| Sparse BGV / CI-CKKS | 0.585090 | 0.582801–0.589850 | −111.483 ms | 12 / 12 |
+| Repeated BGV / CI-CKKS | 0.647849 | 0.638963–0.651614 | −95.055 ms | 12 / 12 |
+| Sparse / repeated BGV | 0.908702 | 0.899523–0.911568 | −15.977 ms | 12 / 12 |
+
+All three clear the frozen 0.95 latency threshold in the eligible run.
+Sparse BGV had a 157.504 ms arm median, repeated BGV 173.704 ms, and CI
+269.332 ms. The sparse/CI paired effect was 41.491% lower wall with
+10,144,768 fewer frame bytes, a 30.096% decrease. The median sparse/CI
+wall ratio was 0.585090 when sparse ran first and 0.585799 when CI ran
+first. The sparse/repeated same-basis ratio remained favorable in both
+relative orders, 0.911316 and 0.904233. The two BGV arms have equal frame
+sizes and nearly equal cumulative allocations. Their ingress stage
+medians were 72.778 ms and 87.828 ms, and trusted release medians were
+2.201 ms and 2.946 ms. Ciphertext evaluation stages were close between
+those same-basis arms. The measured codec benefit therefore supports
+adopting smaller-message BGV for this fixed N8192 classifier contract.
+Keep repeated BGV as the directly qualified parity and transcript
+control, and keep B319 as the qualified CI comparison. The result leaves
+uniform error, the cost of longer encrypted continuations, matched
+concrete security and full Transformer inference open.
+
+```sh
+bundle=benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934
+python3.12 -B -S -m experiments.replay_b322_n8192_live_square "$bundle" \
+  --require-eligible --verify-summary
+python3.12 -B -S - "$bundle/campaign.json" <<'PY'
+from fractions import Fraction
+import json, sys
+from statistics import median
+
+with open(sys.argv[1]) as stream:
+    blocks = json.load(stream)["blocks"]
+samples = [{arm["arm"]: arm["sample"]["complete_ns"] for arm in b["arms"]} for b in blocks]
+for a, b in (("bgv_sparse", "ci"), ("bgv_repeated", "ci"), ("bgv_sparse", "bgv_repeated")):
+    ratios = [Fraction(row[a], row[b]) for row in samples]
+    print(a, b, float(median(ratios)), sum(ratio < 1 for ratio in ratios))
+PY
+```

@@ -1,14 +1,34 @@
-# Resume Mollu with a shared-stream factored energy
+# Resume Mollu at the dependent energy tensor
 
-**Next experiment.** Test the exact BGV phase of the factored
-cross energy `v·(2u−v)` with a 24-bit numerator residual,
-17-bit low residual and a shared difference family. Keep the
-32 prepared rows and charge the same 22-bit release, scale and
-output gates. Compare late lowering before and after feature
-folding at the paid basis. End the fixed branch on a phase or
-cost failure. A clean pass still owes realized operand routing,
-masked phase, the encrypted inverse and a similarly optimized
-CKKS control. [Decision and next gate](decisions/batches-324-325.md)
+**Next experiment.** At N8192 try stock scale-invariant producer
+tensoring on the shared-F13, explicitly changed F24 release
+boundary. Keep the original physical error, F40 chart and
+continuation semantics. Bind the actual Q-multiplication basis
+and modular-scale tags. Compare unchanged ordinary tensoring to
+invariant first tensoring on identical gain and difference data.
+The experiment stops at the first phase failure in each arm.
+An executable encrypted continuation and charged routing are
+prerequisites for a latency comparison. [Decisions](decisions/batches-326-329.md)
+
+The B326 cross statistic keeps all clear outputs within their
+gates. Its literal high tensor on the priced basis wraps one
+constant coefficient and changes all slots. Centering the factor
+removes a real `T Vκ` term and needs a valid phase operation.
+Wider widths lose to equally compact CKKS. B328 tests scaling
+existing owner inputs instead. With centered producers the
+local tensors pass, and direct combined gains allow the high
+fold and lowering. With actual literal producer coefficients
+all six zero-mask cases fail the high tensor. [Cross phase](batches/326-cross-energy-phase.md) ·
+[Owner alignment](batches/328-owner-aligned-factor.md)
+
+B327 rejects both F22 reference gates jointly for two rows even
+when each F9 gain can round either way. Its F24 release passes
+physical accuracy and changes the numerator unit. With reused
+F22 release as anchor, B329 passes local clean tensor and drop
+for one profile and fails both folds. A relaxed exact width
+bound already loses the common compact CKKS comparison.
+[Common differences](batches/327-shared-f13-difference.md) ·
+[Lower-width release anchor](batches/329-release-anchor.md)
 
 B324 reproduces 13 finite squared-energy passes. Its best common
 field compact forecast costs 1,437,696 B at N8192, against 997,376 B

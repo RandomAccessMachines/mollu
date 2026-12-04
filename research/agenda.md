@@ -109,6 +109,19 @@ stream. Prune's pinned B182 public cache replay preserves the default.
 [Held-out correction check](batches/325-refined-heads.md) ·
 [Decisions and handoffs](decisions/batches-324-325.md)
 
+B326–B329 locate ordinary BGV's first incompatible coefficient
+phases and close the stated cross-energy routes. The initial B326
+literal tensor wraps its constant coefficient. B328 moves scaling
+into owner encodings and restores a local centered tensor, yet the
+real normalized coefficient lineage fails at the dependent product.
+B329 cuts the multiplier by using the existing F22 release and moves
+its first clean failure to feature folding. These are exact model
+results at fixed contracts. The B327 F22 sharing branch fails on two
+rows. Its physically accurate F24 release supports a separate CPU
+correctness test. Test stock scale-invariant producer tensoring there,
+with the same two output roles, legal scale tags and charged routing.
+[Decision and independent evidence](decisions/batches-326-329.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its
@@ -221,7 +234,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Reopen modular evaluation with a paid representation that passes a new exact phase check, recovers both outputs and competes on wire costs. The protected selector track remains separate. |
+| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Test a scale-invariant first producer on the separately accepted F24 boundary. Require correct dependent phase and accumulated accuracy before any timing. The protected selector track remains separate. |
 | Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the B298–300 scalar roster within its fixed geometry. Qualify real-packed CKKS at the same classifier capacity before any new runtime ranking. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283–B287 to their stated guard and phase models. Review any smaller high auxiliary exposure separately from the fixed low bridge. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |

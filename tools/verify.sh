@@ -546,6 +546,14 @@ python3 -m experiments.review_b324_cross_energy --verify
 lake env lean experiments/ReferenceSplitDotCapacity.lean
 python3 -m experiments.stories_b325_refined_heads --verify
 python3 -m experiments.review_b325_refined_heads
+python3 -m experiments.stories_b326_cross_energy_phase --verify
+python3 -m experiments.review_b326_phase --verify
+python3 -m experiments.stories_b327_shared_difference --verify
+python3 -m experiments.review_b327_shared_f13
+python3 -m experiments.stories_b328_owner_aligned_factor --verify
+python3 -m experiments.review_b328_owner_phase
+python3 -m experiments.stories_b329_release_anchor --verify
+python3 -m experiments.review_b329_release_anchor
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

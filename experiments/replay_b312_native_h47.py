@@ -113,21 +113,22 @@ def decoded_slots(row, label, refs, bound, strict=False):
     return ok, seen, errors[biggest]
 
 
-def read_phase(row, label):
+def read_phase(row, label, *, n=N, active=ACTIVE):
     data = row[label + "_centered_phase"]
     out = [int(x) for x in data]
-    check(len(out) == N and all(type(word) is str and str(v) == word and abs(v) <= ACTIVE//2
+    check(len(out) == n and all(type(word) is str and str(v) == word and abs(v) <= active//2
                                for word, v in zip(data, out, strict=True)), "centered CI phase is incomplete or noncanonical")
     return out
 
 
 def square_ci(words):
     """Use the conjugation-fixed subring of the degree-2N negacyclic ring."""
+    n = len(words)
     lifted = words + [0] + [-x for x in words[:0:-1]]
-    result = product_exact(lifted, lifted, [0]*(2*N))
-    check(result[N] == 0 and all(result[i] == -result[-i] for i in range(1, N)),
+    result = product_exact(lifted, lifted, [0]*(2*n))
+    check(result[n] == 0 and all(result[i] == -result[-i] for i in range(1, n)),
           "lifted integer square left the CI subring")
-    return result[:N]
+    return result[:n]
 
 
 def phase_result(row, center):

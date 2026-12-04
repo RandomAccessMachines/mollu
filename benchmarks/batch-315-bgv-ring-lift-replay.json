@@ -1,0 +1,78 @@
+{
+  "schema": "mollu/b315-bgv-ring-lift-replay/v1",
+  "source_revision": "48a5378fe836666dbf7315a16f09b111d3a00144",
+  "native_sha256": "e7f86948e0aa3560e3698440247cb2107391ed1f855445ac06506a44e73b84e4",
+  "binary_sha256": "d5d98c5b7e46a5a4ad010d014047b8400d11b617c3323b5a0559e240757a7e92",
+  "frame_bytes": {
+    "request": 19398688,
+    "original_reply": 2560032,
+    "square_reply": 903200
+  },
+  "total_bytes": 22861920,
+  "draws": [
+    {
+      "fixture": "transparent_mixed",
+      "peak_unreduced_square": "95312468871225",
+      "wrapped_coefficients": 0,
+      "off_coset_coefficients": 0,
+      "max_quotient": 0,
+      "wrong_slots": {
+        "field_square": 0,
+        "integer_square": 0
+      },
+      "first_off_coset": null
+    },
+    {
+      "fixture": "synthetic",
+      "peak_unreduced_square": "306892320677434543059991714782",
+      "wrapped_coefficients": 2206,
+      "off_coset_coefficients": 2206,
+      "max_quotient": 1,
+      "wrong_slots": {
+        "field_square": 8192,
+        "integer_square": 8192
+      },
+      "first_off_coset": {
+        "coefficient": 0,
+        "quotient": -1
+      }
+    },
+    {
+      "fixture": "mixed_0",
+      "peak_unreduced_square": "335886606166375040206607123904",
+      "wrapped_coefficients": 1945,
+      "off_coset_coefficients": 1945,
+      "max_quotient": 2,
+      "wrong_slots": {
+        "field_square": 8191,
+        "integer_square": 8191
+      },
+      "first_off_coset": {
+        "coefficient": 4,
+        "quotient": -1
+      }
+    },
+    {
+      "fixture": "mixed_1",
+      "peak_unreduced_square": "164747626567358415003000433540",
+      "wrapped_coefficients": 102,
+      "off_coset_coefficients": 102,
+      "max_quotient": 1,
+      "wrong_slots": {
+        "field_square": 8192,
+        "integer_square": 8192
+      },
+      "first_off_coset": {
+        "coefficient": 22,
+        "quotient": 1
+      }
+    }
+  ],
+  "conditional_next_keep": {
+    "sampled_peak": "335886606166375040206607123904",
+    "minimum_threshold": 4773235761082085,
+    "first_compatible_prime": 4773235761119233,
+    "width": 53,
+    "modeled_total_bytes": 23563360
+  }
+}

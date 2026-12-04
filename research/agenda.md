@@ -96,11 +96,14 @@ small-ring checks. Retaining the higher scale also fails
 the original factor schedule in all seven cases. Two real
 chart inputs then collide in the stored first power and
 force a T2-only successor to miss the terminal gate.
-Screen a scale-compatible T1 bypass before a new native
-qualification. [B292](batches/292-repeated-drop.md) ·
+The branch-preserving bypass requires three coefficient
+sign changes across the stored powers. Screen its minimum
+degree before a new native qualification.
+[B292](batches/292-repeated-drop.md) ·
 [B293](reviews/batch-293-independent.md) ·
 [B294](batches/294-fixed-denominator.md) ·
-[B295](batches/295-power-collision.md)
+[B295](batches/295-power-collision.md) ·
+[B296](batches/296-preangle-bypass.md)
 [Earlier decisions](decisions/batches-267-276.md) ·
 [B279–283 decisions](decisions/batches-279-283.md) ·
 [B284–287 decisions](decisions/batches-284-285.md) ·
@@ -120,7 +123,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262, B266 and B280 counterexamples. Reopen modular evaluation with a paid representation that passes a new exact phase check, recovers both outputs and competes on wire costs. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the selected B291 compact high basis and B294 larger-scale feedback. Screen a retained T1 bypass against the B295 collision at unchanged QP. Keep early BGV for the qualified reusable-plan classifier. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the selected B291 compact high basis, B294 larger-scale feedback and B296 pre-angle bypasses with slope degree below three. Screen a cubic weight at unchanged QP. Keep early BGV for the qualified reusable-plan classifier. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283–B287 to their stated guard and phase models. Review any smaller high auxiliary exposure separately from the fixed low bridge. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 

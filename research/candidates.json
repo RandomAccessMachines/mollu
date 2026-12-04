@@ -6825,7 +6825,33 @@
       "status": {"deterministic_t2_only_refit": "Refuted on the declared chart subset", "complex_gap": "Formally proved", "native_word_boundary": "Keyless differential replay", "uniform_encrypted_precision": "Open", "security": "Open"},
       "outcome": {"class": "C", "scope": "Rejects the stored first-power word as the entire input of a fixed-gate successor for the declared chart."},
       "decision": "Close the T2-only refit at the existing first-power boundary. Preserve the collision as an admission probe.",
-      "next": "Test a scale-compatible linear bypass of the retained T1 and require separation of the witness and an independent carry-chart scan."
+      "next": "B296 checks the slope of a retained T1 bypass under the original pre-angle branches."
+    },
+    {
+      "id": "FHE-199",
+      "title": "Fixed-branch T1 bypass slope obstruction",
+      "origin": "B296 tests a retained T1 channel to disambiguate the B295 collisions before the existing double angles.",
+      "prior_art": ["Chebyshev monotone branches", "Finite-precision approximation", "Polynomial sign changes"],
+      "novelty": "A restricted four-pair obstruction for the chosen wrapped chart and frozen branch assignment.",
+      "hypothesis": "A global or low-degree T1 slope can resolve all fixed-chart constant inputs with the unchanged double-angle and F40 suffix.",
+      "construction": "Find the first stored T2 collision with disjoint target intervals in each carry sector. Preserve the ideal Chebyshev branch and use its known orientation and directed F40 derivative to derive the sign of each slope.",
+      "specification": "research/batches/296-preangle-bypass-spec.md",
+      "manuscript": "research/batches/296-preangle-bypass.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-148", "ALG-149"],
+      "expected_correctness": "Four increasing stored powers force signs +, -, +, -. Any real polynomial slope has degree at least three.",
+      "complexity": "Exact search and directed derivative analysis. The degree bound concerns the weight alone and does not assign native multiplication cost.",
+      "memory": "No keys issued and no residency claims.",
+      "weaknesses": ["Preserves each original monotone branch and ideal real suffix. Branch reassignment, a bypass inserted at a different boundary and other side information are distinct hypotheses."],
+      "counterexamples": ["benchmarks/batch-296-preangle-bypass.json"],
+      "implementation": ["experiments/stories_b296_preangle_bypass.py"],
+      "benchmarks": ["benchmarks/batch-296-preangle-bypass.json"],
+      "review": "research/reviews/batch-296-independent.md",
+      "status": {"global_or_quadratic_weight": "Refuted under fixed branches", "degree_lower_bound": "Independently checked exact result", "cubic_feasibility": "Open", "native_execution": "Unrun", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Excludes low-degree real bypass weights on a declared application chart and fixed branch assignment."},
+      "decision": "Close the global, affine and quadratic weights at this boundary.",
+      "next": "Check the minimum-degree weight against directed branch intervals, held-out inputs and actual scalar encodings."
     }
   ],
   "batches": [
@@ -7123,6 +7149,7 @@
     "292",
     "293",
     "294",
-    "295"
+    "295",
+    "296"
   ]
 }

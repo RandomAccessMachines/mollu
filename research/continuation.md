@@ -1,18 +1,26 @@
-# Resume Mollu after the stored first-power collision
+# Resume Mollu after the branch-preserving slope bound
 
-**Next experiment.** Check a linear bypass from the
-retained T1 to the cosine output, with the original QP
-and factor output scale. First derive the multiplier range
-that can separate the B295 pair after encoding and scale
-alignment. Then check the same carry sectors, chart and
-5e-4 gate on a frozen held-out roster. Account for the
-conversion and rescale even if no new encrypted product
-or key is needed. If the exact pair and chart are both
-infeasible, close that bypass before changing the modulus
-chain or issuing keys. Keep B265 as the measured transport
-control.
+**Next experiment.** Screen the minimum-degree branch-preserving
+T1 coefficient at the original power scales. Freeze a separate
+carry and energy roster. Invert the monotone suffix within each
+prescribed branch to obtain directed cosine intervals for the
+same 5e-4 gate. Fit the cubic signed coefficient and common
+even path using those interval constraints. Check the held-out
+chart, actual literal scales and operation costs before issuing
+a new bank. Keep B265 as the measured transport control.
 [B295 required distinguishing feature](batches/295-power-collision.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B296 examines a bypass entering before the three double
+angles. Four collisions in increasing T2 order force the
+coefficient of T1 to alternate positive, negative, positive
+and negative when each input retains its original branch.
+An exact derivative enclosure verifies the fixed F40 map
+is decreasing. The intermediate value theorem then requires
+degree at least three in T2. This excludes the global
+linear bypass and allows a scoped feasibility test of a
+cubic or a separate intervention that changes branch use.
+[B296 exact constraints and review](batches/296-preangle-bypass.md)
 
 B295 finds distinct constant inputs that have the same
 stored F24 T2 on the paid RMS chart. Their clear gap exceeds

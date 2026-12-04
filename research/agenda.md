@@ -68,11 +68,14 @@ N8192 BGV route with the same primes. B315 confirms the standard
 ring construction and rejects the unchanged retained radius on
 all three masked requests. B316 widens one prime, recovers every
 field and integer square on four fresh requests, and uses
-23,563,360 B. Check the proposed lower-input-scale CI control
-at the same 4,096-query width before claiming a larger-ring
-performance result. [B314 exposure](batches/314-security-fairness-scout.md) ·
+23,563,360 B. B319 qualifies a smaller-input-scale CI control at
+the same independent query width and degree. Preserve the finite
+CI sizing refusal and its one-prime repair. The next stage is a
+bound N8192 CPU comparison with an explicitly scoped security
+screen. [B314 exposure](batches/314-security-fairness-scout.md) ·
 [B315 phase wraps](batches/315-bgv-ring-lift.md) ·
-[B316 native correctness](batches/316-bgv-sized-keep.md)
+[B316 native correctness](batches/316-bgv-sized-keep.md) ·
+[B319 native CI](batches/319-ci-n8192-native.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

@@ -6982,6 +6982,32 @@
       "outcome": {"class": "D", "scope": "A sampled ring-retuning result and an explicit counterexample to inheriting the old phase radius at the larger ring."},
       "decision": "Keep B316 as the qualified BGV control at N8192. Retain B315 as a reproducible false square under the same original primes.",
       "next": "Qualify the strongest compatible CKKS comparator before a fresh full-pipeline timing under a clearly stated common security model."
+    },
+    {
+      "id": "FHE-205",
+      "title": "A narrower CI first divisor for the keyless N8192 square",
+      "origin": "B314 shows why copying the whole qualified H47 chain to N8192 exceeds its ordinary modulus reference. B317 tests a lower input scale with a correspondingly smaller first divisor.",
+      "prior_art": ["Kim–Song conjugate-invariant CKKS", "RNS-CKKS scaling", "Public cleartext headroom screens in B305 and B312"],
+      "novelty": "Workload-specific scale and limb sizing with an executable sparse CI control. The CKKS rescaling arithmetic and sparse real representation are established.",
+      "hypothesis": "A smaller input scale and matched first divisor can keep the successor scale and sampled integer accuracy while bringing the full native modulus within the N8192 ordinary reference.",
+      "construction": "Use 27*2^37 at entry and a 34-bit first divisor instead of H47's original 44-bit first divisor. Round both actual stage scales and retain a three-limb square. Select the smallest compatible square-only prime that satisfies the frozen directed headroom screen, preserving the original-score prefix. Use 4096 sparse real slots on the N8192 conjugate-invariant ring.",
+      "specification": "research/batches/319-ci-n8192-native-spec.md",
+      "manuscript": "research/batches/319-ci-n8192-native.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-157", "ALG-159"],
+      "expected_correctness": "B317 fails the unchanged public square guard by a small margin. B318 changes only the third retained prime and meets the same directed guard. B319 passes both realized clear checks, one transparent sample and six fresh masked samples at the original integer release gates.",
+      "complexity": "The picture retains two rounded drops and the keyless degree-eight square, now at CI N8192. The exact full modulus is below the ordinary 2^214 reference. A complete common-dimension timing has not been collected.",
+      "memory": "Actual three-frame total 33708128 bytes with zero evaluation-key bytes. B316 standard BGV at the same ambient polynomial dimension has 23563360 actual frame bytes on its separately qualified native layout. Heap, RSS and network timing are open.",
+      "weaknesses": ["Input precision is a separate empirical gate. A clear headroom guard and the ordinary table comparison do not certify native CI precision or security. The selected coefficient basis and error correlations differ between the schemes."],
+      "counterexamples": ["benchmarks/batch-317-ci-preserved-scales-scout.json"],
+      "implementation": ["experiments/stories_b317_ci_preserved_scales.py", "experiments/stories_b318_ci_sized_square_prime.py", "experiments/quantized/two_stage_b319_ci_native_test.go"],
+      "benchmarks": ["benchmarks/batch-318-ci-sized-square-prime-scout.json", "benchmarks/batch-319-ci-n8192-native-replay.json"],
+      "review": "research/reviews/batches-317-319-independent.md",
+      "status": {"public_capacity": "B318 verified for the frozen panels and checked by native encoding", "native_precision": "Sampled pass at N8192", "latency": "Unmeasured at N8192", "security": "Ordinary reference screen only"},
+      "outcome": {"class": "D", "scope": "A qualified, narrower CI comparator for the complete fixed integer release at N8192."},
+      "decision": "Use the actual B319 basis for the next CPU comparison and preserve B317's scoped guard refusal.",
+      "next": "Freeze the paired N8192 whole transaction after checking whether the standard BGV small-message packing path yields a stronger baseline."
     }
   ],
   "batches": [
@@ -7300,6 +7326,9 @@
     "313",
     "314",
     "315",
-    "316"
+    "316",
+    "317",
+    "318",
+    "319"
   ]
 }

@@ -137,6 +137,37 @@ func b268Capture(out *b268ArmResult, name string, vals []complex128) {
 	out.Slots[name] = buf
 }
 
+func b268PhaseOverQ0(p ckks.Parameters, dec *rlwe.Decryptor, c *rlwe.Ciphertext) ([]complex128, error) {
+	plain := dec.DecryptNew(c)
+	rq := p.RingQ().AtLevel(plain.Level())
+	poly := rq.NewPoly()
+	rq.INTT(plain.Value, poly)
+	q0 := p.Q()[0]
+	values := make([]complex128, p.N())
+	if plain.Level() == 0 {
+		for i, coefficient := range poly.Coeffs[0] {
+			value := int64(coefficient)
+			if coefficient > q0/2 {
+				value -= int64(q0)
+			}
+			values[i] = complex(float64(value)/float64(q0), 0)
+		}
+		return values, nil
+	}
+	coefficients := make([]*big.Int, p.N())
+	for i := range coefficients {
+		coefficients[i] = new(big.Int)
+	}
+	rq.PolyToBigintCentered(poly, 1, coefficients)
+	for i, coefficient := range coefficients {
+		if !coefficient.IsInt64() {
+			return nil, fmt.Errorf("trusted lift coefficient %d exceeds signed 64 bits", i)
+		}
+		values[i] = complex(float64(coefficient.Int64())/float64(q0), 0)
+	}
+	return values, nil
+}
+
 func b268Error(actual []complex128, want func(int) complex128) (complexError, componentError float64) {
 	for i, v := range actual {
 		d := v - want(i)
@@ -355,6 +386,15 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	if err := b268Observe(t, result, "ring_up", up, start, p14.N(), 0, 12, baseR); err != nil {
 		return err
 	}
+	upValues, err := b268Decode(p14, d14, up, false)
+	if err != nil {
+		return fmt.Errorf("ring_up readout: %w", err)
+	}
+	upAmplitude := complex(baseR.Div(baseE).Float64(), 0)
+	result.Checks["ring_up_original_units_error"], _ = b268Error(upValues, func(i int) complex128 {
+		return energyBefore[i] / upAmplitude
+	})
+	result.Checks["ring_up_original_units_error"] *= real(upAmplitude)
 	start = mvbCPU(t)
 	scaled, _, err := ev.ScaleDown(up)
 	if err != nil {
@@ -364,6 +404,11 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	if err := b268Observe(t, result, "scale_down", scaled, start, p14.N(), 0, 12, baseLift); err != nil {
 		return err
 	}
+	beforeLift, err := b268PhaseOverQ0(p14, d14, scaled)
+	if err != nil {
+		return fmt.Errorf("scale_down phase: %w", err)
+	}
+	b268Capture(result, "scale_down_phase_over_q0", beforeLift)
 	start = mvbCPU(t)
 	raised, err := ev.ModUp(scaled)
 	if err != nil {
@@ -372,6 +417,21 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	if err := b268Observe(t, result, "mod_up", raised, start, p14.N(), p14.MaxLevel(), 12, baseLift); err != nil {
 		return err
 	}
+	lifted, err := b268PhaseOverQ0(p14, d14, raised)
+	if err != nil {
+		return fmt.Errorf("mod_up traced phase: %w", err)
+	}
+	b268Capture(result, "traced_lift_phase_over_q0", lifted)
+	var liftModQ0Error, offSupport float64
+	for i, v := range lifted {
+		if i%2 == 0 {
+			diff := real(v - beforeLift[i])
+			liftModQ0Error = max(liftModQ0Error, math.Abs(diff-math.Round(diff)))
+		} else {
+			offSupport = max(offSupport, cmplx.Abs(v))
+		}
+	}
+	result.Checks["trace_even_mod_q0_error"], result.Checks["trace_odd_peak_over_q0"] = liftModQ0Error, offSupport
 	start = mvbCPU(t)
 	cts, other, err := ev.CoeffsToSlots(raised)
 	if err != nil || other != nil {
@@ -384,17 +444,20 @@ func b268RunArm(t *testing.T, p13 ckks.Parameters, small, high *rlwe.SecretKey,
 	if err != nil {
 		return fmt.Errorf("cts readout: %w", err)
 	}
-	var radius, carry, imagPeak float64
+	var radius, carry, imagPeak, ctsToLift float64
 	normalizer := m.K * cts.Scale.Float64() / m.ScalingFactor().Float64()
 	for i, v := range coeff {
 		x := v * complex(normalizer, 0)
 		coeff[i] = x
+		index := int(utils.BitReverse64(i%4096, 12))*2 + (i/4096)*8192
+		ctsToLift = max(ctsToLift, cmplx.Abs(x-lifted[index]))
 		k := math.Round(real(x))
 		carry = max(carry, math.Abs(k))
 		radius = max(radius, cmplx.Abs(x-complex(k, 0)))
 		imagPeak = max(imagPeak, math.Abs(imag(x)))
 	}
 	result.Checks["cts_carry"], result.Checks["cts_radius"], result.Checks["cts_max_imaginary"] = carry, radius, imagPeak
+	result.Checks["cts_vs_traced_lift"] = ctsToLift
 	b268Capture(result, "cts_normalized_full", coeff)
 	if carry >= m.K || radius > 1.0/8.0 {
 		return fmt.Errorf("cts domain radius %.9g carry %.0f", radius, carry)

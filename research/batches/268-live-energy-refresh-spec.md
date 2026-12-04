@@ -105,3 +105,11 @@ Validate the actual level from the executed depths and perform
 an explicit Q9→Q8 drop before StC. Preserve the failed Q8
 assertion and leave the coefficient polynomial, prime chain,
 key bank, transform and numerical gates unchanged.
+
+The depth-corrected run rejects at the refreshed energy gate in
+both arms. For one additional diagnostic draw, leave its
+arithmetic unchanged and observe the trusted phase immediately
+before and after traced ModUp. Compare its even coefficients with
+the executed CtS ordering and retain the raw signed-phase evidence.
+This distinguishes errors in ring switching, lift, CtS, and EvalMod
+without selecting a second profile from the failed ciphertexts.

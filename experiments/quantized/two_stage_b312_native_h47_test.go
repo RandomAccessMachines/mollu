@@ -44,17 +44,22 @@ func b312Prepare(t *testing.T, model twoStageModel) b312Prepared {
 	t.Helper()
 	profile := columnProfile{name: "b312-h47", inputScaleLog: 47, inputMultiplier: 1, hiddenDrop: 1, lastDrop: 1,
 		q: []uint64{288230376150876161, 557057, 709314416096919553, 17592185438209, 17592186028033}}
-	centers := []int64{518, 312, 259, 203, 1209, 201, 322, 410, 352, 589}
-	base := b304Codec(t, profile)
+	return b312PrepareProfile(t, model, profile, 12, [3]int{14811168, 1996832, 635936})
+}
+
+func b312PrepareProfile(t *testing.T, model twoStageModel, profile columnProfile, logN int, sizes [3]int) b312Prepared {
+	t.Helper()
+	centers := b310ScoreCenters()
+	base := b304CodecAt(t, profile, logN)
 	p := base.base.p
-	if p.MaxLevel() != 4 || p.N() != b302Width || base.base.slotCount != b302Width || p.NthRoot() != 4*b302Width ||
+	if p.MaxLevel() != 4 || p.N() != 1<<logN || base.base.slotCount != 1<<logN || p.NthRoot() != 4<<logN ||
 		p.PCount() != 0 || p.RingType() != ring.ConjugateInvariant || !slices.Equal(profile.q, p.Q()) {
 		t.Fatal("B312 frozen H47 basis or dense CI geometry changed")
 	}
 	releaseProfile := profile
 	releaseProfile.q = p.Q()[:3]
-	release := b304Codec(t, releaseProfile)
-	if release.base.slotCount != b302Width || release.base.p.NthRoot() != p.NthRoot() ||
+	release := b304CodecAt(t, releaseProfile, logN)
+	if release.base.slotCount != p.N() || release.base.p.NthRoot() != p.NthRoot() ||
 		release.base.p.RingType() != p.RingType() || !slices.Equal(release.base.p.Q(), p.Q()[:3]) {
 		t.Fatal("B312 output decoder differs from the retained physical basis")
 	}
@@ -85,7 +90,7 @@ func b312Prepare(t *testing.T, model twoStageModel) b312Prepared {
 		request: newColumnFrame(t, p, inputMeta, 64, 1, 4, columnWireTight, contract),
 		scores:  newColumnFrame(t, p, scoresMeta, 10, 4, 1, columnWireTight, contract),
 		square:  newColumnFrame(t, p, squareMeta, 1, 8, 2, columnWireTight, contract)}
-	if w.request.length != 14811168 || w.scores.length != 1996832 || w.square.length != 635936 {
+	if [3]int{w.request.length, w.scores.length, w.square.length} != sizes {
 		t.Fatal("B312 forecast and actual tight codec sizes disagree")
 	}
 	return w
@@ -158,6 +163,10 @@ func b312Observed(z complex128) *[2]float64 {
 }
 
 func (w *b312Prepared) draw(t *testing.T, cases []twoStageCase, seen map[[32]byte]bool) map[string]any {
+	return w.drawWithMask(t, cases, seen, true)
+}
+
+func (w *b312Prepared) drawWithMask(t *testing.T, cases []twoStageCase, seen map[[32]byte]bool, masked bool) map[string]any {
 	t.Helper()
 	p := w.input.base.p
 	sk := rlwe.NewKeyGenerator(p).GenSecretKeyNew()
@@ -166,7 +175,13 @@ func (w *b312Prepared) draw(t *testing.T, cases []twoStageCase, seen map[[32]byt
 	client := columnPlan{profile: w.server.profile, codec: input, centers: w.server.centers,
 		encryptor: rlwe.NewEncryptor(p, sk), decryptor: rlwe.NewDecryptor(p, sk)}
 	release := columnPlan{profile: w.server.profile, codec: output, centers: w.server.centers, decryptor: client.decryptor}
-	opened, request := b240RoundTrip(t, w.request, client.encryptCases(t, cases))
+	var packed []*rlwe.Ciphertext
+	if masked {
+		packed = client.encryptCases(t, cases)
+	} else {
+		packed = b311Transparent(t, &client, cases)
+	}
+	opened, request := b240RoundTrip(t, w.request, packed)
 	evaluated := w.evaluate(t, opened)
 	scores, old := b240RoundTrip(t, w.scores, evaluated.projected)
 	square, extra := b240RoundTrip(t, w.square, []*rlwe.Ciphertext{evaluated.square})

@@ -55,12 +55,16 @@ type b304Prepared struct {
 
 // Construct only the public descriptor here. Private encoder bindings are made in the clock.
 func b304Codec(t *testing.T, profile columnProfile) b242CodecLayout {
+	return b304CodecAt(t, profile, 12)
+}
+
+func b304CodecAt(t *testing.T, profile columnProfile, logN int) b242CodecLayout {
 	t.Helper()
 	if profile.exact {
-		return b242PrepareCodec(t, profile, 12)
+		return b242PrepareCodec(t, profile, logN)
 	}
 	p, err := ckks.NewParametersFromLiteral(ckks.ParametersLiteral{
-		LogN: 12, LogNthRoot: 14, Q: profile.q, LogDefaultScale: profile.inputScaleLog,
+		LogN: logN, LogNthRoot: logN + 2, Q: profile.q, LogDefaultScale: profile.inputScaleLog,
 		RingType: ring.ConjugateInvariant,
 	})
 	checkSignedCKKSError(t, err)

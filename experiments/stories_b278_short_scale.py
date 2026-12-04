@@ -50,7 +50,7 @@ class Baby:
     state: State
 
 
-def plan(q, level, f, coeffs, cheb, target8):
+def plan(q, level, f, coeffs, cheb, target8, *, strict_guard_ratios=None):
     """Giant simulation follows the pinned PatersonStockmeyerPolynomial."""
     degree = len(coeffs) - 1
     log_degree = degree.bit_length()
@@ -117,12 +117,15 @@ def plan(q, level, f, coeffs, cheb, target8):
                 continue
             op = power(n)
             ratio8 = op.scale8 / state.scale8
+            if strict_guard_ratios is not None:
+                strict_guard_ratios.append(ratio8)
             guard = ("rejected" if ratio8 > 1 else
                      "equal_exact_model" if ratio8 == 1 else "strictly_feasible")
             checks.append({"baby": index, "power": n, "baby_q": state.level,
                            "power_q": op.level, "guard": guard,
                            "floor_log2_power_over_baby": log2_floor(ratio8)//8})
-            if guard == "equal_exact_model" and baby.coeffs[n].denominator != 1:
+            if (strict_guard_ratios is None and guard == "equal_exact_model"
+                    and baby.coeffs[n].denominator != 1):
                 q_use = min(state.level, op.level)
                 state = replace(state, scale8=state.scale8 * q[q_use]**8)
         executed_states.append((degree, state))
@@ -163,12 +166,12 @@ def plan(q, level, f, coeffs, cheb, target8):
             "modeled_output_q": output_q, "requested_scale_satisfied": output_scale_matches}
 
 
-def sine_plan(q, level, f, coeffs):
+def sine_plan(q, level, f, coeffs, *, strict_guard_ratios=None):
     depth = (len(coeffs)-2).bit_length()
     primes = q[level-depth-2:level-depth+1]
     a, b, c = primes
     target8 = Fraction(f * a * b**2 * c**4)
-    result = plan(q, level, f, coeffs, True, target8)
+    result = plan(q, level, f, coeffs, True, target8, strict_guard_ratios=strict_guard_ratios)
     output8 = target8
     for prime in reversed(primes):
         output8 = output8**2 / prime**8

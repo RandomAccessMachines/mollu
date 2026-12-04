@@ -1,0 +1,5165 @@
+{
+  "bracket_audit": true,
+  "ckks_price_controls": {
+    "B263_N4096": {
+      "modeled_recurrent_tight_coefficient_bytes": 1162240,
+      "modeled_tight_seeded_key_coefficient_bytes": 489472,
+      "native_recurrent_coefficient_bytes": 1376256,
+      "native_seeded_key_coefficient_bytes": 655360,
+      "observed_native_recurrent_bytes": 1379914,
+      "observed_native_seeded_key_bytes": 656144
+    },
+    "B265_N8192": {
+      "actual_recurrent_bytes": 1706258,
+      "actual_seeded_union_bytes": 2360656,
+      "campaign_sha256": "4db7d16ba9acc76fd2b377898a690a4dc4b1754f9ef3e960dfbe00853ee6a81b",
+      "measured_median_wall_ns": 14192333.5,
+      "modeled_recurrent_tight_coefficient_bytes": 1439744,
+      "native_recurrent_coefficient_bytes": 1703936,
+      "p": [
+        9007199252840449
+      ],
+      "q": [
+        36028797017456641,
+        9007199253921793
+      ],
+      "source_revision": "57ff0d9b452b6f2fa077ad48575719e8ca60e0cd",
+      "timing_eligibility": "eligible"
+    },
+    "same_free_raw_packing_grant": {
+      "4096": {
+        "q1_plus_one_q0_tight_coefficient_bytes_floor": 719872,
+        "request_frames": 5
+      },
+      "8192": {
+        "q1_plus_one_q0_tight_coefficient_bytes_floor": 997376,
+        "request_frames": 3
+      }
+    }
+  },
+  "cross_control_sha256": "06c5e8708139c12b63c26b16e17aa2e4849b0e9cca92fa7c67a6b979b28f3804",
+  "cross_f40_words": [
+    9235562297744,
+    8926334898419,
+    10661929352256,
+    10876190068143,
+    11898678877393,
+    11255386324301,
+    8093138959015,
+    7638658198389,
+    3856358745861,
+    12755964145393,
+    11581866943656,
+    9545833819876,
+    6789856352116,
+    11762261501568,
+    11893876429584,
+    10738559976770,
+    4851845636273,
+    9053491093047,
+    11898800474025,
+    11125128227896,
+    4260004796511,
+    5008576516364,
+    10784360674279,
+    9736382384850,
+    11463547846016,
+    6130406505592,
+    8306144118263,
+    11875998409744,
+    11881017931060,
+    9087181520117,
+    8649878203092,
+    6971055059835
+  ],
+  "f24_changed_interface_diagnostic": {
+    "exact_downshift_to_f22_words": 599,
+    "output_fraction_bits": 24,
+    "price_forecast": {
+      "cross_energy_difference_gcd_not_used": 1,
+      "cross_energy_extrema": [
+        3856358745861,
+        12755964145393
+      ],
+      "cross_energy_span_including_endpoints": 8899605399533,
+      "degrees": {
+        "4096": {
+          "full": {
+            "admissible_geometry": true,
+            "exposed_qp": 103848470198990143843384109070622721,
+            "first_tensor_variance_only_q_floor": 1432579578396795219688250950973,
+            "modeled_first_tight_coefficient_bytes": 1855488,
+            "modeled_recurrent_tight_coefficient_bytes": 1492992,
+            "modeled_tight_seeded_key_coefficient_bytes": 362496,
+            "n": 4096,
+            "native_expanded_key_coefficient_bytes": 1310720,
+            "native_recurrent_coefficient_bytes": 1900544,
+            "native_seeded_key_coefficient_bytes": 655360,
+            "p": 40961,
+            "q": [
+              17592185659393,
+              144115188075749377
+            ],
+            "q0_frames": 1,
+            "q1_frames": 14,
+            "q_bits": [
+              44,
+              57
+            ],
+            "q_product": 2535301144966923264651353948161,
+            "stock_key_objects_high_low": [
+              2,
+              4
+            ],
+            "t": [
+              8899605405697
+            ]
+          },
+          "full_request_frames": 13,
+          "raw": {
+            "admissible_geometry": true,
+            "exposed_qp": 103848470198990143843384109070622721,
+            "first_tensor_variance_only_q_floor": 1432579578396795219688250950973,
+            "modeled_first_tight_coefficient_bytes": 1028096,
+            "modeled_recurrent_tight_coefficient_bytes": 665600,
+            "modeled_tight_seeded_key_coefficient_bytes": 362496,
+            "n": 4096,
+            "native_expanded_key_coefficient_bytes": 1310720,
+            "native_recurrent_coefficient_bytes": 851968,
+            "native_seeded_key_coefficient_bytes": 655360,
+            "p": 40961,
+            "q": [
+              17592185659393,
+              144115188075749377
+            ],
+            "q0_frames": 1,
+            "q1_frames": 6,
+            "q_bits": [
+              44,
+              57
+            ],
+            "q_product": 2535301144966923264651353948161,
+            "stock_key_objects_high_low": [
+              2,
+              4
+            ],
+            "t": [
+              8899605405697
+            ]
+          },
+          "raw_request_frames": 5
+        },
+        "8192": {
+          "full": {
+            "admissible_geometry": true,
+            "exposed_qp": 166156029047933191972500860941680641,
+            "first_tensor_variance_only_q_floor": 2025973480136811323188166391383,
+            "modeled_first_tight_coefficient_bytes": 2719744,
+            "modeled_recurrent_tight_coefficient_bytes": 1744896,
+            "modeled_tight_seeded_key_coefficient_bytes": 974848,
+            "n": 8192,
+            "native_expanded_key_coefficient_bytes": 3407872,
+            "native_recurrent_coefficient_bytes": 2228224,
+            "native_seeded_key_coefficient_bytes": 1703936,
+            "p": 65537,
+            "q": [
+              17592185438209,
+              144115188075134977
+            ],
+            "q0_frames": 1,
+            "q1_frames": 8,
+            "q_bits": [
+              44,
+              57
+            ],
+            "q_product": 2535301113080140866571568136193,
+            "stock_key_objects_high_low": [
+              3,
+              4
+            ],
+            "t": [
+              8899605430273
+            ]
+          },
+          "full_request_frames": 7,
+          "raw": {
+            "admissible_geometry": true,
+            "exposed_qp": 166156029047933191972500860941680641,
+            "first_tensor_variance_only_q_floor": 2025973480136811323188166391383,
+            "modeled_first_tight_coefficient_bytes": 1892352,
+            "modeled_recurrent_tight_coefficient_bytes": 917504,
+            "modeled_tight_seeded_key_coefficient_bytes": 974848,
+            "n": 8192,
+            "native_expanded_key_coefficient_bytes": 3407872,
+            "native_recurrent_coefficient_bytes": 1179648,
+            "native_seeded_key_coefficient_bytes": 1703936,
+            "p": 65537,
+            "q": [
+              17592185438209,
+              144115188075134977
+            ],
+            "q0_frames": 1,
+            "q1_frames": 4,
+            "q_bits": [
+              44,
+              57
+            ],
+            "q_product": 2535301113080140866571568136193,
+            "stock_key_objects_high_low": [
+              3,
+              4
+            ],
+            "t": [
+              8899605430273
+            ]
+          },
+          "raw_request_frames": 3
+        }
+      },
+      "gain_diff_offset_panels": [
+        16,
+        8,
+        1
+      ],
+      "raw_scalar_slots": 18944,
+      "release_extrema_all_brackets": [
+        -21370606,
+        21390234
+      ],
+      "signed_operand_or_residual_peak": 21392384,
+      "signed_operand_peak": 21392384,
+      "state_code_capacity": 8899605399533
+    },
+    "rows": [
+      {
+        "model": {
+          "error": "2869976127551/9007199254740992",
+          "feature": 56,
+          "passes": true,
+          "word": -459470
+        },
+        "prepared": {
+          "error": "5020802805/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": 2858656
+        }
+      },
+      {
+        "model": {
+          "error": "2589192664215/9007199254740992",
+          "feature": 57,
+          "passes": true,
+          "word": -2344685
+        },
+        "prepared": {
+          "error": "457516203/4398046511104",
+          "feature": 27,
+          "passes": true,
+          "word": 2219188
+        }
+      },
+      {
+        "model": {
+          "error": "8659857324305/36028797018963968",
+          "feature": 40,
+          "passes": true,
+          "word": -6660346
+        },
+        "prepared": {
+          "error": "401288459/8796093022208",
+          "feature": 49,
+          "passes": true,
+          "word": 319254
+        }
+      },
+      {
+        "model": {
+          "error": "48162195548455/144115188075855872",
+          "feature": 52,
+          "passes": true,
+          "word": 2373679
+        },
+        "prepared": {
+          "error": "3248287487/70368744177664",
+          "feature": 14,
+          "passes": true,
+          "word": -5420348
+        }
+      },
+      {
+        "model": {
+          "error": "29093929897359/144115188075855872",
+          "feature": 33,
+          "passes": true,
+          "word": -7473152
+        },
+        "prepared": {
+          "error": "15869/274877906944",
+          "feature": 54,
+          "passes": true,
+          "word": -2469786
+        }
+      },
+      {
+        "model": {
+          "error": "793941198963/4503599627370496",
+          "feature": 56,
+          "passes": true,
+          "word": -781371
+        },
+        "prepared": {
+          "error": "113485519/35184372088832",
+          "feature": 5,
+          "passes": true,
+          "word": 2435627
+        }
+      },
+      {
+        "model": {
+          "error": "39042094376331/144115188075855872",
+          "feature": 44,
+          "passes": true,
+          "word": -3252885
+        },
+        "prepared": {
+          "error": "658719071/4398046511104",
+          "feature": 31,
+          "passes": true,
+          "word": 2592461
+        }
+      },
+      {
+        "model": {
+          "error": "2743896242913/9007199254740992",
+          "feature": 35,
+          "passes": true,
+          "word": 1239215
+        },
+        "prepared": {
+          "error": "7410256611/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 1239215
+        }
+      },
+      {
+        "model": {
+          "error": "17647037702917/72057594037927936",
+          "feature": 46,
+          "passes": true,
+          "word": -4512946
+        },
+        "prepared": {
+          "error": "308732461/4398046511104",
+          "feature": 57,
+          "passes": true,
+          "word": -3698619
+        }
+      },
+      {
+        "model": {
+          "error": "15976960902723/72057594037927936",
+          "feature": 52,
+          "passes": true,
+          "word": 2490446
+        },
+        "prepared": {
+          "error": "3215177461/35184372088832",
+          "feature": 15,
+          "passes": true,
+          "word": 3625523
+        }
+      },
+      {
+        "model": {
+          "error": "5536841572809/18014398509481984",
+          "feature": 61,
+          "passes": true,
+          "word": -6892507
+        },
+        "prepared": {
+          "error": "2846697031/35184372088832",
+          "feature": 11,
+          "passes": true,
+          "word": -13089744
+        }
+      },
+      {
+        "model": {
+          "error": "4871521408931/18014398509481984",
+          "feature": 3,
+          "passes": true,
+          "word": 1513875
+        },
+        "prepared": {
+          "error": "21137355/137438953472",
+          "feature": 20,
+          "passes": true,
+          "word": -14924139
+        }
+      },
+      {
+        "model": {
+          "error": "1405366436015/4503599627370496",
+          "feature": 15,
+          "passes": true,
+          "word": 1042198
+        },
+        "prepared": {
+          "error": "1599221751/17592186044416",
+          "feature": 15,
+          "passes": true,
+          "word": 1042198
+        }
+      },
+      {
+        "model": {
+          "error": "6648570453009/36028797018963968",
+          "feature": 46,
+          "passes": true,
+          "word": -8597655
+        },
+        "prepared": {
+          "error": "161889205/70368744177664",
+          "feature": 44,
+          "passes": true,
+          "word": -323838
+        }
+      },
+      {
+        "model": {
+          "error": "2882197016511/18014398509481984",
+          "feature": 46,
+          "passes": true,
+          "word": -8592726
+        },
+        "prepared": {
+          "error": "75833055/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": 21364272
+        }
+      },
+      {
+        "model": {
+          "error": "37516313377697/144115188075855872",
+          "feature": 16,
+          "passes": true,
+          "word": -4270519
+        },
+        "prepared": {
+          "error": "3410607457/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": 17709042
+        }
+      },
+      {
+        "model": {
+          "error": "4232332655917/18014398509481984",
+          "feature": 5,
+          "passes": true,
+          "word": -10224656
+        },
+        "prepared": {
+          "error": "3715599537/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": -11193195
+        }
+      },
+      {
+        "model": {
+          "error": "15508401728397/72057594037927936",
+          "feature": 8,
+          "passes": true,
+          "word": -2632902
+        },
+        "prepared": {
+          "error": "5115003335/70368744177664",
+          "feature": 1,
+          "passes": true,
+          "word": 8515668
+        }
+      },
+      {
+        "model": {
+          "error": "67282377216389/288230376151711744",
+          "feature": 48,
+          "passes": true,
+          "word": 142808
+        },
+        "prepared": {
+          "error": "1247507/35184372088832",
+          "feature": 1,
+          "passes": true,
+          "word": 7557045
+        }
+      },
+      {
+        "model": {
+          "error": "1023625219849/4503599627370496",
+          "feature": 53,
+          "passes": true,
+          "word": 6690591
+        },
+        "prepared": {
+          "error": "254450241/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 14997097
+        }
+      },
+      {
+        "model": {
+          "error": "38381591390267/144115188075855872",
+          "feature": 42,
+          "passes": true,
+          "word": -5088796
+        },
+        "prepared": {
+          "error": "3743251069/35184372088832",
+          "feature": 22,
+          "passes": true,
+          "word": -1692424
+        }
+      },
+      {
+        "model": {
+          "error": "17431434022421/72057594037927936",
+          "feature": 56,
+          "passes": true,
+          "word": 5201036
+        },
+        "prepared": {
+          "error": "1749152753/17592186044416",
+          "feature": 20,
+          "passes": true,
+          "word": 464504
+        }
+      },
+      {
+        "model": {
+          "error": "17762666026771/72057594037927936",
+          "feature": 19,
+          "passes": true,
+          "word": -4926683
+        },
+        "prepared": {
+          "error": "4550324681/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 15629114
+        }
+      },
+      {
+        "model": {
+          "error": "4908323477677/18014398509481984",
+          "feature": 54,
+          "passes": true,
+          "word": 283367
+        },
+        "prepared": {
+          "error": "2817399871/35184372088832",
+          "feature": 18,
+          "passes": true,
+          "word": -10774372
+        }
+      },
+      {
+        "model": {
+          "error": "45216076884435/144115188075855872",
+          "feature": 15,
+          "passes": true,
+          "word": 5604613
+        },
+        "prepared": {
+          "error": "3813088727/35184372088832",
+          "feature": 15,
+          "passes": true,
+          "word": 5604613
+        }
+      },
+      {
+        "model": {
+          "error": "1840587345401/9007199254740992",
+          "feature": 63,
+          "passes": true,
+          "word": 4022707
+        },
+        "prepared": {
+          "error": "9857185331/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": -6154005
+        }
+      },
+      {
+        "model": {
+          "error": "4289918205789/18014398509481984",
+          "feature": 26,
+          "passes": true,
+          "word": -12016662
+        },
+        "prepared": {
+          "error": "1193667163/17592186044416",
+          "feature": 20,
+          "passes": true,
+          "word": 1853626
+        }
+      },
+      {
+        "model": {
+          "error": "8738286278221/36028797018963968",
+          "feature": 57,
+          "passes": true,
+          "word": 1486428
+        },
+        "prepared": {
+          "error": "58909497/70368744177664",
+          "feature": 23,
+          "passes": true,
+          "word": 12309839
+        }
+      },
+      {
+        "model": {
+          "error": "9287485052921/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -14325795
+        },
+        "prepared": {
+          "error": "19899517/35184372088832",
+          "feature": 11,
+          "passes": true,
+          "word": -9238142
+        }
+      },
+      {
+        "model": {
+          "error": "9893554904741/36028797018963968",
+          "feature": 50,
+          "passes": true,
+          "word": 844633
+        },
+        "prepared": {
+          "error": "8953184629/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": 14715569
+        }
+      },
+      {
+        "model": {
+          "error": "1038511108155/4503599627370496",
+          "feature": 56,
+          "passes": true,
+          "word": 452660
+        },
+        "prepared": {
+          "error": "5127990941/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 4915206
+        }
+      },
+      {
+        "model": {
+          "error": "524621768349/2251799813685248",
+          "feature": 4,
+          "passes": true,
+          "word": 3146325
+        },
+        "prepared": {
+          "error": "2612205687/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": -2401632
+        }
+      }
+    ]
+  },
+  "model_fixture_sha256": "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e",
+  "native_execution": false,
+  "prepared_fixture_sha256": "17729e06b0fc164037f0d033f07269fa5da5287dc998b679e1f3f917b68b8dc0",
+  "quantizers": {
+    "cross": [
+      4,
+      13
+    ],
+    "numerator": [
+      11,
+      13
+    ],
+    "reference_release": [
+      10,
+      12
+    ],
+    "shared_release": [
+      9,
+      13
+    ]
+  },
+  "rows": [
+    {
+      "floor_ceiling_words": [
+        [
+          255,
+          256
+        ],
+        [
+          -164,
+          -163
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          -200,
+          -199
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          254,
+          255
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          -237,
+          -236
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 1,
+      "jointly_best_retrospective": {
+        "gains": [
+          256,
+          -163,
+          256,
+          -199,
+          256,
+          255,
+          256,
+          -236
+        ],
+        "model": {
+          "error": "474672536025/1125899906842624",
+          "feature": 15,
+          "passes": true,
+          "word": -52180
+        },
+        "prepared": {
+          "error": "12114120611/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": -2794985
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          256,
+          -163,
+          256,
+          -199,
+          256,
+          255,
+          256,
+          -236
+        ],
+        "model": {
+          "error": "474672536025/1125899906842624",
+          "feature": 15,
+          "passes": true,
+          "word": -52180
+        },
+        "prepared": {
+          "error": "12114120611/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": -2794985
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "4291025709181/9007199254740992",
+          "feature": 38,
+          "passes": true,
+          "word": 4526746
+        },
+        "prepared": {
+          "error": "14281384203/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": 712363
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          256,
+          -163,
+          256,
+          -199,
+          256,
+          255,
+          256,
+          -236
+        ],
+        "model": {
+          "error": "474672536025/1125899906842624",
+          "feature": 15,
+          "passes": true,
+          "word": -52180
+        },
+        "prepared": {
+          "error": "12114120611/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": -2794985
+        }
+      },
+      "row": 0,
+      "tokens": [
+        259,
+        421
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          107,
+          108
+        ],
+        [
+          216,
+          217
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -180,
+          -179
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          245,
+          246
+        ],
+        [
+          -253,
+          -252
+        ],
+        [
+          -108,
+          -107
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 4,
+      "jointly_best_retrospective": {
+        "gains": [
+          108,
+          217,
+          -256,
+          -180,
+          131,
+          245,
+          -253,
+          -108
+        ],
+        "model": {
+          "error": "31398664578301/72057594037927936",
+          "feature": 43,
+          "passes": true,
+          "word": 439611
+        },
+        "prepared": {
+          "error": "7845310061/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 894929
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          108,
+          217,
+          -256,
+          -179,
+          131,
+          245,
+          -253,
+          -107
+        ],
+        "model": {
+          "error": "75351825127721/144115188075855872",
+          "feature": 27,
+          "passes": false,
+          "word": 552533
+        },
+        "prepared": {
+          "error": "7945973357/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 894905
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "16494775579677/36028797018963968",
+          "feature": 20,
+          "passes": true,
+          "word": 2855852
+        },
+        "prepared": {
+          "error": "25740143567/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": 2855852
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          108,
+          217,
+          -256,
+          -179,
+          131,
+          245,
+          -252,
+          -107
+        ],
+        "model": {
+          "error": "71778412337449/144115188075855872",
+          "feature": 27,
+          "passes": true,
+          "word": 552637
+        },
+        "prepared": {
+          "error": "7388130925/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 895038
+        }
+      },
+      "row": 1,
+      "tokens": [
+        423,
+        111
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -5,
+          -4
+        ],
+        [
+          -244,
+          -243
+        ],
+        [
+          -14,
+          -13
+        ],
+        [
+          -54,
+          -53
+        ],
+        [
+          -191,
+          -190
+        ],
+        [
+          -62,
+          -61
+        ],
+        [
+          -222,
+          -221
+        ],
+        [
+          -254,
+          -253
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 11,
+      "jointly_best_retrospective": {
+        "gains": [
+          -5,
+          -243,
+          -14,
+          -53,
+          -190,
+          -61,
+          -221,
+          -253
+        ],
+        "model": {
+          "error": "3366602547203/9007199254740992",
+          "feature": 35,
+          "passes": true,
+          "word": -3960690
+        },
+        "prepared": {
+          "error": "27807585597/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": -3960690
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -4,
+          -243,
+          -14,
+          -53,
+          -190,
+          -61,
+          -221,
+          -253
+        ],
+        "model": {
+          "error": "7823002973983/18014398509481984",
+          "feature": 31,
+          "passes": true,
+          "word": -2617320
+        },
+        "prepared": {
+          "error": "21692581557/70368744177664",
+          "feature": 56,
+          "passes": true,
+          "word": 918276
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "20404111031/70368744177664",
+          "feature": 63,
+          "passes": true,
+          "word": -2261901
+        },
+        "prepared": {
+          "error": "16943757923/70368744177664",
+          "feature": 63,
+          "passes": true,
+          "word": -2261901
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -4,
+          -243,
+          -14,
+          -53,
+          -190,
+          -61,
+          -221,
+          -253
+        ],
+        "model": {
+          "error": "7823002973983/18014398509481984",
+          "feature": 31,
+          "passes": true,
+          "word": -2617320
+        },
+        "prepared": {
+          "error": "21692581557/70368744177664",
+          "feature": 56,
+          "passes": true,
+          "word": 918276
+        }
+      },
+      "row": 2,
+      "tokens": [
+        416,
+        457
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -137,
+          -136
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -165,
+          -164
+        ],
+        [
+          143,
+          144
+        ],
+        [
+          213,
+          214
+        ],
+        [
+          -156,
+          -155
+        ],
+        [
+          84,
+          85
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 25,
+      "jointly_best_retrospective": {
+        "gains": [
+          -137,
+          21,
+          -256,
+          -164,
+          143,
+          213,
+          -155,
+          85
+        ],
+        "model": {
+          "error": "11930843785447/36028797018963968",
+          "feature": 35,
+          "passes": true,
+          "word": 3796872
+        },
+        "prepared": {
+          "error": "25633742745/70368744177664",
+          "feature": 56,
+          "passes": true,
+          "word": 774631
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -137,
+          22,
+          -256,
+          -164,
+          143,
+          213,
+          -155,
+          85
+        ],
+        "model": {
+          "error": "64955517675815/144115188075855872",
+          "feature": 52,
+          "passes": true,
+          "word": 592931
+        },
+        "prepared": {
+          "error": "24896640299/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": -594768
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "43068364335399/144115188075855872",
+          "feature": 52,
+          "passes": true,
+          "word": 593568
+        },
+        "prepared": {
+          "error": "17122905415/70368744177664",
+          "feature": 58,
+          "passes": true,
+          "word": -3004593
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -136,
+          22,
+          -256,
+          -164,
+          143,
+          213,
+          -155,
+          85
+        ],
+        "model": {
+          "error": "14719427980491/36028797018963968",
+          "feature": 53,
+          "passes": true,
+          "word": 2183325
+        },
+        "prepared": {
+          "error": "23621571883/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": -594692
+        }
+      },
+      "row": 3,
+      "tokens": [
+        346,
+        62
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          14,
+          15
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          -29,
+          -28
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          -118,
+          -117
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          14,
+          5,
+          17,
+          -29,
+          119,
+          75,
+          94,
+          -118
+        ],
+        "model": {
+          "error": "29093929897359/144115188075855872",
+          "feature": 33,
+          "passes": true,
+          "word": -1868288
+        },
+        "prepared": {
+          "error": "24936975/70368744177664",
+          "feature": 31,
+          "passes": true,
+          "word": -732250
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          15,
+          6,
+          18,
+          -28,
+          120,
+          75,
+          94,
+          -118
+        ],
+        "model": {
+          "error": "29093929897359/144115188075855872",
+          "feature": 33,
+          "passes": true,
+          "word": -1868288
+        },
+        "prepared": {
+          "error": "11748217/70368744177664",
+          "feature": 44,
+          "passes": true,
+          "word": -86263
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "29093929897359/144115188075855872",
+          "feature": 33,
+          "passes": true,
+          "word": -1868288
+        },
+        "prepared": {
+          "error": "2844938055/70368744177664",
+          "feature": 1,
+          "passes": true,
+          "word": 1889280
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          15,
+          6,
+          18,
+          -28,
+          120,
+          75,
+          94,
+          -118
+        ],
+        "model": {
+          "error": "29093929897359/144115188075855872",
+          "feature": 33,
+          "passes": true,
+          "word": -1868288
+        },
+        "prepared": {
+          "error": "11748217/70368744177664",
+          "feature": 44,
+          "passes": true,
+          "word": -86263
+        }
+      },
+      "row": 4,
+      "tokens": [
+        17,
+        53
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          22,
+          23
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          -24,
+          -23
+        ],
+        [
+          115,
+          116
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          -133,
+          -132
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          23,
+          5,
+          30,
+          -23,
+          115,
+          61,
+          90,
+          -133
+        ],
+        "model": {
+          "error": "6048479439535/36028797018963968",
+          "feature": 57,
+          "passes": true,
+          "word": 335860
+        },
+        "prepared": {
+          "error": "1663503003/70368744177664",
+          "feature": 26,
+          "passes": true,
+          "word": -3478182
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          23,
+          5,
+          30,
+          -23,
+          115,
+          61,
+          90,
+          -132
+        ],
+        "model": {
+          "error": "48405684296919/288230376151711744",
+          "feature": 33,
+          "passes": true,
+          "word": -1865137
+        },
+        "prepared": {
+          "error": "1277627035/70368744177664",
+          "feature": 26,
+          "passes": true,
+          "word": -3478159
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "33179764367627/144115188075855872",
+          "feature": 58,
+          "passes": true,
+          "word": -2759576
+        },
+        "prepared": {
+          "error": "4994862985/70368744177664",
+          "feature": 18,
+          "passes": true,
+          "word": -2980766
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          23,
+          5,
+          30,
+          -24,
+          115,
+          61,
+          91,
+          -133
+        ],
+        "model": {
+          "error": "49436476447959/288230376151711744",
+          "feature": 33,
+          "passes": true,
+          "word": -1865122
+        },
+        "prepared": {
+          "error": "961505319/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 112127
+        }
+      },
+      "row": 5,
+      "tokens": [
+        90,
+        162
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          239,
+          240
+        ],
+        [
+          -51,
+          -50
+        ],
+        [
+          -214,
+          -213
+        ],
+        [
+          -243,
+          -242
+        ],
+        [
+          -109,
+          -108
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          -137,
+          -136
+        ],
+        [
+          -217,
+          -216
+        ]
+      ],
+      "gain_assignments": 256,
+      "infeasible_cover": [
+        {
+          "allowed_f22_words": [
+            -3761938,
+            -3758594
+          ],
+          "feature": 20,
+          "newly_excluded": 180,
+          "rejecting_assignments_hex": "0xffc4dc2223bfbfffffc4dc2223bfbfffdc2302bfbfffffffdc2302bfbfffffff"
+        },
+        {
+          "allowed_f22_words": [
+            971569,
+            974750
+          ],
+          "feature": 13,
+          "newly_excluded": 35,
+          "rejecting_assignments_hex": "0x2030002020300020f3ffb2fbf3fbb2fb20b0003020b00020fbfff2fbfbfff2fb"
+        },
+        {
+          "allowed_f22_words": [
+            586214,
+            590302
+          ],
+          "feature": 26,
+          "newly_excluded": 24,
+          "rejecting_assignments_hex": "0xff00ff00000000000000007f00ff00fffffeff00ff00ff00e800a000000000"
+        },
+        {
+          "allowed_f22_words": [
+            1216275,
+            1219801
+          ],
+          "feature": 19,
+          "newly_excluded": 8,
+          "rejecting_assignments_hex": "0x4fff045f5fff055f000da000004f2004000da000004f2000b000ffb0a000fba0"
+        },
+        {
+          "allowed_f22_words": [
+            647024,
+            650840
+          ],
+          "feature": 31,
+          "newly_excluded": 5,
+          "rejecting_assignments_hex": "0x300071001008300008cf088e0eef0ccff771fff1f330f33010083000000c0008"
+        },
+        {
+          "allowed_f22_words": [
+            402714,
+            406865
+          ],
+          "feature": 5,
+          "newly_excluded": 2,
+          "rejecting_assignments_hex": "0x30300000000c0c03f3f33330303000000000000c0c0cccc3737030301010000"
+        },
+        {
+          "allowed_f22_words": [
+            -1263496,
+            -1259530
+          ],
+          "feature": 27,
+          "newly_excluded": 1,
+          "rejecting_assignments_hex": "0xffff137f7fff033f137f0001137f0001137f0001033f00010001c0000001c800"
+        },
+        {
+          "allowed_f22_words": [
+            591935,
+            595932
+          ],
+          "feature": 29,
+          "newly_excluded": 1,
+          "rejecting_assignments_hex": "0xc0c0c0c000000000c0d0c0d003030303004000400303030200400040"
+        }
+      ],
+      "joint_feasible_count": 0,
+      "jointly_best_retrospective": {
+        "gains": [
+          239,
+          -51,
+          -213,
+          -243,
+          -108,
+          63,
+          -136,
+          -217
+        ],
+        "model": {
+          "error": "37290503691055/72057594037927936",
+          "feature": 19,
+          "passes": false,
+          "word": 1216201
+        },
+        "prepared": {
+          "error": "29416488953/70368744177664",
+          "feature": 53,
+          "passes": true,
+          "word": 1275474
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          240,
+          -51,
+          -213,
+          -243,
+          -108,
+          63,
+          -136,
+          -217
+        ],
+        "model": {
+          "error": "2598754879211/4503599627370496",
+          "feature": 20,
+          "passes": false,
+          "word": -3757421
+        },
+        "prepared": {
+          "error": "54854509009/70368744177664",
+          "feature": 20,
+          "passes": false,
+          "word": -3757421
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "1816471501077/4503599627370496",
+          "feature": 20,
+          "passes": true,
+          "word": -3761533
+        },
+        "prepared": {
+          "error": "10009489527/35184372088832",
+          "feature": 18,
+          "passes": true,
+          "word": 1882671
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          239,
+          -51,
+          -213,
+          -243,
+          -108,
+          63,
+          -136,
+          -217
+        ],
+        "model": {
+          "error": "37290503691055/72057594037927936",
+          "feature": 19,
+          "passes": false,
+          "word": 1216201
+        },
+        "prepared": {
+          "error": "29416488953/70368744177664",
+          "feature": 53,
+          "passes": true,
+          "word": 1275474
+        }
+      },
+      "row": 6,
+      "tokens": [
+        163,
+        271
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          250,
+          251
+        ],
+        [
+          -12,
+          -11
+        ],
+        [
+          -255,
+          -254
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          -38,
+          -37
+        ],
+        [
+          -188,
+          -187
+        ],
+        [
+          81,
+          82
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 3,
+      "jointly_best_retrospective": {
+        "gains": [
+          250,
+          -12,
+          -254,
+          -255,
+          81,
+          -38,
+          -188,
+          81
+        ],
+        "model": {
+          "error": "8076322084143/18014398509481984",
+          "feature": 12,
+          "passes": true,
+          "word": 2895808
+        },
+        "prepared": {
+          "error": "16050260481/35184372088832",
+          "feature": 5,
+          "passes": true,
+          "word": 536853
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          250,
+          -11,
+          -254,
+          -255,
+          81,
+          -37,
+          -188,
+          82
+        ],
+        "model": {
+          "error": "5509318310625/9007199254740992",
+          "feature": 35,
+          "passes": false,
+          "word": 308516
+        },
+        "prepared": {
+          "error": "29015116515/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 308516
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "65930572575055/144115188075855872",
+          "feature": 6,
+          "passes": true,
+          "word": 1196026
+        },
+        "prepared": {
+          "error": "11361007267/35184372088832",
+          "feature": 62,
+          "passes": true,
+          "word": 1396822
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          250,
+          -12,
+          -254,
+          -256,
+          81,
+          -38,
+          -188,
+          82
+        ],
+        "model": {
+          "error": "9274617959727/18014398509481984",
+          "feature": 12,
+          "passes": false,
+          "word": 2896087
+        },
+        "prepared": {
+          "error": "26924407669/70368744177664",
+          "feature": 52,
+          "passes": true,
+          "word": 1962657
+        }
+      },
+      "row": 7,
+      "tokens": [
+        236,
+        380
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          169,
+          170
+        ],
+        [
+          155,
+          156
+        ],
+        [
+          -145,
+          -144
+        ],
+        [
+          -198,
+          -197
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          -120,
+          -119
+        ],
+        [
+          -216,
+          -215
+        ],
+        [
+          -226,
+          -225
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 9,
+      "jointly_best_retrospective": {
+        "gains": [
+          169,
+          155,
+          -145,
+          -197,
+          19,
+          -119,
+          -215,
+          -226
+        ],
+        "model": {
+          "error": "13856871887857/36028797018963968",
+          "feature": 19,
+          "passes": true,
+          "word": 104040
+        },
+        "prepared": {
+          "error": "6061338641/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 104040
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          169,
+          155,
+          -145,
+          -197,
+          19,
+          -119,
+          -216,
+          -226
+        ],
+        "model": {
+          "error": "15104556534593/36028797018963968",
+          "feature": 50,
+          "passes": true,
+          "word": -1105170
+        },
+        "prepared": {
+          "error": "5692239889/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 103952
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "11627199788291/36028797018963968",
+          "feature": 20,
+          "passes": true,
+          "word": 881643
+        },
+        "prepared": {
+          "error": "4390866927/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 101548
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          169,
+          155,
+          -145,
+          -197,
+          19,
+          -119,
+          -216,
+          -226
+        ],
+        "model": {
+          "error": "15104556534593/36028797018963968",
+          "feature": 50,
+          "passes": true,
+          "word": -1105170
+        },
+        "prepared": {
+          "error": "5692239889/17592186044416",
+          "feature": 19,
+          "passes": true,
+          "word": 103952
+        }
+      },
+      "row": 8,
+      "tokens": [
+        309,
+        489
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -250,
+          -249
+        ],
+        [
+          -166,
+          -165
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -226,
+          -225
+        ],
+        [
+          138,
+          139
+        ],
+        [
+          220,
+          221
+        ],
+        [
+          -253,
+          -252
+        ],
+        [
+          188,
+          189
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 11,
+      "jointly_best_retrospective": {
+        "gains": [
+          -249,
+          -165,
+          -256,
+          -225,
+          138,
+          220,
+          -252,
+          188
+        ],
+        "model": {
+          "error": "24860527999009/72057594037927936",
+          "feature": 28,
+          "passes": true,
+          "word": -987638
+        },
+        "prepared": {
+          "error": "13577807387/70368744177664",
+          "feature": 53,
+          "passes": true,
+          "word": 2487905
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -249,
+          -165,
+          -256,
+          -225,
+          138,
+          220,
+          -253,
+          188
+        ],
+        "model": {
+          "error": "6232258315481/18014398509481984",
+          "feature": 33,
+          "passes": true,
+          "word": -2220145
+        },
+        "prepared": {
+          "error": "18399298077/70368744177664",
+          "feature": 37,
+          "passes": true,
+          "word": -247600
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "6896298933713/18014398509481984",
+          "feature": 58,
+          "passes": true,
+          "word": -2783998
+        },
+        "prepared": {
+          "error": "20096289109/70368744177664",
+          "feature": 42,
+          "passes": true,
+          "word": -951418
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -249,
+          -165,
+          -256,
+          -225,
+          138,
+          220,
+          -252,
+          188
+        ],
+        "model": {
+          "error": "24860527999009/72057594037927936",
+          "feature": 28,
+          "passes": true,
+          "word": -987638
+        },
+        "prepared": {
+          "error": "13577807387/70368744177664",
+          "feature": 53,
+          "passes": true,
+          "word": 2487905
+        }
+      },
+      "row": 9,
+      "tokens": [
+        382,
+        86
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -239,
+          -238
+        ],
+        [
+          -193,
+          -192
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -150,
+          -149
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          -226,
+          -225
+        ],
+        [
+          200,
+          201
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 14,
+      "jointly_best_retrospective": {
+        "gains": [
+          -239,
+          -192,
+          -256,
+          -150,
+          42,
+          26,
+          -225,
+          200
+        ],
+        "model": {
+          "error": "105258825843037/288230376151711744",
+          "feature": 2,
+          "passes": true,
+          "word": 636272
+        },
+        "prepared": {
+          "error": "9455925007/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": 4056603
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -239,
+          -193,
+          -256,
+          -150,
+          42,
+          26,
+          -225,
+          201
+        ],
+        "model": {
+          "error": "8454198108617/18014398509481984",
+          "feature": 61,
+          "passes": true,
+          "word": -1723806
+        },
+        "prepared": {
+          "error": "20451435379/70368744177664",
+          "feature": 27,
+          "passes": true,
+          "word": 1429193
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "27641997005713/72057594037927936",
+          "feature": 56,
+          "passes": true,
+          "word": -601429
+        },
+        "prepared": {
+          "error": "6800386969/35184372088832",
+          "feature": 8,
+          "passes": true,
+          "word": 1413460
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -239,
+          -192,
+          -256,
+          -150,
+          42,
+          26,
+          -225,
+          200
+        ],
+        "model": {
+          "error": "105258825843037/288230376151711744",
+          "feature": 2,
+          "passes": true,
+          "word": 636272
+        },
+        "prepared": {
+          "error": "9455925007/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": 4056603
+        }
+      },
+      "row": 10,
+      "tokens": [
+        455,
+        195
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -50,
+          -49
+        ],
+        [
+          -219,
+          -218
+        ],
+        [
+          -255,
+          -254
+        ],
+        [
+          -249,
+          -248
+        ],
+        [
+          -227,
+          -226
+        ],
+        [
+          202,
+          203
+        ],
+        [
+          -255,
+          -254
+        ],
+        [
+          -129,
+          -128
+        ]
+      ],
+      "gain_assignments": 256,
+      "infeasible_cover": [
+        {
+          "allowed_f22_words": [
+            -3733776,
+            -3730051
+          ],
+          "feature": 20,
+          "newly_excluded": 151,
+          "rejecting_assignments_hex": "0xffffef00001071ffffef8e000071ffffffef8e000071ffffff8e000010ffffff"
+        },
+        {
+          "allowed_f22_words": [
+            3382397,
+            3386056
+          ],
+          "feature": 18,
+          "newly_excluded": 50,
+          "rejecting_assignments_hex": "0xf200f30c000000ffffffff00f300ff00f000f00f000f00f0fff3ff00f000f0"
+        },
+        {
+          "allowed_f22_words": [
+            376052,
+            379431
+          ],
+          "feature": 3,
+          "newly_excluded": 29,
+          "rejecting_assignments_hex": "0x70700007f3f03010f0f00007f7f03030000f8fc0303c0c00000f8f8030380c0"
+        },
+        {
+          "allowed_f22_words": [
+            14043,
+            18017
+          ],
+          "feature": 52,
+          "newly_excluded": 13,
+          "rejecting_assignments_hex": "0xfefa8000faf80000f0f00001f0f00105fefa8000faf80000f0f00105f0f00507"
+        },
+        {
+          "allowed_f22_words": [
+            2370995,
+            2375126
+          ],
+          "feature": 56,
+          "newly_excluded": 7,
+          "rejecting_assignments_hex": "0xf0f0f2f00000003f000f000fff0fcf00f0f0f2f00000003f000f000fff0fcf0"
+        },
+        {
+          "allowed_f22_words": [
+            776191,
+            779937
+          ],
+          "feature": 5,
+          "newly_excluded": 5,
+          "rejecting_assignments_hex": "0x2033ffffffff04cd00000000000000000000ff33ffffdfff0000000000"
+        },
+        {
+          "allowed_f22_words": [
+            1777569,
+            1781609
+          ],
+          "feature": 12,
+          "newly_excluded": 1,
+          "rejecting_assignments_hex": "0xf400d000000000000000000000000002c000c000000000000000000000030003"
+        }
+      ],
+      "joint_feasible_count": 0,
+      "jointly_best_retrospective": {
+        "gains": [
+          -50,
+          -218,
+          -254,
+          -249,
+          -226,
+          202,
+          -254,
+          -129
+        ],
+        "model": {
+          "error": "10014659523449/18014398509481984",
+          "feature": 56,
+          "passes": false,
+          "word": 2370698
+        },
+        "prepared": {
+          "error": "40151454245/70368744177664",
+          "feature": 56,
+          "passes": false,
+          "word": 2370698
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -50,
+          -219,
+          -255,
+          -249,
+          -226,
+          202,
+          -254,
+          -128
+        ],
+        "model": {
+          "error": "662684152343/1125899906842624",
+          "feature": 20,
+          "passes": false,
+          "word": -3734616
+        },
+        "prepared": {
+          "error": "96213045/137438953472",
+          "feature": 20,
+          "passes": false,
+          "word": -3734616
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "430116589033/1125899906842624",
+          "feature": 20,
+          "passes": true,
+          "word": -3730545
+        },
+        "prepared": {
+          "error": "19985240613/70368744177664",
+          "feature": 56,
+          "passes": true,
+          "word": 2371900
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -50,
+          -219,
+          -254,
+          -249,
+          -226,
+          202,
+          -255,
+          -128
+        ],
+        "model": {
+          "error": "5497013435079/9007199254740992",
+          "feature": 5,
+          "passes": false,
+          "word": 775728
+        },
+        "prepared": {
+          "error": "17721031041/35184372088832",
+          "feature": 5,
+          "passes": false,
+          "word": 775728
+        }
+      },
+      "row": 11,
+      "tokens": [
+        16,
+        304
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          218,
+          219
+        ],
+        [
+          -32,
+          -31
+        ],
+        [
+          -164,
+          -163
+        ],
+        [
+          -50,
+          -49
+        ],
+        [
+          193,
+          194
+        ],
+        [
+          208,
+          209
+        ],
+        [
+          -226,
+          -225
+        ],
+        [
+          -256,
+          -255
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 1,
+      "jointly_best_retrospective": {
+        "gains": [
+          219,
+          -32,
+          -163,
+          -50,
+          193,
+          209,
+          -225,
+          -255
+        ],
+        "model": {
+          "error": "72036242942605/144115188075855872",
+          "feature": 18,
+          "passes": true,
+          "word": 243598
+        },
+        "prepared": {
+          "error": "31315194467/70368744177664",
+          "feature": 43,
+          "passes": true,
+          "word": 1124265
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          219,
+          -32,
+          -163,
+          -50,
+          193,
+          209,
+          -225,
+          -256
+        ],
+        "model": {
+          "error": "107254974769805/144115188075855872",
+          "feature": 18,
+          "passes": false,
+          "word": 244623
+        },
+        "prepared": {
+          "error": "11158857549/17592186044416",
+          "feature": 18,
+          "passes": false,
+          "word": 244623
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "7185199838839/18014398509481984",
+          "feature": 53,
+          "passes": true,
+          "word": 1116717
+        },
+        "prepared": {
+          "error": "2186183565/8796093022208",
+          "feature": 7,
+          "passes": true,
+          "word": 1548745
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          219,
+          -32,
+          -163,
+          -50,
+          193,
+          209,
+          -225,
+          -255
+        ],
+        "model": {
+          "error": "72036242942605/144115188075855872",
+          "feature": 18,
+          "passes": true,
+          "word": 243598
+        },
+        "prepared": {
+          "error": "31315194467/70368744177664",
+          "feature": 43,
+          "passes": true,
+          "word": 1124265
+        }
+      },
+      "row": 12,
+      "tokens": [
+        89,
+        413
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          9,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          -27,
+          -26
+        ],
+        [
+          116,
+          117
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          87,
+          88
+        ],
+        [
+          -107,
+          -106
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          10,
+          7,
+          4,
+          -27,
+          116,
+          83,
+          88,
+          -106
+        ],
+        "model": {
+          "error": "6414494735377/36028797018963968",
+          "feature": 46,
+          "passes": true,
+          "word": -2149441
+        },
+        "prepared": {
+          "error": "881429081/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 3916094
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          9,
+          7,
+          4,
+          -27,
+          116,
+          83,
+          88,
+          -107
+        ],
+        "model": {
+          "error": "6603473296401/36028797018963968",
+          "feature": 46,
+          "passes": true,
+          "word": -2149419
+        },
+        "prepared": {
+          "error": "779515303/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 3916193
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "6229814772937/36028797018963968",
+          "feature": 0,
+          "passes": true,
+          "word": -819147
+        },
+        "prepared": {
+          "error": "5631593817/70368744177664",
+          "feature": 48,
+          "passes": true,
+          "word": 40142
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          9,
+          7,
+          4,
+          -27,
+          116,
+          83,
+          88,
+          -106
+        ],
+        "model": {
+          "error": "6569113558033/36028797018963968",
+          "feature": 46,
+          "passes": true,
+          "word": -2149423
+        },
+        "prepared": {
+          "error": "745960871/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 3916191
+        }
+      },
+      "row": 13,
+      "tokens": [
+        162,
+        10
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          14,
+          15
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          -31,
+          -30
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          92,
+          93
+        ],
+        [
+          -116,
+          -115
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          15,
+          7,
+          15,
+          -31,
+          122,
+          77,
+          93,
+          -116
+        ],
+        "model": {
+          "error": "2845689794495/18014398509481984",
+          "feature": 46,
+          "passes": true,
+          "word": -2148190
+        },
+        "prepared": {
+          "error": "500458243/70368744177664",
+          "feature": 15,
+          "passes": true,
+          "word": 816906
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          14,
+          7,
+          16,
+          -30,
+          121,
+          77,
+          92,
+          -116
+        ],
+        "model": {
+          "error": "2888639467455/18014398509481984",
+          "feature": 46,
+          "passes": true,
+          "word": -2148180
+        },
+        "prepared": {
+          "error": "254516477/70368744177664",
+          "feature": 15,
+          "passes": true,
+          "word": 816951
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "433226423491/2251799813685248",
+          "feature": 37,
+          "passes": true,
+          "word": 759061
+        },
+        "prepared": {
+          "error": "6944757775/70368744177664",
+          "feature": 50,
+          "passes": true,
+          "word": 889855
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          15,
+          7,
+          16,
+          -30,
+          121,
+          77,
+          92,
+          -116
+        ],
+        "model": {
+          "error": "2881329888423/18014398509481984",
+          "feature": 18,
+          "passes": true,
+          "word": -3245416
+        },
+        "prepared": {
+          "error": "23610479/8796093022208",
+          "feature": 60,
+          "passes": true,
+          "word": -685816
+        }
+      },
+      "row": 14,
+      "tokens": [
+        235,
+        119
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -255,
+          -254
+        ],
+        [
+          -191,
+          -190
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -205,
+          -204
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          205,
+          206
+        ],
+        [
+          -254,
+          -253
+        ],
+        [
+          228,
+          229
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 12,
+      "jointly_best_retrospective": {
+        "gains": [
+          -254,
+          -190,
+          -256,
+          -205,
+          34,
+          206,
+          -253,
+          228
+        ],
+        "model": {
+          "error": "57541812990951/144115188075855872",
+          "feature": 58,
+          "passes": true,
+          "word": -3047812
+        },
+        "prepared": {
+          "error": "11959910195/35184372088832",
+          "feature": 61,
+          "passes": true,
+          "word": -1378477
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -254,
+          -190,
+          -256,
+          -205,
+          35,
+          206,
+          -254,
+          228
+        ],
+        "model": {
+          "error": "11238924333779/18014398509481984",
+          "feature": 8,
+          "passes": false,
+          "word": 1668252
+        },
+        "prepared": {
+          "error": "5092666881/8796093022208",
+          "feature": 8,
+          "passes": false,
+          "word": 1668252
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "6097602185433/18014398509481984",
+          "feature": 62,
+          "passes": true,
+          "word": -331602
+        },
+        "prepared": {
+          "error": "2937429893/8796093022208",
+          "feature": 56,
+          "passes": true,
+          "word": -327667
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -254,
+          -190,
+          -256,
+          -205,
+          34,
+          206,
+          -253,
+          228
+        ],
+        "model": {
+          "error": "57541812990951/144115188075855872",
+          "feature": 58,
+          "passes": true,
+          "word": -3047812
+        },
+        "prepared": {
+          "error": "11959910195/35184372088832",
+          "feature": 61,
+          "passes": true,
+          "word": -1378477
+        }
+      },
+      "row": 15,
+      "tokens": [
+        308,
+        228
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          158,
+          159
+        ],
+        [
+          -49,
+          -48
+        ],
+        [
+          -118,
+          -117
+        ],
+        [
+          -123,
+          -122
+        ],
+        [
+          -90,
+          -89
+        ],
+        [
+          243,
+          244
+        ],
+        [
+          114,
+          115
+        ],
+        [
+          -223,
+          -222
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 32,
+      "jointly_best_retrospective": {
+        "gains": [
+          159,
+          -48,
+          -117,
+          -123,
+          -90,
+          244,
+          114,
+          -223
+        ],
+        "model": {
+          "error": "5514212600027/18014398509481984",
+          "feature": 33,
+          "passes": true,
+          "word": -1478436
+        },
+        "prepared": {
+          "error": "22906658855/70368744177664",
+          "feature": 33,
+          "passes": true,
+          "word": -1478436
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          159,
+          -48,
+          -117,
+          -123,
+          -90,
+          244,
+          115,
+          -223
+        ],
+        "model": {
+          "error": "6622206126327/18014398509481984",
+          "feature": 27,
+          "passes": true,
+          "word": 611926
+        },
+        "prepared": {
+          "error": "20223338381/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 2285436
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "5592096745723/18014398509481984",
+          "feature": 15,
+          "passes": true,
+          "word": -66762
+        },
+        "prepared": {
+          "error": "149057299/549755813888",
+          "feature": 5,
+          "passes": true,
+          "word": -2554726
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          159,
+          -48,
+          -118,
+          -122,
+          -89,
+          244,
+          114,
+          -223
+        ],
+        "model": {
+          "error": "29118861669091/72057594037927936",
+          "feature": 20,
+          "passes": true,
+          "word": 201179
+        },
+        "prepared": {
+          "error": "17761115235/70368744177664",
+          "feature": 52,
+          "passes": true,
+          "word": -1927978
+        }
+      },
+      "row": 16,
+      "tokens": [
+        381,
+        337
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -24,
+          -23
+        ],
+        [
+          -107,
+          -106
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          -175,
+          -174
+        ],
+        [
+          129,
+          130
+        ],
+        [
+          195,
+          196
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 37,
+      "jointly_best_retrospective": {
+        "gains": [
+          -24,
+          -107,
+          45,
+          125,
+          66,
+          -175,
+          129,
+          196
+        ],
+        "model": {
+          "error": "2809143955089/9007199254740992",
+          "feature": 37,
+          "passes": true,
+          "word": -42425
+        },
+        "prepared": {
+          "error": "20733953169/70368744177664",
+          "feature": 41,
+          "passes": true,
+          "word": 1157790
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -23,
+          -107,
+          45,
+          125,
+          66,
+          -174,
+          129,
+          195
+        ],
+        "model": {
+          "error": "456971055505/1125899906842624",
+          "feature": 15,
+          "passes": true,
+          "word": -2250792
+        },
+        "prepared": {
+          "error": "29446373171/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": -1767675
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "10727539452269/36028797018963968",
+          "feature": 32,
+          "passes": true,
+          "word": -1296745
+        },
+        "prepared": {
+          "error": "18339856179/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": -1767013
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -24,
+          -107,
+          45,
+          125,
+          66,
+          -175,
+          129,
+          196
+        ],
+        "model": {
+          "error": "2809143955089/9007199254740992",
+          "feature": 37,
+          "passes": true,
+          "word": -42425
+        },
+        "prepared": {
+          "error": "20733953169/70368744177664",
+          "feature": 41,
+          "passes": true,
+          "word": 1157790
+        }
+      },
+      "row": 17,
+      "tokens": [
+        454,
+        446
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          14,
+          15
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          -29,
+          -28
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          -118,
+          -117
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          14,
+          5,
+          17,
+          -29,
+          119,
+          75,
+          94,
+          -117
+        ],
+        "model": {
+          "error": "67213657739653/288230376151711744",
+          "feature": 48,
+          "passes": true,
+          "word": 35701
+        },
+        "prepared": {
+          "error": "28865401/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": 5344234
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          15,
+          6,
+          18,
+          -28,
+          120,
+          75,
+          94,
+          -118
+        ],
+        "model": {
+          "error": "67282377216389/288230376151711744",
+          "feature": 48,
+          "passes": true,
+          "word": 35702
+        },
+        "prepared": {
+          "error": "2722685/17592186044416",
+          "feature": 23,
+          "passes": true,
+          "word": 3093517
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "8047560937167/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -3589632
+        },
+        "prepared": {
+          "error": "2258261883/70368744177664",
+          "feature": 58,
+          "passes": true,
+          "word": -2730496
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          15,
+          6,
+          18,
+          -29,
+          120,
+          75,
+          94,
+          -118
+        ],
+        "model": {
+          "error": "67282377216389/288230376151711744",
+          "feature": 48,
+          "passes": true,
+          "word": 35702
+        },
+        "prepared": {
+          "error": "10428217/70368744177664",
+          "feature": 56,
+          "passes": true,
+          "word": -249420
+        }
+      },
+      "row": 18,
+      "tokens": [
+        15,
+        43
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          42,
+          43
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          -14,
+          -13
+        ],
+        [
+          110,
+          111
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          -144,
+          -143
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          43,
+          18,
+          66,
+          -13,
+          110,
+          54,
+          94,
+          -144
+        ],
+        "model": {
+          "error": "893434023689/4503599627370496",
+          "feature": 53,
+          "passes": true,
+          "word": 1672769
+        },
+        "prepared": {
+          "error": "2639893947/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": 5140592
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          43,
+          19,
+          66,
+          -13,
+          111,
+          54,
+          95,
+          -143
+        ],
+        "model": {
+          "error": "1000808206089/4503599627370496",
+          "feature": 53,
+          "passes": true,
+          "word": 1672669
+        },
+        "prepared": {
+          "error": "633890223/35184372088832",
+          "feature": 56,
+          "passes": true,
+          "word": -196411
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "9036301012667/36028797018963968",
+          "feature": 28,
+          "passes": true,
+          "word": -1196042
+        },
+        "prepared": {
+          "error": "2837662547/35184372088832",
+          "feature": 23,
+          "passes": true,
+          "word": 3009719
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          43,
+          19,
+          66,
+          -13,
+          111,
+          53,
+          95,
+          -143
+        ],
+        "model": {
+          "error": "1008324398857/4503599627370496",
+          "feature": 53,
+          "passes": true,
+          "word": 1672662
+        },
+        "prepared": {
+          "error": "290228061/17592186044416",
+          "feature": 37,
+          "passes": true,
+          "word": 662659
+        }
+      },
+      "row": 19,
+      "tokens": [
+        88,
+        152
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -226,
+          -225
+        ],
+        [
+          228,
+          229
+        ],
+        [
+          -245,
+          -244
+        ],
+        [
+          -112,
+          -111
+        ],
+        [
+          255,
+          256
+        ],
+        [
+          -242,
+          -241
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          201,
+          202
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 13,
+      "jointly_best_retrospective": {
+        "gains": [
+          -225,
+          229,
+          -244,
+          -111,
+          256,
+          -241,
+          17,
+          201
+        ],
+        "model": {
+          "error": "14988914331313/36028797018963968",
+          "feature": 52,
+          "passes": true,
+          "word": -1401732
+        },
+        "prepared": {
+          "error": "12755071343/35184372088832",
+          "feature": 8,
+          "passes": true,
+          "word": 57924
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -225,
+          229,
+          -244,
+          -111,
+          256,
+          -241,
+          17,
+          201
+        ],
+        "model": {
+          "error": "14988914331313/36028797018963968",
+          "feature": 52,
+          "passes": true,
+          "word": -1401732
+        },
+        "prepared": {
+          "error": "12755071343/35184372088832",
+          "feature": 8,
+          "passes": true,
+          "word": 57924
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "55046064498747/144115188075855872",
+          "feature": 42,
+          "passes": true,
+          "word": -1271714
+        },
+        "prepared": {
+          "error": "9946197379/35184372088832",
+          "feature": 31,
+          "passes": true,
+          "word": 1485694
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -225,
+          229,
+          -244,
+          -111,
+          256,
+          -241,
+          17,
+          201
+        ],
+        "model": {
+          "error": "14988914331313/36028797018963968",
+          "feature": 52,
+          "passes": true,
+          "word": -1401732
+        },
+        "prepared": {
+          "error": "12755071343/35184372088832",
+          "feature": 8,
+          "passes": true,
+          "word": 57924
+        }
+      },
+      "row": 20,
+      "tokens": [
+        161,
+        261
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -157,
+          -156
+        ],
+        [
+          -168,
+          -167
+        ],
+        [
+          166,
+          167
+        ],
+        [
+          250,
+          251
+        ],
+        [
+          235,
+          236
+        ],
+        [
+          -191,
+          -190
+        ],
+        [
+          -83,
+          -82
+        ],
+        [
+          -76,
+          -75
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 13,
+      "jointly_best_retrospective": {
+        "gains": [
+          -156,
+          -167,
+          167,
+          250,
+          235,
+          -190,
+          -82,
+          -76
+        ],
+        "model": {
+          "error": "5625076188553/18014398509481984",
+          "feature": 7,
+          "passes": true,
+          "word": 1398634
+        },
+        "prepared": {
+          "error": "14116342263/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 1398634
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -156,
+          -167,
+          167,
+          250,
+          235,
+          -190,
+          -82,
+          -76
+        ],
+        "model": {
+          "error": "5625076188553/18014398509481984",
+          "feature": 7,
+          "passes": true,
+          "word": 1398634
+        },
+        "prepared": {
+          "error": "14116342263/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 1398634
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "24148762873365/72057594037927936",
+          "feature": 56,
+          "passes": true,
+          "word": 1300650
+        },
+        "prepared": {
+          "error": "15562898369/70368744177664",
+          "feature": 32,
+          "passes": true,
+          "word": -1680165
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -156,
+          -167,
+          166,
+          251,
+          235,
+          -190,
+          -82,
+          -76
+        ],
+        "model": {
+          "error": "15112758024591/36028797018963968",
+          "feature": 25,
+          "passes": true,
+          "word": 76370
+        },
+        "prepared": {
+          "error": "6720754021/35184372088832",
+          "feature": 18,
+          "passes": true,
+          "word": 1480671
+        }
+      },
+      "row": 21,
+      "tokens": [
+        234,
+        370
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -214,
+          -213
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          -12,
+          -11
+        ],
+        [
+          -134,
+          -133
+        ],
+        [
+          -159,
+          -158
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          174,
+          175
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 58,
+      "jointly_best_retrospective": {
+        "gains": [
+          -214,
+          57,
+          16,
+          -12,
+          -134,
+          -158,
+          -2,
+          174
+        ],
+        "model": {
+          "error": "20764848166675/72057594037927936",
+          "feature": 19,
+          "passes": true,
+          "word": -1231496
+        },
+        "prepared": {
+          "error": "18929062435/70368744177664",
+          "feature": 8,
+          "passes": true,
+          "word": -1386984
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -214,
+          57,
+          16,
+          -12,
+          -133,
+          -158,
+          -2,
+          174
+        ],
+        "model": {
+          "error": "22465655215891/72057594037927936",
+          "feature": 19,
+          "passes": true,
+          "word": -1231397
+        },
+        "prepared": {
+          "error": "17549737865/70368744177664",
+          "feature": 20,
+          "passes": true,
+          "word": -1485611
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "24758057108523/72057594037927936",
+          "feature": 15,
+          "passes": true,
+          "word": 479499
+        },
+        "prepared": {
+          "error": "20088938279/70368744177664",
+          "feature": 15,
+          "passes": true,
+          "word": 479499
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -214,
+          57,
+          16,
+          -11,
+          -134,
+          -158,
+          -2,
+          174
+        ],
+        "model": {
+          "error": "5205309979233/18014398509481984",
+          "feature": 9,
+          "passes": true,
+          "word": 1422556
+        },
+        "prepared": {
+          "error": "16917342097/70368744177664",
+          "feature": 26,
+          "passes": true,
+          "word": -832273
+        }
+      },
+      "row": 22,
+      "tokens": [
+        307,
+        479
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          220,
+          221
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -176,
+          -175
+        ],
+        [
+          183,
+          184
+        ],
+        [
+          212,
+          213
+        ],
+        [
+          -242,
+          -241
+        ],
+        [
+          -167,
+          -166
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 4,
+      "jointly_best_retrospective": {
+        "gains": [
+          220,
+          120,
+          -256,
+          -175,
+          184,
+          213,
+          -242,
+          -167
+        ],
+        "model": {
+          "error": "3270019794045/9007199254740992",
+          "feature": 45,
+          "passes": true,
+          "word": -169490
+        },
+        "prepared": {
+          "error": "11520585613/35184372088832",
+          "feature": 45,
+          "passes": true,
+          "word": -169490
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          220,
+          120,
+          -256,
+          -175,
+          184,
+          213,
+          -241,
+          -167
+        ],
+        "model": {
+          "error": "6987455645549/18014398509481984",
+          "feature": 5,
+          "passes": true,
+          "word": 136559
+        },
+        "prepared": {
+          "error": "5330907583/17592186044416",
+          "feature": 5,
+          "passes": true,
+          "word": 136559
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "6620941686957/18014398509481984",
+          "feature": 54,
+          "passes": true,
+          "word": 70443
+        },
+        "prepared": {
+          "error": "4680896065/17592186044416",
+          "feature": 5,
+          "passes": true,
+          "word": 138946
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          220,
+          120,
+          -256,
+          -175,
+          184,
+          213,
+          -241,
+          -167
+        ],
+        "model": {
+          "error": "6987455645549/18014398509481984",
+          "feature": 5,
+          "passes": true,
+          "word": 136559
+        },
+        "prepared": {
+          "error": "5330907583/17592186044416",
+          "feature": 5,
+          "passes": true,
+          "word": 136559
+        }
+      },
+      "row": 23,
+      "tokens": [
+        380,
+        76
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -244,
+          -243
+        ],
+        [
+          -246,
+          -245
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -97,
+          -96
+        ],
+        [
+          -91,
+          -90
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          -239,
+          -238
+        ],
+        [
+          220,
+          221
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 5,
+      "jointly_best_retrospective": {
+        "gains": [
+          -244,
+          -246,
+          -256,
+          -97,
+          -91,
+          31,
+          -238,
+          221
+        ],
+        "model": {
+          "error": "30934051323037/72057594037927936",
+          "feature": 7,
+          "passes": true,
+          "word": 464439
+        },
+        "prepared": {
+          "error": "16559568473/35184372088832",
+          "feature": 27,
+          "passes": true,
+          "word": 1801751
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -244,
+          -246,
+          -256,
+          -96,
+          -91,
+          30,
+          -238,
+          220
+        ],
+        "model": {
+          "error": "85528639924691/144115188075855872",
+          "feature": 15,
+          "passes": false,
+          "word": 1399980
+        },
+        "prepared": {
+          "error": "13655023063/35184372088832",
+          "feature": 15,
+          "passes": true,
+          "word": 1399980
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "49690080766589/144115188075855872",
+          "feature": 17,
+          "passes": true,
+          "word": 606527
+        },
+        "prepared": {
+          "error": "10919594403/35184372088832",
+          "feature": 58,
+          "passes": true,
+          "word": -2418374
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -243,
+          -246,
+          -256,
+          -97,
+          -91,
+          31,
+          -238,
+          220
+        ],
+        "model": {
+          "error": "35381283981067/72057594037927936",
+          "feature": 49,
+          "passes": true,
+          "word": -898278
+        },
+        "prepared": {
+          "error": "24274150177/70368744177664",
+          "feature": 49,
+          "passes": true,
+          "word": -898278
+        }
+      },
+      "row": 24,
+      "tokens": [
+        453,
+        185
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          -94,
+          -93
+        ],
+        [
+          -198,
+          -197
+        ],
+        [
+          -108,
+          -107
+        ],
+        [
+          -186,
+          -185
+        ],
+        [
+          171,
+          172
+        ],
+        [
+          -12,
+          -11
+        ],
+        [
+          -195,
+          -194
+        ],
+        [
+          -253,
+          -252
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 6,
+      "jointly_best_retrospective": {
+        "gains": [
+          -93,
+          -197,
+          -107,
+          -185,
+          172,
+          -12,
+          -195,
+          -252
+        ],
+        "model": {
+          "error": "11781526539621/36028797018963968",
+          "feature": 18,
+          "passes": true,
+          "word": -897533
+        },
+        "prepared": {
+          "error": "25800985969/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": -39084
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          -93,
+          -197,
+          -107,
+          -186,
+          172,
+          -12,
+          -194,
+          -252
+        ],
+        "model": {
+          "error": "17240915012393/36028797018963968",
+          "feature": 5,
+          "passes": true,
+          "word": -36006
+        },
+        "prepared": {
+          "error": "25839284879/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": -36006
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "43153429896527/144115188075855872",
+          "feature": 44,
+          "passes": true,
+          "word": -2462826
+        },
+        "prepared": {
+          "error": "1272937965/4398046511104",
+          "feature": 15,
+          "passes": true,
+          "word": -1412828
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          -93,
+          -197,
+          -107,
+          -186,
+          172,
+          -12,
+          -195,
+          -253
+        ],
+        "model": {
+          "error": "65074942975311/144115188075855872",
+          "feature": 44,
+          "passes": true,
+          "word": -2462188
+        },
+        "prepared": {
+          "error": "21589375847/70368744177664",
+          "feature": 44,
+          "passes": true,
+          "word": -2462188
+        }
+      },
+      "row": 25,
+      "tokens": [
+        14,
+        294
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          36,
+          37
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          -253,
+          -252
+        ],
+        [
+          -132,
+          -131
+        ],
+        [
+          188,
+          189
+        ],
+        [
+          111,
+          112
+        ],
+        [
+          178,
+          179
+        ],
+        [
+          -71,
+          -70
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 9,
+      "jointly_best_retrospective": {
+        "gains": [
+          36,
+          89,
+          -253,
+          -131,
+          188,
+          112,
+          178,
+          -70
+        ],
+        "model": {
+          "error": "25273509553887/72057594037927936",
+          "feature": 55,
+          "passes": true,
+          "word": 189507
+        },
+        "prepared": {
+          "error": "25802829263/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 289249
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          36,
+          89,
+          -253,
+          -131,
+          188,
+          112,
+          178,
+          -70
+        ],
+        "model": {
+          "error": "25273509553887/72057594037927936",
+          "feature": 55,
+          "passes": true,
+          "word": 189507
+        },
+        "prepared": {
+          "error": "25802829263/70368744177664",
+          "feature": 35,
+          "passes": true,
+          "word": 289249
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "23648044870651/72057594037927936",
+          "feature": 0,
+          "passes": true,
+          "word": 287416
+        },
+        "prepared": {
+          "error": "17579500005/70368744177664",
+          "feature": 10,
+          "passes": true,
+          "word": -1887
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          36,
+          89,
+          -253,
+          -132,
+          189,
+          111,
+          179,
+          -71
+        ],
+        "model": {
+          "error": "7921313054557/18014398509481984",
+          "feature": 26,
+          "passes": true,
+          "word": -3003320
+        },
+        "prepared": {
+          "error": "21952470919/70368744177664",
+          "feature": 63,
+          "passes": true,
+          "word": -3283503
+        }
+      },
+      "row": 26,
+      "tokens": [
+        87,
+        403
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          9,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          -30,
+          -29
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          91,
+          92
+        ],
+        [
+          -113,
+          -112
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          9,
+          7,
+          8,
+          -29,
+          119,
+          77,
+          92,
+          -113
+        ],
+        "model": {
+          "error": "8549307717197/36028797018963968",
+          "feature": 57,
+          "passes": true,
+          "word": 371629
+        },
+        "prepared": {
+          "error": "572236195/70368744177664",
+          "feature": 19,
+          "passes": true,
+          "word": 1357812
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          9,
+          6,
+          8,
+          -29,
+          120,
+          77,
+          91,
+          -112
+        ],
+        "model": {
+          "error": "8755466147405/36028797018963968",
+          "feature": 57,
+          "passes": true,
+          "word": 371605
+        },
+        "prepared": {
+          "error": "252744895/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 71241
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "16259127752249/72057594037927936",
+          "feature": 55,
+          "passes": true,
+          "word": 1021476
+        },
+        "prepared": {
+          "error": "5907862935/70368744177664",
+          "feature": 55,
+          "passes": true,
+          "word": 1021476
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          9,
+          6,
+          8,
+          -29,
+          120,
+          77,
+          91,
+          -112
+        ],
+        "model": {
+          "error": "8755466147405/36028797018963968",
+          "feature": 57,
+          "passes": true,
+          "word": 371605
+        },
+        "prepared": {
+          "error": "252744895/70368744177664",
+          "feature": 7,
+          "passes": true,
+          "word": 71241
+        }
+      },
+      "row": 27,
+      "tokens": [
+        160,
+        0
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          14,
+          15
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          -31,
+          -30
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          -115,
+          -114
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 256,
+      "jointly_best_retrospective": {
+        "gains": [
+          15,
+          4,
+          16,
+          -31,
+          119,
+          77,
+          94,
+          -115
+        ],
+        "model": {
+          "error": "9010459662329/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -3581481
+        },
+        "prepared": {
+          "error": "149659443/17592186044416",
+          "feature": 20,
+          "passes": true,
+          "word": 5347524
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          15,
+          4,
+          16,
+          -31,
+          120,
+          77,
+          93,
+          -115
+        ],
+        "model": {
+          "error": "9113538877433/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -3581469
+        },
+        "prepared": {
+          "error": "185599445/35184372088832",
+          "feature": 35,
+          "passes": true,
+          "word": 3943679
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "8168646072313/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -3581579
+        },
+        "prepared": {
+          "error": "6010240695/70368744177664",
+          "feature": 25,
+          "passes": true,
+          "word": -204790
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          15,
+          5,
+          17,
+          -31,
+          120,
+          77,
+          93,
+          -115
+        ],
+        "model": {
+          "error": "9379826849785/36028797018963968",
+          "feature": 26,
+          "passes": true,
+          "word": -3581438
+        },
+        "prepared": {
+          "error": "129528525/35184372088832",
+          "feature": 44,
+          "passes": true,
+          "word": -92352
+        }
+      },
+      "row": 28,
+      "tokens": [
+        233,
+        109
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          158,
+          159
+        ],
+        [
+          233,
+          234
+        ],
+        [
+          -256,
+          -255
+        ],
+        [
+          -134,
+          -133
+        ],
+        [
+          214,
+          215
+        ],
+        [
+          232,
+          233
+        ],
+        [
+          -253,
+          -252
+        ],
+        [
+          -45,
+          -44
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 15,
+      "jointly_best_retrospective": {
+        "gains": [
+          158,
+          233,
+          -256,
+          -134,
+          215,
+          232,
+          -252,
+          -44
+        ],
+        "model": {
+          "error": "5149780929481/18014398509481984",
+          "feature": 48,
+          "passes": true,
+          "word": 524411
+        },
+        "prepared": {
+          "error": "14798441701/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": 64740
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          158,
+          233,
+          -256,
+          -134,
+          215,
+          232,
+          -252,
+          -44
+        ],
+        "model": {
+          "error": "5149780929481/18014398509481984",
+          "feature": 48,
+          "passes": true,
+          "word": 524411
+        },
+        "prepared": {
+          "error": "14798441701/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": 64740
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "6394005312663/18014398509481984",
+          "feature": 10,
+          "passes": true,
+          "word": -737153
+        },
+        "prepared": {
+          "error": "23625345061/70368744177664",
+          "feature": 26,
+          "passes": true,
+          "word": -3443659
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          158,
+          233,
+          -256,
+          -134,
+          215,
+          232,
+          -252,
+          -44
+        ],
+        "model": {
+          "error": "5149780929481/18014398509481984",
+          "feature": 48,
+          "passes": true,
+          "word": 524411
+        },
+        "prepared": {
+          "error": "14798441701/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": 64740
+        }
+      },
+      "row": 29,
+      "tokens": [
+        306,
+        218
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          50,
+          51
+        ],
+        [
+          -5,
+          -4
+        ],
+        [
+          187,
+          188
+        ],
+        [
+          158,
+          159
+        ],
+        [
+          -42,
+          -41
+        ],
+        [
+          -120,
+          -119
+        ],
+        [
+          -79,
+          -78
+        ],
+        [
+          84,
+          85
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 128,
+      "jointly_best_retrospective": {
+        "gains": [
+          51,
+          -5,
+          188,
+          158,
+          -42,
+          -120,
+          -79,
+          85
+        ],
+        "model": {
+          "error": "20559524345495/72057594037927936",
+          "feature": 63,
+          "passes": true,
+          "word": -3073329
+        },
+        "prepared": {
+          "error": "4970019659/17592186044416",
+          "feature": 1,
+          "passes": true,
+          "word": 1474753
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          51,
+          -5,
+          187,
+          159,
+          -41,
+          -120,
+          -78,
+          85
+        ],
+        "model": {
+          "error": "17540905191867/36028797018963968",
+          "feature": 27,
+          "passes": true,
+          "word": 1478387
+        },
+        "prepared": {
+          "error": "11167101781/35184372088832",
+          "feature": 27,
+          "passes": true,
+          "word": 1478387
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "141819130335647/576460752303423488",
+          "feature": 62,
+          "passes": true,
+          "word": -2876129
+        },
+        "prepared": {
+          "error": "15401833287/70368744177664",
+          "feature": 37,
+          "passes": true,
+          "word": -1752642
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          50,
+          -5,
+          187,
+          159,
+          -41,
+          -120,
+          -78,
+          85
+        ],
+        "model": {
+          "error": "12524383390139/36028797018963968",
+          "feature": 27,
+          "passes": true,
+          "word": 1477803
+        },
+        "prepared": {
+          "error": "17006220863/70368744177664",
+          "feature": 5,
+          "passes": true,
+          "word": -163745
+        }
+      },
+      "row": 30,
+      "tokens": [
+        379,
+        327
+      ]
+    },
+    {
+      "floor_ceiling_words": [
+        [
+          192,
+          193
+        ],
+        [
+          115,
+          116
+        ],
+        [
+          81,
+          82
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          191,
+          192
+        ],
+        [
+          180,
+          181
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          57,
+          58
+        ]
+      ],
+      "gain_assignments": 256,
+      "joint_feasible_count": 48,
+      "jointly_best_retrospective": {
+        "gains": [
+          193,
+          116,
+          82,
+          57,
+          191,
+          181,
+          59,
+          57
+        ],
+        "model": {
+          "error": "5764304821875/18014398509481984",
+          "feature": 59,
+          "passes": true,
+          "word": 1662221
+        },
+        "prepared": {
+          "error": "15207196715/70368744177664",
+          "feature": 0,
+          "passes": true,
+          "word": -608837
+        }
+      },
+      "nearest_f9_f22": {
+        "gains": [
+          193,
+          116,
+          82,
+          57,
+          191,
+          181,
+          59,
+          57
+        ],
+        "model": {
+          "error": "5764304821875/18014398509481984",
+          "feature": 59,
+          "passes": true,
+          "word": 1662221
+        },
+        "prepared": {
+          "error": "15207196715/70368744177664",
+          "feature": 0,
+          "passes": true,
+          "word": -608837
+        }
+      },
+      "original_f22": {
+        "model": {
+          "error": "1936079195805/4503599627370496",
+          "feature": 20,
+          "passes": true,
+          "word": -598843
+        },
+        "prepared": {
+          "error": "10515965833/35184372088832",
+          "feature": 20,
+          "passes": true,
+          "word": -598843
+        }
+      },
+      "prepared_only": {
+        "gains": [
+          193,
+          116,
+          82,
+          57,
+          191,
+          181,
+          59,
+          57
+        ],
+        "model": {
+          "error": "5764304821875/18014398509481984",
+          "feature": 59,
+          "passes": true,
+          "word": 1662221
+        },
+        "prepared": {
+          "error": "15207196715/70368744177664",
+          "feature": 0,
+          "passes": true,
+          "word": -608837
+        }
+      },
+      "row": 31,
+      "tokens": [
+        452,
+        436
+      ]
+    }
+  ],
+  "schema": "mollu/b327-shared-f13-difference/v1",
+  "shared_f13_price_forecast": {
+    "cross_energy_difference_gcd_not_used": 1,
+    "cross_energy_extrema": [
+      3856358745861,
+      12755964145393
+    ],
+    "cross_energy_span_including_endpoints": 8899605399533,
+    "degrees": {
+      "4096": {
+        "full": {
+          "admissible_geometry": true,
+          "exposed_qp": 103848470198990143843384109070622721,
+          "first_tensor_variance_only_q_floor": 1432579578396795219688250950973,
+          "modeled_first_tight_coefficient_bytes": 2269184,
+          "modeled_recurrent_tight_coefficient_bytes": 1906688,
+          "modeled_tight_seeded_key_coefficient_bytes": 362496,
+          "n": 4096,
+          "native_expanded_key_coefficient_bytes": 1310720,
+          "native_recurrent_coefficient_bytes": 2424832,
+          "native_seeded_key_coefficient_bytes": 655360,
+          "p": 40961,
+          "q": [
+            17592185659393,
+            144115188075749377
+          ],
+          "q0_frames": 1,
+          "q1_frames": 18,
+          "q_bits": [
+            44,
+            57
+          ],
+          "q_product": 2535301144966923264651353948161,
+          "stock_key_objects_high_low": [
+            2,
+            4
+          ],
+          "t": [
+            8899605405697
+          ]
+        },
+        "full_request_frames": 17,
+        "raw": {
+          "admissible_geometry": true,
+          "exposed_qp": 103848470198990143843384109070622721,
+          "first_tensor_variance_only_q_floor": 1432579578396795219688250950973,
+          "modeled_first_tight_coefficient_bytes": 1028096,
+          "modeled_recurrent_tight_coefficient_bytes": 665600,
+          "modeled_tight_seeded_key_coefficient_bytes": 362496,
+          "n": 4096,
+          "native_expanded_key_coefficient_bytes": 1310720,
+          "native_recurrent_coefficient_bytes": 851968,
+          "native_seeded_key_coefficient_bytes": 655360,
+          "p": 40961,
+          "q": [
+            17592185659393,
+            144115188075749377
+          ],
+          "q0_frames": 1,
+          "q1_frames": 6,
+          "q_bits": [
+            44,
+            57
+          ],
+          "q_product": 2535301144966923264651353948161,
+          "stock_key_objects_high_low": [
+            2,
+            4
+          ],
+          "t": [
+            8899605405697
+          ]
+        },
+        "raw_request_frames": 5
+      },
+      "8192": {
+        "full": {
+          "admissible_geometry": true,
+          "exposed_qp": 166156029047933191972500860941680641,
+          "first_tensor_variance_only_q_floor": 2025973480136811323188166391383,
+          "modeled_first_tight_coefficient_bytes": 3133440,
+          "modeled_recurrent_tight_coefficient_bytes": 2158592,
+          "modeled_tight_seeded_key_coefficient_bytes": 974848,
+          "n": 8192,
+          "native_expanded_key_coefficient_bytes": 3407872,
+          "native_recurrent_coefficient_bytes": 2752512,
+          "native_seeded_key_coefficient_bytes": 1703936,
+          "p": 65537,
+          "q": [
+            17592185438209,
+            144115188075134977
+          ],
+          "q0_frames": 1,
+          "q1_frames": 10,
+          "q_bits": [
+            44,
+            57
+          ],
+          "q_product": 2535301113080140866571568136193,
+          "stock_key_objects_high_low": [
+            3,
+            4
+          ],
+          "t": [
+            8899605430273
+          ]
+        },
+        "full_request_frames": 9,
+        "raw": {
+          "admissible_geometry": true,
+          "exposed_qp": 166156029047933191972500860941680641,
+          "first_tensor_variance_only_q_floor": 2025973480136811323188166391383,
+          "modeled_first_tight_coefficient_bytes": 1892352,
+          "modeled_recurrent_tight_coefficient_bytes": 917504,
+          "modeled_tight_seeded_key_coefficient_bytes": 974848,
+          "n": 8192,
+          "native_expanded_key_coefficient_bytes": 3407872,
+          "native_recurrent_coefficient_bytes": 1179648,
+          "native_seeded_key_coefficient_bytes": 1703936,
+          "p": 65537,
+          "q": [
+            17592185438209,
+            144115188075134977
+          ],
+          "q0_frames": 1,
+          "q1_frames": 4,
+          "q_bits": [
+            44,
+            57
+          ],
+          "q_product": 2535301113080140866571568136193,
+          "stock_key_objects_high_low": [
+            3,
+            4
+          ],
+          "t": [
+            8899605430273
+          ]
+        },
+        "raw_request_frames": 3
+      }
+    },
+    "gain_diff_offset_panels": [
+      24,
+      8,
+      1
+    ],
+    "raw_scalar_slots": 19200,
+    "release_extrema_all_brackets": [
+      -5344069,
+      5347585
+    ],
+    "signed_operand_or_residual_peak": 21392384,
+    "signed_operand_peak": 21392384,
+    "state_code_capacity": 8899605399533
+  },
+  "spec_sha256": "64e67dfa2d1f7d96ec8835c37b010d03cdc687d95142228b4c03913259935976",
+  "split_row_bound": 8,
+  "unchanged_cross_continuation": {
+    "errors": {
+      "chart_model": {
+        "ceil_error_times_1e12": 431724348,
+        "feature": 0,
+        "gate": "1/2000",
+        "passes": true,
+        "row": 6
+      },
+      "chart_prepared": {
+        "ceil_error_times_1e12": 499594316,
+        "feature": 0,
+        "gate": "1/2000",
+        "passes": true,
+        "row": 6
+      },
+      "fitted_perturbed": {
+        "ceil_error_times_1e12": 389316081,
+        "feature": 33,
+        "gate": "1/2000",
+        "passes": true,
+        "row": 6
+      },
+      "model_perturbed": {
+        "ceil_error_times_1e12": 676800024,
+        "feature": 33,
+        "gate": "1/500",
+        "passes": true,
+        "row": 6
+      }
+    },
+    "strict_chart": true
+  }
+}

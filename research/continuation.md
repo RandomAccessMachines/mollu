@@ -1,18 +1,32 @@
-# Resume Mollu after Batch 259
+# Resume Mollu after Batch 261
 
-**Next experiment.** Screen a direct coefficient projection for
-the energy of the degree-two phase. The feature orbit in B259
-retains degrees divisible by 256 in the original ring. The exact
-small-ring prototype must include every complementary mask and
-secret strand and its signed carry. Price either a useful
-encrypted module consumer or a paid conversion to the required
-state, with actual key identity and target secret dimension. Keep
-the Q1 residual and energy gate fixed. Compare against compact
-B254 CKKS, including whether the same projection transfers to it.
-The direct projection earns native work only if both the phase
-path and a credible cheaper deployment survive.
-[B259 high fold](batches/259-high-fold-drop.md) ·
-[B254 CKKS control](batches/254-native-four-key-fold.md)
+**Next experiment.** Determine the public mask span at the
+projected energy after the actual ordinary tensor and
+relinearization. In the linear-dictionary model, price the
+quadratic forms needed by the next square. Try two admissible
+coefficient perturbations at a fixed secret and input, checking
+their separate and combined effects through the actual basis.
+Only a full span of the resulting quadratic forms would rule
+out shrinking the reusable linear quadratic dictionary under
+those conditions. A proposed restricted mask family needs an
+explicit issuance rule and its own security and cost account.
+Keep the Q1 residual, the energy gate and the strongest CKKS control.
+[B261 obstruction](batches/261-projected-square-obstruction.md) ·
+[ModHE baseline §4.6](https://eprint.iacr.org/2023/895.pdf#page=21)
+
+**Closed direct projected conversion.** B260's full normalized
+trace removes feature switches in the exact model but leaves
+rank 256 after high relinearization. Direct full-size conversion
+costs at least 21,495,808 tight-modeled seeded key coefficient
+bytes in its priced family, above the entire B254 first packet.
+The degree-64 single secret has an unresolved security gap.
+The compact module supports linear use and trusted readout.
+B261 proves that the ambient square strands cannot supply its
+next exact square by affine reuse on the full secret domain.
+This leaves narrower supported masks and different nonlinear
+or packing methods as distinct cases.
+[B260 cost and phase evidence](batches/260-coefficient-projection.md) ·
+[B261 proof scope](reviews/batch-261-independent.md)
 
 **Located BGV energy blocker.** B257 rules out unit scale on
 the tested canonical early-low residuals. B258 recovers every

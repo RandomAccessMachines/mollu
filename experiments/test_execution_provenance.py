@@ -186,6 +186,15 @@ class BoundExecutionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prepared qualification differs"):
             provenance.validate_manifest(changed)
 
+    def test_ambiguous_transaction_abort_stops_the_confirmation_series(self):
+        protocol = provenance.PROTOCOLS[provenance.N8192_LIVE_SQUARE_CLASSIFIER]
+        history = {"protocol": protocol, "launch": {"pid": 10}, "statuses": {
+            "timing_eligibility": "ineligible", "numerical_and_metadata_correctness": "requires_diagnosis",
+        }}
+        observer.atomic_json(self.obs, history)
+        with self.assertRaisesRegex(ValueError, "aborted transaction requires diagnosis"):
+            observer.check_budget(self.attempt.parent, self.attempt.with_name(str(uuid.uuid4())), protocol)
+
     def test_legacy_stale_2020_window(self):
         observer.atomic_json(self.obs, {"start": "2020-06-05T12:30:00+00:00",
                                         "end": "2020-06-05T12:40:00+00:00", "checks": 1, "exit": 0,

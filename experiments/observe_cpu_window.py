@@ -254,6 +254,8 @@ def check_budget(series, attempt, protocol):
                 "eligible execution already closed this confirmation series")
         require(receipt["statuses"]["numerical_and_metadata_correctness"] != "fail",
                 "numerical failure closed this confirmation series")
+        require(receipt["statuses"]["numerical_and_metadata_correctness"] != "requires_diagnosis",
+                "an aborted transaction requires diagnosis before another timing attempt")
     limit = 1 if protocol == PROTOCOLS["cap-one-p"] else 3
     require(starts < limit, f"{limit} started attempts exhausted this confirmation series")
 
@@ -383,6 +385,8 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                             statuses["execution_completeness"] = "complete"
                         if report.get("numerical_status") in ("pass", "fail"):
                             statuses["numerical_and_metadata_correctness"] = report["numerical_status"]
+                        elif mode == N8192_LIVE_SQUARE_CLASSIFIER and report.get("first_failure") == "transaction_aborted":
+                            statuses["numerical_and_metadata_correctness"] = "requires_diagnosis"
                 except (AttributeError, OSError, ValueError) as exc:
                     error = error or f"cannot read completion evidence: {exc}"
             observer["observer_error"] = error

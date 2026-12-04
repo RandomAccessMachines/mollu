@@ -12,6 +12,7 @@ those conditions. A proposed restricted mask family needs an
 explicit issuance rule and its own security and cost account.
 Keep the Q1 residual, the energy gate and the strongest CKKS control.
 [B261 obstruction](batches/261-projected-square-obstruction.md) ·
+[Rounded-mask witness and paired fixture](handoffs/projected-mask-span.md) ·
 [ModHE baseline §4.6](https://eprint.iacr.org/2023/895.pdf#page=21)
 
 **Closed direct projected conversion.** B260's full normalized

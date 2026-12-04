@@ -48,6 +48,10 @@ func b310Margin(point twoStageCase) int64 {
 	return point.Scores[0] - point.Scores[1]
 }
 
+func b310ScoreCenters() []int64 {
+	return []int64{518, 312, 259, 203, 1209, 201, 322, 410, 352, 589}
+}
+
 func b310Center(t *testing.T, panels [][]twoStageCase) int64 {
 	t.Helper()
 	var sum, count int64
@@ -140,6 +144,13 @@ func b310Prepare(t *testing.T, profile columnProfile, model twoStageModel, bindi
 
 func (w *b310Prepared) evaluate(t *testing.T, opened []*rlwe.Ciphertext) (hidden, scores []*rlwe.Ciphertext, contrast, square *rlwe.Ciphertext) {
 	t.Helper()
+	hidden, scores, contrast, square = w.evaluateUndropped(t, opened)
+	w.dropSquare(t, square)
+	return
+}
+
+func (w *b310Prepared) evaluateUndropped(t *testing.T, opened []*rlwe.Ciphertext) (hidden, scores []*rlwe.Ciphertext, contrast, square *rlwe.Ciphertext) {
+	t.Helper()
 	var err error
 	hidden, err = w.plan.first.compute(opened)
 	checkSignedCKKSError(t, err)
@@ -153,6 +164,17 @@ func (w *b310Prepared) evaluate(t *testing.T, opened []*rlwe.Ciphertext) (hidden
 	r.AddScalarBigint(contrast.Value[0], w.contrastOffset, contrast.Value[0])
 	square = b307KeylessSquare(w.plan.codec, contrast)
 	r.SubScalarBigint(square.Value[0], w.squareOffset, square.Value[0])
+	scores = make([]*rlwe.Ciphertext, len(live))
+	for j, ct := range live {
+		scores[j] = ct.CopyNew()
+		scores[j].Resize(4, 0)
+	}
+	return hidden, scores, contrast, square
+}
+
+func (w *b310Prepared) dropSquare(t *testing.T, square *rlwe.Ciphertext) {
+	t.Helper()
+	r := w.plan.codec.p.RingQ().AtLevel(1)
 	scratch := r.NewPoly()
 	for _, poly := range square.Value {
 		r.DivRoundByLastModulusManyNTT(1, poly, scratch, poly)
@@ -162,12 +184,6 @@ func (w *b310Prepared) evaluate(t *testing.T, opened []*rlwe.Ciphertext) (hidden
 	if !square.Scale.Equal(w.squareScale) {
 		t.Fatal("B310 rescaled square scale mismatch")
 	}
-	scores = make([]*rlwe.Ciphertext, len(live))
-	for j, ct := range live {
-		scores[j] = ct.CopyNew()
-		scores[j].Resize(4, 0)
-	}
-	return hidden, scores, contrast, square
 }
 
 func b310PacketReceipt(packet []byte) map[string]any {
@@ -240,7 +256,7 @@ func TestBatch310RetunedCISquare(t *testing.T) {
 		checkSignedCKKSError(t, file.Close())
 	})
 	model, modelHash := loadTwoStageModel(t)
-	centers := []int64{518, 312, 259, 203, 1209, 201, 322, 410, 352, 589}
+	centers := b310ScoreCenters()
 	model.OutputEnvelope.Centers = centers
 	panels := [][]twoStageCase{b305Synthetic(model, b310PanelA), b305Synthetic(model, b310PanelB)}
 	center := b310Center(t, panels)

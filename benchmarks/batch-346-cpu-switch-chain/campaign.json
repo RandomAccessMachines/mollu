@@ -1,0 +1,1228 @@
+{
+  "configuration": {
+    "mode": "cpu-switch-chain",
+    "log_n": 10,
+    "log_slots": 9,
+    "draws": 4,
+    "timed_inputs": 2,
+    "warmups": 1,
+    "chain": [
+      [
+        1,
+        64
+      ],
+      [
+        1,
+        64
+      ],
+      [
+        3,
+        64
+      ],
+      [
+        3,
+        64
+      ],
+      [
+        1,
+        49
+      ],
+      [
+        3,
+        49
+      ],
+      [
+        1,
+        33
+      ],
+      [
+        1,
+        33
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "arm_order": [
+      [
+        "native",
+        "protected"
+      ],
+      [
+        "protected",
+        "native"
+      ],
+      [
+        "native",
+        "protected"
+      ],
+      [
+        "protected",
+        "native"
+      ]
+    ],
+    "gomaxprocs": 1,
+    "gomemlimit": "1200MiB",
+    "gogc": "100",
+    "basis_sha256": "decc8970e7184f52e27329536683a9b263a525edcb5b322a8219d24f23a236f0",
+    "spec_sha256": "e6617722c7af4b294cf80ec7514b90c55642659acaf891b4e428787d1e1c9705",
+    "fixture_namespace": "b346-chain/0"
+  },
+  "execution": {
+    "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+    "expected_manifest_sha256": "6e68f5affcc6d042eeadc14fabe1fc6eef920fad840dd84c33d504cd8b533ba8",
+    "executable_sha256": "c3b0631237f34fad2e1e8e7af436780b52ab200b87397e3b20dafec59185bb7a",
+    "runner_pid": 21539,
+    "runner_ppid": 21512,
+    "started_wall_ns": 1796384651239101000,
+    "ended_wall_ns": 1796384657176048000
+  },
+  "compiled_source_revision": "59dfed578293e6400acfe2fd98b57998855815e6",
+  "key_blocks": [
+    {
+      "independent_draw": 0,
+      "key_generation_ns": 43859334,
+      "common_key_sha256": [
+        "0216f94b9a8c5e5fb1acbfd5ed12ef3d1dd5a47e26b53cd952563ba6c3561891",
+        "1e78efe49f667d1cc5c28c6cae637006e8d3ce5b3b503de21a33ae1a108fe5cd"
+      ],
+      "qualified": [
+        {
+          "fixture_id": 0,
+          "input_sha256": "bf808b468af9ffbac7246bcb90b9e43bb68dfa65ea55a53aa52723caad4cfcd3",
+          "identical_checkpoint_sha256": [
+            "3dcb39a5f4520a05319a691d7eb6b3c7d2fb00436e1ca7ff207fc2e73c45deb8",
+            "787e602daef9a9f11a5901ed65cc322161a2909427350be86af66ca083e65b43",
+            "2ac1ca853d1b780b4efd8750b83b9be81bef03654b63128df2cc96d17d362f77",
+            "c2d675ae169ea423243f54f3b6cfe5139f33d66a7c2a57b2acd99fcaf29de4ed",
+            "3c5d44f5c23f34d80df63ca5b46e43e00a4812416961d138d8ffb36831a9653f",
+            "7f4aa82227e6ec38e9d4f3fc18128a58d95f7ff31c6aa8e3848040d6b402d382",
+            "ba92578f78f79945d8cfffe270bb5f9ba9d853472b79cd51abd0cd0cd73b7cf2",
+            "3aef1e42e0e312d29a1812c27b8e9e413fa445708b5fd37ca644a0f9e7732cdb",
+            "7cefec7072abc1494b247f528ac2d1154e88679e18f6c77a18b12bf4dd0d821d",
+            "a4b639d2b35572da90e633572e832ce0b7cd4cbd440dc1e76cc0309a55e7a1f2",
+            "70d7b4486b5417cc8ba3af0b88294dc449abae5db87116fa84f881e6d5c58c2a",
+            "5942f842d53ca77d095f02677ad135dca1eb0088934463a3eb9d26e90efd695b"
+          ],
+          "checkpoint_max_complex_error": [
+            8.307851291250372e-10,
+            9.467229563248384e-10,
+            1.1238814835218501e-9,
+            1.328531155249858e-9,
+            1.3367900674277386e-9,
+            1.3936281713818426e-9,
+            1.5259570621535644e-9,
+            1.648408727088318e-9,
+            1.693741251104735e-9,
+            1.9167585351748607e-9,
+            1.9301583009787997e-9,
+            2.1646838405895057e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 1,
+          "input_sha256": "f57044413c10fdf2b1977c2293c2bc5db63e5273d17ce5be22f492b277c7011e",
+          "identical_checkpoint_sha256": [
+            "11fbfa71984f843ae983ca4343e8cb241a5b970ad319ef3ab90f10779c8d7459",
+            "f0b89afef7e37b0bafcc9c88751b8919810268c570b62fe157f85097825ea9d6",
+            "1c7aef2a77cef183a27339ff205abd7e2da3f6e04620314ec5a57a06654fc44d",
+            "ae5e723936bbbd9f0a520f70f3fc434bcb39d69c7831efee107ba91aa4d7086b",
+            "b5efb419149f11fb804f828e9a90b9402314234d243e03378e6da00e7ff7989a",
+            "b13c45825a7006e8dff6a6b310f2a4a70f3fdd1d5652d7990f9ebc4f1e868671",
+            "572b04567a78e53c63e444a3a2c6542b9204944b00540aaab39f3443e0c5d655",
+            "a45ae425efd100f0f8a6d79a5df4dd969fd74bfb63a03c1f5397949cc0d7ac67",
+            "c2cb39612fcab92171e35241d4fd4dd59a009411e64a7d7b575e65639211a675",
+            "0c8d68f9cc24136f45cd35f2dad24fbfc8b22836839820e8523c2e21d3d94ba9",
+            "871abe7325edc0ee22c022251282ead42b89d30ea5e01727ad9dc2df22ee18f5",
+            "29f968ea7ada903d7cbbe214beb43527140bd0290b47eca044b29a23cfc1da8a"
+          ],
+          "checkpoint_max_complex_error": [
+            9.255693210712174e-10,
+            1.0318883005806697e-9,
+            1.319986772653914e-9,
+            1.245513736885976e-9,
+            1.6426433451093522e-9,
+            1.615680563967734e-9,
+            1.6362172437531935e-9,
+            1.9157034576259946e-9,
+            1.8917038037833615e-9,
+            1.9088135733456752e-9,
+            2.18078356224796e-9,
+            2.3602009065179504e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 2,
+          "input_sha256": "3ca4b717a4588189e8c2900c67069ec350f65b50d4f4021c6d8d75c271ebbed5",
+          "identical_checkpoint_sha256": [
+            "a11a85ccdda1f96a6d37ef10864ab00cfe63de2d9fdd6e8f7f8d7548a5c0ae84",
+            "4fc47c1aab1fc2ae0b5e63f1432ac87101c882d1d80dc3e152206070f5d99e6e",
+            "04c76d69e7694023e067111ba1365481305c25a0fc3c5cb4cbcb5b90b7044c84",
+            "c44f23e1db77b054fb6e69d22267a7930e860abcc089082cc8233e12ac759bbc",
+            "626594354bc812ca1564918e6c7ae00ab48bb14940ef9f25684b78c31c9e1b75",
+            "15239ab4be65923ee3dfca82ff2866158361dbdb04424e85b46e9dc3658513a9",
+            "ba1269d53fe0513481386755271a4b8acee3b9b3640d18e0c2ec65e153f66d75",
+            "2332e06dab258e74ab5cc5bbc198a76f517e99574bd4c900016eeb4d35180624",
+            "de68cba824e5d21105b17b5eb856f5b842418ec9012b3d509ccd1baf65638d72",
+            "8c382efc15e3a1b9bd20a03e039def8b8c2337c2b0d77817b740943772234db8",
+            "a3f8f8234a38f43b73ee5ee8eef4203ad71e2d116f40352f5cc897dd0f97fbb5",
+            "52208495608b00ddc40498136a32eea3e1d43d9a3effb49339c78c9fa8e925d7"
+          ],
+          "checkpoint_max_complex_error": [
+            1.0125393589144096e-9,
+            1.1339118136458811e-9,
+            9.871745120349826e-10,
+            1.0888812311780007e-9,
+            1.2437183430839555e-9,
+            1.2879041202561948e-9,
+            1.4892567422729594e-9,
+            1.7819631807075153e-9,
+            1.597470843249099e-9,
+            1.6898420406421147e-9,
+            1.702631049651403e-9,
+            1.8634333807529012e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        }
+      ],
+      "timed_in_execution_order": [
+        {
+          "name": "native",
+          "prepare_ns": 57457750,
+          "public_plan_ns": 0,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 0,
+            "descriptor_backing_bytes": 0,
+            "request_slice_backing_bytes": 0,
+            "plan_selected_ids": 0,
+            "owned_coefficient_scratch_bytes": 0,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "5942f842d53ca77d095f02677ad135dca1eb0088934463a3eb9d26e90efd695b",
+          "samples": [
+            {
+              "fixture_id": 1,
+              "input_sha256": "f57044413c10fdf2b1977c2293c2bc5db63e5273d17ce5be22f492b277c7011e",
+              "output_sha256": "29f968ea7ada903d7cbbe214beb43527140bd0290b47eca044b29a23cfc1da8a",
+              "whole_chain_ns": 69900000,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384652435360000,
+                "ended_wall_ns": 1796384652505260000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 2,
+              "input_sha256": "3ca4b717a4588189e8c2900c67069ec350f65b50d4f4021c6d8d75c271ebbed5",
+              "output_sha256": "52208495608b00ddc40498136a32eea3e1d43d9a3effb49339c78c9fa8e925d7",
+              "whole_chain_ns": 69482875,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384652506233000,
+                "ended_wall_ns": 1796384652575716000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            }
+          ]
+        },
+        {
+          "name": "protected",
+          "prepare_ns": 60516750,
+          "public_plan_ns": 2126625,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 3145728,
+            "descriptor_backing_bytes": 5376,
+            "request_slice_backing_bytes": 152360,
+            "plan_selected_ids": 1920,
+            "owned_coefficient_scratch_bytes": 4980736,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "5942f842d53ca77d095f02677ad135dca1eb0088934463a3eb9d26e90efd695b",
+          "samples": [
+            {
+              "fixture_id": 1,
+              "input_sha256": "f57044413c10fdf2b1977c2293c2bc5db63e5273d17ce5be22f492b277c7011e",
+              "output_sha256": "29f968ea7ada903d7cbbe214beb43527140bd0290b47eca044b29a23cfc1da8a",
+              "whole_chain_ns": 70038083,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384652648411000,
+                "ended_wall_ns": 1796384652718450000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 2,
+              "input_sha256": "3ca4b717a4588189e8c2900c67069ec350f65b50d4f4021c6d8d75c271ebbed5",
+              "output_sha256": "52208495608b00ddc40498136a32eea3e1d43d9a3effb49339c78c9fa8e925d7",
+              "whole_chain_ns": 71694541,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384652719395000,
+                "ended_wall_ns": 1796384652791090000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "independent_draw": 1,
+      "key_generation_ns": 42378166,
+      "common_key_sha256": [
+        "33d367e1e84f200594de5875348c45105633b061c45da093a697dee0de704fd7",
+        "1b49773dd4efbf5c32e03ee4caa546f07c5010f0bdfdbaa0b97b8ff658d2eeed"
+      ],
+      "qualified": [
+        {
+          "fixture_id": 3,
+          "input_sha256": "982bdfd1c6f7196fe70bf00a94bbe71fc07e8788d46f6589ced9ed1c11595dc1",
+          "identical_checkpoint_sha256": [
+            "cc8d7ea3298454a61dfae071ac80839c0ef4fec39deff0b64b64b9b01477aa88",
+            "326eabe31ad79382d6916af3fc738b0a06228d499703e1e141011ac6a759a8fa",
+            "d8e1bb351e99b5ab9f531d159943ba7da11b36e81a407fc4ee61e9359569b804",
+            "c40e1d961ca65f19f5e67bcbc8d1116074fe4a93013e2da48d8436d77e369203",
+            "39865b20f23967e05d8a804524afbd225f95379d9cdeeac4d0a56e325d281d66",
+            "dab1e5b4831a71cd34f6e69e4d1e748f36524ad2387404c6bd7a87682c315a5c",
+            "591c77cb83ce070d289d99b8331868b28adcdd45a18ee1e8dfd4a36df74fe636",
+            "b0a0167829e71b7873b5eeff0e7f9cfb9e8b2df7edfd5ad04250ad403b9acd6e",
+            "9cd16026b64f0c33cac7865a9508009cbe18aeaa8491b79507155cb886242136",
+            "aeeb4094601aa4615760c74fda191c8366386e8a0acb75e49a0a2bb673cdc3a4",
+            "c044c1bdb6d88e340b1487fe0d899a249be12b861b37738c4dd36a757e2847e9",
+            "7b02df62da38c20a0ffc2241c2a74c37b00d0b4f94f6e13196a88a777f3940a6"
+          ],
+          "checkpoint_max_complex_error": [
+            9.07658470058467e-10,
+            9.95637496161167e-10,
+            1.10198673559557e-9,
+            1.4292070789836888e-9,
+            1.5831787636541789e-9,
+            1.580593220413164e-9,
+            1.931610797693024e-9,
+            2.034167968521214e-9,
+            1.9810723506450487e-9,
+            2.162299907549151e-9,
+            1.947883199743305e-9,
+            2.203707087319519e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 4,
+          "input_sha256": "3dc98b6ede838d8306707c05b1852f2cd0ce14d4d3b5e8971dee0019c76404ea",
+          "identical_checkpoint_sha256": [
+            "f05a20e3ad8388444b07e46ea5f33f80d1e839c59af872fd366aea8585d303a9",
+            "7e42b984829f72c6ab8253e79cb50d516f797418e9b632db844d017324e78d1a",
+            "7a47116fdc2f213f4d6cd7955b086ca81d89ced979ffc8442eee9ff94a4e0a0a",
+            "65aaed09246ad2f4a453d7a4a6438d22ed3e6b73068a4be069e5829e4435b569",
+            "4a03d9af7cd2dd12cc9b7f8682dfdb8dd31ea622218253a6b597872c8a8a72e6",
+            "fdbad1d5dc7d91d730e273bb1d724d46a05a141592f4ea48ec2129759266e537",
+            "44ec60ad90d13388044c69c30d9fcde3733e4b0a272d81ae7a8c813ed5a2e044",
+            "f53abef52c225b6a7d8c681b9867eaf2440686f207dc11ece32cb5063d1a92ad",
+            "dbc27a451cdcad87847e7f8a9847455731c8d4921e79ad9d9255f0a2a30db5b9",
+            "a388960aaa1cf6e689b30b961685345fe1290bd38c091ce7bfd62b40e603a891",
+            "8e62fd925429a70b1238731d407961b747099d4c0c2dc4553dbf5900f5b7aeb2",
+            "4100c16dabdc2179f3596b9fd0c9a21ccebd43b40b54c74fcbbd01b6461139b5"
+          ],
+          "checkpoint_max_complex_error": [
+            8.409188620020303e-10,
+            1.2484238522276486e-9,
+            1.2641059036157428e-9,
+            1.2771917885501237e-9,
+            1.3528360946458428e-9,
+            1.7703280148801967e-9,
+            1.8109390862187862e-9,
+            1.8302828061814536e-9,
+            1.8213114661501605e-9,
+            1.9217114459031817e-9,
+            1.9425445584062424e-9,
+            2.0222591950418907e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 5,
+          "input_sha256": "ca6f9ce943e3fa9285506a473c0e26f3e29fb3446b73414780b62191c6a7d663",
+          "identical_checkpoint_sha256": [
+            "c4073d18d8797d88a3d843ed85d46a05dfa58a563e70bc6cd96ce07a4ae7e733",
+            "b626920d40c2321afa8d94741f55872cec9ec582a7c3e6ebfa0cba3f6fff2375",
+            "23fb1449b84bac1a71d96ba496fbccc901f37c4de3329534d8c6685cf00bdef3",
+            "c9d0898f3e20931953c89a9524e176ac303a5c264b15d032b343d5ef05a8e3b2",
+            "9496a78e40240f1edf10bc6fe4253b898f487ebc334d0b32bb7b603b8bcd34b5",
+            "836052672f099695932c79c11de78a493c7375301a24555a75a24d81f4ae3328",
+            "b263c3f43a7b8989181ca4bbaf23161ca70fae9e45044fb4e2d59cdf836d9b8c",
+            "435848c25ba8d4ce38366ba0a979ccb81f972ffcce54cf59e6bfb7803ba6943e",
+            "95c70101e1949851b4a190dea6f249a5fb12c73ec3afb0a0a2319063e7d23dab",
+            "a089cbbd6fe17b881da7ff4fdaf25c3b801ebe605a8de70c0c47f4c079eddf35",
+            "27b5c08b2203b76bfc3a8a808f4ba986da41a8b9cc70c57e4f25de79209fc0c5",
+            "1897f42354c3f719f7c495b366193b98f2c39d10d58b873510bc81411d4754a5"
+          ],
+          "checkpoint_max_complex_error": [
+            8.063687039221304e-10,
+            1.138905016594288e-9,
+            1.1727470292965978e-9,
+            1.2894845253613631e-9,
+            1.291349882201818e-9,
+            1.354895676223337e-9,
+            1.4181722382752026e-9,
+            1.6111575515913043e-9,
+            1.8601261252925486e-9,
+            1.810602750678149e-9,
+            1.8081555998909347e-9,
+            1.8928969038008583e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        }
+      ],
+      "timed_in_execution_order": [
+        {
+          "name": "protected",
+          "prepare_ns": 56945791,
+          "public_plan_ns": 2182416,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 3145728,
+            "descriptor_backing_bytes": 5376,
+            "request_slice_backing_bytes": 152360,
+            "plan_selected_ids": 1920,
+            "owned_coefficient_scratch_bytes": 4980736,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "7b02df62da38c20a0ffc2241c2a74c37b00d0b4f94f6e13196a88a777f3940a6",
+          "samples": [
+            {
+              "fixture_id": 4,
+              "input_sha256": "3dc98b6ede838d8306707c05b1852f2cd0ce14d4d3b5e8971dee0019c76404ea",
+              "output_sha256": "4100c16dabdc2179f3596b9fd0c9a21ccebd43b40b54c74fcbbd01b6461139b5",
+              "whole_chain_ns": 69898292,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384653893034000,
+                "ended_wall_ns": 1796384653962933000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 5,
+              "input_sha256": "ca6f9ce943e3fa9285506a473c0e26f3e29fb3446b73414780b62191c6a7d663",
+              "output_sha256": "1897f42354c3f719f7c495b366193b98f2c39d10d58b873510bc81411d4754a5",
+              "whole_chain_ns": 69954958,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384653963866000,
+                "ended_wall_ns": 1796384654033822000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            }
+          ]
+        },
+        {
+          "name": "native",
+          "prepare_ns": 54223791,
+          "public_plan_ns": 0,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 0,
+            "descriptor_backing_bytes": 0,
+            "request_slice_backing_bytes": 0,
+            "plan_selected_ids": 0,
+            "owned_coefficient_scratch_bytes": 0,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "7b02df62da38c20a0ffc2241c2a74c37b00d0b4f94f6e13196a88a777f3940a6",
+          "samples": [
+            {
+              "fixture_id": 4,
+              "input_sha256": "3dc98b6ede838d8306707c05b1852f2cd0ce14d4d3b5e8971dee0019c76404ea",
+              "output_sha256": "4100c16dabdc2179f3596b9fd0c9a21ccebd43b40b54c74fcbbd01b6461139b5",
+              "whole_chain_ns": 66307917,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384654102456000,
+                "ended_wall_ns": 1796384654168765000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 5,
+              "input_sha256": "ca6f9ce943e3fa9285506a473c0e26f3e29fb3446b73414780b62191c6a7d663",
+              "output_sha256": "1897f42354c3f719f7c495b366193b98f2c39d10d58b873510bc81411d4754a5",
+              "whole_chain_ns": 66979875,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384654169692000,
+                "ended_wall_ns": 1796384654236673000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "independent_draw": 2,
+      "key_generation_ns": 43875750,
+      "common_key_sha256": [
+        "171b7afa9703bc2a48d3bfc13b5d937cfc8ac8234f85c1cc73503b8289e7d535",
+        "92fb8f18584f55868623d790f2a335783d27db6839af2ad0ea467f61b5dfd5c6"
+      ],
+      "qualified": [
+        {
+          "fixture_id": 6,
+          "input_sha256": "f58f2d70cec71feab4f577e57f5464a1d7874afd2f9dde24c0e4bc0fc3c1a4f2",
+          "identical_checkpoint_sha256": [
+            "7a78fd9c421ded61d884d261af32c4282feadec3012fa63734434b20690fadcf",
+            "48b87ffccbac3a7b234f964f9456fe9ab220b0e00323dcf34b1be72a2cec57d5",
+            "197497c338f5b340779ec0c8f357017ba6290ae0a8a8b49ea0ab1f2aa5acfa6f",
+            "96491e4cfd2f45fef5b0d3f334ccdf0f06308145577fb1e6e3cca2cde6ed12ea",
+            "9814ad36b359f422863a165e310a1b57a22d22ed0397d5891d04ea5c743fdb48",
+            "c25542f06d8b8efa670cd3880ad734897ba8895e0059af5babf837eea18cf74e",
+            "b168d9aa89aa57db5dc053825cb715f31cbad7f728e12541fb50b1c55aba93b6",
+            "61098ed4380075287a6046c3cad5cc4f7d61f8e5355c9197ba8d91ca62b932c2",
+            "d4be4ee308b9d0e5dcee4b590a66fcafe5bf8dfcf23bc75fd83e4de3c8db820a",
+            "7eca732d82daead51c1b3a4e339da8c42e401ed9bba76de413c45128927a44dc",
+            "03daade174efac142f6328159ca41b4fea1d263724bf7f6654238e4c4d542f37",
+            "5362c24f1b2addb32ab6430cf9bdeb960145872b9f848685945d678ef178cdab"
+          ],
+          "checkpoint_max_complex_error": [
+            7.357880366098873e-10,
+            1.1224607477574307e-9,
+            1.559838322779582e-9,
+            1.4582005797165102e-9,
+            1.6893172884222351e-9,
+            1.8970533363659575e-9,
+            2.1632179474511526e-9,
+            2.077466481254317e-9,
+            2.0314820765421285e-9,
+            2.114789281052921e-9,
+            2.0813469346862766e-9,
+            2.2528040908025903e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 7,
+          "input_sha256": "de6291bd7d9adc1060cc8171d033cfb6cddede516556c68b8e969b4681810281",
+          "identical_checkpoint_sha256": [
+            "fbd14f88ff990dc4d7ca6f537260caf962d7ab7565621a138998267f16cd185e",
+            "14cb77206e4c6613c16d384c19d9482417b136a60ef1a82573fbf5c9d4ca704a",
+            "b5dd55a61d59f6ede3d90050f3f2045408673c72f74b73a0e82aa2c67f932cd7",
+            "c9918dd7a8b0dd08d3c6586524612cf49665da4d8ee187e21b4eb8df959a9f03",
+            "0e16c2c15975ce2866849f97e46cd6a8d2a8e04b047137b0f961c345096af5de",
+            "1d0ea5b8aba19e08bd2d69d0f4b3c46fba43abe712de5ab64e069abcdb4e2f4f",
+            "1f190a5201c339b31fde88b9abf18f74596c21679ab8821d5b9852a743fe4060",
+            "2055c22d46395039b83f31351c9d8316bb74d5a10d3f94624a5ca44ae1b04599",
+            "2a278773e9f38ddb2ae3905ec8d69eec2a6c52d6ebf5a259e2851eb80c5ade97",
+            "3f6f30502f97bbe0ca7ed43bf70c315cf5ba087b649a986076b688cc12ad45a0",
+            "ff3b99e25ef4a87a1df035a631f5c9e7a9bd084207b126f5ed8bb3d707532839",
+            "000c02247e061c6eeebe01294303ef99ae2d05cfaa19d2b027b1c5434ca69d3a"
+          ],
+          "checkpoint_max_complex_error": [
+            8.2111766271694e-10,
+            9.709471454971703e-10,
+            1.1638961409827283e-9,
+            1.1946983665108374e-9,
+            1.2457027607428347e-9,
+            1.4025437854651696e-9,
+            1.4788087845383741e-9,
+            1.6567004132967377e-9,
+            1.7923640309872872e-9,
+            1.7477450467682837e-9,
+            2.3122484242771733e-9,
+            2.43922789217681e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 8,
+          "input_sha256": "ad1e8a8a60e2636db223a0d0a53f91432b0c79dc37b428243dc2e5d4874408fd",
+          "identical_checkpoint_sha256": [
+            "4e78dcae3f348b62daabae804e53b44b91fadd2ed2a4ddf4c8ea0febec7db980",
+            "32951c6220288bfcc2b3e38b708b0c122bc0dde18c4865d5af49e876dedaece5",
+            "67709eb3c73bad1690cdc528cb5d56c31974c5d435dfe22fa303208553995c2c",
+            "9ebeba85959baffe0d7611b6110aafcdfe1353bff2cb3d9f830859804feb6f95",
+            "2ebdafe223e393331ad7f5eb6c69928556cadfa2baa6955b207cfa359d99386b",
+            "a5693b89f04ba3b39870aefd1e11882c20390c4922bc618d61cfc7cf88b2b362",
+            "9742ea474965d83496736716373d01aae6bfb36b95228135c179e3b4bf41b9c6",
+            "f679dd0f01824691b195bfe0fae1211ac41c225277565e5d689d560ae140edee",
+            "ac7f2a7131b0852189c7b9495b9aecf49391f07bff8649bcabcfb3c5e6411235",
+            "ac7307d25e5de130b6611118acbbe49a5d3bead0fe1deb207ed26a14bc9411e5",
+            "c4d4c251eb5da276ce5b6392a6749aa18515a2bee9c5b5684c437c721f1f1f38",
+            "83cebaa8275b23122abdd3be682b12980fb1926b3d19b2a8507078955bcbe0f9"
+          ],
+          "checkpoint_max_complex_error": [
+            9.27199086502834e-10,
+            1.2900676529702912e-9,
+            1.3269237161880672e-9,
+            1.5249199155898994e-9,
+            1.4825853133966916e-9,
+            2.0739232833588053e-9,
+            2.1922436008151437e-9,
+            2.253715103647692e-9,
+            2.14593200795564e-9,
+            1.988775803784672e-9,
+            2.221976601356315e-9,
+            2.3851505093966e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        }
+      ],
+      "timed_in_execution_order": [
+        {
+          "name": "native",
+          "prepare_ns": 57470666,
+          "public_plan_ns": 0,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 0,
+            "descriptor_backing_bytes": 0,
+            "request_slice_backing_bytes": 0,
+            "plan_selected_ids": 0,
+            "owned_coefficient_scratch_bytes": 0,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "5362c24f1b2addb32ab6430cf9bdeb960145872b9f848685945d678ef178cdab",
+          "samples": [
+            {
+              "fixture_id": 7,
+              "input_sha256": "de6291bd7d9adc1060cc8171d033cfb6cddede516556c68b8e969b4681810281",
+              "output_sha256": "000c02247e061c6eeebe01294303ef99ae2d05cfaa19d2b027b1c5434ca69d3a",
+              "whole_chain_ns": 69741750,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384655357967000,
+                "ended_wall_ns": 1796384655427709000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 8,
+              "input_sha256": "ad1e8a8a60e2636db223a0d0a53f91432b0c79dc37b428243dc2e5d4874408fd",
+              "output_sha256": "83cebaa8275b23122abdd3be682b12980fb1926b3d19b2a8507078955bcbe0f9",
+              "whole_chain_ns": 69562458,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384655428656000,
+                "ended_wall_ns": 1796384655498218000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            }
+          ]
+        },
+        {
+          "name": "protected",
+          "prepare_ns": 60063583,
+          "public_plan_ns": 2118459,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 3145728,
+            "descriptor_backing_bytes": 5376,
+            "request_slice_backing_bytes": 152360,
+            "plan_selected_ids": 1920,
+            "owned_coefficient_scratch_bytes": 4980736,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "5362c24f1b2addb32ab6430cf9bdeb960145872b9f848685945d678ef178cdab",
+          "samples": [
+            {
+              "fixture_id": 7,
+              "input_sha256": "de6291bd7d9adc1060cc8171d033cfb6cddede516556c68b8e969b4681810281",
+              "output_sha256": "000c02247e061c6eeebe01294303ef99ae2d05cfaa19d2b027b1c5434ca69d3a",
+              "whole_chain_ns": 70139041,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384655571169000,
+                "ended_wall_ns": 1796384655641308000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 8,
+              "input_sha256": "ad1e8a8a60e2636db223a0d0a53f91432b0c79dc37b428243dc2e5d4874408fd",
+              "output_sha256": "83cebaa8275b23122abdd3be682b12980fb1926b3d19b2a8507078955bcbe0f9",
+              "whole_chain_ns": 70181417,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384655642257000,
+                "ended_wall_ns": 1796384655712439000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "independent_draw": 3,
+      "key_generation_ns": 42423250,
+      "common_key_sha256": [
+        "4d6a861e42f332c1a7f5f345de7a10c286372b866712cb5993aa7c2d08230bae",
+        "4718551f91f16fac9f279407ca0b642565f2258d5908ec923d66f6802eefbe74"
+      ],
+      "qualified": [
+        {
+          "fixture_id": 9,
+          "input_sha256": "83d313a3a128816a6b05c4cad0663aa861ea367173d0584a9e5b6c522379a439",
+          "identical_checkpoint_sha256": [
+            "ef9ad8d9dc78de39fffaa5f7c2763f005591c72e6f9ef98bdb5376922fa27fbb",
+            "466008839bdcd72156ee50605000d31e21af03438d91dfc0a88b1949c9d8c174",
+            "3e3302e8b8b3a872f411c1e167fef985f1c313e93992923785414e236d56c238",
+            "53ed8d4a82966d9522c4c110f027ac982d5ab893629e46f7bbb5d50b6a5a4666",
+            "df15476b1e5fafb8766bb39789a05e9a5690568d78ff934bc42a74f8722e38f1",
+            "3948c4333d9a4af1b83b9a29fe9b147fbad3bebd3a9b8d8de2dade6d05840c10",
+            "c6ff0ac2a1b8a13978c09449a576a7f6149926abc479f8d07dc8f609439e70e7",
+            "0676e9235b7d64e0fad837bcff697daab41042aae0c8a89aea1b6cb1884f77dc",
+            "7438e3fc7e3abccebe0eb0cd44656d48ef7e2e8441e02c76c5b3fa158ebddd4a",
+            "74c3a366c82cce008cc6d927d8d4fdd032fde168add107027e2573cfc0ca0156",
+            "83485cf04d491d5644816e9c7d67af47500427103863373caaeb97587cafb0d7",
+            "b2095e9d629b60e582e968b5e2ab0baa6690d64f1d2eb0a252b35e47538c136f"
+          ],
+          "checkpoint_max_complex_error": [
+            8.490849263566633e-10,
+            1.1735310222875886e-9,
+            1.2530220203821928e-9,
+            1.2947900373031433e-9,
+            1.4402035144601665e-9,
+            1.496094910898017e-9,
+            1.4705125006632883e-9,
+            1.501964210114443e-9,
+            1.5750507826679735e-9,
+            1.6599769670746832e-9,
+            1.8512202914402017e-9,
+            1.9048152394033624e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 10,
+          "input_sha256": "2a70baa4d06d6a38081ed8e45a320dbac013c4aed4cf148fef2143a40f0b5b6b",
+          "identical_checkpoint_sha256": [
+            "4e33171c61f01e61c06db76c7e8ed8bf0a542693087cc7326882fec68b5783fa",
+            "8d272fd09710e3da794f7de744b05a7889fda7b8da82639c03bc2d8d7334ba75",
+            "89f0bccbe99fa16ffbfaae23d9889d0850124b0841fe1674b5de719a8e692059",
+            "2f83f987961044bc5380e32c7518e5044b16b0851649f080d0a8ea402d2d0b83",
+            "adbbfd23f1d87cddf6ca7b6ffc29db7733c9b65a231e75d797cabee3b4f69939",
+            "66329bb0075749d7ca1d6adf1b65ca77cae075d7985b91ad18491868cd47a962",
+            "00b22b45d2c78a294670c6397698e3ade7f905045704d443fbd88df3b73410b5",
+            "d3ec377e74e6e4a2a2416c8a411449105d0f10e6f9fc43ef6c2e621aca8af12e",
+            "b19c41b287973f4d3566c9ff5ec84a5831eee2965d96a608e2cf8569b441095b",
+            "95380e8b984d45ed4a000cad10f2c12c31103681dc054c9fb5dc68ee6d1698fd",
+            "e0e78a02c8c033bb224a4dd7ccbfb462475e7f34bfcc3013d26dd5f02336927b",
+            "c7702ac20a487abf647228de5f08b9f27a5cc5a448f317999a16aa4854a34835"
+          ],
+          "checkpoint_max_complex_error": [
+            1.0139337377005251e-9,
+            1.0404792331538002e-9,
+            1.1529288476966992e-9,
+            1.448316891910485e-9,
+            1.5120193527860772e-9,
+            1.5210236171742507e-9,
+            1.8441121236737534e-9,
+            2.324392674145799e-9,
+            2.219134389952615e-9,
+            2.220291428152372e-9,
+            2.2492545243140237e-9,
+            2.2742201263617098e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        },
+        {
+          "fixture_id": 11,
+          "input_sha256": "8701ecf619edde77ac26ce9f19412c412d069fc8a2f62a6eb6def2d5595542f4",
+          "identical_checkpoint_sha256": [
+            "a855721ed6bc85a2185fb3e0f4c6fec6c543d5f10e35ee18ee8dbce96081bd7d",
+            "d4a861009747d653d47c1b61cd981d6b70e018d36118a8cb79f60ed297022642",
+            "04f376089c32dbdc4eec51bf571b0d17e35aea949b586d65f380d1dafc5ae19c",
+            "e57f6494a43f4cc900cc6b8287ad6ba9438e695f63c65d05d5303083c0224849",
+            "ba7a3d0284e6a181c9b3e627418fe2c73f0f5e6b76d913cc69a13dba288e4d24",
+            "c3af04244c2aeba8d68e18569d0d9c51af60b63494241e2630dd06145c290a67",
+            "38c60f02ba89e51c49291ed6b5c36714a70203563e55d22754454a9025ec9b27",
+            "6be1973a631c6c403f52f8b108c88460e7e388e4070be1ea52301bca0d294c7b",
+            "720f92a27f143f3b187df1f803d28273042851c6f75e40a72a2aa174f5ee92cf",
+            "dc268896dc16506d741cdedc0158672d74748e11e05e847bbcce0bcd7a19fc41",
+            "ce091fb5a823d9586e2778d92a799f95e50edec2c378ce56f525e1879d1bef25",
+            "3378113f36d8a3a3eb1ddab05e2bba26916a8b1fabd2fd181a9426efa8756fdd"
+          ],
+          "checkpoint_max_complex_error": [
+            8.91913473768009e-10,
+            1.2381379363113805e-9,
+            1.3914310193784633e-9,
+            1.6336628603877734e-9,
+            1.585419589862811e-9,
+            1.875223940429762e-9,
+            1.625748787889308e-9,
+            1.6445508539628266e-9,
+            1.7288217840491026e-9,
+            1.947402584999845e-9,
+            1.7998569340005552e-9,
+            1.9381475369629412e-9
+          ],
+          "protected_work": {
+            "lowerings": 12,
+            "arena_hits": 809,
+            "arena_misses": 1526,
+            "hit_batches": 28,
+            "miss_batches": 50,
+            "staged_key_bytes": 25001984,
+            "peak_populated_slots": 192,
+            "evictions": 426,
+            "promotions": 586,
+            "final_persistent_slots": 160
+          }
+        }
+      ],
+      "timed_in_execution_order": [
+        {
+          "name": "protected",
+          "prepare_ns": 58283750,
+          "public_plan_ns": 3030625,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 3145728,
+            "descriptor_backing_bytes": 5376,
+            "request_slice_backing_bytes": 152360,
+            "plan_selected_ids": 1920,
+            "owned_coefficient_scratch_bytes": 4980736,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "b2095e9d629b60e582e968b5e2ab0baa6690d64f1d2eb0a252b35e47538c136f",
+          "samples": [
+            {
+              "fixture_id": 10,
+              "input_sha256": "2a70baa4d06d6a38081ed8e45a320dbac013c4aed4cf148fef2143a40f0b5b6b",
+              "output_sha256": "c7702ac20a487abf647228de5f08b9f27a5cc5a448f317999a16aa4854a34835",
+              "whole_chain_ns": 70063708,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384656820878000,
+                "ended_wall_ns": 1796384656890942000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 11,
+              "input_sha256": "8701ecf619edde77ac26ce9f19412c412d069fc8a2f62a6eb6def2d5595542f4",
+              "output_sha256": "3378113f36d8a3a3eb1ddab05e2bba26916a8b1fabd2fd181a9426efa8756fdd",
+              "whole_chain_ns": 70082417,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384656891874000,
+                "ended_wall_ns": 1796384656961956000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 809,
+                "arena_misses": 1526,
+                "hit_batches": 28,
+                "miss_batches": 50,
+                "staged_key_bytes": 25001984,
+                "peak_populated_slots": 192,
+                "evictions": 426,
+                "promotions": 586,
+                "final_persistent_slots": 160
+              },
+              "online_mallocs_delta": 18243,
+              "online_total_alloc_delta": 973280,
+              "online_gc_delta": 0
+            }
+          ]
+        },
+        {
+          "name": "native",
+          "prepare_ns": 54192208,
+          "public_plan_ns": 0,
+          "named_backing": {
+            "common_expanded_source_bytes": 10485760,
+            "arena_coefficients_bytes": 0,
+            "descriptor_backing_bytes": 0,
+            "request_slice_backing_bytes": 0,
+            "plan_selected_ids": 0,
+            "owned_coefficient_scratch_bytes": 0,
+            "chain_coefficient_buffers_bytes": 2097152
+          },
+          "disjoint_warmup_sha256": "b2095e9d629b60e582e968b5e2ab0baa6690d64f1d2eb0a252b35e47538c136f",
+          "samples": [
+            {
+              "fixture_id": 10,
+              "input_sha256": "2a70baa4d06d6a38081ed8e45a320dbac013c4aed4cf148fef2143a40f0b5b6b",
+              "output_sha256": "c7702ac20a487abf647228de5f08b9f27a5cc5a448f317999a16aa4854a34835",
+              "whole_chain_ns": 70267625,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384657034214000,
+                "ended_wall_ns": 1796384657104482000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            },
+            {
+              "fixture_id": 11,
+              "input_sha256": "8701ecf619edde77ac26ce9f19412c412d069fc8a2f62a6eb6def2d5595542f4",
+              "output_sha256": "3378113f36d8a3a3eb1ddab05e2bba26916a8b1fabd2fd181a9426efa8756fdd",
+              "whole_chain_ns": 69659584,
+              "execution": {
+                "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+                "started_wall_ns": 1796384657105424000,
+                "ended_wall_ns": 1796384657175084000
+              },
+              "work": {
+                "lowerings": 12,
+                "arena_hits": 0,
+                "arena_misses": 0,
+                "hit_batches": 0,
+                "miss_batches": 0,
+                "staged_key_bytes": 0,
+                "peak_populated_slots": 0,
+                "evictions": 0,
+                "promotions": 0,
+                "final_persistent_slots": 0
+              },
+              "online_mallocs_delta": 18615,
+              "online_total_alloc_delta": 1063104,
+              "online_gc_delta": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numerical_status": "pass",
+  "execution_complete": true,
+  "accepted": true,
+  "common_process_peak_rss_bytes": 158760960
+}

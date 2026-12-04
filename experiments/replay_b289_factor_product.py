@@ -50,6 +50,21 @@ def coeff_product(a, b):
     return product
 
 
+def derivative_bound(coefficients, radius):
+    derivative = [j*c for j, c in enumerate(coefficients) if j]
+    step = 2*radius/128
+    bound = F(0)
+    for i in range(128):
+        x_lo = -radius+i*step
+        x_hi = x_lo+step
+        lo, hi = F(0), F(0)
+        for c in reversed(derivative):
+            corners = (lo*x_lo, lo*x_hi, hi*x_lo, hi*x_hi)
+            lo, hi = min(corners)+c, max(corners)+c
+        bound = max(bound, abs(lo), abs(hi))
+    return bound
+
+
 def compare(actual, expected):
     assert isclose(actual, expected, rel_tol=8e-10, abs_tol=8e-13), (actual, expected)
 
@@ -101,8 +116,10 @@ def replay(path):
     for _ in range(3):
         additional *= 4+4*err+2*additional
         err = 4*err+2*err**2
-    lip = F(fit["inverse_sine_derivative_upper"])
-    assert F(fit["stock_sine_magnitude_upper"])+err+additional < F(41,64)
+    interval = F(41, 64)
+    assert F(fit["stock_sine_magnitude_upper"])+err+additional < interval
+    lip = derivative_bound(inverse, interval)
+    assert lip < F("20.762")
     assert lip*additional < F(1,10**10)
 
     pair = report["transparent"]

@@ -26,7 +26,9 @@ so their evaluator representations use the even Chebyshev
 coefficients through T₁₄. The exact real unit-interval
 recomposition error is at most 7.442513e-14 by the
 Chebyshev l1 bound. Applied to the original B277 real chart,
-the additional ideal inverse error is below 1e-10.
+the additional error through the exact F40 polynomial is
+below 1e-10. Rational intervals enclose its derivative on
+the complete stated real fit domain.
 The factor approximation itself therefore gives a much
 smaller perturbation than the observed changes. Pointwise
 maxima can have different witnesses. The factor product

@@ -496,6 +496,9 @@ python3 experiments/stories_b284_prime_scout.py --verify
 python3 -m experiments.replay_b285_scalar_trace
 python3 -m experiments.stories_b286_cosine_rounding --verify > .check/b286-cosine-rounding.json
 python3 experiments/stories_b287_upper_giant.py --verify
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b288_even_giant.py --verify > .check/b288-even-giant.json
+python3 experiments/replay_b289_factor_product.py --verify
+python3 -m experiments.stories_b290_factor_attribution --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

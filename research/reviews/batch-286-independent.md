@@ -58,6 +58,23 @@ The review ran the exact public replay and source checks.
 Fresh-encryption accuracy, full backend correspondence and
 a repaired schedule remain separate.
 
+## Joint reconciliation supplement
+
+I checked integration revision
+`4a1284a36b1bfc4c7333aa6626c5ed35b7cf5341` against
+`9cd553836840b9be154edca4122be4d5b3b9ea17`. With cosine target
+scale `T` and baby scales `T·a_i`, the weighted sum of the
+integer babies divided by `a_i` is exactly the previous
+unrescaled numerator. Dividing it by `T` and subtracting the
+unrounded scalar evaluation gives the coefficient residual.
+Adding the four propagated rescale terms divided by `T`
+reconciles the final residual in the same normalized units.
+Both sides retain the reconstructed integer powers, including
+T3 and T6. The added upper summaries are approximately
+`0.00828836` from coefficient rounding and `0.01016831` from
+coefficient rounding plus rescale. The extended receipt
+replayed, and its earlier fields match the authored receipt.
+
 ```sh
 python3.12 -B -m experiments.stories_b286_cosine_rounding \
   benchmarks/batch-285-scalar-trace-raw.json \

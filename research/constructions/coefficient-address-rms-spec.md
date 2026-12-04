@@ -53,3 +53,12 @@ the exact gate and neither larger unmodified source dimension nor a
 protected return under that price has evidence of a complete advantage.
 Run only Python exact arithmetic on public data.
 [Negacyclic half-domain PBS, FDFB §1](https://eprint.iacr.org/2021/1135.pdf#page=2)
+
+## Correction to the witness generator
+
+The initial run stopped before producing results when `3999/1000`
+exceeded the available energy on a coarse high-address cell. Keep the
+same cell and output gate. For an infeasible feature magnitude, use the
+largest multiple of `1/1000` within the available energy at both ends of
+that cell. Compute it by integer square root. This affects only the
+constructibility of the shared feature witness.

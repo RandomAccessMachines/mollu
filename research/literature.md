@@ -1330,3 +1330,11 @@ deployment benefit open.
 [Chen–Chillotti–Song, §4.3](https://eprint.iacr.org/2018/1043.pdf#page=14) ·
 [Lee et al., lazy BSGS](https://opencryptology.org/2020/1549) ·
 [B288–290 decisions](decisions/batches-288-290.md)
+
+B291 uses a separately priced high auxiliary prime to fit
+the factored cosine inside the same total width model.
+Its directed transparent comparison shows that the selected
+power recurrence alone loses sufficient precision. The
+parameter intervention supplies neither a new switching
+construction nor a security-normalized comparison.
+[Compact-basis result](batches/291-compact-factor.md)

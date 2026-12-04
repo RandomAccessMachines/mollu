@@ -7,7 +7,8 @@
 | B290 · Factor error attribution | The exact replay matches both factor readouts within 4.36e-16. The right leading Q12 scale is about 5,499, and the left upper Q11 scale about 19,300. Their rescale effects dominate their respective branches. | Close the coefficient-only explanation. Require a repriced early-scale witness before testing faster packed factors. [Exact reconstruction](../batches/290-factor-attribution.md) · [Independent review](../reviews/batches-289-290-independent.md) |
 
 The qualified B281 producer remains a component result.
-The next experiment keeps that boundary and screens a smaller
-high-only auxiliary basis at the current total width cap.
-Precision, exposure and performance require their separate
-gates. [Continuation](../continuation.md)
+B291's next high-basis seed passed exact scale checks and
+failed transparent precision. Its reconstructed-power
+counterfactual redirects the power schedule before a new
+bank. [B291 decision](../batches/291-compact-factor.md) ·
+[Continuation](../continuation.md)

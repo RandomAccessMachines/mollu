@@ -14,6 +14,8 @@ from experiments.stories_b301_full_occupancy_bgv import (
 STEM = "batch-302-dense-native"
 SOURCE_REVISION = "69aa207747afd53668de9fb31afd5af1eb318146"
 DRIVER = ROOT / "experiments/quantized/two_stage_b302_dense_native_test.go"
+DRIVER_AT_EXECUTION = "8c2804b27ac28596f2fe56ad5999948c2116efe19cdd84ed984779082fc29c58"
+DRIVER_WITH_B303_INSPECTION = "72dd80cbb3162725b32ed64c63ea4f82608a2e39ff475772adc8561265008c02"
 SPEC = ROOT / "research/batches/302-dense-native-spec.md"
 RAW = BENCH / (STEM + "-raw.json")
 LOG = BENCH / (STEM + ".log")
@@ -75,6 +77,9 @@ def error_rows(rows, refs, field, limit):
 
 def replay(raw, log):
     data, raw_sha = load(raw)
+    # B303 added an optional reply inspector that the B302 test leaves disabled.
+    check(file_digest(DRIVER) in (DRIVER_AT_EXECUTION, DRIVER_WITH_B303_INSPECTION),
+          "unrecognized B302 driver revision")
     check((data["source_revision"], data["status"], data["schema"]) ==
           (SOURCE_REVISION, "complete", "mollu/b302-dense-classifier/v1"), "compiled source or completion changed")
     check(valid_hash(data["binary_sha256"]), "missing binary digest")
@@ -132,7 +137,7 @@ def replay(raw, log):
     both = all(d["qualified"] for arm in result.values() for d in arm["observed_draws"])
     check(data["accepted"] is both, "overall acceptance changed")
     return {"schema": "mollu/b302-dense-native-replay/v1", "source_revision": SOURCE_REVISION,
-            "raw_sha256": raw_sha, "log_sha256": file_digest(log), "driver_sha256": file_digest(DRIVER),
+            "raw_sha256": raw_sha, "log_sha256": file_digest(log), "driver_sha256": DRIVER_AT_EXECUTION,
             "all_draws_qualified": both, "profiles": result}
 
 

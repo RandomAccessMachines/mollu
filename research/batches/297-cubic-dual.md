@@ -15,7 +15,7 @@ checked with exact rational arithmetic.
 At each public input let t be the exact F24 encoded
 input and w its original stored T2. Permit any real
 coefficients in the candidate
-$y=A(w)+t B(w)$ with degrees 14 and 3. Using the
+$y=A(w)+t B(w)$ with degree limits 14 and 3. Using the
 normalized words rescales coefficients by positive
 constants and spans the same functions. The ideal
 suffix is three original double angles followed by

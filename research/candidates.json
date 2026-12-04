@@ -6829,29 +6829,29 @@
     },
     {
       "id": "FHE-199",
-      "title": "Fixed-branch T1 bypass slope obstruction",
-      "origin": "B296 tests a retained T1 channel to disambiguate the B295 collisions before the existing double angles.",
+      "title": "Fixed-branch T1 bypass degree and feasibility obstructions",
+      "origin": "B296 tests a retained T1 channel to disambiguate the B295 collisions before the existing double angles. B297 checks the remaining cubic weights.",
       "prior_art": ["Chebyshev monotone branches", "Finite-precision approximation", "Polynomial sign changes"],
       "novelty": "A restricted four-pair obstruction for the chosen wrapped chart and frozen branch assignment.",
       "hypothesis": "A global or low-degree T1 slope can resolve all fixed-chart constant inputs with the unchanged double-angle and F40 suffix.",
-      "construction": "Find the first stored T2 collision with disjoint target intervals in each carry sector. Preserve the ideal Chebyshev branch and use its known orientation and directed F40 derivative to derive the sign of each slope.",
+      "construction": "Find ordered T2 collisions with distinct targets and use the fixed branch orientation to derive required slope signs. Test all cubic weights and even paths of degree at most 14 by verifying a positive dual over necessary cosine bounds.",
       "specification": "research/batches/296-preangle-bypass-spec.md",
-      "manuscript": "research/batches/296-preangle-bypass.md",
+      "manuscript": "research/batches/297-cubic-dual.md",
       "formal": [],
       "theorems": [],
-      "assumptions": ["ALG-148", "ALG-149"],
-      "expected_correctness": "Four increasing stored powers force signs +, -, +, -. Any real polynomial slope has degree at least three.",
-      "complexity": "Exact search and directed derivative analysis. The degree bound concerns the weight alone and does not assign native multiplication cost.",
+      "assumptions": ["ALG-148", "ALG-149", "ALG-150"],
+      "expected_correctness": "Four increasing stored powers force signs +, -, +, -. The exact positive dual then rejects degree at most three for the slope with the specified degree-fourteen even path.",
+      "complexity": "Exact search, directed derivative analysis and a finite rational certificate. No native cost is assigned.",
       "memory": "No keys issued and no residency claims.",
       "weaknesses": ["Preserves each original monotone branch and ideal real suffix. Branch reassignment, a bypass inserted at a different boundary and other side information are distinct hypotheses."],
-      "counterexamples": ["benchmarks/batch-296-preangle-bypass.json"],
-      "implementation": ["experiments/stories_b296_preangle_bypass.py"],
-      "benchmarks": ["benchmarks/batch-296-preangle-bypass.json"],
-      "review": "research/reviews/batch-296-independent.md",
-      "status": {"global_or_quadratic_weight": "Refuted under fixed branches", "degree_lower_bound": "Independently checked exact result", "cubic_feasibility": "Open", "native_execution": "Unrun", "security": "Open"},
-      "outcome": {"class": "C", "scope": "Excludes low-degree real bypass weights on a declared application chart and fixed branch assignment."},
-      "decision": "Close the global, affine and quadratic weights at this boundary.",
-      "next": "Check the minimum-degree weight against directed branch intervals, held-out inputs and actual scalar encodings."
+      "counterexamples": ["benchmarks/batch-296-preangle-bypass.json", "benchmarks/batch-297-cubic-dual.json"],
+      "implementation": ["experiments/stories_b296_preangle_bypass.py", "experiments/stories_b297_cubic_dual.py"],
+      "benchmarks": ["benchmarks/batch-296-preangle-bypass.json", "benchmarks/batch-297-cubic-dual.json"],
+      "review": "research/reviews/batch-297-independent.md",
+      "status": {"global_or_quadratic_weight": "Refuted under fixed branches", "degree_lower_bound": "Independently checked exact result", "cubic_with_even_degree_14": "Refuted by exact rational certificate", "native_execution": "Unrun", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Excludes real bypass weights through degree three with the declared degree-fourteen even function, application chart and fixed branches."},
+      "decision": "Close the low-degree bypasses within the frozen pre-angle model.",
+      "next": "Test the T1 correction after the branch fold under the unchanged modulus budget."
     }
   ],
   "batches": [
@@ -7150,6 +7150,7 @@
     "293",
     "294",
     "295",
-    "296"
+    "296",
+    "297"
   ]
 }

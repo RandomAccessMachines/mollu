@@ -506,6 +506,7 @@ python3 experiments/replay_b293_auxiliary_lowering.py
 PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b294_fixed_denominator.py --verify
 python3 -m experiments.stories_b295_power_collision --verify
 python3 -m experiments.stories_b296_preangle_bypass --verify
+python3 -m experiments.stories_b297_cubic_dual
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

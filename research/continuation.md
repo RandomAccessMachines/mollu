@@ -1,15 +1,26 @@
-# Resume Mollu after the branch-preserving slope bound
+# Resume Mollu after the exact cubic bypass certificate
 
-**Next experiment.** Screen the minimum-degree branch-preserving
-T1 coefficient at the original power scales. Freeze a separate
-carry and energy roster. Invert the monotone suffix within each
-prescribed branch to obtain directed cosine intervals for the
-same 5e-4 gate. Fit the cubic signed coefficient and common
-even path using those interval constraints. Check the held-out
-chart, actual literal scales and operation costs before issuing
-a new bank. Keep B265 as the measured transport control.
+**Next experiment.** Move the T1 bypass after the three
+double angles, where all inputs use one monotone F40 chart.
+Test signed corrections on the B295 pair and on high absolute
+carries with the original QP and scale endpoints. Freeze a
+ceiling of one additional ciphertext product and require the
+same 5e-4 gate. Price the projection, scale alignment and
+consumed modulus. Start with directed output inequalities.
+If none can meet the chart, close that placement before
+considering a new basis or encrypted bank. Keep B265 as the
+measured transport control.
 [B295 required distinguishing feature](batches/295-power-collision.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B297 rejects the minimum-degree cubic coefficient together
+with any even path of degree at most 14. An exact positive
+combination of twenty necessary inequalities cancels all
+19 variable columns and has a negative right-hand side.
+The constraints grant ideal arithmetic, arbitrary real
+coefficients, the fixed branches and the original F40 gate.
+The ideal failure ends this candidate before encryption.
+[B297 exact certificate and review](batches/297-cubic-dual.md)
 
 B296 examines a bypass entering before the three double
 angles. Four collisions in increasing T2 order force the

@@ -1374,3 +1374,11 @@ with an additional input feature.
 [Incomplete-basis minimax](https://arxiv.org/abs/0803.0439) ·
 [Generalized polynomial composites, §3](https://eprint.iacr.org/2025/429.pdf#page=6) ·
 [B295 power collision](batches/295-power-collision.md)
+
+B296 derives necessary bypass signs from the established
+monotone Chebyshev branches. B297 uses the same finite
+dual certificate principle as B089, here on necessary
+cosine intervals of a composite decoder. The obstruction
+applies to the fixed application chart and degree limits.
+[B296 branch constraints](batches/296-preangle-bypass.md) ·
+[B297 exact contradictory inequalities](batches/297-cubic-dual.md)

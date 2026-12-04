@@ -1,0 +1,5 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b273-cts", "pid": 48734, "ram_mib": 4608, "reservation_id": "dcebebb3-8282-4df2-8a65-3f180a2792d7", "scratch_mib": 128, "started_wall_ns": 1796349135861253000, "vram_mib": 0}
+# mollu/experiments/quantized [mollu/experiments/quantized.test]
+./stories_b273_public_cts_test.go:18:2: "github.com/tuneinsight/lattigo/v6/ring" imported and not used
+./stories_b273_public_cts_test.go:194:49: in call to lintrans.Encode, type "github.com/tuneinsight/lattigo/v6/circuits/ckks/lintrans".Diagonals[*bignum.Complex] of diagonals does not match inferred type "github.com/tuneinsight/lattigo/v6/circuits/common/lintrans".Diagonals[*bignum.Complex] for "github.com/tuneinsight/lattigo/v6/circuits/common/lintrans".Diagonals[T]
+./stories_b273_public_cts_test.go:211:29: diagonals.At undefined (type "github.com/tuneinsight/lattigo/v6/circuits/ckks/lintrans".Diagonals[*bignum.Complex] has no field or method At)

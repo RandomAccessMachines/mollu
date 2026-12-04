@@ -63,6 +63,17 @@ concrete security on actual profiles before the next full run.
 [B311 precision and phase diagnosis](batches/311-ci-square-rescale.md) ·
 [B313 eligible comparison](batches/313-keyless-continued-client.md)
 
+B314's ordinary security screen and exact root tests give an
+N8192 BGV route with the same primes. B315 confirms the standard
+ring construction and rejects the unchanged retained radius on
+all three masked requests. B316 widens one prime, recovers every
+field and integer square on four fresh requests, and uses
+23,563,360 B. Check the proposed lower-input-scale CI control
+at the same 4,096-query width before claiming a larger-ring
+performance result. [B314 exposure](batches/314-security-fairness-scout.md) ·
+[B315 phase wraps](batches/315-bgv-ring-lift.md) ·
+[B316 native correctness](batches/316-bgv-sized-keep.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

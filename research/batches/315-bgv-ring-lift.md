@@ -31,8 +31,8 @@ The masked quotients are nonzero and not divisible by T at every
 wrapped coefficient. Removing the outer ciphertext-modulus wraps
 from the model recovers every exact field product. The native
 degree-eight phase matches that same algebra modulo the available
-basis. The result isolates an insufficient centered radius on these
-inputs and masks, rather than a changed score or tensor formula.
+basis. An insufficient centered radius accounts for the observed
+failures with the original score and tensor formulas intact.
 
 The largest sampled unreduced coefficient has magnitude
 `335886606166375040206607123904`, compared with retained radius

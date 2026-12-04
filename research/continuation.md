@@ -1,13 +1,28 @@
 # Resume Mollu after retaining the live classifier square
 
-**Next experiment.** Repeat the B313 4,096-query whole transaction
-after declaring a common security floor and screening the actual
-emitted keyless profiles. Both native profiles have the same sampled
-output contract and distinct ciphertext moduli and ring structures.
-Enumerate the realized encryption exposure and verify root order if
-changing either ring. Preserve the live server-side square, all ten
-scores, exact integer release and the same half-unit CI gate. Keep
-the original B313 claims tied to its pinned N4096 profiles.
+**Next experiment.** Qualify a CI control at N8192 by retaining
+H47's hidden and contrast scales and moving precision from the
+input into a cheaper first divisor. Screen the retained-square
+headroom and the full exposed modulus before fresh masked tests.
+If this path qualifies, compare against B316 under a declared
+common security model. Preserve the 4,096 independent queries,
+live encrypted square, all ten scores and strict half-unit gate.
+Keep the original B313 timings tied to its pinned N4096 profiles.
+
+B314 screens the actual B313 request, comprising 64 symmetric
+ciphertexts per fresh key and empty key banks. Standard N8192
+admits every original BGV Q and T prime at root order 16384.
+B315 then shows why ring compatibility is insufficient. Its
+unchanged keep prime passes the original scores and contrast but
+wraps the masked square. B316 enlarges only that prime to a
+53-bit value sized from the B315 phases. Four fresh draws, one
+using a disjoint synthetic panel, recover every field and integer
+square with zero wraps. Three tight frames total 23,563,360 B.
+Neither a fresh larger-ring timing nor an estimate for the
+native CI security profile has been executed.
+[Security and geometry](batches/314-security-fairness-scout.md) ·
+[Larger-ring counterexample](batches/315-bgv-ring-lift.md) ·
+[Larger-prime sample](batches/316-bgv-sized-keep.md)
 
 B313 wins all twelve eligible pairs against H47 CI-CKKS. The BGV
 paired-median wall ratio is 0.550305 and all three tight frames

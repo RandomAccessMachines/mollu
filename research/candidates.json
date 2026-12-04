@@ -6956,6 +6956,32 @@
       "outcome": {"class": "D", "scope": "A complete sampled CPU and wire win with a live encrypted quadratic after the fixed classifier, with separate narrow-chain negative results."},
       "decision": "Keep retained BGV as the exact full-square control with its scoped comparative win. Close the original-chain square and same-profile CI release variants.",
       "next": "Screen the actual native transcripts at a declared common security floor and rerun this fixed 4096-query complete workload."
+    },
+    {
+      "id": "FHE-204",
+      "title": "Retained phase radius after a standard BGV ring lift",
+      "origin": "B314 identifies valid exact primes at N8192 while checking the realized B313 multi-ciphertext transcript against ordinary security-screen limits.",
+      "prior_art": ["BGV modulus switching", "Finite-field CRT batching", "Kim–Song conjugate-invariant CKKS", "Bossuat et al. 2024 security guidelines"],
+      "novelty": "A reproducible workload-specific ring-transfer refusal and retained-prime sizing result. The prime-retention operation is established.",
+      "hypothesis": "The exact full-width BGV square can run at standard N8192 with the same 4096 independent input rows and the earlier two-drop chain under an adequately sized retained prefix.",
+      "construction": "Keep the split plaintext and original drop primes. Use the full standard ring with duplicated public batching rows. Examine the original smaller keep prime, then choose one larger compatible prime by the exact independently reconstructed unwrapped product peak of the prior masked phases.",
+      "specification": "research/batches/316-bgv-sized-keep-spec.md",
+      "manuscript": "research/batches/316-bgv-sized-keep.md",
+      "formal": ["Mollu/CanonicalFieldSquare.lean"],
+      "theorems": ["Mollu.CanonicalFieldSquare.square_injective_on_half"],
+      "assumptions": ["ALG-156", "ALG-158"],
+      "expected_correctness": "The unchanged wider-ring profile preserves the original scores and contrast but fails the masked field square with off-coset wraps. B316's larger retained prime passes all four fresh draws on the prescribed public inputs, including a disjoint synthetic panel.",
+      "complexity": "The B315–316 N8192 geometry carries the same 4096 independent queries twice in the actual ambient ring. Both retain the same operation graph and empty key bank. Capped transmission and native wall time at a common security floor are open.",
+      "memory": "The actual request and two replies use 22861920 bytes with the original failed keep prime and 23563360 bytes with the qualified B316 prime. No key or RSS difference has been measured at a common security floor.",
+      "weaknesses": ["The sizing multiplier is an observed-phase rule. A uniform mask/noise bound at N8192, a qualified CI comparator and matched concrete security remain open."],
+      "counterexamples": ["benchmarks/batch-315-bgv-ring-lift-replay.json"],
+      "implementation": ["experiments/stories_b314_security_fairness.py", "experiments/quantized/two_stage_b315_bgv_ring_lift_test.go", "experiments/replay_b315_bgv_ring_lift.py"],
+      "benchmarks": ["benchmarks/batch-314-security-fairness-scout.json", "benchmarks/batch-315-bgv-ring-lift-replay.json", "benchmarks/batch-316-bgv-sized-keep-replay.json"],
+      "review": "research/reviews/batch-315-independent.md",
+      "status": {"smaller_basis": "Refuted on three fresh masked draws at N8192", "wider_basis": "Sampled encrypted correctness on four fresh draws", "security": "Ordinary reference screen only", "latency": "Unmeasured at N8192"},
+      "outcome": {"class": "D", "scope": "A sampled ring-retuning result and an explicit counterexample to inheriting the old phase radius at the larger ring."},
+      "decision": "Keep B316 as the qualified BGV control at N8192. Retain B315 as a reproducible false square under the same original primes.",
+      "next": "Qualify the strongest compatible CKKS comparator before a fresh full-pipeline timing under a clearly stated common security model."
     }
   ],
   "batches": [
@@ -7271,6 +7297,9 @@
     "310",
     "311",
     "312",
-    "313"
+    "313",
+    "314",
+    "315",
+    "316"
   ]
 }

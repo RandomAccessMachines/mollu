@@ -1,0 +1,165 @@
+{
+  "schema": "mollu-cpu-observer/v1",
+  "protocol": "mollu-batch306-classifier-recentered-dense-client/v1",
+  "run_uuid": "31ac7aef-22a7-40a1-aef9-8de370a6f63d",
+  "clock_origin": {
+    "wall_ns": 1796365902275452000,
+    "monotonic_ns": 599755700000208
+  },
+  "sample_interval_ns": 2000000000,
+  "maximum_gap_ns": 5000000000,
+  "launch": {
+    "pid": 83887,
+    "parent_pid": 83877,
+    "before": {
+      "wall_ns": 1796365902546857000,
+      "monotonic_ns": 599755971403958
+    },
+    "after": {
+      "wall_ns": 1796365902548849000,
+      "monotonic_ns": 599755973395645
+    }
+  },
+  "exit": {
+    "at": {
+      "wall_ns": 1796365906930091000,
+      "monotonic_ns": 599760354612854
+    },
+    "code": 0
+  },
+  "completion": {
+    "at": {
+      "wall_ns": 1796365906983312000,
+      "monotonic_ns": 599760407833937
+    },
+    "expected_manifest_sha256": "3881bbc33990a66c5e73404976ce7d79c47108c3478794c5ec650ef6047e0d24",
+    "campaign_sha256": "bdeec51eac2691e7e4a9cee5062ff10a9f43d0b7eb838407645d2b048cfe782c",
+    "stdout_sha256": "adc24e13b25b8eb34cc5b1dbf19e157d30fe221301bb8d5135db54eb6e33afae",
+    "executable_sha256_after": "f7f7e6ae19b3149fb242327f86eb4479777b6347377e6aaf649c5eee32e4f4e1",
+    "observations_sha256": "38fc674f3523d3b5935aacb1fb45069a74a14adb9925c13406de058e1ab496c5"
+  },
+  "observer_error": null,
+  "samples": [
+    {
+      "phase": "before_launch",
+      "index": 0,
+      "start": {
+        "wall_ns": 1796365902495180000,
+        "monotonic_ns": 599755919726687
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 942,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796365902546591000,
+        "monotonic_ns": 599755971137520
+      }
+    },
+    {
+      "phase": "running",
+      "index": 1,
+      "start": {
+        "wall_ns": 1796365902549634000,
+        "monotonic_ns": 599755974181083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 83887,
+        "ppid": 83877,
+        "cpu_percent": 0.0,
+        "program": "quantized.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 943,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796365902599884000,
+        "monotonic_ns": 599756024430770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 2,
+      "start": {
+        "wall_ns": 1796365904610042000,
+        "monotonic_ns": 599758034576895
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 83887,
+        "ppid": 83877,
+        "cpu_percent": 99.5,
+        "program": "quantized.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 943,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796365904662254000,
+        "monotonic_ns": 599758086788770
+      }
+    },
+    {
+      "phase": "running",
+      "index": 3,
+      "start": {
+        "wall_ns": 1796365906672395000,
+        "monotonic_ns": 599760096918083
+      },
+      "parser_success": true,
+      "campaign_process": {
+        "pid": 83887,
+        "ppid": 83877,
+        "cpu_percent": 101.0,
+        "program": "quantized.test"
+      },
+      "competing_processes": [],
+      "processes_seen": 943,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796365906724909000,
+        "monotonic_ns": 599760149432208
+      }
+    },
+    {
+      "phase": "after_exit",
+      "index": 4,
+      "start": {
+        "wall_ns": 1796365906930105000,
+        "monotonic_ns": 599760354627020
+      },
+      "parser_success": true,
+      "campaign_process": null,
+      "competing_processes": [],
+      "processes_seen": 942,
+      "exit_observed": false,
+      "end": {
+        "wall_ns": 1796365906983119000,
+        "monotonic_ns": 599760407641041
+      }
+    }
+  ],
+  "checks": 5,
+  "observed_maximum_gap_ns": 2114855313,
+  "statuses": {
+    "execution_completeness": "complete",
+    "numerical_and_metadata_correctness": "pass",
+    "provenance_validation": "pass",
+    "reservation": "covers_execution",
+    "observed_interference": "none_sampled",
+    "timing_eligibility": "eligible",
+    "latency_target": "not_evaluated",
+    "memory_target": "not_evaluated"
+  },
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "expected_manifest_sha256": "3881bbc33990a66c5e73404976ce7d79c47108c3478794c5ec650ef6047e0d24",
+  "eligibility_failure": null
+}

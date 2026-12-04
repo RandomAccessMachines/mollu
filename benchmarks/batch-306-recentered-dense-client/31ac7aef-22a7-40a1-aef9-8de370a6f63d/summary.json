@@ -1,0 +1,280 @@
+{
+  "completed_pairs": 12,
+  "contrast": {
+    "blocks": [
+      {
+        "cpu_difference_ns": -15857000,
+        "cpu_ratio": 0.7987664818081448,
+        "draw": 0,
+        "order": "AB",
+        "wall_difference_ns": -15751208,
+        "wall_ratio": 0.7997649306159879
+      },
+      {
+        "cpu_difference_ns": -13672000,
+        "cpu_ratio": 0.8223538889322003,
+        "draw": 1,
+        "order": "BA",
+        "wall_difference_ns": -13722500,
+        "wall_ratio": 0.8215619900993268
+      },
+      {
+        "cpu_difference_ns": -15294000,
+        "cpu_ratio": 0.8032268025320365,
+        "draw": 2,
+        "order": "AB",
+        "wall_difference_ns": -15246959,
+        "wall_ratio": 0.8036648949029405
+      },
+      {
+        "cpu_difference_ns": -16752000,
+        "cpu_ratio": 0.7909762427630266,
+        "draw": 3,
+        "order": "BA",
+        "wall_difference_ns": -16762500,
+        "wall_ratio": 0.7908181490603976
+      },
+      {
+        "cpu_difference_ns": -16882000,
+        "cpu_ratio": 0.7870182299880149,
+        "draw": 4,
+        "order": "AB",
+        "wall_difference_ns": -16831499,
+        "wall_ratio": 0.7875208674617795
+      },
+      {
+        "cpu_difference_ns": -14582000,
+        "cpu_ratio": 0.8123512077108186,
+        "draw": 5,
+        "order": "BA",
+        "wall_difference_ns": -14561501,
+        "wall_ratio": 0.8125083371111069
+      },
+      {
+        "cpu_difference_ns": -44326000,
+        "cpu_ratio": 0.5823581510166393,
+        "draw": 6,
+        "order": "AB",
+        "wall_difference_ns": -74153084,
+        "wall_ratio": 0.4544642479051489
+      },
+      {
+        "cpu_difference_ns": -15145000,
+        "cpu_ratio": 0.8060471787516328,
+        "draw": 7,
+        "order": "BA",
+        "wall_difference_ns": -15242083,
+        "wall_ratio": 0.8047143833364288
+      },
+      {
+        "cpu_difference_ns": -15423000,
+        "cpu_ratio": 0.8013037708867445,
+        "draw": 8,
+        "order": "AB",
+        "wall_difference_ns": -15590916,
+        "wall_ratio": 0.799038439316197
+      },
+      {
+        "cpu_difference_ns": -16519000,
+        "cpu_ratio": 0.7932437168318814,
+        "draw": 9,
+        "order": "BA",
+        "wall_difference_ns": -16498167,
+        "wall_ratio": 0.7934174200318262
+      },
+      {
+        "cpu_difference_ns": -15229000,
+        "cpu_ratio": 0.8023234683281413,
+        "draw": 10,
+        "order": "AB",
+        "wall_difference_ns": -15228125,
+        "wall_ratio": 0.8022272190854414
+      },
+      {
+        "cpu_difference_ns": -16582000,
+        "cpu_ratio": 0.7903003477711034,
+        "draw": 11,
+        "order": "BA",
+        "wall_difference_ns": -16558000,
+        "wall_ratio": 0.7904541341584566
+      }
+    ],
+    "cpu_median_difference_ns": -15640000.0,
+    "cpu_ratios": {
+      "max": 0.8223538889322003,
+      "min": 0.5823581510166393,
+      "quartiles": [
+        0.7908072690150457,
+        0.8000351263474447,
+        0.8039318965869355
+      ]
+    },
+    "joint_target": true,
+    "key_blocks_a_faster": 12,
+    "order_wall_median_ratios": {
+      "AB": 0.7994016849660924,
+      "BA": 0.7990659016841275
+    },
+    "speed_target": true,
+    "wall_median_difference_ns": -15671062.0,
+    "wall_median_ratio": 0.7994016849660924,
+    "wall_ratios": {
+      "max": 0.8215619900993268,
+      "min": 0.4544642479051489,
+      "quartiles": [
+        0.7907271453349123,
+        0.7994016849660924,
+        0.8039272670113125
+      ]
+    },
+    "wire_delta_bytes": -598016
+  },
+  "profiles": {
+    "A": {
+      "allocated_bytes_median": 45232504.0,
+      "cpu_ns": {
+        "max": 63392000,
+        "min": 61808000,
+        "quartiles": [
+          62336750.0,
+          62717000.0,
+          63167750.0
+        ]
+      },
+      "evaluation_key_bytes": 0,
+      "gc_cycles": 18,
+      "holdout_maxima": {
+        "hidden_by_group": [
+          0,
+          0,
+          0
+        ],
+        "release_by_group": [
+          0,
+          0,
+          0
+        ]
+      },
+      "profile": "bgv-100-early-packed",
+      "public_preparation": {
+        "allocation_bytes": 7427696,
+        "material_sha256_after": "afc500c87cc8d873b6859d9cc345aab1a50ace27317210438a080a1fa663e65e",
+        "material_sha256_before": "afc500c87cc8d873b6859d9cc345aab1a50ace27317210438a080a1fa663e65e",
+        "prepare_ns": 8856333,
+        "server_workspace_count": 1
+      },
+      "reply_bytes": 1280032,
+      "request_bytes": 6553632,
+      "samples": 12,
+      "stage_median_ns": {
+        "client_setup": 282146.0,
+        "encode": 31971687.0,
+        "first": 12304458.0,
+        "release": 1239479.0,
+        "reply_open": 633770.5,
+        "reply_pack": 302542.0,
+        "request_open": 4780563.0,
+        "request_pack": 2134520.5,
+        "second": 8638333.0
+      },
+      "wall_ns": {
+        "max": 63371125,
+        "min": 61769958,
+        "quartiles": [
+          62285167.25,
+          62634312.5,
+          63122707.75
+        ]
+      }
+    },
+    "B": {
+      "allocated_bytes_median": 58986656.0,
+      "cpu_ns": {
+        "max": 106134000,
+        "min": 76962000,
+        "quartiles": [
+          77687000.0,
+          78442500.0,
+          79422750.0
+        ]
+      },
+      "evaluation_key_bytes": 0,
+      "gc_cycles": 22,
+      "holdout_maxima": {
+        "hidden_by_group": [
+          0.0003214635862320847,
+          0.0002715340372425601,
+          0.00036389626210997505
+        ],
+        "release_by_group": [
+          0.06357383660997584,
+          0.051315837430138345,
+          0.10535946709705968
+        ]
+      },
+      "profile": "ci-n4096-two-drops",
+      "public_preparation": {
+        "allocation_bytes": 4269096,
+        "material_sha256_after": "e5e204e3901edc31b9c6724771343721e986f5d1084ced062c287d2d619007b1",
+        "material_sha256_before": "e5e204e3901edc31b9c6724771343721e986f5d1084ced062c287d2d619007b1",
+        "prepare_ns": 2920042,
+        "server_workspace_count": 1
+      },
+      "reply_bytes": 1484832,
+      "request_bytes": 6946848,
+      "samples": 12,
+      "stage_median_ns": {
+        "client_setup": 360729.5,
+        "encode": 42470437.5,
+        "first": 16414375.0,
+        "release": 1680916.5,
+        "reply_open": 696833.0,
+        "reply_pack": 371833.0,
+        "request_open": 4990937.5,
+        "request_pack": 2322708.0,
+        "second": 9147729.0
+      },
+      "wall_ns": {
+        "max": 135927084,
+        "min": 76903458,
+        "quartiles": [
+          77638771.25,
+          78356895.5,
+          79376708.25
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "campaign_pid": 83887,
+    "campaign_sha256": "bdeec51eac2691e7e4a9cee5062ff10a9f43d0b7eb838407645d2b048cfe782c",
+    "configuration_sha256": "c1c0f0c817e5461520a116b4d2cfdf91180143dfa2d3ac141354fabefeb5c251",
+    "eligibility": {
+      "execution_completeness": "complete",
+      "numerical_and_metadata_correctness": "pass",
+      "observed_interference": "none_sampled",
+      "provenance_validation": "pass",
+      "reservation": "covers_execution",
+      "timing_eligibility": "eligible"
+    },
+    "eligibility_failure": null,
+    "executable_sha256": "f7f7e6ae19b3149fb242327f86eb4479777b6347377e6aaf649c5eee32e4f4e1",
+    "expected_manifest_sha256": "3881bbc33990a66c5e73404976ce7d79c47108c3478794c5ec650ef6047e0d24",
+    "host": {
+      "boot_identity": "1795766150:114746",
+      "clock": "mach_absolute_time()",
+      "machine": "arm64",
+      "name": "leektui-MacBookPro.local",
+      "system": "Darwin"
+    },
+    "launch_to_exit_ns": 4383208896,
+    "maximum_gap_ns": 2114855313,
+    "observer_checks": 5,
+    "protocol": "mollu-batch306-classifier-recentered-dense-client/v1",
+    "run_uuid": "31ac7aef-22a7-40a1-aef9-8de370a6f63d",
+    "samples_bound_to_execution": 24,
+    "source_dirty": false,
+    "source_revision": "0af935d8fc096bf052d84b448da8e5ade8ad6641",
+    "source_tree_sha256": "df4599c1526caebf2e62c99188732769e8ac58c62da76077aaa895ef85d158bf"
+  }
+}

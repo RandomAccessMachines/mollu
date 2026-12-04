@@ -35,7 +35,9 @@
     "hoisted_serial_paired_giants": 50725912576
   },
   "pinned_keys_source_sha256": "5b18fac1d2f5cace10ffcea77d982b53bfef5b34ae9f907deb1a9013f14c8011",
+  "primary_additional_slab_hits_needed": 4009,
   "primary_material_gain_gate": false,
+  "primary_max_upload_bytes_at_five_percent_gain": 6941611917312,
   "prune_source_revision": "92f74869e20f9c9b07b7cb6cd7938004769234ed",
   "public_plan_sha256": "7096a6b9d1c3568e8e16ed63994291010ae67afd93535eeebd63f702b317a335",
   "public_trace_results": {
@@ -168,9 +170,36 @@
   },
   "schema": "mollu/batch-338/prune-key-slabs/v1",
   "slab_key_payload_bytes": 4194304,
+  "small_unit_paging_reference": {
+    "capacity_slabs": 3,
+    "exact_minimum_misses": 11,
+    "operations": [
+      "A",
+      "B",
+      "C",
+      "B",
+      "A",
+      "A",
+      "B"
+    ],
+    "pages_per_key": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        2,
+        3,
+        4
+      ],
+      "C": [
+        5
+      ]
+    }
+  },
   "source_sha256": {
     "benchmarks/batch-337-prune-key-next-use.json": "61b8e31b3b07846705df570ad02e128b8f4adf03e343091ac0bdcf3b9b851782",
-    "experiments/replay_b338_prune_key_slabs.py": "e9efba977e33dd758b65b67e822eed0e367b65cd7f2b44735b7c3b21a1f8aec3",
+    "experiments/replay_b338_prune_key_slabs.py": "d3d0cba8bf04dcd1e88b4e3ee19cbba7ffc078d44c6c6248a721afcc03a42096",
     "research/batches/338-prune-key-slabs-spec.md": "31261444a394b5c8b736bfb6edd66a45bd2d81999bb990953b4b5dc2eef32851"
   },
   "working_basis": [

@@ -254,7 +254,11 @@ def replay(basis):
             "source_sha256": {str(p.relative_to(ROOT)): file_sha256(p) for p in (SPEC, Path(__file__), b337.ARCHIVE)},
             "key_payload_cap": BUDGET, "slab_key_payload_bytes": SLAB, "capacity_slabs": BUDGET//SLAB,
             "modeled_original_source_caps_coefficients_once_per_galois": source_cache_bound,
-            "primary_material_gain_gate": passes, "public_trace_results": rows, "exact_small_accumulator": toy_accumulator()}
+            "primary_material_gain_gate": passes, "primary_max_upload_bytes_at_five_percent_gain": required_upload,
+            "primary_additional_slab_hits_needed": max(
+                0, (chief["slab_stream_active_next_use"]["upload_bytes"] - required_upload + SLAB - 1)//SLAB),
+            "public_trace_results": rows, "exact_small_accumulator": toy_accumulator(),
+            "small_unit_paging_reference": toy_cache_optimum()}
 
 
 def main():

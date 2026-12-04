@@ -38,7 +38,7 @@ FHE literature is packed with clever ideas that look great on a whiteboard until
 
 1. **Specify & Prove (`Mollu/`)** — Freeze theorem targets before writing proofs; check algebraic identities, error envelopes, Pareto planners, and finite security games in Lean 4 + Mathlib.
 2. **Attack & Falsify (`research/`)** — Independently stress-test assumptions, hunt for distinguishing attacks and algebraic obstructions, and archive rejected ideas with reproducible counterexamples.
-3. **Measure on Real Ciphertexts (`experiments/`)** — Pair exact finite Python models with real encrypted Go CKKS benchmarks on CPU (`N = 32768`), keeping correctness, security games, complexity models, numerical precision, and wall-clock latency strictly separate.
+3. **Measure on Real Ciphertexts (`experiments/`)** — Pair exact finite Python models with encrypted Go CKKS and BGV benchmarks on CPU, keeping correctness, security games, complexity models, numerical precision, and wall-clock latency strictly separate.
 
 ### Lab Snapshot
 
@@ -56,6 +56,15 @@ FHE literature is packed with clever ideas that look great on a whiteboard until
 Every batch links its frozen claims, proofs, measurements, and independent reviews.
 
 ### Current CPU results
+
+On the fixed 4,096-query trained classifier with a live encrypted
+score-contrast square, retained BGV uses **44.97% less paired
+median wall time** and **34.47% fewer tight-frame bytes** than
+qualified H47 CI-CKKS. Both plans pass every accuracy gate across
+12 eligible pairs with fresh keys. The profiles have different ring
+structures and modulus products. Matched security and further
+encrypted continuation remain open.
+[Complete classifier-square comparison](research/batches/313-keyless-continued-client.md)
 
 On the prepared 32-query two-token attention projection,
 affine bin-local BGV takes **61.288 ms** median online CPU

@@ -24,14 +24,13 @@ const (
 )
 
 type b313Prepared struct {
-	dense         b304Prepared
-	square        *columnFrame
-	squareDecoder b242CodecLayout
-	name          string
-	fieldOffset   []uint64
-	fieldRoots    []int64
-	ciOffsets     [2]*big.Int
-	squareCenter  int64
+	dense        b304Prepared
+	square       *columnFrame
+	name         string
+	fieldOffset  []uint64
+	fieldRoots   []int64
+	ciOffsets    [2]*big.Int
+	squareCenter int64
 }
 
 func b313Prepare(t *testing.T, model twoStageModel, exact bool) b313Prepared {
@@ -40,7 +39,8 @@ func b313Prepare(t *testing.T, model twoStageModel, exact bool) b313Prepared {
 		base, square := b309Prepare(t, model)
 		wide := base.profile
 		wide.q = base.input.base.p.Q()[:2]
-		w := b313Prepared{dense: base, square: square, squareDecoder: b304Codec(t, wide),
+		base.output = b304Codec(t, wide)
+		w := b313Prepared{dense: base, square: square,
 			name: "bgv-retained-live-square", fieldRoots: b307Roots(t)}
 		offset := scaledColumnInteger(base.centers[0]-base.centers[1], base.second.finalScale).Int64()
 		if offset != 32319 {
@@ -52,20 +52,18 @@ func b313Prepare(t *testing.T, model twoStageModel, exact bool) b313Prepared {
 		return w
 	}
 	w := b312Prepare(t, model)
-	release := w.server.profile
-	release.q = w.input.base.p.Q()[:2]
-	return b313Prepared{dense: b304Prepared{profile: w.server.profile, input: w.input, output: b304Codec(t, release),
+	return b313Prepared{dense: b304Prepared{profile: w.server.profile, input: w.input, output: w.output,
 		first: w.server.first, second: w.server.second, centers: w.server.centers,
 		frames: &columnTransport{request: w.request, reply: w.scores}, frameBinding: w.bindingHash},
-		square: w.square, squareDecoder: w.output, name: "ci-h47-retained-live-square",
+		square: w.square, name: "ci-h47-retained-live-square",
 		ciOffsets: [2]*big.Int{w.contrastOffset, w.squareOffset}, squareCenter: b312Center}
 }
 
 func (w *b313Prepared) digest(t *testing.T) string {
 	t.Helper()
 	data, err := json.Marshal(map[string]any{"classifier": w.dense.digest(t), "square_header": w.square.header,
-		"square_decoder": w.squareDecoder.base.p.ParametersLiteral(), "field_offset": w.fieldOffset,
-		"roots": w.fieldRoots, "ci_offsets": w.ciOffsets, "square_center": w.squareCenter})
+		"field_offset": w.fieldOffset,
+		"roots":        w.fieldRoots, "ci_offsets": w.ciOffsets, "square_center": w.squareCenter})
 	checkSignedCKKSError(t, err)
 	return fmt.Sprintf("%x", sha256.Sum256(data))
 }
@@ -106,35 +104,29 @@ type b313Trial struct {
 	SquareReply      string     `json:"square_reply_sha256"`
 }
 
-func (w *b313Prepared) releaseSquare(words []complex128) ([]int64, []complex128) {
+func (w *b313Prepared) releaseSquare(words []complex128) []int64 {
 	values := make([]int64, len(words))
-	center := complex(float64(w.squareCenter), 0)
-	var outputs []complex128
 	if w.dense.profile.exact {
-		outputs = make([]complex128, len(words))
 		for i, z := range words {
 			x := real(z)
 			if !finiteB277(x) || imag(z) != 0 || x != math.Trunc(x) || math.Abs(x) > columnT/2 {
-				outputs[i] = complex(math.NaN(), 0)
+				values[i] = math.MinInt64
 				continue
 			}
 			residue := fieldJetResidue(int64(x), columnT)
 			root := w.fieldRoots[residue]
 			if root < 0 {
-				values[i], outputs[i] = -1, -1
+				values[i] = -1
 			} else {
 				values[i] = root * root
-				outputs[i] = complex(float64(values[i]), 0)
 			}
 		}
 	} else {
-		outputs = words
-		for i, z := range outputs {
-			outputs[i] = z + center
-			values[i] = int64(math.Round(real(outputs[i])))
+		for i, z := range words {
+			values[i] = int64(math.Round(real(z) + float64(w.squareCenter)))
 		}
 	}
-	return values, outputs
+	return values
 }
 
 func (w *b313Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen map[[32]byte]bool) b313Trial {
@@ -148,10 +140,8 @@ func (w *b313Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen 
 	enc, dec := rlwe.NewEncryptor(p, sk), rlwe.NewDecryptor(p, sk)
 	input, _ := w.dense.input.bind()
 	release, _ := w.dense.output.bind()
-	wide, _ := w.squareDecoder.bind()
 	client := columnPlan{profile: w.dense.profile, codec: input, centers: w.dense.centers, encryptor: enc, decryptor: dec}
 	old := columnPlan{profile: w.dense.profile, codec: release, centers: w.dense.centers, decryptor: dec}
-	terminal := columnPlan{profile: w.dense.profile, codec: wide, decryptor: dec}
 	created := time.Now()
 	columns := client.encryptCases(t, inputs.cases)
 	encrypted := time.Now()
@@ -181,8 +171,8 @@ func (w *b313Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen 
 	replyOpened := time.Now()
 	decoded := old.decodeColumns(t, reopened, b302Width, w.dense.frames.reply.level, 4, w.dense.second.finalScale)
 	oldRelease := b239Released(&old, decoded, b302Width)
-	sqValues := terminal.decodeColumns(t, reopenedSquare, b302Width, w.square.level, 8, w.square.meta.Scale)[0]
-	squareRelease, squareNumerics := w.releaseSquare(sqValues)
+	sqValues := old.decodeColumns(t, reopenedSquare, b302Width, w.square.level, 8, w.square.meta.Scale)[0]
+	squareRelease := w.releaseSquare(sqValues)
 	end := time.Now()
 	cpu = coefficientDigitsProcessNS(t) - cpu
 	runtime.ReadMemStats(&after)
@@ -191,7 +181,7 @@ func (w *b313Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen 
 	requireSameColumnCiphertexts(t, scores, reopened)
 	requireSameColumnCiphertexts(t, []*rlwe.Ciphertext{square}, reopenedSquare)
 	h := client.decodeColumns(t, hidden, b302Width, p.MaxLevel()-1, 2, w.dense.first.finalScale)
-	d := terminal.decodeColumns(t, []*rlwe.Ciphertext{contrast}, b302Width, w.square.level, 4, w.dense.second.finalScale)[0]
+	d := old.decodeColumns(t, []*rlwe.Ciphertext{contrast}, b302Width, w.square.level, 4, w.dense.second.finalScale)[0]
 	hash := sha256.New()
 	_, err = sk.WriteTo(hash)
 	checkSignedCKKSError(t, err)
@@ -236,7 +226,14 @@ func (w *b313Prepared) trial(t *testing.T, inputs b304Inputs, ordinal int, seen 
 			delta := b310Margin(point)
 			want := delta * delta
 			result.Contrast[group].observe(i, 0, d[i], delta, gate)
-			result.Square[group].observe(i, 0, squareNumerics[i], want, squareGate)
+			observed := sqValues[i] + complex(float64(w.squareCenter), 0)
+			if old.profile.exact {
+				observed = complex(float64(squareRelease[i]), 0)
+				if squareRelease[i] == math.MinInt64 {
+					observed = complex(math.NaN(), 0)
+				}
+			}
+			result.Square[group].observe(i, 0, observed, want, squareGate)
 			if squareRelease[i] != want {
 				result.WrongSquares++
 			}
@@ -265,7 +262,8 @@ func (w *b313Prepared) row() map[string]any {
 	p := w.dense.input.base.p
 	return map[string]any{"profile": w.name, "ring": p.RingType().String(), "q": p.Q(), "p": p.P(),
 		"secret": p.Xs(), "error": p.Xe(), "scales_hex": append(w.dense.scales(), b312ScaleWord(w.square.meta.Scale)),
-		"release_decoder_q": w.dense.output.base.p.Q(), "square_decoder_q": w.squareDecoder.base.p.Q(),
+		"release_decoder_q": w.dense.output.base.p.Q(), "square_decoder_q": w.dense.output.base.p.Q(),
+		"score_frame_q": w.dense.frames.reply.moduli, "square_frame_q": w.square.moduli,
 		"evaluation_key_bytes": 0, "centers": w.dense.centers, "square_center": w.squareCenter}
 }
 

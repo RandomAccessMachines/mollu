@@ -16,13 +16,16 @@ import (
 const (
 	b315N       = 8192
 	b315SpecSHA = "cf3cadfdaa1ca8f9da26e678f9f2b624b09102b789e6eca20580b127c0d587fe"
+	b316SpecSHA = "66c4b45c16bdc07d9f2124880f8d5202661f387ef55510586434edc563e910a9"
+	b316Keep    = uint64(4773235761119233)
+	b316Domain  = "mollu/b316/fresh/v1"
 )
 
-func b315Prepare(t *testing.T, model twoStageModel) b313Prepared {
+func b315Prepare(t *testing.T, model twoStageModel, keep uint64, sizes [3]int) b313Prepared {
 	t.Helper()
 	profile := b242Profiles(t)[1]
 	profile.sparse = false
-	profile.q = []uint64{1125899906826241, b309Keep, 33538049, 33292289}
+	profile.q = []uint64{1125899906826241, keep, 33538049, 33292289}
 	input := b242PrepareCodec(t, profile, 13)
 	p := input.base.p
 	if p.N() != b315N || p.NthRoot() != 2*b315N || input.exact.RingT().N() != b315N ||
@@ -52,7 +55,7 @@ func b315Prepare(t *testing.T, model twoStageModel) b313Prepared {
 		reply:   newColumnFrame(t, p, scoreMeta, 10, 4, 0, columnWireTight, binding),
 	}
 	square := newColumnFrame(t, p, squareMeta, 1, 8, 1, columnWireTight, binding)
-	if w.frames.request.length != 19398688 || w.frames.reply.length != 2560032 || square.length != 903200 {
+	if [3]int{w.frames.request.length, w.frames.reply.length, square.length} != sizes {
 		t.Fatal("B315 actual frame dimensions differ from full-ring two-row packet model")
 	}
 	offset := scaledColumnInteger(w.centers[0]-w.centers[1], scoreMeta.Scale).Int64()
@@ -140,22 +143,30 @@ func b315Draw(t *testing.T, w *b313Prepared, points []twoStageCase, zero bool, s
 		"qualified": hiddenGate.pass() && scoresGate.pass() && contrastGate.pass() && fieldGate.pass() && squareGate.pass()}
 }
 
-func TestBatch315BGVRingLift(t *testing.T) {
-	path := os.Getenv("MOLLU_B315_OUT")
+type b315Protocol struct {
+	envPrefix, schema, specFile, specSHA string
+	keep                                 uint64
+	sizes                                [3]int
+	wider                                bool
+}
+
+func b315Experiment(t *testing.T, protocol b315Protocol) {
+	t.Helper()
+	path := os.Getenv(protocol.envPrefix + "_OUT")
 	if path == "" {
 		t.Skip("requires a B315 ring-lift correctness receipt path")
 	}
-	version := os.Getenv("MOLLU_B315_SOURCE")
+	version := os.Getenv(protocol.envPrefix + "_SOURCE")
 	if len(version) != 40 || runtime.GOMAXPROCS(0) != 1 || os.Getenv("GOGC") != "100" || os.Getenv("GOMEMLIMIT") != "3000MiB" ||
-		complexPanelFileHash(t, "../../research/batches/315-bgv-ring-lift-spec.md") != b315SpecSHA {
+		complexPanelFileHash(t, "../../research/batches/"+protocol.specFile) != protocol.specSHA {
 		t.Fatal("B315 source, runtime or frozen specification mismatch")
 	}
 	file, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
 	checkSignedCKKSError(t, err)
 	bin, err := os.Executable()
 	checkSignedCKKSError(t, err)
-	record := map[string]any{"schema": "mollu/b315-bgv-ring-lift/v1", "status": "incomplete", "source_revision": version,
-		"spec_sha256": b315SpecSHA, "binary_sha256": complexPanelFileHash(t, bin), "go": runtime.Version(),
+	record := map[string]any{"schema": protocol.schema, "status": "incomplete", "source_revision": version,
+		"spec_sha256": protocol.specSHA, "binary_sha256": complexPanelFileHash(t, bin), "go": runtime.Version(),
 		"platform": runtime.GOOS + "/" + runtime.GOARCH, "gomaxprocs": 1, "gogc": 100, "gomemlimit": "3000MiB"}
 	t.Cleanup(func() {
 		out := json.NewEncoder(file)
@@ -166,7 +177,7 @@ func TestBatch315BGVRingLift(t *testing.T) {
 	model, modelHash := loadTwoStageModel(t)
 	mixed, fixture := b302Inputs(t, model, b304Held)
 	warm, warmDigest := b303Calibration(t, model)
-	prepared := b315Prepare(t, model)
+	prepared := b315Prepare(t, model, protocol.keep, protocol.sizes)
 	p := prepared.dense.input.base.p
 	rt := prepared.dense.input.exact.RingT().SubRings[0]
 	record["model_sha256"], record["fixture_sha256"], record["mixed_sha256"], record["synthetic_sha256"] = fmt.Sprintf("%x", modelHash), fixture, b304Held, warmDigest
@@ -177,17 +188,37 @@ func TestBatch315BGVRingLift(t *testing.T) {
 	var draws []map[string]any
 	seen := make(map[[32]byte]bool)
 	all := true
-	for _, trial := range []struct {
+	type b315Cases struct {
 		name  string
 		rows  []twoStageCase
 		plain bool
-	}{{"transparent_mixed", mixed, true}, {"synthetic", warm, false}, {"mixed_0", mixed, false}, {"mixed_1", mixed, false}} {
+	}
+	roster := []b315Cases{{"synthetic", warm, false}, {"mixed_0", mixed, false}, {"mixed_1", mixed, false}}
+	if protocol.wider {
+		fresh := b305Synthetic(model, b316Domain)
+		record["fresh_sha256"], record["fresh_domain"] = b305FeatureHash(t, fresh), b316Domain
+		roster = append(roster, b315Cases{"fresh", fresh, false})
+	} else {
+		roster = append([]b315Cases{{"transparent_mixed", mixed, true}}, roster...)
+	}
+	for _, trial := range roster {
 		row := b315Draw(t, &prepared, trial.rows, trial.plain, seen)
 		row["fixture"] = trial.name
 		draws = append(draws, row)
 		record["draws"] = draws
 		all = all && row["qualified"].(bool)
-		t.Logf("B315 %s native qualification %t", trial.name, row["qualified"])
+		t.Logf("%s %s native qualification %t", protocol.envPrefix, trial.name, row["qualified"])
 	}
 	record["status"], record["qualified"] = "complete", all
+}
+
+func TestBatch315BGVRingLift(t *testing.T) {
+	b315Experiment(t, b315Protocol{envPrefix: "MOLLU_B315", schema: "mollu/b315-bgv-ring-lift/v1",
+		specFile: "315-bgv-ring-lift-spec.md", specSHA: b315SpecSHA, keep: b309Keep, sizes: [3]int{19398688, 2560032, 903200}})
+}
+
+func TestBatch316BGVSizedKeep(t *testing.T) {
+	b315Experiment(t, b315Protocol{envPrefix: "MOLLU_B316", schema: "mollu/b316-bgv-sized-keep/v1",
+		specFile: "316-bgv-sized-keep-spec.md", specSHA: b316SpecSHA, keep: b316Keep, wider: true,
+		sizes: [3]int{20054048, 2560032, 949280}})
 }

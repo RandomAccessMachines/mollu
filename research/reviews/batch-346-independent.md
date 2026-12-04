@@ -21,3 +21,26 @@ GOMAXPROCS=1 GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off \
 python3.12 -B -m unittest experiments.test_b346_cpu_switch_chain experiments.test_execution_provenance
 python3.12 -B -S -m experiments.replay_b346_cpu_switch_chain
 ```
+
+## Bound campaign result
+
+The first started campaign completed under run `d045d8a6-c513-43ee-b9e9-5fb8bea13d9e` and reservation `6647dcd1-ffa8-4d42-936c-d0ca387a4060`. The protected arm missed both parts of the frozen latency gate. The median paired protected/native ratio was **1.0074839394** with a median difference of **+520,896 ns**. One of eight pairs favored protected, and all four key-block median ratios exceeded one. The native and protected absolute medians were 69,611,021 and 70,073,062.5 ns, respectively. These are eight within-key pairs from four fresh key blocks.
+
+| Key block | First arm | Pair 1 native / protected (ns) | Pair 2 native / protected (ns) | Block median ratio | Block median difference (ns) |
+|---|---|---:|---:|---:|---:|
+| 0 | Native | 69,900,000 / 70,038,083 | 69,482,875 / 71,694,541 | 1.016902906 | +1,174,874.5 |
+| 1 | Protected | 66,307,917 / 69,898,292 | 66,979,875 / 69,954,958 | 1.049282285 | +3,282,729 |
+| 2 | Native | 69,741,750 / 70,139,041 | 69,562,458 / 70,181,417 | 1.007297245 | +508,125 |
+| 3 | Protected | 70,267,625 / 70,063,708 | 69,659,584 / 70,082,417 | 1.001583993 | +109,458 |
+
+Median paired ratios were 1.007297245 for native-first and 1.025243778 for protected-first. The descriptive range was 0.997097995 to 1.054147003. Across all 144 qualified checkpoints the maximum finite complex error was 2.439227892e-9. All 16 timed chains matched their corresponding qualified final ciphertext digest and retained the paired input digest.
+
+The independently recomputed campaign and expected manifest hashes are `4e37720b30460bc9ac25a0b50fa81cce0941caa41117654a25ad9ef6c7d2798c` and `6e68f5affcc6d042eeadc14fabe1fc6eef920fad840dd84c33d504cd8b533ba8`. I verified the still-present executable against `c3b0631237f34fad2e1e8e7af436780b52ab200b87397e3b20dafec59185bb7a` and matched the runner's PID and parent PID to launch. The observer covered a 6.380724041-second campaign inside the 90-second reservation, with six checks including four live process witnesses and a maximum 2.116541791-second observation gap. Each process check parsed and reported zero competing heavy processes. The exit was normal and the byte hashes of the report, process log and observations verified. The scheduler and sampled observer establish eligibility under this protocol.
+
+The online allocation deltas were identical across samples within each arm. Native recorded 18,615 allocations totaling 1,063,104 B per chain. Protected recorded 18,243 totaling 973,280 B. Both recorded zero online collections. Those counters compare snapshots surrounding the online reset and chain, with issuance, preparation, logical planning, hashing and qualification outside the timer. The protected arm held an additional 8,284,200 B across named arena, scratch, descriptor and request-slice backing, plus separate plan-selection metadata. Both arms retained the same expanded source bank. The 158,760,960 B (151.40625 MiB) process high-water mark includes both arms and preparation and qualification activity. The raw receipt cannot resolve a per-arm peak. The result closes this copied-slab CPU comparison against raw-key execution; the device dispatch crossover remains a separate model.
+
+The retained four-file run bundle can be audited without re-executing the encrypted experiment. Set `B346_BUNDLE` to the directory named by the run UUID.
+
+```sh
+python3.12 -B -S -m experiments.replay_b346_cpu_switch_chain "$B346_BUNDLE"
+```

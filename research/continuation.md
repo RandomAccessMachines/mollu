@@ -1,18 +1,29 @@
-# Resume Mollu after the native cosine precision failure
+# Resume Mollu after the cosine rescale diagnosis
 
-**Next experiment.** Replay the stock cosine baby-step
-multiplier rounding in the B285 F24 trace. Each scalar is
-rounded after multiplication by the ratio of accumulator
-scale to encrypted power scale. Check whether those realized
-weights explain the observed Q8 error against the actual
-decoded inputs. A convincing replay earns a bounded search
-for jointly rounded coefficients at those fixed scales.
-Otherwise trace the first relevant unobserved power or
-giant rescale. Keep the complete chart and final gate.
-Use B265 as the transport control once a common encrypted
-normalized output is available.
-[B285 traced failure](batches/285-scalar-trace.md) ·
+**Next experiment.** Screen a bounded reallocation of the
+twelve scalar prime widths at F24 for the upper giant's
+post-rescale scale. Keep the QP limit, public transform gain,
+Q1 output scale, chart, and ideal function fixed. The critical
+scales obey `S16·S_upper = T·q9`, where T is the cosine
+output scale. Track both scale factors and the integer baby
+multiplier resolution. Test promising orders through the exact
+transparent subring before issuing a native or CtS bank.
+Reconsider the evaluation schedule if a small width search
+cannot preserve power and coefficient precision at the same
+time. Use B265 as the transport control once a common
+encrypted normalized output is available.
+[B286 exact replay](batches/286-cosine-rounding.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B286 reproduces the seven archived zero-mask checkpoints
+through the cosine with directed decoded-slot discrepancies
+under `5.06e-16`. Coefficient rounding alone misses the
+attribution gate. The upper Q10 drop lowers the scale to
+about 434, and the four modeled rescale errors together
+exceed 0.0054 at an observed point. Delaying that Q10 drop
+past the realized T16 multiply would require the missing
+Q10 limb. This rules out a direct reorder on the existing
+power representation. [Independent review](reviews/batch-286-independent.md)
 
 The B284 selected chain passes the strict guards at F24
 by reducing the transform prime while holding the ideal
@@ -23,7 +34,7 @@ The selected inverse fails the frozen gate. Moving the
 CtS prime further cannot admit F25 if the same guard
 inequalities, output cap and public product are retained.
 [Exact moving-endpoint bound](batches/284-prime-scout.md) ·
-[B284–285 decisions](decisions/batches-284-285.md)
+[B284–286 decisions](decisions/batches-284-285.md)
 
 B279's small energy prime fails both model charts under the
 ideal fold. B281's wider prime and paid multiplier pass both

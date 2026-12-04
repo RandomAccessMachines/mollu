@@ -494,6 +494,7 @@ python3 -m experiments.replay_b282_fresh_scalar | diff - benchmarks/batch-282-fr
 python3 experiments/stories_b283_scale_budget.py --verify
 python3 experiments/stories_b284_prime_scout.py --verify
 python3 -m experiments.replay_b285_scalar_trace
+python3 -m experiments.stories_b286_cosine_rounding --verify > .check/b286-cosine-rounding.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

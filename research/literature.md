@@ -1297,17 +1297,19 @@ complete functional refresh remain separate questions.
 [Native scalar rejection](batches/282-fresh-scalar.md) ·
 [Strict scale certificate](batches/283-scale-budget.md)
 
-## Batches 284–285 · Feasible guard, inadequate scalar accuracy
+## Batches 284–286 · Feasible guard, inadequate scalar accuracy
 
 B284 varies the stock CtS endpoint to keep the ideal public
 encoding resolution at greater F. Its exact width bound is
 specific to the realized Paterson–Stockmeyer guards and the
 declared final scale budget. B285 distinguishes actual DFT
 encoding and native Chebyshev powers from the accuracy of the
-cosine evaluation. Joint choice of coefficients with a fixed
+cosine evaluation. B286 reproduces the zero-mask degree-64
+subring through the native cosine and attributes the separate
+fixed-point coefficient and giant-lowering errors. Joint choice of coefficients with a fixed
 finite-precision format already has classical lattice-based
 approaches. A new result would require evidence about the
 specific evaluator-induced grids and paid encrypted operations.
 [Pinned scalar multiplication and rounding](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/scaling.go#L10-L43) ·
 [Finite-precision polynomial approximation](https://arxiv.org/abs/cs/0307009) ·
-[B284–285 decisions](decisions/batches-284-285.md)
+[B284–286 decisions](decisions/batches-284-285.md)

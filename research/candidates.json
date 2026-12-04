@@ -6591,7 +6591,33 @@
       "status": {"public_cts": "Sampled native encoding pass", "native_precision": "Transparent rejection", "runtime": "Unmeasured", "security": "Open"},
       "outcome": {"class": "C", "scope": "Accuracy counterexample separating the selected public transform and sampled powers from the native fused scalar."},
       "decision": "Do not issue the full refresh bank for the selected scalar profile.",
-      "next": "Replay baby-step coefficient rounding in the realized schedule before redesigning the scalar or testing another basis."
+      "next": "B286 closes the coefficient-only explanation and identifies the upper Q10 rescale as a separate redesign target."
+    },
+    {
+      "id": "FHE-190",
+      "title": "Exact transparent reconstruction of coefficient and giant-step rounding",
+      "origin": "B286 investigates the native Q8 discrepancy observed after accurate powers in B285.",
+      "prior_art": ["Lattigo stock Paterson–Stockmeyer evaluation and centered rescaling", "Finite-precision polynomial coefficient selection", "ELASM scale and error management"],
+      "novelty": "Workload-specific attribution through a small integer subring replay tied to archived complex measurements. Prior art supplies the arithmetic primitives.",
+      "hypothesis": "Scalar coefficient rounding alone accounts for the B285 cosine error to the frozen diagnostic thresholds.",
+      "construction": "Enclose the actual baby multiplier integer decisions and simulate the sparse degree-64 zero-mask ring arithmetic. Propagate each realized signed rescale remainder to Q8 using the stock giant multipliers.",
+      "specification": "research/batches/286-cosine-rounding-spec.md",
+      "manuscript": "research/batches/286-cosine-rounding.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-139", "ALG-140"],
+      "expected_correctness": "The coefficient-only comparator misses its threshold and the exact transparent model reproduces every archived cosine checkpoint. Its upper-giant Q10 rescale supplies the largest modeled lowering contribution.",
+      "complexity": "One exact twenty-point retrospective replay with the 64-coordinate subring. No native rerun or key issuance.",
+      "memory": "No new measurements. The result leaves the complete encrypted pipeline's allocated storage open.",
+      "weaknesses": ["The raw receipt provides decoded states and no coefficient dumps. The exact model does not include a nonzero mask, CtS, or the remainder of the scalar and application pipeline."],
+      "counterexamples": ["benchmarks/batch-286-cosine-rounding.json"],
+      "implementation": ["experiments/stories_b286_cosine_rounding.py"],
+      "benchmarks": ["benchmarks/batch-286-cosine-rounding.json"],
+      "review": "research/reviews/batch-286-independent.md",
+      "status": {"coefficient_only_explanation": "Refuted for the frozen comparator and gate", "integer_model": "Exact on the declared transparent model with directed agreement at archived slots", "backend_refinement": "Open", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Separates native cosine coefficient quantization and giant rescale roundoff on the qualified transparent input contract."},
+      "decision": "Price every critical giant lowering against the power basis. A local rescale move is incompatible with the existing T16 operand.",
+      "next": "Screen whether reallocating the same modulus budget can raise the upper-giant intermediate scale while keeping the frozen chart, power accuracy and public CtS contract."
     }
   ],
   "batches": [
@@ -6879,6 +6905,7 @@
     "282",
     "283",
     "284",
-    "285"
+    "285",
+    "286"
   ]
 }

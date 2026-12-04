@@ -7573,17 +7573,17 @@
       "formal": [],
       "theorems": [],
       "assumptions": ["ALG-181"],
-      "expected_correctness": "The tiny fragmented-slot oracle matches direct signed accumulation and final lowering. Independent full-trace interval selection reproduces the modeled upload minima at 160 persistent slots. B345 matches all 20 sampled complete rotations on the exact Q64/P16 basis at N1024, retaining the coverage failure for the initial deck.",
-      "complexity": "Stock key uploads fall 25.28 percent against B337 and rise 5.52 percent against B340. Arithmetic calls fall 96.68 percent against immediate B340, with separate descriptor and contiguous upload calls charged.",
+      "expected_correctness": "Independent full-trace interval selection reproduces the modeled upload minima at 160 persistent slots. B345 matches all 20 sampled complete rotations on the exact Q64/P16 basis at N1024. B346 matches all 144 qualified checkpoints on the prescribed chain, with exact final ciphertexts for every timed input.",
+      "complexity": "The Prune key-traffic replay falls 25.28 percent against B337 and rises 5.52 percent against B340. It models 96.68 percent fewer arithmetic calls than B340. On the different B346 raw-CPU boundary, the protected/native paired latency median is 1.00748 and the target misses in all four key-block medians.",
       "memory": "The public trace peaks at 192 key slots. The CPU fixture actually allocates 3 MiB for slab storage and separately retains 10 MiB of source keys. The descriptor arena, digits, accumulator and other fixture allocations have separate lifetimes. Application memory remains unmeasured.",
       "counterexamples": ["benchmarks/batch-345-cpu-descriptor-initial.txt"],
-      "implementation": ["experiments/replay_b344_prune_reserved_batch.py", "experiments/review_b344_reserved_batches.py", "experiments/ckks/prefix_slab_batch_test.go"],
-      "benchmarks": ["benchmarks/batch-344-prune-reserved-batch.json", "benchmarks/batch-345-cpu-descriptors.txt"],
+      "implementation": ["experiments/replay_b344_prune_reserved_batch.py", "experiments/review_b344_reserved_batches.py", "experiments/ckks/prefix_slab_batch_test.go", "experiments/ckks/prefix_slab_chain_test.go", "experiments/replay_b346_cpu_switch_chain.py"],
+      "benchmarks": ["benchmarks/batch-344-prune-reserved-batch.json", "benchmarks/batch-345-cpu-descriptors.txt", "benchmarks/batch-346-cpu-switch-chain/campaign.json"],
       "review": "research/reviews/batch-344-independent.md",
-      "status": {"traffic_and_dispatch": "Modeled gates passed on the declared traces", "arithmetic": "Exact conditional toy tests", "native": "Sampled CPU accumulator and full rotations in B345", "performance": "Unmeasured"},
+      "status": {"traffic_and_dispatch": "Modeled gates passed on the declared Prune traces", "arithmetic": "Exact conditional toy tests", "native": "Matched sampled rotations and chained checkpoints", "cpu_performance": "Eligible pilot missed the frozen criterion", "device_performance": "Unmeasured"},
       "outcome": {"class": "D", "scope": "A source-bound public execution model with an explicit upload versus dispatch trade-off."},
-      "decision": "Retain the exact model and native reduced-ring correspondence. Require a separate complete CPU switch and residency comparison for deployment.",
-      "next": "Test one realistic-depth slice at matched inputs and keys against strong whole-prefix and active CPU controls, including copies, scratch and output lowering."
+      "decision": "Retain stock Lattigo for the raw CPU chain. Preserve the source-bound device model and reduced-ring native correspondence.",
+      "next": "Test an additive multi-reference consumer inside the transport boundary against Prune's actual whole-prefix and active packed controls."
     }
   ],
   "batches": [
@@ -7931,6 +7931,7 @@
     "342",
     "343",
     "344",
-    "345"
+    "345",
+    "346"
   ]
 }

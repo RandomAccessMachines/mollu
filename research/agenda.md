@@ -182,6 +182,12 @@ controls and separate residency accounting next.
 [Protected batch result](batches/344-prune-reserved-batch.md) ·
 [Native descriptor result](batches/345-cpu-descriptors.md)
 
+B346 retains direct CPU switching after an eligible paired pilot.
+The protected chain adds key staging and takes 0.748% longer at the
+paired median. The result closes this raw-CPU comparison. A separate
+packed-device test must charge actual transfer and allocations.
+[Pipeline measurement and next gate](decisions/batch-346.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

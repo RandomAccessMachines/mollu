@@ -2,6 +2,18 @@
 
 Mechanisms are compatible only at the stated interface. Cost, approximation and exposure assumptions travel with each transfer. Evidence labels record the strongest completed check on the scoped combination.
 
+B340's source-bound cross-prefix key slabs compose with B344's charged
+active reserve. B345 exercises the additive descriptor interface on
+actual CPU words followed by one native lowering. Prune's pinned
+whole-prefix interface supplies a contiguous backing and initializes a
+fresh result. A production consumer needs a multi-reference additive
+contract and stable slot ownership. B346 measures the protected path
+against direct native reads on CPU and closes its latency gate. The
+pack-and-upload model remains separate from that CPU endpoint.
+[Exact identity](../batches/340-prune-cross-prefix.md) ·
+[Reserved batch](../batches/344-prune-reserved-batch.md) ·
+[Native CPU pilot](../batches/346-cpu-switch-chain.md)
+
 | Composition | Algebraic condition or counterexample | Cost and security boundary | Evidence and decision |
 | --- | --- | --- | --- |
 | Quadratic field trace × relinearization or GBKS | Simultaneously expand the two linear and two quadratic source features. This gives exactly the even output of a fused switch under an embedded target. | Eight small-ring products per digit. Compare to eight in an optimized retained fused switch and ten in the separate path. An independent destination permits a forward hybrid if the public program has no return or same-target secret-dependent material. | Lean phase proofs and exact encrypted CPU comparison. Keep the exposure result, no generic fusion advantage. [FHE-010](../constructions/projected-product.md) |

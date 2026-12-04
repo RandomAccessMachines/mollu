@@ -1,12 +1,18 @@
-# Resume Mollu at a paired protected-slab CPU switch chain
+# Resume Mollu at the packed transport boundary
 
-**Next experiment.** Freeze a realistic-depth CPU switch chain
-with native whole-prefix and active provisioning and the direct
-Lattigo control. Pair the real input and key material. Charge all
-copies, prepared data, source residency, descriptor buffers,
-scratch and complete lowering. Run the paired campaign in an
-exclusive window and keep the full application question open.
-[Current decisions](decisions/batches-344-345.md)
+**Next experiment.** Test one additive descriptor consumer at the
+packed CPU device interface, where Prune currently stages keys into
+contiguous working buffers. Pair the same realized keys and chained
+outputs against the existing active and whole-prefix device controls.
+Charge each actual copy, upload, held slot and accumulator lifetime
+before interpreting complete-switch latency. Keep the direct raw-key
+CPU baseline from B346 and the Prune defaults. [Current decision](decisions/batch-346.md)
+
+B346 closes the raw-CPU comparison. Its first eligible attempt finds
+the protected chain 0.748% slower by the paired median, with all four
+key-block medians favoring direct native Lattigo. All 144 paired
+checkpoints passed. The sample covers the prescribed switch chain
+and the combined-process RSS. [Measured pilot](batches/346-cpu-switch-chain.md)
 
 B344's protected batch clears both modeled targets at 768 MiB.
 It trades 5.52% more key traffic than B340 for 96.68% fewer

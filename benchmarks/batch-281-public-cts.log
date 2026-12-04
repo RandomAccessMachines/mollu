@@ -1,0 +1,15 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b281-cts", "pid": 96631, "ram_mib": 2600, "reservation_id": "f447013b-99f1-490f-8ed9-32d349aa53d9", "scratch_mib": 96, "started_wall_ns": 1796353013651369000, "vram_mib": 0}
+=== RUN   TestBatch278PublicCtSQuantization
+    stories_b278_public_cts_test.go:33: logF=18 slot peak 1.263187086e-14 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=19 slot peak 2.526374172e-14 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=20 slot peak 5.052748343e-14 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=21 slot peak 1.010549669e-13 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=22 slot peak 2.021099337e-13 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=23 slot peak 4.042198675e-13 Q=0/3932160 P=0/262144
+    stories_b278_public_cts_test.go:33: logF=55 slot peak 0.001736111111 Q=3932160/3932160 P=262144/262144
+--- PASS: TestBatch278PublicCtSQuantization (0.17s)
+=== RUN   TestBatch281PublicCtSEncoding
+    stories_b281_cts_encoding_test.go:28: logF=20 slot peak 1.059650256e-07 Q=3932160/3932160 P=262144/262144
+--- PASS: TestBatch281PublicCtSEncoding (0.03s)
+PASS
+ok  	mollu/experiments/quantized	0.688s

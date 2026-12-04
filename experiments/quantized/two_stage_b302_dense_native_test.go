@@ -98,6 +98,12 @@ func b302Drop(note b240Stages) map[string]any {
 
 func b302Execute(t *testing.T, plan *columnPlan, cases []twoStageCase, modelHash [32]byte) map[string]any {
 	t.Helper()
+	return b302ExecuteWithReplyInspection(t, plan, cases, modelHash, nil)
+}
+
+func b302ExecuteWithReplyInspection(t *testing.T, plan *columnPlan, cases []twoStageCase,
+	modelHash [32]byte, inspectReply func([]*rlwe.Ciphertext)) map[string]any {
+	t.Helper()
 	params := plan.codec.p
 	input := plan.encryptCases(t, cases)
 	firstFormat := newColumnFrame(t, params, *input[0].MetaData, 64, 1, 2, columnWireTight, modelHash)
@@ -126,6 +132,9 @@ func b302Execute(t *testing.T, plan *columnPlan, cases []twoStageCase, modelHash
 	replyFormat := newColumnFrame(t, params, *output[0].MetaData, 10, 4, 0, columnWireTight, modelHash)
 	output, reply := b240RoundTrip(t, replyFormat, output)
 	report["reply_bytes"], report["reply_sha256"] = len(reply), fmt.Sprintf("%x", sha256.Sum256(reply))
+	if inspectReply != nil {
+		inspectReply(output)
+	}
 
 	gate := 0.25
 	if plan.profile.exact {

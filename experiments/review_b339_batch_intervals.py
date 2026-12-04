@@ -87,6 +87,7 @@ def main():
     slab_bytes, payload = replay["slab_bytes"], replay["held_and_active_cap_bytes"]
     require((slab_bytes, payload) == (4194304, 768 << 20), "changed page geometry")
     cap = payload//slab_bytes - 1
+    relaxed_stock = None
     for name, accesses in trace.items():
         requests = [(a["galois"], a["q_limbs"]) for a in accesses]
         sizes = {(g, q): ((q+15)//16)*(q+16) for g, q in set(requests)}
@@ -94,10 +95,15 @@ def main():
         row = replay["trace_results"][name]
         require((hits, misses, misses*slab_bytes) == (row["hits"], row["misses"], row["modeled_upload_bytes"]),
                 "independent interval optimum differs from B339")
+        if name == "archived_stock":
+            _, relaxed_misses = interval_optimum(requests, sizes, cap+1)
+            relaxed_stock = relaxed_misses*slab_bytes
     stock = replay["trace_results"]["archived_stock"]
     require(stock["whole_key_b337_upload_bytes"] == 7306959912960 and
             stock["modeled_upload_bytes"] - stock["fixed_slab_b338_upload_bytes"] == 395*slab_bytes and
             20*stock["modeled_upload_bytes"] > 19*stock["whole_key_b337_upload_bytes"], "stock gate differs")
+    require(relaxed_stock == 6958128037888 and 20*relaxed_stock > 19*stock["whole_key_b337_upload_bytes"],
+            "the favorable transient-slot relaxation changed")
     toy = replay["tiny_exhaustive_batch"]
     cap = toy["cap"]-1
     expected = toy["exact_batch_misses"]
@@ -106,7 +112,7 @@ def main():
     toy_phase = replay["exact_permuted_gadget"]
     require(signed_lowered_digest(toy_phase["ordinary"]) == signed_lowered_digest(toy_phase["resident_first"])
             == toy_phase["lowered_output_sha256"], "reordered signed gadget output differs")
-    print(f"Verified the three fixed-group optima, stock 5% gate, and exact gadget example in B339")
+    print("Verified the three fixed-group optima, relaxed 192-slot bound, stock gate and gadget example in B339")
 
 
 if __name__ == "__main__":

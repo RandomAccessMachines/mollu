@@ -164,6 +164,15 @@ realized key coordinates can be shared across Q prefixes.
 [Slab capacity and arithmetic](batches/338-prune-key-slabs.md) ·
 [Resident-first comparison](batches/339-prune-batch-slabs.md)
 
+B340 verifies source lineage and improves modeled stock slab
+uploads by 29.19% against B337 at 768 MiB. B342 matches the native
+accumulator and switch words at reduced-ring prefixes. Price a
+charged fused CPU batch, including real allocation, transfer and
+whole-operation latency. B341 closes its learned cross after the
+held loss worsens by 6.91% versus the strong score-only readout.
+[Decision and next execution gate](decisions/batches-340-342.md) ·
+[FHE application evidence](batches/341-hidden-cross-classifier.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

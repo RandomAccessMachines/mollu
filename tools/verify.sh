@@ -566,13 +566,18 @@ if [[ -n "${MOLLU_OPTDIGITS_ARCHIVE:-}" ]]; then
   python3 -m experiments.stories_b336_score_calibration --archive "$MOLLU_OPTDIGITS_ARCHIVE" --verify
   python3 -m experiments.review_b336_calibration "$MOLLU_OPTDIGITS_ARCHIVE" \
     --receipt benchmarks/batch-336-live-score-calibration.json
+  python3 -m experiments.stories_b341_hidden_cross_classifier --archive "$MOLLU_OPTDIGITS_ARCHIVE" --verify
+  python3 -m experiments.review_b341_hidden_cross "$MOLLU_OPTDIGITS_ARCHIVE"
 else
-  printf '%s\n' 'B336 Optdigits replay skipped. Set MOLLU_OPTDIGITS_ARCHIVE to the pinned archive.'
+  printf '%s\n' 'B336/B341 Optdigits replays skipped. Set MOLLU_OPTDIGITS_ARCHIVE to the pinned archive.'
 fi
 python3 -m experiments.replay_b337_prune_key_cache --verify
 python3 -m experiments.replay_b338_prune_key_slabs --verify
 python3 -m experiments.replay_b339_prune_batch_slabs --verify
 python3 -m experiments.review_b339_batch_intervals
+python3 -m experiments.replay_b340_prune_cross_prefix --verify
+python3 -m experiments.review_b340_prefix_slabs
+lake env lean experiments/ReferenceSlabGather.lean
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

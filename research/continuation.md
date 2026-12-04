@@ -1,12 +1,28 @@
-# Resume Mollu at same-key reuse across Q prefixes
+# Resume Mollu at charged multi-slab CPU dispatch
 
-**Next experiment.** Verify which native key slabs carry exactly
-the same coefficient words across nested Q prefixes in Prune's
-pinned full-session plan. Bind the key lineage, decomposition
-row, actual Q or P prime and packed representation. Replay the
-verified identities with B338's visitation, 768 MiB cap and
-frozen 5% upload gate. Require a layout and allocation plan
-before proposing a runtime change. [Current decisions](decisions/batches-336-339.md)
+**Next experiment.** Build one fused CPU slab path with bounded
+staging at realistic modulus depth. Bind the actual source
+identity and count every staged byte, destination allocation,
+scratch buffer and dispatch. Compare the complete switch with the
+prepared native path on paired ciphertexts, with both components
+and the same final lowering. Use the pinned session to check if the
+batch geometry preserves B340's traffic gain before changing a
+runtime default. [Current decisions](decisions/batches-340-342.md)
+
+B340 shares immutable source coordinates across active Q shapes.
+It cuts modeled stock uploads by 29.19% against B337 and 25.64%
+against B338 at the 768 MiB policy budget. B342 reproduces all
+20 canonical native switches at N1024 under the same realized keys.
+Its Lean theorem checks auxiliary offset decoding. Full-session
+data movement, peak allocations and latency remain open.
+[Cross-prefix replay](batches/340-prune-cross-prefix.md) ·
+[CPU and proof evidence](batches/342-prefix-slab-native.md)
+
+B341's selected learned cross fails held utility against the
+calibrated score-only and tuned diagonal heads. Its direct and
+factored targets agree and fit the tested centered F12 field.
+Retain only the measured B322 application scope.
+[Classifier comparison](batches/341-hidden-cross-classifier.md)
 
 B339's resident-first visitation with a permanently charged
 active slot needed 395 more stock slab uploads than B338.

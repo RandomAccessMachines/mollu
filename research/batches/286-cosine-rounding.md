@@ -17,6 +17,17 @@ The largest weighted coefficient-only contribution is `9.49003e-3` from `B2`. It
 
 The checker records the local coefficient residue `RN(c/q)−c/q` for each drop and propagates it through the remaining integer phase products and scale divisions. The four propagated residues sum exactly, coefficientwise, to the difference between the reconstructed cosine and the quantized-baby evaluation with exact division at those four drops. At one archived position the independent review gives an aggregate rescale error above `5.4e-3` even allowing cancellation. [Pinned giant operation order](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/common/polynomial/polynomial_evaluator.go#L193-L245) · [Pinned centered rescale](https://github.com/tuneinsight/lattigo/blob/v6.2.0/ring/scaling.go#L101-L122)
 
+Holding the reconstructed integer powers fixed, a separate
+normalized evaluation expresses the four coefficient residuals
+as exact rational vectors plus rational vectors divided by
+the cosine scale. Adding the four rescale terms reconciles
+the difference between the reconstructed cosine and ideal
+scalar multipliers without a T6 surrogate. The maximum
+complex discrepancy bound has a binary64 summary of
+`0.00828836` with rounded scalar multipliers alone and
+`0.01016831` with all four drops included. This fixed-power
+comparison leaves power generation error separate.
+
 ## Transparent-ring correspondence
 
 The B285 input has 32 physical slots, zero mask, and no arbitrary rotations or key transformations in the cosine. Encode its pinned 20 inputs and 12 trailing zeros in the subring with `Y=X^256` and `Y^64=−1`. The ring embedding preserves negacyclic products and signed coefficient lowering on this support. The checker uses the `5^j` selected roots and directed cosine bounds to resolve the input encoding integers. It checks centered phase headroom before the modeled rescale steps and checks the actual archived Q levels and scales through the cosine. The recorded checkpoints agree after decoding on all 20 observed slots. Native coefficient arrays are unavailable for a direct byte comparison. Error-bearing phases and relinearization outcomes under nonzero masks require separate evidence. [Native zero-mask trace](../../benchmarks/batch-285-scalar-trace-raw.json) · [Pinned encoder](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/encoder.go#L305-L339)

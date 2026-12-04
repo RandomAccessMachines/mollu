@@ -231,7 +231,7 @@ def norm_upper2(real_imag):
     return sum(iv.magnitude(x)**2 for x in real_imag)
 
 
-def ring_replay(q, f, power_scales, multipliers, accum, root, input_data, observed):
+def ring_replay(q, f, power_scales, babies, multipliers, accum, root, input_data, observed):
     cos = cosine_table()
     point_inputs = [F(p["input"]) for p in input_data]
     encoded = []
@@ -311,10 +311,37 @@ def ring_replay(q, f, power_scales, multipliers, accum, root, input_data, observ
                                                       F(1, q[10])), t16),
                                        padd(pmul(pscale(b2, F(1, q[10])), t8), b3)), F(1, q[9]))
     assert padd(final, pscale(mathematically_linear, -1)) == [sum(c) for c in zip(*propagated.values())]
+    normal8 = pscale(powers[8], 1/power_scales[8])
+    normal16 = pscale(powers[16], 1/power_scales[16])
+    weights = (pmul(normal8, normal16), normal16, normal8, pconstant(1))
+    ideal_normalized = pconstant(0)
+    multiplier_term = pconstant(0)
+    for coeffs, multiplier, accumulator, weight in zip(babies, products, accum, weights, strict=True):
+        ideal_baby = pconstant(0)
+        for j in range(0, len(coeffs), 2):
+            ideal_baby = padd(ideal_baby, pscale(powers[j], coeffs[j]/power_scales[j]))
+        ideal_normalized = padd(ideal_normalized, pmul(ideal_baby, weight))
+        multiplier_term = padd(multiplier_term, pmul(pscale(multiplier, 1/accumulator), weight))
+    # Represent physical polynomials as a/T + b with exact rational vectors.
+    # The scalar-only residual has a = multiplier_term, b = -ideal_normalized.
+    # Each centered drop contributes its own integer-scaled vector to a.
+    assert multiplier_term == mathematically_linear
+    assert [sum(c) for c in zip(multiplier_term, *propagated.values())] == final
+
+    ideal = decoded(ideal_normalized, (F(1), F(1)), cos, len(point_inputs))
+
+    def fixed_power_error(numerator):
+        rounded = decoded(numerator, root, cos, len(point_inputs))
+        return sqrt(max(norm_upper2(tuple(iv.sub(x, y) for x, y in zip(a, b, strict=True)))
+                        for a, b in zip(rounded, ideal, strict=True)))
+
     effects = {k: sqrt(max(map(norm_upper2, decoded(v, root, cos, len(point_inputs)))))
                for k, v in propagated.items()}
     return {"checkpoints": states, "all_match": all(x["matches"] for x in states.values()),
             "exact_rescale_decomposition": True, "rounding_effect_max_complex_summary": effects,
+            "exact_joint_rounding_decomposition_on_reconstructed_powers": True,
+            "coefficient_only_error_with_fixed_integer_powers_upper_summary": fixed_power_error(multiplier_term),
+            "coefficient_plus_rescale_error_with_fixed_integer_powers_upper_summary": fixed_power_error(final),
             "scales_before_and_after_upper_giant_drop_summary": [
                 float(midpoint(root)*accum[1]), float(midpoint(root)*accum[1]/q[10])],
             "initial_centered_coefficients": encoded, "cosine_centered_coefficients": final}
@@ -338,7 +365,7 @@ def replay(raw_path, input_path):
     power, accum, root = scales(q, f)
     integers = quantize_babies(babies, power, accum, root)
     rounding = coefficient_replay(poly, babies, integers, power, accum, root, observed)
-    phase = ring_replay(q, f, power, integers, accum, root, inputs, observed)
+    phase = ring_replay(q, f, power, babies, integers, accum, root, inputs, observed)
     return {"schema": "mollu/b286-cosine-rounding/v1", "spec_sha256": sha256(SPEC.read_bytes()).hexdigest(),
             "b285_sha256": RAW_SHA, "b282_sha256": INPUT_SHA, "b284_sha256": PROFILE_SHA, "b268_sha256": STOCK_SHA,
             "integer_babies": [{str(k): v for k, v in row.items()} for row in integers],

@@ -174,10 +174,22 @@ func b282Stages(t *testing.T, params ckks.Parameters, codec *ckks.Encoder, dec *
 	report["max_sine_including_input_error"] = b282MaxError(sine, idealSine)
 	report["max_sine_arithmetic_error"] = b282MaxError(sine, clearSine)
 	idealFromSine := make([]complex128, len(points))
+	diagnosticHex := make([][2]string, len(points))
+	outsideBinary64 := 0
 	for i, v := range sine {
-		idealFromSine[i] = inverse.Evaluate(v).Complex128()
+		ideal := inverse.Evaluate(v)
+		diagnosticHex[i] = [2]string{ideal[0].Text('x', -1), ideal[1].Text('x', -1)}
+		idealFromSine[i] = ideal.Complex128()
+		if !finiteB277(real(idealFromSine[i])) || !finiteB277(imag(idealFromSine[i])) {
+			outsideBinary64++
+		}
 	}
-	report["ideal_inverse_from_native_sine"] = b282Words(idealFromSine)
+	if outsideBinary64 == 0 {
+		report["ideal_inverse_from_native_sine"] = b282Words(idealFromSine)
+	} else {
+		report["ideal_inverse_diagnostic_outside_binary64"] = outsideBinary64
+		report["ideal_inverse_from_native_sine_bigfloat_hex"] = diagnosticHex
+	}
 	result, err := poly.Evaluate(wave, inverse, f)
 	if err != nil {
 		report["status"], report["api_error"] = "f40_api_failure", err.Error()
@@ -187,7 +199,9 @@ func b282Stages(t *testing.T, params ckks.Parameters, codec *ckks.Encoder, dec *
 	if !ok {
 		return
 	}
-	report["max_inverse_arithmetic_error"] = b282MaxError(final, idealFromSine)
+	if outsideBinary64 == 0 {
+		report["max_inverse_arithmetic_error"] = b282MaxError(final, idealFromSine)
+	}
 	error := b282MaxError(final, targets)
 	report["max_inverse_total_error"] = error
 	if !wave.Scale.Equal(f) || !result.Scale.Equal(f) {

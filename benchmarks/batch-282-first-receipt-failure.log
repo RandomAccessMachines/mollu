@@ -1,0 +1,8 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b282", "pid": 98339, "ram_mib": 2600, "reservation_id": "a5e7e628-349d-4d19-a841-04d7095751f0", "scratch_mib": 96, "started_wall_ns": 1796353244642691000, "vram_mib": 0}
+=== RUN   TestBatch282FreshScalar
+    stories_b282_fresh_scalar_test.go:291: B282 status numerical_failure, fresh result error 4.764137490370038e+20
+    stories_b282_fresh_scalar_test.go:223: json: unsupported value: -Inf
+--- FAIL: TestBatch282FreshScalar (1.34s)
+FAIL
+exit status 1
+FAIL	mollu/experiments/quantized	1.823s

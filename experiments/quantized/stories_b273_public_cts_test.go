@@ -15,7 +15,6 @@ import (
 	"github.com/tuneinsight/lattigo/v6/circuits/ckks/dft"
 	"github.com/tuneinsight/lattigo/v6/circuits/common/lintrans"
 	"github.com/tuneinsight/lattigo/v6/core/rlwe"
-	"github.com/tuneinsight/lattigo/v6/ring"
 	"github.com/tuneinsight/lattigo/v6/schemes/ckks"
 	"github.com/tuneinsight/lattigo/v6/utils"
 	"github.com/tuneinsight/lattigo/v6/utils/bignum"
@@ -185,7 +184,7 @@ func b273ProfileReplay(t *testing.T, p ckks.Parameters, enc *ckks.Encoder, input
 	for i, count := range groups {
 		scale := b273Scale(p.Q()[level-i], count)
 		for range count {
-			diagonals := maps[index]
+			diagonals := lintrans.Diagonals[*bignum.Complex](maps[index])
 			mat := lintrans.NewLinearTransformation(p, lintrans.Parameters{
 				DiagonalsIndexList: diagonals.DiagonalsIndexList(),
 				LevelQ:             level, LevelP: 0, Scale: scale,

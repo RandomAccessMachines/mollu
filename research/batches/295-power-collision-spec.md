@@ -2,8 +2,10 @@
 
 Frozen before searching on 2026-12-04 KST. Use the
 B291 F24 input scale and first prime. Let
-a = (7·2¹⁰²)/(q0·q1), as in the unperturbed B272
-real chart used by the B282 scalar input. Use carry 0
+a be the exact B282 scalar-input chart from its native
+manifest. Match the B281 paid chart, with
+a = (2⁵¹·741451/1099511922689)²·(14·2¹⁹)/(q0·q1).
+Use carry 0
 and the public energies −1+j/8192 for j = 0 through
 32. The scalar input is a·e/18. Repeat it at every
 slot. Model encoding as nearest-integer rounding of
@@ -35,3 +37,8 @@ masked ciphertexts. Signed T1 access, additional
 representations, different lowering and other widths
 remain outside both tests. The public oracle issues
 no new key and supplies no timing or security claim.
+
+The first freeze cited the wider B272 formula. The source
+check stopped before the search because B282 uses the B281
+paid amplitude. This amendment fixes that binding. The roster,
+threshold, selected prime and operations are unchanged.

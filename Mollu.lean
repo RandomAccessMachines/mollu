@@ -39,6 +39,7 @@ import Mollu.PackedTransport
 import Mollu.ComplexStep
 import Mollu.TangentProjection
 import Mollu.BGVDecode
+import Mollu.CanonicalFieldSquare
 import Mollu.BGVTerminalDrop
 import Mollu.BGVPhaseCorrection
 import Mollu.ReciprocalCRT

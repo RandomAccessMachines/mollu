@@ -1,0 +1,7 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b304-smoke", "pid": 74303, "ram_mib": 2600, "reservation_id": "bedae6a7-669e-402e-9ad0-361080cbc079", "scratch_mib": 96, "started_wall_ns": 1796364764302847000, "vram_mib": 0}
+=== RUN   TestBatch304DenseClientSmoke
+    two_stage_b304_dense_fresh_client_test.go:269: B304 bgv-100-early-packed gate=true packet=6553632+1280032 hidden=[{0 0 0 0 0 0 [0 0] 0} {0 0 0 0 0 0 [0 0] 0} {0 0 0 0 0 0 [0 0] 0}] release=[{0 0 0 0 0 0 [0 0] 0} {0 0 0 0 0 0 [0 0] 0} {0 0 0 0 0 0 [0 0] 0}]
+    two_stage_b304_dense_fresh_client_test.go:269: B304 ci-n4096-two-drops gate=true packet=6946848+1484832 hidden=[{0.0011222799716748 0 0 0 240 4 [-18.001122279971675 -3.811704270799755e-16] -18} {0.0006309292962001223 0 0 0 1476 2 [8.9993690707038 -1.1832432704883983e-15] 9} {0.0008777347359989474 0 0 0 2318 6 [-0.999122265264001 4.8948667340823824e-17] -1}] release=[{0.16968952987326702 0 0 0 828 1 [3367.1696895298733 -1.371935317929678e-13] 3367} {0.11452061120508006 0 0 0 1476 7 [304.8854793887949 -1.863567532542384e-13] 305} {0.2025961064027797 0 0 0 1721 0 [2350.797403893597 3.782397062221947e-13] 2351}]
+--- PASS: TestBatch304DenseClientSmoke (0.24s)
+PASS
+ok  	mollu/experiments/quantized	0.748s

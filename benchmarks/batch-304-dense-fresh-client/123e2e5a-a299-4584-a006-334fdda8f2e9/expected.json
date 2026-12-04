@@ -1,0 +1,113 @@
+{
+  "schema": "mollu-execution-manifest/v1",
+  "run_uuid": "123e2e5a-a299-4584-a006-334fdda8f2e9",
+  "protocol": "mollu-batch304-classifier-dense-fresh-client/v1",
+  "host": {
+    "name": "leektui-MacBookPro.local",
+    "system": "Darwin",
+    "machine": "arm64",
+    "boot_identity": "1795766150:114746",
+    "clock": "mach_absolute_time()"
+  },
+  "configuration": {
+    "mode": "classifier-dense-fresh-client",
+    "log_n": 12,
+    "query_count": 4096,
+    "draws": 12,
+    "timed_inputs": 1,
+    "warmups": 1,
+    "arm_order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "gomaxprocs": 1,
+    "gomemlimit": "2200MiB",
+    "gogc": "100",
+    "spec_sha256": "90f757c3a046faa3190bef4965ef2669d90117bd77c6253429cd7c5c568e0a2f",
+    "holdout_sha256": "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619",
+    "calibration_sha256": "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854"
+  },
+  "configuration_sha256": "bebaa37f0eb932d76db81f6c95b1ee890e3ffbff8962ae0dd497ccadc33b8242",
+  "source_revision": "16dab001a11e74082e564894f8b7cda502e34d9c",
+  "source_dirty": false,
+  "source_tree_sha256": "ed179a51b82c8d187079c9fb9ec2b509d62463aa09131ab439ba1545b5731380",
+  "executable_sha256": "855fb5e3627fb38d9384cf946e5cd54c9c66441de82a7dc25a0e5edccfd74ebf",
+  "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/experiments/quantized",
+  "command": [
+    "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-prepared/bound-v1/quantized.test",
+    "-test.run=^TestBatch304DenseFreshClient$",
+    "-test.v",
+    "-test.timeout=10m",
+    "-test.count=1"
+  ],
+  "environment": {
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "2200MiB",
+    "GOGC": "100",
+    "MOLLU_PIPELINE_MODE": "classifier-dense-fresh-client",
+    "MOLLU_PIPELINE_REPORT": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-campaign/series/123e2e5a-a299-4584-a006-334fdda8f2e9/campaign.json",
+    "MOLLU_EXECUTION_UUID": "123e2e5a-a299-4584-a006-334fdda8f2e9",
+    "MOLLU_EXECUTION_MANIFEST": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-campaign/series/123e2e5a-a299-4584-a006-334fdda8f2e9/expected.json",
+    "LC_ALL": "C",
+    "PATH": "/Users/leekt/.local/share/herdr-cwd/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/usr/local/share/dotnet:~/.dotnet/tools:/Users/leekt/.codex/packages/app-server-daemon/releases/0.174.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0BSsCxQ:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0IggpOM:/Users/leekt/.codex/packages/app-server-daemon/releases/0.173.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg0xBC2BL:/Users/leekt/.codex/packages/app-server-daemon/releases/0.172.0-aarch64-apple-darwin/codex-path:/Users/leekt/.codex/tmp/arg0-macos/codex-arg06knn4Y:/opt/homebrew/Caskroom/codex/0.172.0/codex-path:/Users/leekt/.antigravity/antigravity/bin:/opt/homebrew/opt/make/libexec/gnubin:/opt/homebrew/opt/libpq/bin:/Users/leekt/.local/share/solana/install/active_release/bin:/Users/leekt/.bun/bin:/Users/leekt/.pyenv/shims:/Users/leekt/.nvm/versions/node/v23.3.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/leekt/.local/bin:/Users/leekt/Library/pnpm:/Users/leekt/.cargo/bin:/Applications/Ghostty.app/Contents/MacOS:/Users/leekt/.docker/bin:/Users/leekt/.foundry/bin:/Users/leekt/Library/Python/3.8/bin:/Users/leekt/.web3j:/Users/leekt/.huff/bin:/Users/leekt/go/bin:/opt/homebrew/opt/go/libexec/bin:/Users/leekt/.lmstudio/bin:/Users/leekt/.docker/bin",
+    "TMPDIR": "/var/folders/wm/t86_wkb17cbdn_1rdmlzrpj80000gn/T"
+  },
+  "prepared": {
+    "schema": "mollu-prepared-executable/v1",
+    "executable": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-prepared/bound-v1/quantized.test",
+    "working_directory": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/experiments/quantized",
+    "command": [
+      "go",
+      "test",
+      "-c",
+      "-p=2",
+      "-o",
+      "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-prepared/bound-v1/quantized.test",
+      "."
+    ],
+    "started": {
+      "wall_ns": 1796364883579704000,
+      "monotonic_ns": 598737009936083
+    },
+    "exit": 0,
+    "source_revision": "16dab001a11e74082e564894f8b7cda502e34d9c",
+    "source_dirty": false,
+    "source_tree_sha256": "ed179a51b82c8d187079c9fb9ec2b509d62463aa09131ab439ba1545b5731380",
+    "go_version": "go version go1.25.2 darwin/arm64",
+    "executable_sha256": "855fb5e3627fb38d9384cf946e5cd54c9c66441de82a7dc25a0e5edccfd74ebf",
+    "ended": {
+      "wall_ns": 1796364884751842000,
+      "monotonic_ns": 598738182067770
+    }
+  },
+  "prepared_sha256": "2cb3fa1f65c26308d8541c30138f4beb830646aff9826a6ff87f4d691a1fbcb6",
+  "reservation": {
+    "schema": "mollu-cpu-reservation/v1",
+    "reservation_id": "8a1b735e-0b38-46a7-b0cc-7fbcb437ed22",
+    "host": "leektui-MacBookPro.local",
+    "coordinator": "mollu-b304",
+    "evidence": "/Users/leekt/workspace/prune/mollu/.check/worktrees/b304-dense-fresh-client/.check/b304-campaign/prune-hold.json",
+    "start_wall_ns": 1796364911474868000,
+    "end_wall_ns": 1796364971474868000,
+    "coordination_end_wall_ns": 1796365116639152000,
+    "covered_work": [
+      "mollu",
+      "prune",
+      "builds",
+      "calibration",
+      "estimation",
+      "verification"
+    ]
+  },
+  "reservation_sha256": "f4fcae01e1ab1999bb76a91f4a5ce0e5ae62498ca5b802ef659e033a40e96f00"
+}

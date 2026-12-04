@@ -162,9 +162,9 @@ func b274Refresh(t *testing.T, p ckks.Parameters, native *bootstrapping.Evaluato
 		return
 	}
 	dftEval := dft.NewEvaluator(p, native.Evaluator)
-	ct, imag, err := dftEval.CoeffsToSlotsNew(out, native.C2SDFTMatrix)
+	ct, imaginary, err := dftEval.CoeffsToSlotsNew(out, native.C2SDFTMatrix)
 	checkSignedCKKSError(t, err)
-	if imag != nil || ct == nil || ct.Degree() != 1 || ct.N() != p.N() || ct.Level() != 1 || !ct.IsNTT ||
+	if imaginary != nil || ct == nil || ct.Degree() != 1 || ct.N() != p.N() || ct.Level() != 1 || !ct.IsNTT ||
 		ct.IsMontgomery || !ct.IsBatched || !ct.Scale.Equal(strict) {
 		t.Fatal("B274 unexpected packed CtS output")
 	}

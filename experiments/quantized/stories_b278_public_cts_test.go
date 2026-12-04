@@ -30,13 +30,13 @@ func TestBatch278PublicCtSQuantization(t *testing.T) {
 	checkSignedCKKSError(t, err)
 	encoder := ckks.NewEncoder(p)
 	for _, logF := range []int{18, 19, 20, 21, 22, 23, 55} {
-		if err := b278CtSCount(t, p, encoder, logF); err != nil {
+		if err := b278CtSCount(t, p, encoder, logF, logF <= 23); err != nil {
 			t.Fatalf("scale 2^%d: %v", logF, err)
 		}
 	}
 }
 
-func b278CtSCount(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, logF int) error {
+func b278CtSCount(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, logF int, wantZero bool) error {
 	t.Helper()
 	gain := math.Ldexp(1, logF) / (18 * float64(p.Q()[0]))
 	literal := dft.MatrixLiteral{
@@ -86,10 +86,10 @@ func b278CtSCount(t *testing.T, p ckks.Parameters, encoder *ckks.Encoder, logF i
 	if qWords != 16*15*p.N() || pWords != 16*p.N() {
 		t.Fatalf("incorrect diagonal inventory: Q=%d P=%d", qWords, pWords)
 	}
-	if logF <= 23 && (nonzeroQ != 0 || nonzeroP != 0) {
+	if wantZero && (nonzeroQ != 0 || nonzeroP != 0) {
 		t.Fatal("the frozen low-scale map should quantize entirely to zero")
 	}
-	if logF == 55 && (nonzeroQ == 0 || nonzeroP == 0) {
+	if !wantZero && (nonzeroQ == 0 || nonzeroP == 0) {
 		t.Fatal("the positive control has empty encoded diagonals")
 	}
 	return nil

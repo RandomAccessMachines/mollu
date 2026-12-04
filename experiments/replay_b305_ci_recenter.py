@@ -29,10 +29,10 @@ PANELS = {"training":"training_calibration","synthetic":"synthetic_public"}
 FIXTURES = ("b301_mixed","fresh_synthetic")
 
 
-def synthetic_rows(model):
+def synthetic_rows(model, domain=CHECK_DOMAIN):
     inputs, reference = [], []
     for i in range(N):
-        words = sha256(CHECK_DOMAIN.encode()+i.to_bytes(8,"little")).digest()[:16]
+        words = sha256(domain.encode()+i.to_bytes(8,"little")).digest()[:16]
         x = [(u>>j)&3 for u in words for j in (0,2,4,6)]
         hidden = first_values(model["first"],x)
         reference.append((hidden,None,second_values(model["second"],hidden)))

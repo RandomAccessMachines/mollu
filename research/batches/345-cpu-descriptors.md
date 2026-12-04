@@ -32,6 +32,8 @@ The candidate uses a lowered intermediate and a separate permuted output. The or
 
 The differential and existing B342 control executed on macOS 27.2.1 ARM64 with Go 1.25.2 and Lattigo 6.2.0 under verification lease `21c37ef1-9d6b-4755-a322-80a5fc159069`. Fixed slots and plans are public. Secrets, encryption masks, and key material use fresh native randomness. The code under test is `1fd6f760af1c09542b732adbeec1054791e7e742`. The shared address result remains the existing natural-number Lean theorem. This round adds Go correspondence evidence for accumulation, lowering and lifetime behavior on the tested fixture. The small test parameters provide no security assessment. Performance and complete operator-chain effects remain unmeasured.
 
+The independent macOS rerun reproduced the native and stale-descriptor checks. Both focused B345 tests also ran in a local Ubuntu 24.04 ARM64 container after cross-compilation with Go 1.25.2. That separate run used the read-only basis archive and cooperative lease `1021f721-0085-440a-b39a-328a02ad7f1b`. Its ELF binary and local output digests are `e32b472d7e541ec91772b6b5ecf075b5247774b7016ae2a5f1c3ee30b22121f8` and `e7829d61cff3c8953b22dbc15bbbf207151d10b274a9134fbe6ddff863a4ff1f`. [Independent rerun](../reviews/batch-345-independent.md)
+
 ```sh
 python3.12 -B tools/research_resources.py run --owner mollu-b345-cpu-descriptors \
   --kind verification --cpu 1 --ram-mib 1200 --scratch-path . --wait-seconds 45 -- \

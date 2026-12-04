@@ -7573,17 +7573,17 @@
       "formal": [],
       "theorems": [],
       "assumptions": ["ALG-181"],
-      "expected_correctness": "The tiny fragmented-slot oracle matches direct signed accumulation and final lowering. Independent full-trace interval selection reproduces the modeled upload minima at 160 persistent slots.",
+      "expected_correctness": "The tiny fragmented-slot oracle matches direct signed accumulation and final lowering. Independent full-trace interval selection reproduces the modeled upload minima at 160 persistent slots. B345 matches all 20 sampled complete rotations on the exact Q64/P16 basis at N1024, retaining the coverage failure for the initial deck.",
       "complexity": "Stock key uploads fall 25.28 percent against B337 and rise 5.52 percent against B340. Arithmetic calls fall 96.68 percent against immediate B340, with separate descriptor and contiguous upload calls charged.",
-      "memory": "The public trace peaks at exactly 192 key slots. The reported host gather, descriptor table and outside-cap native scratch remain separate from application memory.",
-      "counterexamples": [],
-      "implementation": ["experiments/replay_b344_prune_reserved_batch.py", "experiments/review_b344_reserved_batches.py"],
-      "benchmarks": ["benchmarks/batch-344-prune-reserved-batch.json"],
+      "memory": "The public trace peaks at 192 key slots. The CPU fixture actually allocates 3 MiB for slab storage and separately retains 10 MiB of source keys. The descriptor arena, digits, accumulator and other fixture allocations have separate lifetimes. Application memory remains unmeasured.",
+      "counterexamples": ["benchmarks/batch-345-cpu-descriptor-initial.txt"],
+      "implementation": ["experiments/replay_b344_prune_reserved_batch.py", "experiments/review_b344_reserved_batches.py", "experiments/ckks/prefix_slab_batch_test.go"],
+      "benchmarks": ["benchmarks/batch-344-prune-reserved-batch.json", "benchmarks/batch-345-cpu-descriptors.txt"],
       "review": "research/reviews/batch-344-independent.md",
-      "status": {"traffic_and_dispatch": "Modeled gates passed on the declared traces", "arithmetic": "Exact conditional toy tests", "native": "Descriptor follow-up B345", "performance": "Unmeasured"},
+      "status": {"traffic_and_dispatch": "Modeled gates passed on the declared traces", "arithmetic": "Exact conditional toy tests", "native": "Sampled CPU accumulator and full rotations in B345", "performance": "Unmeasured"},
       "outcome": {"class": "D", "scope": "A source-bound public execution model with an explicit upload versus dispatch trade-off."},
-      "decision": "Advance to an actual CPU descriptor differential with the same metadata, ownership and single-lowering contract.",
-      "next": "Verify complete native gadget and rotation outputs in B345 before comparing latency and scratch with strong whole-prefix and active controls."
+      "decision": "Retain the exact model and native reduced-ring correspondence. Require a separate complete CPU switch and residency comparison for deployment.",
+      "next": "Test one realistic-depth slice at matched inputs and keys against strong whole-prefix and active CPU controls, including copies, scratch and output lowering."
     }
   ],
   "batches": [
@@ -7930,6 +7930,7 @@
     "341",
     "342",
     "343",
-    "344"
+    "344",
+    "345"
   ]
 }

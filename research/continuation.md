@@ -1,12 +1,21 @@
-# Resume Mollu at protected slab batches
+# Resume Mollu at a paired protected-slab CPU switch chain
 
-**Next experiment.** Reserve a bounded pool of active slabs for
-pending arithmetic inside the 768 MiB key cap. Keep the same
-source identity and public gadget contracts. Replay the extra
-misses, dispatches, gathered bytes and scratch lifetimes against
-B340 and B343. Only after the joint gate passes, compare one
-CPU batch implementation with native whole-prefix and active
-backing on paired ciphertexts. [Current decisions](decisions/batches-340-343.md)
+**Next experiment.** Freeze a realistic-depth CPU switch chain
+with native whole-prefix and active provisioning and the direct
+Lattigo control. Pair the real input and key material. Charge all
+copies, prepared data, source residency, descriptor buffers,
+scratch and complete lowering. Run the paired campaign in an
+exclusive window and keep the full application question open.
+[Current decisions](decisions/batches-344-345.md)
+
+B344's protected batch clears both modeled targets at 768 MiB.
+It trades 5.52% more key traffic than B340 for 96.68% fewer
+arithmetic calls. Compared with B337 it sends 25.28% fewer key
+bytes. B345 matches native full rotations at N1024/Q64/P16 with
+actual ownership swaps, evictions and nonfinite-slot checks.
+Its key coefficient allocations remain separate from RSS and
+latency. [Exact protected replay](batches/344-prune-reserved-batch.md) ·
+[CPU differential](batches/345-cpu-descriptors.md)
 
 B343 rules out changing only the descriptor batch size with
 the same uploads and victims. The 32-reference schedule saves

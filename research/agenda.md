@@ -175,9 +175,12 @@ the held loss worsens by 6.91% versus the strong score-only readout.
 
 B344's separately charged 32 active slots preserve the 768 MiB
 key cap. The stock model trades 5.52% more key uploads than B340
-for 96.68% fewer arithmetic calls. B345 checks a native descriptor
-consumer with additive accumulation and one final lowering.
-[Protected batch result](batches/344-prune-reserved-batch.md)
+for 96.68% fewer arithmetic calls. B345 matches 20 native
+rotations with additive accumulation and one final lowering.
+Test a complete realistic-depth CPU switch chain with strong
+controls and separate residency accounting next.
+[Protected batch result](batches/344-prune-reserved-batch.md) ·
+[Native descriptor result](batches/345-cpu-descriptors.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

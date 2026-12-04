@@ -1,0 +1,2822 @@
+{
+  "actual_encrypted_phase": "not executed",
+  "continue_to_transparent_phase_gate": false,
+  "exact_cse_output_values_checked": [
+    30580,
+    7650,
+    17970
+  ],
+  "field": {
+    "diagonal": {
+      "direct_columns": {
+        "all_exact": true,
+        "fit_only_centers": [
+          2785,
+          2396,
+          2439,
+          2395,
+          2854,
+          2945,
+          3590,
+          2848,
+          3025,
+          3144
+        ],
+        "splits_fit_validation_held": [
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4480
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 5715
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4562
+          }
+        ]
+      },
+      "joint_sum_last": {
+        "all_exact": true,
+        "fit_only_centers": [
+          2785,
+          2396,
+          2439,
+          2395,
+          2854,
+          2945,
+          3590,
+          2848,
+          3025,
+          4532
+        ],
+        "splits_fit_validation_held": [
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4480
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 5715
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4562
+          }
+        ]
+      }
+    },
+    "diagonal_plus_one_cross": {
+      "direct_columns": {
+        "all_exact": true,
+        "fit_only_centers": [
+          2848,
+          2885,
+          2851,
+          2707,
+          3501,
+          2894,
+          3394,
+          3047,
+          2900,
+          2732
+        ],
+        "splits_fit_validation_held": [
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4436
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 6323
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4629
+          }
+        ]
+      },
+      "joint_sum_last": {
+        "all_exact": true,
+        "fit_only_centers": [
+          2848,
+          2885,
+          2851,
+          2707,
+          3501,
+          2894,
+          3394,
+          3047,
+          2900,
+          4403
+        ],
+        "splits_fit_validation_held": [
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4436
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 6323
+          },
+          {
+            "field_wraps": 0,
+            "first_incorrect": null,
+            "incorrect_released_words": 0,
+            "maximum_abs_centered": 4629
+          }
+        ]
+      }
+    }
+  },
+  "fit_validation_held_rows": [
+    3058,
+    765,
+    1797
+  ],
+  "held": {
+    "b336_score_only_clear_rounded_f12": {
+      "mean_per_query_one_hot_sse": "659101625/2512388096",
+      "one_hot_sse_words": 7909219500,
+      "outside_probability_interval_words": 7150,
+      "rows": 1797,
+      "top1": 1612
+    },
+    "diagonal": {
+      "mean_per_query_one_hot_sse": "8535148501/30148657152",
+      "one_hot_sse_words": 8535148501,
+      "outside_probability_interval_words": 6760,
+      "rows": 1797,
+      "top1": 1616
+    },
+    "diagonal_plus_one_cross": {
+      "mean_per_query_one_hot_sse": "8455688645/30148657152",
+      "one_hot_sse_words": 8455688645,
+      "outside_probability_interval_words": 6722,
+      "rows": 1797,
+      "top1": 1610
+    },
+    "original_f12": {
+      "mean_per_query_one_hot_sse": "1325011761/5024776192",
+      "one_hot_sse_words": 7950070566,
+      "outside_probability_interval_words": 7126,
+      "rows": 1797,
+      "top1": 1612
+    }
+  },
+  "held_gate_passed": false,
+  "hidden_scale": 32,
+  "models": {
+    "diagonal": {
+      "integer_coefficients": [
+        [
+          494,
+          77,
+          -15,
+          -7,
+          -15,
+          -24,
+          -5,
+          15,
+          -20,
+          -5,
+          2,
+          3,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          -1
+        ],
+        [
+          -30,
+          -7,
+          49,
+          25,
+          -3,
+          -16,
+          -10,
+          -4,
+          -6,
+          17,
+          -4,
+          0,
+          4,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          -231,
+          -8,
+          2,
+          9,
+          6,
+          -9,
+          -1,
+          2,
+          -16,
+          -12,
+          -10,
+          -1,
+          0,
+          3,
+          -1,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          -65,
+          -21,
+          -10,
+          3,
+          20,
+          -10,
+          9,
+          -19,
+          -16,
+          -6,
+          -11,
+          0,
+          0,
+          -1,
+          5,
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          -1
+        ],
+        [
+          2279,
+          -7,
+          -3,
+          -21,
+          -26,
+          133,
+          -18,
+          14,
+          -18,
+          -11,
+          -9,
+          -1,
+          -1,
+          0,
+          0,
+          2,
+          0,
+          -1,
+          -1,
+          0,
+          0
+        ],
+        [
+          -132,
+          -21,
+          -6,
+          -11,
+          15,
+          -10,
+          2,
+          15,
+          -15,
+          -19,
+          6,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          4,
+          -1,
+          0,
+          0,
+          -1
+        ],
+        [
+          1,
+          -2,
+          -7,
+          -1,
+          0,
+          -14,
+          8,
+          -8,
+          -9,
+          12,
+          -15,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          4,
+          0,
+          -1,
+          1
+        ],
+        [
+          1436,
+          -2,
+          -1,
+          12,
+          13,
+          -13,
+          10,
+          3,
+          140,
+          4,
+          -5,
+          0,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          3,
+          0,
+          -1
+        ],
+        [
+          -62,
+          0,
+          6,
+          -2,
+          -8,
+          -18,
+          -1,
+          8,
+          -20,
+          11,
+          -10,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          5,
+          -1
+        ],
+        [
+          406,
+          -8,
+          -16,
+          -8,
+          -2,
+          -17,
+          6,
+          -27,
+          -20,
+          9,
+          57,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          -1,
+          5
+        ]
+      ],
+      "pair": null,
+      "ridge": "4",
+      "validation": {
+        "mean_per_query_one_hot_sse": "1647386671/6417285120",
+        "one_hot_sse_words": 3294773342,
+        "outside_probability_interval_words": 3036,
+        "rows": 765,
+        "top1": 708
+      }
+    },
+    "diagonal_plus_one_cross": {
+      "integer_coefficients": [
+        [
+          505,
+          76,
+          -16,
+          -8,
+          -15,
+          -26,
+          -6,
+          18,
+          -21,
+          -5,
+          2,
+          3,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          -1,
+          0
+        ],
+        [
+          -98,
+          -6,
+          46,
+          32,
+          -3,
+          -16,
+          -10,
+          -2,
+          -5,
+          20,
+          -3,
+          0,
+          5,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          -169,
+          -8,
+          2,
+          -2,
+          10,
+          -10,
+          0,
+          3,
+          -17,
+          -11,
+          -11,
+          -1,
+          -1,
+          4,
+          -2,
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          -62,
+          -22,
+          -10,
+          4,
+          8,
+          -11,
+          11,
+          -24,
+          -17,
+          -7,
+          -11,
+          0,
+          0,
+          -1,
+          6,
+          1,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          0
+        ],
+        [
+          2240,
+          -4,
+          0,
+          -22,
+          -26,
+          141,
+          -12,
+          18,
+          -16,
+          -4,
+          -7,
+          -1,
+          -1,
+          0,
+          1,
+          3,
+          0,
+          -1,
+          -1,
+          0,
+          0,
+          -1
+        ],
+        [
+          -162,
+          -21,
+          -8,
+          -11,
+          15,
+          -12,
+          2,
+          15,
+          -17,
+          -7,
+          4,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          4,
+          -1,
+          0,
+          0,
+          -1,
+          -2
+        ],
+        [
+          62,
+          -4,
+          -8,
+          -1,
+          -1,
+          -17,
+          5,
+          -19,
+          -13,
+          10,
+          -18,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          4,
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          1355,
+          2,
+          4,
+          18,
+          21,
+          -10,
+          11,
+          10,
+          149,
+          4,
+          -1,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          4,
+          -1,
+          -1,
+          1
+        ],
+        [
+          -7,
+          -1,
+          6,
+          -1,
+          -8,
+          -21,
+          -4,
+          10,
+          -21,
+          -4,
+          -11,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          5,
+          -1,
+          0
+        ],
+        [
+          433,
+          -11,
+          -17,
+          -9,
+          -1,
+          -19,
+          1,
+          -28,
+          -22,
+          3,
+          55,
+          0,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          -1,
+          -1,
+          5,
+          1
+        ]
+      ],
+      "pair": [
+        5,
+        8
+      ],
+      "ridge": "1",
+      "validation": {
+        "mean_per_query_one_hot_sse": "40577329/160432128",
+        "one_hot_sse_words": 3246186320,
+        "outside_probability_interval_words": 2997,
+        "rows": 765,
+        "top1": 708
+      }
+    }
+  },
+  "native_timing": "not executed",
+  "optdigits_input_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+  "physical_contract_cost_forecast": {
+    "bgv_sparse": {
+      "cse_requires_subtracting_two_existing_squares_and_half_weight": true,
+      "extra_limb_products_in_cse_one_sum_square": 18,
+      "extra_limb_products_in_direct_cross": 27,
+      "full_input_q": [
+        1125899906826241,
+        4773235761119233,
+        33538049,
+        33292289
+      ],
+      "key_bank_bytes_if_same_profile": 0,
+      "live_second_q": [
+        1125899906826241,
+        4773235761119233
+      ],
+      "matched_original_score_scale": "0x1.ce1fp+16",
+      "pre_second_tensor_q": [
+        1125899906826241,
+        4773235761119233,
+        33538049
+      ],
+      "serialized_score_q": [
+        1125899906826241
+      ],
+      "ten_scores_and_request_bytes_both_profiles": 22614080
+    },
+    "ci": {
+      "cse_requires_subtracting_two_existing_squares_and_half_weight": true,
+      "extra_limb_products_in_cse_one_sum_square": 24,
+      "extra_limb_products_in_direct_cross": 36,
+      "full_input_q": [
+        288230376150630401,
+        557057,
+        709405579511070721,
+        17592186175489,
+        12230197249
+      ],
+      "key_bank_bytes_if_same_profile": 0,
+      "live_second_q": [
+        288230376150630401,
+        557057,
+        709405579511070721
+      ],
+      "matched_original_score_scale": "0x1.000436b4c75db57dbd7928d849a90448p+56",
+      "pre_second_tensor_q": [
+        288230376150630401,
+        557057,
+        709405579511070721,
+        17592186175489
+      ],
+      "serialized_score_q": [
+        288230376150630401,
+        557057
+      ],
+      "ten_scores_and_request_bytes_both_profiles": 32436288
+    }
+  },
+  "relative_held_sse_reduction": "-109293829/1581843900",
+  "schema": "mollu/batch-341/classifier-hidden-cross/v1",
+  "signed_field_gate_passed": true,
+  "signed_output_scale": 4096,
+  "source_sha256": {
+    "benchmarks/batch-335-n8192-ordinary-lwe.json": "447062766f1a1e7e9e4d68173b1a3a4fd17307637c4c8969f1225cd75bae61de",
+    "benchmarks/batch-336-live-score-calibration.json": "aa13cc8fa83ebbcc0f021cc69af7d57e5ece4b541daa1994ef8dfdba945b9785",
+    "experiments/stories_b341_hidden_cross_classifier.py": "493e7132f830bb2b1225f3a390bc1b50699b29342e344aa7d35a90f8f720dc93",
+    "research/batches/341-hidden-cross-classifier-spec.md": "25fdafc955dfd9b583caffacc0ee6ff68b1302c1d50e45ebec10301ae713c7dd"
+  },
+  "strongest_held_control": "b336_score_only_clear_rounded_f12",
+  "t": 147457,
+  "trial_roster": [
+    {
+      "cross": null,
+      "loss": 3346246906,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        0,
+        1
+      ],
+      "loss": 3327867845,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        2
+      ],
+      "loss": 3358132343,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        3
+      ],
+      "loss": 3264600782,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        0,
+        4
+      ],
+      "loss": 3372715811,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        5
+      ],
+      "loss": 3355689274,
+      "ridge": "1/4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        0,
+        6
+      ],
+      "loss": 3338235368,
+      "ridge": "1/4",
+      "top1": 705
+    },
+    {
+      "cross": [
+        0,
+        7
+      ],
+      "loss": 3338410424,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        8
+      ],
+      "loss": 3346682800,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        0,
+        9
+      ],
+      "loss": 3354243320,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        1,
+        2
+      ],
+      "loss": 3364621322,
+      "ridge": "1/4",
+      "top1": 705
+    },
+    {
+      "cross": [
+        1,
+        3
+      ],
+      "loss": 3342305688,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        4
+      ],
+      "loss": 3311653693,
+      "ridge": "1/4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        1,
+        5
+      ],
+      "loss": 3357065460,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        6
+      ],
+      "loss": 3353309730,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        1,
+        7
+      ],
+      "loss": 3344149315,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        1,
+        8
+      ],
+      "loss": 3291589701,
+      "ridge": "1/4",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        9
+      ],
+      "loss": 3338627553,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        3
+      ],
+      "loss": 3342591743,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        2,
+        4
+      ],
+      "loss": 3433017383,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        2,
+        5
+      ],
+      "loss": 3343611033,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        6
+      ],
+      "loss": 3319035391,
+      "ridge": "1/4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        2,
+        7
+      ],
+      "loss": 3293684202,
+      "ridge": "1/4",
+      "top1": 711
+    },
+    {
+      "cross": [
+        2,
+        8
+      ],
+      "loss": 3332651237,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        2,
+        9
+      ],
+      "loss": 3373273875,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        4
+      ],
+      "loss": 3333012471,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        5
+      ],
+      "loss": 3263157796,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        3,
+        6
+      ],
+      "loss": 3324213187,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        7
+      ],
+      "loss": 3426074831,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        3,
+        8
+      ],
+      "loss": 3301132283,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        9
+      ],
+      "loss": 3361453565,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        4,
+        5
+      ],
+      "loss": 3301190864,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        4,
+        6
+      ],
+      "loss": 3323680166,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        4,
+        7
+      ],
+      "loss": 3367115740,
+      "ridge": "1/4",
+      "top1": 705
+    },
+    {
+      "cross": [
+        4,
+        8
+      ],
+      "loss": 3284324403,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        4,
+        9
+      ],
+      "loss": 3416753283,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        5,
+        6
+      ],
+      "loss": 3321666176,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        5,
+        7
+      ],
+      "loss": 3380232636,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        5,
+        8
+      ],
+      "loss": 3265744145,
+      "ridge": "1/4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        5,
+        9
+      ],
+      "loss": 3299484838,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        6,
+        7
+      ],
+      "loss": 3428598207,
+      "ridge": "1/4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        6,
+        8
+      ],
+      "loss": 3323788521,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        6,
+        9
+      ],
+      "loss": 3383481595,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        7,
+        8
+      ],
+      "loss": 3359264457,
+      "ridge": "1/4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        7,
+        9
+      ],
+      "loss": 3386532766,
+      "ridge": "1/4",
+      "top1": 703
+    },
+    {
+      "cross": [
+        8,
+        9
+      ],
+      "loss": 3323426669,
+      "ridge": "1/4",
+      "top1": 707
+    },
+    {
+      "cross": null,
+      "loss": 3350081710,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        1
+      ],
+      "loss": 3314089136,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        2
+      ],
+      "loss": 3317560020,
+      "ridge": "1",
+      "top1": 709
+    },
+    {
+      "cross": [
+        0,
+        3
+      ],
+      "loss": 3294690502,
+      "ridge": "1",
+      "top1": 702
+    },
+    {
+      "cross": [
+        0,
+        4
+      ],
+      "loss": 3362320855,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        5
+      ],
+      "loss": 3319915177,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        0,
+        6
+      ],
+      "loss": 3322205029,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        7
+      ],
+      "loss": 3361078033,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        0,
+        8
+      ],
+      "loss": 3361058389,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        9
+      ],
+      "loss": 3300919229,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        1,
+        2
+      ],
+      "loss": 3373440127,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        1,
+        3
+      ],
+      "loss": 3318702893,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        1,
+        4
+      ],
+      "loss": 3317119299,
+      "ridge": "1",
+      "top1": 710
+    },
+    {
+      "cross": [
+        1,
+        5
+      ],
+      "loss": 3409937129,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        6
+      ],
+      "loss": 3357491424,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        1,
+        7
+      ],
+      "loss": 3359990823,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        1,
+        8
+      ],
+      "loss": 3343469819,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        1,
+        9
+      ],
+      "loss": 3325830460,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        3
+      ],
+      "loss": 3330778560,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        4
+      ],
+      "loss": 3362268271,
+      "ridge": "1",
+      "top1": 710
+    },
+    {
+      "cross": [
+        2,
+        5
+      ],
+      "loss": 3314503920,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        6
+      ],
+      "loss": 3316600114,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        2,
+        7
+      ],
+      "loss": 3314364935,
+      "ridge": "1",
+      "top1": 709
+    },
+    {
+      "cross": [
+        2,
+        8
+      ],
+      "loss": 3332179352,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        2,
+        9
+      ],
+      "loss": 3343214927,
+      "ridge": "1",
+      "top1": 709
+    },
+    {
+      "cross": [
+        3,
+        4
+      ],
+      "loss": 3355789099,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        3,
+        5
+      ],
+      "loss": 3344333913,
+      "ridge": "1",
+      "top1": 704
+    },
+    {
+      "cross": [
+        3,
+        6
+      ],
+      "loss": 3303799846,
+      "ridge": "1",
+      "top1": 703
+    },
+    {
+      "cross": [
+        3,
+        7
+      ],
+      "loss": 3329345136,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        3,
+        8
+      ],
+      "loss": 3308045054,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        9
+      ],
+      "loss": 3368627879,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        4,
+        5
+      ],
+      "loss": 3285441778,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        4,
+        6
+      ],
+      "loss": 3317241393,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        4,
+        7
+      ],
+      "loss": 3303525155,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": [
+        4,
+        8
+      ],
+      "loss": 3316812767,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        4,
+        9
+      ],
+      "loss": 3292248956,
+      "ridge": "1",
+      "top1": 711
+    },
+    {
+      "cross": [
+        5,
+        6
+      ],
+      "loss": 3327873824,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        5,
+        7
+      ],
+      "loss": 3389673264,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        5,
+        8
+      ],
+      "loss": 3246186320,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        5,
+        9
+      ],
+      "loss": 3320388286,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        6,
+        7
+      ],
+      "loss": 3440328507,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        6,
+        8
+      ],
+      "loss": 3328324210,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        6,
+        9
+      ],
+      "loss": 3374661825,
+      "ridge": "1",
+      "top1": 708
+    },
+    {
+      "cross": [
+        7,
+        8
+      ],
+      "loss": 3341792221,
+      "ridge": "1",
+      "top1": 706
+    },
+    {
+      "cross": [
+        7,
+        9
+      ],
+      "loss": 3358401150,
+      "ridge": "1",
+      "top1": 705
+    },
+    {
+      "cross": [
+        8,
+        9
+      ],
+      "loss": 3337571659,
+      "ridge": "1",
+      "top1": 707
+    },
+    {
+      "cross": null,
+      "loss": 3294773342,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        1
+      ],
+      "loss": 3283135546,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        2
+      ],
+      "loss": 3335165907,
+      "ridge": "4",
+      "top1": 704
+    },
+    {
+      "cross": [
+        0,
+        3
+      ],
+      "loss": 3277839830,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        4
+      ],
+      "loss": 3299555995,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        0,
+        5
+      ],
+      "loss": 3284633111,
+      "ridge": "4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        0,
+        6
+      ],
+      "loss": 3308453834,
+      "ridge": "4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        0,
+        7
+      ],
+      "loss": 3298341013,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        8
+      ],
+      "loss": 3289895451,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        0,
+        9
+      ],
+      "loss": 3308838055,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        2
+      ],
+      "loss": 3296580209,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        1,
+        3
+      ],
+      "loss": 3278884145,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        4
+      ],
+      "loss": 3292765340,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        1,
+        5
+      ],
+      "loss": 3303920212,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        6
+      ],
+      "loss": 3291228477,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        7
+      ],
+      "loss": 3352005333,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        1,
+        8
+      ],
+      "loss": 3264201522,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        1,
+        9
+      ],
+      "loss": 3317435884,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        3
+      ],
+      "loss": 3309021386,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        4
+      ],
+      "loss": 3270846787,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        2,
+        5
+      ],
+      "loss": 3298347432,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        2,
+        6
+      ],
+      "loss": 3323241031,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        2,
+        7
+      ],
+      "loss": 3299353560,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        2,
+        8
+      ],
+      "loss": 3292934659,
+      "ridge": "4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        2,
+        9
+      ],
+      "loss": 3320892064,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        4
+      ],
+      "loss": 3333015403,
+      "ridge": "4",
+      "top1": 706
+    },
+    {
+      "cross": [
+        3,
+        5
+      ],
+      "loss": 3294925650,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        3,
+        6
+      ],
+      "loss": 3316973290,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        3,
+        7
+      ],
+      "loss": 3276227590,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        3,
+        8
+      ],
+      "loss": 3303774182,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        3,
+        9
+      ],
+      "loss": 3377345038,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        4,
+        5
+      ],
+      "loss": 3316679225,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        4,
+        6
+      ],
+      "loss": 3281212661,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        4,
+        7
+      ],
+      "loss": 3354723233,
+      "ridge": "4",
+      "top1": 705
+    },
+    {
+      "cross": [
+        4,
+        8
+      ],
+      "loss": 3353391470,
+      "ridge": "4",
+      "top1": 711
+    },
+    {
+      "cross": [
+        4,
+        9
+      ],
+      "loss": 3272495241,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        5,
+        6
+      ],
+      "loss": 3288069279,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        5,
+        7
+      ],
+      "loss": 3278778670,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        5,
+        8
+      ],
+      "loss": 3266748341,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        5,
+        9
+      ],
+      "loss": 3275166976,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        6,
+        7
+      ],
+      "loss": 3284518978,
+      "ridge": "4",
+      "top1": 709
+    },
+    {
+      "cross": [
+        6,
+        8
+      ],
+      "loss": 3296451823,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        6,
+        9
+      ],
+      "loss": 3329573819,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        7,
+        8
+      ],
+      "loss": 3388457645,
+      "ridge": "4",
+      "top1": 707
+    },
+    {
+      "cross": [
+        7,
+        9
+      ],
+      "loss": 3286718494,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": [
+        8,
+        9
+      ],
+      "loss": 3281207043,
+      "ridge": "4",
+      "top1": 708
+    },
+    {
+      "cross": null,
+      "loss": 3565743447,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        0,
+        1
+      ],
+      "loss": 3584342196,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        0,
+        2
+      ],
+      "loss": 3549858476,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        0,
+        3
+      ],
+      "loss": 3569029401,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        0,
+        4
+      ],
+      "loss": 3567464883,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        0,
+        5
+      ],
+      "loss": 3565467030,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": [
+        0,
+        6
+      ],
+      "loss": 3574315820,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        0,
+        7
+      ],
+      "loss": 3551997718,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        0,
+        8
+      ],
+      "loss": 3564899278,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        0,
+        9
+      ],
+      "loss": 3564810425,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        2
+      ],
+      "loss": 3561021974,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        3
+      ],
+      "loss": 3559218339,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        1,
+        4
+      ],
+      "loss": 3555857303,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        5
+      ],
+      "loss": 3566614458,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        6
+      ],
+      "loss": 3566704234,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        1,
+        7
+      ],
+      "loss": 3559239437,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        1,
+        8
+      ],
+      "loss": 3580178433,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        1,
+        9
+      ],
+      "loss": 3578227897,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        2,
+        3
+      ],
+      "loss": 3564277025,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        2,
+        4
+      ],
+      "loss": 3512695169,
+      "ridge": "16",
+      "top1": 707
+    },
+    {
+      "cross": [
+        2,
+        5
+      ],
+      "loss": 3554801249,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        2,
+        6
+      ],
+      "loss": 3551035675,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        2,
+        7
+      ],
+      "loss": 3531981979,
+      "ridge": "16",
+      "top1": 705
+    },
+    {
+      "cross": [
+        2,
+        8
+      ],
+      "loss": 3569593784,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        2,
+        9
+      ],
+      "loss": 3566570136,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        3,
+        4
+      ],
+      "loss": 3589710036,
+      "ridge": "16",
+      "top1": 709
+    },
+    {
+      "cross": [
+        3,
+        5
+      ],
+      "loss": 3567597987,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": [
+        3,
+        6
+      ],
+      "loss": 3560150297,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        3,
+        7
+      ],
+      "loss": 3562177535,
+      "ridge": "16",
+      "top1": 704
+    },
+    {
+      "cross": [
+        3,
+        8
+      ],
+      "loss": 3553576237,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        3,
+        9
+      ],
+      "loss": 3579040430,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": [
+        4,
+        5
+      ],
+      "loss": 3620045770,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": [
+        4,
+        6
+      ],
+      "loss": 3606438718,
+      "ridge": "16",
+      "top1": 697
+    },
+    {
+      "cross": [
+        4,
+        7
+      ],
+      "loss": 3522460261,
+      "ridge": "16",
+      "top1": 705
+    },
+    {
+      "cross": [
+        4,
+        8
+      ],
+      "loss": 3586018632,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        4,
+        9
+      ],
+      "loss": 3578822806,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        5,
+        6
+      ],
+      "loss": 3560812697,
+      "ridge": "16",
+      "top1": 700
+    },
+    {
+      "cross": [
+        5,
+        7
+      ],
+      "loss": 3570939979,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        5,
+        8
+      ],
+      "loss": 3564626210,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": [
+        5,
+        9
+      ],
+      "loss": 3550518118,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        6,
+        7
+      ],
+      "loss": 3554837421,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        6,
+        8
+      ],
+      "loss": 3565200308,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        6,
+        9
+      ],
+      "loss": 3561750918,
+      "ridge": "16",
+      "top1": 702
+    },
+    {
+      "cross": [
+        7,
+        8
+      ],
+      "loss": 3595677177,
+      "ridge": "16",
+      "top1": 703
+    },
+    {
+      "cross": [
+        7,
+        9
+      ],
+      "loss": 3547322335,
+      "ridge": "16",
+      "top1": 705
+    },
+    {
+      "cross": [
+        8,
+        9
+      ],
+      "loss": 3577265932,
+      "ridge": "16",
+      "top1": 701
+    },
+    {
+      "cross": null,
+      "loss": 4494528936,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        0,
+        1
+      ],
+      "loss": 4488899703,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        0,
+        2
+      ],
+      "loss": 4492462586,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        0,
+        3
+      ],
+      "loss": 4498748953,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        0,
+        4
+      ],
+      "loss": 4396224724,
+      "ridge": "64",
+      "top1": 696
+    },
+    {
+      "cross": [
+        0,
+        5
+      ],
+      "loss": 4485415966,
+      "ridge": "64",
+      "top1": 696
+    },
+    {
+      "cross": [
+        0,
+        6
+      ],
+      "loss": 4469686459,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        0,
+        7
+      ],
+      "loss": 4464442560,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        0,
+        8
+      ],
+      "loss": 4493006577,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        0,
+        9
+      ],
+      "loss": 4498285638,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        1,
+        2
+      ],
+      "loss": 4501257867,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        1,
+        3
+      ],
+      "loss": 4495075207,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        1,
+        4
+      ],
+      "loss": 4417406709,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        1,
+        5
+      ],
+      "loss": 4415629192,
+      "ridge": "64",
+      "top1": 693
+    },
+    {
+      "cross": [
+        1,
+        6
+      ],
+      "loss": 4495082338,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        1,
+        7
+      ],
+      "loss": 4485407648,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        1,
+        8
+      ],
+      "loss": 4488879840,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        1,
+        9
+      ],
+      "loss": 4496011445,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        2,
+        3
+      ],
+      "loss": 4489326947,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        2,
+        4
+      ],
+      "loss": 4551058882,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        2,
+        5
+      ],
+      "loss": 4486463136,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        2,
+        6
+      ],
+      "loss": 4507153592,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        2,
+        7
+      ],
+      "loss": 4433935864,
+      "ridge": "64",
+      "top1": 698
+    },
+    {
+      "cross": [
+        2,
+        8
+      ],
+      "loss": 4489843481,
+      "ridge": "64",
+      "top1": 696
+    },
+    {
+      "cross": [
+        2,
+        9
+      ],
+      "loss": 4494341285,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        3,
+        4
+      ],
+      "loss": 4488503686,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        3,
+        5
+      ],
+      "loss": 4425388666,
+      "ridge": "64",
+      "top1": 693
+    },
+    {
+      "cross": [
+        3,
+        6
+      ],
+      "loss": 4482320766,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        3,
+        7
+      ],
+      "loss": 4490564535,
+      "ridge": "64",
+      "top1": 696
+    },
+    {
+      "cross": [
+        3,
+        8
+      ],
+      "loss": 4482563305,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        3,
+        9
+      ],
+      "loss": 4495601890,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        4,
+        5
+      ],
+      "loss": 4482295435,
+      "ridge": "64",
+      "top1": 696
+    },
+    {
+      "cross": [
+        4,
+        6
+      ],
+      "loss": 4538396833,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        4,
+        7
+      ],
+      "loss": 4334439039,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        4,
+        8
+      ],
+      "loss": 4435748110,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        4,
+        9
+      ],
+      "loss": 4484421228,
+      "ridge": "64",
+      "top1": 693
+    },
+    {
+      "cross": [
+        5,
+        6
+      ],
+      "loss": 4509127874,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        5,
+        7
+      ],
+      "loss": 4443726038,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        5,
+        8
+      ],
+      "loss": 4493504188,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        5,
+        9
+      ],
+      "loss": 4495552380,
+      "ridge": "64",
+      "top1": 695
+    },
+    {
+      "cross": [
+        6,
+        7
+      ],
+      "loss": 4512422966,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        6,
+        8
+      ],
+      "loss": 4501431112,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        6,
+        9
+      ],
+      "loss": 4440851673,
+      "ridge": "64",
+      "top1": 692
+    },
+    {
+      "cross": [
+        7,
+        8
+      ],
+      "loss": 4494243490,
+      "ridge": "64",
+      "top1": 697
+    },
+    {
+      "cross": [
+        7,
+        9
+      ],
+      "loss": 4492105877,
+      "ridge": "64",
+      "top1": 694
+    },
+    {
+      "cross": [
+        8,
+        9
+      ],
+      "loss": 4491800397,
+      "ridge": "64",
+      "top1": 695
+    }
+  ]
+}

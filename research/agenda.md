@@ -84,13 +84,16 @@ cannot rescue the failed B315 basis. B322 measures all three
 qualified complete transactions in 12 eligible blocks. B321 saves
 41.49% paired wall against B319 CI and 9.13% against B316 at equal
 BGV frame size. Adopt the smaller codec for this fixed workload.
-The next experiment tests a public per-feature anchor and separate
-energy channels on the B265 Stories260K cut. Charge both channels
-through the first encrypted nonlinear consumer before native timing.
+The public per-feature anchor fails the B323 interval and cost
+screen on the B265 Stories260K cut. The fixed F22 residual also
+fails the stronger fitted normalization gate for any shared
+scalar on two held-out inputs. Test separately quantized owner
+operands for the continuation, charging both layouts and keys.
 [B320 parity result](batches/320-bgv-even-chart-scout.md) ·
 [B321 native packing](batches/321-bgv-native-sparse.md) ·
 [B322 comparison](batches/322-classifier-n8192-live-square.md) ·
-[Decision and next gate](decisions/batch-322.md)
+[B323 exact screen](batches/323-anchored-energy.md) ·
+[Decision and next gate](decisions/batch-323.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

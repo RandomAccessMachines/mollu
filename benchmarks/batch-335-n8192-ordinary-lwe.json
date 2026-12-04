@@ -1,0 +1,232 @@
+{
+  "attack_roster": [
+    "primal_usvp",
+    "dual"
+  ],
+  "bound_campaign_client_contexts": 72,
+  "campaign_revision": "1995caf47455bc49ba340f18aafca9d852f0dc23",
+  "campaign_run_uuid": "f6cdb371-b9bb-47ae-a60f-7e8264fdc934",
+  "cost_model": "RC.MATZOV",
+  "direct_dual_success_probability": 0.99,
+  "driver_sha256": "c9fa3171189dcec37e16b139bcb4397539ba73c14b19121be92198a0b32359db",
+  "environment": {
+    "limits": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "sage": "10.8",
+    "scipy": "1.16.3"
+  },
+  "estimator_revision": "67e4e7d7f658b572128c22698a0fb6226e1e8358",
+  "input_sha256": {
+    "benchmarks/batch-241-early-bgv-transaction/ordinary-lwe.json": "fc1e9659129b5bc3dd0a2baaf70730d5dbf9f7dd4fb79bc3ad2da20aed912e60",
+    "benchmarks/batch-314-security-fairness-scout.json": "741a864f5e913d83cde644fdae2e2c4d45b20cf2ac05434f552b9d91ddf7eb24",
+    "benchmarks/batch-319-ci-n8192-native-raw.json.gz": "429ec29bcc476634f0848470d563eb8afb0a6f50e9436e49c3bb406ce0c0e088",
+    "benchmarks/batch-321-bgv-native-sparse-raw.json.gz": "4480c9d3303a782bc1ba9f40925ac5e155c3888d8ec4f313e93e43b5f560170f",
+    "benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/campaign.json": "d565348f1ed347e60a6808d397cf6d66179ba8a9bce7a7715985fa8980c161d1",
+    "benchmarks/batch-322-n8192-live-square-client/f6cdb371-b9bb-47ae-a60f-7e8264fdc934/summary.json": "c8b39d5a7698a67814f2e31929829be25debe8f4bc90617f8c22f5009b1f0023"
+  },
+  "profiles": {
+    "bgv_sparse": {
+      "computed_modulus_integer": "6000592291478864828896609239679922913687109633",
+      "constant_coefficient_projection": "standard_signed_mask",
+      "diagnostic_plaintext_slots": 4096,
+      "error": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "evaluation_keys": 0,
+      "log2_q": 152.07186917962017,
+      "ordered_q": [
+        1125899906826241,
+        4773235761119233,
+        33538049,
+        33292289
+      ],
+      "p": [],
+      "profile": "b321-sparse-bgv-n8192",
+      "public_encryption_keys": 0,
+      "qualifying_source_revision": "3142d5a1dc7fb35f7b68d17b483554849e22c9ec",
+      "reply_q_prefixes": [
+        [
+          1125899906826241
+        ],
+        [
+          1125899906826241,
+          4773235761119233
+        ]
+      ],
+      "request_bytes": 20054048,
+      "ring": "Standard",
+      "ring_coefficient_rank": 8192,
+      "secret": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "symmetric_ring_masks_per_secret": 64
+    },
+    "ci": {
+      "computed_modulus_integer": "24506836775412143835990253278122386836089325983441310440040431617",
+      "constant_coefficient_projection": "ci_doubled_nonconstant_mask",
+      "diagnostic_plaintext_slots": 4096,
+      "error": {
+        "Bound": 19.2,
+        "Sigma": 3.2,
+        "Type": "DiscreteGaussian"
+      },
+      "evaluation_keys": 0,
+      "log2_q": 213.89658235287783,
+      "ordered_q": [
+        288230376150630401,
+        557057,
+        709405579511070721,
+        17592186175489,
+        12230197249
+      ],
+      "p": [],
+      "profile": "b319-sized-ci-n8192",
+      "public_encryption_keys": 0,
+      "qualifying_source_revision": "d62d4ade7044e0ab5fcc31decb37b36ed00f23d8",
+      "reply_q_prefixes": [
+        [
+          288230376150630401,
+          557057
+        ],
+        [
+          288230376150630401,
+          557057,
+          709405579511070721
+        ]
+      ],
+      "request_bytes": 28442656,
+      "ring": "ConjugateInvariant",
+      "ring_coefficient_rank": 8192,
+      "secret": {
+        "P": 0.6666666666666666,
+        "Type": "Ternary"
+      },
+      "symmetric_ring_masks_per_secret": 64
+    }
+  },
+  "results": {
+    "bgv_sparse": {
+      "all_correlated_rows_as_iid": {
+        "dual": {
+          "log": "",
+          "log2_rop": 188.1764222079141,
+          "raw": {
+            "beta": "545",
+            "d": "16332",
+            "m": "8140",
+            "mem": "25802405292497769594703289816373489920",
+            "repetitions": "1",
+            "rop": "4.43350866204360e56",
+            "tag": "dual"
+          },
+          "status": "complete"
+        },
+        "primal_usvp": {
+          "log": "",
+          "log2_rop": 186.5727605488042,
+          "raw": {
+            "beta": "543",
+            "d": "15792",
+            "delta": "1.00320895440167",
+            "red": "1.45880518760484e56",
+            "rop": "1.45880518760484e56",
+            "tag": "usvp"
+          },
+          "status": "complete"
+        }
+      },
+      "one_coefficient_per_mask": {
+        "dual": {
+          "log": "",
+          "raw": {
+            "beta": "47",
+            "m": "+Infinity",
+            "mem": "+Infinity",
+            "rop": "+Infinity",
+            "tag": "dual"
+          },
+          "status": "no_finite_cost"
+        },
+        "primal_usvp": {
+          "log": "",
+          "raw": {
+            "rop": "+Infinity",
+            "tag": "usvp"
+          },
+          "status": "no_finite_cost"
+        }
+      }
+    },
+    "ci": {
+      "all_correlated_rows_as_iid": {
+        "dual": {
+          "log": "",
+          "log2_rop": 129.83390990397828,
+          "raw": {
+            "beta": "335",
+            "d": "16378",
+            "m": "8186",
+            "mem": "8239413225301688331987792",
+            "repetitions": "1",
+            "rop": "1.21311321977346e39",
+            "tag": "dual"
+          },
+          "status": "complete"
+        },
+        "primal_usvp": {
+          "log": "",
+          "log2_rop": 128.5071074135801,
+          "raw": {
+            "beta": "334",
+            "d": "15837",
+            "delta": "1.00450575096834",
+            "red": "4.83608569037900e38",
+            "rop": "4.83608569037900e38",
+            "tag": "usvp"
+          },
+          "status": "complete"
+        }
+      },
+      "one_coefficient_per_mask": {
+        "dual": {
+          "log": "",
+          "raw": {
+            "beta": "47",
+            "m": "+Infinity",
+            "mem": "+Infinity",
+            "rop": "+Infinity",
+            "tag": "dual"
+          },
+          "status": "no_finite_cost"
+        },
+        "primal_usvp": {
+          "log": "",
+          "raw": {
+            "rop": "+Infinity",
+            "tag": "usvp"
+          },
+          "status": "no_finite_cost"
+        }
+      }
+    }
+  },
+  "sample_caps": {
+    "all_correlated_rows_as_iid": 524288,
+    "one_coefficient_per_mask": 64
+  },
+  "schema": "mollu/batch-335/ordinary-lwe-screen/v1",
+  "shape_model_primal": "GSA",
+  "spec_sha256": "92fbe1095124ad9946ed16504c751e82f91cfaa60fd7a6253057dade8d1feed4",
+  "timeout_seconds": 18
+}

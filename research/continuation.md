@@ -1,20 +1,41 @@
-# Resume Mollu after the stock CtS scale obstruction
+# Resume Mollu after the wider-energy scalar precision failure
 
-**Next experiment.** Test whether a smaller energy modulus can
-keep the B265 residual accuracy and make the short coefficient
-producer usable at an EvalMod scale of `2^20`. Freeze exact
-energy q0 `16580609`, the original q1 and P0, and a separately
-priced CtS-only prime `549755486209` as the initial seed.
-Check actual residual and energy error and the derived chart
-amplitude before issuing a high refresh bank. The shorter
-scalar schedule passes at only the three lowest of the six
-tested scales. At those scales the prior stock CtS matrix
-encodes entirely to zero. The new q0 and CtS prime address the
-gain that disappeared, with a new input precision and
-exposure obligation. Preserve the declared two-half contract
-and charge the complete native normalizer if the producer
-passes. [B278 scale/encoding obstruction and new seed](batches/278-short-scale.md) ·
-[B277 truncation](batches/277-compact-scalar.md) · [B265 measured transport](batches/265-paired-transport.md)
+**Next experiment.** Keep B281's sampled wider-energy producer,
+the retained Q1 residual and the two-half chart. Screen a small
+roster of scalar input scales with a smaller CtS-only top
+prime. Below the stock gain cap, the ideal diagonal encoding
+resolution is proportional to the product of the input scale
+and that prime at fixed q0. Check each candidate's exact
+splitting primes, total modulus, stock scale guards and public
+CtS diagonal round-trip. A survivor earns a zero-mask native
+scalar trace of the shortened cosine output and each double
+angle at the frozen chart points. Require the same precision
+contract before issuing keys for the encrypted CtS. Use B265
+as the prepared transport control and charge the complete
+normalizer once a common encrypted output is available.
+[Fixed-endpoint certificate](batches/283-scale-budget.md) ·
+[B265 measured transport](batches/265-paired-transport.md)
+
+B279's small energy prime fails both model charts under the
+ideal fold. B281's wider prime and paid multiplier pass both
+prepared producers on two fresh key draws and restore a
+nonzero public CtS matrix. B282's native scalar at F = 2²⁰
+fails the precision contract with a fresh encryption and a
+zero-mask copy. B283 rules out repairing that geometry solely
+through its twelve scalar primes at F ≥ 2²⁴ and inverse output
+scale ≤ 2³³ under the strict stock schedule and adopted ordinary
+modulus-size screen. The threshold is a screen for the larger
+scale experiment. The precision required of a viable scale
+remains to be established.
+[Producer, scalar and geometry decisions](decisions/batches-279-283.md)
+
+B280 independently rejects the direct short-ring ideal
+full-phase address with one common affine encrypted side on
+the fixed RMS chart. Its larger alternative already costs
+4 GiB of modeled seeded coefficients in the tested direct bank.
+An alternative extraction dimension or correction semantics
+needs a new exact witness and accounting before reopening it.
+[Address collision and cost scope](constructions/coefficient-address-rms.md)
 
 **Retained and rejected shapes.** The full-period B268 refresh
 first loses substantial precision at CtS. B273 confirms that

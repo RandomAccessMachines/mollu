@@ -1259,3 +1259,40 @@ native carry and complex-coordinate stages. [Functional CKKS, §3.1](https://epr
 [EvalRound+](https://eprint.iacr.org/2024/1379) · [PaCo](https://eprint.iacr.org/2025/886) ·
 [B269 layout and obstruction](batches/269-periodic-rms.md) ·
 [B271 intake](batches/271-paid-scale-rms.md) · [B272 enclosure](batches/272-fused-inverse.md)
+
+## Batches 279–283 · Energy modulus, protected lookup and scalar scale guards
+
+PEGASUS uses sample extraction and homomorphic repacking. FDFB
+describes the half-domain restriction that motivated the direct
+phase-address control. B280 uses those established ideas to
+test an exact nearest-even address with a single common affine
+encrypted correction on the pinned RMS target. Its incompatible
+slopes are scoped to the frozen full chart and ideal full-phase
+address. An actual componentwise address, a smaller secret and
+a paid protected return require further analysis.
+[PEGASUS](https://eprint.iacr.org/2020/1606) · [FDFB](https://eprint.iacr.org/2021/1135) ·
+[B280 direct address](constructions/coefficient-address-rms.md)
+
+B279 and B281 adapt ordinary CKKS rescaling and stock sparse
+coefficient transforms by placing the energy and CtS primes
+separately from the scalar consumption limbs. The smaller base
+fails both charts even under the ideal fold. The wider base
+passes the tested prepared producer gate and forms nonzero
+transform plaintexts. The comparison does not measure encrypted
+functional refresh or establish an algorithmic speed or cost
+advantage. [Pinned stock CtS](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/bootstrapping/evaluator.go#L167-L198) ·
+[Reduced energy counterexample](batches/279-reduced-energy.md) ·
+[Wider energy result](batches/281-wide-energy.md)
+
+ELASM chooses scale schedules jointly with CKKS precision and
+execution costs. B282 evaluates one explicit stock schedule
+on fresh and zero-mask inputs, with a matching clear polynomial
+evaluation. B283 derives a necessary middle-prime width from two
+actual Paterson–Stockmeyer baby-step conditions, the fixed
+output-scale limit and distinct splitting primes. The certificate
+excludes a bounded parameter search for this evaluator. Wider
+scale scheduling, alternative evaluators and optimization of a
+complete functional refresh remain separate questions.
+[ELASM](https://www.usenix.org/conference/usenixsecurity23/presentation/lee-yongwoo) ·
+[Native scalar rejection](batches/282-fresh-scalar.md) ·
+[Strict scale certificate](batches/283-scale-budget.md)

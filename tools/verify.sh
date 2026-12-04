@@ -487,6 +487,11 @@ python3 -m experiments.replay_b275_independent
 python3 -m experiments.replay_b276_sparse_bridge | diff - benchmarks/batch-276-sparse-bridge-replay.json
 python3 -m experiments.replay_b277_compact_scalar > .check/b277-compact-scalar.json
 python3 experiments/stories_b278_short_scale.py --check benchmarks/batch-278-short-scale.json
+python3 -m experiments.replay_b279_reduced_energy | diff - benchmarks/batch-279-reduced-energy-replay.json
+python3 -m experiments.coefficient_address_rms --verify > .check/b280-coefficient-address.json
+python3 -m experiments.replay_b281_wide_energy | diff - benchmarks/batch-281-wide-energy-replay.json
+python3 -m experiments.replay_b282_fresh_scalar | diff - benchmarks/batch-282-fresh-scalar-replay.json
+python3 experiments/stories_b283_scale_budget.py --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

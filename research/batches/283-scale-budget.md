@@ -57,9 +57,9 @@ scale is necessary or sufficient. [B282 native rejection](282-fresh-scalar.md)
 
 Before another native draw, change the fixed basis or the
 schedule. The top prime is a directly priced degree of
-freedom. In the stock public CtS, the initialized gain is
-proportional to F and the encoding scale to the top
-prime. Increasing F while lowering that prime by a matching
+freedom. Below the stock gain cap and with fixed q₀, the
+initialized gain is proportional to F and the encoding scale
+to the top prime. Increasing F while lowering that prime by a matching
 factor preserves this public coefficient scale in the ideal
 matrix and frees bits for the scalar primes. Search only a
 small frozen roster and first check exact guard feasibility

@@ -486,6 +486,7 @@ python3 -m experiments.replay_b275_rms_reference --verify
 python3 -m experiments.replay_b275_independent
 python3 -m experiments.replay_b276_sparse_bridge | diff - benchmarks/batch-276-sparse-bridge-replay.json
 python3 -m experiments.replay_b277_compact_scalar > .check/b277-compact-scalar.json
+python3 experiments/stories_b278_short_scale.py --check benchmarks/batch-278-short-scale.json
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

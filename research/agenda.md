@@ -70,11 +70,13 @@ scalar inverse's carry domain. The separately priced H32 lift
 fits on both layouts of the frozen draw. The ideal join on
 actual producer readouts clears both gates with the declared
 real inverse allowance. The initial compact-P native scalar
-fails its stock scale schedule. A degree-28 cosine truncation
-survives the exact scalar screen and lowers the modeled prime
-count. Check its full scale schedule before further native
-key generation. [Decisions](decisions/batches-267-276.md) ·
-[B277 negative and alternative](batches/277-compact-scalar.md)
+fails its stock scale schedule. The shorter cosine yields
+three scale-feasible scalar configurations. Their actual
+stock public CtS diagonals all round to zero on the priced
+geometry. The next candidate reduces the energy modulus and
+widens the CtS prime. Test producer accuracy before a native
+refresh attempt. [Decisions](decisions/batches-267-276.md) ·
+[B278 coupled obstruction](batches/278-short-scale.md)
 
 The terminal quadratic classifier runs without rotations or
 evaluation keys in both coefficient schemes. With centered
@@ -90,7 +92,7 @@ on wire and shows no clear total time advantage.
 | Track | Current question and decision gate |
 | --- | --- |
 | Discovery | Preserve the B261, B262 and B266 counterexamples. Reopen modular evaluation only with a different energy representation that survives an exact phase check and independently recovers both outputs at a competitive wire price. The protected selector track still requires a distinct-mask, two-lane preflight. |
-| Optimization | Keep B265 as the measured prepared CKKS baseline. Retain the paid producer and H32 short transform as stage controls. Reject the frozen compact-P stock scale. Check the shortened schedule, lane handling, join and exposed keys before selecting a deployment. Keep early BGV for the qualified reusable-plan classifier. |
+| Optimization | Keep B265 as the measured prepared CKKS baseline. Retain the paid producer and H32 short transform as stage controls. Test producer precision at the smaller energy modulus before investing in the changed transform and scalar pipeline. Keep early BGV for the qualified reusable-plan classifier. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Keep the B272 scalar interval and B275 observed join outside the uniform native precision catalog. Preserve joint security and release obligations. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |
 

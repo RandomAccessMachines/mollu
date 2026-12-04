@@ -63,6 +63,7 @@ B306_FRAME = "cfc0a0b87877d8145e900553936b4690d4a0fac064889fcbe836ada6fca228c6"
 COLD_CLASSIFIER = "classifier-cold-plan"
 OUTER_COLD_CLASSIFIER = "classifier-cold-outer-rlwe"
 PAIRED_RMS = "rms-paired-transport"
+CPU_SWITCH_CHAIN = "cpu-switch-chain"
 RMS_FIXTURE_SHA256 = "17729e06b0fc164037f0d033f07269fa5da5287dc998b679e1f3f917b68b8dc0"
 RMS_B170_SHA256 = "70be323f1dfa606ff906491ae228bd5b3923b066fea0043fa0f8a3f8dd2c2a9e"
 COLD_OVERLAYS = {COLD_CLASSIFIER: "b253_overlay", OUTER_COLD_CLASSIFIER: "b256_overlay"}
@@ -84,6 +85,7 @@ PROTOCOLS = {
     COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
     OUTER_COLD_CLASSIFIER: "mollu-batch256-classifier-cold-outer-rlwe/v1",
     PAIRED_RMS: "mollu-batch265-rms-paired-transport/v1",
+    CPU_SWITCH_CHAIN: "mollu-batch346-cpu-switch-chain/v1",
 }
 CLASSIFIER_TESTS = {
     "classifier-transaction": "TestBatch239ClassifierTransaction",
@@ -146,6 +148,15 @@ def positive_int(value):
 
 def configuration(mode):
     require(mode in PROTOCOLS, f"unrecognized campaign mode {mode!r}")
+    if mode == CPU_SWITCH_CHAIN:
+        from copy import deepcopy
+
+        if __package__:
+            from .replay_b346_cpu_switch_chain import B346_CONFIG
+        else:
+            from experiments.replay_b346_cpu_switch_chain import B346_CONFIG
+
+        return deepcopy(B346_CONFIG)
     if mode == PAIRED_RMS:
         return {"mode": mode, "log_n": 13, "query_count": 32, "features": 64,
                 "draws": 12, "timed_inputs": 2, "warmups": 1, "arm_order": list(COLD_ORDERS),
@@ -299,6 +310,8 @@ def runtime_environment(config, attempt_dir, path, tmpdir):
 
 
 def go_test_args(mode):
+    if mode == CPU_SWITCH_CHAIN:
+        return ["-test.run=^TestBatch346SwitchChain$", "-test.v", "-test.timeout=75s", "-test.count=1"]
     if mode in QUANTIZED_TESTS:
         return [f"-test.run=^{QUANTIZED_TESTS[mode]}$", *GO_TEST_ARGS[1:]]
     return GO_TEST_ARGS
@@ -376,6 +389,9 @@ def validate_manifest(manifest):
         require(not prepared["source_dirty"], "classifier confirmation requires the committed source revision")
     if mode in QUANTIZED_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong quantized build")
+    if mode == CPU_SWITCH_CHAIN:
+        require(workdir.name == "ckks" and binary.name == "ckks.test" and not prepared["source_dirty"],
+                "B346 requires the committed CKKS source and prepared binary")
     if mode == PAIRED_RMS:
         require(not prepared["source_dirty"] and prepared["paired_fixture_sha256"] == RMS_FIXTURE_SHA256,
                 "B265 requires a clean prepared build and bound fixture")
@@ -502,6 +518,13 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
     require(report["compiled_source_revision"] == manifest["source_revision"], "runner source revision mismatch")
     require(type(report["execution_complete"]) is bool and type(report["accepted"]) is bool
             and report["numerical_status"] in ("pass", "fail", "unknown"), "missing runner outcome")
+    if config["mode"] == CPU_SWITCH_CHAIN:
+        if __package__:
+            from .replay_b346_cpu_switch_chain import validate_report as validate_switch_chain
+        else:
+            from experiments.replay_b346_cpu_switch_chain import validate_report as validate_switch_chain
+
+        return validate_switch_chain(report, config, started, ended)
     if config["mode"] == PAIRED_RMS:
         from experiments.replay_b265_paired_transport import validate_report as validate_paired_rms
 
@@ -612,7 +635,7 @@ def inspect_execution(observer_path, report_path):
         report = strict_json(report_bytes)
         count = validate_report(report, manifest, observer, manifest_sha, config)
         gap, interference, duration = validate_observations(observer)
-        if config["mode"] in QUANTIZED_TESTS:
+        if config["mode"] in QUANTIZED_TESTS or config["mode"] == CPU_SWITCH_CHAIN:
             executable_name = Path(manifest["command"][0]).name
             require(all(sample["campaign_process"] is None or sample["campaign_process"]["program"] == executable_name
                         for sample in observer["samples"]), "observed quantized process differs from executable image")

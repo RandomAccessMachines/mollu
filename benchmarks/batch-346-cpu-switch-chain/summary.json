@@ -1,0 +1,128 @@
+{
+  "attestation": {
+    "run_uuid": "d045d8a6-c513-43ee-b9e9-5fb8bea13d9e",
+    "protocol": "mollu-batch346-cpu-switch-chain/v1",
+    "configuration_sha256": "a7f6996a9d244a9ac217ceb597e2e441abe0ea24c0592f15ef4ff75b76fac1ec",
+    "expected_manifest_sha256": "6e68f5affcc6d042eeadc14fabe1fc6eef920fad840dd84c33d504cd8b533ba8",
+    "campaign_sha256": "4e37720b30460bc9ac25a0b50fa81cce0941caa41117654a25ad9ef6c7d2798c",
+    "executable_sha256": "c3b0631237f34fad2e1e8e7af436780b52ab200b87397e3b20dafec59185bb7a",
+    "source_revision": "59dfed578293e6400acfe2fd98b57998855815e6",
+    "source_tree_sha256": "d2a8723530df58a862154a5e56f382cb14fa06b06962a2d68ca0639baf3165b4",
+    "source_dirty": false,
+    "campaign_pid": 21539,
+    "samples_bound_to_execution": 16,
+    "observer_checks": 6,
+    "launch_to_exit_ns": 6380724041,
+    "maximum_gap_ns": 2116541791,
+    "host": {
+      "name": "leektui-MacBookPro.local",
+      "system": "Darwin",
+      "machine": "arm64",
+      "boot_identity": "1795766150:114746",
+      "clock": "mach_absolute_time()"
+    },
+    "eligibility_failure": null,
+    "eligibility": {
+      "execution_completeness": "complete",
+      "numerical_and_metadata_correctness": "pass",
+      "provenance_validation": "pass",
+      "reservation": "covers_execution",
+      "observed_interference": "none_sampled",
+      "timing_eligibility": "eligible"
+    }
+  },
+  "summary": {
+    "independent_key_draws": 4,
+    "within_key_pairs": 8,
+    "individual_blocks": [
+      {
+        "draw": 0,
+        "first": "native",
+        "pairs": [
+          {
+            "ratio": 1.0019754363376252,
+            "difference_ns": 138083,
+            "native_ns": 69900000,
+            "protected_ns": 70038083
+          },
+          {
+            "ratio": 1.0318303754702147,
+            "difference_ns": 2211666,
+            "native_ns": 69482875,
+            "protected_ns": 71694541
+          }
+        ],
+        "median_ratio": 1.0169029059039199
+      },
+      {
+        "draw": 1,
+        "first": "protected",
+        "pairs": [
+          {
+            "ratio": 1.0541470032907232,
+            "difference_ns": 3590375,
+            "native_ns": 66307917,
+            "protected_ns": 69898292
+          },
+          {
+            "ratio": 1.0444175657240329,
+            "difference_ns": 2975083,
+            "native_ns": 66979875,
+            "protected_ns": 69954958
+          }
+        ],
+        "median_ratio": 1.049282284507378
+      },
+      {
+        "draw": 2,
+        "first": "native",
+        "pairs": [
+          {
+            "ratio": 1.0056966021070592,
+            "difference_ns": 397291,
+            "native_ns": 69741750,
+            "protected_ns": 70139041
+          },
+          {
+            "ratio": 1.0088978885708726,
+            "difference_ns": 618959,
+            "native_ns": 69562458,
+            "protected_ns": 70181417
+          }
+        ],
+        "median_ratio": 1.007297245338966
+      },
+      {
+        "draw": 3,
+        "first": "protected",
+        "pairs": [
+          {
+            "ratio": 0.9970979949870228,
+            "difference_ns": -203917,
+            "native_ns": 70267625,
+            "protected_ns": 70063708
+          },
+          {
+            "ratio": 1.0060699903117423,
+            "difference_ns": 422833,
+            "native_ns": 69659584,
+            "protected_ns": 70082417
+          }
+        ],
+        "median_ratio": 1.0015839926493826
+      }
+    ],
+    "median_ratio": 1.0074839394413075,
+    "range": [
+      0.9970979949870228,
+      1.0541470032907232
+    ],
+    "median_paired_difference_ns": 520896.0,
+    "order_median_ratios": {
+      "native": 1.007297245338966,
+      "protected": 1.0252437780178876
+    },
+    "target_met": false,
+    "common_process_peak_rss_bytes": 158760960
+  }
+}

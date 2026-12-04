@@ -16,17 +16,17 @@ import (
 const pipelineExecutionUUIDEnv = "MOLLU_EXECUTION_UUID"
 const pipelineExecutionManifestEnv = "MOLLU_EXECUTION_MANIFEST"
 
-type pipelineExpectedExecution struct {
-	Schema     string                `json:"schema"`
-	UUID       string                `json:"run_uuid"`
-	Protocol   string                `json:"protocol"`
-	Revision   string                `json:"source_revision"`
-	SourceTree string                `json:"source_tree_sha256"`
-	Executable string                `json:"executable_sha256"`
-	CWD        string                `json:"working_directory"`
-	Command    []string              `json:"command"`
-	Env        map[string]string     `json:"environment"`
-	Config     pipelineConfiguration `json:"configuration"`
+type pipelineExpectedExecution[Config comparable] struct {
+	Schema     string            `json:"schema"`
+	UUID       string            `json:"run_uuid"`
+	Protocol   string            `json:"protocol"`
+	Revision   string            `json:"source_revision"`
+	SourceTree string            `json:"source_tree_sha256"`
+	Executable string            `json:"executable_sha256"`
+	CWD        string            `json:"working_directory"`
+	Command    []string          `json:"command"`
+	Env        map[string]string `json:"environment"`
+	Config     Config            `json:"configuration"`
 }
 
 type pipelineConfiguration struct {
@@ -74,6 +74,10 @@ func pipelineExecutionProtocol(mode string) string {
 // Bind the actual test executable and its launch configuration before any
 // worker is started. Legacy manual runs have no execution binding.
 func bindPipelineExecution(t *testing.T, config pipelineConfiguration) (*pipelineExecution, string) {
+	return bindPipelineLaunch(t, pipelineExecutionProtocol(config.Mode), config)
+}
+
+func bindPipelineLaunch[Config comparable](t *testing.T, protocol string, config Config) (*pipelineExecution, string) {
 	t.Helper()
 	start := time.Now().UnixNano()
 	id, path := os.Getenv(pipelineExecutionUUIDEnv), os.Getenv(pipelineExecutionManifestEnv)
@@ -85,14 +89,14 @@ func bindPipelineExecution(t *testing.T, config pipelineConfiguration) (*pipelin
 	}
 	raw, err := os.ReadFile(path)
 	raw = must(t, raw, err)
-	var expected pipelineExpectedExecution
+	var expected pipelineExpectedExecution[Config]
 	if err = json.Unmarshal(raw, &expected); err != nil {
 		t.Fatalf("read expected execution: %v", err)
 	}
 	cwd, err := os.Getwd()
 	cwd = must(t, cwd, err)
 	if expected.Schema != "mollu-execution-manifest/v1" || expected.UUID != id ||
-		expected.Protocol != pipelineExecutionProtocol(config.Mode) ||
+		expected.Protocol != protocol ||
 		expected.Config != config || !pipelineSHA(expected.SourceTree) ||
 		len(expected.Revision) != 40 || cwd != expected.CWD ||
 		!slices.Equal(os.Args, expected.Command) {

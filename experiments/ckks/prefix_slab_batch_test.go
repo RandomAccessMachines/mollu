@@ -28,6 +28,14 @@ type reservedSlabRequest struct {
 	auxiliary bool
 }
 
+func (request reservedSlabRequest) source(component int) []uint64 {
+	poly := request.id.material.Value[request.id.row][0][component]
+	if request.auxiliary {
+		return poly.P.Coeffs[request.limb]
+	}
+	return poly.Q.Coeffs[request.limb]
+}
+
 type reservedSlabSlot struct {
 	words      [2][]uint64
 	id         slabCoordinate
@@ -77,23 +85,27 @@ func newReservedSlabArena(n int) *reservedSlabArena {
 }
 
 // stage borrows the source only while filling one of the charged active slots.
-func (a *reservedSlabArena) stage(t *testing.T, at, level int, request reservedSlabRequest) {
-	t.Helper()
+func (a *reservedSlabArena) stage(at, level int, request reservedSlabRequest) error {
 	slot := &a.slots[at]
 	if slot.persistent || slot.id.material != nil {
-		t.Fatal("staging would overwrite owned key material")
+		return fmt.Errorf("staging would overwrite owned key material at slot %d", at)
 	}
 	slot.id, slot.loadedAt = request.id, level
 	slot.epoch++
-	for component, poly := range request.id.material.Value[request.id.row][0] {
-		part := poly.Q
-		if request.auxiliary {
-			part = poly.P
-		}
-		source := part.Coeffs[request.limb]
+	for component := range slot.words {
+		source := request.source(component)
 		for i, word := range source {
 			slot.words[component][i] = word % request.id.prime
 		}
+	}
+	return nil
+}
+
+func (a *reservedSlabArena) checkStage(t *testing.T, at int, request reservedSlabRequest) {
+	t.Helper()
+	slot := &a.slots[at]
+	for component := range slot.words {
+		source := request.source(component)
 		for i, word := range slot.words[component] {
 			if word >= request.id.prime || word > source[i] || (source[i]-word)%request.id.prime != 0 {
 				t.Fatalf("bad staged representative at row %d prime %d component %d coefficient %d", request.id.row, request.id.prime, component, i)
@@ -173,37 +185,20 @@ func (a *reservedSlabArena) checkExit(t *testing.T, selected map[slabCoordinate]
 	}
 }
 
-func (a *reservedSlabArena) accumulate(t *testing.T, gadget int, decks [][]reservedSlabRequest, ordinals map[slabCoordinate]int, r ringqp.Ring, digits []ringqp.Poly, accum *rlwe.Element[ringqp.Poly]) (counts reservedSlabCounts) {
-	t.Helper()
-	demand := decks[gadget]
-	level := r.RingQ.Level()
-	counts.peak = len(a.held)
-	var hits, misses []reservedSlabRequest
-	for _, request := range demand {
-		if at, ok := a.held[request.id]; ok {
-			hits = append(hits, request)
-			if a.slots[at].loadedAt != level {
-				if request.auxiliary {
-					counts.crossP++
-				} else {
-					counts.crossQ++
-				}
-			}
-		} else {
-			misses = append(misses, request)
-		}
-	}
-	counts.hits, counts.misses = len(hits), len(misses)
-	for batch := range slices.Chunk(hits, reservedBatch) {
-		for _, request := range batch {
-			a.borrow(a.held[request.id], request, r, digits, accum)
-		}
-		if err := a.consume(true); err != nil {
-			t.Fatal(err)
-		}
-		counts.hitBatches++
-	}
+type reservedSlabStep struct {
+	hits, misses []reservedSlabRequest
+	selected     map[slabCoordinate]bool
+}
 
+func planReservedSlabStep(gadget int, decks [][]reservedSlabRequest, ordinals map[slabCoordinate]int, held map[slabCoordinate]int) reservedSlabStep {
+	var step reservedSlabStep
+	for _, request := range decks[gadget] {
+		if _, ok := held[request.id]; ok {
+			step.hits = append(step.hits, request)
+		} else {
+			step.misses = append(step.misses, request)
+		}
+	}
 	// Scan future public gadget indices backwards so each entry ends with
 	// the earliest next use. Ordinals are stable across map iteration.
 	next := make(map[slabCoordinate]int)
@@ -218,11 +213,11 @@ func (a *reservedSlabArena) accumulate(t *testing.T, gadget int, decks [][]reser
 		}
 		return len(decks)
 	}
-	union := make([]slabCoordinate, 0, len(a.held)+len(misses))
-	for id := range a.held {
+	union := make([]slabCoordinate, 0, len(held)+len(step.misses))
+	for id := range held {
 		union = append(union, id)
 	}
-	for _, request := range misses {
+	for _, request := range step.misses {
 		union = append(union, request.id)
 	}
 	slices.SortFunc(union, func(a, b slabCoordinate) int {
@@ -231,38 +226,73 @@ func (a *reservedSlabArena) accumulate(t *testing.T, gadget int, decks [][]reser
 		}
 		return ordinals[a] - ordinals[b]
 	})
-	selected := make(map[slabCoordinate]bool, reservedPersistent)
+	step.selected = make(map[slabCoordinate]bool, reservedPersistent)
 	for _, id := range union[:min(len(union), reservedPersistent)] {
-		selected[id] = true
+		step.selected[id] = true
+	}
+	return step
+}
+
+// executeReservedSlabStep consumes a public plan and retains the run-time
+// ownership guards. Passing a test enables the untimed, full-plane checks.
+func (a *reservedSlabArena) executeReservedSlabStep(step reservedSlabStep, r ringqp.Ring, digits []ringqp.Poly, accum *rlwe.Element[ringqp.Poly], check *testing.T) (counts reservedSlabCounts, err error) {
+	level := r.RingQ.Level()
+	counts.peak = len(a.held)
+	counts.hits, counts.misses = len(step.hits), len(step.misses)
+	for batch := range slices.Chunk(step.hits, reservedBatch) {
+		for _, request := range batch {
+			at, ok := a.held[request.id]
+			if !ok {
+				return counts, fmt.Errorf("prepared hit has no resident slot")
+			}
+			if check != nil && a.slots[at].loadedAt != level {
+				if request.auxiliary {
+					counts.crossP++
+				} else {
+					counts.crossQ++
+				}
+			}
+			a.borrow(at, request, r, digits, accum)
+		}
+		if err := a.consume(true); err != nil {
+			return counts, err
+		}
+		counts.hitBatches++
 	}
 	for id, at := range a.held {
-		if !selected[id] {
+		if !step.selected[id] {
 			a.slots[at].id = slabCoordinate{}
 			delete(a.held, id)
 			counts.evictions++
 		}
 	}
-	vacant := make([]int, 0, reservedPersistent-len(a.held))
+	var vacancy [reservedPersistent]int
+	vacant := vacancy[:0]
 	for i, slot := range a.slots {
 		if slot.persistent && slot.id.material == nil {
 			vacant = append(vacant, i)
 		}
 	}
-	for batch := range slices.Chunk(misses, reservedBatch) {
+	for batch := range slices.Chunk(step.misses, reservedBatch) {
 		counts.peak = max(counts.peak, len(a.held)+len(batch))
 		for i, request := range batch {
-			a.stage(t, a.active[i], level, request)
+			if err := a.stage(a.active[i], level, request); err != nil {
+				return counts, err
+			}
+			if check != nil {
+				a.checkStage(check, a.active[i], request)
+			}
 			a.borrow(a.active[i], request, r, digits, accum)
 		}
 		if err := a.consume(false); err != nil {
-			t.Fatal(err)
+			return counts, err
 		}
 		counts.missBatches++
 		for i, request := range batch {
 			filled := a.active[i]
-			if selected[request.id] {
+			if step.selected[request.id] {
 				if len(vacant) == 0 {
-					t.Fatal("staged promotion has no vacant persistent owner")
+					return counts, fmt.Errorf("staged promotion has no vacant persistent owner")
 				}
 				empty := vacant[0]
 				vacant = vacant[1:]
@@ -276,8 +306,16 @@ func (a *reservedSlabArena) accumulate(t *testing.T, gadget int, decks [][]reser
 		}
 		slices.Sort(a.active)
 	}
-	a.checkExit(t, selected)
-	return counts
+	if check != nil {
+		a.checkExit(check, step.selected)
+	}
+	return counts, nil
+}
+
+func (a *reservedSlabArena) accumulate(t *testing.T, gadget int, decks [][]reservedSlabRequest, ordinals map[slabCoordinate]int, r ringqp.Ring, digits []ringqp.Poly, accum *rlwe.Element[ringqp.Poly]) reservedSlabCounts {
+	t.Helper()
+	counts, err := a.executeReservedSlabStep(planReservedSlabStep(gadget, decks, ordinals, a.held), r, digits, accum, t)
+	return must(t, counts, err)
 }
 
 func reservedSlabParameters(t *testing.T) ckks.Parameters {

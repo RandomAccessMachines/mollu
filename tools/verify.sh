@@ -514,6 +514,8 @@ python3 -m experiments.stories_b301_full_occupancy_bgv --verify
 python3 -m experiments.replay_b302_dense_native --verify
 python3 -m experiments.replay_b303_ci_scale --verify
 python3 -m experiments.replay_b304_dense_fresh_client benchmarks/batch-304-dense-fresh-client/123e2e5a-a299-4584-a006-334fdda8f2e9 --verify-summary
+python3 -m experiments.replay_b305_ci_recenter --verify
+lake env lean experiments/ReferenceCIDenseHeadroom.lean
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

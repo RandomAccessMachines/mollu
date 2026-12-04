@@ -22,13 +22,24 @@ The changed public biases and unchanged client add cost no additional ciphertext
 
 Advance `m=166` with the recentered plan as the fixed-workload CI comparison. Keep arbitrary-packet admission open. An independently suggested exact scope check repeats fresh synthetic row 2 in every slot, a legal slot vector for this model. Its clear score for column 4 is `7175`, so the recentered constant is `5966`. Under the selected final scale its ideal DC coefficient is about `0.52267113·Q0`, above the centered radius. The new replay computes the exact fraction. This demonstrates an out-of-range ideal packet without changing or extending the frozen encrypted campaign. A general service would need a valid packet-domain condition or a stronger representation. A trade-off between calibration margin and noise remains for such a condition.
 
+The integration Lean example uses the existing centered coefficient
+capacity theorem and the explicit ideal CI mean premise. If every
+decoded real slot were within `1/4` of `5966`, its mean would be at
+least `5966 − 1/4`. The exact centered Q0 mean bound lies below that
+threshold. This rules out satisfying the all-slot contract by any
+centered ideal phase for the repeated row. The binary64 FFT and Go
+runtime remain separate correspondence obligations.
+[Lean example](../../experiments/ReferenceCIDenseHeadroom.lean) ·
+[Independent review](../reviews/batch-305-independent.md)
+
 ## Reproduction
 
-The native correctness run used clean source `18a38c362fa435f92f47812376e59edf48e9980b`, Go 1.25.2 and Lattigo v6.2.0 on macOS arm64, with one ordinary CPU verification lease `cd78107a-3ba8-4bb0-a973-584bca39d9f8`. It generated eight fresh secret and ciphertext draws. The exact and archive replays ran with Python 3.12.12. The archive reproduces acceptance from the JSON draw results. The native test process also exits successfully after a complete run that records a finite rejection. No timing comparison, Lean run, or fresh baseline basis analysis was performed. [Native log](../../benchmarks/batch-305-ci-recenter.log) · [Archived replay](../../benchmarks/batch-305-ci-recenter-replay.json)
+The native correctness run used clean source `18a38c362fa435f92f47812376e59edf48e9980b`, Go 1.25.2 and Lattigo v6.2.0 on macOS arm64, with one ordinary CPU verification lease `cd78107a-3ba8-4bb0-a973-584bca39d9f8`. It generated eight fresh secret and ciphertext draws. The exact and archive replays ran with Python 3.12.12. The archive reproduces acceptance from the JSON draw results. The native test process also exits successfully after a complete run that records a finite rejection. Timing and matched security remain open. [Native log](../../benchmarks/batch-305-ci-recenter.log) · [Archived replay](../../benchmarks/batch-305-ci-recenter-replay.json)
 
 ```sh
 python3.12 -B -S -m experiments.replay_b305_ci_recenter --verify
 python3.12 -B -m experiments.stories_b305_ci_recenter --archive "$MOLLU_B305_ARCHIVE" --verify
+lake env lean experiments/ReferenceCIDenseHeadroom.lean
 ```
 
 To repeat the encrypted qualification, use the frozen native revision, an absolute path to the pinned Optdigits archive, and a fresh output directory. From that checkout run:

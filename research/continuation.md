@@ -1,21 +1,26 @@
-# Resume Mollu after the dense CI-CKKS warmup refusal
+# Resume Mollu after qualifying the recentered dense CI-CKKS control
 
-**Next experiment.** Check whether alternative public final-score
-centers give CI-CKKS enough coefficient headroom for a larger input
-scale on the same Q, empty P, and model. Fold the center into the
-existing public bias, restore it at the original client release, and
-compare both center policies under the same public scale roster and
-headroom threshold. Keep the 4,096-row classifier and 0.25 complex
-gate. Use a disjoint public calibration set for selection and fresh
-encrypted stress inputs for qualification.
-B304's observer records a covered CPU window and no sampled
-interference. The first CI warmup failed at 0.2830333 with zero
-rounded score mistakes. BGV passed the preceding warmup and request
-exactly. B304 closed with zero paired observations. The archived two
-B303 qualifying draws and the new refusal cover different inputs.
+**Next experiment.** Compare dense BGV with B305's recentered
+CI-CKKS at multiplier 166 in a new observer-bound campaign.
+Both send the same 64 input and ten output ciphertext columns
+as in B304. Keep the original trained scores, exact BGV values,
+0.25 CI complex gate and 4,096 queries. Restrict the measured
+contract to the prepared workload packets. Carry the sampled
+headroom and matched-security limitations into the comparison.
+
+B304 stopped with zero pairs at the first scale-96 CI warmup.
+B305's disjoint public calibration raised the selected scale to
+166 on the same basis. Recentered CI passed four draws on the
+mixed and fresh synthetic panels. The original center policy
+reproduced a refusal on one additional fresh synthetic draw.
+A legitimate constant packet lies beyond the ideal centered Q0
+mean at scale 166, even allowing every slot a quarter unit of
+error. The Lean example is conditional on the ideal mean law.
 [B302 exact native path](batches/302-dense-native.md) ·
 [B303 scale gate and native CI control](batches/303-ci-scale.md) ·
-[B304 terminal refusal](batches/304-dense-fresh-client.md)
+[B304 terminal refusal](batches/304-dense-fresh-client.md) ·
+[B305 recentered control](batches/305-ci-recenter.md) ·
+[Ideal capacity check](../experiments/ReferenceCIDenseHeadroom.lean)
 
 B301 verifies the dense zero-mask phase through both early drops.
 The physical 7.09% tight-frame saving against equal occupancy is

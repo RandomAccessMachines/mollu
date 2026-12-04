@@ -29,13 +29,18 @@ output contract after a disjoint public headroom screen. The
 measured tight frames total 7,833,664 B for BGV and 8,431,680 B
 for CI-CKKS. B304 stops the complete fresh-client comparison
 at its first CI warmup, with two scores above 0.25 and zero
-complete paired blocks. Use a separate public final-score
-centering experiment to free coefficient headroom on the same
-CI basis and test whether a larger input scale clears the gate.
+complete paired blocks. B305 changes the public final-score
+centers and qualifies multiplier 166 on the same basis with the
+same physical packets. All four draws pass with maximum complex
+score error 0.0922203. An exact constant-packet witness excludes
+uniform precision on arbitrary client packets at this scale.
+Compare B302 BGV and B305 CI-CKKS on the fixed dense workload
+in a separate bound campaign.
 [B301 phase model](batches/301-full-occupancy-bgv.md) ·
 [B302 native BGV](batches/302-dense-native.md) ·
 [B303 sampled CI-CKKS qualification](batches/303-ci-scale.md) ·
-[B304 terminal refusal](batches/304-dense-fresh-client.md)
+[B304 terminal refusal](batches/304-dense-fresh-client.md) ·
+[B305 recentered control](batches/305-ci-recenter.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

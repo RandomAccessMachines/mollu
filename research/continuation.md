@@ -1,14 +1,29 @@
-# Resume Mollu with a jointly consumed classifier state
+# Resume Mollu at the oversized evaluation-key transfers
 
-**Next experiment.** Bind a fixed public calibration readout to
-B322's trained classifier, consuming its scores and live squared
-contrast before client decryption. Start with the exact joint
-output reference and the lowest common live prefix that each
-qualified profile can supply. Charge any extra modulus, retag,
-relinearization, frame and evaluator work. Compare the strongest
-ordinary CI-CKKS implementation on the same output and apply a
-frozen numerical gate before timing.
-[Decisions](decisions/batches-332-335.md)
+**Next experiment.** On Prune's pinned public 768 MiB retained-key
+trace, test processing a fixed active Q/P block at a time instead
+of materializing and resending the whole oversized key. Start
+with exact same-key accumulator and lowering equivalence under
+the actual key geometry. Derive source blocks, prefix and P
+addressing, scratch, recurrence of block requests and total
+bytes. Compare against native active next-use at the same cap.
+Require a priced gain and tested arithmetic before modifying any
+runtime. [Current decisions](decisions/batches-336-337.md)
+
+B337's full-session replay leaves the 768 MiB cache policy
+unchanged. Active next-use saves 0.361%, the prefix-compatible
+version ties uploads, and both miss the 5% gate. The conditional
+prefix-compatible model saves 64.35% at 32 GiB. At 768 MiB the
+3,621 oversized bypasses cost 4.581 TB in the model. Keep
+resident and active payload, workspace, and actual hardware costs
+separate. [Cache policy evidence](batches/337-prune-key-next-use.md)
+
+B336 rejects the selected evaluator readout as an application
+consumer. Its square feature improves held calibration loss by
+0.04078% against a 1% gate with identical top-1 accuracy. The
+joint output also has exact field aliases. Treat the prior B322
+terminal-square comparison at its original scope.
+[Held utility and field bounds](batches/336-live-score-calibration.md)
 
 B335 confirmed the actual profiles and ran the pinned ordinary
 estimator. The expanded IID sensitivity minima are 186.573 for

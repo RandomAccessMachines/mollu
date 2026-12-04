@@ -7359,6 +7359,56 @@
       "outcome": {"class": "E", "scope": "Audited estimator baseline under declared ordinary-LWE hypotheses."},
       "decision": "Retain the B322 workload-specific comparison and its separate security qualification.",
       "next": "Test a fixed public calibration readout that consumes both live score states within an evaluator, before client release."
+    },
+    {
+      "id": "FHE-220",
+      "title": "A joint evaluator-side readout of trained classifier scores and squared contrast",
+      "origin": "B336 attaches a candidate real downstream consumer to the two qualified B322 release states.",
+      "prior_art": ["Linear ridge calibration", "B046 trained encrypted classifier", "B322 pre-release live square", "BGV centered output fields"],
+      "novelty": "A workload-specific utility and representability refusal. Ridge fitting and the affine readout are established.",
+      "hypothesis": "Using the live squared margin as a calibration feature justifies one joint evaluator reply under the existing BGV and CI predecessor profiles.",
+      "construction": "Fit score-only and score-plus-square one-hot predictions at fixed coefficient precision on public calibration data. Compare exact direct/CSE forms from actual live columns and the inherited field, tags and active prefix.",
+      "specification": "research/batches/336-live-score-calibration-spec.md",
+      "manuscript": "research/batches/336-live-score-calibration.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-173"],
+      "expected_correctness": "The held loss improves 0.04078 percent with 1612 of 1797 top-1 in both arms. All joint output words exceed the original centered field with explicit same-residue different-word examples. Exact fused targets reproduce independently.",
+      "complexity": "The failed joint profile uses a larger modeled retained degree-eight reply in both schemes. This is a cost comparison to the old projected score geometry and a score-only fused incumbent, not a measured runtime rank.",
+      "memory": "Forecast reply and key geometry only. No new native residency numbers.",
+      "counterexamples": ["benchmarks/batch-336-live-score-calibration.json"],
+      "implementation": ["experiments/stories_b336_score_calibration.py", "experiments/review_b336_calibration.py"],
+      "benchmarks": ["benchmarks/batch-336-live-score-calibration.json"],
+      "review": "research/reviews/batch-336-independent.md",
+      "status": {"held_utility": "Refuted under the frozen 1 percent gate", "single_field": "Exact finite collision", "encrypted_consumer": "Unexecuted", "security": "Open"},
+      "outcome": {"class": "C", "scope": "A staged refusal of this calibrated encrypted-consumer contract."},
+      "decision": "Close the selected readout without applying the conditional tag search or a native campaign.",
+      "next": "A later learned consumer must justify its square dependency on independent held inputs and a valid signed readout representation."
+    },
+    {
+      "id": "FHE-221",
+      "title": "Public next-use key eviction on the pinned Prune full session",
+      "origin": "B337 tests replacement policy separately from B182's earlier phase reorder.",
+      "prior_art": ["Prune active-level next-use model", "B182 prefix-LRU public trace", "Berger–Beckmann–Harchol-Balter variable-size caching"],
+      "novelty": "A workload-specific key-upload budget comparison and a secondary moderate-cache hypothesis. Farthest-next-use and the variable-size warning are established.",
+      "hypothesis": "Known public next use can reduce full-session key transfers on the same material geometry at the tight retained cap.",
+      "construction": "Test active and prefix key material separately, replaying the pinned next-use rule and its LRU counterpart at all three budgets. Admit fitting active keys and preserve the archival bypass model.",
+      "specification": "research/batches/337-prune-key-next-use-spec.md",
+      "manuscript": "research/batches/337-prune-key-next-use.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-174"],
+      "expected_correctness": "All 36 modeled policy/trace/budget combinations match the pinned Go simulator. A tiny variable-size example disproves minimum-upload optimality of farthest use.",
+      "complexity": "The stock 768 MiB active-next-use savings are 0.361 percent and the prefix contrast ties, below the 5 percent gate. At 32 GiB the same prefix shape yields 64.35 percent lower modeled uploads.",
+      "memory": "The report separates retained, active, and overlapping bypass key coefficient payloads. No physical device or process memory was measured.",
+      "counterexamples": ["benchmarks/batch-337-prune-key-next-use.json"],
+      "implementation": ["experiments/replay_b337_prune_key_cache.py"],
+      "benchmarks": ["benchmarks/batch-337-prune-key-next-use.json"],
+      "review": "research/reviews/batch-337-independent.md",
+      "status": {"tight_gate": "Missed in both modeled representations", "moderate_budget": "Exact structural model saving with prefix-compatible layout", "native": "Simulator correspondence only", "security": "No new transcript established"},
+      "outcome": {"class": "D", "scope": "Applied key-cache model result with an unchanged pinned runtime default."},
+      "decision": "Retain the tight-cache default and B182's separate scheduling conclusion. Preserve the moderate-budget modeled policy opportunity.",
+      "next": "Test whether an exact streamed partition of the actual active key can avoid the oversized-object bypass cost at 768 MiB."
     }
   ],
   "batches": [
@@ -7696,6 +7746,8 @@
     "332",
     "333",
     "334",
-    "335"
+    "335",
+    "336",
+    "337"
   ]
 }

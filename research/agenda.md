@@ -147,6 +147,16 @@ consumer jointly reading the trained classifier's scores and
 already computed square before trusted release.
 [Bound ordinary-LWE screen](batches/335-n8192-ordinary-lwe.md)
 
+B336 tests the live classifier readout at a new actual output
+boundary. It rejects the squared feature on held utility and
+observes exact signed-field output collisions. B337 rejects a
+change of eviction rule at 768 MiB while finding a secondary
+moderate-memory modeled gain at 32 GiB. At the tight cap the
+forced oversized bypasses account for 4.581 TB of uploads.
+Test a streamed representation of those active key slabs.
+[Classifier consumer](batches/336-live-score-calibration.md) ·
+[Full-session cache replay](batches/337-prune-key-next-use.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its
@@ -259,7 +269,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Close the witnessed ordinary cross and Gram branches. Test a real evaluator-side consumer of B322’s live score and square states, with matched output and actual basis/traffic costs. The protected selector track remains separate. |
+| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Close the witnessed ordinary cross and Gram branches. Close the staged readout and test an actual smaller active-key representation for the pinned tight-cache capacity and traffic target. The protected selector track remains separate. |
 | Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the B298–300 scalar roster within its fixed geometry. Qualify real-packed CKKS at the same classifier capacity before any new runtime ranking. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283–B287 to their stated guard and phase models. Review any smaller high auxiliary exposure separately from the fixed low bridge. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |

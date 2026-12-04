@@ -562,6 +562,14 @@ python3 -m experiments.stories_b333_value_gram_reuse --verify
 python3 -m experiments.stories_b334_final_projection --verify
 lake env lean experiments/ReferenceFeatureFoldConstant.lean
 python3 -m experiments.b335_lwe_screen --verify
+if [[ -n "${MOLLU_OPTDIGITS_ARCHIVE:-}" ]]; then
+  python3 -m experiments.stories_b336_score_calibration --archive "$MOLLU_OPTDIGITS_ARCHIVE" --verify
+  python3 -m experiments.review_b336_calibration "$MOLLU_OPTDIGITS_ARCHIVE" \
+    --receipt benchmarks/batch-336-live-score-calibration.json
+else
+  printf '%s\n' 'B336 Optdigits replay skipped. Set MOLLU_OPTDIGITS_ARCHIVE to the pinned archive.'
+fi
+python3 -m experiments.replay_b337_prune_key_cache --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

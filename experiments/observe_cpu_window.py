@@ -19,18 +19,18 @@ import uuid
 try:
     from .execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        QUANTIZED_TESTS, RMS_FIXTURE_SHA256,
+        QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        validate_reservation,
+        b306_prepared_qualification, validate_reservation,
     )
 except ImportError:
     from execution_provenance import (
         COLD_CLASSIFIER, COLD_OVERLAYS, INTERVAL_NS, MANIFEST_SCHEMA, MAX_GAP_NS, PAIRED_RMS, PREPARED_SCHEMA,
-        QUANTIZED_TESTS, RMS_FIXTURE_SHA256,
+        QUANTIZED_TESTS, RECENTERED_CLASSIFIER, RMS_FIXTURE_SHA256,
         PROTOCOLS, VERIFIED_OBSERVER_SCHEMA, configuration, digest_json, inspect_execution,
         file_sha256, go_test_args, require, runtime_environment, sha256, strict_json, validate_prepared,
-        validate_reservation,
+        b306_prepared_qualification, validate_reservation,
     )
 
 
@@ -128,6 +128,8 @@ def prepare(output, repo=REPO, mode="confirmation"):
             overlay = generate(output / "overlay", workdir)
             receipt[COLD_OVERLAYS[mode]] = overlay
             receipt["command"][4:4] = ["-overlay", overlay["definition"]]
+        if mode == RECENTERED_CLASSIFIER:
+            receipt.update(b306_prepared_qualification(repo))
         receipt.update(source_identity(repo))
         receipt["go_version"] = subprocess.check_output(
             ["go", "version"], cwd=workdir, env=build_env, text=True, timeout=20).strip()
@@ -291,6 +293,10 @@ def run_attempt(series, prepared_path, reservation_path, mode):
                 require(prepared["paired_fixture_sha256"] == RMS_FIXTURE_SHA256
                         and file_sha256(binary.parent / "paired-fixture.json") == RMS_FIXTURE_SHA256,
                         "B265 prepared fixture changed before launch")
+            if mode == RECENTERED_CLASSIFIER:
+                qualification = b306_prepared_qualification(workdir.parent.parent)
+                require(not prepared["source_dirty"] and all(prepared.get(k) == v for k, v in qualification.items()),
+                        "B306 requires a clean prepared build with B305 qualification")
             require(file_sha256(binary) == prepared["executable_sha256"], "prepared executable hash mismatch")
             require(all(prepared[key] == value for key, value in source_identity(workdir.parent.parent).items()),
                     "launch source differs from prepared build")

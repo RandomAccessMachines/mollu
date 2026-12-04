@@ -18,6 +18,14 @@ GO_TEST_ARGS = ["-test.run=^TestMinimalPipelineCampaign$", "-test.v", "-test.tim
 COVERED_WORK = {"mollu", "prune", "builds", "calibration", "estimation", "verification"}
 FRESH_CLASSIFIER = "classifier-fresh-client"
 DENSE_CLASSIFIER = "classifier-dense-fresh-client"
+RECENTERED_CLASSIFIER = "classifier-recentered-dense-client"
+B306_QUALIFICATION = "benchmarks/batch-305-ci-recenter-raw.json"
+B306_QUALIFICATION_SHA256 = "c3a3cbdb13e40f4665b15340ac189459c9d08d3badf2b02f7eff370dc1f13494"
+B306_REVIEW = "research/reviews/batch-305-independent.md"
+B306_REVIEW_SHA256 = "2158752852d3b97e5fe6d55e5f6bb5496cfc0e853f01a92a970a8faf3d830e67"
+B306_CENTERS = (518, 312, 259, 203, 1209, 201, 322, 410, 352, 589)
+B306_SCALES = ("0x1.4cp+29", "0x1.aec5d7e399873f1b1fc46afd7d7a3088p+33", "0x1.6f74b2a5a364f23985a0d2df0efa9158p+44")
+B306_FRAME = "cfc0a0b87877d8145e900553936b4690d4a0fac064889fcbe836ada6fca228c6"
 COLD_CLASSIFIER = "classifier-cold-plan"
 OUTER_COLD_CLASSIFIER = "classifier-cold-outer-rlwe"
 PAIRED_RMS = "rms-paired-transport"
@@ -36,6 +44,7 @@ PROTOCOLS = {
     "classifier-early-bgv": "mollu-batch241-classifier-early-bgv/v1",
     FRESH_CLASSIFIER: "mollu-batch243-classifier-fresh-client/v1",
     DENSE_CLASSIFIER: "mollu-batch304-classifier-dense-fresh-client/v1",
+    RECENTERED_CLASSIFIER: "mollu-batch306-classifier-recentered-dense-client/v1",
     COLD_CLASSIFIER: "mollu-batch253-classifier-cold-plan/v1",
     OUTER_COLD_CLASSIFIER: "mollu-batch256-classifier-cold-outer-rlwe/v1",
     PAIRED_RMS: "mollu-batch265-rms-paired-transport/v1",
@@ -45,6 +54,7 @@ CLASSIFIER_TESTS = {
     "classifier-early-bgv": "TestBatch241ClassifierTransaction",
     FRESH_CLASSIFIER: "TestBatch243FreshClientTransaction",
     DENSE_CLASSIFIER: "TestBatch304DenseFreshClient",
+    RECENTERED_CLASSIFIER: "TestBatch306RecenteredDenseClient",
     COLD_CLASSIFIER: "TestBatch253ColdPlanFirstTransaction",
     OUTER_COLD_CLASSIFIER: "TestBatch256ColdOuterFirstTransaction",
 }
@@ -103,13 +113,19 @@ def configuration(mode):
                 "draws": 12, "timed_inputs": 2, "warmups": 1, "arm_order": list(COLD_ORDERS),
                 "gomaxprocs": 1, "gomemlimit": "3000MiB", "gogc": "100",
                 "fixture_sha256": RMS_FIXTURE_SHA256, "b170_sha256": RMS_B170_SHA256}
-    if mode == DENSE_CLASSIFIER:
-        return {"mode": mode, "log_n": 12, "query_count": 4096, "draws": 12,
+    if mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER):
+        config = {"mode": mode, "log_n": 12, "query_count": 4096, "draws": 12,
                 "timed_inputs": 1, "warmups": 1, "arm_order": ["AB", "BA"] * 6,
                 "gomaxprocs": 1, "gomemlimit": "2200MiB", "gogc": "100",
                 "spec_sha256": "90f757c3a046faa3190bef4965ef2669d90117bd77c6253429cd7c5c568e0a2f",
                 "holdout_sha256": "4eb602d6db7bafa6e8e1df1143a5272ed960a9f1feca9462618e8e6a18b80619",
                 "calibration_sha256": "a4f661432a6df97386511b05bebe98beed83c1bb6190aeef8af713441f4b4854"}
+        if mode == RECENTERED_CLASSIFIER:
+            config.update(spec_sha256="610ed279f5a56a6cb129e8a8aafb253717de53da485a6d32511134b6756e943b",
+                          qualification_sha256=B306_QUALIFICATION_SHA256, qualification_review_sha256=B306_REVIEW_SHA256,
+                          ci_multiplier=166,
+                          ci_centers=list(B306_CENTERS), ci_scales=list(B306_SCALES), ci_frame_contract_sha256=B306_FRAME)
+        return config
     if mode in CLASSIFIER_TESTS:
         order = ("BC", "CB") * 6 if mode == FRESH_CLASSIFIER else ("ABC", "BCA", "CAB", "ACB", "CBA", "BAC") * 2
         config = {"mode": mode, "log_n": 12, "query_count": 512, "draws": 12, "timed_inputs": 2,
@@ -138,6 +154,46 @@ def configuration(mode):
         }
         config["arm_order"] = [[arms[arm] for arm in order] for order in ("ABDC", "BCAD", "CDBA", "DACB")]
     return config
+
+
+def validate_b306_qualification(path):
+    receipt_bytes = path.read_bytes()
+    receipt_sha = sha256(receipt_bytes)
+    require(receipt_sha == B306_QUALIFICATION_SHA256, "B306 requires the pinned B305 native qualification")
+    receipt = strict_json(receipt_bytes)
+    config = configuration(RECENTERED_CLASSIFIER)
+    require(receipt["source_revision"] == "18a38c362fa435f92f47812376e59edf48e9980b"
+            and receipt["schema"] == "mollu/b305-ci-recenter-native/v1"
+            and receipt["status"] == "complete" and receipt["decision"] == "encrypted_draws_recorded"
+            and receipt["b301_mixed_sha256"] == config["holdout_sha256"]
+            and receipt["slots"] == 4096 and receipt["ring"] == "ConjugateInvariant"
+            and receipt["q"] == [288230376150876161, 8273921, 33538049] and receipt["p"] == []
+            and receipt["complex_gate"] == 0.25, "wrong B305 realized phase profile for B306")
+    plan = receipt["profiles"]["recentered"]
+    require(plan["selected_multiplier"] == config["ci_multiplier"] and plan["centers"] == config["ci_centers"]
+            and plan["frame_contract_sha256"] == config["ci_frame_contract_sha256"], "wrong B306 selected CI variant")
+    screened = [row for row in plan["public_screen"] if row["admitted"]]
+    trial = screened[-1]
+    for panel in ("training", "synthetic"):
+        row = trial[panel]
+        require(row["admitted"] is True and row["multiplier"] == config["ci_multiplier"]
+                and [row[k] for k in ("input_scale_hex", "hidden_scale_hex", "final_scale_hex")] == config["ci_scales"],
+                "B305 native public scale no longer qualifies")
+    draws = plan["draws"]
+    require([(row["fixture"], row["draw"]) for row in draws] ==
+            [(fixture, index) for fixture in ("b301_mixed", "fresh_synthetic") for index in range(2)],
+            "missing or reordered B305 recentered correctness draws")
+    require(all(row["qualified"] is True and row["hidden_pass"] is True and row["release_pass"] is True
+                and row["evaluation_bank_bytes"] == 0 and row["request_bytes"] == 6946848 and row["reply_bytes"] == 1484832
+                for row in draws), "the recentered CI variant did not pass both qualification fixtures")
+    return receipt_sha
+
+
+def b306_prepared_qualification(repo):
+    review_sha = file_sha256(repo / B306_REVIEW)
+    require(review_sha == B306_REVIEW_SHA256, "B306 independent qualification review differs")
+    return {"b306_qualification_sha256": validate_b306_qualification(repo / B306_QUALIFICATION),
+            "b306_qualification_review_sha256": review_sha}
 
 
 def runtime_environment(config, attempt_dir, path, tmpdir):
@@ -232,13 +288,15 @@ def validate_manifest(manifest):
     binary, workdir = validate_prepared(prepared)
     overlays = {COLD_OVERLAYS[mode]} if mode in COLD_OVERLAYS else set()
     require(set(prepared) & set(COLD_OVERLAYS.values()) == overlays, "classifier mode and compiled overlay differ")
-    if overlays or mode == DENSE_CLASSIFIER:
+    if overlays or mode in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER):
         require(not prepared["source_dirty"], "classifier confirmation requires the committed source revision")
     if mode in QUANTIZED_TESTS:
         require(workdir.name == "quantized" and binary.name == "quantized.test", "wrong quantized build")
     if mode == PAIRED_RMS:
         require(not prepared["source_dirty"] and prepared["paired_fixture_sha256"] == RMS_FIXTURE_SHA256,
                 "B265 requires a clean prepared build and bound fixture")
+    for field in ("qualification_sha256", "qualification_review_sha256"):
+        require(prepared.get("b306_" + field) == config.get(field), "bound prepared qualification differs from campaign mode")
     require(manifest["prepared_sha256"] == digest_json(prepared), "prepared receipt mismatch")
     for field in ("source_revision", "source_tree_sha256", "source_dirty", "executable_sha256"):
         require(manifest[field] == prepared[field], f"manifest {field} differs from prepared receipt")
@@ -376,7 +434,7 @@ def validate_report(report, manifest, observer, manifest_sha256, config):
         require(report["overlay_sha256"] == manifest["prepared"]["b253_overlay"]["replacement_sha256"],
                 "B253 runner overlay differs from prepared material")
         return validate_cold_classifier(report, config, started, ended)
-    if config["mode"] == DENSE_CLASSIFIER:
+    if config["mode"] in (DENSE_CLASSIFIER, RECENTERED_CLASSIFIER):
         if __package__:
             from .replay_b304_dense_fresh_client import validate_report as validate_dense_classifier
         else:

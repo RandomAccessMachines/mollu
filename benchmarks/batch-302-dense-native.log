@@ -1,0 +1,9 @@
+{"cpu": 1, "disk_device": 16777233, "exclusive": false, "gpu": null, "host": "leektui-MacBookPro.local", "kind": "verification", "owner": "mollu-b302-native", "pid": 64298, "ram_mib": 2600, "reservation_id": "1471d9c1-41e7-4728-bf18-02af3ae4a593", "scratch_mib": 96, "started_wall_ns": 1796363187526431000, "vram_mib": 0}
+=== RUN   TestBatch302DenseClassifier
+    two_stage_b302_dense_native_test.go:248: B302 bgv-100-early-packed draw 0 hidden true release true qualified true
+    two_stage_b302_dense_native_test.go:248: B302 bgv-100-early-packed draw 1 hidden true release true qualified true
+    two_stage_b302_dense_native_test.go:248: B302 ci-n4096-two-drops draw 0 hidden true release false qualified false
+    two_stage_b302_dense_native_test.go:248: B302 ci-n4096-two-drops draw 1 hidden true release false qualified false
+--- PASS: TestBatch302DenseClassifier (0.67s)
+PASS
+ok  	mollu/experiments/quantized	1.156s

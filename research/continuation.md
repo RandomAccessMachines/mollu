@@ -7,8 +7,8 @@ energy q0 `16580609`, the original q1 and P0, and a separately
 priced CtS-only prime `549755486209` as the initial seed.
 Check actual residual and energy error and the derived chart
 amplitude before issuing a high refresh bank. The shorter
-scalar model passes all six-roster tests only at its three
-lowest scales. At those scales the prior stock CtS matrix
+scalar schedule passes at only the three lowest of the six
+tested scales. At those scales the prior stock CtS matrix
 encodes entirely to zero. The new q0 and CtS prime address the
 gain that disappeared, with a new input precision and
 exposure obligation. Preserve the declared two-half contract

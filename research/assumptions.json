@@ -962,6 +962,11 @@
       "statement": "Use the exact B277 N16384 ordered prime chain and modulus-specific Paterson–Stockmeyer scale schedule. The truncation model uses the original B268 Chebyshev array, its normalization and double-angle constants, and ideal real arithmetic on the whole B272 chart.",
       "status": "One archived native evaluator run fails before the first sine output. Independent exact replay identifies the failing scale ratio. The degree-28 array has an exact scalar error enclosure and an optimistic modulus floor only. Its encrypted accuracy, all executable guards, and concrete security are open."
     },
+    "ALG-132": {
+      "scope": "Composition of the degree-28 stock scale schedule with one-factor sparse CtS",
+      "statement": "Use the thirteen smallest new splitting primes above the fixed N16384 Q0/Q1 chain, the original P0, the archived B277 truncated cosine and B272 F40 arrays, and the six frozen power-of-two scale choices. The stock CtS places the full initialized F/(18*q0) gain in one sparse RepackImagAsReal factor at Q14.",
+      "status": "Exact replay separates feasible and infeasible scalar scale guards. The actual keyless encoder outputs all zero words at every frozen scale. Other gain placement, modulus geometry, encrypted precision and security are outside the tested scope."
+    },
     "SEC-16": {
       "scope": "Joint transcript of a shared protected gain and prepared coefficient receivers",
       "statement": "Account for the packed source relin and Galois keys, low dense-to-sparse and projected short-secret keys, binary selector bits and bit-times-s receiver payloads over qPR, and one compatible receiver relin per distinct realized secret over qP. Treat all carried fields, released residues and any potential new carry material jointly.",

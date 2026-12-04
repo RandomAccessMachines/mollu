@@ -6384,6 +6384,32 @@
       "outcome": {"class": "C", "scope": "Exact and native evidence for a particular evaluator scale obstruction and a scalar shortening direction."},
       "decision": "Close F=2^23 for the frozen compact stock chain and advance only a fully costed scale-compatible shorter profile.",
       "next": "Replay every power and baby-step accumulator for degree 28 plus the F40 inverse before another key draw."
+    },
+    {
+      "id": "FHE-182",
+      "title": "Coupled scale guards and public CtS provisioning",
+      "origin": "B278 checks whether the exact degree-28 scalar shortening can be fed by the stock short coefficient transform.",
+      "prior_art": ["Stock Lattigo CKKS scale management", "Paterson–Stockmeyer", "Sparse CKKS CtS", "ELASM"],
+      "novelty": "A scoped and executable incompatibility between two individually favorable parts of a workload-specific compact parameter geometry.",
+      "hypothesis": "A structural scalar schedule and a one-prime stock CtS can compose at the thirteen-smallest-prime N16384 geometry with the original q0 and P0.",
+      "construction": "Replay both polynomial scale trees using exact eighth powers, validate the B277 failing branch, and inspect every actual encoded CtS diagonal word at the same six frozen scales with a high-scale positive control.",
+      "specification": "research/batches/278-short-scale-spec.md",
+      "manuscript": "research/batches/278-short-scale.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-128", "ALG-131", "ALG-132"],
+      "expected_correctness": "Only F=2^18, 2^19 and 2^20 in the tested roster pass both modeled scalar schedules. At every roster member the actual stock CtS diagonal bank is all zero.",
+      "complexity": "132 ordered scale comparisons and the native public encoding of sixteen diagonals per scale. No encrypted evaluation was required to reject the composition.",
+      "memory": "The tested CtS layout instantiates 3,932,160 Q and 262,144 P words. No secret, evaluation-key bank or residency measurement.",
+      "weaknesses": ["The scalar check is exact scale arithmetic. The encode result is implementation evidence. Different geometry, gain placement, or rescale design remains possible."],
+      "counterexamples": ["benchmarks/batch-278-short-scale.json", "benchmarks/batch-278-public-cts-raw.json"],
+      "implementation": ["experiments/stories_b278_short_scale.py", "experiments/quantized/stories_b278_public_cts_test.go"],
+      "benchmarks": ["benchmarks/batch-278-short-scale.json", "benchmarks/batch-278-public-cts-raw.json"],
+      "review": "research/reviews/batch-278-independent.md",
+      "status": {"scalar_schedule": "Exact finite model", "stock_composition": "Refuted on the frozen geometry and scales", "encrypted_accuracy": "Unexecuted", "security": "Open"},
+      "outcome": {"class": "C", "scope": "A decisive stock scale/transform composition obstruction, independent of encryption noise."},
+      "decision": "Close the exact stock minimum-prime layout before issuing keys.",
+      "next": "Try the separately sized smaller energy modulus with a wider transform prime and require native producer and chart precision first."
     }
   ],
   "batches": [
@@ -6663,6 +6689,7 @@
     "274",
     "275",
     "276",
-    "277"
+    "277",
+    "278"
   ]
 }

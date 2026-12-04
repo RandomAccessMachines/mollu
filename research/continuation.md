@@ -1,20 +1,20 @@
-# Resume Mollu after the compact scale exclusion
+# Resume Mollu after the stock CtS scale obstruction
 
-**Next experiment.** Replay every native power scale and
-baby-step guard for the B277 degree-28 cosine and the F40
-inverse before issuing another key. The exact truncated real
-model costs one fewer level and has error at most `0.000177025`.
-On the 13-smallest-prime N16384 geometry, the original P0
-fits the ordinary modulus size screen. The negative control
-is the actual F=2²³ compact-P stock run, which failed at
-baby step 2 before any sine output. Freeze one full feasible
-scale schedule and a separately tuned qualifying comparator.
-Then run one native scalar qualification with the B276 carry
-domain and explicit two-half representation, followed by an
-encrypted residual handoff if the accuracy gate passes.
-Charge the actual key closure and complete cost before any
-performance decision. [B277 scale guard and truncated scalar](batches/277-compact-scalar.md) ·
-[B276 modulus screen](batches/276-sparse-midpoint.md#modulus-feasibility-for-the-next-functional-step) · [B265 measured transport](batches/265-paired-transport.md)
+**Next experiment.** Test whether a smaller energy modulus can
+keep the B265 residual accuracy and make the short coefficient
+producer usable at an EvalMod scale of `2^20`. Freeze exact
+energy q0 `16580609`, the original q1 and P0, and a separately
+priced CtS-only prime `549755486209` as the initial seed.
+Check actual residual and energy error and the derived chart
+amplitude before issuing a high refresh bank. The shorter
+scalar model passes all six-roster tests only at its three
+lowest scales. At those scales the prior stock CtS matrix
+encodes entirely to zero. The new q0 and CtS prime address the
+gain that disappeared, with a new input precision and
+exposure obligation. Preserve the declared two-half contract
+and charge the complete native normalizer if the producer
+passes. [B278 scale/encoding obstruction and new seed](batches/278-short-scale.md) ·
+[B277 truncation](batches/277-compact-scalar.md) · [B265 measured transport](batches/265-paired-transport.md)
 
 **Retained and rejected shapes.** The full-period B268 refresh
 first loses substantial precision at CtS. B273 confirms that

@@ -524,6 +524,8 @@ python3 -m experiments.replay_b309_retained_bgv --verify
 python3 -m experiments.replay_b310_retuned_ci --verify
 python3 -m experiments.replay_b311_ci_square_rescale --verify
 lake env lean experiments/ReferenceCISquareHeadroom.lean
+python3 -m experiments.stories_b312_ci_precision_headroom --verify
+python3 -m experiments.replay_b312_native_h47 --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

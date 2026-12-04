@@ -1,6 +1,7 @@
 """Exact CI H47/H48 capacity screen and B310 inherited-error replay."""
 
 import argparse
+from gzip import decompress
 from fractions import Fraction as F
 from hashlib import sha256
 import json
@@ -221,6 +222,8 @@ def old_witnesses(old):
 
 def replay(path):
     raw = path.read_bytes()
+    if path.suffix == ".gz":
+        raw = decompress(raw)
     assert sha256(raw).hexdigest() == B310_SHA
     old = json.loads(raw)
     assert old["source_revision"] == "d3711011a0758406fa2f4b9889a54781d312a0a7"
@@ -266,7 +269,7 @@ def replay(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--b310",type=Path,required=True)
+    parser.add_argument("--b310",type=Path,default=BENCH/"batch-310-retuned-ci-square-raw.json.gz")
     parser.add_argument("--verify",action="store_true")
     args = parser.parse_args()
     result = json.dumps(replay(args.b310),indent=2,allow_nan=False)+"\n"

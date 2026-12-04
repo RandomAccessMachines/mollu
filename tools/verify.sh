@@ -500,6 +500,7 @@ PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b288_ev
 python3 experiments/replay_b289_factor_product.py --verify
 python3 -m experiments.stories_b290_factor_attribution --verify
 PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b291_compact_factor.py --verify > .check/b291-compact-factor.json
+python3 -m experiments.stories_b292_repeated_drop --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

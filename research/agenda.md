@@ -88,9 +88,10 @@ factors improve sampled scalar precision and still miss the
 inverse gate. B290 isolates their earlier rescale errors.
 The smaller high auxiliary seed admits more scale and fails
 the transparent inverse. The reconstructed powers alone
-explain a sufficient discrepancy on that seed. Test phase
-preservation through the first two squares before further
-parameter search or native qualification.
+explain a sufficient discrepancy on that seed. The complete
+scalar domain requires all lift indices for a repeated
+division. Test the narrower phase contract with nonzero
+masks before a new native qualification. [B292](batches/292-repeated-drop.md)
 [Earlier decisions](decisions/batches-267-276.md) ·
 [B279–283 decisions](decisions/batches-279-283.md) ·
 [B284–287 decisions](decisions/batches-284-285.md) ·

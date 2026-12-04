@@ -28,26 +28,52 @@ degree-63 cosine before the three double angles. Its backwards
 scale recurrence gives T⁸ = F q₆ q₇² q₈⁴. Let Sⱼ denote the
 rescaled Chebyshev power's scale. The stock Paterson–Stockmeyer
 split has base eight and processes high subpolynomials first.
-Baby index two belongs to the upper 32 quotient's lower 16
-remainder and that remainder's upper eight quotient. The actual
-Q11 baby accumulator has scale T q₉ q₁₁/(S₃₂ S₈).
-The first nonzero power used at that baby is T₆. The stock
-power split uses 6 = 3+3 and 3 = 1+2, hence
-S₆ = F⁶/(q₁₄² q₁₃² q₁₂).
-
-The exact eighth-power comparison below shows that the operand
-scale exceeds the output scale. Their approximate log₂ values
-are 29.37918 and −31.95331, respectively, with over 61 bits
-between them. The raw Go error is
+The independent split replay includes the additional recursion
+triggered by the largest degree inherited by the leading
+quotient. The first two baby steps use constants. At baby
+index two, the first power is T₂ with nonzero coefficient
+`8(c58−c62)`. The input scale is S₂=F²/q₁₄ and the Q12
+accumulator scale is T q₉ q₁₀ q₁₁ q₁₂/(S₃₂ S₁₆ S₈).
+Exact eighth powers show a gap greater than 55 bits. The
+raw Go error is
 `cannot EvaluatePolynomialVectorFromPowerBasis: polynomial[2]: cannot MulThenAdd: op0.Scale > opOut.Scale is not supported`.
-The guard depends on scale bookkeeping and remains the same for
-each of the twenty encoded values. Satisfying this one guard
-requires at most 21 for an integer log₂ F in this schedule.
-That necessary condition alone does not qualify a lower scale.
-No new scale was tested.
+This guard depends on the public scale schedule and is the
+same for every encoded value.
+
+The initial analytic attribution identified a real inequality
+at Q11 for a T₆ term. Independent review located that term in
+baby index four. The later inequality alone requires an
+integer log₂ F of at most 21 for the frozen chain. Both
+inequalities are necessary checks on this schedule. An
+encrypted execution at lower scale has not been tested.
 [Stock EvalMod scale schedule](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/mod1/mod1_evaluator.go#L48-L74) ·
 [Polynomial simulation](https://github.com/tuneinsight/lattigo/blob/v6.2.0/circuits/ckks/polynomial/polynomial_evaluator_sim.go#L42-L82) ·
 [Scalar accumulation guard](https://github.com/tuneinsight/lattigo/blob/v6.2.0/schemes/ckks/evaluator.go#L944-L975)
+
+## A shorter scalar shape survived an exact screen
+
+Keeping just the first 29 entries of the original degree-63
+Chebyshev array removes both tiny coefficients at the
+obstructing powers. On the complete B272 real chart, the
+Chebyshev argument stays inside `[-1,1]`. The omitted
+coefficients' absolute sum is less than `4.606e-8`.
+Adding that exact tail at the base and propagating through
+all three double angles bounds the sine error by
+`3.17682e-6`. The original guarded F40 inverse fit then gives
+ideal real inverse error at most `0.000177025`, below the
+existing `5e-4` scalar gate. This is an exploratory choice
+of cut, with no native run on the changed polynomial.
+[Original coefficient and fit bounds](272-fused-inverse.md)
+
+This saves one modeled level in the cosine. With the same
+one-level CtS, Q1 output and the 13 smallest new N16384 primes,
+the original P0 now fits below `2^422` in the ordinary
+parameter size screen. These smallest primes define favorable
+geometry. They do not supply an arithmetic schedule or a
+qualified security level. Checking the complete stock
+baby-step scale schedule on the truncated polynomial is the
+next inexpensive falsifier. An actual evaluation must load
+an array of length 29 to change the backend's reported degree.
 
 ## Reproduction
 
@@ -68,55 +94,9 @@ python3 tools/research_resources.py run --owner mollu-b277 --kind experiment \
   -v -run '^TestB277CompactScalar$'
 ```
 
-The independent scale arithmetic and the exact compact basis can
-be checked without a Go run or an evaluation key.
+The exact scale arithmetic, compact basis, and degree-28
+analytic check can be replayed without an evaluation key.
 
 ```sh
-python3 -B - <<'PY'
-import hashlib
-import json
-from fractions import Fraction
-from itertools import count, islice
-from math import prod
-from pathlib import Path
-from experiments.projected_trace_storage_screen import prime64
-
-raw = Path("benchmarks/batch-277-compact-scalar.json").read_bytes()
-assert hashlib.sha256(raw).hexdigest() == (
-    "e7ef9b17f627742d6711e86252836da4222a2cdb905849991abde63fbb253a41"
-)
-receipt = json.loads(raw)
-q = receipt["q"]
-p, = receipt["p"]
-assert q[:2] == [36028797017456641, 9007199253921793]
-assert q[2:] == list(islice((n for n in count(32769, 32768)
-                            if prime64(n)), 14))
-ceiling = (2**430-1) // prod(q)
-assert ceiling == 522451131083
-assert p == next(n for n in range(ceiling-(ceiling-1)%32768, 0, -32768)
-                 if prime64(n))
-assert int(receipt["qp_product"]) == prod(q) * p < 2**430
-assert receipt["status"] == "stock_sine_api_failure"
-assert "polynomial[2]" in receipt["api_error"]
-
-def scale_ratio8(log_scale):
-    f = 2**log_scale
-    scales = {1: Fraction(f)}
-    for used, power in enumerate((2, 4, 8, 16, 32)):
-        scales[power] = scales[power//2]**2 / q[14-used]
-    six = Fraction(f**6, q[14]**2*q[13]**2*q[12])
-    target8 = f*q[6]*q[7]**2*q[8]**4
-    baby8 = target8 * (q[9]*q[11]/(scales[32]*scales[8]))**8
-    return six**8 / baby8
-
-assert receipt["input_scale"] == 2**23
-assert scale_ratio8(23) > 2**(8*61)
-assert scale_ratio8(21) < 1 < scale_ratio8(22)
-PY
+python3.12 -B -m experiments.replay_b277_compact_scalar
 ```
-
-The next useful check is to model every baby-step scale guard
-and the output scales of both pinned polynomials before issuing
-another key. Price only genuinely feasible scale schedules, then
-test whether their fixed precision can support the paired B276
-input and one-limb CtS. B277 closes this particular 2^23 profile.

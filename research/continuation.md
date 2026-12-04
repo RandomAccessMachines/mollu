@@ -1,14 +1,32 @@
-# Resume Mollu at an actual inter-tensor modulus drop
+# Resume Mollu with the measured classifier evidence
 
-**Next experiment.** Test one physical modulus drop after the
-N8192 F24 producers, before the F40 cross tensor. Keep the
-common F13 differences, both physical accuracy gates, and the
-complete chart, then check both fold orders. The equal compact
-CKKS grant is 997,376 B. With three compact input frames and a
-Q1 residual plus a Q0 energy, the candidate has a strict cap
-`5*b0+4*b1+3*b2 < 487`. Reallocate within this cap and verify
-real tags and literal phases. Skip native timing if no
-candidate crosses both gates. [Decisions](decisions/batches-326-331.md)
+**Next experiment.** Bind B322's faster and smaller BGV classifier
+and the qualified B319 CI-CKKS control to their actual public
+parameters, dense ternary and error samplers, 64 symmetric inputs
+per fresh key and empty evaluation banks. Run bounded ordinary-LWE
+screening with the existing pinned estimator and distinguish one
+independent coefficient per mask from the expanded correlated-row
+surrogate. Keep ring-aware security and full-model scope open.
+[Current decisions](decisions/batches-332-334.md)
+
+B332's physical predecessor drop recovers the original F24
+release and both dependent parents in 7,543 chosen prime
+profiles under 997,376 modeled recurrent bytes. Every one
+fails the high cross. B334 independently drops the strict
+internal gate and detects a nonzero error at the retained
+constant for both final F40 fold orders in the same roster.
+The standalone Lean proof checks ideal constant growth and
+retained quotient invariance across a changed high lift.
+[Real-drop screen](batches/332-inter-tensor-drop.md) ·
+[Final-only result](batches/334-final-projection.md) ·
+[Formal scope](batches/334-final-projection-proof.md)
+
+B333 finds no reusable encrypted value Gram in the pinned
+32-query fixture, even allowing head signs and permutations.
+Reusing a fixed encrypted block would still lose the tested
+packed cost after the original projection has already been
+computed. The extra favorable omission requires 83 queries
+on one immutable block. [Cache reuse screen](batches/333-value-gram-reuse.md)
 
 B331 removes row exchange by placing different 16-query halves
 in the two BGV rows. Both zero-mask layouts recover every

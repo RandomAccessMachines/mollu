@@ -125,6 +125,18 @@ Test one paid inter-tensor modulus drop before closing ordinary BGV
 at this revised F24 boundary.
 [Decision and independent evidence](decisions/batches-326-331.md)
 
+B332 preserves all post-drop parent residues in 7,543 priced
+three-prime witnesses and fails at the ordinary cross tensor.
+B334 shows that both fold orders still fail on a retained
+constant with only final exact outputs required. Close the
+fixed ordinary route and the same compact packet assumptions.
+B333's cached-Gram alternative has no reuse in these 32 rows,
+including sign or permutation changes, and loses its declared
+fixed-cache comparison with the private skip retained. Focus
+next on the realized security evidence for the prior B322
+classifier win while keeping B265 as the prepared CKKS control.
+[Exact decisions](decisions/batches-332-334.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its
@@ -237,7 +249,7 @@ on wire and shows no clear total time advantage.
 
 | Track | Current question and decision gate |
 | --- | --- |
-| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Test one physical inter-tensor drop on the separately accepted F24 boundary. Require both the compact byte cap and correct dependent phase before any timing. The protected selector track remains separate. |
+| Discovery | Qualify the dense same-client BGV path and compare it at equal occupancy. Preserve the B261, B262, B266 and B280 counterexamples. Close the witnessed ordinary cross and Gram branches. Bind the existing B322 comparison to its real sampler, moduli and sample counts before making broader security or speed claims. The protected selector track remains separate. |
 | Optimization | Keep B265 as the measured prepared CKKS baseline and B281 as the wider-energy stage control. Close the B298–300 scalar roster within its fixed geometry. Qualify real-packed CKKS at the same classifier capacity before any new runtime ranking. |
 | Verification | Audit the sparse centered representative, bridge residual and two-half native consumer separately. Scope B283–B287 to their stated guard and phase models. Review any smaller high auxiliary exposure separately from the fixed low bridge. Joint security and uniform decoded precision remain open. |
 | Integration | Leave the Prune compiler default after B182's minor full-session modeled gain. In Mollu compare the shared-head and shard continuation at a common normalized encrypted output, charging differences in refresh and conversion. |

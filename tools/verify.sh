@@ -556,6 +556,11 @@ python3 -m experiments.stories_b329_release_anchor --verify
 python3 -m experiments.review_b329_release_anchor
 python3 -m experiments.replay_b330_native_tensor
 python3 -m experiments.stories_b331_row_local_heads --verify
+python3 -m experiments.stories_b332_inter_tensor_drop --verify
+python3 -m experiments.review_b332_inter_tensor_drop
+python3 -m experiments.stories_b333_value_gram_reuse --verify
+python3 -m experiments.stories_b334_final_projection --verify
+lake env lean experiments/ReferenceFeatureFoldConstant.lean
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

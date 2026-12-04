@@ -572,6 +572,7 @@ fi
 python3 -m experiments.replay_b337_prune_key_cache --verify
 python3 -m experiments.replay_b338_prune_key_slabs --verify
 python3 -m experiments.replay_b339_prune_batch_slabs --verify
+python3 -m experiments.review_b339_batch_intervals
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

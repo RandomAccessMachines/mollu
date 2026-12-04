@@ -7452,7 +7452,7 @@
       "complexity": "The stock trace has 395 more slab misses than B338 and 4.74722 percent fewer modeled upload bytes than B337. It also regresses against B338 on both alternate public traces.",
       "memory": "The reserved slot and persistent pages peak at a modeled 768 MiB of key coefficients. Scratch and backend memory remain separate.",
       "counterexamples": ["benchmarks/batch-339-prune-batch-slabs.json"],
-      "implementation": ["experiments/replay_b339_prune_batch_slabs.py"],
+      "implementation": ["experiments/replay_b339_prune_batch_slabs.py", "experiments/review_b339_batch_intervals.py"],
       "benchmarks": ["benchmarks/batch-339-prune-batch-slabs.json"],
       "review": "research/reviews/batch-339-independent.md",
       "status": {"traffic_gate": "Missed on stock and worse than B338 on every trace", "cap": "Holds in the replay", "native": "Unexecuted", "security": "No new deployment"},

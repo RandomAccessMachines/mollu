@@ -56,8 +56,8 @@ separates a mixed-packet capacity miss, inherited contrast error,
 and the additional componentwise rescale residual. B312 qualifies
 H47 with a wider unscaled square. B313 measures a 44.97% paired
 wall saving and 34.47% fewer tight-frame bytes for retained BGV
-against H47 across twelve eligible blocks. Establish comparable
-concrete security on actual profiles before the next full run.
+against H47 across twelve eligible blocks. Concrete security
+comparability is an independent obligation for both actual profiles.
 [B307 masked failure](batches/307-masked-score-square.md) ·
 [B309 retained BGV](batches/309-retained-bgv-square.md) ·
 [B311 precision and phase diagnosis](batches/311-ci-square-rescale.md) ·
@@ -80,11 +80,17 @@ screen. [B314 exposure](batches/314-security-fairness-scout.md) ·
 B321 passes full masked square correctness with the smaller BGV
 message codec at the same ambient degree, Q and actual frame
 lengths as B316. B320 exposes why a decoder-only projection
-cannot rescue the failed B315 basis. Compare B316, B321 and the
-qualified B319 CI control with actual fresh client costs, one
-bound timing window and the same 4,096-query output contract.
+cannot rescue the failed B315 basis. B322 measures all three
+qualified complete transactions in 12 eligible blocks. B321 saves
+41.49% paired wall against B319 CI and 9.13% against B316 at equal
+BGV frame size. Adopt the smaller codec for this fixed workload.
+The next experiment tests a public per-feature anchor and separate
+energy channels on the B265 Stories260K cut. Charge both channels
+through the first encrypted nonlinear consumer before native timing.
 [B320 parity result](batches/320-bgv-even-chart-scout.md) ·
-[B321 native packing](batches/321-bgv-native-sparse.md)
+[B321 native packing](batches/321-bgv-native-sparse.md) ·
+[B322 comparison](batches/322-classifier-n8192-live-square.md) ·
+[Decision and next gate](decisions/batch-322.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no

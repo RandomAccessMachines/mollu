@@ -1,5 +1,14 @@
 # First-order correction on the public B291 trace
 
+**State: reviewed and rejected at the tested factor
+boundary.** Discovery supplied the public pilot at
+`8712007`. Verification checked the proposed masked
+lowerings at `3dd8b88`. Optimization tested a compatible
+larger-scale numerator without new keys. Both original-scale
+lowerings and all seven changed factor selections failed.
+[Independent phase check](../reviews/batch-293-independent.md) ·
+[Fixed-denominator decision](../batches/294-fixed-denominator.md)
+
 The public B291 seed has a sufficient error in its stored
 Chebyshev powers. Applying exact first-order correction
 using the stored power residuals recovers the original
@@ -43,13 +52,12 @@ phase-only reconstruction.
 [Existing complex packing and closest comparison](../literature.md#batches-262266--compact-prepared-residual-and-energy) ·
 [B292 exact lift count](../batches/292-repeated-drop.md)
 
-The next acceptance gate is a bounded nonzero-mask
-primitive for computing or carrying the residual phase at
-the scale used by the next power. It needs an exact phase
-map, explicit wrap behavior and charged key material and
-rescaling. Keep stock and separately computed higher
-precision powers as the comparison. Until that step,
-the pilot supplies no encrypted correctness, security,
+Reopening encrypted feedback would require a bounded
+nonzero-mask primitive with an explicit phase and wrap
+map, charged key changes and rescaling, and compatible
+factors at the unchanged gate. Keep stock and separately
+computed higher-precision powers as controls. These
+results supply no encrypted correctness, security,
 runtime or memory claim.
 
 ```sh

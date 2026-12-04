@@ -57,6 +57,15 @@ parameterization on this fixture. Changing the factor
 geometry, scale placement or chart would require a new
 intervention.
 
+The independent exact scale calculation also shows that
+each modified choice exceeds the leading baby scale guard
+in both factors. A single retained power already makes the
+required T2 operand scale more than 26 times the accumulator
+scale at that boundary. The replay permits those integer
+encodings to diagnose their effect. The unmodified native
+scalar operation would reject that scale combination.
+[Independent calculation](../reviews/batch-294-independent.md)
+
 To use this representation, an encrypted evaluator would
 also have to retain the original power, consume a V·B
 product at each of the next two stages, and account for

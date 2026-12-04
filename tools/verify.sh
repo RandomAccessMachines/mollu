@@ -501,6 +501,10 @@ python3 experiments/replay_b289_factor_product.py --verify
 python3 -m experiments.stories_b290_factor_attribution --verify
 PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b291_compact_factor.py --verify > .check/b291-compact-factor.json
 python3 -m experiments.stories_b292_repeated_drop --verify
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b293_error_feedback.py --verify
+python3 experiments/replay_b293_auxiliary_lowering.py
+PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}" python3 experiments/stories_b294_fixed_denominator.py --verify
+python3 -m experiments.stories_b295_power_collision --verify
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

@@ -1347,3 +1347,30 @@ domains remain open. The component witness builds on
 the earlier distinction between representatives and actual
 phase. [B262 mask rounding](reviews/batch-262-independent.md) ·
 [B292 complete-domain result](batches/292-repeated-drop.md)
+
+## Batches 293–294 · Feedback residuals and factor scales
+
+The power feedback is a first-order perturbation identity.
+Its efficacy on the archived input assumes exact residual
+phases. The auxiliary-lowering witnesses use the distinction
+between a centered coefficient lift and the representative
+of its decrypted phase. The fixed-denominator power retains
+the undivided signal at a larger scale. Several nonzero
+factor literals then round to zero in the original schedule.
+No additional switching method is established.
+[B293 exact ring checks](reviews/batch-293-independent.md) ·
+[B294 factor replay](batches/294-fixed-denominator.md)
+
+De Dinechin and Lauter fit polynomials under constraints
+imposed by finite-precision evaluation, including omitted
+monomials. Min, Lee and Song give composite approximations
+for CKKS modular reduction with alternatives to separately
+evaluated double angles and arcsine. A next same-cost fit
+must preserve enough information to distinguish the B295
+chart pair. Its exact T2 collision rules out solving that
+case by fitting another deterministic polynomial of the
+same single stored word. Keep the incumbent for comparisons
+with an additional input feature.
+[Incomplete-basis minimax](https://arxiv.org/abs/0803.0439) ·
+[Generalized polynomial composites, §3](https://eprint.iacr.org/2025/429.pdf#page=6) ·
+[B295 power collision](batches/295-power-collision.md)

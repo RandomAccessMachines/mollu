@@ -1,19 +1,41 @@
-# Resume Mollu after the repeated-divisor lift bound
+# Resume Mollu after the stored first-power collision
 
-**Next experiment.** Test whether the bounded B281/B291
-phase and noise contract narrows the B292 lift ambiguity
-enough to make a retained-remainder representation useful.
-Construct an exact small-ring witness with nonzero masks
-and the same input phase on both paths. Price the extra
-limb or correction products needed to normalize the first
-two squares at the original scale. Require a reproducible
-phase advantage before any new encrypted bank. Hold the
-B289 factors, shifted inputs and ideal suffix fixed for
-the subsequent precision gate. Use B265 as the transport
-control once a common encrypted normalized output is
-available.
-[B292 lift bound](batches/292-repeated-drop.md) ·
+**Next experiment.** Check a linear bypass from the
+retained T1 to the cosine output, with the original QP
+and factor output scale. First derive the multiplier range
+that can separate the B295 pair after encoding and scale
+alignment. Then check the same carry sectors, chart and
+5e-4 gate on a frozen held-out roster. Account for the
+conversion and rescale even if no new encrypted product
+or key is needed. If the exact pair and chart are both
+infeasible, close that bypass before changing the modulus
+chain or issuing keys. Keep B265 as the measured transport
+control.
+[B295 required distinguishing feature](batches/295-power-collision.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+B295 finds distinct constant inputs that have the same
+stored F24 T2 on the paid RMS chart. Their clear gap exceeds
+0.001207. On the signed-word interface, Lean proves that
+at least one complex output misses 5e-4 for any deterministic
+decoder. The keyless Go test finds equal Q12 states with zero
+mask and zero quadratic component. This closes refitting a
+T2-only successor on the full declared chart at this fixed
+boundary. It leaves additional distinguishing state open.
+[Independent review](reviews/batch-295-independent.md)
+
+B293 reduces the public ideal-factor error to 0.00040811
+when the exact residuals are supplied. A floored auxiliary
+payload gives the wrong quotient without masks. Reusing
+the dropped prime fails under two canonical lifting
+rules even when the intended phases are small. In B294
+the undivided representation improves the transparent
+powers. All seven modified power selections fail when the
+original factor rounding and output scales are restored.
+Close this fixed geometry without issuing a bank.
+[B293 handoff](handoffs/first-order-power-feedback.md) ·
+[Exact nonzero-mask witness](reviews/batch-293-independent.md) ·
+[B294 independent review](reviews/batch-294-independent.md)
 
 On the complete scalar lift domain, B292 proves that the
 extra division by d in a repeated d² quotient distinguishes

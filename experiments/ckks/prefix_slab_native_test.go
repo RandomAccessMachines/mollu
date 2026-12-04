@@ -152,9 +152,10 @@ func testNativeSlabSwitch(t *testing.T, p ckks.Parameters, eval *rlwe.Evaluator,
 		}
 	}
 	for component := range got.Value {
-		r.Reduce(want.Value[component], want.Value[component])
-		compareSlabPhase(t, "QP accumulator Q", component, got.Value[component].Q.Coeffs, want.Value[component].Q.Coeffs)
-		compareSlabPhase(t, "QP accumulator P", component, got.Value[component].P.Coeffs, want.Value[component].P.Coeffs)
+		canonical := r.NewPoly()
+		r.Reduce(want.Value[component], canonical)
+		compareSlabPhase(t, "QP accumulator Q", component, got.Value[component].Q.Coeffs, canonical.Q.Coeffs)
+		compareSlabPhase(t, "QP accumulator P", component, got.Value[component].P.Coeffs, canonical.P.Coeffs)
 	}
 	dst, reference := ckks.NewCiphertext(p, 1, level), ckks.NewCiphertext(p, 1, level)
 	*dst.MetaData, *reference.MetaData = *input.MetaData, *input.MetaData

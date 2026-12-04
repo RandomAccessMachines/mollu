@@ -38,7 +38,7 @@ def frame_sizes(basis):
             "square_reply": 32+9*N*sum(widths[:2])//8}
 
 
-def load_profile(path, binary, *, spec, source, schema, basis):
+def load_profile(path, binary, *, spec, source, schema, basis, message_degree=N):
     encoded = path.read_bytes()
     content = decompress(encoded) if path.suffix == ".gz" else encoded
     row = strict_json(content)
@@ -48,15 +48,16 @@ def load_profile(path, binary, *, spec, source, schema, basis):
           "incorrect executable fingerprint")
     check((row["gomaxprocs"], row["gogc"], row["gomemlimit"]) == (1, 100, "3000MiB"), "runtime contract differs")
     check((row["ring"], row["ring_degree"], row["ntt_order"], row["t_order"], row["t"], row["p"], row["evaluation_key_bytes"])
-          == ("Standard", N, 2*N, 2*N, T, [], 0) and tuple(row["q"]) == basis and
+          == ("Standard", N, 2*N, 2*message_degree, T, [], 0) and row.get("message_degree", N) == message_degree and
+          tuple(row["q"]) == basis and
           all((q-1) % (2*N) == 0 and prime64(q) for q in (*basis, T)), "wrong native ring or root prerequisites")
     check((row["margin_tag"], row["square_tag"]) == (118303, 13568) and row["margin_tag"]**2 % T == row["square_tag"],
           "native BGV scale tags differ")
     check(row["secret"] == {"Type": "Ternary", "P": 2/3} and
           row["error"] == {"Type": "DiscreteGaussian", "Sigma": 3.2, "Bound": 19.2}, "native samplers changed")
     psi = row["decoding_root"]
-    check(pow(psi, N, T) == T-1, "plaintext root has wrong order")
-    slots = FieldSlots(N, T, psi)
+    check(pow(psi, message_degree, T) == T-1 and pow(psi, 2*message_degree, T) == 1, "plaintext root has wrong order")
+    slots = FieldSlots(message_degree, T, psi)
     canonical = {x*x%T:x for x in range(T//2+1)}
     check(len(canonical) == T//2+1, "canonical integer release is ambiguous")
     return content, row, slots, canonical

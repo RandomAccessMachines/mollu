@@ -1,20 +1,28 @@
-# Resume Mollu after the compact-basis power failure
+# Resume Mollu after the repeated-divisor lift bound
 
-**Next experiment.** Test a power schedule that retains
-the first centered rescale remainder through the second
-Chebyshev square. Freeze the exact zero-mask phase relation
-and an explicit nonzero-mask model first. Count the cross
-products and active limbs required to rebuild the intended
-phase at the original output scale. Hold the B289 factors,
-shifted inputs and ideal suffix fixed, and compare the exact
-subring terminal error with the B291 seed and the ideal-power
-control. The simple omission of a rescale raises later scales
-and needs its own guard check. Separate saved rounding from
-the cost of any extra representation or basis step before
-issuing keys. Use B265 as the transport control once a
-common encrypted normalized output is available.
-[B291 power counterfactual](batches/291-compact-factor.md) ·
+**Next experiment.** Test whether the bounded B281/B291
+phase and noise contract narrows the B292 lift ambiguity
+enough to make a retained-remainder representation useful.
+Construct an exact small-ring witness with nonzero masks
+and the same input phase on both paths. Price the extra
+limb or correction products needed to normalize the first
+two squares at the original scale. Require a reproducible
+phase advantage before any new encrypted bank. Hold the
+B289 factors, shifted inputs and ideal suffix fixed for
+the subsequent precision gate. Use B265 as the transport
+control once a common encrypted normalized output is
+available.
+[B292 lift bound](batches/292-repeated-drop.md) ·
 [B265 measured transport](batches/265-paired-transport.md)
+
+On the complete scalar lift domain, B292 proves that the
+extra division by d in a repeated d² quotient distinguishes
+all d lifts of each fixed original residue modulo dM.
+B291's chosen divisor gives 86,867,969 distinct outputs,
+or 27 worst-case fixed-width bits in this phase-only model.
+The theorem leaves the actual bounded encrypted phase and
+componentwise representations open.
+[Independent review](reviews/batch-292-independent.md)
 
 B291's selected smaller high auxiliary basis satisfies the
 exact guards and public width screen. Its transparent

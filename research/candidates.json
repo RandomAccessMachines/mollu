@@ -6747,7 +6747,33 @@
       "status": {"scale_geometry": "Exact finite pass", "transparent_gate": "Rejected", "runtime": "Unmeasured", "security": "Open"},
       "outcome": {"class": "C", "scope": "Reject the selected compact high-basis profile and identify the power arithmetic as an independently sufficient source of its failure."},
       "decision": "Issue no evaluation keys for this seed.",
-      "next": "Test one separately defined first-power schedule with a preserved phase contract before changing factors or attempting native execution."
+      "next": "B292 identifies the exact complete-lift obligation for a deferred repeated division in the first-power schedule."
+    },
+    {
+      "id": "FHE-196",
+      "title": "Exact lift information for a repeated rescale divisor",
+      "origin": "B292 analyzes the missing repeated d division if the first B291 Chebyshev rescale is postponed until after the next square.",
+      "prior_art": ["Centered CKKS rescale and modulus representations", "B259 and B262 nonzero-mask representative checks", "B291 exact power diagnosis"],
+      "novelty": "A restricted complete-domain lift count for the proposed delayed divisor, tied to the actual B291 modulus. The arithmetic primitives are standard.",
+      "hypothesis": "A complete-domain phase-only repeated divide can retain the same quotient with fewer than d auxiliary states at each fixed original residue.",
+      "construction": "Bound the exact pairwise shifted-Euclidean quotient gaps, derive injectivity of rounded outputs modulo M, and reconstruct the full phase from its residue and lift index.",
+      "specification": "research/batches/292-repeated-drop-spec.md",
+      "manuscript": "research/batches/292-repeated-drop.md",
+      "formal": ["Mollu/RepeatedDrop.lean"],
+      "theorems": ["Mollu.RepeatedDrop.complete_lift_decomposition", "Mollu.RepeatedDrop.quotient_gap", "Mollu.RepeatedDrop.residue_injective"],
+      "assumptions": ["ALG-145", "ALG-146"],
+      "expected_correctness": "All d lifts of each fixed original residue yield distinct exact output residues. The lift index suffices in that model. B291 has d=86,867,969.",
+      "complexity": "Exact finite witness and a proved arithmetic injection. No native evaluation or CPU timing comparison.",
+      "memory": "The complete scalar phase-only problem requires a 27-bit fixed-width label for B291. No physical ciphertext storage estimate follows.",
+      "weaknesses": ["The actual cipher exposes components and the intended phase admits a numerical domain. The result does not require the full lift domain in that implementation, and does not bound arbitrary encrypted rescaling."],
+      "counterexamples": ["benchmarks/batch-292-repeated-drop.json"],
+      "implementation": ["experiments/stories_b292_repeated_drop.py"],
+      "benchmarks": ["benchmarks/batch-292-repeated-drop.json"],
+      "review": "research/reviews/batch-292-independent.md",
+      "status": {"phase_injection": "Formally proved", "finite_scope": "Exact checked", "native_correspondence": "Outside scope", "security": "Open"},
+      "outcome": {"class": "C", "scope": "Excludes exact complete-domain phase-only quotient reconstruction with fewer than d labels at fixed residue."},
+      "decision": "Reject any proposal claiming free exact repetition from the original phase residue in this model.",
+      "next": "Test the actual bounded phase domain including errors and nonzero masks before modeling a restricted-lift carry representation."
     }
   ],
   "batches": [
@@ -7041,6 +7067,7 @@
     "288",
     "289",
     "290",
-    "291"
+    "291",
+    "292"
   ]
 }

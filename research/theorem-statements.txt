@@ -735,6 +735,16 @@ Mollu.RefreshModel.segmented_residual.{u_1, u_2} {I : Type u_1} [Fintype I] [Dec
   Mollu.RefreshModel.run stages (poly + evalError) - (Mollu.RefreshModel.suffix stages).mulVec ideal =
     (Mollu.RefreshModel.suffix stages).mulVec (poly - ideal) + (Mollu.RefreshModel.suffix stages).mulVec evalError +
       (Mollu.RefreshModel.errors stages).sum
+Mollu.RepeatedDrop.complete_lift_decomposition (d M x : ℤ) (hd : 2 ≤ d) (hM : d ≤ M) (hx : 0 ≤ x)
+  (hx' : x < d * (d * M)) :
+  have c := x % (d * M);
+  have j := x / (d * M);
+  0 ≤ c ∧ c < d * M ∧ 0 ≤ j ∧ j < d ∧ x = c + j * (d * M)
+Mollu.RepeatedDrop.quotient_gap (d M c i j : ℤ) (hd : 2 ≤ d) (hM : d ≤ M) (hi : 0 ≤ i) (hij : i < j) (hj : j < d) :
+  0 < Mollu.RepeatedDrop.rounded d (c + j * (d * M)) - Mollu.RepeatedDrop.rounded d (c + i * (d * M)) ∧
+    Mollu.RepeatedDrop.rounded d (c + j * (d * M)) - Mollu.RepeatedDrop.rounded d (c + i * (d * M)) < M
+Mollu.RepeatedDrop.residue_injective (d M c : ℤ) (hd : 2 ≤ d) (hM : d ≤ M) :
+  Set.InjOn (fun (j : ℤ) => Mollu.RepeatedDrop.rounded d (c + j * (d * M)) % M) (Set.Ico 0 d)
 Mollu.ResidueFold.fold_eq_sum.{u_1} {R : Type u_1} [AddCommMonoid R] (period t : ℕ) (f : ℕ → R) (s : ℕ) :
   Mollu.ResidueFold.fold period t f s = ∑ i ∈ Finset.range (2 ^ t), f (s + period * i)
 Mollu.ResidueFold.odd_stride_residue (g k : ℕ) : 33 * (64 * g + 33 * k % 64) % 64 = k % 64

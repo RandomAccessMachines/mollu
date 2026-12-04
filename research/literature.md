@@ -1338,3 +1338,12 @@ power recurrence alone loses sufficient precision. The
 parameter intervention supplies neither a new switching
 construction nor a security-normalized comparison.
 [Compact-basis result](batches/291-compact-factor.md)
+
+B292 distinguishes another exact integer division from a
+native centered prime drop. Its count concerns all possible
+scalar lifts of a single modular residue. The cost of a
+ciphertext-aware construction and its restricted phase
+domains remain open. The component witness builds on
+the earlier distinction between representatives and actual
+phase. [B262 mask rounding](reviews/batch-262-independent.md) ·
+[B292 complete-domain result](batches/292-repeated-drop.md)

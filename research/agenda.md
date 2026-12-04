@@ -47,6 +47,20 @@ encrypted nonlinear consumer after the current degree-four output.
 [B305 recentered control](batches/305-ci-recenter.md) ·
 [B306 measured dense comparison](batches/306-recentered-dense-client.md)
 
+The live classifier square fails on the original BGV basis.
+B309 retains one extra prime through the two classifier drops,
+then squares the actual encrypted contrast at the wider prefix.
+All four fresh draws give exact field squares and original scores.
+The complete three frames occupy 11,431,008 B. The studied CI
+schedule B310 fails at its square output. B311 separates an exact
+mixed-packet mean-capacity miss, inherited contrast error, and
+the much larger additional componentwise rescale residual. Price
+the same complete workload against a CI control with adequate
+contrast precision and a sufficiently wide unscaled square.
+[B307 masked failure](batches/307-masked-score-square.md) ·
+[B309 retained BGV](batches/309-retained-bgv-square.md) ·
+[B311 precision and phase diagnosis](batches/311-ci-square-rescale.md)
+
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
 evaluation keys. The exact-fragment BGV parity path halved its

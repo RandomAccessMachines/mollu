@@ -1,28 +1,37 @@
-# Resume Mollu after the dense BGV classifier win
+# Resume Mollu after retaining the live classifier square
 
-**Next experiment.** Add one encrypted quadratic on a public
-score contrast to the fixed dense classifier. Use the margin
-between two fixed output columns on the existing packets. Keep
-all ten original scores and a separately checked next score, with
-one encryption and no decryption inside the graph. Both B306
-plans reach degree four at Q0. Use an exact or directed oracle
-first to decide which reductions can be delayed and which
-modulus, precision or representation cost the extra square
-requires. Compare the cheapest admissible BGV and recentered
-CI plans through the successor, including any new key or frame.
+**Next experiment.** Qualify a strong CI-CKKS comparator with higher
+hidden and contrast precision and enough retained basis for the
+unrescaled degree-eight square. Preserve the ten score outputs,
+the one-client 4,096-query packet, exact integer release, and
+the existing half-unit square gate. If it qualifies, compare the
+complete transactions against retained BGV, including all three
+frames, in a bound CPU window. For a release-only graph the strong
+control obtains the square from the scores on the trusted client.
+This experiment requires the server to compute the encrypted square.
 
-The exact scout on B301's 4,096-query packet tested the contrast of
-score columns 0 and 1. After the existing Q0 drop, the zero-mask
-BGV square retains all 4,096 field residues. The deferred-drop
-variant yields one exact slot. The canonical field root recovers
-all integer squares at trusted release under the observed margin
-bound. The next discriminator uses the masked difference of the
-two actual score ciphertexts before and after the square. For a
-release-only contract the strong control squares the already
-released scores on the client. The exact CI capacity check
-rejects simple squaring and drop deferral at the realized tags.
-Draft source and replay live on the local branch
-`research/b307-score-contrast-scout` at `1716e12fe240ffb232e4d50d89f148eef40593f2`.
+B307's transparent Q0 square passed and every masked square slot
+failed. Exact replay traced the change to nonzero off-coset wraps.
+B308 rejected its smallest four-limb chain and found same-Q
+scale-and-round counterexamples. B309 retained one carefully chosen
+prime through both original drops. The live field square and all
+original scores passed four fresh draws with zero wraps. Its
+11,431,008 B complete packet uses no evaluation keys. Lean proves
+uniqueness of the canonical field magnitude under the half bound.
+The integer recovery presently takes place at trusted release.
+[B307 masked failure](batches/307-masked-score-square.md) ·
+[B308 exact scout](batches/308-retained-contrast-scout.md) ·
+[B309 native retention](batches/309-retained-bgv-square.md)
+
+B310 passed both public headroom panels and all predecessor gates,
+then failed all 24,576 square observations. B311's same-state
+comparison identifies a constant coefficient capacity miss on the
+mixed request, amplified contrast error on the disjoint synthetic
+request, and an additional large componentwise rounding residual.
+Dropping the final rescale alone leaves both fixture failures.
+[B310 CI refusal](batches/310-retuned-ci-square.md) ·
+[B311 same-ciphertext diagnosis](batches/311-ci-square-rescale.md) ·
+[Independent verification](reviews/batch-310-311-independent.md)
 
 B306 processes 4,096 queries on each preloaded plan. Exact
 dense BGV wins all twelve fresh-client pairs against recentered

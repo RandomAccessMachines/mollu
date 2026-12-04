@@ -139,6 +139,8 @@ Mollu.BranchRecovery.state_injective.{u_1, u_2} {S : Type u_1} {A : Type u_2} [C
       restore (Mollu.BranchProjection.project u p) (label p) =
         Mollu.BranchProjection.project u (Mollu.BranchProjection.flip p)) :
   Function.Injective fun (p : S × S) => (Mollu.BranchProjection.project u p, label p)
+Mollu.CanonicalFieldSquare.square_injective_on_half (p : ℕ) [Fact (Nat.Prime p)] (a b : ℕ) (ha : 2 * a < p)
+  (hb : 2 * b < p) (same : ↑a ^ 2 = ↑b ^ 2) : a = b
 Mollu.CarrierCarry.rounded_carry_interior (p m z k eta v width : ℤ) (hp : 0 < p) (hm : 0 < m) (phase : z = p * k + eta)
   (guard : 6 * |eta| ≤ p) (rounding : 2 * |p * v - m * z| ≤ width * p) (margin : 3 * width < 2 * m) :
   2 * |v - m * k| < m

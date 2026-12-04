@@ -517,6 +517,13 @@ python3 -m experiments.replay_b304_dense_fresh_client benchmarks/batch-304-dense
 python3 -m experiments.replay_b305_ci_recenter --verify
 lake env lean experiments/ReferenceCIDenseHeadroom.lean
 python3 -m experiments.replay_b304_dense_fresh_client benchmarks/batch-306-recentered-dense-client/31ac7aef-22a7-40a1-aef9-8de370a6f63d --require-eligible --verify-summary
+python3 -m experiments.stories_b307_score_contrast_scout | cmp - benchmarks/batch-307-score-contrast-scout.json
+python3 -m experiments.replay_b307_native_contrast --verify
+python3 -m experiments.stories_b308_retained_contrast --b307 benchmarks/batch-307-masked-score-square-raw.json --verify
+python3 -m experiments.replay_b309_retained_bgv --verify
+python3 -m experiments.replay_b310_retuned_ci --verify
+python3 -m experiments.replay_b311_ci_square_rescale --verify
+lake env lean experiments/ReferenceCISquareHeadroom.lean
 lake env lean experiments/ReferenceFoldSupport.lean
 lake env lean experiments/ReferenceCoefficientHeadFold.lean
 lake env lean experiments/ReferenceQuotientDestination.lean

@@ -7434,6 +7434,31 @@
       "outcome": {"class": "D", "scope": "Workload-specific streaming capacity result and fixed-traversal traffic refusal."},
       "decision": "Keep the capacity result. Close fixed-order streaming at the frozen upload gate before integration.",
       "next": "Check within-gadget reordering and persistent slab choice at the same cap with active scratch charged."
+    },
+    {
+      "id": "FHE-223",
+      "title": "Resident-first slab scheduling with one reserved active slot",
+      "origin": "B339 tests a different within-gadget visit order after the B338 fixed stream fell short of its traffic gate.",
+      "prior_art": ["Bélády minimum-miss paging for fixed streams", "B338 fixed-order key slabs", "Full RNS CKKS accumulation"],
+      "novelty": "A workload-specific comparison of two public slab scheduling models.",
+      "hypothesis": "Resident-first within-gadget reads with a reserved active slot clear the B337 upload gate and improve B338 at the same modeled cap.",
+      "construction": "Serve current hits, then choose a next-use exit set of 191 persistent pages and load remaining misses with one charged active slot. Preserve all previously selected digit and key operands and the final centered lowering.",
+      "specification": "research/batches/339-prune-batch-slabs-spec.md",
+      "manuscript": "research/batches/339-prune-batch-slabs.md",
+      "formal": [],
+      "theorems": [],
+      "assumptions": ["ALG-176"],
+      "expected_correctness": "The exact arithmetic replay retains the same small-ring accumulator and final output under changed visitation. Independent interval selection matches the exhaustive tiny state control and each full-trace minimum under the fixed reserved-slot demand model.",
+      "complexity": "The stock trace has 395 more slab misses than B338 and 4.74722 percent fewer modeled upload bytes than B337. It also regresses against B338 on both alternate public traces.",
+      "memory": "The reserved slot and persistent pages peak at a modeled 768 MiB of key coefficients. Scratch and backend memory remain separate.",
+      "counterexamples": ["benchmarks/batch-339-prune-batch-slabs.json"],
+      "implementation": ["experiments/replay_b339_prune_batch_slabs.py"],
+      "benchmarks": ["benchmarks/batch-339-prune-batch-slabs.json"],
+      "review": "research/reviews/batch-339-independent.md",
+      "status": {"traffic_gate": "Missed on stock and worse than B338 on every trace", "cap": "Holds in the replay", "native": "Unexecuted", "security": "No new deployment"},
+      "outcome": {"class": "D", "scope": "A negative modeled scheduling comparison under a fixed scratch reservation."},
+      "decision": "Retain B338 as the stronger slab model. Close the fixed 191-persistent-slot model with its charge for active scratch. The two traces differ in visitation and reservation together.",
+      "next": "Check whether identical realized key coordinates can be shared across nested Q prefixes without changing digit or key semantics."
     }
   ],
   "batches": [
@@ -7774,6 +7799,7 @@
     "335",
     "336",
     "337",
-    "338"
+    "338",
+    "339"
   ]
 }

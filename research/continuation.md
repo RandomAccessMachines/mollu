@@ -1,12 +1,20 @@
-# Resume Mollu at the within-gadget slab schedule
+# Resume Mollu at same-key reuse across Q prefixes
 
-**Next experiment.** Read each gadget's resident slabs first and
-use one charged active scratch slot for misses. Hold the same
-4 MiB identities, arithmetic and 768 MiB cap. Compare the
-public reuse schedule against B337 and B338, and check tiny
-traces with an exhaustive cache-state oracle. Retain the 5%
-upload gate and price buffers and dispatch separately before
-proposing a runtime change. [Current decisions](decisions/batches-336-338.md)
+**Next experiment.** Verify which native key slabs carry exactly
+the same coefficient words across nested Q prefixes in Prune's
+pinned full-session plan. Bind the key lineage, decomposition
+row, actual Q or P prime and packed representation. Replay the
+verified identities with B338's visitation, 768 MiB cap and
+frozen 5% upload gate. Require a layout and allocation plan
+before proposing a runtime change. [Current decisions](decisions/batches-336-339.md)
+
+B339's resident-first visitation with a permanently charged
+active slot needed 395 more stock slab uploads than B338.
+It fit the modeled cap and saved 4.74722% against B337, below
+the 5% gate. Independent interval selection establishes minimum
+uploads for the fixed reserved-slot model. Keep B338 as the
+stronger tight-cache slab control.
+[Resident-first comparison](batches/339-prune-batch-slabs.md)
 
 B338's fixed visitation and equal-page next use fit within the
 modeled key cap and avoid oversized whole-key transfers. The

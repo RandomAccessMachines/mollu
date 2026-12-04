@@ -156,11 +156,13 @@ forced oversized bypasses account for 4.581 TB of uploads.
 B338 caps the modeled active key payload at 768 MiB, with
 4.77% lower uploads against B337's strongest fixed-trace
 active-level policy. The frozen 5% gate needs 4,009 fewer slab
-misses. Test a different within-gadget visitation before
-proposing a backend change.
+misses. The B339 resident-first policy regresses, with the active
+slot reserved across gadget boundaries. Check whether compatible
+realized key coordinates can be shared across Q prefixes.
 [Classifier consumer](batches/336-live-score-calibration.md) ·
 [Full-session cache replay](batches/337-prune-key-next-use.md) ·
-[Slab capacity and arithmetic](batches/338-prune-key-slabs.md)
+[Slab capacity and arithmetic](batches/338-prune-key-slabs.md) ·
+[Resident-first comparison](batches/339-prune-batch-slabs.md)
 
 For the prepared Stories260K terminal residual, a paired-head
 CKKS path achieves the real output gate using 1,180,936 B and no
